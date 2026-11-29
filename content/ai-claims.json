@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-11-28",
+  "reviewed_on": "2026-11-29",
   "claims": [
     {
       "id": "zero-error-superactivation-dimension-three",
@@ -133,6 +133,29 @@
         "matrix-multiplication"
       ],
       "article": "matrix-multiplication-exponent-nine-fourths"
+    },
+    {
+      "id": "f-routing-linear-entanglement-bogner",
+      "date": "2026-11-23",
+      "field": "Quantum cryptography",
+      "problem": "Entanglement needed for f-routing (attacks on routing-based quantum position verification)",
+      "known_since": "Studied since Buhrman, Fehr, Schaffner and Speelman (2013); the best general upper bound was a shared state of 2^O(sqrt(n log n)) qubits (Allerstorfer et al. 2024), while lower bounds counting the shared state were at most linear.",
+      "claimant": "Kevin Bogner",
+      "ai": "GPT-6.2 Sol (OpenAI) found the strategy and wrote the Lean formalization; Claude Fable 5.2 (Anthropic) checked it by independent derivation and simulation and drafted the text",
+      "claim": "Proof claimed: every Boolean function can be routed perfectly with 2n+2 shared EPR pairs, at the cost of an exponentially long quantum message",
+      "verification": "formal",
+      "summary": "The paper gives an \\(f\\)-routing strategy with \\(2n+2\\) shared EPR pairs for every Boolean function on \\(n\\)-bit inputs, in which Alice sends \\(2^{n+1}+1\\) qubits, so no lower bound counting only the shared state can exceed linear. The author states that GPT-6.2 Sol found the strategy and wrote the Lean 4 proof, whose public repository states Theorem 1 in a short Mathlib-only file; we did not build the project, but an exact simulation of the construction for random functions at \\(n=1,2\\) agrees with the paper's lemmas.",
+      "sources": [
+        {
+          "label": "arXiv:2611.30947",
+          "url": "https://arxiv.org/abs/2611.30947"
+        },
+        {
+          "label": "Lean formalization (GitHub)",
+          "url": "https://github.com/kevinbogner/linear-routing-lean"
+        }
+      ],
+      "paper": "2611.30947"
     },
     {
       "id": "anthropic-vp-vnp",
