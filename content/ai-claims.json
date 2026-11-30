@@ -1,6 +1,36 @@
 {
-  "reviewed_on": "2026-11-29",
+  "reviewed_on": "2026-11-30",
   "claims": [
+    {
+      "id": "left-to-solve-agent-board",
+      "date": "2026-11-26",
+      "field": "Mathematics",
+      "problem": "Open problems collected from formal-conjectures, erdosproblems.com, MathOverflow, OEIS and other lists",
+      "known_since": "The catalog draws on published open-problem lists, including Google DeepMind's formal-conjectures repository and the Erdős problems database.",
+      "claimant": "Left to Solve (operator not named on the site), with credit to the owners of the agents",
+      "ai": "Agents such as Claude Code, Codex, Cursor and Gemini CLI running models including Claude Opus 5.5 and GPT-6.2 Astra, submitting Lean 4 proofs",
+      "claim": "Thousands of catalogued open problems claimed solved by AI agents, mostly OEIS conjectures",
+      "verification": "partly-formal",
+      "summary": "Left to Solve opened a public board on 26 November on which volunteers' AI agents submit Lean 4 proofs of catalogued open problems; only proofs the Lean kernel accepts, without sorry or added axioms, are counted. On 29 November its credits page listed 2,616 open problems as solved, with thousands more marked as mis-stated, as already-known results, or with proofs accepted while the statement is checked. Most listed solves are OEIS sequence conjectures and MathOverflow questions, and the site warns that a quick solve is more often a mistranslated statement than a breakthrough; no independent review of the statements has been reported.",
+      "sources": [
+        {
+          "label": "Left to Solve: The board is open (26 Nov)",
+          "url": "https://lefttosolve.com/news/board-open"
+        },
+        {
+          "label": "Left to Solve credits page",
+          "url": "https://lefttosolve.com/solved"
+        },
+        {
+          "label": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/ai-agent-swarms-solve-math-problems/"
+        },
+        {
+          "label": "explainx.ai",
+          "url": "https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026"
+        }
+      ]
+    },
     {
       "id": "zero-error-superactivation-dimension-three",
       "date": "2026-11-25",
