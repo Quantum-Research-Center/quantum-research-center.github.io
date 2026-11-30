@@ -333,6 +333,84 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   draw();
  });
+ document.querySelectorAll('[data-lab="cu-decomp"]').forEach(lab=>{
+  let stage=0,timer=null;
+  const uSel=lab.querySelector('[data-u]'),cSel=lab.querySelector('[data-ctrl]'),tSel=lab.querySelector('[data-tgt]');
+  const next=lab.querySelector('[data-next]'),play=lab.querySelector('[data-play]'),reset=lab.querySelector('[data-reset]');
+  const pulseX=[85,160,270,390,510,565];
+  const cfgs={
+   X:{w:'H',wd:'H',ra:'I',rb:'Z',a:'0',b:'\\pi',u0:'\\ket{1}',u1:'\\ket{0}',wt0:'\\ket{+}',wt1:'\\ket{-}',rwt0:'\\ket{-}',rwt1:'\\ket{+}'},
+   Y:{w:'SH',wd:'HS^\\dagger',ra:'I',rb:'Z',a:'0',b:'\\pi',u0:'i\\ket{1}',u1:'-i\\ket{0}',wt0:'\\ket{-i}',wt1:'\\ket{+i}',rwt0:'\\ket{+i}',rwt1:'\\ket{-i}'},
+   iZ:{w:'I',wd:'I',ra:'S',rb:'Z',a:'\\pi/2',b:'-\\pi/2',u0:'i\\ket{0}',u1:'-i\\ket{1}',wt0:'\\ket{0}',wt1:'\\ket{1}',rwt0:'\\ket{0}',rwt1:'-\\ket{1}'},
+   H:{w:'R_y(\\tfrac{\\pi}{4})',wd:'R_y(-\\tfrac{\\pi}{4})',ra:'I',rb:'Z',a:'0',b:'\\pi',u0:'\\ket{+}',u1:'\\ket{-}',wt0:'W^\\dagger\\ket{0}',wt1:'W^\\dagger\\ket{1}',rwt0:'ZW^\\dagger\\ket{0}',rwt1:'ZW^\\dagger\\ket{1}'}
+  };
+  function pause(){clearInterval(timer);timer=null;if(play){play.textContent='Play';play.setAttribute('aria-pressed','false')}}
+  function draw(){
+   const u=uSel.value,c=cSel.value,t=tSel.value,cfg=cfgs[u];
+   svgMath(lab.querySelector('[data-in-c]'),c==='+'?'\\ket{+}':`\\ket{${c}}`,{x:58,y:55,'text-anchor':'end'},`|${c}⟩`);
+   svgMath(lab.querySelector('[data-in-t]'),`\\ket{${t}}`,{x:58,y:125,'text-anchor':'end'},`|${t}⟩`);
+   svgMath(lab.querySelector('[data-g1]'),cfg.wd,{x:160,y:125,'text-anchor':'middle','data-max-width':'62'},'W†');
+   svgMath(lab.querySelector('[data-g2]'),cfg.ra,{x:270,y:55,'text-anchor':'middle'},'Rα');
+   svgMath(lab.querySelector('[data-g3]'),cfg.rb,{x:390,y:125,'text-anchor':'middle'},'R');
+   svgMath(lab.querySelector('[data-g4]'),cfg.w,{x:510,y:125,'text-anchor':'middle','data-max-width':'62'},'W');
+   lab.querySelectorAll('[data-gate-stage]').forEach(g=>g.classList.toggle('active',Number(g.dataset.gateStage)===stage));
+   const pt=lab.querySelector('[data-pulse-top]'),pb=lab.querySelector('[data-pulse-bot]');
+   if(pt)pt.setAttribute('cx',pulseX[stage]);
+   if(pb)pb.setAttribute('cx',pulseX[stage]);
+   const wt=t==='0'?cfg.wt0:cfg.wt1,rwt=t==='0'?cfg.rwt0:cfg.rwt1,ut=t==='0'?cfg.u0:cfg.u1;
+   const eia=u==='iZ'?'i':'';
+   let outC='\\cdots',outT='\\cdots';
+   if(stage===4){
+    outC=c==='+'?'\\text{entangled}':`\\ket{${c}}`;
+    outT=c==='0'?`\\ket{${t}}`:c==='1'?ut:'\\text{entangled}';
+   }
+   svgMath(lab.querySelector('[data-out-c]'),outC,{x:585,y:55,'text-anchor':'start','data-max-width':'85'},'…');
+   svgMath(lab.querySelector('[data-out-t]'),outT,{x:585,y:125,'text-anchor':'start','data-max-width':'85'},'…');
+   let stateTex='';
+   if(c==='0'){
+    stateTex=[
+     `Input: \\(\\ket{0}\\ket{${t}}\\).`,
+     `After \\(I\\otimes W^\\dagger\\): \\(\\ket{0}(${wt})\\).`,
+     `After \\(R_\\alpha\\otimes I\\): \\(\\ket{0}(${wt})\\) (control is \\(0\\), so \\(R_\\alpha\\) acts trivially).`,
+     `After \\(\\text{controlled-}R_{\\beta-\\alpha}\\): \\(\\ket{0}(${wt})\\) (control is \\(0\\)).`,
+     `After \\(I\\otimes W\\): \\(\\ket{0}\\ket{${t}}\\) (\\(W\\) undoes \\(W^\\dagger\\)).`
+    ][stage];
+   }else if(c==='1'){
+    stateTex=[
+     `Input: \\(\\ket{1}\\ket{${t}}\\).`,
+     `After \\(I\\otimes W^\\dagger\\): \\(\\ket{1}(${wt})\\).`,
+     `After \\(R_\\alpha\\otimes I\\): \\(${eia}\\ket{1}(${wt})\\) (adds \\(e^{i(${cfg.a})}\\)).`,
+     `After \\(\\text{controlled-}R_{\\beta-\\alpha}\\): \\(${eia}\\ket{1}(${rwt})\\).`,
+     `After \\(I\\otimes W\\): \\(\\ket{1}(${ut}) = \\ket{1}${u}\\ket{${t}}\\).`
+    ][stage];
+   }else{
+    stateTex=[
+     `Input: \\(\\ket{+}\\ket{${t}} = \\tfrac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})\\ket{${t}}\\).`,
+     `After \\(I\\otimes W^\\dagger\\): \\(\\tfrac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})(${wt})\\).`,
+     `After \\(R_\\alpha\\otimes I\\): \\(\\tfrac{1}{\\sqrt{2}}(\\ket{0}+${eia}\\ket{1})(${wt})\\).`,
+     `After \\(\\text{controlled-}R_{\\beta-\\alpha}\\): \\(\\tfrac{1}{\\sqrt{2}}\\bigl(\\ket{0}(${wt})+${eia}\\ket{1}(${rwt})\\bigr)\\).`,
+     `After \\(I\\otimes W\\): \\(\\tfrac{1}{\\sqrt{2}}\\bigl(\\ket{0}\\ket{${t}}+\\ket{1}(${ut})\\bigr)\\).`
+    ][stage];
+   }
+   math(lab.querySelector('[data-state]'),stateTex);
+   math(lab.querySelector('[data-status]'),[
+    'Step or play to trace \\(I\\otimes W^\\dagger\\), \\(R_\\alpha\\otimes I\\), \\(\\text{controlled-}R_{\\beta-\\alpha}\\), and \\(I\\otimes W\\).',
+    `Stage 1: \\(W^\\dagger = ${cfg.wd}\\) maps the eigenstates of \\(${u}\\) into the computational basis.`,
+    `Stage 2: \\(R_\\alpha = ${cfg.ra}\\) supplies the \\(e^{i(${cfg.a})}\\) phase on the \\(\\ket{1}\\) control branch.`,
+    `Stage 3: \\(\\text{controlled-}R_{\\beta-\\alpha} = \\text{controlled-}${cfg.rb}\\) applies the relative phase \\(e^{i(${cfg.b}-(${cfg.a}))}\\) when control is \\(1\\).`,
+    `Stage 4: \\(W = ${cfg.w}\\) rotates back from the eigenbasis, completing \\(\\text{controlled-}${u}\\).`
+   ][stage]);
+   math(next,['1. Apply \\(I\\otimes W^\\dagger\\)','2. Apply \\(R_\\alpha\\otimes I\\)','3. Apply \\(\\text{controlled-}R_{\\beta-\\alpha}\\)','4. Apply \\(I\\otimes W\\)','Done'][stage]);
+   next.disabled=stage===4;
+   if(stage===4)pause();
+  }
+  next.onclick=()=>{pause();stage=Math.min(4,stage+1);draw()};
+  if(play)play.onclick=()=>{if(timer){pause();return}if(stage===4)stage=0;play.textContent='Pause';play.setAttribute('aria-pressed','true');draw();timer=setInterval(()=>{stage=Math.min(4,stage+1);draw()},still()?1800:950)};
+  uSel.onchange=cSel.onchange=tSel.onchange=reset.onclick=()=>{pause();stage=0;draw()};
+  lab.closest('.book-section')?.addEventListener('slideleave',pause);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  draw();
+ });
  document.querySelectorAll('[data-lab="ccu"]').forEach(lab=>{
   let stage=0,timer=null;
   const uSel=lab.querySelector('[data-u]'),abSel=lab.querySelector('[data-ab]'),next=lab.querySelector('[data-next]'),play=lab.querySelector('[data-play]'),reset=lab.querySelector('[data-reset]');
