@@ -1,0 +1,43 @@
+{
+  "id": "2611.37185",
+  "topic": "information",
+  "title": "Six-state QKD has bound secrecy beyond a 27.64 percent error rate",
+  "authors": "Shin Sun, Daniel Bhatti, David Elkouss",
+  "submitted": "2026-11-27",
+  "version": "v1",
+  "kind": "Theory (AI-assisted)",
+  "problem": "In the six-state QKD protocol, two-way classical postprocessing extracts key up to a quantum bit-error rate \\(q^*=(5-\\sqrt5)/10\\approx27.64\\%\\), while the shared state stays entangled up to \\(1/3\\). The bound-secrecy conjecture says that no classical postprocessing, however interactive, can extract key in between. Is it true?",
+  "result": "Yes, for the six-state source. For \\(q\\ge q^*\\) the paper gives one collective attack, consistent with the observed error rate, under which every classical protocol on any number of measured copies satisfies \\(\\epsilon_{\\rm sec}+4\\epsilon_{\\rm cor}\\ge\\tfrac12\\). The protocol may use unrestricted two-way public communication, nonlinear processing and private randomness. Correctness and secrecy errors therefore cannot both vanish, so the secret-key rate under classical postprocessing is zero. With known protocols that work below \\(q^*\\), this fixes the exact noise tolerance at \\(q^*\\).",
+  "significance": "The result settles a conjecture open since Bae and Acín's work in 2007 and turns the six-state protocol's classical threshold from an achievability record into an exact value. It also gives a clean instance of bound secrecy: for \\(q^*\\le q<1/3\\) the underlying state is entangled, yet its measured data contain no classically distillable key. The proof takes about one page and reduces to a contraction inequality for a single copy.",
+  "limitations": "The converse is for the standard six-state model, in which Alice and Bob measure each qubit before any processing. Quantum preprocessing, such as one round of entanglement distillation, is known to beat \\(q^*\\) and is outside the theorem. The bound is stated for conditional errors on acceptance, and the BB84 analogue is not addressed. The authors state that the main argument in the proof of Theorem 1 was obtained with the help of ChatGPT 6.1 (OpenAI), and that they checked and rewrote all arguments.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-01: the whole paper, including the proof of Theorem 1 and the AI statement. Editorial checks: building Eve's purification of the isotropic two-qubit source numerically confirms Eq. (6) and the orthogonality of the equal-bit and unequal-bit spans; the operators of Eq. (9) reproduce the auxiliary law W(j|z) to 1e-15; the quadratic form of Eq. (12) matches 2,000 random complex test functions; the contraction holds for q = q*, 0.3, 1/3 and 0.45 and fails at q = 0.2; and the identity 1 - s = q/(1-q) shows that the condition s <= 1 - s^2 is exactly q/(1-q) >= s^2, whose boundary is the root (5 - sqrt 5)/10 of 5q^2 - 5q + 1.",
+  "verified_on": "2026-12-01",
+  "methods_source_section": "Proof of Theorem 1, Eqs. (6)–(23)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "Six-state QKD measures the source \\(\\rho_q=(1-2q)\\ket{\\Phi^+}\\bra{\\Phi^+}+\\tfrac q2I_4\\) in a random basis, so Alice and Bob's raw bits disagree with probability \\(q\\). With one-way processing the key rate vanishes near \\(q\\approx14.6\\%\\). Two-way advantage distillation pushes the threshold to \\(q^*\\). Beyond \\(1/3\\) the state is separable and no key is possible at all. In between the state is entangled, and quantum processing before measurement still gives key. The question is whether classical processing of the measured bits can.",
+    "A converse needs only one attack, so the authors fix the one in which Eve holds a purification of \\(\\rho_q\\). After the measurement she holds pure states \\(\\ket{e_{xy}}\\). The pairs with equal bits span a space orthogonal to the pairs with unequal bits, and \\[s:=\\langle e_{00}\\vert e_{11}\\rangle=\\frac{1-2q}{1-q}.\\] At \\(q=q^*\\) this overlap is the inverse golden ratio \\((\\sqrt5-1)/2\\), the value at which \\(s=1-s^2\\).",
+    "The proof introduces a fictitious variable \\(J\\). With probability \\(1-2q\\) the bits are copies of a uniform \\(J\\in\\{0,1\\}\\), and otherwise \\(J=\\bot\\) and the bits are independent. This reproduces the raw statistics, and given \\(J\\) the two honest bits are independent. Independence given \\(J\\) survives any classical conversation, by the rectangle property of communication protocols, so the two final key bits are also independent given \\(J\\) and the transcript. Bob's expected sign, given \\(J\\) and the transcript, is then a function \\(g_T(J^n)\\) whose correlation with Alice's sign equals \\(\\mathbb E[\\kappa_A\\kappa_B]\\).",
+    "The step that needs \\(q\\ge q^*\\) is giving Eve access to that function. The reciprocal vectors \\(\\ket{v_b}\\) and the Hermitian operators \\(F_b=s\\ket{v_b}\\bra{v_b}\\) and \\(F_\\bot=I-F_0-F_1\\) reproduce the law of \\(J\\) on her states. The map that sends a function of \\(J\\) to a vector in her space is a contraction exactly when \\(s\\le1-s^2\\). Eve measures \\(H_g=\\sum g(j^n)\\bigotimes_iF_{j_i}\\), whose first two moments are controlled by those of \\(g_T(J^n)\\), and guesses the sign of the result. If the key bits agree with high probability, she guesses Alice's first bit with probability at least \\(1-4\\epsilon_{\\rm cor}\\), which a secret key cannot allow."
+  ],
+  "methods": [
+    {
+      "technique": "An auxiliary conditional-independence variable",
+      "explanation": "Bounding all interactive protocols directly is hopeless. The forced simplification is a hidden variable that makes the honest data conditionally independent. Classical communication cannot create correlation that the hidden variable does not already explain, so the key's correlation is captured by a function of that variable alone. This is the approach of Gohari, Günlü and Kramer, and of the recent proof that bipartite bound information exists.",
+      "math": [
+        "Given \\(Z=(X,Y)\\), the auxiliary law is \\[W(b\\mid(b,b))=s,\\qquad W(\\bot\\mid(b,b))=1-s,\\qquad W(\\bot\\mid(x,y))=1\\ (x\\ne y),\\] and \\(X\\perp\\!\\!\\!\\perp Y\\mid J\\). Editorial check: averaging \\(W\\) over the raw distribution \\(p_{00}=p_{11}=(1-q)/2\\), \\(p_{01}=p_{10}=q/2\\) returns \\(\\Pr[J=b]=(1-2q)/2\\), as the construction requires, since \\(\\tfrac{1-q}{2}\\cdot\\tfrac{1-2q}{1-q}=\\tfrac{1-2q}2\\)."
+      ],
+      "transfer": "Finding an auxiliary variable whose conditional law can be reconstructed from the eavesdropper's quantum states gives converses for other measured sources, for example BB84 with two-way postprocessing or device-dependent protocols with asymmetric noise."
+    },
+    {
+      "technique": "Transferring estimators to Eve by a contraction",
+      "explanation": "Eve cannot sample \\(J\\), but she can measure an observable whose first two moments on her state match or dominate those of any function of \\(J\\). Whether such observables exist is a single-copy question: is the map from \\(L^2(W(\\cdot\\mid z))\\) to Eve's Hilbert space a contraction? Tensor products of contractions are contractions, so the single-copy answer settles every block length.",
+      "math": [
+        "For an equal pair the paper's Eq. (12) reads \\[\\|\\mathcal C_{(b,b)}f\\|^2=s|f(b)|^2+(1-s)|f(\\bot)|^2-s\\Bigl(1-\\frac{s}{1-s^2}\\Bigr)|f(b)-f(\\bot)|^2,\\] which is at most \\(\\|f\\|^2_{(b,b)}\\) when \\(s\\le1-s^2\\). Editorial check: the identity holds for 2,000 random complex \\(f\\), the excess is at most \\(2\\times10^{-14}\\) at \\(q^*\\) and negative at \\(q=0.3\\), \\(1/3\\) and \\(0.45\\), and it reaches \\(18\\) at \\(q=0.2\\), where the attack fails. Since \\(1-s=q/(1-q)\\), the condition \\(s\\le1-s^2\\) is the same as \\[\\frac{q}{1-q}\\ge s^2\\iff5q^2-5q+1\\le0.\\] This is the point at which Bob's per-bit error ratio stops falling faster than the squared overlap of Eve's states, the known limit of repetition-code advantage distillation."
+      ],
+      "transfer": "Contraction conditions on a single copy are a compact way to prove multi-copy converses. The same moment-transfer step should apply to bound-information questions for other tripartite sources, and to private-capacity bounds via observable reconstruction."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-01"
+}

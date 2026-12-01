@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-11-30",
+  "reviewed_on": "2026-12-01",
   "problems": [
     {
       "id": "yang-mills",
@@ -125,7 +125,7 @@
       "question": "Is there an entangled state with a negative partial transpose from which no entanglement can be distilled?",
       "claimant": "Islam Faisal, with AI assistance",
       "status": "Proof claimed",
-      "scope": "An explicit Werner state on two 8-level systems is claimed undistillable for every number of copies, via a certificate matrix that can be checked exactly. Single-author preprint; no independent review yet.",
+      "scope": "An explicit Werner state on two 8-level systems is claimed undistillable for every number of copies, via a certificate matrix that can be checked exactly. Single-author preprint. A second group (arXiv:2611.37775, 27 Nov) has verified the certificate in exact arithmetic and proved the stronger zero-key statement; that work is also unrefereed.",
       "source": "https://arxiv.org/abs/2611.34921",
       "announced": "2026-11-25",
       "article": "npt-bound-entanglement",

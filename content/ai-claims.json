@@ -1,6 +1,55 @@
 {
-  "reviewed_on": "2026-11-30",
+  "reviewed_on": "2026-12-01",
   "claims": [
+    {
+      "id": "anthropic-lattice-quantum-module-lwe",
+      "date": "2026-11-30",
+      "field": "Cryptography",
+      "problem": "Quantum algorithms for structured (module) lattice problems, including search Module-LWE",
+      "known_since": "Whether quantum computers can solve lattice problems faster than classical ones has been studied since Regev (2004); structured Ring- and Module-LWE underlie the NIST standards ML-KEM and ML-DSA, and no quantum speedup for them was known beyond special ideal-lattice cases.",
+      "claimant": "Anthropic",
+      "ai": "An internal research Claude model, which according to the repository discovered the results; AI models also wrote the Lean 4 formalization",
+      "claim": "Algorithms and reductions claimed: quasi-polynomial-time quantum algorithms for module lattices of polylogarithmic rank over power-of-two cyclotomic rings, including random search Module-LWE with short secret and error, plus three papers of new reductions between lattice problems",
+      "verification": "formal",
+      "summary": "Anthropic posted four papers and a Lean 4 formalization in its formal-math repository. The main paper claims quantum algorithms, quasi-polynomial in the rank over \\(\\mathbb Z\\), that approximate SVP, SIVP and CVP within \\(O(kn)\\) on module lattices of rank \\(k\\le\\log^{O(1)}n\\) over \\(\\mathbb Z[x]/(x^n+1)\\) and solve random search Module-LWE for suitable polynomial moduli. The repository states that 132 main statements are checked by Comparator against Lean's kernel and the independent nanoda kernel; we did not build it, and whether the Lean statements match the papers has not been independently reviewed. The Cryptography Incident Review Group, which received the results on 16 November, calls the attack galactic, costing far more than \\(2^{1000}\\) quantum operations against ML-KEM-512 and ML-DSA-44, and recommends continuing the transition to post-quantum cryptography.",
+      "sources": [
+        {
+          "label": "Anthropic formal-math: lattices (papers and Lean formalization)",
+          "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
+        },
+        {
+          "label": "Paper 1: Galactic quasi-polynomial quantum algorithms for integral and module lattices (PDF)",
+          "url": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf"
+        },
+        {
+          "label": "Cryptography Incident Review Group: Initial assessment (30 Nov 2026)",
+          "url": "https://cirg.org/statements/1/"
+        },
+        {
+          "label": "Unite.AI report",
+          "url": "https://www.unite.ai/anthropics-claude-discovers-lattice-algorithms-with-practical-limits/"
+        }
+      ]
+    },
+    {
+      "id": "six-state-bound-secrecy-sun-bhatti-elkouss",
+      "date": "2026-11-27",
+      "field": "Quantum cryptography",
+      "problem": "Bound secrecy in six-state quantum key distribution",
+      "known_since": "The bound-secrecy conjecture for the six-state protocol: classical two-way postprocessing extracts key up to a bit-error rate of (5-sqrt5)/10 (Chau 2002), and Bae and Acín (2007) and Khatri and Lütkenhaus (2017) gave evidence that no classical postprocessing can go further, although the state stays entangled up to 1/3.",
+      "claimant": "Shin Sun, Daniel Bhatti and David Elkouss",
+      "ai": "ChatGPT 6.1 (OpenAI): the authors state that the main argument in the proof of Theorem 1 was obtained with its help, and that they checked and rewrote all arguments",
+      "claim": "Proof claimed: no classical postprocessing yields key at or above the bit-error rate (5-sqrt5)/10, so this is the exact classical threshold",
+      "verification": "unverified",
+      "summary": "The preprint gives one collective attack on the six-state source under which every classical protocol, with unrestricted two-way communication, satisfies \\(\\epsilon_{\\rm sec}+4\\epsilon_{\\rm cor}\\ge1/2\\) whenever the bit-error rate is at least \\(q^*=(5-\\sqrt5)/10\\approx27.64\\%\\). With known protocols below \\(q^*\\), this would fix the exact noise tolerance and show bound secrecy for \\(q^*\\le q<1/3\\). The authors credit ChatGPT 6.1 with the main argument; our numerical check of the attack's operators and its contraction inequality agrees with the paper, but no independent review has been reported.",
+      "sources": [
+        {
+          "label": "arXiv:2611.37185",
+          "url": "https://arxiv.org/abs/2611.37185"
+        }
+      ],
+      "paper": "2611.37185"
+    },
     {
       "id": "left-to-solve-agent-board",
       "date": "2026-11-26",
@@ -79,11 +128,15 @@
       "ai": "Generative AI from OpenAI and Anthropic, with an agent memory system, credited with helping find the state",
       "claim": "Proof claimed: an explicit NPT bound entangled Werner state",
       "verification": "unverified",
-      "summary": "A single-author preprint shows that the Werner state \\((23I-3\\,\\mathrm{SWAP})/1448\\) on \\(\\mathbb C^8\\otimes\\mathbb C^8\\) has a negative partial transpose yet stays undistillable for every number of copies: no separable operation yields a Bell fidelity above \\((1+\\sqrt2)/4\\). The proof rests on an explicit 4096-dimensional certificate matrix. Our numerical check of its four conditions passed, but no independent review has been reported. If correct, distillable entanglement is neither additive nor convex.",
+      "summary": "A single-author preprint shows that the Werner state \\((23I-3\\,\\mathrm{SWAP})/1448\\) on \\(\\mathbb C^8\\otimes\\mathbb C^8\\) has a negative partial transpose yet stays undistillable for every number of copies: no separable operation yields a Bell fidelity above \\((1+\\sqrt2)/4\\). The proof rests on an explicit 4096-dimensional certificate matrix. Our numerical check of its four conditions passed. On 27 November Blakaj, Horodecki, Poszwa, Theurer and Winczewski verified the certificate in exact integer arithmetic and proved that the state also has zero distillable key, which implies the claim; that work is also an unrefereed preprint. If correct, distillable entanglement is neither additive nor convex.",
       "sources": [
         {
           "label": "arXiv:2611.34921",
           "url": "https://arxiv.org/abs/2611.34921"
+        },
+        {
+          "label": "arXiv:2611.37775 (Blakaj et al., exact check and zero key)",
+          "url": "https://arxiv.org/abs/2611.37775"
         }
       ],
       "paper": "2611.34921",

@@ -411,6 +411,118 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   draw();
  });
+ document.querySelectorAll('[data-lab="refl-3d"]').forEach(lab=>{
+  const svg=lab.querySelector('svg'),scene=lab.querySelector('[data-scene]');
+  const modeSel=lab.querySelector('[data-mode]'),yawInp=lab.querySelector('[data-yaw]'),pitchInp=lab.querySelector('[data-pitch]');
+  const reflBtn=lab.querySelector('[data-reflect]'),resetBtn=lab.querySelector('[data-reset]');
+  const pos=name=>lab.querySelector(`[data-pos="${name}"]`);
+  const cx=310,cy=172,sc=105;
+  let yaw=32,pitch=24,reflT=0,reflected=false,stopAnim=null,dragging=false,lx=0,ly=0;
+  function proj(x,y,z){
+   const cyw=Math.cos(yaw*DEG),syw=Math.sin(yaw*DEG),cpt=Math.cos(pitch*DEG),spt=Math.sin(pitch*DEG);
+   const x1=x*cyw-y*syw,y1=x*syw+y*cyw;
+   const y2=y1*cpt-z*spt,z2=y1*spt+z*cpt;
+   const k=4.5/(4.5-y2*0.35);
+   return [cx+x1*sc*k,cy-z2*sc*k];
+  }
+  function seg(p1,p2,attrs={}){
+   const [x1,y1]=proj(...p1),[x2,y2]=proj(...p2);
+   return node(scene,'line',{x1,y1,x2,y2,...attrs});
+  }
+  function poly(pts,attrs={}){
+   const d=pts.map(p=>proj(...p).join(',')).join(' ');
+   return node(scene,'polygon',{points:d,...attrs});
+  }
+  function tip(p,color){
+   const [x,y]=proj(...p);
+   node(scene,'circle',{cx:x,cy:y,r:4.5,fill:color});
+  }
+  function place(name,p,dx=8,dy=-6,show=true){
+   const g=pos(name);
+   if(!g)return;
+   g.style.display=show?'':'none';
+   if(!show)return;
+   const [x,y]=proj(...p);
+   g.setAttribute('transform',`translate(${x+dx} ${y+dy})`);
+  }
+  function updateState(){
+   const isPlane=modeSel.value==='plane';
+   math(lab.querySelector('[data-state]'),isPlane?'2D mirror plane \\(W_+\\): \\(U = P_+ - P_-\\) keeps \\(P_+\\ket{\\psi}\\) inside \\(W_+\\) and flips \\(P_-\\ket{\\psi}\\).':'1D mirror ray \\(\\ket{u_+}\\): \\(U = 2\\ketbra{u_+}{u_+}-I\\) fixes only the ray \\(\\ket{u_+}\\) and negates everything perpendicular.');
+  }
+  function draw(){
+   scene.replaceChildren();
+   const isPlane=modeSel.value==='plane';
+   svg.dataset.yaw=String(Math.round(yaw));
+   svg.dataset.pitch=String(Math.round(pitch));
+   // Mirror subspace W+ (plane z=0 when d=2, or ray along (0.85,0.35,0) when d=1)
+   if(isPlane){
+    poly([[-1.1,-1.1,0],[1.1,-1.1,0],[1.1,1.1,0],[-1.1,1.1,0]],{fill:'#e7f2f8','fill-opacity':'0.68',stroke:'#377e80','stroke-width':'1.5'});
+    seg([-1.1,0,0],[1.1,0,0],{stroke:'#9bb2ab','stroke-dasharray':'3 3','stroke-width':'1'});
+    seg([0,-1.1,0],[0,1.1,0],{stroke:'#9bb2ab','stroke-dasharray':'3 3','stroke-width':'1'});
+   }else{
+    seg([-1.15,-0.47,0],[1.15,0.47,0],{stroke:'#377e80','stroke-width':'2.8'});
+   }
+   seg([0,0,-1.1],[0,0,1.15],{stroke:'#8daba1','stroke-dasharray':'3 3','stroke-width':'1.3'});
+   // State vector |psi> = (0.68, 0.28, 0.78) and its mirror projection P+|psi> = (0.68, 0.28, 0)
+   const px=0.68,py=0.28,pz=0.78;
+   const pPlus=[px,py,0],pMinus=[0,0,pz],mpMinus=[0,0,-pz],curMinus=[0,0,pz*(1-2*reflT)],psi=[px,py,pz],uPsi=[px,py,-pz],cur=[px,py,pz*(1-2*reflT)],sumV=[2*px,2*py,0];
+   // Invariant plane W = span{|psi>, U|psi>}
+   poly([[0,0,-1.0],[1.22,0.50,-1.0],[1.22,0.50,1.0],[0,0,1.0]],{fill:'#246593','fill-opacity':'0.10',stroke:'#246593','stroke-opacity':'0.35','stroke-dasharray':'4 3','stroke-width':'1.2'});
+   // Orthogonal projection boxes for P+|psi> + P-|psi> and P+|psi> - P-|psi>
+   seg(pMinus,psi,{stroke:'#b27142','stroke-dasharray':'3 3','stroke-opacity':'0.6','stroke-width':'1.2'});
+   seg(curMinus,cur,{stroke:'#b27142','stroke-dasharray':'3 3','stroke-opacity':'0.6','stroke-width':'1.2'});
+   // Parallelogram for (I+U)|psi>
+   seg(psi,sumV,{stroke:'#9ab0b8','stroke-dasharray':'4 3','stroke-width':'1.3'});
+   seg(uPsi,sumV,{stroke:'#9ab0b8','stroke-dasharray':'4 3','stroke-width':'1.3'});
+   seg(psi,uPsi,{stroke:'#b27142','stroke-dasharray':'3 3','stroke-width':'1.4'});
+   // Vectors
+   seg([0,0,0],sumV,{stroke:'#174f59','stroke-width':'2.2','stroke-dasharray':'5 3'});
+   seg([0,0,0],pPlus,{stroke:'#377e80','stroke-width':'2.8'});
+   seg([0,0,0],pMinus,{stroke:'#b27142','stroke-dasharray':'4 3','stroke-width':'1.8'});
+   tip(pMinus,'#b27142');
+   seg([0,0,0],curMinus,{stroke:'#b27142','stroke-width':'2.6'});
+   tip(curMinus,'#b27142');
+   seg([0,0,0],psi,{stroke:'#7c919b','stroke-dasharray':'4 3','stroke-width':'2'});
+   tip(psi,'#7c919b');
+   seg([0,0,0],cur,{stroke:'#246593','stroke-width':'3'});
+   tip(cur,'#246593');
+   place('wplus',isPlane?[0.95,-0.95,0]:[1.05,0.43,0],6,4,true);
+   place('wplane',[1.05,0.43,0.92],6,-4,true);
+   place('psi',psi,8,-6,true);
+   place('upsi',cur,8,14,reflT>0.15);
+   place('pplus',pPlus,-12,18,true);
+   place('pminus',pMinus,-8,4,true);
+   place('mpminus',mpMinus,-8,6,reflT>0.5);
+   place('sum',sumV,8,4,true);
+  }
+  const startDrag=(x,y)=>{dragging=true;lx=x;ly=y;svg.style.cursor='grabbing'};
+  const moveDrag=(x,y)=>{if(!dragging)return;yaw=Math.max(-180,Math.min(180,yaw+(x-lx)*0.65));pitch=Math.max(-80,Math.min(80,pitch+(y-ly)*0.55));lx=x;ly=y;yawInp.value=Math.round(yaw);pitchInp.value=Math.round(pitch);draw()};
+  const endDrag=()=>{if(!dragging)return;dragging=false;svg.style.cursor='grab'};
+  svg.addEventListener('pointerdown',e=>{e.preventDefault();startDrag(e.clientX,e.clientY)});
+  svg.addEventListener('mousedown',e=>{if(!dragging){e.preventDefault();startDrag(e.clientX,e.clientY)}});
+  svg.addEventListener('touchstart',e=>{if(e.touches[0]){e.preventDefault();startDrag(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+  document.addEventListener('pointermove',e=>moveDrag(e.clientX,e.clientY));
+  document.addEventListener('mousemove',e=>moveDrag(e.clientX,e.clientY));
+  document.addEventListener('touchmove',e=>{if(dragging&&e.touches[0]){e.preventDefault();moveDrag(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+  document.addEventListener('pointerup',endDrag);
+  document.addEventListener('pointercancel',endDrag);
+  document.addEventListener('mouseup',endDrag);
+  document.addEventListener('touchend',endDrag);
+  yawInp.oninput=()=>{yaw=Number(yawInp.value);draw()};
+  pitchInp.oninput=()=>{pitch=Number(pitchInp.value);draw()};
+  modeSel.onchange=()=>{updateState();draw()};
+  reflBtn.onclick=()=>{
+   if(stopAnim){stopAnim();stopAnim=null}
+   const from=reflT,to=reflected?0:1;
+   reflected=!reflected;
+   math(reflBtn,reflected?'Reflect back (\\(\\ket{\\psi}\\))':'Reflect (\\(U\\ket{\\psi}\\))');
+   stopAnim=tween(600,u=>{reflT=from+(to-from)*u;draw()},()=>{reflT=to;stopAnim=null;draw()});
+  };
+  resetBtn.onclick=()=>{if(stopAnim){stopAnim();stopAnim=null}yaw=32;pitch=24;yawInp.value=32;pitchInp.value=24;reflT=0;reflected=false;math(reflBtn,'Reflect (\\(U\\ket{\\psi}\\))');updateState();draw()};
+  typesetSvg(svg);
+  updateState();
+  draw();
+ });
  document.querySelectorAll('[data-lab="ccu"]').forEach(lab=>{
   let stage=0,timer=null;
   const uSel=lab.querySelector('[data-u]'),abSel=lab.querySelector('[data-ab]'),next=lab.querySelector('[data-next]'),play=lab.querySelector('[data-play]'),reset=lab.querySelector('[data-reset]');

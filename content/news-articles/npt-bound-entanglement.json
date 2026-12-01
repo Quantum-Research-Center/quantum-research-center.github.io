@@ -1,7 +1,7 @@
 {
   "slug": "npt-bound-entanglement",
   "title": "A paper claims the first bound entangled state with a negative partial transpose",
-  "summary": "Since 1998 it has been open whether an entangled state that fails the partial-transpose test can still be impossible to distill. A new preprint, written with AI help, gives an explicit eight-level Werner state and a single certificate matrix that rules out distillation for every number of copies. We rebuilt the certificate and its conditions hold. Independent review is still pending.",
+  "summary": "Since 1998 it has been open whether an entangled state that fails the partial-transpose test can still be impossible to distill. A new preprint, written with AI help, gives an explicit eight-level Werner state and a single certificate matrix that rules out distillation for every number of copies. We rebuilt the certificate and its conditions hold. A second group has since verified the certificate in exact arithmetic and proved that the state also has zero distillable secret key; formal peer review is still pending.",
   "banner": {
     "file": "banner.svg",
     "alt": "Illustration: seven pairs of linked circles feeding into a grey box filled with a grid of dots, with only an empty, faint pair of circles on the far side."
@@ -11,7 +11,7 @@
     "A preprint by Islam Faisal, posted 25 November 2026, claims that the Werner state \\((23I-3\\,\\mathrm{SWAP})/1448\\) on two eight-level systems has a negative partial transpose and still cannot be distilled from any number of copies.",
     "The proof turns an infinite family of checks into four conditions on one explicit 4096-dimensional matrix. We rebuilt the matrix, and the conditions hold numerically.",
     "If correct, it answers a question open since 1998 and shows that distillable entanglement is neither additive nor convex.",
-    "The paper credits AI from OpenAI and Anthropic with helping find the state. It has not been independently reviewed, and the author promises verification code in a revised version."
+    "The paper credits AI from OpenAI and Anthropic with helping find the state. It has not been independently reviewed, and the author promises verification code in a revised version. On 27 November a second group verified the certificate in exact integer arithmetic (arXiv:2611.37775)."
   ],
   "author": "Quantum Research Center",
   "published": "2026-11-26",
@@ -158,7 +158,8 @@
       "heading": "What would follow, and what is still open",
       "paragraphs": [
         "If the proof holds, distillable entanglement is neither additive nor convex. Every NPT state becomes distillable when combined with a suitable PPT bound entangled state, as Vollbrecht and Wolf showed, so two undistillable states together can be distilled. Shor, Smolin and Terhal had shown in 2001 that this, and a failure of convexity, would follow from NPT bound entanglement. Operationally, a noisy channel that distributes this state cannot by itself establish usable entanglement, even though the entanglement it carries is visible to the simplest test. The ability to purify entanglement is a resource in its own right, and the partial transpose does not capture it.",
-        "The result is a single example in dimension 8. It does not say where the boundary of distillability lies inside the Werner family, or whether the region \\(1/d<\\alpha\\le1/2\\) is bound entangled throughout. It also does not settle a related question of Müller-Hermes, Reeb and Wolf about tensor-stable positive maps. The paper is a single-author preprint, version 1, written with substantial AI assistance, and the decisive computation still needs to be released and rechecked in exact arithmetic. Because the certificate is explicit, that check is straightforward, and the claim will be settled faster than most."
+        "The result is a single example in dimension 8. It does not say where the boundary of distillability lies inside the Werner family, or whether the region \\(1/d<\\alpha\\le1/2\\) is bound entangled throughout. It also does not settle a related question of Müller-Hermes, Reeb and Wolf about tensor-stable positive maps. The paper is a single-author preprint, version 1, written with substantial AI assistance, and the decisive computation still needs to be released and rechecked in exact arithmetic. Because the certificate is explicit, that check is straightforward, and the claim will be settled faster than most.",
+        "Update, 1 December. A second group has now checked the certificate exactly. On 27 November Vjosa Blakaj, Karol Horodecki, Szymon Poszwa, Thomas Theurer and Marek Winczewski posted a preprint that verifies the four conditions in exact integer arithmetic, with the ranks \\(4096\\), \\(4032\\) and \\(4096\\) that our own rebuild also gives, and proves a stronger statement: the same state has zero distillable secret key. Any protocol that distilled Bell pairs would also distill key, so their result independently implies that the state is undistillable. They rebuild the coherence bound behind Faisal's proof for a whole family of certified states that is closed under tensor products and separable processing, which shows that negative partial transpose guarantees neither distillable entanglement nor distillable secrecy. Their paper is also an unrefereed preprint, its authors acknowledge AI help with checking the arguments, and their verification program is available on request rather than public."
       ],
       "asks": [
         "Will the exact verification code confirm the four conditions in integer arithmetic?",
@@ -169,7 +170,8 @@
       "source_refs": [
         1,
         11,
-        12
+        12,
+        13
       ]
     }
   ],
@@ -221,15 +223,21 @@
     {
       "title": "Shor, Smolin and Terhal: Nonadditivity of bipartite distillable entanglement follows from conjecture on bound entangled Werner states (2001)",
       "url": "https://doi.org/10.1103/PhysRevLett.86.2681"
+    },
+    {
+      "title": "Blakaj, Horodecki, Poszwa, Theurer and Winczewski: NPT states with zero distillable secret key (arXiv:2611.37775)",
+      "url": "https://arxiv.org/abs/2611.37775"
     }
   ],
   "related_papers": [
     "2611.34921",
-    "2611.33317"
+    "2611.33317",
+    "2611.37775"
   ],
   "related_articles": [
     "mutually-unbiased-bases-dimension-six",
     "haldane-gap-proof",
     "unitary-synthesis-boolean-oracle"
-  ]
+  ],
+  "updated": "2026-12-01"
 }
