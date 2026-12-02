@@ -390,9 +390,14 @@
     "challenge": "\\(XZ\\) and \\(ZX\\) differ only by a global sign. Are controlled-\\((XZ)\\) and controlled-\\((ZX)\\) the same gate? If not, which one-qubit gate turns one into the other?"
   },
   "topic-8-1-2": {
-    "foundation": "For two qubits, write \\(R_0=2\\ketbra{00}{00}-I\\) as a diagonal matrix. Show that \\(X\\otimes X\\), then CZ, then \\(X\\otimes X\\) gives \\(-R_0\\).",
-    "application": "Apply the two-qubit reflection \\(D=2\\ketbra ss-I\\) to \\(\\ket{00}\\). What are the four amplitudes?",
-    "challenge": "Let \\(A\\) be a circuit with \\(A\\ket{0^n}=\\ket\\psi\\). Show that \\(AR_0A^\\dagger\\) keeps \\(\\ket\\psi\\) and negates every state orthogonal to \\(\\ket\\psi\\)."
+    "foundation": "Show that if \\(U^2 = I\\) and \\(U\\) is unitary, then \\(U = U^\\dagger\\) and every eigenvalue of \\(U\\) is \\(+1\\) or \\(-1\\).",
+    "application": "Let \\(U = \\ketbra{+}{+} - \\ketbra{-}{-}\\). Compute \\(P_+\\ket{0}\\) and \\(P_-\\ket{0}\\), where \\(P_\\pm = \\tfrac{I\\pm U}{2}\\).",
+    "challenge": "If \\(\\ket{\\psi}\\) is not parallel to \\(U\\ket{\\psi}\\) (with \\(U^2=I\\)), show that \\(W = \\operatorname{span}\\{\\ket{\\psi}, U\\ket{\\psi}\\}\\) is invariant under \\(U\\) and that \\((I+U)\\ket{\\psi}\\) is a \\(+1\\) eigenvector of \\(U\\)."
+  },
+  "topic-8-1-3": {
+    "foundation": "Verify on all eight three-qubit basis states that \\(X^{\\otimes 3}(C^2Z)X^{\\otimes 3}\\) negates \\(\\ket{000}\\) and leaves the other seven states unchanged, and compute the four amplitudes of \\(D\\ket{00}\\) where \\(D = 2\\ketbra{s}{s}-I\\).",
+    "application": "Give the explicit circuit for the reflection \\(I - 2\\ketbra{\\Phi^+}{\\Phi^+}\\) about the Bell state \\(\\ket{\\Phi^+} = (\\ket{00}+\\ket{11})/\\sqrt{2}\\) using Hadamard, CNOT, \\(X\\), and CZ gates.",
+    "challenge": "Let \\(A\\) be a circuit with \\(A\\ket{0^n}=\\ket\\psi\\). Show that \\(AR_0A^\\dagger\\) keeps \\(\\ket\\psi\\) and negates every state orthogonal to \\(\\ket\\psi\\), and explain what single-qubit gate fixes controlled-\\((-R_\\psi)\\) relative to controlled-\\(R_\\psi\\)."
   },
   "topic-8-2-1": {
     "foundation": "Check \\(a\\oplus b=a+b-2ab\\) for all four pairs of bits.",

@@ -1,0 +1,106 @@
+{
+  "slug": "riverlane-140-million-series-d",
+  "title": "Riverlane raises $140 million for quantum error correction",
+  "summary": "The Cambridge, UK, error-correction company Riverlane has raised a US$140 million Series D led by Planet First Partners, with NVIDIA and AMD Ventures among new investors, at a valuation it puts above US$1.2 billion. The money backs the classical decoding layer that every fault-tolerant machine will need; the performance figures quoted with it are the company's own.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a grid of qubits beside rows of small squares standing for syndrome bits, which flow into a decoder chip that sends a correction line back to the grid."
+  },
+  "key_points": [
+    "Riverlane announced a US$140 million Series D on 30 November 2026, led by Planet First Partners, with NVIDIA, AMD Ventures and Rigetti among new investors.",
+    "The company says the round values it above US$1.2 billion and that it has raised more than US$250 million since 2016; the exact valuation and revenue were not disclosed.",
+    "Riverlane builds real-time decoders, the classical hardware that turns error-correction measurements into corrections fast enough to keep a quantum computer running.",
+    "Its figures, decoding under 1 microsecond per round and up to 10,000 times more error-free operations, are its own and are not independently verified in the announcement."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-02",
+  "status": "published",
+  "topic": "companies",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "On 30 November 2026 Riverlane, a Cambridge, UK, company that builds quantum error correction systems, announced a US$140 million Series D. Planet First Partners led the round. New investors include NVIDIA, AMD Ventures, the quantum hardware company Rigetti Computing, Fidelity International, Ten Eleven Ventures, the railways pension manager Railpen, Liberty Global and Future Planet Capital; the existing investors Cambridge Innovation Capital, ETF Partners and Paeonia also took part.",
+        "Riverlane says the round values it at more than US$1.2 billion and brings its total private funding since its founding in 2016 to more than US$250 million. The announcement does not give the exact valuation, the split between investors, or the company's revenue. The UK business secretary, Jonathan Reynolds, welcomed the investment in a statement included in the release."
+      ],
+      "stats": [
+        {
+          "value": "$140M",
+          "label": "Series D, announced 30 November 2026"
+        },
+        {
+          "value": ">$1.2B",
+          "label": "valuation, as stated by Riverlane"
+        },
+        {
+          "value": ">$250M",
+          "label": "private funding raised since 2016"
+        }
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "Why error correction needs its own hardware",
+      "paragraphs": [
+        "Physical qubits fail far too often for long computations, so fault-tolerant designs spread each logical qubit over many physical ones and measure parity checks, the syndrome, over and over. A classical decoder must turn each round of syndrome bits into a guess about which errors occurred. Two speeds matter. Throughput: if the decoder handles a round more slowly than the hardware produces them, unprocessed data piles up and the computation stalls, the backlog problem. Latency: some operations, notably the non-Clifford gates that make a quantum computer universal, must wait for the decoder's answer before the next step.",
+        "For superconducting qubits a round takes about a microsecond, which is why decoding is moving from software on ordinary servers to dedicated chips and accelerators placed close to the machine. Riverlane sells that layer for every major qubit type. Its Deltaflow system combines decoding chips, decoders and a compiler, and Deltakit is a software platform for developing and testing error correction."
+      ],
+      "source_refs": [
+        1,
+        4
+      ]
+    },
+    {
+      "heading": "What Riverlane claims, and what is its own number",
+      "paragraphs": [
+        "The release gives three performance figures: decoding in under 1 microsecond per round, under 20 microseconds of end-to-end latency per error-correction cycle, and “up to 10,000 times more error-free quantum operations” from the same physical qubits. It also says the technology can bring hardware makers' roadmaps forward by three to five years, and that work with NVIDIA cut a key error-correction task from minutes to seconds. These are Riverlane's own figures; the announcement does not say on which hardware or code the 10,000-fold figure was measured, and none of them is independently verified there.",
+        "Riverlane lists IQM, Diraq, Infleqtion, Alice & Bob, Oxford Quantum Circuits, Pasqal, Quantinuum and Rigetti among its hardware partners, and HPE, AMD, Oak Ridge and Lawrence Berkeley national laboratories and the UK's National Quantum Computing Centre among its computing partners. The money is to go into Deltaflow and Deltakit, expansion in the United States and Asia-Pacific, and hiring."
+      ],
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "This is funding, not a technical result. What it shows is where investors expect value to sit as machines approach fault tolerance: in the classical layer that every qubit technology will need, rather than in a bet on one kind of qubit. The investor list makes the same point, with two chip makers and Rigetti, a quantum hardware maker that is also one of Riverlane's partners, alongside pension and fund money.",
+        "It follows Q-CTRL's US$290 million Series C on 12 November, another round for a hardware-agnostic software company valued above US$1 billion, and arrived the same week as Quandela's €130 million raise for photonic hardware on 2 December. Whether the error-correction layer stays independent, or is absorbed by hardware makers and by GPU vendors who are building decoding into their own platforms, is the question the valuation is betting on."
+      ],
+      "source_refs": [
+        5
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Planet First Partners: Riverlane raises $140 million Series D round to deepen its global lead in quantum error correction (QEC) technology, 30 November 2026 (Riverlane announcement)",
+      "url": "https://www.planetfirst.partners/news/riverlane-raises-140-million-series-d-round-to-deepen-its-global-lead-in-quantum-error-correction-qec-technology"
+    },
+    {
+      "title": "Railpen: Railpen invests in quantum computing leader Riverlane as part of $140 million Series D round, 30 November 2026",
+      "url": "https://www.railpen.com/news-media/2026/railpen-invests-in-quantum-computing-leader-riverlane-as-part-of-140-million-series-d-round/"
+    },
+    {
+      "title": "Quantum Computing Report: Riverlane raises $140 million Series D at over $1.2 billion valuation to scale real-time quantum error correction, 30 November 2026",
+      "url": "https://quantumcomputingreport.com/riverlane-raises-140-million-series-d-at-over-1-2-billion-valuation-to-scale-real-time-quantum-error-correction/"
+    },
+    {
+      "title": "Barbara M. Terhal: Quantum error correction for quantum memories (Reviews of Modern Physics, 2015)",
+      "url": "https://arxiv.org/abs/1302.3428"
+    },
+    {
+      "title": "Quantum Computing Report: Quandela raises €130 million ($141.1 million USD) to scale modular spin-photon architecture, 2 December 2026",
+      "url": "https://quantumcomputingreport.com/quandela-raises-e130-million-141-1-million-usd-to-scale-modular-spin-photon-architecture-toward-fault-tolerant-quantum-computing/"
+    }
+  ],
+  "related_articles": [
+    "q-ctrl-290-million-series-c",
+    "ibm-ornl-amd-error-correction-platform"
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-01",
+ "checked_on": "2026-12-02",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -1001,6 +1001,7 @@
    "https://openai.com/index/openai-appoints-denise-dresser",
    "https://openai.com/index/openai-appoints-retired-us-army-general",
    "https://openai.com/index/openai-available-at-fedramp-moderate",
+   "https://openai.com/index/openai-aws-reinvent-2026",
    "https://openai.com/index/openai-baselines-acktr-a2c",
    "https://openai.com/index/openai-baselines-dqn",
    "https://openai.com/index/openai-baselines-ppo",
@@ -2213,6 +2214,7 @@
    "https://github.com/openai/imagegencam",
    "https://github.com/openai/math",
    "https://github.com/openai/mcp-extensions",
+   "https://github.com/openai/mcpfs",
    "https://github.com/openai/openai-cli",
    "https://github.com/openai/openai-codemod",
    "https://github.com/openai/openai-developers-for-claude",
@@ -2246,6 +2248,7 @@
    "https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/",
    "https://deepmind.google/blog/announcing-our-partnership-with-the-republic-of-korea/",
    "https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/",
+   "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
    "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
    "https://deepmind.google/blog/d4rt-teaching-ai-to-see-the-world-in-four-dimensions/",
    "https://deepmind.google/blog/decoupled-diloco/",
@@ -2318,6 +2321,7 @@
    "https://deepmind.google/blog/protecting-people-from-harmful-manipulation/",
    "https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/",
    "https://deepmind.google/blog/say-hello-to-gemini-38-text-to-speech/",
+   "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
    "https://deepmind.google/blog/securing-the-future-of-ai-agents/",
    "https://deepmind.google/blog/simulate-real-world-places-with-project-genie-and-street-view/",
    "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",

@@ -69,7 +69,8 @@ class NewsPublishingTests(unittest.TestCase):
         self.assertNotIn('news/articles/private-draft/index.html', output)
         self.assertNotIn('UNPUBLISHED SENTINEL', '\n'.join(output.values()))
         feed = ET.fromstring(output['news/articles/feed.xml'])
-        self.assertEqual(len(feed.findall('channel/item')), len(self.articles))
+        # The article feed carries the 30 newest published articles (NEWS.md).
+        self.assertEqual(len(feed.findall('channel/item')), min(30, len(self.articles)))
 
     def test_rejects_invalid_publishing_metadata(self):
         for changes in ({'slug': '../escape'}, {'status': 'live'}, {'updated': '2020-01-01'},

@@ -846,7 +846,51 @@ def npt_bound():
     return svg(''.join(out))
 
 
+def module_lattice():
+    """A skewed lattice with one row of closely spaced points picked out, fed by stacked copies of a small lattice patch."""
+    out = []
+    g1, g2 = (34.0, 7.0), (22.0, 44.0)
+    for i in range(-30, 40):
+        for j in range(-10, 10):
+            x, y = 60 + i * g1[0] + j * g2[0], 190 + i * g1[1] - j * g2[1]
+            if 20 <= x <= 700 and 20 <= y <= 380:
+                on = j == 0
+                out.append(circle(x, y, 6 if on else 3.5, 'fig-fill-1' if on else 'fig-fill-muted'))
+    out.append(line(20, 190 - 40 * g1[1] / g1[0], 700, 190 + 640 * g1[1] / g1[0], 'fig-line-1'))
+    for k in range(6):
+        x0, y0 = 860 + k * 18, 70 + k * 40
+        out.append(rect(x0, y0, 220, 90, 'fig-wash-2', 8))
+        for i in range(7):
+            for j in range(3):
+                out.append(circle(x0 + 22 + i * 29 + j * 6, y0 + 22 + j * 23, 3, 'fig-fill-2'))
+    out.append(arrow(850, 210, 730, 210, 'fig-link'))
+    return svg(''.join(out))
+
+def qec_decoder():
+    """A grid of qubits streaming syndrome bits into a decoder chip, which sends corrections back."""
+    out = [grid(0, 0, W, H, 40)]
+    for i in range(7):
+        for j in range(5):
+            x, y = 90 + i * 60, 80 + j * 60
+            out.append(circle(x, y, 9, 'fig-node' if (i + j) % 2 == 0 else 'fig-hollow'))
+    for k in range(6):
+        y = 110 + k * 36
+        for b in range(9):
+            x = 520 + b * 26
+            out.append(rect(x, y - 7, 14, 14, 'fig-fill-1' if (b * 7 + k * 3) % 5 < 2 else 'fig-fill-muted-soft', 2))
+    out.append(rect(800, 120, 200, 160, 'fig-wash-1', 8))
+    out.append(rect(840, 160, 120, 80, 'fig-fill-2', 6))
+    for k in range(6):
+        out.append(line(800, 140 + k * 24, 780, 140 + k * 24, 'fig-link'))
+        out.append(line(1000, 140 + k * 24, 1020, 140 + k * 24, 'fig-link'))
+    out.append(path([(900, 280), (900, 360), (300, 360), (300, 345)], 'fig-line-2'))
+    out.append(arrow(300, 360, 300, 335, 'fig-line-2'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'riverlane-140-million-series-d': qec_decoder,
+    'anthropic-lattice-quantum-algorithms': module_lattice,
     'npt-bound-entanglement': npt_bound,
     'eu-quantum-act-proposal': eu_quantum_act,
     'quartic-query-separation': quartic_queries,

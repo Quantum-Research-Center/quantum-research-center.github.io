@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-01",
+  "reviewed_on": "2026-12-02",
   "claims": [
     {
       "id": "anthropic-lattice-quantum-module-lwe",
@@ -28,8 +28,32 @@
         {
           "label": "Unite.AI report",
           "url": "https://www.unite.ai/anthropics-claude-discovers-lattice-algorithms-with-practical-limits/"
+        },
+        {
+          "label": "CNBC report (1 December 2026)",
+          "url": "https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html"
         }
-      ]
+      ],
+      "article": "anthropic-lattice-quantum-algorithms"
+    },
+    {
+      "id": "negativity-monogamy-lyu",
+      "date": "2026-11-30",
+      "field": "Quantum information",
+      "problem": "He–Vidal monogamy conjecture for the squared negativity",
+      "known_since": "Conjectured by He and Vidal (2015) for pure states of three parties in any dimension; proved for three qubits by Ou and Fan (2007) and in a few small cases, while the squared concurrence is known not to be monogamous beyond qubits.",
+      "claimant": "Liuke Lyu (University of Toronto)",
+      "ai": "Gemini (Google) and Claude Opus 5.5 (Anthropic): the author states that the copositive reformulation was found by Gemini and the row-dominance lemma was found with Claude, and that the theorem and proof were developed in collaboration with both",
+      "claim": "Proof claimed: the squared negativity satisfies N_AB^2 + N_AC^2 <= N_A|BC^2 for every pure tripartite state of any finite dimensions",
+      "verification": "unverified",
+      "summary": "The two-page preprint fixes the optimal negativity witnesses, rewrites the inequality as copositivity of a matrix built from the Schmidt coefficients of \\(A\\), and shows every row of that matrix is dominated by its diagonal using only \\(P-P^2\\succeq0\\). Our line-by-line reading found no gap, and numerical tests on 3,200 random states and with local searches found no violation. No independent review has been reported.",
+      "sources": [
+        {
+          "label": "arXiv:2611.40361",
+          "url": "https://arxiv.org/abs/2611.40361"
+        }
+      ],
+      "paper": "2611.40361"
     },
     {
       "id": "six-state-bound-secrecy-sun-bhatti-elkouss",
@@ -79,6 +103,25 @@
           "url": "https://explainx.ai/blog/left-to-solve-ai-agents-open-math-lean-erdos-november-2026"
         }
       ]
+    },
+    {
+      "id": "kochen-specker-25-skyladder",
+      "date": "2026-11-26",
+      "field": "Quantum foundations",
+      "problem": "Minimum size of a Kochen–Specker set in three dimensions",
+      "known_since": "The smallest known Kochen–Specker set in R^3 has 31 vectors (Conway and Kochen); computer searches raised the lower bound to 18 (2011), 22 (2016) and 24 (2023–24).",
+      "claimant": "Zhengyu Li and Vijay Ganesh (Georgia Institute of Technology)",
+      "ai": "Claude Code (Claude Opus 5.5) as the coding agent, steered by a second Claude instance: the agent devised and implemented the search techniques, including the structure-first reformulation, and the certificate checkers; the authors set the problem and the protocol",
+      "claim": "Computer-assisted proof claimed: every Kochen–Specker set in R^3 has at least 25 vectors",
+      "verification": "partly-formal",
+      "summary": "An AI coding agent built a search that reproduces the published candidate counts for orders 17 to 23, runs \\(2.5\\times10^4\\) times faster at order 23, and closes order 24 on a laptop. The certificates for orders 1 to 24 are accepted by checkers whose soundness is proved in Lean 4, but the result is not a single kernel-checked proof term: it trusts compiled checker runs and the assembly of their logs. We did not rerun the certification.",
+      "sources": [
+        {
+          "label": "arXiv:2611.35799",
+          "url": "https://arxiv.org/abs/2611.35799"
+        }
+      ],
+      "paper": "2611.35799"
     },
     {
       "id": "zero-error-superactivation-dimension-three",

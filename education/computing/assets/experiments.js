@@ -565,11 +565,50 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   draw();
  });
+ function initMathQuiz(lab,makeProblem){
+  const promptEl=lab.querySelector('[data-prompt]'),optsEl=lab.querySelector('[data-options]'),statusEl=lab.querySelector('[data-status]'),rndBtn=lab.querySelector('[data-random]'),hintBtn=lab.querySelector('[data-hint]'),scoreEl=lab.querySelector('[data-score]');
+  const letters=['A','B','C','D'];
+  let solved=0,streak=0,cur=null;
+  function updateScore(){if(scoreEl)scoreEl.textContent=`Solved: ${solved} · Streak: ${streak}`}
+  function load(){
+   cur=makeProblem();
+   math(promptEl,cur.q);
+   optsEl.innerHTML='';
+   statusEl.className='quiz-feedback';
+   math(statusEl,'Select an answer or request a hint.');
+   if(hintBtn)hintBtn.disabled=!cur.hint;
+   cur.choices.forEach((ch,idx)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    const badge=document.createElement('span');badge.className='quiz-letter';badge.textContent=letters[idx];
+    const body=document.createElement('span');
+    math(body,ch);
+    b.append(badge,body);
+    b.onclick=()=>{
+     const ok=ch===cur.correct;
+     optsEl.querySelectorAll('button').forEach((x,j)=>{
+      x.disabled=true;
+      if(cur.choices[j]===cur.correct)x.classList.add('quiz-right');
+     });
+     if(!ok)b.classList.add('quiz-wrong');
+     if(ok){solved+=1;streak+=1}else{streak=0}
+     updateScore();
+     if(hintBtn)hintBtn.disabled=true;
+     statusEl.className='quiz-feedback '+(ok?'ok':'err');
+     math(statusEl,(ok?'<strong>Correct.</strong> ':'<strong>Not quite.</strong> ')+cur.explain);
+    };
+    optsEl.append(b);
+   });
+  }
+  if(hintBtn)hintBtn.onclick=()=>{if(cur?.hint)math(statusEl,'<strong>Hint:</strong> '+cur.hint)};
+  rndBtn.onclick=load;
+  updateScore();
+  load();
+ }
  document.querySelectorAll('[data-lab="ctrl-quiz"]').forEach(lab=>{
-  const promptEl=lab.querySelector('[data-prompt]'),optsEl=lab.querySelector('[data-options]'),statusEl=lab.querySelector('[data-status]'),rndBtn=lab.querySelector('[data-random]');
   const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
   const shuffle=arr=>{const c=[...arr];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
-  function makeProblem(){
+  initMathQuiz(lab,()=>{
    const kind=Math.floor(Math.random()*4);
    if(kind===0){
     const phis=[{t:'\\pi',h:'\\pi/2',g:'S, S, S^\\dagger'},{t:'\\pi/2',h:'\\pi/4',g:'T, T, T^\\dagger'},{t:'\\pi/4',h:'\\pi/8',g:'R_{\\pi/8}, R_{\\pi/8}, R_{-\\pi/8}'}];
@@ -577,6 +616,7 @@
     const wrongs=a&&b?['\\(0\\)',`\\(${p.h}\\)`,`\\(-${p.h}\\)`]:[`\\(${p.t}\\)`,`\\(${p.h}\\)`,`\\(-${p.h}\\)`];
     return {
      q:`In the controlled-\\(R_{${p.t}}\\) decomposition (\\(${p.g}\\) with two CNOTs), what total phase angle \\(\\Theta\\) accumulates on input \\(\\ket{${a}${b}}\\)?`,
+     hint:'Use \\(\\Theta = \\tfrac{\\phi}{2}(a + b - (a\\oplus b))\\).',
      correct:ans,
      choices:shuffle([ans,...wrongs]),
      explain:`\\(\\Theta = \\tfrac{${p.t}}{2}(${a}+${b}-(${a}\\oplus ${b})) = (${p.t})(${a}\\cdot ${b}) = ${a&&b?p.t:'0'}\\).`
@@ -591,6 +631,7 @@
     const c=pick(cases);
     return {
      q:`To build controlled-\\(${c.u}\\) via \\((I\\otimes W)(\\text{controlled-}R_{\\beta-\\alpha})(R_\\alpha\\otimes I)(I\\otimes W^\\dagger)\\), which basis-change gate \\(W\\) diagonalizes \\(${c.u}\\)?`,
+     hint:`Which unitary maps \\(\\ket{0},\\ket{1}\\) to the eigenstates of \\(${c.u}\\)?`,
      correct:`\\(${c.w}\\)`,
      choices:shuffle([`\\(${c.w}\\)`,...c.bad.map(x=>`\\(${x}\\)`)]),
      explain:c.exp
@@ -601,6 +642,7 @@
     const c=pick(gammas),others=gammas.filter(x=>x.r!==c.r).map(x=>`\\(${x.r}\\)`);
     return {
      q:`Suppose \\(U\\) is replaced by \\(e^{i${c.g}}U\\) before forming controlled-\\(U\\). Which gate must be added to the control wire to account for this global phase?`,
+     hint:'When the control is \\(\\ket{1}\\), the factor \\(e^{i\\gamma}\\) acts only on that branch.',
      correct:`\\(${c.r}\\)`,
      choices:shuffle([`\\(${c.r}\\)`,...others]),
      explain:`Replacing \\(U\\) by \\(e^{i\\gamma}U\\) multiplies the \\(\\ket{1}\\) control branch by \\(e^{i\\gamma}\\), which is \\(R_{${c.g}} = ${c.r}\\) on the control wire.`
@@ -617,31 +659,305 @@
    ];
    return {
     q:`In the two-control \\(V\\)–\\(V^\\dagger\\) circuit for \\(CC${uc.u}\\) (with \\(V=${uc.v}\\)), which target gates execute when \\((a,b)=(${a},${b})\\)?`,
+    hint:`Compute \\(a\\oplus b = ${a^b}\\) to see whether the middle controlled-\\(${uc.vd}\\) fires.`,
     correct:`\\(${fired}\\)`,
     choices:shuffle(allOpts.map(x=>`\\(${x}\\)`)),
     explain:`With \\((a,b)=(${a},${b})\\), \\(a\\oplus b=${a^b}\\), so \\(V^{b-(a\\oplus b)+a} = ${uc.v}^{${b}-${a^b}+${a}} = ${uc.u}^{${a&b}}\\).`
    };
-  }
-  function load(){
-   const prob=makeProblem();
-   math(promptEl,prob.q);
-   optsEl.innerHTML='';
-   math(statusEl,'Select an answer.');
-   prob.choices.forEach(ch=>{
-    const b=document.createElement('button');
-    b.type='button';
-    math(b,ch);
-    b.onclick=()=>{
-     const ok=ch===prob.correct;
-     optsEl.querySelectorAll('button').forEach(x=>x.disabled=true);
-     b.setAttribute('aria-pressed','true');
-     math(statusEl,(ok?'Correct! ':'Not quite. ')+prob.explain);
+  });
+ });
+ document.querySelectorAll('[data-lab="proj-quiz"]').forEach(lab=>{
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  const shuffle=arr=>{const c=[...arr];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+  initMathQuiz(lab,()=>{
+   const bank=[
+    {q:'For \\(U = \\ketbra{+}{+} - \\ketbra{-}{-}\\), what is \\(\\tfrac{I+U}{2}\\ket{0}\\)?',h:'Notice \\(\\tfrac{I+U}{2} = \\ketbra{+}{+}\\), or compute \\(U\\ket{0}=\\ket{1}\\) inside \\(\\tfrac{\\ket{0}+U\\ket{0}}{2}\\).',a:'\\(\\tfrac{1}{2}(\\ket{0}+\\ket{1})\\)',w:['\\(\\ket{+}\\)','\\(\\tfrac{1}{2}(\\ket{0}-\\ket{1})\\)','\\(0\\)'],e:'\\(\\tfrac{I+U}{2} = \\ketbra{+}{+}\\), so \\(\\tfrac{I+U}{2}\\ket{0} = \\braket{+}{0}\\ket{+} = \\tfrac{1}{\\sqrt{2}}\\ket{+} = \\tfrac{1}{2}(\\ket{0}+\\ket{1})\\).'},
+    {q:'For \\(U = \\ketbra{0}{1} + \\ketbra{1}{0}\\), what is \\(\\tfrac{I-U}{2}\\ket{0}\\)?',h:'Apply \\(U\\ket{0} = \\ket{1}\\) inside \\(\\tfrac{\\ket{0}-U\\ket{0}}{2}\\).',a:'\\(\\tfrac{1}{2}(\\ket{0}-\\ket{1})\\)',w:['\\(\\ket{-}\\)','\\(\\tfrac{1}{2}(\\ket{0}+\\ket{1})\\)','\\(0\\)'],e:'\\((\\ketbra{0}{1}+\\ketbra{1}{0})\\ket{0}=\\ket{1}\\), so \\(\\tfrac{I-U}{2}\\ket{0} = \\tfrac{\\ket{0}-\\ket{1}}{2} = \\tfrac{1}{\\sqrt{2}}\\ket{-}\\).'},
+    {q:'For \\(U = \\ketbra{+}{+} - \\ketbra{-}{-}\\), what is \\(\\tfrac{I-U}{2}\\ket{+}\\)?',h:'Since \\(\\tfrac{I-U}{2} = \\ketbra{-}{-}\\), compute \\(\\braket{-}{+}\\).',a:'\\(0\\)',w:['\\(\\ket{+}\\)','\\(\\ket{-}\\)','\\(\\tfrac{1}{2}\\ket{-}\\)'],e:'\\(\\tfrac{I-U}{2} = \\ketbra{-}{-}\\) and \\(\\braket{-}{+}=0\\), so \\(\\tfrac{I-U}{2}\\ket{+}=0\\).'},
+    {q:'For \\(U = \\ketbra{0}{0} - \\ketbra{1}{1}\\), what is \\(\\tfrac{I+U}{2}\\ket{+}\\)?',h:'\\(\\tfrac{I+U}{2} = \\ketbra{0}{0}\\) projects onto \\(\\ket{0}\\).',a:'\\(\\tfrac{1}{\\sqrt{2}}\\ket{0}\\)',w:['\\(\\ket{0}\\)','\\(\\tfrac{1}{\\sqrt{2}}\\ket{1}\\)','\\(\\ket{+}\\)'],e:'\\(\\tfrac{I+U}{2} = \\ketbra{0}{0}\\), so \\(\\tfrac{I+U}{2}\\ket{+} = \\braket{0}{+}\\ket{0} = \\tfrac{1}{\\sqrt{2}}\\ket{0}\\).'},
+    {q:'For \\(U = \\ketbra{0}{0} - \\ketbra{1}{1}\\), what is \\(\\tfrac{I-U}{2}\\bigl(\\tfrac{3}{5}\\ket{0}+\\tfrac{4}{5}\\ket{1}\\bigr)\\)?',h:'\\(\\tfrac{I-U}{2} = \\ketbra{1}{1}\\) keeps only the \\(\\ket{1}\\) component.',a:'\\(\\tfrac{4}{5}\\ket{1}\\)',w:['\\(\\tfrac{3}{5}\\ket{0}\\)','\\(\\ket{1}\\)','\\(-\\tfrac{4}{5}\\ket{1}\\)'],e:'\\(\\tfrac{I-U}{2} = \\ketbra{1}{1}\\) keeps only the \\(\\ket{1}\\) component: \\(\\tfrac{4}{5}\\ket{1}\\).'},
+    {q:'For \\(U = \\ketbra{+}{0} + \\ketbra{-}{1}\\), what is \\(\\tfrac{I+U}{2}\\ket{0}\\)?',h:'Compute \\(U\\ket{0} = \\ket{+}\\) and substitute into \\(\\tfrac{\\ket{0}+U\\ket{0}}{2}\\).',a:'\\(\\tfrac{1}{2}(\\ket{0}+\\ket{+})\\)',w:['\\(\\ket{+}\\)','\\(\\tfrac{1}{2}(\\ket{0}-\\ket{+})\\)','\\(\\tfrac{1}{\\sqrt{2}}\\ket{+}\\)'],e:'\\(U\\ket{0}=\\ket{+}\\), so \\(\\tfrac{I+U}{2}\\ket{0} = \\tfrac{\\ket{0}+\\ket{+}}{2}\\), pointing along the \\(+1\\) eigenstate of \\(U\\).'},
+    {q:'For \\(U = \\ketbra{+i}{+i} - \\ketbra{-i}{-i}\\) (where \\(\\ket{\\pm i}=\\tfrac{\\ket{0}\\pm i\\ket{1}}{\\sqrt{2}}\\)), what is \\(\\tfrac{I+U}{2}\\ket{0}\\)?',h:'\\(\\tfrac{I+U}{2} = \\ketbra{+i}{+i}\\), so compute \\(\\braket{+i}{0}\\ket{+i}\\).',a:'\\(\\tfrac{1}{2}(\\ket{0}+i\\ket{1})\\)',w:['\\(\\ket{+i}\\)','\\(\\tfrac{1}{2}(\\ket{0}-i\\ket{1})\\)','\\(\\tfrac{1}{\\sqrt{2}}\\ket{0}\\)'],e:'\\(\\tfrac{I+U}{2}\\ket{0} = \\ketbra{+i}{+i}\\ket{0} = \\tfrac{1}{\\sqrt{2}}\\ket{+i} = \\tfrac{1}{2}(\\ket{0}+i\\ket{1})\\).'},
+    {q:'On two qubits, let \\(U = 2\\ketbra{s}{s} - I\\) where \\(\\ket{s} = \\tfrac{1}{2}\\sum_{x}\\ket{x}\\). What is \\(\\tfrac{I+U}{2}\\ket{00}\\)?',h:'Simplify \\(\\tfrac{I+U}{2} = \\ketbra{s}{s}\\) and compute \\(\\braket{s}{00}\\).',a:'\\(\\tfrac{1}{2}\\ket{s}\\)',w:['\\(\\ket{s}\\)','\\(\\tfrac{1}{4}\\ket{s}\\)','\\(\\tfrac{1}{2}\\ket{00}\\)'],e:'\\(\\tfrac{I+U}{2} = \\ketbra{s}{s}\\), so \\(\\tfrac{I+U}{2}\\ket{00} = \\braket{s}{00}\\ket{s} = \\tfrac{1}{2}\\ket{s}\\).'},
+    {q:'On two qubits, let \\(U = 2\\ketbra{s}{s} - I\\) where \\(\\ket{s} = \\tfrac{1}{2}\\sum_{x}\\ket{x}\\). What is \\(\\tfrac{I-U}{2}\\ket{00}\\)?',h:'Simplify \\(\\tfrac{I-U}{2} = I - \\ketbra{s}{s}\\) and subtract \\(\\braket{s}{00}\\ket{s}\\) from \\(\\ket{00}\\).',a:'\\(\\ket{00}-\\tfrac{1}{2}\\ket{s}\\)',w:['\\(\\tfrac{1}{2}\\ket{s}-\\ket{00}\\)','\\(\\ket{00}-\\ket{s}\\)','\\(0\\)'],e:'\\(\\tfrac{I-U}{2} = I-\\ketbra{s}{s}\\), so \\(\\tfrac{I-U}{2}\\ket{00} = \\ket{00} - \\braket{s}{00}\\ket{s} = \\ket{00}-\\tfrac{1}{2}\\ket{s}\\).'},
+    {q:'On two qubits, let \\(U = 2\\ketbra{s}{s} - I\\) where \\(\\ket{s} = \\tfrac{1}{2}\\sum_{x}\\ket{x}\\). What is \\(\\tfrac{I+U}{2}\\bigl(\\tfrac{\\ket{00}-\\ket{01}}{\\sqrt{2}}\\bigr)\\)?',h:'Since \\(\\tfrac{I+U}{2} = \\ketbra{s}{s}\\), check the inner product \\(\\braket{s}{\\psi}\\).',a:'\\(0\\)',w:['\\(\\tfrac{1}{\\sqrt{2}}\\ket{s}\\)','\\(\\tfrac{1}{2}\\ket{s}\\)','\\(\\tfrac{\\ket{00}-\\ket{01}}{2}\\)'],e:'\\(\\braket{s}{\\psi} = \\tfrac{1}{2\\sqrt{2}}(1-1) = 0\\), so the state is orthogonal to \\(\\ket{s}\\) and \\(\\tfrac{I+U}{2}\\ket{\\psi}=0\\).'},
+    {q:'For the two-qubit reflection \\(U = \\ketbra{0}{0}\\otimes I - \\ketbra{1}{1}\\otimes I\\), what is \\(\\tfrac{I+U}{2}\\bigl(\\tfrac{\\ket{00}+\\ket{10}+\\ket{11}}{\\sqrt{3}}\\bigr)\\)?',h:'Simplify \\(\\tfrac{I+U}{2} = \\ketbra{0}{0}\\otimes I\\), which keeps terms whose first qubit is \\(0\\).',a:'\\(\\tfrac{1}{\\sqrt{3}}\\ket{00}\\)',w:['\\(\\ket{00}\\)','\\(\\tfrac{\\ket{10}+\\ket{11}}{\\sqrt{3}}\\)','\\(\\tfrac{\\ket{00}+\\ket{10}}{\\sqrt{3}}\\)'],e:'\\(\\tfrac{I+U}{2} = \\ketbra{0}{0}\\otimes I\\) keeps every term whose first qubit is \\(0\\), yielding \\(\\tfrac{1}{\\sqrt{3}}\\ket{00}\\).'}
+   ];
+   const p=pick(bank);
+   return {q:p.q,hint:p.h,correct:p.a,choices:shuffle([p.a,...p.w]),explain:p.e};
+  });
+ });
+ document.querySelectorAll('[data-lab="parity-quiz"]').forEach(lab=>{
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  const shuffle=arr=>{const c=[...arr];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+  initMathQuiz(lab,()=>{
+   const kind=Math.floor(Math.random()*4);
+   if(kind===0){
+    const ca=Math.random()<0.5,cb=Math.random()<0.5;
+    if(!ca&&!cb){
+     return {
+      q:'To implement \\(e^{i\\phi\\,ab}\\ket{a}\\ket{b}\\) with CNOTs and single-qubit phase gates, how should you rewrite \\(ab\\)?',
+      hint:'Use \\(a\\oplus b = a + b - 2ab\\) and solve for \\(ab\\).',
+      correct:'\\(\\tfrac{1}{2}\\bigl(a + b - (a\\oplus b)\\bigr)\\)',
+      choices:shuffle(['\\(\\tfrac{1}{2}\\bigl(a + b - (a\\oplus b)\\bigr)\\)','\\(\\tfrac{1}{2}\\bigl(a + b + (a\\oplus b)\\bigr)\\)','\\(a + b - (a\\oplus b)\\)','\\(\\tfrac{1}{2}\\bigl(a - b + (a\\oplus b)\\bigr)\\)']),
+      explain:'From \\(a\\oplus b = a + b - 2ab\\), solving for \\(ab\\) gives \\(\\tfrac{1}{2}(a + b - (a\\oplus b))\\).'
+     };
+    }
+    if(ca&&!cb){
+     return {
+      q:'To implement a \\(0\\)-controlled phase \\(e^{i\\phi\\,(1-a)b}\\ket{a}\\ket{b}\\), how should you rewrite \\((1-a)b\\) using bits and XOR parities?',
+      hint:'Expand \\((1-a)b = b - ab\\) and substitute \\(ab = \\tfrac{1}{2}(a+b-(a\\oplus b))\\).',
+      correct:'\\(\\tfrac{1}{2}\\bigl(b - a + (a\\oplus b)\\bigr)\\)',
+      choices:shuffle(['\\(\\tfrac{1}{2}\\bigl(b - a + (a\\oplus b)\\bigr)\\)','\\(\\tfrac{1}{2}\\bigl(a - b + (a\\oplus b)\\bigr)\\)','\\(\\tfrac{1}{2}\\bigl(b - a - (a\\oplus b)\\bigr)\\)','\\(\\tfrac{1}{2}\\bigl(a + b - (a\\oplus b)\\bigr)\\)']),
+      explain:'\\((1-a)b = b - \\tfrac{1}{2}(a+b-(a\\oplus b)) = \\tfrac{1}{2}(b - a + (a\\oplus b))\\), which equals \\(1\\) only at \\((0,1)\\).'
+     };
+    }
+    if(!ca&&cb){
+     return {
+      q:'To implement the phase \\(e^{i\\phi\\,a(1-b)}\\ket{a}\\ket{b}\\), how should you rewrite \\(a(1-b)\\) using bits and XOR parities?',
+      hint:'Expand \\(a(1-b) = a - ab\\) and substitute \\(ab = \\tfrac{1}{2}(a+b-(a\\oplus b))\\).',
+      correct:'\\(\\tfrac{1}{2}\\bigl(a - b + (a\\oplus b)\\bigr)\\)',
+      choices:shuffle(['\\(\\tfrac{1}{2}\\bigl(a - b + (a\\oplus b)\\bigr)\\)','\\(\\tfrac{1}{2}\\bigl(b - a + (a\\oplus b)\\bigr)\\)','\\(\\tfrac{1}{2}\\bigl(a - b - (a\\oplus b)\\bigr)\\)','\\(\\tfrac{1}{2}\\bigl(a + b + (a\\oplus b)\\bigr)\\)']),
+      explain:'\\(a(1-b) = a - \\tfrac{1}{2}(a+b-(a\\oplus b)) = \\tfrac{1}{2}(a - b + (a\\oplus b))\\), which equals \\(1\\) only at \\((1,0)\\).'
+     };
+    }
+    return {
+     q:'To implement the phase \\(e^{i\\phi\\,(1-a)(1-b)}\\ket{a}\\ket{b}\\) (marking \\(\\ket{00}\\)), how should you rewrite \\((1-a)(1-b)\\)?',
+     hint:'Expand \\((1-a)(1-b) = 1 - a - b + ab\\) and substitute \\(ab = \\tfrac{1}{2}(a+b-(a\\oplus b))\\).',
+     correct:'\\(1 - \\tfrac{1}{2}\\bigl(a + b + (a\\oplus b)\\bigr)\\)',
+     choices:shuffle(['\\(1 - \\tfrac{1}{2}\\bigl(a + b + (a\\oplus b)\\bigr)\\)','\\(1 - \\tfrac{1}{2}\\bigl(a + b - (a\\oplus b)\\bigr)\\)','\\(1 + \\tfrac{1}{2}\\bigl(a + b - (a\\oplus b)\\bigr)\\)','\\(\\tfrac{1}{2}\\bigl(a + b + (a\\oplus b)\\bigr)\\)']),
+     explain:'\\(1 - a - b + \\tfrac{1}{2}(a+b-(a\\oplus b)) = 1 - \\tfrac{1}{2}(a + b + (a\\oplus b))\\), which equals \\(1\\) at \\((0,0)\\) and \\(0\\) elsewhere.'
     };
-    optsEl.append(b);
-   });
-  }
-  rndBtn.onclick=load;
-  load();
+   }
+   if(kind===1){
+    const sub=pick([
+     {
+      q:'To implement the OR-phase \\(e^{i\\phi\\,(a + b - ab)}\\ket{a}\\ket{b}\\), how should you rewrite \\(a + b - ab\\) using bits and XOR parities?',
+      h:'Substitute \\(ab = \\tfrac{1}{2}(a + b - (a\\oplus b))\\) into \\(a + b - ab\\).',
+      a:'\\(\\tfrac{1}{2}\\bigl(a + b + (a\\oplus b)\\bigr)\\)',
+      w:['\\(\\tfrac{1}{2}\\bigl(a + b - (a\\oplus b)\\bigr)\\)','\\(a + b - (a\\oplus b)\\)','\\(1 - \\tfrac{1}{2}\\bigl(a + b + (a\\oplus b)\\bigr)\\)'],
+      e:'\\(a + b - \\tfrac{1}{2}(a+b-(a\\oplus b)) = \\tfrac{1}{2}(a + b + (a\\oplus b))\\), which is \\(0\\) at \\((0,0)\\) and \\(1\\) otherwise.'
+     },
+     {
+      q:'To implement the NAND-phase \\(e^{i\\phi\\,(1 - ab)}\\ket{a}\\ket{b}\\), how should you rewrite \\(1 - ab\\) using bits and XOR parities?',
+      h:'Subtract \\(ab = \\tfrac{1}{2}(a + b - (a\\oplus b))\\) from \\(1\\).',
+      a:'\\(1 - \\tfrac{1}{2}\\bigl(a + b - (a\\oplus b)\\bigr)\\)',
+      w:['\\(1 - \\tfrac{1}{2}\\bigl(a + b + (a\\oplus b)\\bigr)\\)','\\(1 + \\tfrac{1}{2}\\bigl(a + b - (a\\oplus b)\\bigr)\\)','\\(\\tfrac{1}{2}\\bigl(a + b - (a\\oplus b)\\bigr)\\)'],
+      e:'\\(1 - ab = 1 - \\tfrac{1}{2}(a + b - (a\\oplus b))\\); the constant \\(1\\) is a global phase \\(e^{i\\phi}\\) and the remaining terms use \\(R_{-\\phi/2}\\) and \\(R_{\\phi/2}\\).'
+     },
+     {
+      q:'To implement the equality (XNOR) phase \\(e^{i\\phi\\,(1 - a - b + 2ab)}\\ket{a}\\ket{b}\\), how should you rewrite \\(1 - a - b + 2ab\\)?',
+      h:'Recognize \\(a + b - 2ab = a\\oplus b\\).',
+      a:'\\(1 - (a\\oplus b)\\)',
+      w:['\\(1 + (a\\oplus b)\\)','\\(\\tfrac{1}{2}\\bigl(1 - (a\\oplus b)\\bigr)\\)','\\(1 - a - b + (a\\oplus b)\\)'],
+      e:'Since \\(a\\oplus b = a + b - 2ab\\), we have \\(1 - a - b + 2ab = 1 - (a\\oplus b)\\), which is \\(1\\) when \\(a=b\\) and \\(0\\) when \\(a\\neq b\\).'
+     }
+    ]);
+    return {q:sub.q,hint:sub.h,correct:sub.a,choices:shuffle([sub.a,...sub.w]),explain:sub.e};
+   }
+   if(kind===2){
+    const vars=pick([['a','b','c'],['b','a','c'],['c','a','b']]);
+    const [x,y,z]=vars;
+    return {
+     q:`To implement the three-qubit phase \\(e^{i\\phi\\,${x}(${y}\\oplus ${z})}\\ket{a}\\ket{b}\\ket{c}\\), how should you rewrite \\(${x}(${y}\\oplus ${z})\\)?`,
+     hint:`Apply \\(uv = \\tfrac{1}{2}(u + v - (u\\oplus v))\\) with \\(u=${x}\\) and \\(v=${y}\\oplus ${z}\\).`,
+     correct:`\\(\\tfrac{1}{2}\\bigl(${x} + (${y}\\oplus ${z}) - (a\\oplus b\\oplus c)\\bigr)\\)`,
+     choices:shuffle([
+      `\\(\\tfrac{1}{2}\\bigl(${x} + (${y}\\oplus ${z}) - (a\\oplus b\\oplus c)\\bigr)\\)`,
+      `\\(\\tfrac{1}{2}\\bigl(${x} + (${y}\\oplus ${z}) + (a\\oplus b\\oplus c)\\bigr)\\)`,
+      `\\(\\tfrac{1}{2}\\bigl(${x} - (${y}\\oplus ${z}) + (a\\oplus b\\oplus c)\\bigr)\\)`,
+      `\\(${x} + (${y}\\oplus ${z}) - (a\\oplus b\\oplus c)\\)`
+     ]),
+     explain:`Setting \\(u=${x}\\) and \\(v=${y}\\oplus ${z}\\) in \\(uv=\\tfrac{1}{2}(u+v-(u\\oplus v))\\) gives \\(\\tfrac{1}{2}(${x}+(${y}\\oplus ${z})-(a\\oplus b\\oplus c))\\).`
+    };
+   }
+   const three=pick([
+    {
+     q:'To implement the doubly controlled phase \\(e^{i\\phi\\,abc}\\ket{a}\\ket{b}\\ket{c}\\), how should you rewrite \\(abc\\) using bits and parities?',
+     h:'Evaluate on \\((1,1,1)\\) and \\((1,1,0)\\), or use \\(4abc = a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c)\\).',
+     a:'\\(\\tfrac{1}{4}\\bigl(a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c)\\bigr)\\)',
+     w:[
+      '\\(\\tfrac{1}{4}\\bigl(a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)-(a\\oplus b\\oplus c)\\bigr)\\)',
+      '\\(\\tfrac{1}{2}\\bigl(a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c)\\bigr)\\)',
+      '\\(\\tfrac{1}{4}\\bigl(a+b+c+(a\\oplus b)+(a\\oplus c)+(b\\oplus c)-(a\\oplus b\\oplus c)\\bigr)\\)'
+     ],
+     e:'\\(abc = \\tfrac{1}{4}(a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c))\\) equals \\(1\\) at \\(111\\) and \\(0\\) on all other seven inputs.'
+    },
+    {
+     q:'To implement the symmetric phase \\(e^{i\\phi\\,(ab+bc+ac)}\\ket{a}\\ket{b}\\ket{c}\\), how should you rewrite \\(ab+bc+ac\\)?',
+     h:'Apply \\(xy = \\tfrac{1}{2}(x+y-(x\\oplus y))\\) to each pair and add them.',
+     a:'\\(a + b + c - \\tfrac{1}{2}\\bigl((a\\oplus b)+(a\\oplus c)+(b\\oplus c)\\bigr)\\)',
+     w:[
+      '\\(a + b + c + \\tfrac{1}{2}\\bigl((a\\oplus b)+(a\\oplus c)+(b\\oplus c)\\bigr)\\)',
+      '\\(\\tfrac{1}{2}\\bigl(a + b + c - (a\\oplus b)-(a\\oplus c)-(b\\oplus c)\\bigr)\\)',
+      '\\(2(a + b + c) - \\tfrac{1}{2}\\bigl((a\\oplus b)+(a\\oplus c)+(b\\oplus c)\\bigr)\\)'
+     ],
+     e:'Adding \\(\\tfrac{1}{2}(a+b-(a\\oplus b))\\), \\(\\tfrac{1}{2}(a+c-(a\\oplus c))\\), and \\(\\tfrac{1}{2}(b+c-(b\\oplus c))\\) yields \\(a+b+c-\\tfrac{1}{2}((a\\oplus b)+(a\\oplus c)+(b\\oplus c))\\).'
+    }
+   ]);
+   return {q:three.q,hint:three.h,correct:three.a,choices:shuffle([three.a,...three.w]),explain:three.e};
+  });
+ });
+ document.querySelectorAll('[data-lab="eigen-quiz"]').forEach(lab=>{
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  const shuffle=arr=>{const c=[...arr];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+  initMathQuiz(lab,()=>{
+   const bank=[
+    {
+     mat:'\\tfrac{1}{\\sqrt{2}}\\begin{pmatrix}1 & -i\\\\ -i & 1\\end{pmatrix}',
+     l0:'e^{-i\\pi/4}',l1:'e^{i\\pi/4}',
+     v0:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})',v1:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}-\\ket{1})',
+     other:['\\tfrac{1}{\\sqrt{2}}(\\ket{0}+i\\ket{1})','\\ket{0}'],
+     hint:'Write \\(U = \\cos(\\tfrac{\\pi}{4})I - i\\sin(\\tfrac{\\pi}{4})X\\), so its eigenvectors are those of \\(X\\).'
+    },
+    {
+     mat:'\\tfrac{1}{2}\\begin{pmatrix}1 & -i\\sqrt{3}\\\\ -i\\sqrt{3} & 1\\end{pmatrix}',
+     l0:'e^{-i\\pi/3}',l1:'e^{i\\pi/3}',
+     v0:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})',v1:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}-\\ket{1})',
+     other:['\\tfrac{1}{2}(\\ket{0}+\\sqrt{3}\\ket{1})','\\tfrac{1}{\\sqrt{2}}(\\ket{0}-i\\ket{1})'],
+     hint:'Write \\(U = \\cos(\\tfrac{\\pi}{3})I - i\\sin(\\tfrac{\\pi}{3})X\\), so its eigenvectors are \\(\\ket{\\pm}\\).'
+    },
+    {
+     mat:'\\tfrac{1}{\\sqrt{2}}\\begin{pmatrix}1 & -1\\\\ 1 & 1\\end{pmatrix}',
+     l0:'e^{-i\\pi/4}',l1:'e^{i\\pi/4}',
+     v0:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}+i\\ket{1})',v1:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}-i\\ket{1})',
+     other:['\\tfrac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})','\\tfrac{1}{\\sqrt{2}}(\\ket{0}-\\ket{1})'],
+     hint:'Write \\(U = \\cos(\\tfrac{\\pi}{4})I - i\\sin(\\tfrac{\\pi}{4})Y\\), so its eigenvectors are the \\(\\pm 1\\) eigenstates of \\(Y\\).'
+    },
+    {
+     mat:'\\tfrac{1}{2}\\begin{pmatrix}1 & -\\sqrt{3}\\\\ \\sqrt{3} & 1\\end{pmatrix}',
+     l0:'e^{-i\\pi/3}',l1:'e^{i\\pi/3}',
+     v0:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}+i\\ket{1})',v1:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}-i\\ket{1})',
+     other:['\\tfrac{\\sqrt{3}}{2}\\ket{0}+\\tfrac{1}{2}\\ket{1}','\\tfrac{1}{2}\\ket{0}-\\tfrac{\\sqrt{3}}{2}\\ket{1}'],
+     hint:'Write \\(U = \\cos(\\tfrac{\\pi}{3})I - i\\sin(\\tfrac{\\pi}{3})Y\\), so its eigenvectors are \\(\\ket{\\pm i}\\).'
+    },
+    {
+     mat:'\\begin{pmatrix}0 & e^{-i\\pi/4}\\\\ e^{i\\pi/4} & 0\\end{pmatrix}',
+     l0:'+1',l1:'-1',
+     v0:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}+e^{i\\pi/4}\\ket{1})',v1:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}-e^{i\\pi/4}\\ket{1})',
+     other:['\\tfrac{1}{\\sqrt{2}}(\\ket{0}+e^{-i\\pi/4}\\ket{1})','\\tfrac{1}{\\sqrt{2}}(\\ket{0}+i\\ket{1})'],
+     hint:'This is a reflection \\(\\hat{n}\\cdot\\vec{\\sigma}\\) with \\(\\hat{n}=(\\cos\\tfrac{\\pi}{4},\\sin\\tfrac{\\pi}{4},0)\\); apply \\(I\\pm U\\) to \\(\\ket{0}\\).'
+    },
+    {
+     mat:'\\tfrac{1}{\\sqrt{2}}\\begin{pmatrix}1 & -i e^{-i\\pi/4}\\\\ -i e^{i\\pi/4} & 1\\end{pmatrix}',
+     l0:'e^{-i\\pi/4}',l1:'e^{i\\pi/4}',
+     v0:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}+e^{i\\pi/4}\\ket{1})',v1:'\\tfrac{1}{\\sqrt{2}}(\\ket{0}-e^{i\\pi/4}\\ket{1})',
+     other:['\\tfrac{1}{\\sqrt{2}}(\\ket{0}+e^{-i\\pi/4}\\ket{1})','\\tfrac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})'],
+     hint:'Factor out \\(\\cos(\\tfrac{\\pi}{4})I - i\\sin(\\tfrac{\\pi}{4})(\\hat{n}\\cdot\\vec{\\sigma})\\) with \\(\\hat{n}=(\\tfrac{1}{\\sqrt{2}},\\tfrac{1}{\\sqrt{2}},0)\\).'
+    },
+    {
+     mat:'\\tfrac{1}{2}\\begin{pmatrix}1 & \\sqrt{3}\\\\ \\sqrt{3} & -1\\end{pmatrix}',
+     l0:'+1',l1:'-1',
+     v0:'\\tfrac{\\sqrt{3}}{2}\\ket{0}+\\tfrac{1}{2}\\ket{1}',v1:'-\\tfrac{1}{2}\\ket{0}+\\tfrac{\\sqrt{3}}{2}\\ket{1}',
+     other:['\\tfrac{1}{2}\\ket{0}+\\tfrac{\\sqrt{3}}{2}\\ket{1}','\\tfrac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})'],
+     hint:'Since \\(U = \\tfrac{1}{2}Z + \\tfrac{\\sqrt{3}}{2}X\\), apply \\(I\\pm U\\) to \\(\\ket{0}\\) (or \\(\\ket{1}\\)) and normalize.'
+    },
+    {
+     mat:'\\tfrac{1}{2}\\begin{pmatrix}-1 & \\sqrt{3}\\\\ \\sqrt{3} & 1\\end{pmatrix}',
+     l0:'+1',l1:'-1',
+     v0:'\\tfrac{1}{2}\\ket{0}+\\tfrac{\\sqrt{3}}{2}\\ket{1}',v1:'-\\tfrac{\\sqrt{3}}{2}\\ket{0}+\\tfrac{1}{2}\\ket{1}',
+     other:['\\tfrac{\\sqrt{3}}{2}\\ket{0}+\\tfrac{1}{2}\\ket{1}','\\tfrac{1}{\\sqrt{2}}(\\ket{0}-\\ket{1})'],
+     hint:'Since \\(U = -\\tfrac{1}{2}Z + \\tfrac{\\sqrt{3}}{2}X\\), apply \\(I\\pm U\\) to \\(\\ket{1}\\) (or \\(\\ket{0}\\)) and normalize.'
+    },
+    {
+     mat:'\\tfrac{1}{\\sqrt{2}}\\begin{pmatrix}1 - \\tfrac{i}{2} & -\\tfrac{i\\sqrt{3}}{2}\\\\ -\\tfrac{i\\sqrt{3}}{2} & 1 + \\tfrac{i}{2}\\end{pmatrix}',
+     l0:'e^{-i\\pi/4}',l1:'e^{i\\pi/4}',
+     v0:'\\tfrac{\\sqrt{3}}{2}\\ket{0}+\\tfrac{1}{2}\\ket{1}',v1:'-\\tfrac{1}{2}\\ket{0}+\\tfrac{\\sqrt{3}}{2}\\ket{1}',
+     other:['\\tfrac{1}{2}\\ket{0}+\\tfrac{\\sqrt{3}}{2}\\ket{1}','\\tfrac{1}{\\sqrt{2}}(\\ket{0}+i\\ket{1})'],
+     hint:'Write \\(U = \\tfrac{1}{\\sqrt{2}}I - \\tfrac{i}{\\sqrt{2}}(\\tfrac{\\sqrt{3}}{2}X + \\tfrac{1}{2}Z)\\), so \\(\\hat{n}=(\\tfrac{\\sqrt{3}}{2},0,\\tfrac{1}{2})\\).'
+    },
+    {
+     mat:'\\tfrac{1}{\\sqrt{2}}\\begin{pmatrix}1 & 1\\\\ 1 & -1\\end{pmatrix}',
+     l0:'+1',l1:'-1',
+     v0:'\\cos(\\tfrac{\\pi}{8})\\ket{0}+\\sin(\\tfrac{\\pi}{8})\\ket{1}',v1:'-\\sin(\\tfrac{\\pi}{8})\\ket{0}+\\cos(\\tfrac{\\pi}{8})\\ket{1}',
+     other:['\\tfrac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})','\\tfrac{1}{\\sqrt{2}}(\\ket{0}-\\ket{1})'],
+     hint:'This is \\(H = \\tfrac{X+Z}{\\sqrt{2}}\\); normalize \\((I\\pm H)\\ket{0}\\) using \\(\\cos(\\tfrac{\\pi}{8})\\) and \\(\\sin(\\tfrac{\\pi}{8})\\).'
+    }
+   ];
+   const item=pick(bank),wantFirst=Math.random()<0.5;
+   const targetLam=wantFirst?item.l0:item.l1;
+   const correctVec=wantFirst?item.v0:item.v1;
+   const wrongVec=wantFirst?item.v1:item.v0;
+   return {
+    q:`Which normalized vector is an eigenvector of \\(U = ${item.mat}\\) with eigenvalue \\(${targetLam}\\)?`,
+    hint:item.hint,
+    correct:`\\(${correctVec}\\)`,
+    choices:shuffle([`\\(${correctVec}\\)`,`\\(${wrongVec}\\)`,...item.other.map(x=>`\\(${x}\\)`)]),
+    explain:`Multiplying \\(U\\) by \\(${correctVec}\\) yields \\(${targetLam}(${correctVec})\\), while \\(${wrongVec}\\) has eigenvalue \\(${wantFirst?item.l1:item.l0}\\).`
+   };
+  });
+ });
+ document.querySelectorAll('[data-lab="cu-apply-quiz"]').forEach(lab=>{
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  const shuffle=arr=>{const c=[...arr];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+  const gates={
+   X:{tex:'X',act:{'0':{p:'',k:'\\ket{1}'},'1':{p:'',k:'\\ket{0}'},'+':{p:'',k:'\\ket{+}'},'-':{p:'-',k:'\\ket{-}'}}},
+   Z:{tex:'Z',act:{'0':{p:'',k:'\\ket{0}'},'1':{p:'-',k:'\\ket{1}'},'+':{p:'',k:'\\ket{-}'},'-':{p:'',k:'\\ket{+}'}}},
+   H:{tex:'H',act:{'0':{p:'',k:'\\ket{+}'},'1':{p:'',k:'\\ket{-}'},'+':{p:'',k:'\\ket{0}'},'-':{p:'',k:'\\ket{1}'}}},
+   S:{tex:'S',act:{'0':{p:'',k:'\\ket{0}'},'1':{p:'i',k:'\\ket{1}'}}},
+   iZ:{tex:'iZ',act:{'0':{p:'i',k:'\\ket{0}'},'1':{p:'-i',k:'\\ket{1}'},'+':{p:'i',k:'\\ket{-}'}}},
+   iX:{tex:'iX',act:{'0':{p:'i',k:'\\ket{1}'},'1':{p:'i',k:'\\ket{0}'},'+':{p:'i',k:'\\ket{+}'}}},
+   mZ:{tex:'-Z',act:{'0':{p:'-',k:'\\ket{0}'},'1':{p:'',k:'\\ket{1}'},'+':{p:'-',k:'\\ket{-}'}}}
+  };
+  const fmtTerm=(p,k)=>{
+   if(!p)return k;
+   if(p==='-')return `-${k}`;
+   return `${p}${k}`;
+  };
+  initMathQuiz(lab,()=>{
+   const gKey=pick(Object.keys(gates));
+   const g=gates[gKey];
+   const tKeys=Object.keys(g.act);
+   const t=pick(tKeys);
+   const tKet=`\\ket{${t}}`;
+   const uRes=g.act[t];
+   const mode=Math.random()<0.45?'basis':'super';
+   if(mode==='basis'){
+    const c=pick(['0','1']);
+    const ans=c==='0'?`\\ket{0}${tKet}`:`${uRes.p==='-'?'-':uRes.p}\\ket{1}${uRes.k}`;
+    const pool=[
+     `\\ket{0}${tKet}`,
+     `\\ket{1}${tKet}`,
+     `${uRes.p==='-'?'-':uRes.p}\\ket{1}${uRes.k}`,
+     `${uRes.p==='-'?'':'-'}\\ket{1}${uRes.k}`,
+     `\\ket{0}${uRes.k}`,
+     `${uRes.p==='i'?'-i':'i'}\\ket{1}${uRes.k}`
+    ];
+    const distractors=[];
+    for(const cand of pool){
+     if(cand!==ans&&!distractors.includes(cand))distractors.push(cand);
+     if(distractors.length===3)break;
+    }
+    return {
+     q:`Apply \\(\\text{controlled-}(${g.tex})\\) to the state \\(\\ket{${c}}${tKet}\\).`,
+     hint:c==='0'?'When the control qubit is \\(\\ket{0}\\), the target is left unchanged.':'When the control qubit is \\(\\ket{1}\\), apply \\('+g.tex+'\\) (including any phase factor) to the target.',
+     correct:`\\(${ans}\\)`,
+     choices:shuffle([ans,...distractors]).map(x=>`\\(${x}\\)`),
+     explain:c==='0'?`Since the control is \\(\\ket{0}\\), \\(CU(\\ket{0}${tKet}) = \\ket{0}${tKet}\\).`:`Since the control is \\(\\ket{1}\\), \\(CU(\\ket{1}${tKet}) = \\ket{1}(${g.tex}${tKet}) = ${ans}\\).`
+    };
+   }
+   const c=pick(['+','-']);
+   const cKet=`\\ket{${c}}`;
+   const uKet=fmtTerm(uRes.p,uRes.k);
+   const ans=`\\tfrac{1}{\\sqrt{2}}\\bigl(\\ket{0}${tKet} ${c==='+'?(uRes.p==='-'?`- \\ket{1}${uRes.k}`:uRes.p?`+ ${uRes.p}\\ket{1}${uRes.k}`:`+ \\ket{1}${uRes.k}`):(uRes.p==='-'?`+ \\ket{1}${uRes.k}`:uRes.p==='i'?`- i\\ket{1}${uRes.k}`:uRes.p==='-i'?`+ i\\ket{1}${uRes.k}`:`- \\ket{1}${uRes.k}`)}\\bigr)`;
+   const flippedC=c==='+'?'-':'+';
+   const altFlip=`\\tfrac{1}{\\sqrt{2}}\\bigl(\\ket{0}${tKet} ${flippedC==='+'?(uRes.p==='-'?`- \\ket{1}${uRes.k}`:uRes.p?`+ ${uRes.p}\\ket{1}${uRes.k}`:`+ \\ket{1}${uRes.k}`):(uRes.p==='-'?`+ \\ket{1}${uRes.k}`:uRes.p==='i'?`- i\\ket{1}${uRes.k}`:uRes.p==='-i'?`+ i\\ket{1}${uRes.k}`:`- \\ket{1}${uRes.k}`)}\\bigr)`;
+   const noOp=`\\tfrac{1}{\\sqrt{2}}\\bigl(\\ket{0}${tKet} ${c} \\ket{1}${tKet}\\bigr)`;
+   const bothApplied=`\\tfrac{1}{\\sqrt{2}}\\bigl(\\ket{0}${uRes.k} ${c} \\ket{1}${uRes.k}\\bigr)`;
+   const wrongSign=`\\tfrac{1}{\\sqrt{2}}\\bigl(\\ket{0}${uRes.k} ${flippedC} \\ket{1}${tKet}\\bigr)`;
+   const distractors=[];
+   for(const cand of [altFlip,noOp,bothApplied,wrongSign]){
+    if(cand!==ans&&!distractors.includes(cand))distractors.push(cand);
+    if(distractors.length===3)break;
+   }
+   return {
+    q:`Apply \\(\\text{controlled-}(${g.tex})\\) to \\(${cKet}${tKet}\\), where \\(${cKet}=\\tfrac{1}{\\sqrt{2}}(\\ket{0}${c}\\ket{1})\\).`,
+    hint:`Expand \\(${cKet}${tKet} = \\tfrac{1}{\\sqrt{2}}(\\ket{0}${tKet} ${c} \\ket{1}${tKet})\\) and apply \\(${g.tex}\\) only to the \\(\\ket{1}\\) branch.`,
+    correct:`\\(${ans}\\)`,
+    choices:shuffle([ans,...distractors]).map(x=>`\\(${x}\\)`),
+    explain:`By linearity, \\(\\ket{0}${tKet}\\) is unchanged while \\(\\ket{1}${tKet}\\mapsto\\ket{1}(${g.tex}${tKet}) = \\ket{1}(${uKet})\\).`
+   };
+  });
  });
  /* Animated figures. Each replaces a static drawing that stays in the page, hidden,
     for readers without scripting. Every frame is redrawn from the figure's state. */
