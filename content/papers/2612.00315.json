@@ -1,0 +1,45 @@
+{
+  "id": "2612.00315",
+  "topic": "foundations",
+  "title": "Outerplanarity decides which arrangements allow GHZ-type contextuality proofs",
+  "authors": "Tahmeed Hossain",
+  "submitted": "2026-11-30",
+  "version": "v1",
+  "kind": "Theory",
+  "problem": "In a parity proof of contextuality, \\(\\pm1\\)-valued observables are grouped into contexts of compatible observables, each observable lying in exactly two contexts; record contexts as vertices and observables as edges of a multigraph \\(H\\). Arkhipov proved that a state-independent proof, like the Peres–Mermin square or Mermin's pentagram, exists exactly when \\(H\\) is non-planar. State-dependent all-versus-nothing (AvN) proofs, like the GHZ argument, had no such characterization. Which arrangements admit one?",
+  "result": "An AvN proof exists exactly when \\(H\\) is not outerplanar. If \\(H\\) has a one-page book embedding \\(v_1<\\dots<v_n\\), the context products satisfy \\(S_{v_1}S_{v_2}\\cdots S_{v_n}=I\\) in every realization, even with commuting operators in infinite dimensions; if not, Pauli operators on at most three qubits give an AvN proof. The minimal cases are \\(K_4\\), Mermin's form of the GHZ argument, and \\(K_{2,3}\\), Peres' singlet argument. For outerplanar \\(H\\) the parity witness of \\(n\\) contexts is at most \\(n\\cos(\\pi/n)\\) in every state.",
+  "significance": "Outerplanarity is to state-dependent parity proofs what planarity is to state-independent ones, and adding the context products as one more context, the cone, turns one theorem into the other: GHZ becomes the pentagram and Peres' argument becomes the square. The result yields a four-level classification of arrangements by forbidden minors, from no contextuality through CHSH-type, GHZ-type and Kochen–Specker-type, and a single-system self-test of the GHZ state with a dimension staircase for its witness.",
+  "limitations": "Every observable must lie in exactly two contexts; arrangements with observables in three or more contexts are not covered. The bound \\(n\\cos(\\pi/n)\\) is attained only for even \\(n\\) with a Hamiltonian cycle, so the exact quantum value of most outerplanar arrangements is not determined. Which non-outerplanar arrangements admit AvN proofs with Bell-local contexts is left open.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-03: the main text in full and Supplemental Material Sections S1 to S3; the remaining supplementary proofs were read only for their statements. Editorial checks: the networkx graph atlas splits the 1,044 graphs on seven vertices into levels of 96, 181, 545 and 222, as in the paper, using planarity of \\(H\\) plus an apex vertex as the outerplanarity test; Lemma 1's operator identities hold (product \\(-I\\), GHZ eigenvalues \\((+1,-1,-1,-1)\\), \\(X_1Y_2\\,Y_1X_2=Z_1Z_2\\)); and the identity of Theorem 1 holds exactly in all 204 random Pauli realizations of random book-embedded multigraphs with up to seven contexts.",
+  "verified_on": "2026-12-03",
+  "methods_source_section": "Theorems 1 to 4 and Lemmas 1 to 3",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "A noncontextual assignment gives each observable a value \\(\\pm1\\). Since every observable lies in two contexts, the product of all context products is \\(+1\\). Quantum mechanics contradicts this if the context products \\(S_v=\\prod_{e\\ni v}A_e\\) can be made to take signs \\(\\epsilon_v\\) with \\(\\prod_v\\epsilon_v=-1\\): as operators for a Kochen–Specker proof, or only on a particular state \\(\\psi\\) for an AvN proof. The question is which multigraphs of contexts make this possible.",
+    "The obstruction for outerplanar graphs is algebraic. In a one-page book embedding the vertices lie on a line and the edges are non-crossing arcs above it. An edge of minimal span has no other edges inside it, so the vertices between its endpoints are isolated and contribute \\(S_v=I\\). Its operator therefore appears twice in adjacent positions of the ordered product and cancels, and induction on the number of edges gives \\(S_{v_1}\\cdots S_{v_n}=I\\). Applied to an AvN state this would give \\(\\psi=-\\psi\\). The proof uses only \\(A_e^2=I\\) and commutation within contexts, so it holds for every realization.",
+    "The same identity bounds approximate AvN behaviour. Writing \\(Q_k=\\epsilon_{v_k}S_{v_k}\\), the product \\(Q_1\\cdots Q_n=-I\\) carries \\(\\psi\\) to \\(-\\psi\\) in \\(n\\) steps, each of angle \\(\\theta_k\\) with \\(\\cos\\theta_k=\\langle\\psi|Q_k|\\psi\\rangle\\). The angles must add up to at least \\(\\pi\\), and concavity of the cosine then gives \\(\\langle\\chi_\\epsilon\\rangle\\le n\\cos(\\pi/n)\\), the chained-Bell value, equal to \\(2\\sqrt2\\) for the CHSH cycle \\(C_4\\).",
+    "Sufficiency uses the theorem of Chartrand and Harary that a non-outerplanar graph has a \\(K_4\\) or \\(K_{2,3}\\) minor, explicit Pauli AvN proofs on these two atoms, and a lifting lemma that carries realizations from a minor back to the whole graph. Only the two-context restriction and the exact values of most outerplanar arrangements remain open."
+  ],
+  "methods": [
+    {
+      "technique": "A cancellation identity along a book embedding",
+      "explanation": "To show that no state is an AvN state, it is enough to show that the context products multiply to the identity in some order, because an AvN state would then be multiplied by \\(-1\\). Commutation is only assumed within contexts, so the order matters, and a one-page book embedding supplies an order in which every observable meets itself with nothing noncommuting in between.",
+      "math": [
+        "Pick an edge \\(e=v_iv_j\\) of minimal span \\(j-i\\), with parallel edges \\(E_0\\) and \\(P=\\prod_{f\\in E_0}A_f\\). Edges with an endpoint strictly between \\(v_i\\) and \\(v_j\\) would cross \\(e\\) or have smaller span, so \\(S_{v_k}=I\\) for \\(i<k<j\\). Writing \\(S_{v_i}=S'_{v_i}P\\) and \\(S_{v_j}=PS'_{v_j}\\) for the products in \\(H'=H-E_0\\), \\[S_{v_i}S_{v_{i+1}}\\cdots S_{v_j}=S'_{v_i}P\\,I\\cdots I\\,P\\,S'_{v_j}=S'_{v_i}\\cdots S'_{v_j},\\] and induction gives (3). In group terms, \\(s_{v_1}\\cdots s_{v_n}=1\\) in the right-angled Coxeter group of the line graph, so the statement holds in every unital representation.",
+        "Editorial check: for 204 random book-embedded multigraphs with four to seven contexts, realized by random signed three-qubit Pauli strings that commute whenever they share a context, the ordered product of context products equals \\(+I\\) exactly every time. For the \\(K_4\\) atom the product in any order is \\(-I\\), as Lemma 1 states."
+      ],
+      "transfer": "Ordering-based cancellation in right-angled Coxeter groups could decide other questions about compatibility structures, for instance which hypergraph arrangements, with observables in more than two contexts, admit AvN proofs."
+    },
+    {
+      "technique": "Geodesic angles turn the identity into a chained-Bell bound",
+      "explanation": "An identity that forbids perfect AvN behaviour should also limit near-perfect behaviour. Since the ordered product sends every vector to its negative, the expectation values of the signed context products cannot all be close to one, and measuring how far each one moves the state on the unit sphere makes this quantitative without any tensor-product structure.",
+      "math": [
+        "With \\(d(x,y)=\\arccos\\operatorname{Re}\\langle x|y\\rangle\\), a unitarily invariant metric on unit vectors, set \\(\\psi_k=Q_1\\cdots Q_k\\psi\\). Then \\(\\pi=d(\\psi,-\\psi)\\le\\sum_kd(\\psi_{k-1},\\psi_k)=\\sum_k\\theta_k\\), where \\(\\cos\\theta_k=\\langle\\psi|Q_k|\\psi\\rangle\\). Maximizing \\(\\sum_k\\cos\\theta_k\\) subject to \\(\\sum_k\\theta_k\\ge\\pi\\) gives \\[\\langle\\chi_\\epsilon\\rangle\\le n\\cos\\frac\\pi n=n-2n\\sin^2\\frac\\pi{2n},\\] a gap of at least \\(2/n\\) below the AvN value \\(n\\).",
+        "Editorial note: for \\(n=4,6,8\\) the bound is \\(2.828\\), \\(5.196\\) and \\(7.391\\), the Tsirelson and chained-Bell values of the corresponding even cycles, which the paper shows are attained. For the odd cycle \\(C_5\\) the paper cites a true maximum of \\(3.944\\), below \\(5\\cos(\\pi/5)=4.045\\)."
+      ],
+      "transfer": "The geodesic-angle argument applies to any product of unitaries known to equal \\(-I\\), and could bound noncontextuality or Bell expressions built from operator identities in other scenarios, such as linear-system games with a known solution-group relation."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-03"
+}

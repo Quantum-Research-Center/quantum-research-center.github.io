@@ -888,7 +888,50 @@ def qec_decoder():
     return svg(''.join(out))
 
 
+def kirigami_decoding():
+    """A folded 30-qubit code block, a GPU decoder, and a tree of branching circuit paths."""
+    out = [grid(0, 0, W, H, 40)]
+    cx, cy = 230, 200
+    pts = []
+    for k in range(30):
+        r = 135 if k % 2 == 0 else 95
+        a = 2 * math.pi * k / 30
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    for k in range(15):
+        x1, y1 = pts[k]
+        x2, y2 = pts[29 - k]
+        if k % 3 == 0:
+            out.append(line(x1, y1, x2, y2, 'fig-line-2'))
+    out.append(path(pts, 'fig-link', True))
+    for k, (x, y) in enumerate(pts):
+        out.append(circle(x, y, 7, 'fig-node' if k % 2 == 0 else 'fig-hollow'))
+    out.append(line(cx, cy - 165, cx, cy + 165, 'fig-link'))
+    out.append(rect(470, 140, 170, 120, 'fig-wash-1', 8))
+    out.append(rect(505, 170, 100, 60, 'fig-fill-2', 6))
+    for k in range(5):
+        out.append(line(470, 155 + k * 22, 450, 155 + k * 22, 'fig-link'))
+        out.append(line(640, 155 + k * 22, 660, 155 + k * 22, 'fig-link'))
+    out.append(arrow(380, 200, 465, 200, 'fig-line-2'))
+    nodes = [(700, 200)]
+    level = nodes
+    for depth in range(1, 6):
+        nxt = []
+        n = 2 ** depth
+        for i in range(n):
+            y = 200 + (i - (n - 1) / 2) * (330 / n)
+            nxt.append((700 + depth * 90, y))
+        for i, (x, y) in enumerate(nxt):
+            px, py = level[i // 2]
+            out.append(line(px, py, x, y, 'fig-line-2' if i % 7 == 3 else 'fig-link'))
+        level = nxt
+    for x, y in [(700, 200)] + level:
+        out.append(circle(x, y, 4, 'fig-fill-1'))
+    out.append(arrow(645, 200, 690, 200, 'fig-line-2'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'quantinuum-real-time-gpu-decoding-helios': kirigami_decoding,
     'riverlane-140-million-series-d': qec_decoder,
     'anthropic-lattice-quantum-algorithms': module_lattice,
     'npt-bound-entanglement': npt_bound,

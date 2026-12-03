@@ -1,6 +1,18 @@
 {
-  "reviewed_on": "2026-12-01",
+  "reviewed_on": "2026-12-03",
   "problems": [
+    {
+      "id": "invariant-subspace",
+      "field": "Mathematics",
+      "problem": "Invariant subspace problem",
+      "question": "Does every bounded operator on a separable infinite-dimensional complex Hilbert space have a closed invariant subspace other than {0} and the whole space?",
+      "claimant": "Anthropic (internal Claude research model)",
+      "status": "Counterexample claimed; Lean proof posted",
+      "scope": "Claims a negative answer: a contraction on ℓ² with no nontrivial closed invariant subspace. The repository reports that Lean and an independent kernel check a Mathlib-only statement of the theorem; the build has not been independently reported, and no expert assessment has been published.",
+      "source": "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces",
+      "announced": "2026-12-02",
+      "category": "claimed"
+    },
     {
       "id": "yang-mills",
       "field": "Physics",

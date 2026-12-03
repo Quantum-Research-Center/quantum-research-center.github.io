@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-02",
+ "checked_on": "2026-12-03",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -46,6 +46,7 @@
    "https://openai.com/business/customer-stories/holidays-extras-codex",
    "https://openai.com/business/customer-stories/ifood",
    "https://openai.com/business/customer-stories/intentful-dots",
+   "https://openai.com/business/customer-stories/leave-a-nest",
    "https://openai.com/business/customer-stories/netomi-2026",
    "https://openai.com/business/customer-stories/revolut",
    "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
@@ -238,6 +239,7 @@
    "https://openai.com/index/braintrust",
    "https://openai.com/index/bringing-chatgpt-for-teachers-to-more-us-school-districts",
    "https://openai.com/index/bringing-chatgpt-to-genaimil",
+   "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
    "https://openai.com/index/broad-access-through-consistent-standards",
    "https://openai.com/index/browsecomp",
    "https://openai.com/index/bug-bounty-program",
@@ -505,6 +507,7 @@
    "https://openai.com/index/expanding-on-sycophancy",
    "https://openai.com/index/expanding-openai-academy-with-new-learning-paths",
    "https://openai.com/index/expanding-our-presence-in-brazil",
+   "https://openai.com/index/expanding-our-salesforce-partnership",
    "https://openai.com/index/expanding-stargate-to-michigan",
    "https://openai.com/index/expedia-jochen-koedijk",
    "https://openai.com/index/expert-council-on-well-being-and-ai",
@@ -1326,6 +1329,7 @@
    "https://openai.com/index/testing-robustness",
    "https://openai.com/index/text-and-code-embeddings-by-contrastive-pre-training",
    "https://openai.com/index/the-defenders-window",
+   "https://openai.com/index/the-demand-for-frontier-intelligence",
    "https://openai.com/index/the-den-family-social",
    "https://openai.com/index/the-eternal-complement",
    "https://openai.com/index/the-eus-next-chapter-in-ai-is-agentic",
@@ -2297,6 +2301,7 @@
    "https://deepmind.google/blog/introducing-gemini-38-live-with-live-avatar/",
    "https://deepmind.google/blog/introducing-gemini-4-argon/",
    "https://deepmind.google/blog/introducing-gemini-4-hydrogen/",
+   "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
    "https://deepmind.google/blog/introducing-gemini-4-neon/",
    "https://deepmind.google/blog/introducing-gemini-omni/",
    "https://deepmind.google/blog/introducing-gemma-4-12b-a-unified-encoder-free-multimodal-model/",
@@ -2525,12 +2530,14 @@
    "https://www.anthropic.com/research/redesigning-source-control",
    "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
    "https://www.anthropic.com/research/the-missing-map-of-the-sky",
+   "https://www.anthropic.com/research/wellbeing-ai-use",
    "https://www.anthropic.com/research/what-work-can-robots-do",
    "https://www.anthropic.com/research/working-with-ai"
   ],
   "anthropic-formal-math": [
    "https://github.com/anthropics/formal-math/tree/main/3sum-apsp",
    "https://github.com/anthropics/formal-math/tree/main/eth",
+   "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces",
    "https://github.com/anthropics/formal-math/tree/main/lattices",
    "https://github.com/anthropics/formal-math/tree/main/vp-vnp",
    "https://github.com/anthropics/formal-math/tree/main/zeta23"

@@ -1,0 +1,44 @@
+{
+  "id": "2612.00150",
+  "topic": "information",
+  "title": "The triangle inequality singles out the trace distance",
+  "authors": "Bartosz Regula",
+  "submitted": "2026-11-30",
+  "version": "v1",
+  "kind": "Theory",
+  "problem": "A classical divergence has many quantum extensions that agree on commuting states and obey data processing. Between the smallest, measured extension and Matsumoto's largest one lie whole families, as for the relative entropy. For the total variation distance, the minimal extension is the trace distance \\(\\tfrac12\\|\\rho-\\sigma\\|_1\\), but the maximal extension is strictly larger and equals \\(1\\) on every pair of distinct pure states. Is there a natural condition that picks out one quantum total variation distance?",
+  "result": "Yes. Any function on quantum states that equals the total variation distance on commuting states, obeys the data processing inequality and satisfies the triangle inequality is the trace distance.",
+  "significance": "Few quantum divergences have a characterization this simple. The result explains why the trace distance is the right quantum analogue of total variation, not only the convenient one: every other data-processing extension, including the maximal one, must fail to be a metric. The proof is one page and uses only Matsumoto's semidefinite formula for the maximal extension.",
+  "limitations": "The theorem is specific to total variation; for other divergences, such as relative entropies, the triangle inequality is not available as a selection rule. It assumes finite dimensions. The proof works through a chain of many nearby states, so it gives no quantitative statement about functions that satisfy the triangle inequality only approximately.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-03, the whole paper except the appendix proof of Matsumoto's variational formula. Editorial checks with a semidefinite solver: the maximal extension exceeds the trace distance for some random qubit and qutrit pairs and equals it for others; it equals \\(1\\) for two pure qubit states at trace distance \\(0.707\\); along the chain \\(\\rho_k\\) of the proof, the links sum exactly to the trace distance; and midpoints violate its triangle inequality by up to \\(0.18\\).",
+  "verified_on": "2026-12-03",
+  "methods_source_section": "Main theorem and proof, Eqs. (3) to (14)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "For classical distributions the total variation distance \\(T(p,q)=\\tfrac12\\|p-q\\|_1\\) is the largest difference in probability that any event can show. Any quantum extension that respects data processing lies between two extremes: the measured extension, which optimizes over measurements and equals the trace distance by Helstrom's theorem, and Matsumoto's maximal extension, an infimum over classical pairs \\((p,q)\\) and preparation channels that produce \\(\\rho\\) and \\(\\sigma\\). The maximal one has the variational form \\[T_{\\max}(\\rho,\\sigma)=\\inf\\{\\operatorname{Tr}Q:\\ Q\\ge0,\\ \\rho-\\sigma\\le Q\\le\\rho\\},\\] which differs from the trace distance only through the upper constraint \\(Q\\le\\rho\\).",
+    "The paper shows that the triangle inequality removes everything above the trace distance. The constraint \\(Q\\le\\rho\\) binds only when \\(\\rho\\) is small in some direction compared with \\(\\rho-\\sigma\\). Splitting the straight path from \\(\\rho\\) to \\(\\sigma\\) into \\(n\\) short steps makes each difference \\(\\varepsilon(\\rho-\\sigma)\\) tiny, while the states along the path stay full rank, so the constraint stops binding and each step costs exactly \\(\\varepsilon\\) times the trace distance. The triangle inequality adds the steps back up to the trace distance.",
+    "States without full rank are handled by mixing in a little of the maximally mixed state. The extra steps \\(\\rho\\to\\rho'\\) and \\(\\sigma'\\to\\sigma\\) join commuting pairs, where the function equals the classical total variation, and they cost at most \\(2\\delta\\). Letting \\(\\delta\\to0\\) finishes the proof. The argument uses the triangle inequality and data processing only in this sequence, so it also shows that the maximal extension, which obeys data processing, must break the triangle inequality."
+  ],
+  "methods": [
+    {
+      "technique": "Squeezing the maximal extension along a path",
+      "explanation": "Data processing alone gives an upper bound, the maximal extension, that is too weak for distant or nearly pure states. The constraint that makes it too large depends on how \\(\\rho\\) compares with \\(\\rho-\\sigma\\), and that comparison improves when the difference is made small. A triangle inequality is exactly what lets a long distance be estimated by many short ones.",
+      "math": [
+        "Let \\(\\lambda=\\min\\{\\lambda_{\\min}(\\rho),\\lambda_{\\min}(\\sigma)\\}>0\\), \\(n=\\lceil1/\\lambda\\rceil\\), \\(\\varepsilon=1/n\\) and \\(\\rho_k=(1-k\\varepsilon)\\rho+k\\varepsilon\\sigma\\). Then \\(\\rho_k-\\rho_{k+1}=\\varepsilon(\\rho-\\sigma)\\le\\varepsilon(\\rho-\\sigma)_+\\), and \\(\\rho_k\\ge\\lambda I\\ge\\varepsilon(\\rho-\\sigma)_+\\) because \\(\\operatorname{Tr}(\\rho-\\sigma)_+\\le1\\). So \\(Q=\\varepsilon(\\rho-\\sigma)_+\\) is feasible for \\(T_{\\max}(\\rho_k,\\rho_{k+1})\\), and \\[T(\\rho,\\sigma)\\le\\sum_{k=0}^{n-1}T_{\\max}(\\rho_k,\\rho_{k+1})\\le n\\varepsilon\\,\\tfrac12\\|\\rho-\\sigma\\|_1=\\tfrac12\\|\\rho-\\sigma\\|_1.\\]",
+        "Editorial check: for a random full-rank qubit pair with \\(n=4\\), a semidefinite solver gives \\(T_{\\max}(\\rho_k,\\rho_{k+1})=\\varepsilon\\cdot\\tfrac12\\|\\rho-\\sigma\\|_1\\) on every link, so the chain is tight, while \\(T_{\\max}\\) of the endpoints themselves can exceed the trace distance."
+      ],
+      "transfer": "The same path argument might identify other metrics among data-processing extensions, for example by testing whether a quantum Hellinger or Bures-type distance is forced once its maximal extension is shown to agree with the minimal one on nearby full-rank pairs."
+    },
+    {
+      "technique": "Reduction to full rank through commuting detours",
+      "explanation": "The path argument needs a positive smallest eigenvalue, but pure and low-rank states are the important cases. Mixing with the maximally mixed state moves any state into the interior at a cost the hypotheses already control, because a state and its mixture with the identity commute, so the classical total variation applies.",
+      "math": [
+        "With \\(\\rho'=(1-\\delta)\\rho+\\delta I/d\\) and \\(\\sigma'\\) defined likewise, the triangle inequality and the commuting case give \\[T(\\rho,\\sigma)\\le\\tfrac\\delta2\\|\\rho-I/d\\|_1+\\tfrac\\delta2\\|\\sigma-I/d\\|_1+(1-\\delta)\\tfrac12\\|\\rho-\\sigma\\|_1\\le2\\delta+\\tfrac12\\|\\rho-\\sigma\\|_1,\\] using the full-rank result for \\(\\rho',\\sigma'\\). Letting \\(\\delta\\to0\\) gives the claim for all states.",
+        "Editorial note: the failure of the triangle inequality for \\(T_{\\max}\\) is visible directly. For two distinct pure states \\(T_{\\max}=1\\) even when the trace distance is \\(0.707\\), and numerically, random qubit pairs \\(\\rho,\\sigma\\) with midpoint \\(\\omega=(\\rho+\\sigma)/2\\) give \\(T_{\\max}(\\rho,\\sigma)-T_{\\max}(\\rho,\\omega)-T_{\\max}(\\omega,\\sigma)\\) up to \\(0.18\\)."
+      ],
+      "transfer": "Detours through commuting neighbours are a general way to extend statements proved for faithful states to all states whenever a function is known exactly on commuting pairs, as for many classical-to-quantum extensions of divergences and resource monotones."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-03"
+}

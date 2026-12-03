@@ -1,6 +1,77 @@
 {
-  "reviewed_on": "2026-12-02",
+  "reviewed_on": "2026-12-03",
   "claims": [
+    {
+      "id": "anthropic-invariant-subspace-problem",
+      "date": "2026-12-02",
+      "field": "Mathematics (operator theory)",
+      "problem": "Invariant subspace problem on Hilbert space",
+      "known_since": "Posed in the mid-twentieth century and open since; Enflo and Read built counterexamples on Banach spaces in the 1970s and 1980s, but whether every bounded operator on a separable infinite-dimensional complex Hilbert space has a nontrivial closed invariant subspace was open.",
+      "claimant": "Anthropic",
+      "ai": "An internal Claude research model, which according to the repository discovered the result and wrote both the paper and its Lean 4 formalization; Anthropic researchers read and confirmed the argument and worked with Claude on the presentation",
+      "claim": "Counterexample claimed: a bounded operator (a contraction) on ℓ² whose only closed invariant subspaces are {0} and ℓ², so the invariant subspace problem has a negative answer",
+      "verification": "formal",
+      "summary": "Anthropic posted a five-page paper credited to “Claude (Anthropic)” and a Lean 4 proof in its formal-math repository on 2 December. The operator is a norm limit of nilpotent operators with cyclic vectors on nested finite-dimensional spaces, each a small perturbation of the previous one acting in every copy. The repository says Lean and the independent nanoda kernel check that Mathlib-only statements of the theorem, and of the negation of the problem as usually posed, are proved, and lists every deviation between the Lean route and the paper; we read the statement file, which matches the problem, but did not build the proof, and no operator theorist has yet published an assessment.",
+      "sources": [
+        {
+          "label": "Anthropic formal-math: isp-hilbert-spaces (paper and Lean proof)",
+          "url": "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces"
+        },
+        {
+          "label": "Paper: A counterexample to the invariant subspace problem on ℓ² (PDF)",
+          "url": "https://raw.githubusercontent.com/anthropics/formal-math/main/isp-hilbert-spaces/paper.pdf"
+        },
+        {
+          "label": "Lean statement file (Statement.lean)",
+          "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Statement.lean"
+        },
+        {
+          "label": "DEVIATIONS.md: differences between the Lean proof and the paper",
+          "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/DEVIATIONS.md"
+        }
+      ],
+      "register": [
+        "invariant-subspace"
+      ]
+    },
+    {
+      "id": "stabilizer-rank-exponential-liu-zhou",
+      "date": "2026-12-01",
+      "field": "Quantum computing",
+      "problem": "Exponential lower bound on the exact stabilizer rank of |T⟩^⊗n",
+      "known_since": "Conjectured by Bravyi, Smith and Smolin (2016); proven lower bounds had been polynomial, most recently Ω(n²/log n) (Sinha and Lovitz, 2026).",
+      "claimant": "Yinchen Liu and Huanyi Zhou (Tsinghua University)",
+      "ai": "ChatGPT Astra 6.2 obtained the exponential bound of Theorem 1 by applying OpenAI's 24 November preprint on spectral points of tensors; ChatGPT and Gemini 4 Neon assisted with the appendix bound, simplification, literature review and writing",
+      "claim": "Proof claimed, conditional on an unrefereed theorem in an OpenAI preprint: the exact stabilizer rank of |T⟩^⊗n is at least 2^(n/384), and of any product of n non-stabilizer states at least 2^(0.0656n)",
+      "verification": "unverified",
+      "summary": "The proof bounds stabilizer states with a spectral point from Strassen's asymptotic spectrum and builds a controlled-SWAP witness from T states whose value beats that bound, using OpenAI's planar Euclidean spectral points. The authors say they had considered spectral points before and that the model found the exponential bound; they verified all arguments. A concurrent paper by Ryan reaches an exponential bound by the same route and formalizes the implication in Lean with OpenAI's theorem as an input.",
+      "sources": [
+        {
+          "label": "arXiv:2612.02236",
+          "url": "https://arxiv.org/abs/2612.02236"
+        }
+      ],
+      "paper": "2612.02236"
+    },
+    {
+      "id": "veitch-conjecture-disproof-de-silva-zurel",
+      "date": "2026-12-01",
+      "field": "Quantum foundations",
+      "problem": "Veitch et al. conjecture that every Wigner-negative (contextual) qudit state is distillable to a universal magic state",
+      "known_since": "Conjectured by Veitch, Ferrie, Gross and Emerson (2012); Prakash and Gupta had shown only code-length-dependent counterexamples.",
+      "claimant": "Nadish de Silva (Simon Fraser University) and Michael Zurel (University of Waterloo)",
+      "ai": "A commercially available LLM, under the authors' direction, adapted the invariant-family argument of Kitzinger, Eisert and Kunjwal to this problem and developed substantial parts of the proofs; an LLM also helped draft the manuscript",
+      "claim": "Disproof claimed: for every odd dimension and number of qudits there is a Wigner-negative state from which no pure non-stabilizer state can be distilled, even with postselection; for the qutrit Strange state the fidelity ceiling is 3/5",
+      "verification": "unverified",
+      "summary": "The counterexample ρ=(2D·I−3A₀)/(2D²−3) passes a two-copy test whose convex hull contains all stabilizer states and is closed under stabilizer protocols, while keeping fidelity with every pure magic state below one. Our numerical checks of the test for small dimensions agree with the paper's lemmas; the paper is unrefereed.",
+      "sources": [
+        {
+          "label": "arXiv:2612.01428",
+          "url": "https://arxiv.org/abs/2612.01428"
+        }
+      ],
+      "paper": "2612.01428"
+    },
     {
       "id": "anthropic-lattice-quantum-module-lwe",
       "date": "2026-11-30",

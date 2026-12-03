@@ -1,0 +1,114 @@
+{
+  "slug": "quantinuum-real-time-gpu-decoding-helios",
+  "title": "Quantinuum decodes a universal logical computation on a GPU in real time",
+  "summary": "Quantinuum has run a small universal fault-tolerant gate set on eight logical qubits packed into one 30-qubit block of Bring's code, with an NVIDIA GPU decoding the error-correction data fast enough to choose the next operation mid-circuit. It is a demonstration of integration at code distance three, not of high-fidelity logic: the Toffoli gate produced the correct eight-qubit output in about 55% of accepted shots.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a ring of 30 qubits with fold lines across it, an arrow to a decoder chip, and a branching tree of circuit paths."
+  },
+  "key_points": [
+    "On 2 December 2026 Quantinuum published a preprint (arXiv:2612.02257, submitted 1 December) and announced what it calls the first universal fault-tolerant logical computation guided by real-time GPU decoding.",
+    "Eight logical qubits share one block of Bring's code, a [[30,8,3]] high-rate code, on the 98-qubit Helios trapped-ion computer; non-Clifford gates are teleported in from a separate seven-qubit Steane block.",
+    "An NVIDIA Grace Hopper GPU, linked by NVQLink, ran belief-propagation decoding during each shot; the median call took 1.17 ms and the slowest 34 ms, against a 40 ms circuit layer.",
+    "Fidelities are modest and the shots are postselected: the addressable Toffoli reached 54.9% eight-qubit block fidelity after decoding, and its final decoding was done offline. The authors state the goal was integration, not high fidelity or break-even."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-03",
+  "status": "published",
+  "topic": "discoveries",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "On 2 December 2026 Quantinuum announced, with a preprint by 25 of its researchers posted to arXiv the day before, what it describes as the industry's first universal, fault-tolerant logical computation guided by real-time GPU decoding. The experiment ran on Helios, the company's 98-qubit trapped-ion computer, connected through NVIDIA's NVQLink interconnect to an NVIDIA Grace Hopper processor running the decoder.",
+        "The paper reports four experiments of increasing complexity on eight logical qubits: randomized benchmarking of the cheap native gates, a teleported \\(T\\) gate followed by its inverse, a non-Clifford rotation acting on all eight logical qubits at once, and a Toffoli gate on three chosen logical qubits. In every case the decoder ran while the circuit was executing, and in the teleportation steps its answer decided which operation came next."
+      ],
+      "stats": [
+        {
+          "value": "8",
+          "label": "logical qubits in one 30-qubit code block"
+        },
+        {
+          "value": "1.17 ms",
+          "label": "median decoder call, 61,428 calls"
+        },
+        {
+          "value": "54.9%",
+          "label": "Toffoli block fidelity after decoding"
+        }
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Eight logical qubits in one block",
+      "paragraphs": [
+        "Most error-correction experiments give each logical qubit its own patch of physical qubits. Bring's code, a hyperbolic surface code with parameters \\([[30,8,3]]\\), stores eight logical qubits in 30 data qubits and corrects any single error. Codes in its family keep a constant ratio of logical to physical qubits as they grow, which is why high-rate codes of this kind are expected to cut the qubit cost of fault tolerance. The price is that the logical qubits share physical qubits, so acting on one without disturbing the others is hard, and the checks are not local in the plane, which needs hardware that can connect distant qubits. Helios moves its ions, so any two can interact.",
+        "The team builds its gates in two layers. Symmetries of the code give logical gates almost for free: relabelling qubits (automorphisms), or folding the code along a mirror symmetry and acting on the paired qubits (fold-transversal gates). Quantinuum calls these gates origami. They are not universal, so \\(S\\) and \\(T\\) resource states are prepared in a separate seven-qubit Steane block and teleported into a chosen logical qubit by code surgery through a three-qubit adapter. A compiler chooses origami gates that steer the target operation onto the port qubit. Folding plus cutting gives the paper its name for the method, quantum kirigami."
+      ],
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "Why the decoder has to be fast",
+      "paragraphs": [
+        "A teleported \\(T\\) gate succeeds only up to a correction, and whether the correction is needed depends on a logical measurement that is itself noisy. The decoder must turn the raw syndrome bits into a corrected answer before the circuit reaches the gate that depends on it; if it is slow, the computation stalls, and if requests arrive faster than they are answered, a backlog grows. The paper also decodes across gates rather than after each one, which saves rounds of syndrome measurement but enlarges the decoding problem.",
+        "The decoder, belief propagation with ordered-statistics decoding running through NVIDIA's CUDA-Q QEC library, handled 61,428 calls over 31,600 completed shots. The median call took 1.17 ms, the 99th percentile 11.54 ms and the longest 34.17 ms, all below the 40 ms that one layer of the logical circuit takes on Helios. That margin is what this demonstration needs on a trapped-ion machine; it says little about the much tighter, microsecond-scale budgets of superconducting hardware."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "What the numbers show",
+      "paragraphs": [
+        "In the benchmark of the native gates, decoding cut the error of the eight-qubit block per gate layer from 10.79% to 0.719%, a factor of 15. Quantinuum's release presents this as the improvement from GPU decoding; it is a comparison of the same shots with and without the decoder's corrections, not an improvement over an earlier machine. The teleported \\(T\\) and \\(T^\\dagger\\) circuit kept all eight logical qubits correct in 83.5% of accepted shots, and the eight-qubit rotation showed coherence of 0.63 and 0.67 where the ideal value is 0.71.",
+        "The Toffoli is the hardest test: seven teleported \\(T\\) gates, each with a decoder decision, so 128 possible paths through the circuit. Raw outcomes matched the expected eight-bit string in 0.6% of shots, close to random guessing, and decoding raised this to 54.9%; the three-qubit truth table agreed in 64.6% of shots. The branch decisions were decoded live, but the final decoding of the Toffoli was done afterwards, offline. In all experiments, shots were discarded when leakage was detected or a resource-state check flagged an error, and 75.3% of Toffoli shots were kept."
+      ],
+      "source_refs": [
+        1,
+        4
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "The authors are explicit that the aim was to show all the pieces working together, not high-fidelity logic or performance beyond unencoded qubits: the code has distance three, the Toffoli succeeds about half the time, and some results depend on postselection. What is new is the combination of a high-rate code, an addressable universal gate set and a decoder that steers the computation in real time. It complements Quantinuum's October result on a single color-code logical qubit, which showed low error rates but not computation.",
+        "The paper also names what will not scale as is. The detector error models were precomputed for every circuit path, and their number grows exponentially with the number of decisions; decoding across many gates can grow badly with circuit depth; and BP+OSD will need faster successors for larger codes. Quantinuum presents the result as a step towards Apollo, the fault-tolerant machine it plans for 2029; that date is a company goal."
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "N. C. Brown et al. (Quantinuum), Real-time decoding of quantum kirigami for fast computation with a high-rate code, arXiv:2612.02257, submitted 1 December 2026",
+      "url": "https://arxiv.org/abs/2612.02257"
+    },
+    {
+      "title": "Quantinuum press release: Quantinuum demonstrates first fault-tolerant quantum computation enabled by real-time GPU decoding, 2 December 2026",
+      "url": "https://www.quantinuum.com/press-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding"
+    },
+    {
+      "title": "Quantinuum blog: Quantinuum demonstrates real-time decoding with universal logic, 2 December 2026",
+      "url": "https://www.quantinuum.com/blog/quantinuum-demonstrates-real-time-decoding-with-universal-logic"
+    },
+    {
+      "title": "Quantum Computing Report: Quantinuum demonstrates real-time GPU-decoded universal fault-tolerant computation on 98-qubit Helios processor, 2 December 2026",
+      "url": "https://quantumcomputingreport.com/quantinuum-demonstrates-real-time-gpu-decoded-universal-fault-tolerant-computation-on-98-qubit-helios-processor/"
+    }
+  ],
+  "related_articles": [
+    "quantinuum-color-code-error-record",
+    "riverlane-140-million-series-d"
+  ]
+}
