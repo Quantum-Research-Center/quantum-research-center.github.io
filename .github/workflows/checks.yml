@@ -35,7 +35,7 @@ jobs:
       - name: Tests
         run: python3 -m unittest discover -s tests -v
       - uses: actions/upload-pages-artifact@v3
-        if: github.repository == 'Quantum-Research-Center/quantumresearchcenter' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.repository == 'Quantum-Research-Center/quantum-research-center.github.io' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: _site
 
@@ -43,7 +43,7 @@ jobs:
   # the personal mirror still builds and checks every push but never deploys.
   deploy:
     needs: build
-    if: github.repository == 'Quantum-Research-Center/quantumresearchcenter' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Quantum-Research-Center/quantum-research-center.github.io' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
