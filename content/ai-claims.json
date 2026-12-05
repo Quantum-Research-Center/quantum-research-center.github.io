@@ -1,6 +1,130 @@
 {
-  "reviewed_on": "2026-12-03",
+  "reviewed_on": "2026-12-05",
   "claims": [
+    {
+      "id": "strong-simulation-qrom-pke-cakan-khurana-tomer",
+      "date": "2026-12-03",
+      "field": "Quantum computing and cryptography",
+      "problem": "Exponential heavy-variable conjecture (strong simulation of quantum query algorithms) and public-key encryption in the quantum random-oracle model",
+      "known_since": "Blanc, Docter, Strassle and Tan posed the conjecture at FOCS 2026 and proved it for a constant number of query rounds; whether public-key encryption with decryption errors can exist in the quantum random-oracle model was open after partial impossibility results in 2026.",
+      "claimant": "Alper Cakan, Dakshita Khurana and Kabir Tomer",
+      "ai": "ChatGPT 6-Astra, which according to the authors helped reduce the encryption question to a strong simulation theorem, and ChatGPT 6.2-Astra, which proved that theorem; the paper's own, simpler proof was also developed interactively with ChatGPT",
+      "claim": "Proof claimed: quantum query algorithms can be simulated classically with \\(\\mathrm{poly}(q,1/\\varepsilon,\\log(1/\\delta))\\) queries, proving the conjecture, and hence public-key encryption with classical keys is impossible in the quantum random-oracle model even with decryption errors",
+      "verification": "unverified",
+      "summary": "The arXiv preprint (3 December) proves the exponential heavy-variable conjecture for all quantum query algorithms, giving a classical simulator whose cost depends only logarithmically on the fraction of inputs where it may fail. That logarithmic dependence survives a union bound over all candidate keys, which yields a query-efficient attack on any public-key scheme with classical keys built from a quantum-accessible random oracle. The authors credit ChatGPT 6.2-Astra with the first proof of the simulation theorem; the paper has not been refereed.",
+      "sources": [
+        {
+          "label": "arXiv:2612.06198",
+          "url": "https://arxiv.org/abs/2612.06198"
+        }
+      ],
+      "paper": "2612.06198"
+    },
+    {
+      "id": "cadney-linden-winter-separable-fanizza",
+      "date": "2026-12-03",
+      "field": "Quantum information theory",
+      "problem": "Whether every balanced classical entropy inequality holds for von Neumann entropy (Cadney–Linden–Winter question)",
+      "known_since": "Raised by Cadney, Linden and Winter in 2012 and listed as an open problem since; it was unknown whether any balanced Shannon-entropy inequality fails for quantum states.",
+      "claimant": "Marco Fanizza",
+      "ai": "Large language models, which according to the author were used to find the results and draft the text; the author revised the material",
+      "claim": "Counterexample claimed: fully separable five-qubit states, four of whose registers are classical bits, violate the Zhang–Yeung inequality conditioned on the fifth register",
+      "verification": "formal",
+      "summary": "The preprint (arXiv 3 December, posted earlier on GitHub) gives a mixture of six product states whose conditioned Zhang–Yeung value is \\(\\tfrac1{21}\\varepsilon^2\\ln\\varepsilon^2+O(\\varepsilon^2)<0\\), and a Fourier-measurement construction that turns any classical violation of a dual inequality into a separable one. The author reports a Lean formalization of the existence of a separable five-qubit violation; we did not build it, but our exact evaluation confirms the sign, which appears only for \\(\\varepsilon\\) below about \\(2\\times10^{-5}\\). Hua Sun independently answered the same question with a pure-state counterexample (arXiv:2612.03820), without AI.",
+      "sources": [
+        {
+          "label": "arXiv:2612.06097",
+          "url": "https://arxiv.org/abs/2612.06097"
+        },
+        {
+          "label": "Code and Lean formalization (conditional-zhang-yeung)",
+          "url": "https://github.com/fanizzamarco/conditional-zhang-yeung"
+        },
+        {
+          "label": "Independent counterexample by Hua Sun, arXiv:2612.03820",
+          "url": "https://arxiv.org/abs/2612.03820"
+        }
+      ],
+      "paper": "2612.06097"
+    },
+    {
+      "id": "gaussian-noise-capacity-squeezed-cat-lin",
+      "date": "2026-12-03",
+      "field": "Quantum information theory",
+      "problem": "Quantum capacity of the additive Gaussian noise channel beyond the thermal-input bound",
+      "known_since": "The thermal-state lower bound, positive only for noise \\(\\sigma<1/\\sqrt e\\), has stood since 1999, and attempts with GKP codes had not exceeded it.",
+      "claimant": "Mao Lin (AWS Quantum Technologies)",
+      "ai": "Anthropic's Claude Fable 5.1, which according to the author searched for and optimized the non-Gaussian inputs, explored approaches and drafted arguments",
+      "claim": "Improvement claimed: three-component squeezed cat codes have positive coherent information up to \\(\\sigma=0.6304\\), so the capacity is positive beyond \\(1/\\sqrt e\\); plus a tighter closed-form upper bound",
+      "verification": "unverified",
+      "summary": "The preprint certifies with interval arithmetic that squeezed cat-code inputs keep positive coherent information up to \\(\\sigma=0.6304\\), narrowing the window where the capacity's zero point lies to \\(0.6304<\\sigma<1/\\sqrt2\\). The certified rates are tiny, about \\(10^{-10}\\) bits per use at the frontier, and a concurrent update of another paper certifies non-Gaussian inputs at somewhat lower noise. The certificates have not been independently checked.",
+      "sources": [
+        {
+          "label": "arXiv:2612.04887",
+          "url": "https://arxiv.org/abs/2612.04887"
+        }
+      ],
+      "paper": "2612.04887"
+    },
+    {
+      "id": "eb-channel-second-order-capacity-song-fang",
+      "date": "2026-12-03",
+      "field": "Quantum information theory",
+      "problem": "Second-order classical capacity of entanglement-breaking channels with entangled codewords",
+      "known_since": "Shor's 2002 additivity theorem fixes the first-order capacity; second-order expansions were known only for subclasses (image-additive and classical-quantum channels), leaving open whether entangled codewords help at second order for general entanglement-breaking channels.",
+      "claimant": "Zhiwei Song and Kun Fang",
+      "ai": "OpenAI GPT-6 Astra, which according to the authors primarily developed the proof of the main result and assisted with drafting",
+      "claim": "Proof claimed: for every finite-dimensional entanglement-breaking channel, \\(\\log M(n,\\varepsilon)=nC+\\sqrt{nV_\\varepsilon}\\,\\Phi^{-1}(\\varepsilon)+o(\\sqrt n)\\), so entangled encoding gives no second-order advantage",
+      "verification": "unverified",
+      "summary": "The preprint proves a converse that matches the known product-code second-order rate for all entanglement-breaking channels, using their measure-and-prepare structure, and constructs an example where product codes gain a correction of order \\(n^{1/3}\\) beyond the Gaussian approximation. The authors credit GPT-6 Astra with primarily developing the proof of the main theorem; it has not been refereed, and we did not review it in detail.",
+      "sources": [
+        {
+          "label": "arXiv:2612.05246",
+          "url": "https://arxiv.org/abs/2612.05246"
+        }
+      ]
+    },
+    {
+      "id": "openai-smooth-poincare-dimension-four",
+      "date": "2026-12-04",
+      "field": "Mathematics (topology)",
+      "problem": "Smooth four-dimensional Poincaré conjecture",
+      "known_since": "Open since the topological case was settled by Freedman in 1982; it is the last unresolved case of the generalized Poincaré conjecture, and no proposed exotic four-sphere had been verified.",
+      "claimant": "OpenAI",
+      "ai": "An unnamed internal OpenAI model, which according to the repository produced the manuscripts; the accompanying Lean formalization is posted with them",
+      "claim": "Disproof claimed: smooth homotopy four-spheres not diffeomorphic to the standard four-sphere, in fact infinitely many smoothings of \\(S^4\\), so the smooth Poincaré conjecture fails in dimension four",
+      "verification": "formal",
+      "summary": "OpenAI added six manuscripts to its openai/math repository in an edition dated 4 December (committed in the early hours of 5 December UTC). A 177-page paper builds exotic four-spheres detected by Khovanov skein lasagna modules; companion papers use nonabelian monopole counts to obtain infinitely many smoothings, one with Yamabe invariant exactly \\(-8\\sqrt2\\,\\pi\\). The repository says a Lean proof, by a route that differs from the papers, establishes the Mathlib-based statement that some smooth four-manifold homotopy equivalent to \\(S^4\\) is not diffeomorphic to it, with only the standard axioms; we read the statement file but did not build the proof, and no topologist has yet published an assessment.",
+      "sources": [
+        {
+          "label": "OpenAI math repository: history entry for 4 December (family 381)",
+          "url": "https://github.com/openai/math/blob/main/history.md"
+        },
+        {
+          "label": "Preprint: Exotic four-spheres detected by Khovanov homology (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+        },
+        {
+          "label": "Preprint: Polynomial monopole degrees and infinitely many exotic four-spheres",
+          "url": "https://github.com/openai/math/tree/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026"
+        },
+        {
+          "label": "Lean scope note for family 381",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/381.md"
+        },
+        {
+          "label": "Lean comparator statement (SmoothPoincare.lean)",
+          "url": "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SmoothPoincare.lean"
+        },
+        {
+          "label": "OfficeChai report",
+          "url": "https://officechai.com/ai/openai-says-it-has-disproved-the-smooth-4d-poincare-conjecture-the-last-open-piece-of-maths-most-famous-shape-problem/"
+        }
+      ],
+      "register": [
+        "smooth-poincare-4d"
+      ]
+    },
     {
       "id": "anthropic-invariant-subspace-problem",
       "date": "2026-12-02",

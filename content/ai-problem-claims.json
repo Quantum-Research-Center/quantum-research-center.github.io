@@ -1,6 +1,18 @@
 {
-  "reviewed_on": "2026-12-03",
+  "reviewed_on": "2026-12-05",
   "problems": [
+    {
+      "id": "smooth-poincare-4d",
+      "field": "Mathematics",
+      "problem": "Smooth Poincaré conjecture in dimension four",
+      "question": "Is every smooth four-manifold homotopy equivalent to the four-sphere diffeomorphic to it?",
+      "claimant": "OpenAI (unnamed internal model)",
+      "status": "Disproof claimed; Lean proof posted",
+      "scope": "Claims exotic smooth four-spheres, and infinitely many of them, via Khovanov skein lasagna modules and nonabelian monopole counts. The repository reports a Lean proof of a Mathlib-based negation of the conjecture by a route different from the papers; the build has not been independently reported, and no expert assessment has been published.",
+      "source": "https://github.com/openai/math/blob/main/history.md",
+      "announced": "2026-12-04",
+      "category": "claimed"
+    },
     {
       "id": "invariant-subspace",
       "field": "Mathematics",

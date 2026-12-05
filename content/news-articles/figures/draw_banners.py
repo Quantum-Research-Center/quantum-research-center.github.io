@@ -930,7 +930,34 @@ def kirigami_decoding():
     return svg(''.join(out))
 
 
+def pqc_statement():
+    """Three linked agency nodes and nine company nodes joined in one network, and an arrow from an open padlock to a padlock built from lattice points."""
+    out = [grid(0, 0, W, H, 40)]
+    agencies = [(110, 110), (110, 200), (110, 290)]
+    companies = [(330 + 130 * math.cos(a), 200 + 150 * math.sin(a)) for a in [math.pi * (-0.5 + k / 8) for k in range(9)]]
+    for a in agencies:
+        for c in companies:
+            out.append(line(a[0], a[1], c[0], c[1], 'fig-ref'))
+    out.append(line(110, 110, 110, 290, 'fig-line-2'))
+    for x, y in agencies:
+        out.append(circle(x, y, 16, 'fig-fill-1'))
+    for x, y in companies:
+        out.append(circle(x, y, 9, 'fig-node'))
+    out.append(path([(600, 210), (600, 150), (625, 120), (675, 120), (700, 150), (700, 175)], 'fig-ref'))
+    out.append(rect(575, 210, 150, 120, 'fig-wash-1', 10))
+    out.append(circle(650, 260, 12, 'fig-hollow'))
+    out.append(line(650, 272, 650, 300, 'fig-link'))
+    out.append(arrow(750, 260, 845, 260, 'fig-line-2'))
+    out.append(path([(910, 210), (910, 150), (935, 120), (985, 120), (1010, 150), (1010, 210)], 'fig-line-2'))
+    out.append(rect(880, 210, 160, 130, 'fig-wash-2', 10))
+    for i in range(6):
+        for j in range(5):
+            out.append(circle(902 + i * 23 + (j % 2) * 8, 230 + j * 22, 3.5, 'fig-fill-2' if (i + 2 * j) % 5 < 2 else 'fig-fill-muted'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'government-industry-pqc-statements': pqc_statement,
     'quantinuum-real-time-gpu-decoding-helios': kirigami_decoding,
     'riverlane-140-million-series-d': qec_decoder,
     'anthropic-lattice-quantum-algorithms': module_lattice,
