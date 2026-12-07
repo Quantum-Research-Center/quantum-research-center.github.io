@@ -1,17 +1,17 @@
 {
   "slug": "government-industry-pqc-statements",
-  "title": "U.S. agencies and tech companies urge a faster move to post-quantum cryptography, citing AI",
-  "summary": "On 2 December the National Security Agency, CISA and the Office of the National Cyber Director said frontier AI models have made mathematical discoveries that affect some cryptography in use, though not an immediate and widespread threat. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed the call to accelerate migration to NIST's post-quantum standards. Neither statement names the discoveries or sets a new deadline.",
+  "title": "U.S. agencies and AI labs urge a faster move to post-quantum cryptography after AI found cryptographic weaknesses",
+  "summary": "On 2 December the NSA, CISA and the Office of the National Cyber Director said frontier AI models had made discoveries affecting some cryptography in use, though not an immediate and widespread threat, and eight technology companies backed a faster move to NIST's post-quantum standards. On 5 December OpenAI and Anthropic said their unreleased models had separately found weaknesses in the mathematics of some cryptography that protects the internet, unrelated to Anthropic's lattice papers and not affecting the post-quantum standards. Neither the labs nor the agencies have named the algorithms.",
   "banner": {
     "file": "banner.svg",
     "alt": "Illustration: three linked agency nodes connected to nine company nodes, and an arrow from an open padlock to a padlock built from lattice points."
   },
   "key_points": [
-    "On 2 December 2026 the Office of the National Cyber Director, the NSA and CISA issued a joint statement saying U.S. AI companies have disclosed discoveries that affect the security of some cryptography currently in use.",
-    "The agencies' current assessment, made with those companies, is that the advances do not present an immediate and widespread threat; they call for an expedited upgrade of digital infrastructure.",
-    "A two-sentence statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, posted on 2 and 3 December, backs moving to NIST's post-quantum standards as soon as possible; Anthropic's copy also lists Meta.",
-    "The only such discovery made public is Anthropic's of 30 November: quantum algorithms for module lattices that reviewers called galactic, far too costly to threaten the standards.",
-    "No new standard, algorithm change or deadline was announced, and the statements do not say which discoveries were disclosed."
+    "On 2 December 2026 the Office of the National Cyber Director, the NSA and CISA said U.S. AI companies had disclosed discoveries affecting the security of some cryptography in use, but not an immediate and widespread threat.",
+    "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed moving to NIST's post-quantum standards as soon as possible; Anthropic's copy also lists Meta.",
+    "On 5 December OpenAI and Anthropic said researchers testing unreleased models had separately found weaknesses in the underlying mathematics of some internet cryptography, reported them to the government, and are withholding methods and timelines.",
+    "The labs say the weaknesses do not affect NIST's post-quantum standards and are unrelated to Anthropic's 30 November lattice papers; they are moving their own systems to post-quantum cryptography in the first half of 2027.",
+    "No algorithm has been named; a claim relayed by Bruce Schneier that elliptic-curve P-256 is affected is second-hand and unconfirmed."
   ],
   "author": "Quantum Research Center",
   "published": "2026-12-05",
@@ -35,13 +35,17 @@
     {
       "heading": "Which discoveries",
       "paragraphs": [
-        "Neither statement says what was disclosed. The one relevant result made public is Anthropic's release of 30 November, covered in our explainer: four papers and a Lean formalization in which an internal Claude model gives quasi-polynomial-time quantum algorithms for module lattices, the structure beneath the NIST standards ML-KEM and ML-DSA. The Cryptography Incident Review Group, which assessed the results before release, called the attack galactic: it would need far more than \\(2^{1000}\\) quantum operations against the smallest standard parameters, and the group advised continuing the move to post-quantum cryptography.",
-        "CNBC, reporting the agencies' statement on 2 December, described it as following a significant encryption breakthrough and quoted the NSA as saying the threat, \"alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information\"; we did not find that sentence in the joint statement on CISA's site. Cloudflare's chief executive, Matthew Prince, wrote on X, as quoted by CNBC on 3 December: \"Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet,\" adding that \"we have time before any potential techniques are released\". That suggests the briefings went beyond what has been published, but nothing more specific is on the record."
+        "Neither government statement says what was disclosed. On 5 December OpenAI and Anthropic published a joint statement that fills in part of the picture. According to the two labs, researchers at each company, testing unreleased models in recent months, separately found weaknesses in some of the cryptography that protects the internet. They describe the weaknesses as lying in the underlying mathematics, present all along, not as implementation bugs. They say they reported the findings promptly to the U.S. government, consulted it on what to disclose and when, and that the government's 2 December announcement referred to these discoveries.",
+        "The labs give three limits. The findings, they say, do not affect NIST's post-quantum standards, are not an immediate threat to the public, and are unrelated to Anthropic's papers of 30 November on quantum algorithms for lattices, covered in our explainer. That rules out the reading, suggested by the timing and by some earlier coverage, that the government was responding to the lattice result. The labs have restricted access to the findings and are not publishing methods or discovery timelines, and both say they are adding safeguards so their models do not help develop attacks on widely used cryptography.",
+        "No algorithm has been named by the labs or the agencies. BleepingComputer, reporting the labs' statement on 5 December, noted that Bruce Schneier had written that a source told him elliptic-curve P-256 had been broken, while cautioning that he did not know the technical details and that cryptographers use the word broken loosely; the same report said Google had announced this week that Chrome will stop trusting certificate authorities using ECDSA P-256 keys from 15 March 2027, and that any link to the AI findings is unclear. We have not confirmed either point independently. Earlier, CNBC quoted Cloudflare's chief executive, Matthew Prince: \"Yes, we were briefed on something. Yes, it's a big deal. No, we can't give you all the details yet.\""
       ],
       "source_refs": [
+        8,
+        9,
+        10,
+        11,
         6,
         7,
-        4,
         5
       ]
     },
@@ -49,13 +53,13 @@
       "heading": "What the statements do and do not change",
       "paragraphs": [
         "The advice itself is not new. NIST published its first post-quantum standards in 2024, two based on lattices (ML-KEM for key establishment, ML-DSA for signatures) and one hash-based signature scheme (SLH-DSA), and U.S. agencies have urged migration since. What is new is the stated reason. Until now the case for moving was that a large fault-tolerant quantum computer running Shor's algorithm would break RSA and elliptic-curve cryptography; the agencies now add that AI systems solving hard mathematical problems may weaken cryptography faster than expected.",
-        "There is an apparent tension. The only published discovery concerns the lattice problems under two of the standards the statements recommend. The reviewers' reasoning resolves it: the claimed quantum attack is far from practical, whereas RSA and elliptic curves, which the standards replace, fall to Shor's algorithm on a sufficiently large quantum computer. Moving now still removes a known long-term risk, and the newer schemes can be replaced or combined if a practical attack appears.",
-        "The statements set no deadline, change no standard and name no algorithm to avoid. CNBC reported that shares of cybersecurity and quantum-computing companies, including CrowdStrike, Palo Alto Networks, IBM and IonQ, rose between 6 and 10 percent in premarket trading on 3 December. Things to watch are whether the briefed techniques are published, whether NIST or the review group revises any assessment of ML-KEM and ML-DSA, and what the agencies' promised coordination with critical-infrastructure providers amounts to."
+        "The labs' statement removes an apparent tension in the advice. Before it, the only published discovery concerned the lattice problems beneath two of the standards being recommended. The labs now say the weaknesses they found do not affect the post-quantum standards, which rest on different mathematics, and that the lattice papers are a separate matter whose reviewers judged the attack far from practical. The cryptography at risk is therefore, by their account, among the schemes the standards replace, which would make migration more urgent than the quantum-computing timeline alone suggested. OpenAI and Anthropic say they are bringing their own migration forward from several years out to the first half of 2027, with critical systems finishing earlier.",
+        "The statements set no public deadline, change no standard and name no algorithm to avoid. CNBC reported that shares of cybersecurity and quantum-computing companies, including CrowdStrike, Palo Alto Networks, IBM and IonQ, rose between 6 and 10 percent in premarket trading on 3 December. Things to watch are whether the affected algorithms are disclosed, whether NIST or browser vendors change their guidance on classical public-key cryptography, and what the agencies' promised coordination with critical-infrastructure providers amounts to."
       ],
       "source_refs": [
         1,
-        5,
-        7
+        8,
+        5
       ]
     }
   ],
@@ -87,11 +91,28 @@
     {
       "title": "Cryptography Incident Review Group: Initial assessment, 30 November 2026",
       "url": "https://cirg.org/statements/1/"
+    },
+    {
+      "title": "Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography, 5 December 2026",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+      "title": "OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography, 5 December 2026",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+    },
+    {
+      "title": "BleepingComputer: Anthropic, OpenAI confirm flaws in cryptography securing the internet, 5 December 2026",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/"
+    },
+    {
+      "title": "Engadget: OpenAI and Anthropic confirm their models found weaknesses in the internet's encryption, 5 December 2026",
+      "url": "https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption/"
     }
   ],
   "related_articles": [
     "anthropic-lattice-quantum-algorithms",
     "quantum-safe-security",
     "qkd-pqc-8000-km-sc26-demo"
-  ]
+  ],
+  "updated": "2026-12-06"
 }

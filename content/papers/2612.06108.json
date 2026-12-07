@@ -1,0 +1,45 @@
+{
+  "id": "2612.06108",
+  "topic": "computing",
+  "title": "Which Cliffords need one, two or three global entangling gates",
+  "authors": "Jonathan Nemirovsky, Lee Peleg, Amit Ben Kish, Yotam Shapira",
+  "submitted": "2026-12-03",
+  "version": "v1",
+  "kind": "Theory and numerics",
+  "problem": "Trapped ions can apply programmable all-to-all entangling gates, each a commuting product of controlled-\\(Z\\) interactions chosen by a symmetric binary matrix. With free single-qubit Cliffords, any \\(n\\)-qubit Clifford needs at most four such gates, and some need four. Given a Clifford, can one decide efficiently whether one, two or three gates suffice, and find such a decomposition, without ancillas?",
+  "result": "The paper gives complete decision and synthesis procedures. A Clifford needs at most one multiqubit gate if and only if every qubit has a single-qubit Pauli mapped to a Pauli on the same qubit; this is decided in \\(O(n^2)\\) time. Two gates are decided and synthesized in polynomial time through a graph criterion on the boundary single-qubit layers. Three gates have a complete procedure with an exponential worst-case bound, though benchmarks up to 59 qubits ran in times consistent with polynomial scaling. The four-gate construction is also shown to be polynomial-time, and four gates are necessary in the worst case even for CNOT circuits.",
+  "significance": "Gate counts with global gates translate directly into run time and error on trapped-ion hardware, where each multiqubit gate is a costly laser operation. A near-complete classification of which Cliffords need how many such gates lets compilers pick the shortest implementation exactly, and contrasts with the hardness of optimal Clifford synthesis from two-qubit gates.",
+  "limitations": "Whether the three-gate decision problem is in polynomial time is open; the polynomial-looking runtimes are empirical on generated inputs. The model assumes all-to-all programmable gates of a specific form and free single-qubit Cliffords, and does not count the cost of implementing each gate or of its matrix. The benchmarks sample inputs built from random layers rather than uniformly random Cliffords. No AI statement appears in the paper.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-06: Sections I to V.2 and the statements of later sections; the three-gate algorithm and the appendices were not checked. Editorial checks over \\(\\mathbb F_2\\) with \\(n=6\\): all 300 Cliffords built as local layer, one random \\(Z\\)-type multiqubit gate, local layer passed the removability test of Theorem 1, while none of 300 random four-gate products did; and for 300 random products \\(U_{\\rm MQ}^{(Z)}(\\zeta)H(h)U_{\\rm MQ}^{(X)}(\\xi)\\), the conditions of Theorem 2 held and the matrices of Eq. (16) reconstructed \\(U\\) exactly.",
+  "verified_on": "2026-12-06",
+  "methods_source_section": "Sections III to V (symplectic representation, Theorems 1 to 3)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "In the symplectic picture an \\(n\\)-qubit Clifford is a \\(2n\\times2n\\) binary matrix preserving the commutation form. The global gate \\(U_{\\rm MQ}^{(Z)}(\\zeta)\\), a product of controlled-\\(Z\\) gates on the pairs marked by a symmetric binary matrix \\(\\zeta\\) together with single-qubit phases on its diagonal, acts as \\(\\begin{pmatrix}I&0\\\\\\zeta&I\\end{pmatrix}\\), and its \\(X\\)-type version as \\(\\begin{pmatrix}I&\\xi\\\\0&I\\end{pmatrix}\\). Single-qubit Cliffords are free. A recent result showed that four global gates always suffice; the question here is which Cliffords need fewer and how to find the short decompositions.",
+    "For one gate the answer is local. Call a qubit removable if some Pauli on it, \\(X\\), \\(Y\\) or \\(Z\\), is mapped by the Clifford to a Pauli on the same qubit. If every qubit is removable, single-qubit Cliffords on both sides can rotate those Paulis to \\(Z\\), and a Clifford fixing every \\(Z_k\\) is exactly a \\(Z\\)-type global gate. Conversely, any one-gate Clifford has this property. Testing it reads two columns per qubit, so the decision takes \\(O(n^2)\\) time and the synthesis follows directly.",
+    "For two gates, a middle single-qubit layer can be reduced to Hadamards, so the boundary-free form is \\(U_{\\rm MQ}^{(Z)}(\\zeta)H(h)U_{\\rm MQ}^{(X)}(\\xi)\\). Its upper-left block must be diagonal and records which qubits carry a Hadamard; qubits with a Hadamard must map \\(X_k\\) to \\(Z_k\\), and the couplings among them can be split freely between the two gates. With unknown boundary layers, each qubit has three possible axis choices on each side, and the paper encodes the compatibility conditions as a graph problem solvable in polynomial time.",
+    "Three gates are handled by a complete but exponential-time search; on inputs of up to 59 qubits it never timed out, and run times grew polynomially. The paper also shows that the known four-gate construction is efficient and that some CNOT circuits genuinely need four gates. The remaining gap in the classification is the complexity of the three-gate problem."
+  ],
+  "methods": [
+    {
+      "technique": "Removability: reading one-gate structure from the columns",
+      "explanation": "A single global \\(Z\\)-type gate fixes every \\(Z_k\\). Dressing it with local layers means that, for each qubit, some local Pauli is mapped to some local Pauli on the same qubit. That property is visible directly in the symplectic matrix, one qubit at a time, so a global question reduces to \\(n\\) local checks.",
+      "math": [
+        "Write \\(x_k=(e_k|0)\\), \\(z_k=(0|e_k)\\), \\(y_k=x_k+z_k\\). Qubit \\(k\\) is removable if one of \\(Ux_k\\), \\(Uy_k=Ux_k+Uz_k\\), \\(Uz_k\\) is supported on qubit \\(k\\) alone. Choosing single-qubit Cliffords \\(R_k,R'_k\\) with \\(R_kz_k=p_k\\) and \\(R'_kz_k=p'_k=Up_k\\), the matrix \\((R')^{-1}UR\\) maps every \\(z_k\\) to itself. A symplectic matrix fixing all \\(z_k\\) has the form \\(\\begin{pmatrix}I&0\\\\\\zeta&I\\end{pmatrix}\\) with \\(\\zeta\\) symmetric, so \\[U=R'\\,U_{\\rm MQ}^{(Z)}(\\zeta)\\,R^{-1}.\\]",
+        "Editorial note on why this form is forced: the images of the \\(z_k\\) form the right block column, so a matrix fixing every \\(z_k\\) has the form \\(\\begin{pmatrix}P&0\\\\Q&I\\end{pmatrix}\\), and the symplectic condition \\(U^{\\mathsf T}\\Omega U=\\Omega\\) then forces \\(P=I\\) and \\(Q=Q^{\\mathsf T}\\). In our check every one-gate instance passed the test and no random four-gate product did, as expected since a generic Clifford entangles every qubit's Paulis."
+      ],
+      "transfer": "Per-qubit tests of how local Paulis are mapped could classify other short circuit families, for instance Cliffords implementable with one layer of global Mølmer–Sørensen gates in neutral-atom or ion hardware, or depth-one circuits of commuting multi-qubit rotations."
+    },
+    {
+      "technique": "Two-gate synthesis from block structure",
+      "explanation": "A product of a \\(Z\\)-type gate, a Hadamard layer and an \\(X\\)-type gate has a rigid block structure: the upper-left block is diagonal and marks the Hadamards, and the remaining blocks give the two coupling matrices almost directly. Once the boundary local layers are known, synthesis is linear algebra; the hard part is finding those layers, which the paper reduces to compatibility conditions between qubits.",
+      "math": [
+        "Without boundary layers, \\[U_{\\rm MQ}^{(Z)}(\\zeta)H(h)U_{\\rm MQ}^{(X)}(\\xi)=\\begin{pmatrix}D&D\\xi+J\\\\\\zeta D+J&\\zeta(D\\xi+J)+J\\xi+D\\end{pmatrix},\\qquad J=\\mathrm{diag}(h),\\ D=J+I .\\] For qubits without a Hadamard (set \\(K\\)), \\(\\xi_{KK}=A_{KK}\\) and \\(\\zeta_{KK}=B_{KK}\\) are read off. For qubits with a Hadamard (set \\(R\\)), \\(x_k\\) must map to \\(z_k\\), which requires row \\(k\\) of \\(A\\) and column \\(k\\) of \\(B\\) to be unit vectors, and only \\(\\zeta_{RR}+\\xi_{RR}=M_{RR}+B_{RK}A_{KR}\\) is fixed.",
+        "Editorial check: for random \\(\\zeta,\\xi,h\\) we computed \\(U\\), verified the two unit-vector conditions on the \\(R\\) qubits, built \\(\\xi\\) and \\(\\zeta\\) by the paper's Eq. (16) with \\(\\xi_{RR}=0\\) and \\(\\zeta_{RR}=M_{RR}+B_{RK}A_{KR}\\), and recovered \\(U\\) exactly in all 300 trials. With unknown boundaries, the paper requires \\(u_i^{\\mathsf T}U_{ij}v_j=0\\) for every \\(i\\ne j\\), where \\(u_i,v_j\\) are the chosen axes, a set of pairwise constraints on three choices per qubit that it solves through an underlying graph."
+      ],
+      "transfer": "The freedom to move couplings between the two global gates, \\(\\zeta_{RR}\\mapsto\\zeta_{RR}+T\\), \\(\\xi_{RR}\\mapsto\\xi_{RR}+T\\), can be used to minimize hardware cost, for example the number of distinct pair couplings or laser tones per gate, a secondary optimization the authors point to."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-06"
+}

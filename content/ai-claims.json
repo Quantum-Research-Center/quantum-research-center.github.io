@@ -1,6 +1,75 @@
 {
-  "reviewed_on": "2026-12-05",
+  "reviewed_on": "2026-12-06",
   "claims": [
+    {
+      "id": "openai-anthropic-cryptography-weaknesses",
+      "date": "2026-12-05",
+      "field": "Cryptography",
+      "problem": "Security of widely deployed public-key cryptography (algorithms not disclosed)",
+      "known_since": "The schemes that protect internet traffic have been studied for decades and were believed secure against classical attack at deployed key sizes.",
+      "claimant": "OpenAI and Anthropic",
+      "ai": "Unreleased models of each company, which according to the joint statement researchers were testing when they separately found the weaknesses",
+      "claim": "Weaknesses claimed in the underlying mathematics of some cryptography that protects the internet; details, methods and timelines withheld",
+      "verification": "unverified",
+      "summary": "The two labs' joint statement of 5 December says the weaknesses have always existed, were reported to the U.S. government, and underlie the 2 December statement by the NSA, CISA and the National Cyber Director; it says they do not affect NIST's post-quantum standards, are not an immediate public threat, and are unrelated to Anthropic's lattice papers. No algorithm has been named, and no independent cryptographer has assessed the findings; a second-hand claim relayed by Bruce Schneier that elliptic-curve P-256 is affected is unconfirmed. Both labs are moving their own systems to post-quantum cryptography in the first half of 2027.",
+      "sources": [
+        {
+          "label": "Anthropic: joint statement on recent advances in cryptography (5 Dec)",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "label": "OpenAI: joint statement on recent advances in cryptography (5 Dec)",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+        },
+        {
+          "label": "ONCD, NSA and CISA joint statement (2 Dec)",
+          "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+        },
+        {
+          "label": "BleepingComputer report",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/"
+        }
+      ],
+      "article": "government-industry-pqc-statements"
+    },
+    {
+      "id": "approximate-haag-duality-liu-et-al",
+      "date": "2026-12-02",
+      "field": "Mathematical physics",
+      "problem": "Whether approximate Haag duality implies Haag duality for cone regions of two-dimensional spin systems",
+      "known_since": "Ogata introduced approximate Haag duality as a phase-invariant substitute for Haag duality; whether the two differ had been open, with no example where the approximate version holds and the exact one fails.",
+      "claimant": "Ruizhi Liu, Lauritz van Luijk, Pieter Naaijkens, Yoshiko Ogata, Alexander Stottmeister, Daniel Wallick and Henrik Wilming",
+      "ai": "Unnamed AI systems, which according to the authors discovered most technical results, including the reformulation of approximate Haag duality and the corollary that it implies exact duality for generic cones, and first found the cluster-state and toric-code counterexamples; the authors reworked all proofs",
+      "claim": "Answer claimed: approximate Haag duality implies Haag duality for all but countably many cones but not for all, with the cluster state as a counterexample",
+      "verification": "unverified",
+      "summary": "The preprint shows that approximate Haag duality is equivalent to exact duality for generic cones and to approximate uniqueness of purifications, and that in the two-dimensional cluster state exact duality fails exactly for cones bounded by diagonal rays, because of its diagonal subsystem symmetries. The authors write that most technical results were discovered using AI and that they reworked the proofs; they also note independent AI-assisted work by Siddharth Vadnerkar. The paper has not been refereed.",
+      "sources": [
+        {
+          "label": "arXiv:2612.03617",
+          "url": "https://arxiv.org/abs/2612.03617"
+        }
+      ],
+      "paper": "2612.03617"
+    },
+    {
+      "id": "nonadditivity-50-qubit-channel-wu",
+      "date": "2026-12-03",
+      "field": "Quantum information theory",
+      "problem": "Small explicit channel with nonadditive classical capacity (minimum output entropy)",
+      "known_since": "Hastings proved nonadditivity in 2009 with random unitaries; deterministic examples needed between about \\(3.8\\times10^7\\) and \\(10^{24}\\) input qubits.",
+      "claimant": "Peixue Wu",
+      "ai": "GPT-6 Astra, GPT-6.2 Astra and Claude Opus 5.5, used interactively, which according to the paper gave an initial proof of the main result that the author then verified and simplified",
+      "claim": "Construction claimed: a deterministic 50-qubit channel with nonadditive minimum output entropy, giving a 150-input-qubit channel whose classical capacity exceeds its Holevo quantity",
+      "verification": "unverified",
+      "summary": "The preprint builds a channel from a five-check stabilizer code and \\(2^{17}\\) derandomized unitary errors, and proves an entropy gap above \\(4\\times10^{-8}\\) from a criterion balancing code rate against error distinguishability. The stated numbers check out, but the derandomized parameters are specified by a rule rather than computed, and the paper has not been refereed.",
+      "sources": [
+        {
+          "label": "arXiv:2612.06131",
+          "url": "https://arxiv.org/abs/2612.06131"
+        }
+      ],
+      "paper": "2612.06131"
+    },
     {
       "id": "strong-simulation-qrom-pke-cakan-khurana-tomer",
       "date": "2026-12-03",
@@ -82,7 +151,8 @@
           "label": "arXiv:2612.05246",
           "url": "https://arxiv.org/abs/2612.05246"
         }
-      ]
+      ],
+      "paper": "2612.05246"
     },
     {
       "id": "openai-smooth-poincare-dimension-four",

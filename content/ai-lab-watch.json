@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-05",
+ "checked_on": "2026-12-06",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -843,6 +843,7 @@
    "https://openai.com/index/john-deere-justin-rose",
    "https://openai.com/index/joint-statement-from-openai-and-microsoft",
    "https://openai.com/index/joint-statement-post-quantum-cryptography",
+   "https://openai.com/index/joint-statement-recent-advances-cryptography",
    "https://openai.com/index/jukebox",
    "https://openai.com/index/jump-trading",
    "https://openai.com/index/k-12-educators-practical-skills",
@@ -2542,6 +2543,7 @@
    "https://www.anthropic.com/news/features",
    "https://www.anthropic.com/news/genesis-mission-commitment",
    "https://www.anthropic.com/news/ipo-close",
+   "https://www.anthropic.com/news/joint-statement-cryptography",
    "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
    "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
    "https://www.anthropic.com/news/partnerships",
