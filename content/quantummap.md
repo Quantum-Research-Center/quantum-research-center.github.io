@@ -1,0 +1,499 @@
+# Quantum map
+
+The quantum map is a zoomable map of quantum science that works like Google Maps. Zoomed out, you see continents (the major fields). Zooming in reveals countries, cities, towns and streets (subfields, topics, concepts and specific results). Every place has a card, and eventually its own page. Prerequisite links are drawn as roads, and "directions" between two places give a learning route.
+
+The map is never finished. This document has two parts:
+- **Part A** defines the map's world: its coordinates, data, builder and interface.
+- **Part B** is the procedure to follow every day to add places and improve the ones already there.
+
+Read Part A once. Then follow Part B, starting at §B1, each session.
+
+It replaces the mind-map at `/map/` (`map/build.py`, `map/topics.json`). That map lays topics out by physics simulation, so they move whenever data changes; it cannot grow into a real map. Its 379 topics are a seed list only (§A9). Its layout and code are not reused.
+
+---
+
+# Part A — The design
+
+## A1. Non-negotiable properties
+
+These are what make it feel like a map rather than a diagram. Every change must preserve them.
+
+1. **Fixed geography.** A place, once placed, never moves. Adding the 10,000th place does not shift the first 9,999. Readers learn where things are, and shared links keep pointing to the same spot.
+2. **Semantic zoom.** Each place has a minimum zoom at which it appears. Zoomed out, you see only continents. Each zoom step reveals the next level of detail, and the levels never compete for space on screen.
+3. **Breadth before depth.** As on a real map, the coarse levels are complete everywhere before fine detail is drawn anywhere. A continent with no countries next to one with street-level detail looks broken.
+4. **Honest emptiness.** Unmapped territory is shown as uncharted, never filled with invented content. A place may exist with only a name ("Not yet described") until someone writes a real description. Placeholder sentences such as "X is included under Y" are forbidden.
+5. **Every view is a URL.** Position, zoom, the selected place, active layers and directions are all in the address bar.
+6. **Fast at any size.** The browser loads only what is in view (tiles, §A6), so the map stays fast as it grows.
+
+## A2. Files
+
+```
+content/quantum-map/           data (committed; private, not published)
+  world.json                   the continents: places of kind continent, plus colour token and coastline
+  places/<continent>.json      every other place in that continent; one file per continent keeps diffs small
+  crosswalk.json               {"<site page path>": ["place-id", …]}: existing content → places
+  LOG.md                       one entry per session (§B9)
+quantum-map/
+  build.py                     builder: place, check, report, build (picked up by scripts/build_all.py)
+  template.html.in             page shell
+  map.css, map.js              interface (hand-written source)
+  index.html                   generated: the map page
+  tiles/{z}/{x}/{y}.json       generated: per-tile features
+  search.json                  generated: search index
+  routes.json                  generated: prerequisite graph for directions
+  places/<id>.html             generated: one page per place that has a page body
+content/quantum-map/pages/<id>.md   hand-written body of a place page
+```
+
+Generated files are build output. Never edit them by hand, and never commit them (AGENTS.md). Change the data or the source, then rebuild.
+
+## A3. Coordinates and zoom
+
+- The world is the square `[0, 65536) × [0, 65536)` in **world units**. Positions are integers.
+- At zoom `z`, one world unit is `2^z / 256` screen pixels. At `z = 0` the whole world fits in a 256 px square. Each zoom step doubles the scale, as on web maps. Fractional zoom is allowed while interacting.
+- Tiles are 256 px: at zoom `z` there are `2^z × 2^z` tiles, and each covers `65536 / 2^z` world units on a side.
+
+| Zoom | Map analogy | Place kinds that first appear | Expected count at maturity |
+|---|---|---|---|
+| 0–1 | world | continents (fields) | 6–10 |
+| 2–3 | countries | subfields | 50–100 |
+| 4–5 | cities | topics | 500–1,000 |
+| 6–7 | towns | concepts | 5,000 |
+| 8–9 | streets | results, algorithms, protocols, named codes, experiments, platforms | 50,000 |
+| 10–12 | addresses | fine detail: variants, lemmas, specific constructions | unbounded |
+
+Each level has room for the next. Spacing between neighbouring places halves with every zoom step, so a level never runs out of space for its own children. That is why the world can grow without moving anything.
+
+**Minimum spacing.** A place that first appears at zoom `m` must be at least `48 × 256 / 2^m` world units from every other place visible at zoom `m`. That is 48 px on screen at the moment it appears.
+
+## A4. Data schema
+
+### Continents (`world.json`)
+
+A continent is a place like any other (the same fields and status ladder), with `kind: "continent"`, `parent: null`, `minzoom: 0`, and two extra fields:
+
+```json
+{
+  "id": "quantum-information",
+  "name": "Quantum information",
+  "kind": "continent",
+  "parent": null,
+  "minzoom": 0,
+  "pos": [30500, 14500],
+  "colour": "--topic-information",
+  "coastline": [[x, y], ...],
+  "status": "stub"
+}
+```
+
+`pos` is the capital, where the continent's label sits. Coastlines are drawn once and then frozen. They are irregular closed polygons, generated from a seed derived from the id (`build.py add-continent`). A coastline must stay at least 1,500 units from every other coastline and from the edge of the world. Sea separates the continents. About 30 % of the world is left as open, uncharted sea, for fields that do not exist yet. A new continent is added only by a deliberate decision recorded in `LOG.md`.
+
+### Places (`places/<continent>.json`, an array)
+
+```json
+{
+  "id": "surface-code",
+  "name": "Surface code",
+  "aliases": ["planar code", "toric code (planar version)"],
+  "kind": "code",
+  "parent": "topological-codes",
+  "also_in": ["quantum-hardware/fault-tolerant-architectures"],
+  "minzoom": 8,
+  "pos": [31744, 18820],
+  "summary": "A quantum error-correcting code whose qubits sit on a 2D grid and whose checks touch only neighbours, which makes it the leading candidate for fault-tolerant hardware.",
+  "prereqs": ["stabilizer-formalism", "toric-code"],
+  "related": ["color-code", "lattice-surgery"],
+  "resources": [{"href": "/education/error-correction/…", "label": "Course chapter"}],
+  "page": false,
+  "sources": ["Fowler et al., PRA 86, 032324 (2012)"],
+  "children_complete": false,
+  "status": "connected",
+  "added": "2026-12-08",
+  "updated": "2026-12-08"
+}
+```
+
+Only `id`, `name`, `kind`, `parent`, `minzoom` and `status` are required; leave the other fields out until they have content. Unknown fields fail the check, which catches typos. Files are written one key per line, so a change to a place is a one-line diff; `place` rewrites them in that format.
+
+Field rules:
+
+- **`id`** — kebab-case, globally unique and **permanent**. To rename a place, change `name` and keep `id`. If the id itself must change, keep the old one in `former_ids` so old links still resolve.
+- **`name`** — the name used in textbooks and reviews. Map labels are drawn on a canvas and cannot hold MathJax, so names are **plain text, never notation**: "Bell states", not `\(\ket{\Phi^+}\)`.
+- **`kind`** — one of `continent, subfield, topic, concept, result, algorithm, protocol, code, experiment, platform, detail`. The kind sets the marker icon and the default `minzoom`:
+  - subfield 2
+  - topic 4
+  - concept 6
+  - result, algorithm, protocol, code, experiment and platform 8
+  - detail 10
+- **`parent`** — the one place it is located in, like a postal address. A topic that belongs to several fields lists the others in `also_in`; those appear on its card and in search, but it has one location.
+- **`minzoom`** — normally the kind's default. The builder may raise it (never lower it) to resolve label crowding (§A5).
+- **`pos`** — assigned by the builder the first time the place appears, then frozen. Leave it out when adding a place. Never edit it except through a recorded relocation (§B8).
+- **`summary`** — one or two sentences: what it is, and why it matters or where it is used. Prose may contain `\(...\)`; the card typesets it. Write it in the site voice (§B6). Leave it out rather than write filler.
+- **`prereqs`** — what you need to understand first. These become roads and drive directions. They must form a directed acyclic graph.
+- **`related`** — closely connected places at the same depth, drawn as minor roads when both ends are visible.
+- **`resources`** — pages on this site about the place. Only links that resolve (`check_site.py` will tell you).
+- **`page`** — `true` once `content/quantum-map/pages/<id>.md` exists.
+- **`sources`** — at least one authoritative reference (textbook, review, original paper) for any place with a summary. Wikipedia may help you find a source, but is not one.
+- **`children_complete`** — `true` when the place's children at the next level are judged complete enough that its depth is well represented (§B3).
+- **`status`** — the place's maturity, which the builder also checks:
+
+| status | requires |
+|---|---|
+| `stub` | id, name, kind, parent |
+| `described` | + summary, sources |
+| `connected` | + prereqs/related checked (may be empty for foundational places, with a reason in `notes`) |
+| `linked` | + every existing site resource attached |
+| `paged` | + a place page |
+
+## A5. The builder (`quantum-map/build.py`)
+
+Subcommands:
+
+```sh
+python3 quantum-map/build.py place     # give every place without pos a position; writes pos back into content
+python3 quantum-map/build.py check     # validation gates; non-zero exit on any failure
+python3 quantum-map/build.py report    # coverage, frontier, stubs, crowding, broken links (prints a summary)
+python3 quantum-map/build.py find TERM # search ids, names, aliases (use before adding anything)
+python3 quantum-map/build.py preview OUT.svg [--zoom Z] [--center ID]   # SVG snapshot for checking by eye
+python3 quantum-map/build.py add-continent ID NAME X Y RADIUS --colour TOKEN
+python3 quantum-map/build.py           # place-free build: tiles, search, routes, pages, index.html
+```
+
+When run with no subcommand (as `scripts/build_all.py` runs it), the builder never assigns positions. It fails if any place lacks `pos`, so placement is always an explicit, reviewed step. Until M1, the step only validates the data and writes nothing.
+
+`check` runs everything the site build step runs, plus the checks that need the built site (resource links, the crosswalk) or git (the never-moves rule).
+
+### Placement (`place`)
+
+A new place goes inside its parent's territory:
+
+1. Draw up to 240 random points inside the parent's territory, from a random generator seeded by the id, so the result is reproducible.
+2. Keep a point only if all of these hold:
+   - It is at least half a spacing (§A3) inside the territory's border.
+   - It is at least the spacing for the deeper of the two zooms from every placed place.
+   - It **takes no ground** from places already standing: every existing sibling, and everything inside a sibling's territory, stays at least half its own spacing inside that sibling's territory once the new place's cell is cut out. Without this rule, a new sibling could leave an existing place stranded outside its parent.
+3. Score each remaining point:
+   - **Clearance:** the distance to the parent and to existing siblings, capped at 1.6 × spacing (and at twice the distance to the border). This packs siblings compactly and leaves room for more.
+   - **Closeness to the parent** (weight 0.15): children gather around their city.
+   - **Closeness to already-placed `prereqs` and `related` places in the same continent** (weight 0.4): connected ideas cluster.
+4. Take the best point, then process the next new place. New places are placed in order of `minzoom`, then depth, then id.
+5. If no point fits, the parent is full at that zoom. Raise the new place's `minzoom` by one, which halves the spacing, and retry. `place` prints each raise.
+
+**Capacity.** At 48 px spacing, a continent holds about 10–12 subfields at zoom 2, and a subfield about a dozen topics at zoom 4. Beyond that, new children appear one zoom later, just as small towns on a road map appear after the large ones. That is normal, not an error. If raises pile up under one parent, it is usually too broad: track C (§B4) splits it with an intermediate level.
+
+**Territories** are not stored; the builder derives them each time. A place's territory is its cell in a Voronoi diagram of its siblings, clipped to its parent's territory. A continent's territory is its coastline. Borders may shift slightly as siblings are added; positions never do.
+
+**Label collision.** At each zoom, labels are laid out by priority: lower `minzoom` first, then more children, then id. A label that would overlap one with higher priority is hidden at that zoom; its marker stays. Continent and subfield labels show from their `minzoom` to `minzoom + 4`; deeper labels persist once shown. If a place's label is hidden at every zoom up to `minzoom + 2`, `report` flags it as crowded. Until M1, `report` and `preview` estimate label sizes from character counts; the renderer will then measure them.
+
+### Checks (`check`) — all must pass
+
+- ids unique across all continents, including `former_ids`; every `parent`, `also_in`, `prereqs` and `related` id exists
+- the parent tree has no cycles; the prerequisite graph is acyclic
+- every place has a `pos` inside its parent's territory and respects minimum spacing
+- `minzoom` is at least the kind's default and greater than the parent's `minzoom`
+- status requirements (§A4) are met; no summary matches the placeholder patterns ("is included under", "is a topic in", "this topic", "various", "etc.")
+- every `resources` href and `crosswalk.json` target is an existing page
+- `name` contains no TeX delimiters
+- positions match the last committed version for every place that existed before. The check compares against `git show HEAD:…`, which enforces "never moves". A moved place passes only if `LOG.md` contains the line ``Relocated `ID` from [x, y]: reason``. A place that disappears passes only if its id is kept in some place's `former_ids`.
+
+### Report (`report`)
+
+Prints:
+
+- counts by continent × kind × status
+- the **frontier**: places with `children_complete: false` at the shallowest unfinished level, ordered by continent
+- stubs older than 14 days
+- crowded labels
+- territories more than 90 % full at their children's zoom, where the next child will appear one zoom later
+- places with no roads
+- site pages whose title or headings name a place but that the place does not list (candidates for `resources`). Body text is ignored, because names like "measurement" appear on nearly every page.
+
+Each session starts from this report (§B2).
+
+### Outputs
+
+- **Tiles:** `tiles/{z}/{x}/{y}.json` holds every feature visible at zoom `z` whose position (or polygon) intersects the tile:
+  - markers: id, name, kind, position, label priority, whether the label shows
+  - territory polygons, simplified for that zoom
+  - roads, where both ends are visible
+
+  Tiles are generated for `z = 0…max data zoom`. Beyond that, the client reuses the deepest tile and scales it up.
+- `search.json`: id, name, aliases, kind, the parent chain as a string, `minzoom` and `pos`. Split it by continent if it grows past 2 MB.
+- `routes.json`: the prerequisite graph (adjacency lists plus an effort weight per place, default 1).
+- `places/<id>.html`: one page per place with `page: true`, built with the site's shared page template and containing the body from `pages/<id>.md`. Because adding pages changes the site's public pages, run `scripts/build_all.py` and `scripts/check_site.py` after any build that adds one.
+- `index.html`: the shell, plus a JavaScript-free list of every continent and subfield, for accessibility and search engines.
+
+## A6. The interface
+
+### Rendering
+
+- A custom canvas renderer with no third-party map library. The site has no runtime dependencies, and a map library built around latitude and longitude would fight the custom world.
+- Draw in layers: sea, then continent fills, then territory borders (thicker for higher levels, fading as you zoom past them), then roads, then markers, then labels.
+- Request the tiles covering the viewport (plus one ring around it), cache the most recently used 512, and draw what has arrived. A missing tile shows the scaled-up parent tile until it loads.
+- Label sizes and weights follow levels as on a real map:
+  - continent names large, letter-spaced and muted when deep inside them
+  - subfields in caps
+  - topics bold
+  - concepts regular
+  - streets small
+- Colours come from site tokens (`--violet`, `--blue`, `--topic-information`, `--warm`, …), so light and dark themes both work.
+
+### Interaction
+
+- Drag to pan; scroll or pinch to zoom around the cursor; double-click to zoom in by one step.
+- +/− buttons, a "fit world" button and a scale indicator showing the current level ("Cities", "Streets").
+- Keyboard: arrows pan, `+`/`−` zoom, `Home` fits the world, `/` focuses search, `Esc` closes the card.
+- **Motion.** The site's style forbids decorative animation. Map motion is functional: a short zoom or pan transition (≤ 300 ms) keeps the reader oriented, and pan momentum makes dragging feel natural. Nothing else animates. Under `prefers-reduced-motion`, every transition is instant.
+
+### Place card
+
+Selecting a place opens a side panel (a bottom sheet on narrow screens) containing:
+
+- the breadcrumb (continent › subfield › topic)
+- the name, kind and summary
+- **Prerequisites** and **Leads to** lists
+- related places and `also_in` places
+- **On this site** (resources)
+- a **Read more** link to the place page, if there is one
+- **Directions from here** and **Directions to here**
+
+A stub shows "Not yet described." Summaries with math are typeset by the script using `MathJax.tex2svgPromise`, following the `tools/majorana.js` pattern (AGENTS.md). Show/hide sections use the site's standard disclosure toggle.
+
+### Search
+
+- As-you-type matching on name and aliases, ranking exact, then prefix, then substring, then low `minzoom`.
+- Each result shows its parent chain.
+- Choosing a result flies to the place at `max(minzoom + 1, current zoom)` and opens its card.
+
+### Directions
+
+- Choose a start ("I know…", multi-select, or "from scratch") and a destination.
+- The route is the minimal set of prerequisites still to learn, ordered so that each step's prerequisites come before it. It is computed with a topological sort over the prerequisite ancestors of the destination, minus the ancestors of what you know.
+- The route is highlighted as a road, with numbered steps on the map and in a list, plus total effort.
+
+### Layers
+
+Toggle overlays; each one only adds markers to existing places:
+
+- On this site: courses, tools, games
+- Recent papers and news
+- Open problems
+- Companies
+- Conferences
+- My progress (places marked learned, saved in `localStorage`)
+
+Layer data comes from existing content via `crosswalk.json` and fields the content already has. For example, a paper's `topic` field maps to a place id.
+
+### URL
+
+`/quantum-map/#@31744,18820,8z&place=surface-code&layers=site,papers&dir=linear-algebra..surface-code`
+
+The URL is updated with `history.replaceState` as the view settles, not every frame. A `place=` value that is a former id resolves to the current id.
+
+## A7. Milestones — the foundation build
+
+Each milestone is finished before the daily expansion begins at scale. During milestones M0–M3, daily sessions use track F (§B4) and add places only where a milestone needs test data.
+
+| | Milestone | Done when |
+|---|---|---|
+| M0 ✓ 2026-12-08 | Data and builder skeleton | `world.json` with continents and frozen coastlines. Seed places imported (§A9) as stubs. `place`, `check`, `report` and `find` work. Unit tests in `tests/` cover placement determinism, spacing, the never-moves check and cycle detection. |
+| M1 | Map engine | Tiles generated. The canvas renders sea, continents, territories, markers and labels with collision. Pan and zoom work by mouse, touch and keyboard. Holds 60 fps with a 50,000-place synthetic test world (generated only in tests, never committed as content). |
+| M2 | Card, search, URL | The place card, search with fly-to, URL state and the JavaScript-free directory. The page is reachable from site navigation, and `check_site.py` passes. |
+| M3 | Roads and directions | Roads drawn by level, `routes.json`, the directions interface and the route highlight. |
+| M4 | Layers | Site-content layer from `resources` and `crosswalk.json`; papers and news layer; progress layer. |
+| M5 | Place pages | `pages/<id>.md` → `places/<id>.html` with the site template and MathJax. **Read more** wired up. |
+| M6 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. The homepage and navigation link to the new map. |
+
+## A8. Breadth-first growth policy
+
+The map grows outward one level at a time:
+
+1. **Level gate.** Add places at level `L + 1` under a parent only if that parent is `described` and all its siblings at level `L` exist (as stubs at least). Before adding any concept in a continent, every subfield in that continent must have its topics listed.
+2. **`children_complete`.** Set it to `true` once a place's children cover what a standard graduate text or major review treats as its main parts. It may be revisited later; new children can always be added.
+3. **Target shape at each stage:**
+   - Stage 1: all continents and subfields `described`.
+   - Stage 2: all topics at least stubs, and half of them `described`.
+   - Stage 3: concepts appear, continent by continent.
+   - The `report` frontier always points at the shallowest unfinished level.
+
+## A9. Seeding from the old map
+
+At M0, import `map/topics.json`:
+
+- depth 1 → continent
+- depth 2 → subfield
+- depth 3 → topic
+
+Review every one before importing: merge duplicates, fix names, and discard any that are not real subdivisions.
+
+Import every place as a **stub with no summary**, because all old descriptions are placeholders. Record the import in `LOG.md`. The old file is not used after M0.
+
+---
+
+# Part B — The daily procedure
+
+A session takes 1–3 hours. It ends with a pushed commit in which `check` and the site checks pass, or with nothing committed and the reason in the log.
+
+## B1. Start clean
+
+```sh
+git pull
+python3 scripts/build_all.py
+python3 scripts/check_site.py
+python3 -m unittest discover -s tests
+python3 quantum-map/build.py check
+```
+
+If anything fails before you change anything, stop and fix it, or report it. Do not build new work on an inconsistent tree.
+
+## B2. Orient
+
+1. Read the last three entries in `content/quantum-map/LOG.md`, including their "Next" lines.
+2. Run `python3 quantum-map/build.py report`.
+3. Choose today's work:
+   - one **expansion** batch (§B3), unless a milestone is still open (§A7)
+   - plus one **improvement track** (§B4)
+
+   Prefer whatever the previous log's "Next" line says, then the oldest problems in the report.
+
+## B3. Expansion: add a batch of places
+
+**One region per session.** Choose one parent, or a few siblings, from the frontier, and add its children. Working within one region keeps the work coherent and the review easy.
+
+**Batch size:** 15–40 places. Fewer, carefully chosen places beat many vague ones.
+
+1. **Survey the region.** Use two or three authoritative overviews, such as the standard textbook chapter or a recent review. List the region's natural subdivisions at the next level only.
+2. **Prevent duplicates.** Run `python3 quantum-map/build.py find <term>` for every candidate, including its aliases. If a place already exists elsewhere, add an `also_in` instead of a duplicate.
+3. **Decide what is a place.** A place is something a learner could look up and be taught as a unit: it has a name in the literature and a definable content. A heading, a single equation, a notation or a person is not a place. People and institutions belong in layers.
+4. **Write the entries.** Leave out `pos`. Fill in `kind`, `parent`, `aliases` and `sources`. Write a `summary` (§B6) for as many as you can do well. The rest stay stubs: an honest stub is better than a weak summary.
+5. **Add roads.** For each new place, add `prereqs` where they are clear. A prerequisite is something needed to understand it, not merely related to it. Update existing places whose `prereqs` or `related` should now include the new ones.
+6. **Place them.**
+   ```sh
+   python3 quantum-map/build.py place
+   python3 quantum-map/build.py check
+   ```
+   `place` writes `pos` for the new entries only. Inspect the diff: only new places should gain `pos`, and no existing `pos` may change.
+7. **Check by eye.** Build and serve:
+   ```sh
+   python3 quantum-map/build.py
+   python3 -m http.server 8000
+   ```
+   Open the region at the new places' `minzoom`, and at one zoom step above and below. Until M1 ships the renderer, use the SVG preview instead:
+   ```sh
+   python3 quantum-map/build.py preview /tmp/region.svg --center <parent-id> --zoom <minzoom>
+   magick msvg:/tmp/region.svg /tmp/region.png
+   ```
+   Look at it the same way. Look for:
+   - unreadable crowding, or new labels hidden at every zoom
+   - places sitting far from their prerequisites
+   - territories that look absurd (slivers, enclaves)
+
+   Fix these by adjusting data (`minzoom`, roads, parent), never by moving existing places.
+8. **Update the parent.** Set `children_complete` on the parent if the batch covered its main parts.
+
+## B4. Improvement tracks
+
+Pick one track per session. Rotate the tracks so that none falls more than a week behind; the log shows when each last ran.
+
+| Track | Work | Session target |
+|---|---|---|
+| **D — Describe** | Turn the oldest stubs into `described`: summary and sources. | 20–30 places |
+| **R — Roads** | Audit `prereqs` and `related` in one region; add missing roads; remove ones that are merely related; fix cycles. Try routing to a few places in the region and check that the route makes sense. | 1 region |
+| **L — Link** | Use the report's list of unattached site pages; add `resources`; extend `crosswalk.json` for papers, news, courses, tools, games and companies added since the last run. | all new content |
+| **P — Page** | Write one place page (§B7) for a well-connected place that has site resources and is often on routes. | 1 page |
+| **C — Crowding** | Resolve the report's crowded labels and full territories: raise `minzoom`, shorten names (keeping the full name as an alias), or split an overloaded parent by adding an intermediate level. | the whole list |
+| **F — Foundation and features** | Milestone work (§A7), engine performance, interface polish or new layers. One focused change per session, with tests. | 1 change |
+| **Q — Quality review** | Read 30 random `described` places end to end, as a reader would. Correct facts, tighten wording, check sources. Read a full route from start to destination. | 30 places + 1 route |
+
+A suggested week:
+- Mon D
+- Tue R
+- Wed L
+- Thu D
+- Fri P
+- Sat C or F
+- Sun Q
+
+The log and the report take precedence over the suggestion.
+
+## B5. Finish
+
+```sh
+python3 quantum-map/build.py check
+python3 scripts/build_all.py
+python3 scripts/check_site.py
+python3 -m unittest discover -s tests
+```
+
+All must pass. Then:
+
+1. Add the log entry (§B9).
+2. Commit only data and source: `content/quantum-map/`, `quantum-map/*.py|*.in|*.css|*.js` and tests. Use a message such as `map: Quantum error correction › Topological codes +24 places; roads audit`.
+3. Push.
+
+If a gate fails and cannot be fixed this session:
+- Commit nothing that fails.
+- Revert the batch, or narrow it to the part that passes.
+- Write the failure in the log.
+
+## B6. Writing a summary
+
+Summaries follow the site's voice (AGENTS.md: clarity, precision, no filler):
+
+- **First sentence: what it is,** in terms a reader one level up the map would understand. Use a word that is the name of another place only if that place exists, and add it to `related` or `prereqs`.
+- **Second sentence (optional): why it matters,** meaning what it makes possible, what it is used for or what it is famous for.
+- No "X is a topic in Y", "this concept", "various", "etc.", or hype ("revolutionary", "powerful").
+- Use the same term for the same thing everywhere; check how neighbouring places phrase it.
+- Math goes in `\(...\)` and only when it is clearer than words. Names stay plain text.
+- **Be accurate before you are complete.** If you are unsure of a claim, check a source or leave it out.
+
+Example:
+- Weak: "Quantum teleportation is an important protocol in quantum information."
+- Good: "A protocol that transfers an unknown qubit state from one party to another using a shared entangled pair and two classical bits, without the qubit itself travelling. It is the basic primitive behind quantum repeaters and gate teleportation."
+
+## B7. Writing a place page
+
+A place page is the detailed explanation behind a card. It follows AGENTS.md and the book voice: motivate the idea with a genuine question, build it from what the prerequisites established, and define every term at first use. Give a figure only where geometry or structure makes the idea clearer.
+
+Structure, at a depth that suits the place (not a mandatory template):
+
+- the question it answers
+- the idea, developed step by step
+- one worked example
+- where it leads (the places it unlocks)
+- further reading (sources)
+
+Write it in `content/quantum-map/pages/<id>.md`, set `page: true`, then run `build_all.py` and `check_site.py`. Link to the site's existing course chapters instead of repeating them.
+
+## B8. Changes to existing places
+
+| Change | How |
+|---|---|
+| Rename | Change `name`, add the old name to `aliases`. The id stays. |
+| Merge duplicates | Keep the better-placed one. The other is deleted, and its id goes into the survivor's `former_ids`. Move its roads and resources to the survivor. |
+| Re-parent | Allowed only if the place still lies inside the new parent's territory. Otherwise it is a relocation. |
+| Relocate (moving `pos`) | A last resort for a genuinely misplaced place. Only a place with nothing inside its territory can be relocated. Use `place --relocate <id>`, which re-runs placement for that id, then add ``Relocated `<id>` from [x, y]: reason`` to the log. The never-moves check accepts the move only alongside that line. Avoid relocations in large numbers. |
+| Delete | Only for duplicates or places that turned out not to be real places. Put the id in a related place's `former_ids`, so links still resolve. |
+
+## B9. Log entry format
+
+Append to `content/quantum-map/LOG.md`:
+
+```markdown
+## 2026-12-08 — Quantum error correction › Topological codes; track R
+- Added 24 places (8 described, 16 stubs) under topological-codes, color-codes.
+- Roads: +31 prereqs, −4 (were related, not prerequisites). Route linear-algebra → surface-code now 9 steps.
+- Report after: 1,212 places (614 described); frontier = Hardware › Photonics topics; 3 crowded labels near stabilizer-formalism.
+- Problems: none. / Relocations: none.
+- Next: describe the 16 new stubs; run track C on stabilizer cluster.
+```
+
+The "Next" line is what the following session starts from.
+
+## B10. Never
+
+- Move existing places as a side effect, or regenerate all positions.
+- Commit generated files (tiles, `index.html`, place pages, `search.json`).
+- Write placeholder or invented summaries, or cite a source you have not checked.
+- Put notation in names, or detail deeper than the breadth-first gate allows (§A8).
+- Add a decorative effect: shadows, gradients, or animation beyond the functional map motion of §A6.

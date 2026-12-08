@@ -1,0 +1,795 @@
+#!/usr/bin/env python3
+"""Quantum map builder; see content/quantummap.md.
+
+    python3 quantum-map/build.py place [--relocate ID]   give new places a frozen position
+    python3 quantum-map/build.py check                   every validation gate
+    python3 quantum-map/build.py report                  coverage, frontier and problems
+    python3 quantum-map/build.py find TERM               search ids, names and aliases
+    python3 quantum-map/build.py preview OUT.svg [--zoom Z] [--center ID]
+    python3 quantum-map/build.py add-continent ID NAME X Y RADIUS --colour TOKEN
+    python3 quantum-map/build.py                         site build step (run by scripts/build_all.py)
+
+The site build step never assigns positions; it fails if any place lacks one.
+"""
+import argparse
+import hashlib
+import html
+import json
+import math
+import random
+import re
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'content/quantum-map'
+WORLD = 65536
+MAX_ZOOM = 14
+SEA_CHANNEL = 1500  # least distance between two coastlines, or a coastline and the world's edge
+KINDS = {'continent': 0, 'subfield': 2, 'topic': 4, 'concept': 6, 'result': 8, 'algorithm': 8, 'protocol': 8,
+         'code': 8, 'experiment': 8, 'platform': 8, 'detail': 10}
+STATUSES = ['stub', 'described', 'connected', 'linked', 'paged']
+KEYS = ['id', 'name', 'aliases', 'kind', 'parent', 'also_in', 'minzoom', 'pos', 'colour', 'coastline', 'summary',
+        'prereqs', 'related', 'resources', 'page', 'sources', 'notes', 'children_complete', 'status', 'former_ids',
+        'added', 'updated']
+LISTS = ['aliases', 'also_in', 'prereqs', 'related', 'resources', 'sources', 'former_ids']
+ID = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
+PLACEHOLDER = re.compile(r'is included under|is a topic in|\bthis (topic|concept)\b|\bvarious\b|\betc\.', re.I)
+RELOCATED = re.compile(r'Relocated `([a-z0-9-]+)`')
+PAGE_SKIP = {'.git', '_site', '_video', 'content', 'node_modules', 'map', 'quantum-map', 'website-map', 'templates',
+             'tests', 'vendor', 'source', '.github'}
+
+
+def spacing(zoom):
+    """Least distance, in world units, between two places visible at this zoom: 48 px on screen."""
+    return 48 * 256 / 2 ** zoom
+
+
+# Geometry -------------------------------------------------------------------------------------------------------
+
+def dist(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def segment_distance(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    length = dx * dx + dy * dy
+    t = 0 if not length else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / length))
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+
+
+def contains(poly, p):
+    x, y, inside = p[0], p[1], False
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i - 1], poly[i]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            inside = not inside
+    return inside
+
+
+def signed_distance(poly, p):
+    """Distance from p to the polygon's border: positive inside, negative outside."""
+    if len(poly) < 3:
+        return -math.inf
+    d = min(segment_distance(p, poly[i - 1], poly[i]) for i in range(len(poly)))
+    return d if contains(poly, p) else -d
+
+
+def clip(poly, keep, away):
+    """Keep the part of poly nearer to point keep than to point away (Sutherland–Hodgman, one half-plane)."""
+    nx, ny = away[0] - keep[0], away[1] - keep[1]
+    mx, my = (keep[0] + away[0]) / 2, (keep[1] + away[1]) / 2
+    side = lambda q: (q[0] - mx) * nx + (q[1] - my) * ny
+    out = []
+    for i in range(len(poly)):
+        a, b = poly[i - 1], poly[i]
+        sa, sb = side(a), side(b)
+        if sb <= 0:
+            if sa > 0:
+                t = sa / (sa - sb)
+                out.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+            out.append(b)
+        elif sa <= 0:
+            t = sa / (sa - sb)
+            out.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+    return out
+
+
+def area(poly):
+    return abs(sum(poly[i - 1][0] * poly[i][1] - poly[i][0] * poly[i - 1][1] for i in range(len(poly)))) / 2
+
+
+def coastline(center, radius, seed, points=128):
+    """An irregular, star-shaped closed coastline, reproducible from its seed."""
+    rng = random.Random(seed)
+    harmonics = [(2, .10), (3, .07), (4, .05), (6, .03), (9, .02), (13, .012)]
+    phases = [rng.uniform(0, 2 * math.pi) for _ in harmonics]
+    poly = []
+    for i in range(points):
+        t = 2 * math.pi * i / points
+        r = radius * (1 + sum(a * math.sin(k * t + ph) for (k, a), ph in zip(harmonics, phases)))
+        poly.append([round(center[0] + r * math.cos(t)), round(center[1] + r * math.sin(t))])
+    return poly
+
+
+def coast_gap(a, b):
+    """Least distance between two coastlines; negative if they overlap."""
+    if any(contains(b, p) for p in a) or any(contains(a, p) for p in b):
+        return -1
+    return min(min(segment_distance(p, b[i - 1], b[i]) for i in range(len(b))) for p in a)
+
+
+def seed_of(text):
+    return int(hashlib.sha256(text.encode()).hexdigest()[:16], 16)
+
+
+class Grid:
+    """Spatial hash of placed points for radius queries."""
+    CELL = 1024
+
+    def __init__(self):
+        self.cells = defaultdict(list)
+
+    def add(self, pid, pos):
+        self.cells[(int(pos[0] // self.CELL), int(pos[1] // self.CELL))].append((pid, pos))
+
+    def near(self, pos, radius):
+        r = int(radius // self.CELL) + 1
+        cx, cy = int(pos[0] // self.CELL), int(pos[1] // self.CELL)
+        for ix in range(cx - r, cx + r + 1):
+            for iy in range(cy - r, cy + r + 1):
+                yield from self.cells.get((ix, iy), ())
+
+
+# Data -----------------------------------------------------------------------------------------------------------
+
+class Map:
+    def __init__(self, world, files):
+        """world: list of continents; files: {continent id: list of places}."""
+        self.world, self.files = world, files
+        self.places, self.home, self.duplicates = {}, {}, []
+        for home, entries in [('world', world)] + sorted(files.items()):
+            for place in entries:
+                pid = place.get('id')
+                if pid in self.places:
+                    self.duplicates.append(pid)
+                self.places[pid] = place
+                self.home[pid] = home
+        self.refresh()
+
+    def refresh(self):
+        self.children = defaultdict(list)
+        for pid, place in self.places.items():
+            if place.get('parent') in self.places:
+                self.children[place['parent']].append(pid)
+        self._territory = {}
+
+    def placed(self, pid):
+        return 'pos' in self.places[pid]
+
+    def ancestors(self, pid):
+        seen, chain = {pid}, []
+        while (parent := self.places[pid].get('parent')) in self.places and parent not in seen:
+            chain.append(parent)
+            seen.add(parent)
+            pid = parent
+        return chain
+
+    def continent(self, pid):
+        chain = [pid] + self.ancestors(pid)
+        return chain[-1]
+
+    def depth(self, pid):
+        return len(self.ancestors(pid))
+
+    def descendants(self, pid):
+        out, stack = [], list(self.children[pid])
+        while stack:
+            child = stack.pop()
+            out.append(child)
+            stack.extend(self.children[child])
+        return out
+
+    def territory(self, pid):
+        """The polygon a place owns: its continent's coastline cut down by the Voronoi cells of each ancestry level."""
+        if pid not in self._territory:
+            place = self.places[pid]
+            if place.get('kind') == 'continent':
+                poly = [tuple(p) for p in place.get('coastline', [])]
+            else:
+                poly = self.territory(place['parent'])
+                for sib in self.children[place['parent']]:
+                    if sib != pid and self.placed(sib) and self.places[sib]['pos'] != place['pos']:
+                        poly = clip(poly, place['pos'], self.places[sib]['pos'])
+            self._territory[pid] = poly
+        return self._territory[pid]
+
+    def breadcrumb(self, pid):
+        return ' › '.join(self.places[a]['name'] for a in reversed(self.ancestors(pid)))
+
+    def grid(self):
+        grid = Grid()
+        for pid, place in self.places.items():
+            if 'pos' in place:
+                grid.add(pid, place['pos'])
+        return grid
+
+
+def load(data=DATA):
+    world = json.loads((data / 'world.json').read_text())
+    files = {path.stem: json.loads(path.read_text()) for path in sorted((data / 'places').glob('*.json'))}
+    return Map(world, files)
+
+
+def dump(entries):
+    """One key per line with compact values, so a change to a place is a one-line diff."""
+    def ordered(place):
+        return [k for k in KEYS if k in place] + sorted(k for k in place if k not in KEYS)
+    blocks = []
+    for place in entries:
+        lines = [f'    {json.dumps(k)}: {json.dumps(place[k], ensure_ascii=False)}' for k in ordered(place)]
+        blocks.append('  {\n' + ',\n'.join(lines) + '\n  }')
+    return '[\n' + ',\n'.join(blocks) + '\n]\n' if blocks else '[]\n'
+
+
+def save(m, data=DATA):
+    (data / 'world.json').write_text(dump(m.world))
+    (data / 'places').mkdir(parents=True, exist_ok=True)
+    for cid, entries in m.files.items():
+        (data / 'places' / f'{cid}.json').write_text(dump(entries))
+
+
+# Placement ------------------------------------------------------------------------------------------------------
+
+def candidates(m, pid, rng, wanted=240, draws=2500):
+    poly = m.territory(m.places[pid]['parent'])
+    if len(poly) < 3:
+        return []
+    xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+    found = []
+    for _ in range(draws):
+        p = (round(rng.uniform(min(xs), max(xs))), round(rng.uniform(min(ys), max(ys))))
+        if contains(poly, p):
+            found.append(p)
+            if len(found) == wanted:
+                break
+    return found
+
+
+def valid(m, grid, pid, c, zoom):
+    place = m.places[pid]
+    parent = place['parent']
+    border = signed_distance(m.territory(parent), c)
+    if border < spacing(zoom) / 2:
+        return None
+    for other, pos in grid.near(c, spacing(zoom)):
+        if other != pid and dist(c, pos) < spacing(max(zoom, m.places[other]['minzoom'])):
+            return None
+    # A new sibling must not take ground from under places already standing in its siblings' territories.
+    for sib in m.children[parent]:
+        if sib == pid or not m.placed(sib):
+            continue
+        s = m.places[sib]['pos']
+        gap = dist(c, s)
+        for d in [sib] + m.descendants(sib):
+            if m.placed(d):
+                q = m.places[d]['pos']
+                if (dist(q, c) ** 2 - dist(q, s) ** 2) / (2 * gap) < spacing(m.places[d]['minzoom']) / 2:
+                    return None
+    return border
+
+
+def score(m, pid, c, zoom, border):
+    place = m.places[pid]
+    parent = m.places[place['parent']]
+    s = spacing(zoom)
+    neighbours = [parent['pos']] + [m.places[x]['pos'] for x in m.children[place['parent']]
+                                     if x != pid and m.placed(x)]
+    clearance = min(min(dist(c, q) for q in neighbours), 1.6 * s, 2 * border)
+    linked = [m.places[x]['pos'] for x in place.get('prereqs', []) + place.get('related', [])
+              if x in m.places and m.placed(x) and m.continent(x) == m.continent(pid)]
+    pull = sum(dist(c, q) for q in linked) / len(linked) if linked else 0
+    return clearance - 0.15 * dist(c, parent['pos']) - 0.4 * pull
+
+
+def place_new(m, relocate=()):
+    """Give every place without a position one inside its parent's territory. Returns (placed, raised, failed)."""
+    for pid in relocate:
+        if m.descendants(pid):
+            raise SystemExit(f'{pid} has places inside its territory; relocate only places without children.')
+        m.places[pid].pop('pos', None)
+    m.refresh()
+    queue = sorted((pid for pid, p in m.places.items() if 'pos' not in p),
+                   key=lambda pid: (m.places[pid].get('minzoom', 99), m.depth(pid), pid))
+    placed, raised, failed = [], [], []
+    grid = m.grid()
+    for pid in queue:
+        place = m.places[pid]
+        if place.get('kind') == 'continent':
+            failed.append((pid, 'continents are added with add-continent'))
+            continue
+        if not m.placed(place['parent']):
+            failed.append((pid, f'parent {place["parent"]} has no position'))
+            continue
+        zoom, rng, best = place['minzoom'], random.Random(seed_of(pid)), None
+        while zoom <= MAX_ZOOM:
+            options = []
+            for c in candidates(m, pid, rng):
+                border = valid(m, grid, pid, c, zoom)
+                if border is not None:
+                    options.append((score(m, pid, c, zoom, border), c))
+            if options:
+                best = max(options, key=lambda o: (o[0], -o[1][0], -o[1][1]))[1]
+                break
+            zoom += 1
+        if best is None:
+            failed.append((pid, 'no room in the parent territory at any zoom'))
+            continue
+        if zoom != place['minzoom']:
+            raised.append((pid, place['minzoom'], zoom))
+            place['minzoom'] = zoom
+        place['pos'] = list(best)
+        grid.add(pid, place['pos'])
+        m._territory = {}
+        placed.append(pid)
+    return placed, raised, failed
+
+
+# Checks ---------------------------------------------------------------------------------------------------------
+
+def site_path(root, href):
+    path = href.split('#')[0].split('?')[0].lstrip('/')
+    target = root / path
+    return target.is_file() or (target / 'index.html').is_file()
+
+
+def check(m, baseline=None, relocated=(), root=None, require_pos=True):
+    """Every gate in content/quantummap.md §A5. baseline maps id → committed pos; root enables site-link checks."""
+    errors = [f'duplicate id {pid}' for pid in m.duplicates]
+    former = Counter(f for p in m.places.values() for f in p.get('former_ids', []))
+    errors += [f'former id {f} is used twice or is a live id' for f, n in former.items() if n > 1 or f in m.places]
+    for pid, place in m.places.items():
+        where = f'{pid}:'
+        if not isinstance(pid, str) or not ID.match(pid):
+            errors.append(f'{where} id must be kebab-case')
+            continue
+        errors += [f'{where} unknown field {k}' for k in place if k not in KEYS]
+        errors += [f'{where} {k} must be a list' for k in LISTS if k in place and not isinstance(place[k], list)]
+        kind, status = place.get('kind'), place.get('status')
+        if kind not in KINDS:
+            errors.append(f'{where} unknown kind {kind}')
+            continue
+        if status not in STATUSES:
+            errors.append(f'{where} unknown status {status}')
+        if not place.get('name'):
+            errors.append(f'{where} missing name')
+        elif re.search(r'[\\$]', place['name']):
+            errors.append(f'{where} names are plain text; put notation in the summary')
+        if kind == 'continent':
+            if place.get('parent') is not None or m.home[pid] != 'world':
+                errors.append(f'{where} continents live in world.json and have no parent')
+            if len(place.get('coastline', [])) < 3:
+                errors.append(f'{where} continent needs a coastline')
+        else:
+            parent = place.get('parent')
+            if parent not in m.places:
+                errors.append(f'{where} parent {parent} does not exist')
+                continue
+            seen, cur = set(), pid
+            while cur in m.places and cur not in seen and m.places[cur].get('kind') != 'continent':
+                seen.add(cur)
+                cur = m.places[cur].get('parent')
+            if cur in seen:
+                errors.append(f'{where} parent chain is a cycle')
+                continue
+            if cur not in m.places:
+                continue  # the broken link is reported on the place that names it
+            if m.home[pid] != m.continent(pid):
+                errors.append(f'{where} belongs in places/{m.continent(pid)}.json, not {m.home[pid]}')
+        for key in ('also_in', 'prereqs', 'related'):
+            errors += [f'{where} {key} names unknown place {x}' for x in place.get(key, []) if x not in m.places]
+            if pid in place.get(key, []):
+                errors.append(f'{where} {key} names itself')
+        zoom = place.get('minzoom')
+        if not isinstance(zoom, int) or zoom < KINDS[kind] or zoom > MAX_ZOOM:
+            errors.append(f'{where} minzoom must be an integer from {KINDS[kind]} to {MAX_ZOOM}')
+        elif kind != 'continent' and isinstance(m.places[place['parent']].get('minzoom'), int) \
+                and zoom <= m.places[place['parent']]['minzoom']:
+            errors.append(f'{where} minzoom must exceed its parent\'s')
+        summary = place.get('summary', '')
+        if summary and PLACEHOLDER.search(summary):
+            errors.append(f'{where} summary is placeholder text')
+        level = STATUSES.index(status) if status in STATUSES else 0
+        if level >= 1 and not (summary and place.get('sources')):
+            errors.append(f'{where} status {status} needs a summary and sources')
+        if level >= 2 and not (place.get('prereqs') or place.get('related') or place.get('notes')):
+            errors.append(f'{where} status {status} needs roads, or notes saying why it has none')
+        page = DATA / 'pages' / f'{pid}.md'
+        if bool(place.get('page')) != page.is_file() and root is not None:
+            errors.append(f'{where} page flag and content/quantum-map/pages/{pid}.md disagree')
+        if level >= 4 and not place.get('page'):
+            errors.append(f'{where} status paged needs a page')
+        if 'pos' not in place:
+            if require_pos:
+                errors.append(f'{where} has no position; run quantum-map/build.py place')
+        elif not (isinstance(place['pos'], list) and len(place['pos']) == 2 and
+                  all(isinstance(v, int) and 0 <= v < WORLD for v in place['pos'])):
+            errors.append(f'{where} pos must be two integers inside the world')
+        if root is not None:
+            for res in place.get('resources', []):
+                if not isinstance(res, dict) or not res.get('href') or not res.get('label'):
+                    errors.append(f'{where} resources need href and label')
+                elif not site_path(root, res['href']):
+                    errors.append(f'{where} resource {res["href"]} is not a page')
+    if errors:
+        return errors
+    errors += graph_errors(m)
+    errors += geometry_errors(m)
+    if baseline:
+        for pid, pos in baseline.items():
+            if pid not in m.places:
+                if pid not in former:
+                    errors.append(f'{pid}: deleted without being kept in a former_ids list')
+            elif m.places[pid].get('pos') not in (None, pos) and pid not in relocated:
+                errors.append(f'{pid}: moved from {pos} to {m.places[pid]["pos"]}; places never move (§B8)')
+    if root is not None:
+        crosswalk = DATA / 'crosswalk.json'
+        for href, ids in (json.loads(crosswalk.read_text()) if crosswalk.is_file() else {}).items():
+            if not site_path(root, href):
+                errors.append(f'crosswalk: {href} is not a page')
+            errors += [f'crosswalk: {href} names unknown place {x}' for x in ids if x not in m.places]
+    return errors
+
+
+def graph_errors(m):
+    errors, state = [], {}
+
+    def visit(pid, path):
+        state[pid] = 1
+        for nxt in m.places[pid].get('prereqs', []):
+            if state.get(nxt) == 1:
+                errors.append('prerequisite cycle: ' + ' → '.join(path[path.index(nxt):] + [nxt]))
+            elif nxt not in state:
+                visit(nxt, path + [nxt])
+        state[pid] = 2
+
+    for pid in sorted(m.places):
+        if pid not in state:
+            visit(pid, [pid])
+    return errors
+
+
+def geometry_errors(m):
+    errors = []
+    continents = [p for p in m.world if 'pos' in p]
+    for i, a in enumerate(continents):
+        coast = a['coastline']
+        if any(not (SEA_CHANNEL <= v < WORLD - SEA_CHANNEL) for p in coast for v in p):
+            errors.append(f'{a["id"]}: coastline comes within {SEA_CHANNEL} of the world edge')
+        for b in continents[i + 1:]:
+            if coast_gap(coast, b['coastline']) < SEA_CHANNEL:
+                errors.append(f'{a["id"]} and {b["id"]}: coastlines closer than {SEA_CHANNEL}')
+    grid = m.grid()
+    for pid, place in m.places.items():
+        if 'pos' not in place:
+            continue
+        pos, zoom = place['pos'], place['minzoom']
+        home = pid if place['kind'] == 'continent' else place['parent']
+        if place['kind'] != 'continent' and not m.placed(home):
+            errors.append(f'{pid}: placed inside a parent that has no position')
+            continue
+        if signed_distance(m.territory(home), pos) < (0 if place['kind'] == 'continent' else spacing(zoom) / 2):
+            errors.append(f'{pid}: lies outside, or on the border of, {home}\'s territory')
+        for other, q in grid.near(pos, spacing(zoom)):
+            if other > pid and dist(pos, q) < spacing(max(zoom, m.places[other]['minzoom'])):
+                errors.append(f'{pid} and {other}: closer than the spacing for their zoom')
+    return errors
+
+
+def committed_positions(root=ROOT):
+    """id → pos at HEAD, or {} when git or the files are unavailable."""
+    def show(path):
+        out = subprocess.run(['git', 'show', f'HEAD:{path}'], cwd=root, capture_output=True, text=True)
+        return json.loads(out.stdout) if out.returncode == 0 else []
+    try:
+        listed = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', 'content/quantum-map'],
+                                cwd=root, capture_output=True, text=True)
+    except FileNotFoundError:
+        return {}
+    positions = {}
+    for path in listed.stdout.split():
+        if path.endswith('world.json') or path.startswith('content/quantum-map/places/'):
+            positions.update({p['id']: p['pos'] for p in show(path) if 'pos' in p})
+    return positions
+
+
+def relocations(data=DATA):
+    log = data / 'LOG.md'
+    return set(RELOCATED.findall(log.read_text())) if log.is_file() else set()
+
+
+# Report ---------------------------------------------------------------------------------------------------------
+
+LABEL = {'continent': (18, .62), 'subfield': (13, .72), 'topic': (13, .62)}
+
+
+def label_layout(m, zoom):
+    """Ids whose labels show at this zoom, laid out greedily by priority (a stand-in for the M1 renderer)."""
+    def shows(pid):
+        place = m.places[pid]
+        last = place['minzoom'] + 4 if place['kind'] in ('continent', 'subfield') else MAX_ZOOM
+        return 'pos' in place and place['minzoom'] <= zoom <= last
+    order = sorted(filter(shows, m.places), key=lambda pid: (m.places[pid]['minzoom'], -len(m.children[pid]), pid))
+    scale, boxes, shown = 2 ** zoom / 256, defaultdict(list), set()
+    for pid in order:
+        place = m.places[pid]
+        size, ratio = LABEL.get(place['kind'], (11, .6))
+        w, h = size * ratio * len(place['name']), size * 1.3
+        x, y = place['pos'][0] * scale, place['pos'][1] * scale + size
+        box = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+        cells = [(i, j) for i in range(int(box[0] // 128), int(box[2] // 128) + 1)
+                 for j in range(int(box[1] // 128), int(box[3] // 128) + 1)]
+        if any(b[0] < box[2] and box[0] < b[2] and b[1] < box[3] and box[1] < b[3] for c in cells for b in boxes[c]):
+            continue
+        for c in cells:
+            boxes[c].append(box)
+        shown.add(pid)
+    return shown
+
+
+def crowded(m):
+    layouts = {z: label_layout(m, z) for z in range(MAX_ZOOM + 1)}
+    return sorted(pid for pid, p in m.places.items() if 'pos' in p and
+                  not any(pid in layouts[z] for z in range(p['minzoom'], min(p['minzoom'] + 2, MAX_ZOOM) + 1)))
+
+
+def fullness(m, pid, samples=300):
+    """Share of the territory where one more child could not stand, at the zoom its children appear."""
+    kids = [k for k in m.children[pid] if m.placed(k)]
+    if not kids:
+        return 0.0
+    zoom = min(m.places[k]['minzoom'] for k in kids)
+    poly, rng, grid = m.territory(pid), random.Random(seed_of('full:' + pid)), m.grid()
+    xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+    blocked = tried = 0
+    for _ in range(samples * 20):
+        p = (rng.uniform(min(xs), max(xs)), rng.uniform(min(ys), max(ys)))
+        if not contains(poly, p):
+            continue
+        tried += 1
+        if signed_distance(poly, p) < spacing(zoom) / 2 or any(
+                dist(p, q) < spacing(max(zoom, m.places[o]['minzoom'])) for o, q in grid.near(p, spacing(zoom))):
+            blocked += 1
+        if tried == samples:
+            break
+    return blocked / tried if tried else 1.0
+
+
+def page_texts(root):
+    for path in sorted(root.rglob('*.html')):
+        rel = path.relative_to(root)
+        if PAGE_SKIP.intersection(rel.parts):
+            continue
+        text = path.read_text(errors='ignore')
+        if re.search(r'http-equiv=["\']refresh|name=["\']robots["\'][^>]*noindex', text, re.I):
+            continue
+        # A page is about a place when its title or headings name it; body text mentions everything.
+        heads = re.findall(r'<(title|h1|h2)\b[^>]*>(.*?)</\1>', text, flags=re.S | re.I)
+        yield rel.as_posix(), html.unescape(re.sub(r'<[^>]+>', ' ', ' | '.join(h for _, h in heads)))
+
+
+def unattached_mentions(m, root):
+    names = {}
+    for pid, place in m.places.items():
+        for name in [place['name']] + place.get('aliases', []):
+            if len(name) >= 6 and place['kind'] != 'continent':
+                names[name.lower()] = pid
+    if not names:
+        return {}
+    pattern = re.compile(r'\b(' + '|'.join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r')\b', re.I)
+    crosswalk = DATA / 'crosswalk.json'
+    crosswalk = json.loads(crosswalk.read_text()) if crosswalk.is_file() else {}
+    attached = defaultdict(set)
+    for pid, place in m.places.items():
+        for res in place.get('resources', []):
+            attached[pid].add(res['href'].lstrip('/').split('#')[0])
+    for href, ids in crosswalk.items():
+        for pid in ids:
+            attached[pid].add(href.lstrip('/'))
+    found = defaultdict(set)
+    for rel, text in page_texts(root):
+        for hit in pattern.findall(text):
+            pid = names[hit.lower()]
+            if rel not in attached[pid]:
+                found[pid].add(rel)
+    return found
+
+
+def report(m, root=ROOT, today=None):
+    today = today or date.today()
+    out = []
+    by_continent = defaultdict(Counter)
+    kinds = defaultdict(Counter)
+    for pid, place in m.places.items():
+        by_continent[m.places[m.continent(pid)]['name']][place['status']] += 1
+        kinds[place['kind']][place['status']] += 1
+    head = f'{"":28}' + ''.join(f'{s:>11}' for s in STATUSES) + f'{"total":>8}'
+    out += [f'{len(m.places)} places', '', 'By continent', head]
+    for name, counts in sorted(by_continent.items()):
+        out.append(f'{name:28}' + ''.join(f'{counts[s]:>11}' for s in STATUSES) + f'{sum(counts.values()):>8}')
+    out += ['', 'By kind', head]
+    for kind in KINDS:
+        if kinds[kind]:
+            counts = kinds[kind]
+            out.append(f'{kind:28}' + ''.join(f'{counts[s]:>11}' for s in STATUSES) + f'{sum(counts.values()):>8}')
+
+    open_ = [pid for pid, p in m.places.items() if not p.get('children_complete')]
+    if open_:
+        level = min(m.depth(pid) for pid in open_)
+        out += ['', f'Frontier (depth {level}: children not yet judged complete)']
+        groups = defaultdict(list)
+        for pid in sorted(open_, key=lambda x: m.places[x]['name']):
+            if m.depth(pid) == level:
+                groups[m.places[m.continent(pid)]['name']].append(f'{m.places[pid]["name"]} ({len(m.children[pid])})')
+        out += [f'  {c}: ' + ', '.join(v) for c, v in sorted(groups.items())]
+
+    stale = [pid for pid, p in m.places.items() if p['status'] == 'stub' and
+             date.fromisoformat(p.get('added', today.isoformat())) < today - timedelta(days=14)]
+    out += ['', f'Stubs older than 14 days: {len(stale)}'] + [f'  {pid}' for pid in sorted(stale)[:20]]
+
+    tight = crowded(m)
+    out += ['', f'Crowded labels (hidden at minzoom to minzoom+2): {len(tight)}'] + \
+           [f'  {pid} (z{m.places[pid]["minzoom"]}, {m.breadcrumb(pid)})' for pid in tight[:30]]
+
+    full = [(fullness(m, pid), pid) for pid in m.places if m.children[pid]]
+    full = sorted((f, pid) for f, pid in full if f > .9)
+    out += ['', f'Territories over 90% full at their children\'s zoom (new children will appear a zoom later): '
+                f'{len(full)}'] + \
+           [f'  {pid} {f:.0%}' for f, pid in reversed(full)]
+
+    roadless = Counter(p['kind'] for pid, p in m.places.items() if p['kind'] != 'continent' and
+                       not (p.get('prereqs') or p.get('related') or any(pid in q.get('prereqs', []) + q.get('related', [])
+                                                                        for q in m.places.values())))
+    out += ['', 'Places with no roads: ' + (', '.join(f'{k} {n}' for k, n in roadless.items()) or 'none')]
+
+    mentions = unattached_mentions(m, root)
+    ranked = sorted(mentions.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    out += ['', f'Site pages whose title or headings name a place that does not list them: {sum(len(v) for v in mentions.values())} '
+                f'mentions of {len(mentions)} places']
+    out += [f'  {pid}: {len(pages)} pages, e.g. {sorted(pages)[0]}' for pid, pages in ranked[:20]]
+    return '\n'.join(out)
+
+
+def find(m, term):
+    term = term.lower()
+    hits = [pid for pid, p in m.places.items() if term in pid or term in p['name'].lower()
+            or any(term in a.lower() for a in p.get('aliases', []) + p.get('former_ids', []))]
+    return [f'{pid:40} {m.places[pid]["name"]} [{m.places[pid]["kind"]}, {m.places[pid]["status"]}]  '
+            f'{m.breadcrumb(pid)}' for pid in sorted(hits)]
+
+
+# Preview --------------------------------------------------------------------------------------------------------
+
+COLOURS = {'--violet': '#d9d2ee', '--blue': '#cfe0f3', '--topic-information': '#d3ead9', '--warm': '#f3dfc8',
+           '--subsection-heading': '#e9d4dc', '--section-heading': '#dcdcd0', '--topic-foundations': '#e6e1c6'}
+
+
+def preview(m, zoom=None, center=None, width=1600, height=1000):
+    """An SVG snapshot for eyeballing placement before the M1 renderer exists."""
+    if center:
+        zoom = m.places[center]['minzoom'] + 1 if zoom is None else zoom
+        scale = 2 ** zoom / 256
+        cx, cy = m.places[center]['pos']
+        ox, oy = cx - width / 2 / scale, cy - height / 2 / scale
+    else:
+        zoom = 3 if zoom is None else zoom
+        scale, ox, oy, height = width / WORLD, 0, 0, width
+    tx = lambda p: f'{(p[0] - ox) * scale:.1f},{(p[1] - oy) * scale:.1f}'
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+             f'font-family="sans-serif"><rect width="100%" height="100%" fill="#e4ecf1"/>']
+    for c in m.world:
+        parts.append(f'<polygon points="{" ".join(tx(p) for p in c["coastline"])}" '
+                     f'fill="{COLOURS.get(c.get("colour"), "#ddd")}" stroke="#8a9aa5" stroke-width="1.2"/>')
+    visible = [pid for pid, p in m.places.items() if 'pos' in p and p['minzoom'] <= zoom]
+    for pid in sorted(visible, key=m.depth):
+        if m.places[pid]['kind'] != 'continent' and m.children[pid] or m.places[pid]['kind'] == 'subfield':
+            w = max(.4, 2.2 - .6 * m.depth(pid))
+            parts.append(f'<polygon points="{" ".join(tx(p) for p in m.territory(pid))}" fill="none" '
+                         f'stroke="#6f7f8a" stroke-width="{w}" stroke-opacity=".7"/>')
+    labels = label_layout(m, zoom)
+    for pid in visible:
+        p = m.places[pid]
+        x, y = tx(p['pos']).split(',')
+        r = {0: 4, 1: 3.5, 2: 3}.get(m.depth(pid), 2.2)
+        parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#33424c"/>')
+        if pid in labels:
+            size, _ = LABEL.get(p['kind'], (11, .6))
+            text = p['name'].upper() if p['kind'] == 'subfield' else p['name']
+            weight = 'bold' if p['kind'] in ('continent', 'topic') else 'normal'
+            parts.append(f'<text x="{x}" y="{float(y) + size:.1f}" font-size="{size}" font-weight="{weight}" '
+                         f'text-anchor="middle" fill="#1f2a30">{html.escape(text)}</text>')
+    return '\n'.join(parts + ['</svg>'])
+
+
+# Commands -------------------------------------------------------------------------------------------------------
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest='command')
+    p = sub.add_parser('place')
+    p.add_argument('--relocate', action='append', default=[], metavar='ID')
+    sub.add_parser('check')
+    sub.add_parser('report')
+    p = sub.add_parser('find')
+    p.add_argument('term')
+    p = sub.add_parser('preview')
+    p.add_argument('out', type=Path)
+    p.add_argument('--zoom', type=int)
+    p.add_argument('--center')
+    p = sub.add_parser('add-continent')
+    for name in ('id', 'name'):
+        p.add_argument(name)
+    for name in ('x', 'y', 'radius'):
+        p.add_argument(name, type=int)
+    p.add_argument('--colour', required=True)
+    args = parser.parse_args(argv)
+    m = load()
+
+    if args.command == 'place':
+        placed, raised, failed = place_new(m, args.relocate)
+        save(m)
+        print(f'Placed {len(placed)} places.')
+        for pid, old, new in raised:
+            print(f'  {pid}: no room at z{old}; appears from z{new}')
+        for pid, why in failed:
+            print(f'  not placed: {pid} ({why})')
+        if args.relocate:
+            print('Record each relocation in content/quantum-map/LOG.md as: Relocated `ID` from [x, y]: reason.')
+        errors = check(m, require_pos=False)
+        print('\n'.join(errors) if errors else 'Checks pass.')
+        return 1 if failed or errors else 0
+    if args.command == 'check':
+        errors = check(m, committed_positions(), relocations(), root=ROOT)
+        print('\n'.join(errors) if errors else f'All checks pass for {len(m.places)} places.')
+        return 1 if errors else 0
+    if args.command == 'report':
+        print(report(m))
+        return 0
+    if args.command == 'find':
+        print('\n'.join(find(m, args.term)) or 'No match.')
+        return 0
+    if args.command == 'preview':
+        args.out.write_text(preview(m, args.zoom, args.center))
+        print(f'Wrote {args.out}')
+        return 0
+    if args.command == 'add-continent':
+        if args.id in m.places:
+            raise SystemExit(f'{args.id} already exists')
+        entry = {'id': args.id, 'name': args.name, 'kind': 'continent', 'parent': None, 'minzoom': 0,
+                 'pos': [args.x, args.y], 'colour': args.colour,
+                 'coastline': coastline((args.x, args.y), args.radius, seed_of(args.id)),
+                 'children_complete': False, 'status': 'stub', 'added': date.today().isoformat()}
+        m.world.append(entry)
+        m.files.setdefault(args.id, [])
+        m = Map(m.world, m.files)
+        errors = geometry_errors(m)
+        if errors:
+            raise SystemExit('\n'.join(errors))
+        save(m)
+        print(f'Added continent {args.id}; record the decision in content/quantum-map/LOG.md.')
+        return 0
+
+    # Site build step: validate only; tiles and pages arrive with milestones M1–M5.
+    errors = check(m)
+    if errors:
+        print('Quantum map data is invalid:\n' + '\n'.join(errors))
+        return 1
+    print(f'Quantum map data valid: {len(m.places)} places (no pages are generated before milestone M1).')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
