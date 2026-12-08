@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-06",
+  "reviewed_on": "2026-12-08",
   "problems": [
     {
       "id": "smooth-poincare-4d",
@@ -23,6 +23,18 @@
       "scope": "Claims a negative answer: a contraction on ℓ² with no nontrivial closed invariant subspace. The repository reports that Lean and an independent kernel check a Mathlib-only statement of the theorem; the build has not been independently reported, and no expert assessment has been published.",
       "source": "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces",
       "announced": "2026-12-02",
+      "category": "claimed"
+    },
+    {
+      "id": "navier-stokes",
+      "field": "Mathematics",
+      "problem": "Navier–Stokes existence and smoothness",
+      "question": "Do smooth solutions of the three-dimensional incompressible Navier–Stokes equations exist for all time, or can they break down?",
+      "claimant": "OpenAI (forced, 8 Sep); Levent Alpöge and Tristan Buckmaster with Claude (unforced, 20 Nov)",
+      "status": "Blow-up claimed; Lean proofs posted",
+      "scope": "OpenAI claims breakdown alternatives (C) and (D), which allow a smooth external force; its Lean proof is reported not to match its written proof (arXiv:2610.08144). Alpöge and Buckmaster claim blow-up with no force; their Lean package leaves the numerical certificate outside the formalization. No expert assessment of either proof has been published.",
+      "source": "https://openai.com/index/navier-stokes-solution/",
+      "announced": "2026-09-08",
       "category": "claimed"
     },
     {

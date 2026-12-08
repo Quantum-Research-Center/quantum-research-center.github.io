@@ -1,0 +1,145 @@
+{
+  "slug": "uk-proqure-phase-one-testbeds",
+  "title": "UK picks eleven quantum computer testbeds for its £140 million ProQure first phase",
+  "summary": "The UK government has named eleven companies to share more than £140 million in the first phase of ProQure, a procurement programme that pays developers to build working quantum computer testbeds for independent evaluation by the National Quantum Computing Centre. The contracts run about two years and are subject to final terms; a later purchase of large machines, with up to £1 billion, is a plan for after 2030.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: eleven small panels showing different kinds of qubit hardware, photon loops, chip grids, ion chains, atom arrays and silicon dots, wired to one evaluation hub, with an arrow to the outline of a larger machine."
+  },
+  "key_points": [
+    "On 5 December 2026 the UK government announced that eleven UK-based companies will share more than £140 million in phase 1 of ProQure, subject to final contracts.",
+    "The winners span every major hardware approach: photonic (Aegiq, ORCA), superconducting (IQM, OQC, Rigetti), trapped ions (Oxford Ionics/IonQ, Quantinuum), neutral atoms (Infleqtion, planqc) and silicon spins (Diraq, Quantum Motion).",
+    "Each contract is capped at £14 million including VAT for 18 to 24 months, and each must give independent evaluators access to a working testbed, led by the National Quantum Computing Centre.",
+    "Phase 2 contracts of up to £75 million each are open only to firms that pass phase 1, and a procurement of large machines with a budget of up to £1 billion is planned for after 2030.",
+    "This is government buying of prototypes for testing, not a purchase of finished computers; performance targets for each testbed were not published."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-08",
+  "status": "published",
+  "topic": "government",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "On Saturday 5 December 2026 the Department for Business, Innovation, Science and Trade, Innovate UK and UK Research and Innovation (UKRI) announced that eleven UK-based companies will share more than £140 million in the first phase of ProQure, the quantum computing procurement programme the government launched in March. The Business Secretary, Jonathan Reynolds, presented it as the first in a series of announcements on reindustrialisation. All awards are subject to final contracts being agreed.",
+        "The lead contractors are Aegiq, Diraq, Infleqtion UK, IQM, ORCA Computing, Oxford Ionics (part of IonQ), Oxford Quantum Circuits (OQC), planqc, Quantinuum, Quantum Motion and Rigetti. The release also names suppliers in the photonics, semiconductor and packaging chain, among them Sivers Photonics and Kelvin Nanotech in Glasgow, Filtronic in County Durham, IQE in Wales and the National Epitaxy Facility in Sheffield. UKRI followed with its own account on 7 December."
+      ],
+      "stats": [
+        {
+          "value": ">£140M",
+          "label": "phase 1 total, eleven contracts"
+        },
+        {
+          "value": "£14M",
+          "label": "cap per contract, including VAT"
+        },
+        {
+          "value": "18–24",
+          "label": "months per phase 1 project"
+        },
+        {
+          "value": "≤£1B",
+          "label": "planned procurement after 2030"
+        }
+      ],
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "How ProQure works",
+      "paragraphs": [
+        "ProQure is a Contracts for Innovation competition: the government buys development work rather than awarding grants, and owns the evaluation. Innovate UK's competition brief, opened on 27 March 2026, capped each phase 1 contract at £14 million including VAT, for projects of 18 to 24 months, and said it expected to fund up to ten; eleven were selected. Each project must validate its designs and build processes, grow a developer and user base, and, the key requirement, deliver an operational testbed that independent evaluators can use before July 2028, or three months before the project ends.",
+        "The National Quantum Computing Centre (NQCC) leads that evaluation, with the National Physical Laboratory providing technical assurance. Only firms that pass phase 1's technical and commercial assessment will be invited to phase 2, whose contracts are capped at £75 million each. The brief states that taking part does not guarantee a place in any later procurement. The programme's stated end point is a public purchase of large-scale quantum computers beyond 2030, with a budget of up to £1 billion; that money is a planned commitment, separate from the £140 million announced now."
+      ],
+      "source_refs": [
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "heading": "What the eleven will build",
+      "paragraphs": [
+        "The government's project list covers every hardware approach in serious development. Two are photonic: Aegiq will deliver a prototype modular photonic chipset built on on-demand entangled-photon sources, and ORCA a photonic testbed using deterministic gates, connected to the national supercomputing network. Three are superconducting: IQM leads the FabriQ consortium for a programmable testbed able to explore error correction, OQC will install a dual-rail qubit testbed at the NQCC with Riverlane and Phasecraft, and Rigetti will build and operate a full-stack 108-qubit system at Harwell.",
+        "Two use trapped ions: Oxford Ionics (IonQ) will deploy a testbed with control electronics made by standard semiconductor processes, and Quantinuum will operate a trapped-ion testbed with partners for networking and real-time error correction. Two use neutral atoms: Infleqtion UK, which aims to run error correction continuously, and planqc, which will assemble a testbed at its UK site focused on materials-science applications. Two use electron spins in silicon: Diraq will set up what the release calls the UK's first open-access spin-qubit testbed for error-correction research, and Quantum Motion will deliver a silicon spin machine made with industrial processes, with application partners working on materials, batteries and chemistry.",
+        "Quantum Computing Report compiled contract sizes from the companies' own announcements: £14 million each for Aegiq, Diraq and Quantum Motion, about £14 million for IQM, £12.9 million over 24 months for IonQ, whose system it describes as a 256-qubit machine called OCTET, and up to £8.5 million for Rigetti. The government did not publish the split, so these are the companies' figures, and the remaining awards were not stated."
+      ],
+      "table": {
+        "columns": [
+          "Approach",
+          "Lead contractors",
+          "Example deliverable (government list)"
+        ],
+        "rows": [
+          [
+            "Photonic",
+            "Aegiq, ORCA Computing",
+            "Modular photonic chipset prototype; photonic testbed linked to national HPC"
+          ],
+          [
+            "Superconducting",
+            "IQM, OQC, Rigetti",
+            "Error-correction testbeds; Rigetti's 108-qubit system at Harwell"
+          ],
+          [
+            "Trapped ion",
+            "Oxford Ionics (IonQ), Quantinuum",
+            "Testbeds with semiconductor-made control; networking and real-time decoding"
+          ],
+          [
+            "Neutral atom",
+            "Infleqtion UK, planqc",
+            "Continuous error correction; materials-science applications"
+          ],
+          [
+            "Silicon spin",
+            "Diraq, Quantum Motion",
+            "Open-access spin-qubit testbed; industrially manufactured spin machine"
+          ]
+        ],
+        "caption": "The eleven phase 1 lead contractors grouped by qubit technology, from the government's project list of 5 December 2026."
+      },
+      "source_refs": [
+        1,
+        4
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "Three distinctions matter. The £140 million is committed, subject to contract, and buys prototypes and access for testing, not finished computers. Phase 2 and the post-2030 purchase are plans whose size and timing depend on what phase 1 shows. The economic figures in the release, about 100,000 jobs, a 7 percent productivity gain and up to £212 billion by 2045, come from a 2025 Oxford Economics estimate and are projections, not outcomes of this programme.",
+        "What is new is the method. By funding eleven rival approaches and having a national laboratory test each one on the same terms, the UK is buying evidence before it buys machines, and it requires the testbeds to be built and run in the UK. No performance targets for the individual testbeds were published, so the first substantive results will be the NQCC's evaluations, which can begin once the testbeds are open to evaluators, by July 2028 at the latest."
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "GOV.UK: Britain's quantum pioneers backed to kickstart new era of reindustrialisation, press release with full project list, 5 December 2026",
+      "url": "https://www.gov.uk/government/news/britains-quantum-pioneers-backed-to-kickstart-new-era-of-reindustrialisation"
+    },
+    {
+      "title": "Innovate UK: Contracts for Innovation: ProQure - Scaling UK Quantum Computing, competition brief (opened 27 March 2026)",
+      "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2439/overview/06423ffe-b763-4cac-b83b-f80208dfe2f2"
+    },
+    {
+      "title": "UKRI: ProQure drives quantum computing towards commercial reality, 7 December 2026",
+      "url": "https://www.ukri.org/news/proqure-drives-quantum-computing-towards-commercial-reality/"
+    },
+    {
+      "title": "Quantum Computing Report: UK Government Awards Over £140 Million ($181.8 Million USD) Across 11 Quantum Computing Firms Under ProQure Phase 1, 5 December 2026",
+      "url": "https://quantumcomputingreport.com/uk-government-awards-over-140-million-181-8-million-usd-across-11-quantum-computing-firms-under-proqure-phase-1/"
+    }
+  ],
+  "related_articles": [
+    "riverlane-140-million-series-d",
+    "eu-quantum-act-proposal"
+  ]
+}

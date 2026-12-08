@@ -956,7 +956,49 @@ def pqc_statement():
     return svg(''.join(out))
 
 
+def proqure_testbeds():
+    """Eleven small testbed panels of different kinds (photon loops, chip grids, ion chains, atom arrays, spin dots) wired to one evaluation hub, with a dashed arrow to a larger machine outline."""
+    out = [grid(0, 0, W, H, 40)]
+    hub = (720, 200)
+    slots = [(90 + 120 * (k % 4), 70 + 95 * (k // 4)) for k in range(12)][:11]
+    for x, y in slots:
+        out.append(line(x + 40, y + 30, hub[0] - 50, hub[1], 'fig-ref'))
+    for k, (x, y) in enumerate(slots):
+        out.append(rect(x, y, 80, 60, 'fig-wash-1', 6))
+        kind = k % 5
+        cx, cy = x + 40, y + 30
+        if kind == 0:  # photonic loop
+            out.append(circle(cx, cy, 16, 'fig-hollow'))
+            out.append(circle(cx + 16, cy, 4, 'fig-fill-2'))
+        elif kind == 1:  # superconducting chip grid
+            for i in range(3):
+                for j in range(3):
+                    out.append(circle(cx - 18 + 18 * i, cy - 16 + 16 * j, 4, 'fig-node'))
+        elif kind == 2:  # ion chain
+            out.append(line(x + 10, cy, x + 70, cy, 'fig-link'))
+            for i in range(5):
+                out.append(circle(x + 16 + 12 * i, cy, 4, 'fig-fill-1'))
+        elif kind == 3:  # neutral-atom array
+            for i in range(4):
+                for j in range(3):
+                    out.append(circle(cx - 21 + 14 * i, cy - 14 + 14 * j, 2.8, 'fig-fill-2' if (i + j) % 3 else 'fig-fill-muted'))
+        else:  # silicon spin dots under gates
+            for i in range(4):
+                out.append(rect(x + 12 + 15 * i, y + 14, 10, 12, 'fig-wash-2', 2))
+                out.append(circle(x + 17 + 15 * i, y + 40, 4, 'fig-node'))
+    out.append(circle(hub[0], hub[1], 48, 'fig-wash-2'))
+    out.append(circle(hub[0], hub[1], 30, 'fig-hollow'))
+    out.append(path([(hub[0] - 14, hub[1]), (hub[0] - 3, hub[1] + 12), (hub[0] + 16, hub[1] - 12)], 'fig-line-2'))
+    out.append(arrow(790, 200, 880, 200, 'fig-ref'))
+    out.append(rect(900, 90, 220, 220, 'fig-wash-1', 12))
+    for i in range(7):
+        for j in range(7):
+            out.append(circle(930 + 27 * i, 120 + 27 * j, 4, 'fig-fill-muted'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'uk-proqure-phase-one-testbeds': proqure_testbeds,
     'government-industry-pqc-statements': pqc_statement,
     'quantinuum-real-time-gpu-decoding-helios': kirigami_decoding,
     'riverlane-140-million-series-d': qec_decoder,

@@ -1,6 +1,147 @@
 {
-  "reviewed_on": "2026-12-06",
+  "reviewed_on": "2026-12-08",
   "claims": [
+    {
+      "id": "openai-element-distinctness-circuit-bound",
+      "date": "2026-12-05",
+      "field": "Computer science (circuit complexity)",
+      "problem": "Superlinear Boolean-circuit lower bound for element distinctness",
+      "known_since": "No explicit problem in NP was known to need Boolean circuits of superlinear size; element distinctness, deciding whether n items are pairwise distinct, has been a standard target since the early 1970s.",
+      "claimant": "OpenAI (in its 24 November matrix-multiplication preprint); the consequence was identified by Or Zamir (Tel Aviv University) and Ryan Williams (MIT), as reported by New Scientist",
+      "ai": "An unnamed internal OpenAI model, which OpenAI says wrote the preprint",
+      "claim": "A lower bound of order \\(n(\\log n)^{\\sigma}\\), for a fixed \\(\\sigma>0\\), on circuits that test distinctness of many independent lists, which implies a superlinear Boolean-circuit lower bound for element distinctness",
+      "verification": "unverified",
+      "summary": "The preprint \"The matrix multiplication exponent is nine fourths\" proves its lower bound by contradiction with Theorem 2.2, which says that any trivalent tensor network over a finite field testing \\(t\\) independent lists of \\(2^w\\) words must have volume greater than \\(t\\,n_w w^{\\sigma}\\). Boolean circuits convert to such networks with constant overhead, so the theorem would give the first superlinear Boolean-circuit lower bound for an explicit problem. OpenAI did not highlight this, and New Scientist reports that Zamir and Williams found it while reading the paper; Zamir called the paper poorly written and obfuscated. OpenAI's Lean scope note says the exponent 9/4 is formalized for division-free programs, but it does not list Theorem 2.2 or a Boolean-circuit statement among the formalized results, and we did not inspect the Lean proof; no independent check of the lower bound has been published.",
+      "sources": [
+        {
+          "label": "OpenAI preprint (24 Nov), Section 2, Theorem 2.2",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
+        },
+        {
+          "label": "New Scientist report",
+          "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/"
+        },
+        {
+          "label": "AI Weekly summary of the report (5 Dec)",
+          "url": "https://aiweekly.co/alerts/zamir-and-williams-find-openai-proof-hides-1970s-circuit-bound"
+        },
+        {
+          "label": "OpenAI Lean scope note for family 379",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/379.md"
+        }
+      ],
+      "article": "matrix-multiplication-exponent-nine-fourths"
+    },
+    {
+      "id": "efficient-keyl-measurement-west-et-al",
+      "date": "2026-12-04",
+      "field": "Quantum information (learning theory)",
+      "problem": "Efficient implementation of Keyl's measurement and of the pretty good measurement for coherent-state orbits",
+      "known_since": "Keyl's measurement (2006) is sample-optimal for mixed-state tomography; its first step, weak Schur sampling, is efficient, but an efficient implementation of its second step was listed as open, as was an efficient version of the sample-optimal pure fermionic Gaussian tomography of 2026.",
+      "claimant": "Maxwell West, Vladyslav Visnevskyi, Dmitry Grinko and Martín Larocca (Los Alamos, Copenhagen, Amsterdam)",
+      "ai": "GPT-6.2 Astra and Claude Opus 5.5, which the authors say largely developed the technical details of the proofs",
+      "claim": "The pretty good measurement on a highest-weight orbit of a compact semisimple group can be approximated to accuracy \\(\\eta\\) in depth polynomial in the problem size and \\(\\log(1/\\eta)\\), giving efficient Keyl measurements and efficient sample-optimal fermionic Gaussian tomography",
+      "verification": "unverified",
+      "summary": "The authors' framework simulates the pretty good measurement by a sequence of weak filter measurements whose record is decoded by a KAK decomposition; each filter is an exact circuit with one round of oblivious amplitude amplification. The AI statement credits the two models with most of the technical proof work, verified and rewritten by the authors. Our spot checks (the closed-form normalisation, the amplitude-one-half step, and a small SU(2) simulation that converges to the PGM fidelity) agree with the paper; the full proofs have not been independently reviewed.",
+      "sources": [
+        {
+          "label": "West et al., arXiv:2612.07952 (acknowledgements, AI statement)",
+          "url": "https://arxiv.org/abs/2612.07952"
+        }
+      ],
+      "paper": "2612.07952"
+    },
+    {
+      "id": "argument-legendre-sic-yu-wang",
+      "date": "2026-12-04",
+      "field": "Quantum information (SIC-POVMs) / number theory",
+      "problem": "Khatirinejad's conjecture on argument Legendre SIC fiducials",
+      "known_since": "Khatirinejad (2008) conjectured that a two-phase Legendre-symbol fiducial for a Weyl–Heisenberg SIC exists in odd prime dimension only for p = 3, 7 and 19; his tests left a density-zero set of exceptions.",
+      "claimant": "Runze Yu and Zhiyuan Wang",
+      "ai": "OpenAI Codex, which the authors say developed their key ideas into the detailed proof, checked the algebra, and wrote the verification scripts and the Lean supplement",
+      "claim": "Proof that argument Legendre fiducials exist in odd prime dimension exactly when p ∈ {3, 7, 19}",
+      "verification": "partly-formal",
+      "summary": "The authors credit themselves with the two key ideas: deriving a shifted quartic character-sum identity from the SIC equations, and identifying those sums with traces of Legendre elliptic curves. Codex turned them into the full proof. The Lean 4 supplement on Zenodo checks selected algebraic steps and the signed calculation at p = 11, not the whole argument, and the last step uses a published trace-counting theorem. Our numerical checks of the identities, the p = 43 example and the trace-12 claim up to p = 20,000 agree with the paper.",
+      "sources": [
+        {
+          "label": "Yu and Wang, arXiv:2612.07706 (author contributions and use of generative AI)",
+          "url": "https://arxiv.org/abs/2612.07706"
+        },
+        {
+          "label": "Lean 4 supplement (Zenodo)",
+          "url": "https://doi.org/10.5281/zenodo.24738626"
+        }
+      ],
+      "paper": "2612.07706"
+    },
+    {
+      "id": "ring-of-disagrees-classical-beats-qaoa",
+      "date": "2026-12-03",
+      "field": "Quantum computing (algorithms)",
+      "problem": "Whether same-radius classical local algorithms can match or beat QAOA on the ring of disagrees",
+      "known_since": "The ring of disagrees was an example in the original QAOA paper (2014); the conjectured optimal level-p value (2p+1)/(2p+2) was proved in 2026 (also with AI assistance), and Flin et al. had shown a radius-one classical rule beats level-one QAOA.",
+      "claimant": "V Vijendran, Dax Enshan Koh and Syed M Assad (CQT Singapore, A*STAR)",
+      "ai": "ChatGPT 5.6, which the authors say identified the spin-flip oddness of the linear Hastings rule and first generated several proofs; Claude assisted with writing",
+      "claim": "Spin-flip-odd classical rules are capped at exactly the QAOA value, which they attain; non-odd rules beat QAOA at every radius, the best by about \\(1/(4p^2)\\)",
+      "verification": "unverified",
+      "summary": "The authors describe ChatGPT as supplying the oddness observation that underlies the matching theorem and the first versions of several proofs, which the lead author rewrote; the constructions were developed with ChatGPT's assistance. Our exact enumerations reproduce the four-symbol value 97/128, the top-three and top-two formulas for p = 2, 3, 4, and the QAOA value for the largest-magnitude rule; the full proofs have not been independently reviewed.",
+      "sources": [
+        {
+          "label": "Vijendran, Koh and Assad, arXiv:2612.06404 (author contributions)",
+          "url": "https://arxiv.org/abs/2612.06404"
+        }
+      ],
+      "paper": "2612.06404"
+    },
+    {
+      "id": "tencent-hym140-hy4-hyprover",
+      "date": "2026-12-01",
+      "field": "Mathematics",
+      "problem": "65 open problems from the research literature (Tencent's HYM140 set)",
+      "known_since": "Each HYM140 problem is a conjecture or open question taken from a published paper or problem list; the first, for example, is Conjecture 1 of Chai Wah Wu's 2025 paper on complementary sequences.",
+      "claimant": "Tencent Hunyuan",
+      "ai": "Hy4, Tencent's open-weight model, which Tencent says solved 52 problems on its own; HyProver, its multi-agent workflow, for 13 more",
+      "claim": "Solutions claimed for 65 of the 140 problems: proofs, disproofs and counterexamples",
+      "verification": "unverified",
+      "summary": "Tencent Hunyuan posted the results on 1 December in its Hyra-results repository, and the press reported them from 4 December. Each solved problem has its statement, source and solution file, and the trajectory release holds all 416 Hy4 runs (eight per problem, failures included), so the work can be inspected. The problems are mostly specialised conjectures rather than famous ones, and no independent check of the solutions has been published.",
+      "sources": [
+        {
+          "label": "Tencent Hunyuan: HYM140 results (posted 1 Dec)",
+          "url": "https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140"
+        },
+        {
+          "label": "Hy4 trajectory release (416 runs)",
+          "url": "https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories"
+        },
+        {
+          "label": "The Independent AI (4 Dec)",
+          "url": "https://theindependentai.com/news/2026-12-04/tencent-hyprover-open-math-problems"
+        }
+      ]
+    },
+    {
+      "id": "shallow-circuits-fanout-folkertsma-speelman",
+      "date": "2026-12-01",
+      "field": "Quantum computing (complexity)",
+      "problem": "Flattening quantum circuits to constant depth with fanout at width depending on circuit depth",
+      "known_since": "Constant-depth compression of quantum circuits with fanout was studied since Moore (1999) and Høyer–Špalek (2005); Nehoran, Slote and Yuen showed in October 2026 that every unitary has an exact constant-depth fanout implementation of exponential width, and the comparable classical compression is known to need doubly exponential size.",
+      "claimant": "Marten Folkertsma and Florian Speelman (QuSoft, University of Amsterdam)",
+      "ai": "ChatGPT-Astra 6.2, which the authors say produced the first construction with width \\(2^{\\mathrm{poly}(D)}\\); iterative work with Astra 6.2, Claude Fable 5.2 and Gemini Neon reached the exponent 2, with the models contributing the catalyst state and the bookkeeping of the rewrites",
+      "claim": "Every depth-\\(D\\) Clifford+\\(T\\) circuit has an exact fixed-depth fanout implementation of width \\(\\mathrm{poly}(n)\\,2^{O(D^2)}\\)",
+      "verification": "unverified",
+      "summary": "The authors say the starting idea, coherent correction of the S gates left by T gates using routing gadgets from non-local quantum computation, was theirs, and that it first gave a doubly exponential width. They gave the problem to ChatGPT-Astra 6.2, which found a construction with width exponential in a polynomial of the depth, and the final exponent 2 came from iterating with three models. The authors state that they understand every part and rewrote the construction, but that the final merge step is still hard to read as a whole; the Lean proof they mention is not yet in their repository.",
+      "sources": [
+        {
+          "label": "Folkertsma and Speelman, arXiv:2612.02413, Section 1.4 (AI statement)",
+          "url": "https://arxiv.org/abs/2612.02413"
+        },
+        {
+          "label": "Additional-material repository (placeholders as of 7 Dec)",
+          "url": "https://github.com/marten2/shallow-circuits-additional-material"
+        }
+      ],
+      "paper": "2612.02413"
+    },
     {
       "id": "openai-anthropic-cryptography-weaknesses",
       "date": "2026-12-05",
@@ -1338,6 +1479,138 @@
         {
           "label": "OpenAI Lean scope",
           "url": "https://github.com/openai/math/blob/main/lean/docs/267.md"
+        }
+      ]
+    },
+    {
+      "id": "alpoge-buckmaster-navier-stokes-unforced",
+      "date": "2026-11-20",
+      "field": "Mathematics (fluid dynamics)",
+      "problem": "Finite-time blow-up of the unforced three-dimensional Navier–Stokes equations",
+      "known_since": "The Navier–Stokes existence and smoothness problem is a Millennium Prize Problem (Clay, 2000); blow-up from smooth data with no external force is the strongest form of the breakdown alternative.",
+      "claimant": "Levent Alpöge (Anthropic) and Tristan Buckmaster (NYU)",
+      "ai": "Anthropic models (Claude), which the authors say they used heavily; the paper's AI statement names only Anthropic's models",
+      "claim": "Proof claimed that smooth data can blow up in finite time with no external force",
+      "verification": "partly-formal",
+      "summary": "Alpöge and Buckmaster posted a 79-page paper and a Lean package of about 600,000 lines on 20 November. Following a strategy experts expected, they build an approximate discretely self-similar solution numerically and turn it into an exact one by rigorous perturbation theory. The Lean package states the main theorem, but its README says the numerical certificate and the interval-arithmetic computation that checks it are not in the formalization and not yet released, and that the patched package was not rebuilt. Terence Tao called the paper technically human-readable but said more work is needed for a professionally written proof.",
+      "sources": [
+        {
+          "label": "Paper and Lean package (posted 20 Nov)",
+          "url": "https://github.com/tristanbuckmaster/navier-stokes"
+        },
+        {
+          "label": "Terence Tao's blog (20 Nov)",
+          "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
+        }
+      ],
+      "register": [
+        "navier-stokes"
+      ]
+    },
+    {
+      "id": "alpoge-buckmaster-coiculescu-euler-unforced",
+      "date": "2026-11-20",
+      "field": "Mathematics (fluid dynamics)",
+      "problem": "Finite-time singularity of the unforced three-dimensional incompressible Euler equations",
+      "known_since": "Whether smooth solutions of the 3D Euler equations can develop singularities has been open since at least the Beale–Kato–Majda criterion of 1984; it is the inviscid counterpart of the Navier–Stokes problem.",
+      "claimant": "Levent Alpöge (Anthropic), Tristan Buckmaster (NYU) and Matei Coiculescu",
+      "ai": "Anthropic models, with what Tao calls heavy AI assistance",
+      "claim": "Proof of finite-time singularity formation for the unforced 3D Euler equations on the torus, with a human-readable paper",
+      "verification": "formal",
+      "summary": "The authors posted their manuscript and a Lean formalization on 20 November. The repository says every numbered result of the paper is a Lean theorem whose proof uses only the results its TeX proof cites, that Theorem 1.1 depends only on the standard axioms and contains no sorry, and that one cited result, the periodic Beale–Kato–Majda criterion, is bypassed rather than formalized. Tao called it the most digested of the three AI-assisted results he reported that day. OpenAI had announced a different proof of unforced Euler blow-up on 8 September. We did not build the Lean project.",
+      "sources": [
+        {
+          "label": "Manuscript and Lean formalization (posted 20 Nov)",
+          "url": "https://github.com/mcoiculescu/EulerBlowupPublic"
+        },
+        {
+          "label": "Terence Tao's blog (20 Nov)",
+          "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
+        }
+      ]
+    },
+    {
+      "id": "openai-navier-stokes-forced",
+      "date": "2026-09-08",
+      "field": "Mathematics (fluid dynamics)",
+      "problem": "Navier–Stokes existence and smoothness (Millennium Prize Problem)",
+      "known_since": "One of the seven Millennium Prize Problems named by the Clay Mathematics Institute in 2000; Leray proved weak solutions exist in 1934.",
+      "claimant": "OpenAI",
+      "ai": "An unnamed internal model, more capable than GPT-6 Astra, running about 10,000 coordinating agents for 88 hours; GPT-6 Astra wrote the Lean formalization in 17 hours",
+      "claim": "Proof claimed of breakdown alternatives (C) and (D) of the Clay problem: smooth data and a smooth external force for which no global smooth finite-energy solution exists",
+      "verification": "formal",
+      "summary": "OpenAI posted a written proof and a Lean formalization on 8 September; the solution is a vortex that spirals inward and stretches while its energy stays finite. The blow-up needs an external force, which the Clay statement allows. On 6 October Bastounis, Circelli and Hansen (King's College London and Cambridge) reported that the Lean proof does not match the written one: in places the written proof claims more than the formal one, so the Lean check does not certify the written argument. They have not shown the result to be false.",
+      "sources": [
+        {
+          "label": "OpenAI announcement (8 Sep)",
+          "url": "https://openai.com/index/navier-stokes-solution/"
+        },
+        {
+          "label": "Lean formalization",
+          "url": "https://github.com/openai/NavierStokesAndEuler"
+        },
+        {
+          "label": "Bastounis, Circelli and Hansen, arXiv:2610.08144",
+          "url": "https://arxiv.org/abs/2610.08144"
+        },
+        {
+          "label": "King's College London release (27 Oct)",
+          "url": "https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question"
+        }
+      ],
+      "register": [
+        "navier-stokes"
+      ]
+    },
+    {
+      "id": "openai-euler-unforced",
+      "date": "2026-09-08",
+      "field": "Mathematics (fluid dynamics)",
+      "problem": "Finite-time singularity of the unforced three-dimensional incompressible Euler equations",
+      "known_since": "Open since at least the Beale–Kato–Majda criterion of 1984; the inviscid counterpart of the Navier–Stokes problem.",
+      "claimant": "OpenAI",
+      "ai": "An unnamed internal model; OpenAI says nearly 100 agents worked for about 50 hours",
+      "claim": "Proof claimed of a smooth, compactly supported initial velocity on \\(\\mathbb{R}^3\\) whose unforced Euler solution blows up in finite time",
+      "verification": "formal",
+      "summary": "OpenAI posted the Euler proof with its Navier–Stokes claim on 8 September and says the agents found it first, which led it to concentrate on Navier–Stokes. The Lean repository states the result with the velocity's \\(C^1\\) norm becoming unbounded. OpenAI credits Alpöge and Buckmaster with priority for the forced Euler problem; their own unforced Euler proof followed on 20 November.",
+      "sources": [
+        {
+          "label": "OpenAI announcement (8 Sep)",
+          "url": "https://openai.com/index/navier-stokes-solution/"
+        },
+        {
+          "label": "Euler paper (PDF)",
+          "url": "https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf"
+        },
+        {
+          "label": "Lean formalization",
+          "url": "https://github.com/openai/NavierStokesAndEuler"
+        }
+      ]
+    },
+    {
+      "id": "openai-unit-distance-disproof",
+      "date": "2026-05-20",
+      "field": "Mathematics (discrete geometry)",
+      "problem": "Erdős unit distance conjecture",
+      "known_since": "Posed by Erdős in 1946, who conjectured that \\(n\\) points in the plane span at most \\(n^{1+o(1)}\\) unit distances.",
+      "claimant": "OpenAI",
+      "ai": "An unnamed general-purpose reasoning model, which OpenAI says produced the proof autonomously while being evaluated on Erdős problems",
+      "claim": "Disproof: for infinitely many \\(n\\), configurations of \\(n\\) points with at least \\(n^{1+\\delta}\\) unit distances for a fixed \\(\\delta>0\\)",
+      "verification": "confirmed",
+      "summary": "The construction replaces the Gaussian integers of Erdős's grid with number fields from infinite class field towers. Nine mathematicians, among them Alon, Bloom, Gowers, Sawin, Shankar and Tsimerman, checked the proof and posted a shorter human-verified version the same day. OpenAI reports that Sawin has shown \\(\\delta=0.014\\) can be taken.",
+      "sources": [
+        {
+          "label": "OpenAI announcement (20 May)",
+          "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
+        },
+        {
+          "label": "Alon et al., Remarks on the disproof, arXiv:2605.20695",
+          "url": "https://arxiv.org/abs/2605.20695"
+        },
+        {
+          "label": "The proof (PDF)",
+          "url": "https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf"
         }
       ]
     }

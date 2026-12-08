@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-06",
+ "checked_on": "2026-12-08",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -2579,6 +2579,7 @@
    "https://www.anthropic.com/research/migrating-api-to-rust",
    "https://www.anthropic.com/research/provable-inference",
    "https://www.anthropic.com/research/redesigning-source-control",
+   "https://www.anthropic.com/research/social-science-rct",
    "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
    "https://www.anthropic.com/research/the-missing-map-of-the-sky",
    "https://www.anthropic.com/research/wellbeing-ai-use",

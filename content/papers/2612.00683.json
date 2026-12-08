@@ -1,0 +1,45 @@
+{
+  "id": "2612.00683",
+  "topic": "information",
+  "title": "Permutation-invariant codes need of order d + d²/(q−1) particles",
+  "authors": "Yu-Xuan Zhang, Jing-Ling Chen",
+  "submitted": "2026-12-01",
+  "version": "v1",
+  "kind": "Theory",
+  "problem": "Permutation-invariant codes store information in the completely symmetric subspace, so particle exchange does no harm and lost particles can be recovered without knowing which ones were lost. Known qubit constructions need about \\(4t^2\\) qubits to correct \\(t\\) errors, while lower bounds came only from general codes, which allow linear length. Is quadratic length necessary for symmetric codes, and how does the minimum length depend on the local dimension \\(q\\)?",
+  "result": "For fixed logical dimension \\(K\\), the minimum length of a permutation-invariant code of distance \\(d\\) is of order \\(d+d^2/(q-1)\\), with constants depending only on \\(K\\). The lower bound is explicit: \\(n>\\frac{K-1}{K}\\bigl(d+d^2/(q-1)\\bigr)\\). For one logical qubit in qubits this gives \\(n\\ge d(d+1)/2+1\\), so the known four-qubit and seven-qubit codes have the minimum length for distances 2 and 3, and the nineteen-qubit code of Aydin, Alekseyev and Barg has the largest possible distance, 5, at its length. The upper bound comes from concatenating a good outer code with a symmetric inner code, giving each block its own pair of levels.",
+  "significance": "The quadratic length of symmetric qubit codes is not a weakness of known constructions but a necessity, and it relaxes to linear length only when the number of levels grows with the distance. For a bosonic memory of \\(N\\) particles in \\(q\\) modes, the number of correctable particle losses is therefore of order \\(\\min\\{N,\\sqrt{N(q-1)}\\}\\).",
+  "limitations": "The order is settled but not the constant: for one logical qubit correcting \\(t\\) errors, \\(2t^2+3t+2\\le n_{\\min}\\le4t^2+2t+1\\), a factor of two apart. The constants in the upper bound depend on \\(K\\) through an unspecified good outer code, and the construction uses a separate pair of levels for each outer qubit.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-07: the main text and the first two sections of the Supplemental Material; the harmonic-expansion computation behind the differential identity was followed but not rederived in full. Editorial checks: the bound gives \\(n\\ge4,7,11,16,22\\) for \\(d=2,\\dots,6\\) and \\(2t^2+3t+2\\) at \\(d=2t+1\\); Ruskai's nine-qubit symmetric code satisfies the reduced-state conditions to distance 3; and a numerical search over real Dicke-state codes finds a distance-3 code at seven qubits (Knill–Laflamme defect \\(7\\times10^{-11}\\)) but none at six (smallest defect \\(0.17\\)), consistent with the bound.",
+  "verified_on": "2026-12-07",
+  "methods_source_section": "Main text: error-correction condition and its reduction (Eqs. (3) to (7)), length lower bound (Eqs. (8) to (11)) and construction (Eqs. (12) to (15))",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "A code of distance \\(d\\) must make every operator on fewer than \\(d\\) particles act as a scalar on the code. For symmetric codes this reduces to one condition per number of retained particles: tracing out \\(n-k\\) particles from \\(|\\psi_b\\rangle\\langle\\psi_a|\\) must give \\(\\delta_{ab}\\rho_k\\) for every \\(k<d\\). The question is how small \\(n\\) can be for given \\(q\\), \\(K\\) and \\(d\\).",
+    "The lower bound tests the code with coherent states \\(|z\\rangle^{\\otimes n}\\). The \\(K\\times K\\) matrix \\(A(z)\\) of overlaps between the code and the coherent state, with its trace part removed, is a polynomial in \\(z\\) and \\(\\bar z\\), and the partial-trace conditions become a differential identity: repeated Laplacians of \\(A\\) must vanish. On the unit sphere in \\(\\mathbb C^q\\) this means that the spherical harmonic components of \\(A\\) of degrees \\(0,2,\\dots,2(d-1)\\) all vanish, so the distance equals the lowest harmonic degree present.",
+    "Comparing two evaluations of the mean squared gradient of \\(A\\) on the sphere gives the bound. High harmonic degree forces a large gradient, at least \\(4\\frac{K-1}{K}d(d+q-1)\\int p^2\\), while the product form of coherent states caps the gradient at \\(4n(q-1)\\int p^2\\) minus a correction, with \\(p=\\mathrm{Tr}\\,Q\\) the overlap of the coherent state with the code projector.",
+    "For the upper bound, each qubit of an outer code of distance \\(D\\) is encoded in a symmetric inner code of distance \\(s\\), and the blocks are embedded in the symmetric space of \\(q\\)-level particles by giving each block its own pair of levels. An operator on fewer than \\(sD\\) particles touches at most \\(D-1\\) blocks in \\(s\\) or more particles, so the embedded code has distance at least \\(sD\\). Choosing the outer length according to \\(q\\) and \\(d\\) reaches the lower bound up to a constant. Whether the factor of two between the qubit bounds can be closed is open."
+  ],
+  "methods": [
+    {
+      "technique": "Code distance as the lowest spherical harmonic of a coherent-state overlap",
+      "explanation": "Bounding the length of symmetric codes needs a way to see the distance in a single function rather than in many reduced density matrices. Coherent states \\(|z\\rangle^{\\otimes n}\\) span the symmetric space, and Laplacians in \\(z\\) implement partial traces, so the reduced-state conditions turn into the vanishing of low harmonics.",
+      "math": [
+        "With encoding isometry \\(V\\), let \\(Q(z)=V^\\dagger|z^n\\rangle\\langle z^n|V\\), \\(p=\\mathrm{Tr}\\,Q\\) and \\(A=Q-\\frac pKI_K\\). Each application of the Laplacian replaces one \\(|z\\rangle\\) in the ket and one in the bra by basis vectors and sums them, which is a partial trace, giving \\[\\frac{\\Delta^{n-k}A_{ab}(z)}{4^{n-k}(n!/k!)^2}=\\langle z^k|\\,\\mathrm{Tr}_{n-k}\\Bigl(|\\psi_b\\rangle\\langle\\psi_a|-\\frac{\\delta_{ab}}KP\\Bigr)|z^k\\rangle .\\] The code has distance at least \\(d\\) exactly when the right side vanishes for all \\(k<d\\).",
+        "Expanding \\(A\\) on the unit sphere in harmonics \\(A_\\ell\\) of degree \\(2\\ell\\), \\(\\Delta^{n-k}\\) multiplies \\(A_\\ell\\), for \\(\\ell\\le k\\), by a positive product of factors \\(4(m-\\ell)(m+\\ell+q-1)\\). Working upward from \\(k=0\\), each condition kills one more harmonic, so distance \\(d\\) means \\(A=\\sum_{\\ell\\ge d}A_\\ell\\) on the sphere. For qubits this is the statement that the code's multipole expansion on the Bloch sphere starts at order \\(d\\)."
+      ],
+      "transfer": "The harmonic criterion turns the search for short symmetric codes into minimising \\(\\sum_{\\ell<d}\\int\\mathrm{Tr}A_\\ell^2\\), which vanishes exactly at distance \\(d\\); the same coherent-state calculus could give length bounds for bosonic Fock-state codes or for codes in other irreducible representations."
+    },
+    {
+      "technique": "Two evaluations of the gradient energy on the sphere",
+      "explanation": "Harmonics of high degree oscillate fast, so a code of large distance has an overlap function with a large gradient. The product structure of coherent states limits how fast \\(A\\) can actually vary, by a quantity proportional to \\(n\\). Setting the two estimates against each other bounds \\(n\\) below by a quadratic in \\(d\\).",
+      "math": [
+        "Integrating by parts with the eigenvalues \\(4\\ell(\\ell+q-1)\\) of \\(-\\Delta_S\\) on degree-\\(2\\ell\\) harmonics, and using \\(Q^2=pQ\\), so that \\(\\mathrm{Tr}A^2=\\frac{K-1}Kp^2\\), \\[\\int\\mathrm{Tr}|\\nabla_SA|^2d\\mu\\ge4\\frac{K-1}{K}d(d+q-1)\\int p^2d\\mu .\\] On the other hand, \\(\\mathrm{Tr}|\\nabla Q|^2=p\\,\\Delta p\\) for the rank-one \\(Q\\), and removing the radial part \\(4n^2p^2\\) gives \\[\\int\\mathrm{Tr}|\\nabla_SA|^2d\\mu=4n(q-1)\\int p^2d\\mu-\\frac{K+1}K\\int|\\nabla_Sp|^2d\\mu .\\]",
+        "Comparing the coefficients gives \\(n(q-1)\\ge\\frac{K-1}Kd(d+q-1)\\), and equality is excluded because \\(p\\) cannot be constant: that would make the code the whole symmetric space, whose one-particle reductions differ. Editorial derivation: for \\(K=q=2\\) the strict inequality reads \\(n>d(d+1)/2\\), so \\(n\\ge d(d+1)/2+1\\), which is \\(2t^2+3t+2\\) at \\(d=2t+1\\), against \\(4t^2+2t+1\\) for the best known construction."
+      ],
+      "transfer": "Uncertainty-type comparisons between a harmonic lower bound and a product-state upper bound on gradient energy might bound the size of codes that must be invariant under other groups, such as codes in spin-\\(j\\) representations or in the symmetric space of a fixed bosonic mode number."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-07"
+}
