@@ -758,15 +758,16 @@
    if(kind===2){
     const vars=pick([['a','b','c'],['b','a','c'],['c','a','b']]);
     const [x,y,z]=vars;
+    const ans=`\\(\\begin{aligned}&\\tfrac{1}{2}\\bigl(${x} + (${y}\\oplus ${z}) \\\\&\\quad - (a\\oplus b\\oplus c)\\bigr)\\end{aligned}\\)`;
     return {
      q:`To implement the three-qubit phase \\(e^{i\\phi\\,${x}(${y}\\oplus ${z})}\\ket{a}\\ket{b}\\ket{c}\\), how should you rewrite \\(${x}(${y}\\oplus ${z})\\)?`,
      hint:`Apply \\(uv = \\tfrac{1}{2}(u + v - (u\\oplus v))\\) with \\(u=${x}\\) and \\(v=${y}\\oplus ${z}\\).`,
-     correct:`\\(\\tfrac{1}{2}\\bigl(${x} + (${y}\\oplus ${z}) - (a\\oplus b\\oplus c)\\bigr)\\)`,
+     correct:ans,
      choices:shuffle([
-      `\\(\\tfrac{1}{2}\\bigl(${x} + (${y}\\oplus ${z}) - (a\\oplus b\\oplus c)\\bigr)\\)`,
-      `\\(\\tfrac{1}{2}\\bigl(${x} + (${y}\\oplus ${z}) + (a\\oplus b\\oplus c)\\bigr)\\)`,
-      `\\(\\tfrac{1}{2}\\bigl(${x} - (${y}\\oplus ${z}) + (a\\oplus b\\oplus c)\\bigr)\\)`,
-      `\\(${x} + (${y}\\oplus ${z}) - (a\\oplus b\\oplus c)\\)`
+      ans,
+      `\\(\\begin{aligned}&\\tfrac{1}{2}\\bigl(${x} + (${y}\\oplus ${z}) \\\\&\\quad + (a\\oplus b\\oplus c)\\bigr)\\end{aligned}\\)`,
+      `\\(\\begin{aligned}&\\tfrac{1}{2}\\bigl(${x} - (${y}\\oplus ${z}) \\\\&\\quad + (a\\oplus b\\oplus c)\\bigr)\\end{aligned}\\)`,
+      `\\(\\begin{aligned}&${x} + (${y}\\oplus ${z}) \\\\&\\quad - (a\\oplus b\\oplus c)\\end{aligned}\\)`
      ]),
      explain:`Setting \\(u=${x}\\) and \\(v=${y}\\oplus ${z}\\) in \\(uv=\\tfrac{1}{2}(u+v-(u\\oplus v))\\) gives \\(\\tfrac{1}{2}(${x}+(${y}\\oplus ${z})-(a\\oplus b\\oplus c))\\).`
     };
@@ -775,22 +776,22 @@
     {
      q:'To implement the doubly controlled phase \\(e^{i\\phi\\,abc}\\ket{a}\\ket{b}\\ket{c}\\), how should you rewrite \\(abc\\) using bits and parities?',
      h:'Evaluate on \\((1,1,1)\\) and \\((1,1,0)\\), or use \\(4abc = a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c)\\).',
-     a:'\\(\\tfrac{1}{4}\\bigl(a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c)\\bigr)\\)',
+     a:'\\(\\begin{aligned}&\\tfrac{1}{4}\\bigl(a+b+c-(a\\oplus b) \\\\&\\quad -(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c)\\bigr)\\end{aligned}\\)',
      w:[
-      '\\(\\tfrac{1}{4}\\bigl(a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)-(a\\oplus b\\oplus c)\\bigr)\\)',
-      '\\(\\tfrac{1}{2}\\bigl(a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c)\\bigr)\\)',
-      '\\(\\tfrac{1}{4}\\bigl(a+b+c+(a\\oplus b)+(a\\oplus c)+(b\\oplus c)-(a\\oplus b\\oplus c)\\bigr)\\)'
+      '\\(\\begin{aligned}&\\tfrac{1}{4}\\bigl(a+b+c-(a\\oplus b) \\\\&\\quad -(a\\oplus c)-(b\\oplus c)-(a\\oplus b\\oplus c)\\bigr)\\end{aligned}\\)',
+      '\\(\\begin{aligned}&\\tfrac{1}{2}\\bigl(a+b+c-(a\\oplus b) \\\\&\\quad -(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c)\\bigr)\\end{aligned}\\)',
+      '\\(\\begin{aligned}&\\tfrac{1}{4}\\bigl(a+b+c+(a\\oplus b) \\\\&\\quad +(a\\oplus c)+(b\\oplus c)-(a\\oplus b\\oplus c)\\bigr)\\end{aligned}\\)'
      ],
      e:'\\(abc = \\tfrac{1}{4}(a+b+c-(a\\oplus b)-(a\\oplus c)-(b\\oplus c)+(a\\oplus b\\oplus c))\\) equals \\(1\\) at \\(111\\) and \\(0\\) on all other seven inputs.'
     },
     {
      q:'To implement the symmetric phase \\(e^{i\\phi\\,(ab+bc+ac)}\\ket{a}\\ket{b}\\ket{c}\\), how should you rewrite \\(ab+bc+ac\\)?',
      h:'Apply \\(xy = \\tfrac{1}{2}(x+y-(x\\oplus y))\\) to each pair and add them.',
-     a:'\\(a + b + c - \\tfrac{1}{2}\\bigl((a\\oplus b)+(a\\oplus c)+(b\\oplus c)\\bigr)\\)',
+     a:'\\(\\begin{aligned}&a + b + c \\\\&\\quad - \\tfrac{1}{2}\\bigl((a\\oplus b)+(a\\oplus c)+(b\\oplus c)\\bigr)\\end{aligned}\\)',
      w:[
-      '\\(a + b + c + \\tfrac{1}{2}\\bigl((a\\oplus b)+(a\\oplus c)+(b\\oplus c)\\bigr)\\)',
-      '\\(\\tfrac{1}{2}\\bigl(a + b + c - (a\\oplus b)-(a\\oplus c)-(b\\oplus c)\\bigr)\\)',
-      '\\(2(a + b + c) - \\tfrac{1}{2}\\bigl((a\\oplus b)+(a\\oplus c)+(b\\oplus c)\\bigr)\\)'
+      '\\(\\begin{aligned}&a + b + c \\\\&\\quad + \\tfrac{1}{2}\\bigl((a\\oplus b)+(a\\oplus c)+(b\\oplus c)\\bigr)\\end{aligned}\\)',
+      '\\(\\begin{aligned}&\\tfrac{1}{2}\\bigl(a + b + c \\\\&\\quad - (a\\oplus b)-(a\\oplus c)-(b\\oplus c)\\bigr)\\end{aligned}\\)',
+      '\\(\\begin{aligned}&2(a + b + c) \\\\&\\quad - \\tfrac{1}{2}\\bigl((a\\oplus b)+(a\\oplus c)+(b\\oplus c)\\bigr)\\end{aligned}\\)'
      ],
      e:'Adding \\(\\tfrac{1}{2}(a+b-(a\\oplus b))\\), \\(\\tfrac{1}{2}(a+c-(a\\oplus c))\\), and \\(\\tfrac{1}{2}(b+c-(b\\oplus c))\\) yields \\(a+b+c-\\tfrac{1}{2}((a\\oplus b)+(a\\oplus c)+(b\\oplus c))\\).'
     }
