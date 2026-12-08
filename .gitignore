@@ -46,3 +46,5 @@ scripts/.generated-manifest.json
 # Private editorial working files and credentials (also excluded from publication).
 /content/.production/
 /scripts/editorial/.env
+/quantum-map/index.html
+/quantum-map/tiles/

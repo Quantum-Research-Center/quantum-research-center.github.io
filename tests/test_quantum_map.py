@@ -1,5 +1,10 @@
-import copy
 import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -108,8 +113,106 @@ class ValidationTests(unittest.TestCase):
 
     def test_dump_round_trips(self):
         m = placed()
-        import json
         self.assertEqual(json.loads(qmap.dump(m.files['land'])), m.files['land'])
+
+
+class TileTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.tmp.name)
+        cls.m = placed()
+        cls.index, cls.top, cls.version = qmap.build_tiles(cls.m, cls.out)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def tile(self, z, x, y):
+        return json.loads((self.out / 'tiles' / str(z) / str(x) / f'{y}.json').read_text())
+
+    def test_every_place_is_in_the_tile_under_it_at_every_zoom_from_its_minzoom(self):
+        for pid, p in self.m.places.items():
+            if p['kind'] == 'continent':
+                continue
+            for z in range(self.top + 1):
+                size = qmap.WORLD / 2 ** z
+                x, y = int(p['pos'][0] // size), int(p['pos'][1] // size)
+                ids = [r[0] for r in self.tile(z, x, y)['p']] if f'{x}/{y}' in self.index[z] else []
+                with self.subTest(place=pid, zoom=z):
+                    self.assertEqual(pid in ids, z >= p['minzoom'])
+
+    def test_index_lists_exactly_the_tiles_written(self):
+        written = {p.relative_to(self.out / 'tiles').with_suffix('').as_posix()
+                   for p in (self.out / 'tiles').rglob('*.json')}
+        self.assertEqual(written, {f'{z}/{key}' for z, keys in enumerate(self.index) for key in keys})
+
+    def test_borders_separate_subfields_only_and_appear_once(self):
+        segments = qmap.border_segments(self.m)
+        self.assertTrue(segments)
+        self.assertEqual({s[0] for s in segments}, {1})
+        self.assertEqual(len(segments), len({s[2:] for s in segments}))
+
+    def test_tiles_are_rebuilt_from_scratch(self):
+        stale = self.out / 'tiles' / '9' / '0' / '0.json'
+        stale.parent.mkdir(parents=True, exist_ok=True)
+        stale.write_text('{}')
+        qmap.build_tiles(self.m, self.out)
+        self.assertFalse(stale.exists())
+
+
+class PageTests(unittest.TestCase):
+    def test_built_page_carries_map_data_and_stays_out_of_the_site_map_until_m2(self):
+        page = ROOT / 'quantum-map/index.html'
+        if not page.is_file():
+            self.skipTest('run python3 scripts/build_all.py first')
+        text = page.read_text()
+        self.assertIn('<meta name="robots" content="noindex">', text)
+        data = json.loads(re.search(r'<script id="map-data" type="application/json">(.*?)</script>', text).group(1))
+        self.assertEqual(len(data['continents']), len(qmap.load().world))
+        for z, keys in enumerate(data['tiles']):
+            for key in keys[:5]:
+                self.assertTrue((ROOT / 'quantum-map/tiles' / str(z) / f'{key}.json').is_file())
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_map_renders_in_a_browser_without_errors(self):
+        if not (ROOT / 'quantum-map/index.html').is_file():
+            self.skipTest('run python3 scripts/build_all.py first')
+        with tempfile.TemporaryDirectory() as tmp:
+            shot = Path(tmp) / 'map.png'
+            run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', '--view', '50500,21500,4.6', '--shot',
+                                  str(shot)], cwd=ROOT, capture_output=True, text=True, timeout=120)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            stats = json.loads(run.stdout.split(': ', 1)[1])
+            self.assertGreater(stats['places'], 20)
+            self.assertGreater(stats['labels'], 10)
+            self.assertGreater(shot.stat().st_size, 10000)
+
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_input_moves_and_zooms_the_map(self):
+        if not (ROOT / 'quantum-map/index.html').is_file():
+            self.skipTest('run python3 scripts/build_all.py first')
+        results = {}
+        for mode in ('normal', 'reduced'):
+            flags = ['--reduced'] if mode == 'reduced' else []
+            run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', '--interact', *flags], cwd=ROOT,
+                                 capture_output=True, text=True, timeout=120)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            results[mode] = json.loads(run.stdout.strip().splitlines()[-1])
+        r = results['normal']
+        self.assertAlmostEqual(r['drag']['x'], 30500 - 200 / (2 ** 4 / 256), delta=20)  # 200 px at zoom 4
+        self.assertAlmostEqual(r['wheel']['z'], 5, places=3)
+        self.assertAlmostEqual(r['wheel']['x'], 30500 + 300 * 16 - 300 * 8, delta=20)  # point under cursor stays
+        self.assertEqual(r['keyPlusAtOnce']['z'], 4)  # animated...
+        self.assertAlmostEqual(r['keyPlus']['z'], 5, places=3)  # ...to one step in
+        self.assertAlmostEqual(r['arrow']['x'] - r['keyPlus']['x'], 120 * 8, delta=2)
+        self.assertLess(r['home']['z'], 3)
+        self.assertAlmostEqual(r['dblclick']['z'], 5, places=3)
+        self.assertGreater(r['pinch']['z'], 5)
+        self.assertAlmostEqual(results['reduced']['keyPlusAtOnce']['z'], 5, places=3)  # no motion: immediate
 
 
 class CommittedDataTests(unittest.TestCase):

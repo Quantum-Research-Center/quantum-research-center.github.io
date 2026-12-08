@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quantum map | Quantum Research Center</title><meta name="robots" content="noindex"><meta name="description" content="A zoomable map of quantum science: fields, subfields, topics and the ideas inside them."><link rel="icon" href="../icons/icon.svg"><script src="../education/computing/assets/theme.js"></script><script src="../navigation.js"></script><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="map.css"><script defer src="map.js"></script></head>
+<body class="qmap-page"><a class="skip-link" href="#main">Skip to content</a><header class="news-toolbar"><!-- NAV --></header>
+<main id="main" tabindex="-1"><h1 class="visually-hidden">Quantum map</h1>
+<div id="quantum-map" class="qmap"><canvas tabindex="0" aria-label="Map of quantum science. Drag or use the arrow keys to move; scroll, pinch, double-click or press plus and minus to zoom; press Home to see the whole map." aria-describedby="qmap-level"></canvas>
+<div class="qmap-controls"><button type="button" data-action="in" aria-label="Zoom in">+</button><button type="button" data-action="out" aria-label="Zoom out">−</button><button type="button" data-action="fit" aria-label="Show the whole map">Whole map</button></div>
+<p id="qmap-level" class="qmap-level" aria-live="polite"></p>
+<noscript><p class="qmap-noscript">The map needs JavaScript.</p></noscript></div></main><!-- DATA --></body></html>

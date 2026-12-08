@@ -7,9 +7,10 @@
     python3 quantum-map/build.py find TERM               search ids, names and aliases
     python3 quantum-map/build.py preview OUT.svg [--zoom Z] [--center ID]
     python3 quantum-map/build.py add-continent ID NAME X Y RADIUS --colour TOKEN
+    python3 quantum-map/build.py synthetic DIR [--places N]   a throwaway test world for performance work
     python3 quantum-map/build.py                         site build step (run by scripts/build_all.py)
 
-The site build step never assigns positions; it fails if any place lacks one.
+The site build step never assigns positions; it fails if any place lacks one. It writes tiles/ and index.html.
 """
 import argparse
 import hashlib
@@ -714,6 +715,160 @@ def preview(m, zoom=None, center=None, width=1600, height=1000):
     return '\n'.join(parts + ['</svg>'])
 
 
+# Site output ----------------------------------------------------------------------------------------------------
+
+OUT = ROOT / 'quantum-map'
+KIND_ORDER = list(KINDS)
+# Child depth → zoom, relative to the children's minzoom, at which the borders between their territories appear.
+# Only subfields have drawn borders: a border around every topic turns the map into a Voronoi diagram.
+BORDER_LEVELS = {1: -1}
+
+
+def ranks(m):
+    """Label priority: lower minzoom first, then more children, then id."""
+    order = sorted((pid for pid in m.places if 'pos' in m.places[pid]),
+                   key=lambda pid: (m.places[pid]['minzoom'], -len(m.children[pid]), pid))
+    return {pid: i for i, pid in enumerate(order)}
+
+
+def border_segments(m):
+    """Borders between sibling territories, each shared edge once: (level, from zoom, x1, y1, x2, y2)."""
+    segments = {}
+    for parent in m.places:
+        kids = [k for k in m.children[parent] if m.placed(k)]
+        if len(kids) < 2 or m.depth(kids[0]) not in BORDER_LEVELS:
+            continue
+        level = m.depth(kids[0])
+        start = max(0, min(m.places[k]['minzoom'] for k in kids) + BORDER_LEVELS[level])
+        outer = m.territory(parent)
+        for kid in kids:
+            poly = m.territory(kid)
+            for i in range(len(poly)):
+                a, b = poly[i - 1], poly[i]
+                if dist(a, b) < 1:
+                    continue
+                if abs(signed_distance(outer, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))) < 2:
+                    continue  # on the parent's own border, which is drawn at its level
+                key = tuple(sorted([(round(a[0]), round(a[1])), (round(b[0]), round(b[1]))]))
+                segments.setdefault(key, (level, start))
+    return [(level, start, *a, *b) for (a, b), (level, start) in sorted(segments.items())]
+
+
+def segment_tiles(x1, y1, x2, y2, z):
+    """Tiles a segment passes through at zoom z."""
+    size, n = WORLD / 2 ** z, 2 ** z
+    steps = max(1, math.ceil(dist((x1, y1), (x2, y2)) / (size / 4)))
+    return {(min(n - 1, int((x1 + (x2 - x1) * t / steps) // size)), min(n - 1, int((y1 + (y2 - y1) * t / steps) // size)))
+            for t in range(steps + 1)}
+
+
+def build_tiles(m, out):
+    """Write tiles/{z}/{x}/{y}.json for every non-empty tile; return (index per zoom, deepest data zoom, version)."""
+    import shutil
+    target = out / 'tiles'
+    if target.exists():
+        shutil.rmtree(target)
+    rank = ranks(m)
+    continent = {c['id']: i for i, c in enumerate(m.world)}
+    placed = [pid for pid, p in m.places.items() if 'pos' in p and p['kind'] != 'continent']
+    top = max([m.places[pid]['minzoom'] for pid in placed] + [2])
+    tiles = defaultdict(lambda: {'p': [], 'b': []})
+    for pid in sorted(placed, key=rank.get):
+        p = m.places[pid]
+        x, y = p['pos']
+        row = [pid, p['name'], KIND_ORDER.index(p['kind']), x, y, p['minzoom'], rank[pid],
+               continent[m.continent(pid)], m.depth(pid)]
+        for z in range(p['minzoom'], top + 1):
+            size = WORLD / 2 ** z
+            tiles[(z, int(x // size), int(y // size))]['p'].append(row)
+    for sid, (level, start, x1, y1, x2, y2) in enumerate(border_segments(m)):
+        for z in range(start, top + 1):
+            for tx, ty in segment_tiles(x1, y1, x2, y2, z):
+                tiles[(z, tx, ty)]['b'].append([sid, level, start, x1, y1, x2, y2])
+    digest = hashlib.sha256()
+    index = [[] for _ in range(top + 1)]
+    for (z, x, y), tile in sorted(tiles.items()):
+        text = json.dumps(tile, ensure_ascii=False, separators=(',', ':'))
+        path = target / str(z) / str(x) / f'{y}.json'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        digest.update(f'{z}/{x}/{y}'.encode() + text.encode())
+        index[z].append(f'{x}/{y}')
+    digest.update(json.dumps([c['coastline'] for c in m.world]).encode())
+    return index, top, digest.hexdigest()[:10]
+
+
+def build_page(m, out, index, top, version, nav=True):
+    sys.path.insert(0, str(ROOT / 'education'))
+    from asset_versions import version_assets
+    from site_logo import site_logo
+    from site_navigation import site_navigation
+    meta = {'version': version, 'world': WORLD, 'dataZoom': top, 'maxZoom': MAX_ZOOM, 'kinds': KIND_ORDER,
+            'tiles': index, 'continents': [{'id': c['id'], 'name': c['name'], 'colour': c.get('colour', '--ink'),
+                                            'pos': c['pos'], 'coast': c['coastline']} for c in m.world]}
+    data = json.dumps(meta, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    header = site_logo('news-brand', '../index.html') + site_navigation('quantum-map/index.html') if nav else ''
+    page = ((ROOT / 'quantum-map/template.html.in').read_text().replace('<!-- NAV -->', header)
+            .replace('<!-- DATA -->', f'<script id="map-data" type="application/json">{data}</script>'))
+    (out / 'index.html').write_text('<!-- Generated by quantum-map/build.py; edit template.html.in, map.css and map.js. -->\n'
+                                    + version_assets(page, out))
+
+
+def synthetic(count, seed=1):
+    """A test world of about `count` places on the real coastlines, for performance work only (never committed)."""
+    rng = random.Random(seed)
+    keep = ('id', 'name', 'kind', 'parent', 'minzoom', 'pos', 'colour', 'coastline', 'status')
+    world = [{k: c[k] for k in keep if k in c} for c in json.loads((DATA / 'world.json').read_text())]
+    files = {c['id']: [] for c in world}
+    for c in world:
+        for i in range(10):
+            sid = f'{c["id"]}-s{i}'
+            files[c['id']].append({'id': sid, 'name': f'Subfield {c["name"][8:]} {i}', 'kind': 'subfield',
+                                   'parent': c['id'], 'minzoom': 2, 'status': 'stub'})
+            files[c['id']] += [{'id': f'{sid}-t{j}', 'name': f'Topic {i}.{j}', 'kind': 'topic', 'parent': sid,
+                                'minzoom': 4, 'status': 'stub'} for j in range(14)]
+    m = Map(world, files)
+    place_new(m)
+    topics = [pid for pid, p in m.places.items() if p['kind'] == 'topic' and 'pos' in p]
+    per_concept = max(0, math.ceil((count - len(m.places)) / (8 * len(topics))) - 1)
+
+    def around(parent, zoom, n, kind, label):
+        px, py = m.places[parent]['pos']
+        radius, gap, spots = .9 * spacing(m.places[parent]['minzoom']), spacing(zoom), []
+        for _ in range(n * 30):
+            if len(spots) == n:
+                break
+            a, r = rng.uniform(0, 2 * math.pi), radius * math.sqrt(rng.random())
+            q = (round(px + r * math.cos(a)), round(py + r * math.sin(a)))
+            if r > gap and all(dist(q, s) >= gap for s in spots):
+                spots.append(q)
+        home = files[m.continent(parent)]
+        for k, q in enumerate(spots):
+            pid = f'{parent}-{kind[0]}{k}'
+            home.append({'id': pid, 'name': f'{label} {pid.split("-", 2)[-1]}', 'kind': kind, 'parent': parent,
+                         'minzoom': zoom, 'pos': list(q), 'status': 'stub'})
+        return [f'{parent}-{kind[0]}{k}' for k in range(len(spots))]
+
+    concepts = [c for t in topics for c in around(t, 6, 8, 'concept', 'Concept')]
+    m = Map(world, files)
+    for c in concepts:
+        around(c, 8, per_concept, 'result', 'Result')
+    return Map(world, files)
+
+
+def build_synthetic(out, count):
+    """Build a synthetic world into out/quantum-map/, with copies of the site files the page loads."""
+    import shutil
+    m = synthetic(count)
+    for rel in ('styles.css', 'navigation.js', 'icons/icon.svg', 'education/computing/assets/theme.js',
+                'quantum-map/map.js', 'quantum-map/map.css'):
+        (out / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / rel, out / rel)
+    index, top, version = build_tiles(m, out / 'quantum-map')
+    build_page(m, out / 'quantum-map', index, top, version, nav=False)
+    return m, index
+
+
 # Commands -------------------------------------------------------------------------------------------------------
 
 def main(argv=None):
@@ -735,7 +890,14 @@ def main(argv=None):
     for name in ('x', 'y', 'radius'):
         p.add_argument(name, type=int)
     p.add_argument('--colour', required=True)
+    p = sub.add_parser('synthetic')
+    p.add_argument('out', type=Path)
+    p.add_argument('--places', type=int, default=50000)
     args = parser.parse_args(argv)
+    if args.command == 'synthetic':
+        m, index = build_synthetic(args.out, args.places)
+        print(f'Built a synthetic world of {len(m.places)} places in {sum(map(len, index))} tiles at {args.out}.')
+        return 0
     m = load()
 
     if args.command == 'place':
@@ -782,12 +944,14 @@ def main(argv=None):
         print(f'Added continent {args.id}; record the decision in content/quantum-map/LOG.md.')
         return 0
 
-    # Site build step: validate only; tiles and pages arrive with milestones M1–M5.
+    # Site build step: validate, then write the tiles and the page.
     errors = check(m)
     if errors:
         print('Quantum map data is invalid:\n' + '\n'.join(errors))
         return 1
-    print(f'Quantum map data valid: {len(m.places)} places (no pages are generated before milestone M1).')
+    index, top, version = build_tiles(m, OUT)
+    build_page(m, OUT, index, top, version)
+    print(f'Built the quantum map: {len(m.places)} places in {sum(map(len, index))} tiles, zoom 0–{top}.')
     return 0
 
 

@@ -1,0 +1,22 @@
+/* Quantum map page: the map fills the viewport below the site header. */
+.qmap-page { display: flex; flex-direction: column; height: 100dvh; margin: 0; overflow: hidden; }
+.qmap-page main { flex: 1; min-height: 0; display: flex; }
+.qmap { position: relative; flex: 1; min-height: 0; background: var(--blue-wash); font-family: var(--sans); }
+.qmap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.qmap canvas.dragging { cursor: grabbing; }
+.qmap canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+.qmap-controls { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 4px; }
+.qmap-controls button {
+  min-width: 36px; height: 36px; padding: 0 10px; font: 500 18px/1 var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer;
+}
+.qmap-controls button[data-action="fit"] { font-size: 12px; }
+.qmap-controls button:hover { background: var(--hover); }
+.qmap-controls button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+.qmap-level {
+  position: absolute; left: 16px; bottom: 16px; margin: 0; padding: 4px 8px; font: 12px/1.4 var(--sans);
+  color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 6px; pointer-events: none;
+}
+.qmap-noscript { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); }

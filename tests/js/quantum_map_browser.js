@@ -1,0 +1,140 @@
+// Drive the quantum map in headless Chrome: screenshots for checking by eye, and the render benchmark.
+//   node tests/js/quantum_map_browser.js [--root DIR] [--size 1400x900] [--dark] [--reduced]
+//        [--view x,y,z --shot out.png]... [--bench FROM_X,FROM_Y,FROM_Z:TO_X,TO_Y,TO_Z] [--throttle 4]
+// DIR defaults to the repository (build it first); for the 50,000-place benchmark world use
+//   python3 quantum-map/build.py synthetic /tmp/qmap-bench && node tests/js/quantum_map_browser.js --root /tmp/qmap-bench --bench …
+'use strict';
+const {spawn} = require('child_process');
+const fs = require('fs');
+const http = require('http');
+const net = require('net');
+const os = require('os');
+const path = require('path');
+
+const args = process.argv.slice(2);
+const opt = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args[i + 1]; };
+const root = path.resolve(opt('--root', path.join(__dirname, '../..')));
+const [width, height] = opt('--size', '1400x900').split('x').map(Number);
+const shots = [];
+args.forEach((a, i) => { if (a === '--view') shots.push({view: args[i + 1].split(',').map(Number), out: args[args.indexOf('--shot', i)+1]}); });
+const bench = opt('--bench');
+const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml'};
+
+function serve() {
+  const server = http.createServer((req, res) => {
+    let file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    fs.readFile(file, (err, body) => {
+      if (err) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, {'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream'});
+      res.end(body);
+    });
+  });
+  return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
+}
+const freePort = () => new Promise(r => { const s = net.createServer().listen(0, () => { const p = s.address().port; s.close(() => r(p)); }); });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function main() {
+  const server = await serve(), port = await freePort();
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'qmap-chrome-'));
+  const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', `--remote-debugging-port=${port}`,
+    `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', `--window-size=${width},${height}`, 'about:blank'],
+    {stdio: 'ignore'});
+  let target;
+  for (let i = 0; i < 50 && !target; i++) {
+    await sleep(200);
+    try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page'); } catch {}
+  }
+  if (!target) throw new Error('Chrome did not start');
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise(r => ws.addEventListener('open', r));
+  let id = 0; const calls = new Map(), errors = [];
+  ws.addEventListener('message', m => {
+    const msg = JSON.parse(m.data);
+    if (msg.id && calls.has(msg.id)) { calls.get(msg.id)(msg); calls.delete(msg.id); }
+    if (msg.method === 'Runtime.exceptionThrown') errors.push(msg.params.exceptionDetails.exception?.description);
+    if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') errors.push(msg.params.args.map(a => a.value).join(' '));
+  });
+  const send = (method, params = {}) => new Promise(r => { calls.set(++id, r); ws.send(JSON.stringify({id, method, params})); });
+  const evaluate = async expr => {
+    const r = await send('Runtime.evaluate', {expression: expr, awaitPromise: true, returnByValue: true});
+    if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || 'evaluation failed');
+    return r.result.result.value;
+  };
+  await send('Runtime.enable');
+  await send('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false});
+  const media = [];
+  if (args.includes('--reduced')) media.push({name: 'prefers-reduced-motion', value: 'reduce'});
+  if (media.length) await send('Emulation.setEmulatedMedia', {features: media});
+  if (opt('--throttle')) await send('Emulation.setCPUThrottlingRate', {rate: Number(opt('--throttle'))});
+  await send('Page.enable');
+  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/quantum-map/`});
+  for (let i = 0; i < 50; i++) { await sleep(100); if (await evaluate('!!window.quantumMap')) break; }
+  if (args.includes('--dark')) await evaluate("document.documentElement.dataset.theme = 'dark'");
+  await evaluate('quantumMap.idle()');
+  for (const shot of shots) {
+    await evaluate(`quantumMap.setView(${shot.view.join(',')}); quantumMap.idle()`);
+    const png = await send('Page.captureScreenshot', {format: 'png'});
+    fs.writeFileSync(shot.out, Buffer.from(png.result.data, 'base64'));
+    console.log(`${shot.out}: ${JSON.stringify(await evaluate('quantumMap.stats()'))}`);
+  }
+  if (args.includes('--interact')) {
+    // Real input events through Chrome; prints the view after each so tests can check the response.
+    const v = () => evaluate('quantumMap.view()');
+    const box = await evaluate("(() => { const r = document.querySelector('#quantum-map canvas').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()");
+    const cx = box[0] + box[2] / 2, cy = box[1] + box[3] / 2;
+    const mouse = (type, x, y, extra = {}) => send('Input.dispatchMouseEvent', {type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1, ...extra});
+    const key = k => send('Input.dispatchKeyEvent', {type: 'keyDown', key: k, code: k === '+' ? 'Equal' : k, windowsVirtualKeyCode: {'+': 187, Home: 36, ArrowRight: 39}[k]})
+      .then(() => send('Input.dispatchKeyEvent', {type: 'keyUp', key: k}));
+    const out = {};
+    await evaluate('quantumMap.setView(30500, 14500, 4); quantumMap.idle()');
+    out.start = await v();
+    await mouse('mousePressed', cx, cy);
+    for (let i = 1; i <= 10; i++) { await mouse('mouseMoved', cx + 20 * i, cy); await sleep(16); }
+    await sleep(120);  // pause before release: no momentum
+    await mouse('mouseReleased', cx + 200, cy);
+    out.drag = await v();
+    await evaluate('quantumMap.setView(30500, 14500, 4); quantumMap.idle()');
+    await send('Input.dispatchMouseEvent', {type: 'mouseWheel', x: cx + 300, y: cy, deltaX: 0, deltaY: -250});
+    await sleep(100);
+    out.wheel = await v();
+    out.wheelAnchor = [cx + 300 - box[0], cy - box[1]];
+    await evaluate('quantumMap.setView(30500, 14500, 4); quantumMap.idle()');
+    await evaluate("document.querySelector('#quantum-map canvas').focus()");
+    await key('+');
+    out.keyPlusAtOnce = await v();
+    await sleep(500);
+    out.keyPlus = await v();
+    await key('ArrowRight');
+    out.arrow = await v();
+    await key('Home');
+    await sleep(500);
+    out.home = await v();
+    await evaluate('quantumMap.setView(30500, 14500, 4); quantumMap.idle()');
+    await mouse('mousePressed', cx, cy); await mouse('mouseReleased', cx, cy);
+    await mouse('mousePressed', cx, cy, {clickCount: 2}); await mouse('mouseReleased', cx, cy, {clickCount: 2});
+    await sleep(500);
+    out.dblclick = await v();
+    await evaluate('quantumMap.setView(30500, 14500, 4); quantumMap.idle()');
+    await send('Emulation.setTouchEmulationEnabled', {enabled: true});
+    const touch = (type, pts) => send('Input.dispatchTouchEvent', {type, touchPoints: pts.map(([x, y], id) => ({x, y, id}))});
+    await touch('touchStart', [[cx - 50, cy], [cx + 50, cy]]);
+    for (let i = 1; i <= 10; i++) { await touch('touchMove', [[cx - 50 - 10 * i, cy], [cx + 50 + 10 * i, cy]]); await sleep(16); }
+    await touch('touchEnd', []);
+    await sleep(100);
+    out.pinch = await v();
+    console.log(JSON.stringify(out));
+  }
+  if (bench) {
+    const [from, to] = bench.split(':').map(v => { const [x, y, z] = v.split(',').map(Number); return {x, y, z}; });
+    console.log(JSON.stringify(await evaluate(`quantumMap.bench(${JSON.stringify({from, to})})`)));
+  }
+  if (errors.length) { console.error('Page errors:\n' + errors.join('\n')); process.exitCode = 1; }
+  ws.close(); server.close();
+  await new Promise(r => { chrome.on('exit', r); chrome.kill(); });
+  await sleep(500);  // Chrome's helper processes outlive the main one
+  try { fs.rmSync(profile, {recursive: true, force: true, maxRetries: 5, retryDelay: 200}); } catch {}
+}
+main().catch(e => { console.error(e); process.exit(1); });

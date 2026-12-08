@@ -212,30 +212,30 @@ Each session starts from this report (§B2).
 
 ### Outputs
 
-- **Tiles:** `tiles/{z}/{x}/{y}.json` holds every feature visible at zoom `z` whose position (or polygon) intersects the tile:
-  - markers: id, name, kind, position, label priority, whether the label shows
-  - territory polygons, simplified for that zoom
-  - roads, where both ends are visible
+- **Tiles:** `tiles/{z}/{x}/{y}.json` is written for every non-empty tile, as `{"p": [...], "b": [...]}`:
+  - `p`, the places visible at zoom `z` that stand in the tile: `[id, name, kind index, x, y, minzoom, label rank, continent index, depth]`
+  - `b`, the borders between subfields that cross the tile: `[segment id, level, from zoom, x1, y1, x2, y2]`. The client deduplicates them by segment id. Only subfields get borders; borders around every topic would turn the map into a Voronoi diagram.
+  - roads, from M3
 
-  Tiles are generated for `z = 0…max data zoom`. Beyond that, the client reuses the deepest tile and scales it up.
+  Tiles are generated for `z = 0…max data zoom` (the deepest `minzoom`); deeper views reuse the deepest tiles. The tile list and a content hash (used to bust caches) go into the page. Coastlines are small, so the page carries them whole rather than in tiles.
 - `search.json`: id, name, aliases, kind, the parent chain as a string, `minzoom` and `pos`. Split it by continent if it grows past 2 MB.
 - `routes.json`: the prerequisite graph (adjacency lists plus an effort weight per place, default 1).
 - `places/<id>.html`: one page per place with `page: true`, built with the site's shared page template and containing the body from `pages/<id>.md`. Because adding pages changes the site's public pages, run `scripts/build_all.py` and `scripts/check_site.py` after any build that adds one.
-- `index.html`: the shell, plus a JavaScript-free list of every continent and subfield, for accessibility and search engines.
+- `index.html`: the shell, plus a JavaScript-free list of every continent and subfield, for accessibility and search engines (from M2). Until M2 links the page from the site navigation, it carries `noindex`, which keeps it out of the site maps and the reachability check.
 
 ## A6. The interface
 
 ### Rendering
 
 - A custom canvas renderer with no third-party map library. The site has no runtime dependencies, and a map library built around latitude and longitude would fight the custom world.
-- Draw in layers: sea, then continent fills, then territory borders (thicker for higher levels, fading as you zoom past them), then roads, then markers, then labels.
+- Draw in layers: sea, then continent fills and coastlines, then subfield borders, then roads, then markers, then labels. Places fade in over the 0.35 zoom before their `minzoom`, so detail does not pop in.
 - Request the tiles covering the viewport (plus one ring around it), cache the most recently used 512, and draw what has arrived. A missing tile shows the scaled-up parent tile until it loads.
 - Label sizes and weights follow levels as on a real map:
-  - continent names large, letter-spaced and muted when deep inside them
-  - subfields in caps
-  - topics bold
-  - concepts regular
-  - streets small
+  - continent names: large serif in the field's colour, fading out between zoom 3 and 4.5
+  - subfields: region names, in spaced capitals with no marker, from their `minzoom` to `minzoom + 4`
+  - topics: bold, with a dot in the field's colour
+  - concepts regular, and anything deeper small and muted
+- Labels claim screen space in rank order: a label sits to the right of its dot, or to the left if the right is taken, or is skipped while its dot stays. No label may cover a marker.
 - Colours come from site tokens (`--violet`, `--blue`, `--topic-information`, `--warm`, …), so light and dark themes both work.
 
 ### Interaction
@@ -297,7 +297,7 @@ Each milestone is finished before the daily expansion begins at scale. During mi
 | | Milestone | Done when |
 |---|---|---|
 | M0 ✓ 2026-12-08 | Data and builder skeleton | `world.json` with continents and frozen coastlines. Seed places imported (§A9) as stubs. `place`, `check`, `report` and `find` work. Unit tests in `tests/` cover placement determinism, spacing, the never-moves check and cycle detection. |
-| M1 | Map engine | Tiles generated. The canvas renders sea, continents, territories, markers and labels with collision. Pan and zoom work by mouse, touch and keyboard. Holds 60 fps with a 50,000-place synthetic test world (generated only in tests, never committed as content). |
+| M1 ✓ 2026-12-08 | Map engine | Tiles generated. The canvas renders sea, continents, territories, markers and labels with collision. Pan and zoom work by mouse, touch and keyboard. Holds 60 fps with a 50,000-place synthetic test world (generated only in tests, never committed as content). |
 | M2 | Card, search, URL | The place card, search with fly-to, URL state and the JavaScript-free directory. The page is reachable from site navigation, and `check_site.py` passes. |
 | M3 | Roads and directions | Roads drawn by level, `routes.json`, the directions interface and the route highlight. |
 | M4 | Layers | Site-content layer from `resources` and `crosswalk.json`; papers and news layer; progress layer. |
@@ -373,17 +373,12 @@ If anything fails before you change anything, stop and fix it, or report it. Do 
    python3 quantum-map/build.py check
    ```
    `place` writes `pos` for the new entries only. Inspect the diff: only new places should gain `pos`, and no existing `pos` may change.
-7. **Check by eye.** Build and serve:
+7. **Check by eye.** Build, then screenshot the region at the new places' `minzoom`, and one zoom step above and below. `--view` takes world x, y and zoom (the parent's `pos`):
    ```sh
    python3 quantum-map/build.py
-   python3 -m http.server 8000
+   node tests/js/quantum_map_browser.js --view X,Y,Z --shot /tmp/region.png [--dark]
    ```
-   Open the region at the new places' `minzoom`, and at one zoom step above and below. Until M1 ships the renderer, use the SVG preview instead:
-   ```sh
-   python3 quantum-map/build.py preview /tmp/region.svg --center <parent-id> --zoom <minzoom>
-   magick msvg:/tmp/region.svg /tmp/region.png
-   ```
-   Look at it the same way. Look for:
+   Or serve the repository (`python3 -m http.server 8000`) and open `/quantum-map/`. Without Chrome, `build.py preview` draws an SVG approximation. Look for:
    - unreadable crowding, or new labels hidden at every zoom
    - places sitting far from their prerequisites
    - territories that look absurd (slivers, enclaves)
@@ -497,3 +492,14 @@ The "Next" line is what the following session starts from.
 - Write placeholder or invented summaries, or cite a source you have not checked.
 - Put notation in names, or detail deeper than the breadth-first gate allows (§A8).
 - Add a decorative effect: shadows, gradients, or animation beyond the functional map motion of §A6.
+
+## B11. Performance
+
+The renderer must hold 60 fps, which means a draw within 16.7 ms, at any size the map will reach. Check after any change to `map.js` or the tile format:
+
+```sh
+python3 quantum-map/build.py synthetic /tmp/qmap-bench --places 50000
+node tests/js/quantum_map_browser.js --root /tmp/qmap-bench --throttle 4 --bench 9088,11648,2.4:9088,11648,9.5
+```
+
+The benchmark zooms from the whole world to street level and back over the densest area of a throwaway 50,000-place world, and prints draw times. The baseline at M1 (2026-12-08), with the CPU slowed 4×, was 1.4 ms median, 4.2 ms at the 95th percentile and 6.2 ms at worst. Investigate anything over 8 ms at the 95th percentile.
