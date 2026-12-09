@@ -87,3 +87,13 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 374 places (42 described, 1 paged, 331 stubs); frontier = every continent's subfields (none judged complete).
 - Problems: none. / Relocations: none.
 - Next: track R across each continent (the subfields have no roads yet); track D on the topics most often on routes (Hilbert space, inner product, linear operators), then track P down the report's list.
+
+## 2026-12-09 — Quantum mechanics (whole continent); track R
+- Roads: +99 prerequisites, −1, +16 related, across all eight subfields; every place but Hilbert space (the start of every route) now has prerequisites. Canonical systems, approximation methods and open quantum systems had none before.
+- The one removal: the Hamiltonian now needs Observables, not Hermitian operators directly (it is the energy observable, and Observables already needs Hermitian operators via the spectral theorem).
+- Links outward where the prerequisite lives in another field: quantum instruments and the Lindblad equation need completely positive maps, the EPR paradox needs bipartite entanglement, dynamical decoupling needs Pauli gates. Related roads to qubits, thermal states, amplitude damping and the dephasing channel.
+- `report`: no implied prerequisites. Routes from scratch read in teaching order: the hydrogen atom in 17 steps, Fermi's golden rule in 18, the Pauli exclusion principle in 16, quantum trajectories in 30.
+- Noticed: the continent at topic zoom now draws about 150 roads, because placement scatters a subfield's places without regard to their roads, so many cross the continent. Selected places read clearly; the unselected overview is busy. Also, routes to Bell inequalities and decoherence pass through Qubits, because Bipartite entanglement lists Qubits as a prerequisite; entanglement is not specific to qubits, which is for track R on Quantum information.
+- Report after: 374 places (42 described, 1 paged); Quantum mechanics 134 prerequisite roads.
+- Problems: none. / Relocations: none.
+- Next: track R on Quantum information (starting with the Bipartite entanglement → Qubits road), then the other continents; consider a track F change that fades roads not touching the selection or the view's subfield at topic zoom.
