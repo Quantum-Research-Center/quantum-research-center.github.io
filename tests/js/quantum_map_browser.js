@@ -1,6 +1,7 @@
 // Drive the quantum map in headless Chrome: screenshots for checking by eye, and the render benchmark.
 //   node tests/js/quantum_map_browser.js [--root DIR] [--size 1400x900] [--dark] [--reduced]
 //        [--view x,y,z --shot out.png]... [--bench FROM_X,FROM_Y,FROM_Z:TO_X,TO_Y,TO_Z] [--throttle 4]
+//        [--eval 'async function body']... [--hash '#place=id'] [--interact]
 // DIR defaults to the repository (build it first); for the 50,000-place benchmark world use
 //   python3 quantum-map/build.py synthetic /tmp/qmap-bench && node tests/js/quantum_map_browser.js --root /tmp/qmap-bench --bench …
 'use strict';
@@ -70,7 +71,7 @@ async function main() {
   if (media.length) await send('Emulation.setEmulatedMedia', {features: media});
   if (opt('--throttle')) await send('Emulation.setCPUThrottlingRate', {rate: Number(opt('--throttle'))});
   await send('Page.enable');
-  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/quantum-map/`});
+  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/quantum-map/${opt('--hash', '')}`});
   for (let i = 0; i < 50; i++) { await sleep(100); if (await evaluate('!!window.quantumMap')) break; }
   if (args.includes('--dark')) await evaluate("document.documentElement.dataset.theme = 'dark'");
   await evaluate('quantumMap.idle()');
@@ -80,13 +81,18 @@ async function main() {
     fs.writeFileSync(shot.out, Buffer.from(png.result.data, 'base64'));
     console.log(`${shot.out}: ${JSON.stringify(await evaluate('quantumMap.stats()'))}`);
   }
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] !== '--eval') continue;
+    // An async function body run in the page; its JSON result is printed on one line prefixed "eval:".
+    console.log('eval: ' + JSON.stringify(await evaluate(`(async () => { ${args[i + 1]} })()`)));
+  }
   if (args.includes('--interact')) {
     // Real input events through Chrome; prints the view after each so tests can check the response.
     const v = () => evaluate('quantumMap.view()');
     const box = await evaluate("(() => { const r = document.querySelector('#quantum-map canvas').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()");
     const cx = box[0] + box[2] / 2, cy = box[1] + box[3] / 2;
     const mouse = (type, x, y, extra = {}) => send('Input.dispatchMouseEvent', {type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1, ...extra});
-    const key = k => send('Input.dispatchKeyEvent', {type: 'keyDown', key: k, code: k === '+' ? 'Equal' : k, windowsVirtualKeyCode: {'+': 187, Home: 36, ArrowRight: 39}[k]})
+    const key = k => send('Input.dispatchKeyEvent', {type: 'keyDown', key: k, code: k === '+' ? 'Equal' : k, windowsVirtualKeyCode: {'+': 187, Home: 36, ArrowRight: 39, Escape: 27}[k]})
       .then(() => send('Input.dispatchKeyEvent', {type: 'keyUp', key: k}));
     const out = {};
     await evaluate('quantumMap.setView(30500, 14500, 4); quantumMap.idle()');
@@ -125,6 +131,20 @@ async function main() {
     await touch('touchEnd', []);
     await sleep(100);
     out.pinch = await v();
+    await send('Emulation.setTouchEmulationEnabled', {enabled: false});
+    // Click a place to select it, Esc to close; click open sea to clear.
+    await evaluate('quantumMap.setView(41500, 24400, 5); quantumMap.idle()');
+    await evaluate("fetch('search.json').then(() => document.getElementById('qmap-q').dispatchEvent(new Event('focus')))");
+    await sleep(300);
+    const pt = await evaluate("quantumMap.screenOf('surface-code')");
+    await mouse('mousePressed', box[0] + pt[0], box[1] + pt[1]); await mouse('mouseReleased', box[0] + pt[0], box[1] + pt[1]);
+    await sleep(400);
+    out.clicked = await evaluate('quantumMap.selected()');
+    out.cardTitle = await evaluate("document.getElementById('qmap-card-title')?.textContent");
+    await key('Escape');
+    await sleep(100);
+    out.afterEscape = await evaluate('quantumMap.selected()');
+    out.cardHidden = await evaluate("document.getElementById('qmap-card').hidden");
     console.log(JSON.stringify(out));
   }
   if (bench) {

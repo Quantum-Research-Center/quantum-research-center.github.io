@@ -71,7 +71,7 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     const fit = fitted();
     minZoom = fit.z - 0.5;
-    if (!sized) { Object.assign(view, fit); sized = true; }
+    if (!sized) { Object.assign(view, fit); sized = true; applyHash(true); }
     settle();
     request();
   }
@@ -119,16 +119,17 @@
 
   // Input.
   const pointers = new Map();
-  let trail = [], pinch = null;
+  let trail = [], pinch = null, down = null;
   canvas.addEventListener('pointerdown', e => {
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, {x: e.offsetX, y: e.offsetY});
+    down = pointers.size === 1 ? {x: e.offsetX, y: e.offsetY, multi: false} : {...down, multi: true};
     stopMotion(); trail = []; pinch = null;
     canvas.classList.add('dragging');
   });
   canvas.addEventListener('pointermove', e => {
     const p = pointers.get(e.pointerId);
-    if (!p) return;
+    if (!p) { canvas.style.cursor = hitAt(e.offsetX, e.offsetY) ? 'pointer' : ''; return; }
     if (pointers.size === 1) {
       view.x -= (e.offsetX - p.x) / scale();
       view.y -= (e.offsetY - p.y) / scale();
@@ -155,6 +156,11 @@
     pinch = null;
     if (pointers.size) { trail = []; return; }
     canvas.classList.remove('dragging');
+    if (down && !down.multi && Math.hypot(e.offsetX - down.x, e.offsetY - down.y) < 5) {
+      const id = hitAt(e.offsetX, e.offsetY);
+      if (id) select(id); else deselect();
+      return;
+    }
     const a = trail[0], b = trail[trail.length - 1];
     if (!reduced.matches && a && b && b.t > a.t && e.timeStamp - b.t < 50) {
       const vx = (b.x - a.x) / (b.t - a.t), vy = (b.y - a.y) / (b.t - a.t);
@@ -177,6 +183,7 @@
     else if (e.key === '+' || e.key === '=') animateZoom(W / 2, H / 2, 1);
     else if (e.key === '-' || e.key === '_') animateZoom(W / 2, H / 2, -1);
     else if (e.key === 'Home') animateTo(fitted());
+    else if (e.key === 'Escape' && selection) deselect();
     else return;
     e.preventDefault();
   });
@@ -251,6 +258,7 @@
   }
   function draw() {
     const z = view.z, s = scale();
+    hits = [];
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
     ctx.fillStyle = palette.sea;
@@ -295,6 +303,16 @@
       ctx.stroke();
     }
     ctx.setLineDash([]);
+    const sel = selection && selection.e;
+    if (sel && selection.shape) {
+      ctx.beginPath();
+      selection.shape.forEach(([x, y], j) => j ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)));
+      ctx.closePath();
+      ctx.globalAlpha = 0.9;
+      ctx.strokeStyle = palette.land[sel.c];
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
 
     // Labels claim screen space in priority order; a label that would overlap is skipped, its marker stays.
     const grid = new Map(), CELL = 96;
@@ -317,30 +335,45 @@
         const x = sx(c.pos[0]), y = sy(c.pos[1]), w = measure(c.name, font);
         ctx.font = font;
         ctx.letterSpacing = '0px';
-        if (capitals > 0.4) claim([x - w / 2, y - size / 2, x + w / 2, y + size / 2]);
+        if (capitals > 0.4) {
+          const box = [x - w / 2, y - size / 2, x + w / 2, y + size / 2];
+          claim(box);
+          hits.push({id: c.id, b: box});
+        }
         ctx.globalAlpha = capitals;
         ctx.fillStyle = palette.land[i];
         ctx.fillText(c.name, x, y);
       });
     }
 
-    const visible = [...places.values()].filter(p => p.minzoom - FADE <= z && inView(p.x, p.y, 40 / s))
-      .sort((p, q) => p.rank - q.rank);
+    const visible = [...places.values()].filter(p => p.minzoom - FADE <= z && inView(p.x, p.y, 40 / s));
+    if (sel && sel.kind !== 0 && !places.has(sel.id) && inView(sel.x, sel.y, 40 / s)) visible.push({...sel, rank: -1});
+    const selId = sel && sel.id, alpha = p => p.id === selId ? 1 : fade(p.minzoom, z);
+    visible.sort((p, q) => (q.id === selId) - (p.id === selId) || p.rank - q.rank);  // the selection labels first
     for (const p of visible) {
       const st = styleOf(p.kind);
       if (st.region) continue;  // regions are named, not marked
-      ctx.globalAlpha = fade(p.minzoom, z);
+      ctx.globalAlpha = alpha(p);
       ctx.fillStyle = palette.land[p.c];
       ctx.beginPath();
       ctx.arc(sx(p.x), sy(p.y), st.r, 0, 2 * Math.PI);
       ctx.fill();
       const x = sx(p.x), y = sy(p.y), r = st.r + 1;
       claim([x - r, y - r, x + r, y + r]);  // no label may cover a marker
+      hits.push({id: p.id, b: [x - r - 4, y - r - 4, x + r + 4, y + r + 4]});
+      if (p.id === selId) {
+        ctx.beginPath();
+        ctx.arc(x, y, st.r + 4, 0, 2 * Math.PI);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = palette.heading;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
     }
     ctx.textAlign = 'left';
     for (const p of visible) {
       const st = styleOf(p.kind);
-      if (st.last !== undefined && z > p.minzoom + st.last) continue;
+      if (st.last !== undefined && z > p.minzoom + st.last && p.id !== selId) continue;
       const x = sx(p.x), y = sy(p.y), text = st.caps ? p.name.toUpperCase() : p.name;
       const font = `${st.weight} ${st.size}px ${palette.family}`;
       const spacing = st.caps ? '1.5px' : '0px', w = measure(text, font, spacing), h = st.size * 1.3;
@@ -350,9 +383,10 @@
       const box = st.region ? (free(centred) ? centred : null) : free(right) ? right : free(left) ? left : null;
       if (!box) continue;
       claim(box);
+      hits.push({id: p.id, b: box});
       ctx.font = font;
       ctx.letterSpacing = spacing;
-      ctx.globalAlpha = fade(p.minzoom, z);
+      ctx.globalAlpha = alpha(p);
       ctx.fillStyle = palette[st.colour];
       ctx.fillText(text, box[0], y);
     }
@@ -365,7 +399,7 @@
   }
 
   // Frame loop: draw only when something changed.
-  let pending = false, drawTimes = [];
+  let pending = false, drawTimes = [], viewKey = '';
   function request() { if (!pending && palette) { pending = true; requestAnimationFrame(frame); } }
   function frame(now) {
     pending = false;
@@ -375,13 +409,236 @@
     drawTimes.push(performance.now() - t0);
     if (drawTimes.length > 600) drawTimes.shift();
     if (anim || momentum) request();
+    const key = `${Math.round(view.x)},${Math.round(view.y)},${view.z.toFixed(2)}`;
+    if (key !== viewKey) { viewKey = key; writeHash(false); }
     if (!anim && !momentum && !inflight && !queue.length) { const w = waiters; waiters = []; w.forEach(f => f()); }
   }
 
-  // A small API for tests and, from M2, the place card and search.
+  // Selection, the place card, search and the address bar.
+  const card = document.getElementById('qmap-card');
+  const input = document.getElementById('qmap-q');
+  const results = document.getElementById('qmap-results');
+  let hits = [], selection = null, index = null, indexing = null;
+  const cards = new Map();
+  const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').toLowerCase();
+  const kindName = k => KIND[k][0].toUpperCase() + KIND[k].slice(1);
+  function loadIndex() {
+    if (!indexing) indexing = fetch(`search.json?v=${meta.version}`).then(r => r.json()).then(rows => {
+      const byId = new Map(), former = new Map();
+      for (const r of rows) {
+        const e = {id: r[0], name: r[1], aliases: r[2], kind: r[3], c: r[4], minzoom: r[5], x: r[6], y: r[7], parent: r[8]};
+        e.keys = [e.name, ...e.aliases].map(norm);
+        byId.set(e.id, e);
+        for (const f of r[9]) former.set(f, e.id);
+      }
+      index = {byId, former, list: [...byId.values()]};
+      return index;
+    });
+    return indexing;
+  }
+  function loadCards(c) {
+    const id = continents[c].id;
+    if (!cards.has(id)) cards.set(id, fetch(`cards/${id}.json?v=${meta.version}`).then(r => r.json()));
+    return cards.get(id);
+  }
+  function chain(e) {
+    const out = [];
+    for (let p = index.byId.get(e.parent); p; p = index.byId.get(p.parent)) out.unshift(p);
+    return out;
+  }
+  function hitAt(x, y) {
+    for (let i = hits.length - 1; i >= 0; i--) {
+      const b = hits[i].b;
+      if (x >= b[0] - 2 && x <= b[2] + 2 && y >= b[1] - 2 && y <= b[3] + 2) return hits[i].id;
+    }
+    return null;
+  }
+  function inset() {  // width of map hidden behind the panel on wide screens
+    return card.hidden || W < 720 ? 0 : card.getBoundingClientRect().right - canvas.getBoundingClientRect().left;
+  }
+  function targetFor(e) {
+    let x = e.x, y = e.y, z;
+    if (e.kind === 0) {
+      const b = continents[e.c].box;
+      z = Math.log2(Math.min((W - inset()) / ((b[2] - b[0]) * 1.15), H / ((b[3] - b[1]) * 1.15)) * 256);
+      x = (b[0] + b[2]) / 2; y = (b[1] + b[3]) / 2;
+    } else {
+      z = Math.max(e.minzoom + 1, view.z);
+    }
+    z = clamp(z, minZoom, MAX_ZOOM);
+    return {x: x - inset() / 2 / (2 ** z / 256), y, z};
+  }
+  async function select(id, {fly = false, instant = false, focus = false} = {}) {
+    const ix = await loadIndex();
+    id = ix.byId.has(id) ? id : ix.former.get(id);
+    const e = id && ix.byId.get(id);
+    if (!e) return false;
+    selection = {id, e, shape: null};
+    renderCard(e, null, focus);
+    if (fly) {
+      const t = targetFor(e);
+      if (instant || reduced.matches) { stopMotion(); Object.assign(view, t); settle(); } else animateTo(t);
+    }
+    writeHash(true);
+    request();
+    const data = (await loadCards(e.c))[id] || {};
+    if (!selection || selection.id !== id) return true;
+    selection.shape = data.t || null;
+    renderCard(e, data, false);
+    request();
+    return true;
+  }
+  function deselect() {
+    if (!selection) return;
+    selection = null;
+    card.hidden = true;
+    card.replaceChildren();
+    writeHash(true);
+    request();
+  }
+  function el(tag, props = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) k.startsWith('aria') || k === 'role' || k === 'tabindex' ? n.setAttribute(k.replace(/^aria(?=[A-Z])/, 'aria-').toLowerCase(), v) : n[k] = v;
+    n.append(...kids);
+    return n;
+  }
+  function placeButton(id) {
+    const p = index.byId.get(id);
+    return p ? el('button', {type: 'button', className: 'qmap-link', textContent: p.name, onclick: () => select(id, {fly: true, focus: true})})
+      : document.createTextNode(id);
+  }
+  function section(title, ids, collapsed = false) {
+    if (!ids || !ids.length) return [];
+    const ul = el('ul', {}, ...ids.map(id => el('li', {}, placeButton(id))));
+    return collapsed ? [el('details', {}, el('summary', {textContent: `${title} (${ids.length})`}), ul)] : [el('h3', {textContent: title}), ul];
+  }
+  let mathjax = null;
+  function loadMathJax() {
+    const add = src => new Promise((ok, fail) => document.head.append(el('script', {src, onload: ok, onerror: fail})));
+    const base = '../education/computing/assets/source/';
+    if (!mathjax) mathjax = add(base + 'mathjax-config.js').then(() => add(base + 'vendor/mathjax/tex-svg.js'))
+      .then(() => MathJax.startup.promise);
+    return mathjax;
+  }
+  function renderCard(e, data, focus) {
+    const crumbs = chain(e);
+    const title = el('h2', {id: 'qmap-card-title', textContent: e.name, tabindex: '-1'});
+    const nodes = [el('button', {type: 'button', className: 'qmap-close', textContent: '×', ariaLabel: 'Close', onclick: () => { deselect(); canvas.focus(); }})];
+    if (crumbs.length) {
+      const nav = el('nav', {className: 'qmap-crumbs', ariaLabel: 'Where this is'});
+      crumbs.forEach((p, i) => { if (i) nav.append(el('span', {textContent: '›', ariaHidden: 'true'})); nav.append(placeButton(p.id)); });
+      nodes.push(nav);
+    }
+    const also = e.aliases.length ? ` · also called ${e.aliases.join(', ')}` : '';
+    nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + also}));
+    const summary = el('p', {className: 'summary'});
+    if (!data) summary.textContent = 'Loading…';
+    else if (data.s) summary.textContent = data.s;
+    else { summary.textContent = 'Not yet described.'; summary.classList.add('missing'); }
+    nodes.push(summary);
+    if (data) {
+      const kids = data.kids || [];
+      nodes.push(...section('Prerequisites', data.pre), ...section('Leads to', data.lead), ...section('Related', data.rel),
+        ...section('Also in', data.also), ...section('Inside', kids, true));
+      if (data.res) nodes.push(el('h3', {textContent: 'On this site'}),
+        el('ul', {}, ...data.res.map(r => el('li', {}, el('a', {href: r.href, textContent: r.label})))));
+      if (data.src) nodes.push(el('details', {}, el('summary', {textContent: 'Sources'}), el('ul', {}, ...data.src.map(t => el('li', {textContent: t})))));
+      if (data.s && /\\\(|\\\[/.test(data.s)) loadMathJax().then(() => MathJax.typesetPromise([summary])).catch(() => {});
+    }
+    card.replaceChildren(...nodes);
+    card.hidden = false;
+    if (focus) title.focus({preventScroll: true});
+  }
+
+  let found = [], active = -1;
+  function find(q) {
+    q = norm(q.trim());
+    if (!q || !index) return [];
+    const scored = [];
+    for (const e of index.list) {
+      let best = 9;
+      for (const k of e.keys) {
+        const rank = k === q ? 0 : k.startsWith(q) ? 1 : k.split(/[\s\-–/]+/).some(w => w.startsWith(q)) ? 2 : k.includes(q) ? 3 : 9;
+        best = Math.min(best, rank);
+      }
+      if (best < 9) scored.push([best, e.minzoom, e.name.length, e]);
+    }
+    return scored.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).slice(0, 8).map(r => r[3]);
+  }
+  function openResults(open) { results.hidden = !open; input.setAttribute('aria-expanded', String(open)); }
+  function showResults() {
+    found = find(input.value);
+    active = found.length ? 0 : -1;
+    results.replaceChildren(...found.map((e, i) => {
+      const li = el('li', {id: `qmap-r${i}`, role: 'option'}, el('span', {className: 'name', textContent: e.name}),
+        el('span', {className: 'where', textContent: chain(e).map(p => p.name).join(' › ') || 'Field'}));
+      li.addEventListener('mousedown', ev => { ev.preventDefault(); choose(i); });
+      return li;
+    }));
+    if (!found.length && input.value.trim()) results.append(el('li', {className: 'empty', textContent: 'No place by that name yet.'}));
+    openResults(!!input.value.trim());
+    mark();
+  }
+  function mark() {
+    [...results.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === active)));
+    if (active >= 0) { input.setAttribute('aria-activedescendant', `qmap-r${active}`); results.children[active].scrollIntoView({block: 'nearest'}); }
+    else input.removeAttribute('aria-activedescendant');
+  }
+  function choose(i) {
+    const e = found[i];
+    if (!e) return;
+    input.value = e.name;
+    openResults(false);
+    select(e.id, {fly: true});
+  }
+  input.addEventListener('focus', loadIndex);
+  input.addEventListener('input', () => loadIndex().then(showResults));
+  input.addEventListener('blur', () => openResults(false));
+  input.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowDown' && found.length) { active = (active + 1) % found.length; mark(); }
+    else if (ev.key === 'ArrowUp' && found.length) { active = (active - 1 + found.length) % found.length; mark(); }
+    else if (ev.key === 'Enter') loadIndex().then(() => { if (!found.length) showResults(); choose(Math.max(0, active)); });
+    else if (ev.key === 'Escape') { if (!results.hidden) openResults(false); else input.value = ''; }
+    else return;
+    ev.preventDefault();
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) { ev.preventDefault(); input.focus(); input.select(); }
+    else if (ev.key === 'Escape' && card.contains(ev.target)) { deselect(); canvas.focus(); }
+  });
+
+  // The address bar: #@x,y,zz&place=id. Updated as the view settles; read on load and on hashchange.
+  let hashTimer = 0, lastHash = '';
+  function writeHash(now) {
+    clearTimeout(hashTimer);
+    const go = () => {
+      const parts = [`@${Math.round(view.x)},${Math.round(view.y)},${+view.z.toFixed(2)}z`];
+      if (selection) parts.push('place=' + selection.id);
+      const h = '#' + parts.join('&');
+      if (h !== lastHash) { lastHash = h; history.replaceState(null, '', h); }
+    };
+    if (now) go(); else hashTimer = setTimeout(go, 250);
+  }
+  function applyHash(initial) {
+    const h = {};
+    for (const part of location.hash.slice(1).split('&')) {
+      const at = /^@(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)z$/.exec(part);
+      if (at) h.view = {x: +at[1], y: +at[2], z: +at[3]};
+      else if (part.startsWith('place=')) h.place = decodeURIComponent(part.slice(6));
+    }
+    if (h.view) { stopMotion(); Object.assign(view, h.view); settle(); request(); }
+    if (h.place && h.place !== (selection && selection.id)) select(h.place, {fly: !h.view, instant: initial, focus: !initial});
+    else if (!h.place && selection) deselect();
+  }
+  window.addEventListener('hashchange', () => applyHash(false));
+
+  // A small API for tests and the browser harness.
   const nextFrame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   window.quantumMap = {
     view: () => ({...view}),
+    selected: () => selection && selection.id,
+    select: id => select(id, {fly: true}),
+    screenOf: id => { const e = index && index.byId.get(id); return e && [(e.x - view.x) * scale() + W / 2, (e.y - view.y) * scale() + H / 2]; },
     setView(x, y, z) { stopMotion(); Object.assign(view, {x, y, z}); settle(); request(); },
     idle() { return new Promise(r => { waiters.push(r); request(); }); },
     async bench({frames = 240, from, to} = {}) {

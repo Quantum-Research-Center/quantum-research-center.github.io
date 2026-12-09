@@ -161,13 +161,40 @@ class TileTests(unittest.TestCase):
         self.assertFalse(stale.exists())
 
 
+class IndexTests(unittest.TestCase):
+    def test_search_index_and_cards_cover_every_place(self):
+        m = placed()
+        m.places['alpha-1']['prereqs'] = ['alpha-0']
+        m.places['alpha-1']['resources'] = [{'href': '/education/index.html', 'label': 'Courses'}]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            qmap.build_index(m, out)
+            search = json.loads((out / 'search.json').read_text())
+            cards = json.loads((out / 'cards/land.json').read_text())
+        self.assertEqual({r[0] for r in search}, set(m.places))
+        self.assertEqual(cards['alpha-0']['lead'], ['alpha-1'])  # the reverse of prerequisites
+        self.assertEqual(cards['alpha-1']['res'][0]['href'], '../education/index.html')
+        self.assertIn('t', cards['alpha'])  # subfields carry their territory for the selection outline
+        self.assertNotIn('t', cards['alpha-0'])
+        self.assertEqual(len(cards['alpha']['kids']), 8)
+
+    def test_directory_lists_every_continent_and_subfield(self):
+        m = placed()
+        text = qmap.directory(m)
+        for pid in ('land', 'alpha', 'beta'):
+            self.assertIn(f'href="#place={pid}"', text)
+        self.assertNotIn('alpha-0', text)
+
+
 class PageTests(unittest.TestCase):
-    def test_built_page_carries_map_data_and_stays_out_of_the_site_map_until_m2(self):
+    def test_built_page_carries_map_data_and_the_homepage_links_to_it(self):
         page = ROOT / 'quantum-map/index.html'
         if not page.is_file():
             self.skipTest('run python3 scripts/build_all.py first')
         text = page.read_text()
-        self.assertIn('<meta name="robots" content="noindex">', text)
+        self.assertNotIn('noindex', text)
+        self.assertIn('href="quantum-map/index.html"', (ROOT / 'index.html').read_text())
+        self.assertIn('noindex', (ROOT / 'map/index.html').read_text())  # the old mind-map is retired (M6 removes it)
         data = json.loads(re.search(r'<script id="map-data" type="application/json">(.*?)</script>', text).group(1))
         self.assertEqual(len(data['continents']), len(qmap.load().world))
         for z, keys in enumerate(data['tiles']):
@@ -213,6 +240,56 @@ class PageTests(unittest.TestCase):
         self.assertAlmostEqual(r['dblclick']['z'], 5, places=3)
         self.assertGreater(r['pinch']['z'], 5)
         self.assertAlmostEqual(results['reduced']['keyPlusAtOnce']['z'], 5, places=3)  # no motion: immediate
+        self.assertEqual(r['clicked'], 'surface-code')
+        self.assertEqual(r['cardTitle'], 'Surface code')
+        self.assertIsNone(r['afterEscape'])
+        self.assertTrue(r['cardHidden'])
+
+    def browser(self, *args):
+        if not (ROOT / 'quantum-map/index.html').is_file():
+            self.skipTest('run python3 scripts/build_all.py first')
+        run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', *args], cwd=ROOT, capture_output=True,
+                             text=True, timeout=120)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        return [json.loads(line[6:]) for line in run.stdout.splitlines() if line.startswith('eval: ')]
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_search_finds_names_and_aliases_and_flies_to_the_choice(self):
+        script = '''
+          const q = document.getElementById('qmap-q'), wait = ms => new Promise(r => setTimeout(r, ms));
+          const names = () => [...document.querySelectorAll('#qmap-results li .name')].map(n => n.textContent);
+          q.focus(); q.value = 'schrodinger'; q.dispatchEvent(new Event('input')); await wait(300);
+          const accents = names();
+          q.value = 'qkd'; q.dispatchEvent(new Event('input')); await wait(50);
+          const alias = names();
+          q.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown'}));
+          q.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter'}));
+          await wait(700); await quantumMap.idle();
+          return {accents, alias, selected: quantumMap.selected(), z: quantumMap.view().z, hash: location.hash,
+                  card: document.getElementById('qmap-card-title').textContent};'''
+        (r,) = self.browser('--eval', script)
+        self.assertEqual(set(r['accents']), {'Schrödinger picture', 'Schrödinger equation'})
+        self.assertEqual(r['alias'][0], 'Quantum key distribution')
+        self.assertEqual(r['selected'], qmap.load().places[r['selected']]['id'])
+        self.assertEqual(r['card'], qmap.load().places[r['selected']]['name'])
+        self.assertGreaterEqual(r['z'], 5)
+        self.assertTrue(r['hash'].endswith('&place=' + r['selected']), r['hash'])
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_address_bar_restores_place_and_view_and_directory_links_select(self):
+        wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
+        (place,) = self.browser('--hash', '#place=surface-code', '--eval', wait + 'return [quantumMap.selected(), quantumMap.view()]')
+        self.assertEqual(place[0], 'surface-code')
+        self.assertGreaterEqual(place[1]['z'], 5)
+        (both,) = self.browser('--hash', '#@40000,20000,3.5z&place=entanglement', '--eval', wait + 'return [quantumMap.selected(), quantumMap.view()]')
+        self.assertEqual(both, ['entanglement', {'x': 40000, 'y': 20000, 'z': 3.5}])
+        (link,) = self.browser('--eval', wait + '''
+          document.querySelector('.qmap-directory a[href="#place=quantum-optics"]').click();
+          await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();
+          return [quantumMap.selected(), document.getElementById('qmap-card').hidden];''')
+        self.assertEqual(link, ['quantum-optics', False])
 
 
 class CommittedDataTests(unittest.TestCase):

@@ -40,6 +40,7 @@ quantum-map/
   index.html                   generated: the map page
   tiles/{z}/{x}/{y}.json       generated: per-tile features
   search.json                  generated: search index
+  cards/<continent>.json       generated: what each place card shows, loaded when a place in that continent is selected
   routes.json                  generated: prerequisite graph for directions
   places/<id>.html             generated: one page per place that has a page body
 content/quantum-map/pages/<id>.md   hand-written body of a place page
@@ -218,10 +219,11 @@ Each session starts from this report (§B2).
   - roads, from M3
 
   Tiles are generated for `z = 0…max data zoom` (the deepest `minzoom`); deeper views reuse the deepest tiles. The tile list and a content hash (used to bust caches) go into the page. Coastlines are small, so the page carries them whole rather than in tiles.
-- `search.json`: id, name, aliases, kind, the parent chain as a string, `minzoom` and `pos`. Split it by continent if it grows past 2 MB.
+- `search.json`, one row per place: `[id, name, aliases, kind index, continent index, minzoom, x, y, parent, former_ids]`. The client builds breadcrumbs from the parent ids. It is loaded when the search box gets focus, or when a place is first selected. At 50,000 places it is about 6 MB, so split it by continent once the real one passes 2 MB.
+- `cards/<continent>.json`, keyed by id, holding what the card shows: summary, status, prerequisites, **leads to** (the reverse of prerequisites, computed by the builder), related, also in, children, resources (hrefs rewritten relative to the page), sources, and, for continents, subfields and anything with children, the territory polygon that outlines the selection. Empty fields are left out.
 - `routes.json`: the prerequisite graph (adjacency lists plus an effort weight per place, default 1).
 - `places/<id>.html`: one page per place with `page: true`, built with the site's shared page template and containing the body from `pages/<id>.md`. Because adding pages changes the site's public pages, run `scripts/build_all.py` and `scripts/check_site.py` after any build that adds one.
-- `index.html`: the shell, plus a JavaScript-free list of every continent and subfield, for accessibility and search engines (from M2). Until M2 links the page from the site navigation, it carries `noindex`, which keeps it out of the site maps and the reachability check.
+- `index.html`: the shell, plus a JavaScript-free list of every continent and subfield ("Browse fields and subfields"), for accessibility and search engines. Its links are `#place=<id>`, so with JavaScript they select and fly.
 
 ## A6. The interface
 
@@ -255,13 +257,16 @@ Selecting a place opens a side panel (a bottom sheet on narrow screens) containi
 - related places and `also_in` places
 - **On this site** (resources)
 - a **Read more** link to the place page, if there is one
-- **Directions from here** and **Directions to here**
+- **Inside** (its children) and **Sources**, as disclosures
+- **Directions from here** and **Directions to here** (from M3)
 
-A stub shows "Not yet described." Summaries with math are typeset by the script using `MathJax.tex2svgPromise`, following the `tools/majorana.js` pattern (AGENTS.md). Show/hide sections use the site's standard disclosure toggle.
+A stub shows "Not yet described." When a summary contains `\(` or `\[`, the card loads the site's local MathJax bundle and typesets it. Show/hide sections use the site's standard disclosure toggle; every place named in the card is a button that selects and flies to it.
+
+Selecting works by clicking a marker or label on the map (clicking open ground clears the selection), from search, from a card, from the directory, or from the URL. The selected place gets a ring and always keeps its label; a selected continent or subfield gets its territory outlined. The map frames the selection in the part of the screen not covered by the panel. Esc closes the card; `/` focuses search.
 
 ### Search
 
-- As-you-type matching on name and aliases, ranking exact, then prefix, then substring, then low `minzoom`.
+- As-you-type matching on name and aliases, ignoring accents and case ("schrodinger" finds "Schrödinger equation"). Results rank exact, then prefix, then word prefix, then substring, then low `minzoom`; at most eight are shown. It follows the ARIA combobox pattern, with ↑/↓, Enter and Esc.
 - Each result shows its parent chain.
 - Choosing a result flies to the place at `max(minzoom + 1, current zoom)` and opens its card.
 
@@ -298,11 +303,11 @@ Each milestone is finished before the daily expansion begins at scale. During mi
 |---|---|---|
 | M0 ✓ 2026-12-08 | Data and builder skeleton | `world.json` with continents and frozen coastlines. Seed places imported (§A9) as stubs. `place`, `check`, `report` and `find` work. Unit tests in `tests/` cover placement determinism, spacing, the never-moves check and cycle detection. |
 | M1 ✓ 2026-12-08 | Map engine | Tiles generated. The canvas renders sea, continents, territories, markers and labels with collision. Pan and zoom work by mouse, touch and keyboard. Holds 60 fps with a 50,000-place synthetic test world (generated only in tests, never committed as content). |
-| M2 | Card, search, URL | The place card, search with fly-to, URL state and the JavaScript-free directory. The page is reachable from site navigation, and `check_site.py` passes. |
+| M2 ✓ 2026-12-08 | Card, search, URL | The place card, search with fly-to, URL state and the JavaScript-free directory. The page is reachable, and `check_site.py` passes. *Decided 2026-12-08: linked from the homepage (its "Quantum map" links) rather than the site navigation, while places are still undescribed; the old `/map/` is `noindex` from then on.* |
 | M3 | Roads and directions | Roads drawn by level, `routes.json`, the directions interface and the route highlight. |
 | M4 | Layers | Site-content layer from `resources` and `crosswalk.json`; papers and news layer; progress layer. |
 | M5 | Place pages | `pages/<id>.md` → `places/<id>.html` with the site template and MathJax. **Read more** wired up. |
-| M6 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. The homepage and navigation link to the new map. |
+| M6 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. Decide whether the site navigation gets a "Map" item (the homepage already links to the new map). |
 
 ## A8. Breadth-first growth policy
 

@@ -48,3 +48,5 @@ scripts/.generated-manifest.json
 /scripts/editorial/.env
 /quantum-map/index.html
 /quantum-map/tiles/
+/quantum-map/search.json
+/quantum-map/cards/

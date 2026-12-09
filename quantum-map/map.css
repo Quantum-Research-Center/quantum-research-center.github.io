@@ -19,4 +19,69 @@
   position: absolute; left: 16px; bottom: 16px; margin: 0; padding: 4px 8px; font: 12px/1.4 var(--sans);
   color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 6px; pointer-events: none;
 }
-.qmap-noscript { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); }
+.qmap-noscript { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); pointer-events: none; }
+
+/* Left panel: search, the place card and the directory, as on a web map. */
+.qmap-panel {
+  position: absolute; top: 12px; left: 12px; width: 360px; max-height: calc(100% - 60px);  /* room for the level badge */
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+.qmap-panel > * { pointer-events: auto; }
+.qmap-search { position: relative; }
+.qmap-search input {
+  width: 100%; box-sizing: border-box; height: 42px; padding: 0 14px; font: 15px var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px;
+}
+.qmap-search input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.qmap-results {
+  position: absolute; z-index: 2; top: 46px; left: 0; right: 0; margin: 0; padding: 4px 0; list-style: none;
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; max-height: 60vh; overflow: auto;
+}
+.qmap-results li { padding: 7px 14px; cursor: pointer; }
+.qmap-results li[aria-selected="true"], .qmap-results li:hover { background: var(--hover); }
+.qmap-results .name { display: block; font: 600 14px/1.35 var(--sans); color: var(--heading); }
+.qmap-results .where { display: block; font: 12px/1.4 var(--sans); color: var(--muted); }
+.qmap-results .empty { color: var(--muted); cursor: default; }
+
+.qmap-card {
+  position: relative; overflow: auto; min-height: 0; padding: 16px 18px 18px; font: 14px/1.55 var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px;
+}
+.qmap-card[hidden] { display: none; }
+.qmap-card h2 { margin: 2px 32px 2px 0; font: 400 24px/1.25 Georgia, 'Times New Roman', serif; color: var(--heading); }
+.qmap-card h3 { margin: 16px 0 4px; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.qmap-card .kind { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+.qmap-card .summary { margin: 0; }
+.qmap-card .summary.missing { color: var(--muted); font-style: italic; }
+.qmap-card ul { margin: 0; padding: 0; list-style: none; }
+.qmap-card li { margin: 2px 0; }
+.qmap-card details { margin-top: 12px; }
+.qmap-crumbs { font-size: 12px; color: var(--muted); }
+.qmap-crumbs span { margin: 0 4px; }
+.qmap-link { padding: 0; font: inherit; color: var(--blue-strong); background: none; border: 0; cursor: pointer; text-align: left; }
+.qmap-link:hover { text-decoration: underline; }
+.qmap-link:focus-visible, .qmap-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.qmap-card a { color: var(--blue-strong); }
+.qmap-close {
+  position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; font: 20px/1 var(--sans); color: var(--muted);
+  background: none; border: 0; border-radius: 6px; cursor: pointer;
+}
+.qmap-close:hover { background: var(--hover); }
+
+.qmap-directory { padding: 8px 14px; font: 13px/1.5 var(--sans); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; overflow: auto; min-height: 0; flex-shrink: 0; max-height: 40vh; }
+.qmap-directory ul { margin: 4px 0 0; padding-left: 14px; list-style: none; }
+.qmap-directory > ul { padding-left: 0; }
+.qmap-directory a { color: var(--blue-strong); text-decoration: none; }
+.qmap-directory a:hover { text-decoration: underline; }
+.qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
+
+
+/* Narrow screens: search on top, the card as a bottom sheet. */
+@media (max-width: 720px) {
+  .qmap-panel { left: 8px; right: 8px; width: auto; top: 8px; bottom: 8px; max-height: none; justify-content: space-between; }
+  .qmap-card { max-height: 55%; }
+  .qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
+  .qmap-directory { max-height: 40%; }
+  .qmap-controls { bottom: auto; top: 60px; right: 8px; }
+  .qmap-level { display: none; }
+}

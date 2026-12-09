@@ -26,3 +26,14 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Performance on a 52,938-place synthetic world, zooming from the whole world to z9.5: draw 0.4 ms median and 2.5 ms p95; with the CPU slowed 4×, 1.4 ms median, 4.2 ms p95 and 6.2 ms max. The 60 fps budget is 16.7 ms.
 - Problems: none. / Relocations: none.
 - Next: M2 (place card, search with fly-to, URL state, JavaScript-free directory, navigation link). Track D can run alongside.
+
+## 2026-12-08 — Milestone M2 (card, search, URL); track F
+- The build now also writes `search.json` and `cards/<continent>.json`, and the page has a "Browse fields and subfields" directory that works without JavaScript.
+- Place card in a left panel (a bottom sheet on phones): breadcrumb, kind and aliases, summary or "Not yet described.", Prerequisites, Leads to, Related, Also in, Inside, On this site, Sources. Summaries with math load MathJax when needed.
+- Selecting: click on the map, search, card links, directory links or the URL. The selection gets a ring and keeps its label; a continent or subfield gets its territory outlined.
+- Search ignores accents and matches aliases, as an ARIA combobox. The URL is `#@x,y,zz&place=id`, updated as the view settles; former ids resolve.
+- Going public, decided by the user: the homepage's "Topic maps" links now point to the new map ("Quantum map"); the site navigation is unchanged. The page is no longer `noindex`, and the old `/map/` is `noindex` until M6 removes it.
+- 6 more tests (index and cards, directory, search, address bar and directory links, click to select and Esc).
+- Performance, 52,938 places with the CPU slowed 4×: 1.4 ms median and 4.5 ms p95 (4.2 ms at M1). The synthetic search index is 6 MB; split it by continent once the real one passes 2 MB.
+- Problems: none. / Relocations: none.
+- Next: M3 (roads and directions). Before many people visit the page, track D on the six continents and 36 subfields matters more than new features.
