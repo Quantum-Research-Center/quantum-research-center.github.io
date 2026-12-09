@@ -115,3 +115,14 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 374 places (42 described, 1 paged); Quantum computing 124 prerequisite roads.
 - Problems: none. / Relocations: none.
 - Next: track R on Quantum technology or Quantum matter and fields (Coherent states and Anyons are now on Quantum computing routes but have no prerequisites yet, so those routes stop short); then Quantum communication. The road-fading track F change remains open.
+
+## 2026-12-09 — Quantum matter and fields (whole continent); track R
+- Roads: +77 prerequisites, +15 related, across all five subfields; every topic in the continent now has prerequisites (it had no roads before). No expansion batch this session.
+- Links outward where the prerequisite lives on another continent: Fock space needs Identical particles; creation and annihilation operators and quantum fields need the Quantum harmonic oscillator; Fermi gases and band theory need the Pauli exclusion principle; the quantum Hall effect and topological insulators need the Berry phase; topological order and the black-hole information problem need Entanglement entropy; eigenstate thermalization needs Thermalization; Hartree–Fock and density functional theory need the Variational principle; the Born–Oppenheimer approximation needs the Adiabatic theorem.
+- Related roads across continents: Topological order ↔ Toric code, Majorana zero modes ↔ Topological qubits, Variational quantum eigensolver ↔ Electronic structure.
+- `report` caught one implied prerequisite (eigenstate thermalization → Hamiltonian, already needed via Thermalization), removed.
+- Routes from scratch: Anyons 36 steps (through band theory, the Berry phase, the quantum Hall effect and entanglement entropy), so the Topological quantum computing route, which stopped at Anyons, now runs 48 steps; BCS theory 33, Majorana zero modes 35, AdS/CFT 29, Standard Model 32, coupled cluster 35, many-body localization 29, Casimir effect 22.
+- Noticed: at topic zoom the continent draws about 76 roads, again busy in the unselected view; one label near Fock space is hidden by collision (track C).
+- Report after: 374 places (42 described, 1 paged); 56 topics without roads, all in Quantum technology and Quantum communication.
+- Problems: none. / Relocations: none.
+- Next: track R on Quantum technology (Coherent states is on the cat-code route and still has no prerequisites), then Quantum communication; the road-fading track F change remains open; track L is due (123 papers and 13 news items unattached).

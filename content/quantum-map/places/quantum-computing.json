@@ -483,6 +483,7 @@
     "minzoom": 4,
     "pos": [53402, 19376],
     "prereqs": ["variational-quantum-circuits", "variational-principle"],
+    "related": ["electronic-structure"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08",
