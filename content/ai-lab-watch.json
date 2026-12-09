@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-08",
+ "checked_on": "2026-12-09",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -51,6 +51,7 @@
    "https://openai.com/business/customer-stories/leave-a-nest",
    "https://openai.com/business/customer-stories/momentic",
    "https://openai.com/business/customer-stories/netomi-2026",
+   "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
    "https://openai.com/business/customer-stories/pillsbury",
    "https://openai.com/business/customer-stories/revolut",
    "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
@@ -904,6 +905,7 @@
    "https://openai.com/index/match-group",
    "https://openai.com/index/mattels-iconic-brands",
    "https://openai.com/index/mavenagi",
+   "https://openai.com/index/mazda-openai-automotive-design-astra",
    "https://openai.com/index/measuring-goodharts-law",
    "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science",
    "https://openai.com/index/memory-and-new-controls-for-chatgpt",
@@ -913,6 +915,7 @@
    "https://openai.com/index/meta-learning-for-wrestling",
    "https://openai.com/index/microscope",
    "https://openai.com/index/microsoft-invests-in-and-partners-with-openai",
+   "https://openai.com/index/millennium-expands-openai-access",
    "https://openai.com/index/mirakl",
    "https://openai.com/index/mixi",
    "https://openai.com/index/mixpanel-incident",
@@ -1416,6 +1419,7 @@
    "https://openai.com/index/virgin-atlantic-oliver-byers",
    "https://openai.com/index/virgin-atlantic/chatgpt-work",
    "https://openai.com/index/vpt",
+   "https://openai.com/index/vulnerability-response-with-ai",
    "https://openai.com/index/warp",
    "https://openai.com/index/wasmer",
    "https://openai.com/index/wayfair",
@@ -2248,7 +2252,8 @@
    "https://github.com/openai/sign-in-with-chatgpt-devkit",
    "https://github.com/openai/sites",
    "https://github.com/openai/ten-proofs",
-   "https://github.com/openai/terraform-provider-openai"
+   "https://github.com/openai/terraform-provider-openai",
+   "https://github.com/openai/textgrain"
   ],
   "deepmind-blog": [
    "https://deepmind.google/blog/10-years-of-alphago/",
@@ -2329,6 +2334,7 @@
    "https://deepmind.google/blog/measuring-progress-toward-agi-a-cognitive-framework/",
    "https://deepmind.google/blog/measuring-the-impact-of-learning-with-ai-in-sierra-leone-and-beyond/",
    "https://deepmind.google/blog/nano-banana-2-combining-pro-capabilities-with-lightning-fast-speed/",
+   "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
    "https://deepmind.google/blog/on-device-ai-scam-detection-mddi/",
    "https://deepmind.google/blog/opening-new-paths-in-aging-research/",
    "https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/",
@@ -2393,6 +2399,7 @@
    "https://research.google/blog/exploring-the-worlds-languages-with-language-explorer/",
    "https://research.google/blog/four-ways-google-research-scientists-have-been-using-empirical-research-assistance/",
    "https://research.google/blog/from-pixels-to-planning-earth-ai-for-nature-restoration/",
+   "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
    "https://research.google/blog/glucofm-foundation-model-for-continuous-glucose-monitoring/",
    "https://research.google/blog/google-research-2025-bolder-breakthroughs-bigger-impact/",
    "https://research.google/blog/google-research-at-the-check-up-from-healthcare-innovation-to-real-world-care-settings/",
@@ -2577,6 +2584,7 @@
    "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
    "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
    "https://www.anthropic.com/research/migrating-api-to-rust",
+   "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
    "https://www.anthropic.com/research/provable-inference",
    "https://www.anthropic.com/research/redesigning-source-control",
    "https://www.anthropic.com/research/social-science-rct",

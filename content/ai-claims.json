@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-08",
+  "reviewed_on": "2026-12-09",
   "claims": [
     {
       "id": "openai-element-distinctness-circuit-bound",
@@ -1247,8 +1247,8 @@
       "claimant": "OpenAI",
       "ai": "An unnamed internal OpenAI model",
       "claim": "Proof claimed in the measured-output model",
-      "verification": "formal",
-      "summary": "The manuscripts (24 September) prove that constant-depth circuits with arbitrary one-qubit gates, unbounded-arity Toffoli gates and polynomially many qubits cannot compute parity with any fixed advantage over guessing, when one output qubit is measured. The bounded-error statement is formalized in Lean. No independent review has been reported.",
+      "verification": "confirmed",
+      "summary": "The manuscripts (24 September) prove that constant-depth circuits with arbitrary one-qubit gates, unbounded-arity Toffoli gates and polynomially many qubits cannot compute parity with any fixed advantage over guessing, when one output qubit is measured. The bounded-error statement is formalized in Lean. On 8 December two independent groups of complexity theorists posted rewrites of the proof on arXiv: Grier, Morris and Vasconcelos give a self-contained derivation of the full result, and Gretta and Joshi rewrite the AI-generated localization proof, check it, read off an explicit depth bound of order \\(\\log\\log\\log n\\) and extend it to arbitrarily large quantum advice.",
       "sources": [
         {
           "label": "OpenAI manuscript",
@@ -1261,8 +1261,17 @@
         {
           "label": "OpenAI Lean scope",
           "url": "https://github.com/openai/math/blob/main/lean/docs/274.md"
+        },
+        {
+          "label": "Grier, Morris and Vasconcelos, How OpenAI proved Parity ∉ QAC0 (arXiv 2612.13040)",
+          "url": "https://arxiv.org/abs/2612.13040"
+        },
+        {
+          "label": "Gretta and Joshi, The source of the power and limitations of QAC0 (arXiv 2612.13584)",
+          "url": "https://arxiv.org/abs/2612.13584"
         }
-      ]
+      ],
+      "paper": "2612.13584"
     },
     {
       "id": "openai-qma-coulomb",
@@ -1611,6 +1620,62 @@
         {
           "label": "The proof (PDF)",
           "url": "https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-modular-bootstrap-spinless",
+      "date": "2026-11-17",
+      "field": "Physics (quantum gravity, conformal field theory)",
+      "problem": "Optimal large-\\(c\\) bound of the spinless modular bootstrap",
+      "known_since": "Hellerman's 2009 modular bootstrap bounds the lightest primary of a two-dimensional CFT by \\(c/\\Lambda\\); numerics suggested \\(\\Lambda\\approx9.1\\), while the best proven value (Hartman, Mazáč and Rastelli, 2019) was 8.503, and the optimum was open.",
+      "claimant": "Anthropic",
+      "ai": "An internal Claude research model, working as several agents, found the spectral-curve method and the bound; the public Claude Opus 5.5 later obtained the same result independently, and Claude wrote the paper",
+      "claim": "Exact optimal slope claimed: \\(\\Lambda_V=12\\pi^2/(\\pi^2+4\\,\\mathrm{arcsinh}^2 1)\\approx9.1266\\), with a proof that no functional in a broad class does better",
+      "verification": "unverified",
+      "summary": "Anthropic reported on 17 November that Claude agents proved the spinless modular bootstrap bounds the lightest primary by \\(c/\\Lambda_V\\) at large central charge, with \\(\\Lambda_V\\approx9.1266\\), and that this slope cannot be improved within the method, so the method alone cannot reach the black-hole threshold \\(c/12\\). Anthropic says a physicist checked every main result and that the results were verified in Lean in September; the preprint, posted on Hexagon and labelled primarily AI-generated, does not link a Lean development, and no independent review has appeared.",
+      "sources": [
+        {
+          "label": "Anthropic: Claude solves two open problems in the physics of black holes",
+          "url": "https://www.anthropic.com/research/claude-black-hole-physics"
+        },
+        {
+          "label": "Preprint: The spinless modular bootstrap at large central charge (Hexagon 2611.00174)",
+          "url": "https://hexagonmath.org/2611.00174v1"
+        },
+        {
+          "label": "Hellerman, A universal inequality for CFT and quantum gravity (arXiv 0902.2790)",
+          "url": "https://arxiv.org/abs/0902.2790"
+        },
+        {
+          "label": "Hartman, Mazáč and Rastelli, Sphere packing and quantum gravity (arXiv 1905.01319)",
+          "url": "https://arxiv.org/abs/1905.01319"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-hawking-page-weak-coupling",
+      "date": "2026-11-17",
+      "field": "Physics (quantum gravity, gauge theory)",
+      "problem": "Order of the Hawking–Page (deconfinement) transition of \\(\\mathcal N=4\\) super Yang–Mills on \\(S^3\\) at weak coupling",
+      "known_since": "Aharony, Marsano, Minwalla, Papadodimas and Van Raamsdonk showed in 2003 that the order is fixed by the sign of a quartic coefficient that first appears at three loops; the calculation was done for a simpler theory in 2005 but never for \\(\\mathcal N=4\\).",
+      "claimant": "Anthropic",
+      "ai": "An internal Claude research model, prompted by a physicist and run as a group of agents that computed almost every piece twice",
+      "claim": "Computation claimed: \\(b=-1.48\\times10^{-3}\\lambda^2\\), so the transition is first order at weak coupling",
+      "verification": "unverified",
+      "summary": "Anthropic reported on 17 November that Claude completed the three-loop computation set up in 2003 and found a negative quartic coefficient, so the transition is first order just below the Hagedorn temperature, with the same saddle structure as the Hawking–Page transition in gravity. The preprint says the physicist checked it against known special cases and that a separate Claude computation by a different method agrees; it reproduces the known two-loop Hagedorn temperature, but no independent calculation has been published.",
+      "sources": [
+        {
+          "label": "Anthropic: Claude solves two open problems in the physics of black holes",
+          "url": "https://www.anthropic.com/research/claude-black-hole-physics"
+        },
+        {
+          "label": "Preprint: The Hawking–Page transition at weak coupling (Hexagon 2611.00175)",
+          "url": "https://hexagonmath.org/2611.00175v1"
+        },
+        {
+          "label": "Aharony et al., The Hagedorn/deconfinement phase transition in weakly coupled large N gauge theories (arXiv hep-th/0310285)",
+          "url": "https://arxiv.org/abs/hep-th/0310285"
         }
       ]
     }

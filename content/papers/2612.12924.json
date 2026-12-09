@@ -1,0 +1,44 @@
+{
+  "id": "2612.12924",
+  "topic": "computing",
+  "title": "Exact quantum algorithms are at most twice as fast as deterministic ones on symmetric Boolean functions",
+  "authors": "Zekun Ye, Yunqi Huang, Lvzhou Li, Shenggen Zheng",
+  "submitted": "2026-12-08",
+  "version": "v1",
+  "kind": "Theory",
+  "problem": "Every nonconstant symmetric Boolean function on \\(n\\) bits needs all \\(n\\) queries deterministically, and parity needs only \\(\\lceil n/2\\rceil\\) exact quantum queries. Ambainis, Iraids and Nagaj asked in 2017 whether any symmetric total function does better, that is, whether \\(D(f)\\le2Q_E(f)\\) always holds. The polynomial method had reached \\(n/2-O(n^{1/3}(\\log n)^{2/3})\\) but could not close the gap, because the degree of \\(f\\) can fall below \\(\\lceil n/2\\rceil\\).",
+  "result": "Every nonconstant symmetric partial function defined on \\(N\\) Hamming layers has \\(Q_E(f)\\ge\\lfloor N/2\\rfloor\\). For total functions \\(N=n+1\\), so \\(Q_E(f)\\ge\\lceil n/2\\rceil\\) and \\(D(f)\\le2Q_E(f)\\), answering the question; parity shows both bounds are tight. In addition, on \\(2T+1\\) layers with a single accepting layer, \\(Q_E(f)=T\\) holds exactly for the generalized Deutsch–Jozsa function, which accepts weight \\(n/2\\) and rejects the \\(T\\) lowest and \\(T\\) highest weights.",
+  "significance": "This closes a decade-old question about the largest exact quantum speedup on a natural class of functions: a factor of two, no more. The proof shows that the right lower-bound quantity is the sum-of-squares degree of both \\(f\\) and \\(1-f\\), which can exceed half the ordinary degree. Xu, Xue, Zhang and Wu proved Theorem 1.1 independently by a different route.",
+  "limitations": "The bound concerns exact algorithms; bounded-error quantum query complexity of symmetric functions is a different, already understood question. The characterisation of functions attaining \\(Q_E(f)=T\\) on \\(2T+1\\) layers is complete only with a single accepting layer. The authors used generative language models to explore proof ideas, check intermediate arguments and search the literature.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-09: the whole paper (Sections 1 to 5, about 3,800 words) including all proofs. Editorial checks: a semidefinite feasibility program over Blekherman's form, with \\(P(k)=f(k)\\) and \\(R(k)=1-f(k)\\) at every weight, is infeasible at \\(T=\\lceil n/2\\rceil-1\\) for every nonconstant symmetric total function with \\(n=2\\) to \\(6\\) (6, 14, 30, 62 and 126 functions), and feasible for parity at \\(T=n/2\\) for \\(n=2,4,6\\); at \\(n=7\\) the solver became numerically unreliable, so the check stops at \\(n=6\\).",
+  "verified_on": "2026-12-09",
+  "methods_source_section": "Sections 2 and 3 (Lemma 2.3, Lemma 3.1, Theorem 3.2) and Section 4",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "In the query model an algorithm reads the input bits through an oracle; an exact quantum algorithm must output \\(f(x)\\) with certainty. After \\(T\\) queries every amplitude is a polynomial of degree at most \\(T\\) in the input bits, so the acceptance probability is a sum of squares of polynomials of degree \\(T\\), and so is the rejection probability. Hence \\(Q_E(f)\\) is at least the larger of the sum-of-squares degrees of \\(f\\) and \\(1-f\\) on the promised domain. The ordinary bound \\(Q_E(f)\\ge\\deg(f)/2\\) is weaker: for \\(n=3\\), the function accepting weights 1 and 2 has degree 2 but needs two queries.",
+    "A symmetric function depends only on the Hamming weight. Blekherman's theorem writes any symmetric nonnegative function of sum-of-squares degree at most \\(T\\) on the cube as \\(\\sum_{j\\le T}w_j(|x|)C_j(|x|)\\), where \\(w_j(z)=\\prod_{i<j}(z-i)(n-z-i)\\) vanishes on the \\(j\\) lowest and \\(j\\) highest weights and each \\(C_j\\) is a univariate sum of squares of degree \\(2(T-j)\\). Applying this to \\(f\\) and \\(1-f\\) gives univariate polynomials \\(P\\) and \\(R\\) of degree at most \\(2T\\) that match \\(f\\) and \\(1-f\\) on the promised weights; when more than \\(2T\\) weights are promised, \\(P+R\\equiv1\\).",
+    "The core Lemma 3.1 counts how many integer weights can have \\(P=0\\) or \\(P=1\\). If \\(u\\) weights have \\(P=0\\) with \\(u>T\\), positivity forces the low-index terms of \\(P\\) to vanish, so \\(P\\) vanishes on the outer set \\(E_{u-T}\\). Truncating \\(R\\) at the same index gives a polynomial \\(G\\) equal to 1 on those outer weights and with double roots at every weight where \\(P=1\\). Rolle's theorem then supplies enough roots of \\(G^\\prime\\) to force \\(u+v\\le2T+1\\), so at most \\(2T+1\\) layers can be promised. Section 4 uses the equality case: with one accepting layer, \\(P=w_T(z)/w_T(a)\\), and the symmetry \\(w_T(n-z)=w_T(z)\\) forces \\(a=n/2\\). Open: all functions on \\(2T+1\\) layers with \\(Q_E=T\\) when several layers accept."
+  ],
+  "methods": [
+    {
+      "technique": "Sum-of-squares degree of both outcomes, in Blekherman form",
+      "explanation": "Half the degree of \\(f\\) can be below \\(\\lceil n/2\\rceil\\), so the degree bound alone cannot settle the question. An exact algorithm gives more: its acceptance and rejection probabilities are each a sum of squares of degree-\\(T\\) polynomials. For symmetric functions Blekherman's theorem turns that into a univariate structure that can be counted.",
+      "math": [
+        "Symmetrising the two sum-of-squares representations and applying Blekherman's theorem gives \\[P(z)=\\sum_{j=0}^{T}w_j(z)A_j(z),\\qquad R(z)=\\sum_{j=0}^{T}w_j(z)B_j(z),\\] with \\(A_j,B_j\\) sums of squares of degree at most \\(2(T-j)\\), \\(P=f\\) and \\(R=1-f\\) on the promised weights. At an integer weight \\(k\\), each term \\(w_j(k)A_j(k)\\) is nonnegative, and \\(w_j(k)>0\\) exactly when \\(j\\le k\\le n-j\\).",
+        "That positivity is what the counting uses: if \\(P(k)=0\\) at an interior weight, every \\(A_j\\) with \\(w_j(k)>0\\) must vanish at \\(k\\). Editorial check: encoding \\(A_j\\) and \\(B_j\\) as Gram matrices turns \"\\(Q_E(f)\\le T\\) is not excluded\" into a semidefinite feasibility problem. It is infeasible at \\(T=\\lceil n/2\\rceil-1\\) for all 238 nonconstant symmetric total functions with \\(2\\le n\\le6\\), and feasible for parity at \\(T=n/2\\)."
+      ],
+      "transfer": "For any symmetric partial function, the feasibility program gives a computable lower bound on exact query complexity that is often stronger than the degree. Blekherman's form needs symmetry under all coordinate permutations; for functions symmetric under smaller groups one needs the corresponding invariant-theory decomposition."
+    },
+    {
+      "technique": "Truncation plus Rolle counting",
+      "explanation": "To bound the number of promised layers, the proof needs a single polynomial with many forced roots. It truncates the decomposition of \\(R\\) at an index fixed by the zeros of \\(P\\), so that the truncated polynomial keeps the value 1 on the outer weights and acquires double roots wherever \\(P=1\\).",
+      "math": [
+        "Let \\(Z_0\\) and \\(Z_1\\) be the integer weights where \\(P=0\\) and \\(P=1\\), with \\(u=|Z_0|\\ge v=|Z_1|\\) and \\(d=u-T\\ge1\\). The terms \\(A_j\\) with \\(j<d\\) vanish at more than \\(T-j\\) points, so they are identically zero, and \\(P\\) vanishes on \\(E_d\\). Set \\[G(z)=\\sum_{j=0}^{d-1}w_j(z)B_j(z).\\] On \\(E_d\\) the omitted terms vanish, so \\(G=R=1\\); at each \\(a\\in Z_1\\) every summand vanishes, so \\((z-a)^2\\) divides \\(G\\).",
+        "By Rolle's theorem \\(G^\\prime\\) has \\(2(d-1)\\) roots between consecutive points of \\(E_d\\), a root at each \\(a_i\\), and a root between consecutive \\(a_i\\). Since \\(\\deg G^\\prime\\le2T-1\\), \\[2(d-1)+v+(v-1)\\le2T-1,\\] so \\(v\\le T+1-d\\) and \\(u+v\\le2T+1\\). Every promised weight lies in \\(Z_0\\cup Z_1\\), which gives \\(N\\le2T+1\\), that is \\(T\\ge\\lfloor N/2\\rfloor\\)."
+      ],
+      "transfer": "The truncation trick works whenever a nonnegative combination of weight polynomials with nested root sets must match prescribed values: dropping high-index terms preserves values on the outer points and turns interior zeros into double roots. It is a general tool for lower bounds on sum-of-squares degree of symmetric functions."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-09"
+}
