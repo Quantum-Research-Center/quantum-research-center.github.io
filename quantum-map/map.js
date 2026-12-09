@@ -1,4 +1,4 @@
-// Quantum map renderer (content/quantummap.md §A6): tiles, semantic zoom, labels with collision, roads, directions.
+// Quantum map renderer (content/quantummap.md §A6): tiles, semantic zoom, labels with collision, roads, directions, layers.
 (() => {
   'use strict';
   const meta = JSON.parse(document.getElementById('map-data').textContent);
@@ -38,6 +38,7 @@
     palette = {
       sea: v('--blue-wash'), heading: v('--heading'), soft: v('--ink-soft'), muted: v('--muted'),
       route: v('--blue-strong'), onRoute: v('--on-blue'), card: v('--card'),
+      layer: {site: v('--blue-strong'), papers: v('--warm'), progress: v('--topic-information')},
       dark: document.documentElement.dataset.theme === 'dark', land: continents.map(c => v(c.colour)),
       family: getComputedStyle(host).fontFamily || 'system-ui, sans-serif',
     };
@@ -407,6 +408,7 @@
         ctx.stroke();
       }
     }
+    const badges = drawBadges(z, inView, claim, free);
     ctx.textAlign = 'left';
     for (const p of visible) {
       const mark = routeMarks.get(p.id);
@@ -434,7 +436,7 @@
     ctx.textAlign = 'left';
     const level = LEVELS.find(([limit]) => z < limit)[1];
     if (levelText.textContent !== level) levelText.textContent = level;
-    return {places: places.size, labels: visible.length, roads: roads.size};
+    return {places: places.size, labels: visible.length, roads: roads.size, badges};
   }
   function curve(x1, y1, x2, y2) {
     const [cx, cy] = control(x1, y1, x2, y2);
@@ -481,6 +483,107 @@
     ctx.setLineDash([]);
     ctx.lineCap = 'butt';
   }
+  // Layers (§A6): a count badge per layer at each place that has something in it. What belongs to a place not yet
+  // shown is counted at its nearest shown ancestor, so a zoomed-out map shows where the activity is.
+  const LAYERS = ['site', 'papers', 'progress'];
+  const layers = new Set(), rollups = new Map();
+  let layerData = null, layering = null;
+  const learned = new Set(JSON.parse(localStorage.getItem('quantum-map-learned') || '[]'));
+  function loadLayers() {
+    if (!layering) layering = Promise.all([loadIndex(), fetch(`layers.json?v=${meta.version}`).then(r => r.json())])
+      .then(([, d]) => { layerData = d; rollups.clear(); request(); });
+    return layering;
+  }
+  function rollup(z) {
+    // layer → Map(target id → count), plus the badges bucketed in a grid of cells about 512 px wide at this zoom,
+    // so drawing visits only the cells in view. Cached per step of zoom at which places appear.
+    const step = Math.floor(z + FADE / 2), key = step + '|' + [...layers].join() + '|' + learned.size;
+    if (!rollups.has(key)) {
+      const counts = {}, at = new Map(), cell = 512 * 256 / 2 ** step, grid = new Map();
+      for (const layer of LAYERS) {
+        if (!layers.has(layer)) continue;
+        const c = counts[layer] = new Map();
+        const source = layer === 'progress' ? [...learned].map(id => [id, 1]) : Object.entries(layerData[layer]);
+        for (const [id, n] of source) {
+          let t = index.byId.get(id);
+          while (t && t.kind !== 0 && t.minzoom > step) t = index.byId.get(t.parent);
+          if (t) c.set(t.id, (c.get(t.id) || 0) + n);
+        }
+        for (const [id, n] of c) {
+          if (!at.has(id)) {
+            const e = index.byId.get(id), b = {e, pills: []}, k = Math.floor(e.x / cell) + ',' + Math.floor(e.y / cell);
+            at.set(id, b);
+            if (!grid.has(k)) grid.set(k, []);
+            grid.get(k).push(b);
+          }
+          at.get(id).pills.push([layer, n]);
+        }
+      }
+      if (rollups.size > 64) rollups.clear();
+      rollups.set(key, {counts, grid, cell});
+    }
+    return rollups.get(key);
+  }
+  function drawBadges(z, inView, claim, free) {
+    if (!layers.size || !layerData || !index) return 0;
+    const {grid, cell} = rollup(z), pad = 40 / scale();
+    const [x0w, y0w] = toWorld(0, 0), [x1w, y1w] = toWorld(W, H);
+    const font = `700 10px ${palette.family}`, PH = 16;
+    ctx.font = font;
+    ctx.letterSpacing = '0px';
+    ctx.textAlign = 'center';
+    let drawn = 0;
+    for (let i = Math.floor((x0w - pad) / cell); i <= Math.floor((x1w + pad) / cell); i++) {
+      for (let j = Math.floor((y0w - pad) / cell); j <= Math.floor((y1w + pad) / cell); j++) {
+        for (const {e, pills} of grid.get(i + ',' + j) || []) {
+          if (!inView(e.x, e.y, pad)) continue;
+          drawn++;
+          const text = ([layer, n]) => layer === 'progress' ? (n > 1 ? `✓ ${n}` : '✓') : String(n);
+          const widths = pills.map(p => Math.max(PH, measure(text(p), font) + 10));
+          const total = widths.reduce((a, b) => a + b, 0) + 3 * (pills.length - 1);
+          const st = e.kind === 0 ? {r: 0, region: true} : styleOf(e.kind);
+          const x0 = st.region ? sx(e.x) - total / 2 : sx(e.x) + st.r + 2;
+          // Above the place; below it if a name already stands there.
+          const gap = e.kind === 0 ? 16 : st.region ? 11 : 8;
+          let y0 = sy(e.y) - gap - PH;
+          if (!free([x0, y0, x0 + total, y0 + PH])) y0 = sy(e.y) + gap;
+          let x = x0;
+          pills.forEach((p, k) => {
+            const w = widths[k];
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = palette.layer[p[0]];
+            ctx.beginPath();
+            ctx.roundRect(x, y0, w, PH, PH / 2);
+            ctx.fill();
+            ctx.fillStyle = palette.onRoute;
+            ctx.fillText(text(p), x + w / 2, y0 + PH / 2 + 0.5);
+            x += w + 3;
+          });
+          const box = [x0 - 1, y0 - 1, x0 + total + 1, y0 + PH + 1];
+          claim(box);
+          hits.push({id: e.id, b: box});
+        }
+      }
+    }
+    return drawn;
+  }
+  function setLayers(list, write = true) {
+    layers.clear();
+    for (const l of list) if (LAYERS.includes(l)) layers.add(l);
+    for (const box of layerBoxes) box.checked = layers.has(box.value);
+    if (layers.size) loadLayers();
+    if (write) writeHash(true);
+    request();
+  }
+  const layerBoxes = [...host.querySelectorAll('.qmap-layers input')];
+  for (const box of layerBoxes) box.addEventListener('change', () => setLayers(layerBoxes.filter(b => b.checked).map(b => b.value)));
+  function setLearned(id, on) {
+    if (on) learned.add(id); else learned.delete(id);
+    localStorage.setItem('quantum-map-learned', JSON.stringify([...learned].sort()));
+    rollups.clear();
+    request();
+  }
+
   // The route: its roads in the route colour (dashed where they leave something you already know), and a map of
   // place id → {e, n, r} for the numbered step markers (n = 0 marks a known place the route starts from).
   function drawRoute() {
@@ -552,6 +655,28 @@
     if (!cards.has(id)) cards.set(id, fetch(`cards/${id}.json?v=${meta.version}`).then(r => r.json()));
     return cards.get(id);
   }
+  let kidsOf = null;
+  function inside(id) {  // every place under id
+    if (!kidsOf) {
+      kidsOf = new Map();
+      for (const e of index.list) if (e.parent) { if (!kidsOf.has(e.parent)) kidsOf.set(e.parent, []); kidsOf.get(e.parent).push(e.id); }
+    }
+    const out = [], stack = [...(kidsOf.get(id) || [])];
+    while (stack.length) { const x = stack.pop(); out.push(x); stack.push(...(kidsOf.get(x) || [])); }
+    return out;
+  }
+  async function cardData(e) {
+    // The place's own card, with the site pages and papers of everything inside it added (each marked with where).
+    const all = await loadCards(e.c), own = all[e.id] || {};
+    const merge = key => {
+      const seen = new Set(), list = [];
+      for (const id of [e.id, ...inside(e.id)]) for (const item of (all[id] || {})[key] || [])
+        if (!seen.has(item.href)) { seen.add(item.href); list.push(id === e.id ? item : {...item, at: id}); }
+      return list;
+    };
+    const pap = merge('pap').sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+    return {...own, res: merge('res'), pap};
+  }
   function chain(e) {
     const out = [];
     for (let p = index.byId.get(e.parent); p; p = index.byId.get(p.parent)) out.unshift(p);
@@ -596,7 +721,7 @@
     if (fly) go(targetFor(e), instant);
     writeHash(true);
     request();
-    const data = (await loadCards(e.c))[id] || {};
+    const data = await cardData(e);
     if (!selection || selection.id !== id) return true;
     selection.shape = data.t || null;
     if (!dir.open) renderCard(e, data, false);
@@ -647,9 +772,18 @@
     }
     const also = e.aliases.length ? ` · also called ${e.aliases.join(', ')}` : '';
     nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + also}));
-    if (e.kind) nodes.push(el('div', {className: 'qmap-actions'},
-      el('button', {type: 'button', textContent: 'Directions to here', onclick: () => openDirections([], e.id, {fit: true, focus: 'steps'})}),
-      el('button', {type: 'button', textContent: 'Directions from here', onclick: () => openDirections([e.id], null, {focus: 'to'})})));
+    if (e.kind) {
+      const mark = el('button', {type: 'button', className: 'qmap-learned', ariaPressed: String(learned.has(e.id)),
+        textContent: learned.has(e.id) ? 'Learned ✓' : 'Mark as learned'});
+      mark.onclick = () => {
+        setLearned(e.id, !learned.has(e.id));
+        mark.setAttribute('aria-pressed', String(learned.has(e.id)));
+        mark.textContent = learned.has(e.id) ? 'Learned ✓' : 'Mark as learned';
+      };
+      nodes.push(el('div', {className: 'qmap-actions'},
+        el('button', {type: 'button', textContent: 'Directions to here', onclick: () => openDirections([], e.id, {fit: true, focus: 'steps'})}),
+        el('button', {type: 'button', textContent: 'Directions from here', onclick: () => openDirections([e.id], null, {focus: 'to'})}), mark));
+    }
     const summary = el('p', {className: 'summary'});
     if (!data) summary.textContent = 'Loading…';
     else if (data.s) summary.textContent = data.s;
@@ -659,8 +793,13 @@
       const kids = data.kids || [];
       nodes.push(...section('Prerequisites', data.pre), ...section('Leads to', data.lead), ...section('Related', data.rel),
         ...section('Also in', data.also), ...section('Inside', kids, true));
-      if (data.res) nodes.push(el('h3', {textContent: 'On this site'}),
-        el('ul', {}, ...data.res.map(r => el('li', {}, el('a', {href: r.href, textContent: r.label})))));
+      const KIND = {course: 'Course', chapter: 'Chapter', tool: 'Tool', game: 'Game', paper: 'Paper', news: 'News'};
+      const item = r => el('li', {className: 'qmap-item'}, el('a', {href: r.href, textContent: r.label}),
+        el('span', {className: 'meta'}, [r.d, KIND[r.k]].filter(Boolean).join(' · ') + (r.at ? ' · in ' : ''), ...(r.at ? [placeButton(r.at)] : [])));
+      const list = (title, items, first = 5) => !items || !items.length ? [] : [el('h3', {textContent: title}),
+        el('ul', {}, ...items.slice(0, first).map(item)),
+        ...(items.length > first ? [el('details', {}, el('summary', {textContent: `${items.length - first} more`}), el('ul', {}, ...items.slice(first).map(item)))] : [])];
+      nodes.push(...list('On this site', data.res), ...list('Papers and news', data.pap));
       if (data.src) nodes.push(el('details', {}, el('summary', {textContent: 'Sources'}), el('ul', {}, ...data.src.map(t => el('li', {textContent: t})))));
       if (data.s && /\\\(|\\\[/.test(data.s)) loadMathJax().then(() => MathJax.typesetPromise([summary])).catch(() => {});
     }
@@ -771,6 +910,9 @@
     dirFrom.replaceChildren(...dir.from.map(id => el('li', {}, el('span', {textContent: index.byId.get(id).name}),
       el('button', {type: 'button', className: 'qmap-remove', textContent: '×', ariaLabel: `Remove ${index.byId.get(id).name}`,
         onclick: () => { dir.from = dir.from.filter(x => x !== id); update(); dirAdd.focus(); }}))));
+    const extra = [...learned].filter(id => !dir.from.includes(id) && id !== dir.to && index.byId.has(id)).length;
+    dirLearned.hidden = !extra;
+    dirLearned.textContent = `Add what you have marked learned (${extra})`;
     const to = dir.to && index.byId.get(dir.to);
     const start = dir.from.length ? 'from what you know' : 'from scratch';
     dirSummary.textContent = !to ? 'Choose where you want to go.'
@@ -793,6 +935,8 @@
     writeHash(true);
     request();
   }
+  const dirLearned = document.getElementById('qmap-dir-learned');
+  dirLearned.addEventListener('click', () => { dir.from.push(...[...learned].filter(id => !dir.from.includes(id) && id !== dir.to)); update({fit: !!dir.to}); });
   function markStep() {
     for (const li of dirSteps.children) li.toggleAttribute('aria-current', !!selection && li.dataset.id === selection.id);
   }
@@ -808,7 +952,7 @@
     if (!dir.open) return;
     Object.assign(dir, {open: false, from: [], to: null, steps: [], edges: [], done: new Set()});
     dirBox.hidden = true;
-    if (selection) { const e = selection.e; renderCard(e, null, false); loadCards(e.c).then(d => { if (selection && selection.e === e) renderCard(e, d[e.id] || {}, false); }); }
+    if (selection) { const e = selection.e; renderCard(e, null, false); cardData(e).then(d => { if (selection && selection.e === e) renderCard(e, d, false); }); }
     writeHash(true);
     request();
   }
@@ -824,6 +968,7 @@
     const write = () => {
       const parts = [`@${Math.round(view.x)},${Math.round(view.y)},${+view.z.toFixed(2)}z`];
       if (selection) parts.push('place=' + selection.id);
+      if (layers.size) parts.push('layers=' + LAYERS.filter(l => layers.has(l)).join(','));
       if (dir.open) parts.push(`dir=${dir.from.join(',')}..${dir.to || ''}`);
       const h = '#' + parts.join('&');
       if (h !== lastHash) { lastHash = h; history.replaceState(null, '', h); }
@@ -836,12 +981,14 @@
       const at = /^@(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)z$/.exec(part);
       if (at) h.view = {x: +at[1], y: +at[2], z: +at[3]};
       else if (part.startsWith('place=')) h.place = decodeURIComponent(part.slice(6));
+      else if (part.startsWith('layers=')) h.layers = part.slice(7).split(',');
       else if (part.startsWith('dir=')) {
         const [from, to] = decodeURIComponent(part.slice(4)).split('..');
         h.dir = {from: (from || '').split(',').filter(Boolean), to: to || null};
       }
     }
     if (h.view) { stopMotion(); Object.assign(view, h.view); settle(); request(); }
+    setLayers(h.layers || [], false);
     if (h.dir) {
       if (!dir.open || h.dir.to !== dir.to || h.dir.from.join() !== dir.from.join())
         openDirections(h.dir.from, h.dir.to, {fit: !h.view && !h.place, instant: initial});
@@ -856,6 +1003,10 @@
   window.quantumMap = {
     view: () => ({...view}),
     selected: () => selection && selection.id,
+    layers: () => [...layers],
+    learned: () => [...learned],
+    badges: () => { const z = view.z, out = {}; if (!layers.size || !layerData) return out;
+      for (const [layer, counts] of Object.entries(rollup(z).counts)) out[layer] = Object.fromEntries(counts); return out; },
     directions: () => ({open: dir.open, from: [...dir.from], to: dir.to, steps: [...dir.steps], effort: dir.effort}),
     route: async (from, to) => { const [, routes] = await Promise.all([loadIndex(), loadRoutes()]); return route(routes, from, to).steps; },
     select: id => select(id, {fly: true}),

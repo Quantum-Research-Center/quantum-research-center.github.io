@@ -48,3 +48,14 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Performance, 52,938 places and about 50,000 roads with the CPU slowed 4×: 1.5 ms median, 4.0 ms p95, 5.8 ms max.
 - Problems: none. / Relocations: none.
 - Next: track D (summaries) on the six continents and 36 subfields, then track R across the rest of each continent, before M4 (layers).
+
+## 2026-12-09 — Milestone M4 (layers); tracks F and L
+- Three layers: On this site, Papers and news, and What I have learned. A Layers disclosure above the zoom buttons turns them on; the URL carries `layers=`. Each layer draws count badges that roll up to the nearest place shown at the current zoom. Cards now list the site pages and the papers and news of a place and everything inside it.
+- Progress: a **Mark as learned** button on each card, saved in `localStorage` only. Directions offer to add learned places to what you know.
+- The builder now writes `layers.json` and puts site pages (`res`) and papers and news (`pap`) in the cards, labelled from the content that builds them (the catalogue). New `suggest-links` command; `report` counts site pages that are on no place.
+- Track L (test data for M4): the first `crosswalk.json`, with 320 pages and 394 links: 12 courses, 98 chapters, 4 tools, the game, 22 news stories and 183 of the 300 papers. Each page is attached only to the places it is about. `suggest-links` proposed 244 title matches; most broad ones (measurement, qubits, entanglement, dynamics) were rejected in favour of the specific place, or no place.
+- Design decisions: the Layers control is a plain disclosure, as the site's disclosure standard asks; M3's pill-shaped buttons and chips now have 6 px corners, under the 8 px limit.
+- 4 more tests (layer counts and card lists, suggestions and page keys, the catalogue, rolling up and learned places in the browser).
+- Performance, 52,938 places, about 50,000 roads and 11,000 layer pages, with the CPU slowed 4× and both layers on: 2.2 ms median, 4.7 ms p95, 6.7 ms max. Badges are bucketed in a grid per zoom step; without that, p95 was 8.8 ms.
+- Problems: none. / Relocations: none.
+- Next: track D on the six continents and 36 subfields; track L for the 117 papers not yet attached, many of which need places that do not exist yet (track E). Then M5 (place pages).

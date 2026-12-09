@@ -72,12 +72,35 @@
   flex-shrink: 0; height: 42px; padding: 0 12px; font: 500 13px var(--sans); color: var(--blue-strong);
   background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer;
 }
-.qmap-dir-open:hover, .qmap-actions button:hover { background: var(--hover); }
+.qmap-dir-open:hover, .qmap-actions button:not([aria-pressed="true"]):hover { background: var(--hover); }
 .qmap-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .qmap-actions button {
   padding: 5px 10px; font: 500 13px/1.3 var(--sans); color: var(--blue-strong); background: var(--card);
-  border: 1px solid var(--line-strong); border-radius: 16px; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer;
 }
+
+/* Layers: a disclosure above the zoom buttons; its menu opens to the left. */
+.qmap-layers {
+  position: relative; padding: 7px 10px; font: 13px/1.5 var(--sans); background: var(--card);
+  border: 1px solid var(--line-strong); border-radius: 6px;
+}
+.qmap-layers fieldset {
+  position: absolute; right: calc(100% + 8px); bottom: 0; width: 230px; margin: 0; padding: 10px 14px 12px; font: 14px/1.5 var(--sans);
+  color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px;
+}
+.qmap-layers legend { float: left; width: 100%; margin-bottom: 6px; padding: 0; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.qmap-layers label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; clear: both; }
+.qmap-layers p { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.qmap-swatch { width: 14px; height: 10px; border-radius: 5px; }
+.qmap-swatch[data-layer="site"] { background: var(--blue-strong); }
+.qmap-swatch[data-layer="papers"] { background: var(--warm); }
+.qmap-swatch[data-layer="progress"] { background: var(--topic-information); }
+.qmap-learned[aria-pressed="true"] { color: var(--on-blue); background: var(--topic-information); border-color: var(--topic-information); }
+.qmap-dir-learned { margin-top: 6px; font-size: 13px; }
+.qmap-dir-learned[hidden] { display: none; }
+.qmap-item .meta { display: block; font-size: 12px; color: var(--muted); }
+.qmap-item .meta .qmap-link { font-size: 12px; }
+.qmap-item { margin: 0 0 6px; }
 
 /* Directions: two place fields, the summary and the numbered steps. */
 .qmap-dir h2:focus { outline: none; }
@@ -90,8 +113,8 @@
 .qmap-field .qmap-results { top: auto; margin-top: 2px; }
 .qmap-card .qmap-known { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 .qmap-card .qmap-known:empty { display: none; }
-.qmap-known li { display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 1px 2px 1px 10px; font-size: 13px; background: var(--blue-soft); border-radius: 14px; }
-.qmap-remove { width: 22px; height: 22px; font: 15px/1 var(--sans); color: var(--muted); background: none; border: 0; border-radius: 11px; cursor: pointer; }
+.qmap-known li { display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 1px 2px 1px 10px; font-size: 13px; background: var(--blue-soft); border-radius: 6px; }
+.qmap-remove { width: 22px; height: 22px; font: 15px/1 var(--sans); color: var(--muted); background: none; border: 0; border-radius: 6px; cursor: pointer; }
 .qmap-remove:hover { background: var(--hover); }
 .qmap-dir-summary { margin: 14px 0 6px; font-weight: 600; color: var(--heading); }
 .qmap-dir-summary:empty { display: none; }
@@ -121,5 +144,6 @@
   .qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
   .qmap-directory { max-height: 40%; }
   .qmap-controls { bottom: auto; top: 60px; right: 8px; }
+  .qmap-layers fieldset { bottom: auto; top: 0; }
   .qmap-level { display: none; }
 }

@@ -5,6 +5,7 @@
     python3 quantum-map/build.py check                   every validation gate
     python3 quantum-map/build.py report                  coverage, frontier and problems
     python3 quantum-map/build.py find TERM               search ids, names and aliases
+    python3 quantum-map/build.py suggest-links           site pages whose titles name a place they are not linked to
     python3 quantum-map/build.py preview OUT.svg [--zoom Z] [--center ID]
     python3 quantum-map/build.py add-continent ID NAME X Y RADIUS --colour TOKEN
     python3 quantum-map/build.py synthetic DIR [--places N]   a throwaway test world for performance work
@@ -448,6 +449,8 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
             if not site_path(root, href):
                 errors.append(f'crosswalk: {href} is not a page')
             errors += [f'crosswalk: {href} names unknown place {x}' for x in ids if x not in m.places]
+            if len(set(ids)) != len(ids) or not ids:
+                errors.append(f'crosswalk: {href} needs a list of distinct place ids')
     return errors
 
 
@@ -614,6 +617,96 @@ def page_texts(root):
         yield rel.as_posix(), html.unescape(re.sub(r'<[^>]+>', ' ', ' | '.join(h for _, h in heads)))
 
 
+# Layers --------------------------------------------------------------------------------------------------------
+
+LAYER_OF = {'course': 'site', 'chapter': 'site', 'tool': 'site', 'game': 'site', 'page': 'site',
+            'paper': 'papers', 'news': 'papers'}
+
+
+def page_key(href):
+    """One spelling per page: no leading slash, query or fragment, and index.html for a directory."""
+    path = href.split('#')[0].split('?')[0].lstrip('/')
+    return path + 'index.html' if path.endswith('/') or not path else path
+
+
+def catalogue(root=ROOT):
+    """Site pages a layer can show, read from the content that builds them (the map builds before some of those
+    pages exist): page key → {label, kind, date}. Only published papers and articles are listed."""
+    items = {}
+    for path in sorted((root / 'content/papers').glob('*.json')):
+        d = json.loads(path.read_text())
+        if d.get('status') == 'approved' and d.get('id') and d.get('title'):
+            items[f'news/papers/{d["id"]}/index.html'] = {'label': d['title'], 'kind': 'paper',
+                                                          'date': d.get('submitted') or d.get('approved_on', '')}
+    for path in sorted((root / 'content/news-articles').glob('*.json')):
+        d = json.loads(path.read_text())
+        if d.get('status') == 'published' and d.get('slug'):
+            items[f'news/articles/{d["slug"]}/index.html'] = {'label': d['title'], 'kind': 'news',
+                                                              'date': d.get('published', '')}
+    for course in json.loads((root / 'content/courses.json').read_text()):
+        items[page_key(course['path'])] = {'label': course['title'] + ' (course)', 'kind': 'course'}
+        chapters = root / Path(course['path']).parent / 'chapters.json'
+        if chapters.is_file():
+            for ch in json.loads(chapters.read_text()):
+                if isinstance(ch, dict) and ch.get('stem') and ch.get('title'):
+                    items[f'{Path(course["path"]).parent.as_posix()}/{ch["stem"]}.html'] = {
+                        'label': f'{ch["title"]} ({course["title"]})', 'kind': 'chapter'}
+    for name, key, kind in (('tools', 'tools', 'tool'), ('games', 'games', 'game')):
+        for d in json.loads((root / f'content/{name}.json').read_text()).get(key, []):
+            items[page_key(d['href'])] = {'label': d['title'], 'kind': kind}
+    return items
+
+
+def crosswalk(data=DATA):
+    path = data / 'crosswalk.json'
+    return {page_key(href): ids for href, ids in (json.loads(path.read_text()) if path.is_file() else {}).items()}
+
+
+def page_title(key, root=ROOT):
+    """A built page's title without the site name, for crosswalk pages the catalogue does not describe."""
+    path = root / key
+    text = path.read_text(errors='ignore') if path.is_file() else ''
+    title = re.search(r'<title>(.*?)</title>', text, re.S)
+    return html.unescape(title.group(1)).split(' | ')[0].strip() if title else key
+
+
+def layer_items(m, pages, walk):
+    """place id → [{href, label, kind, date?}]: its resources plus the crosswalk pages that name it."""
+    out = defaultdict(dict)
+    for pid, place in m.places.items():
+        for res in place.get('resources', []):
+            key = page_key(res['href'])
+            out[pid][key] = {'href': key, 'label': res['label'], 'kind': pages.get(key, {}).get('kind', 'page'),
+                             **({'date': pages[key]['date']} if pages.get(key, {}).get('date') else {})}
+    for key, ids in walk.items():
+        info = pages.get(key) or {'label': page_title(key), 'kind': 'page'}
+        for pid in ids:
+            if pid in m.places:
+                out[pid].setdefault(key, {'href': key, **info})
+    return {pid: sorted(v.values(), key=lambda i: (i.get('date', ''), i['label']), reverse=True)
+            for pid, v in out.items() if v}
+
+
+def suggest_links(m, pages, walk):
+    """Catalogue pages whose title names a place that the crosswalk does not yet attach: (page, place, name)."""
+    names = {}
+    for pid, place in m.places.items():
+        if place['kind'] == 'continent':
+            continue
+        for name in [place['name']] + place.get('aliases', []):
+            if len(name) >= 5 or (name.isupper() and len(name) >= 3):
+                names.setdefault(name if name.isupper() else name.lower(), pid)
+    pattern = re.compile(r'\b(' + '|'.join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r')(?:s|es)?\b',
+                         re.I)
+    found = []
+    for key, info in sorted(pages.items()):
+        for hit in dict.fromkeys(pattern.findall(info['label'])):
+            pid = names.get(hit) or names.get(hit.lower())
+            if pid and pid not in walk.get(key, []):
+                found.append((key, pid, hit))
+    return found
+
+
 def unattached_mentions(m, root):
     names = {}
     for pid, place in m.places.items():
@@ -690,6 +783,13 @@ def report(m, root=ROOT, today=None):
     extra = redundant_prereqs(m)
     out += ['', f'Prerequisites already implied by another one (remove them): {len(extra)}'] + \
            [f'  {pid}: {x} (already needed for {via})' for pid, x, via in extra[:30]]
+
+    pages, walk = catalogue(root), crosswalk()
+    attached = set(walk) | {page_key(r['href']) for p in m.places.values() for r in p.get('resources', [])}
+    loose = Counter(info['kind'] for key, info in pages.items() if key not in attached)
+    out += ['', 'Site pages on no place (papers and news newer than the last track L run land here): ' +
+            (', '.join(f'{k} {n}' for k, n in sorted(loose.items())) or 'none'),
+            f'  {len(suggest_links(m, pages, walk))} title matches waiting for review: quantum-map/build.py suggest-links']
 
     mentions = unattached_mentions(m, root)
     ranked = sorted(mentions.items(), key=lambda kv: (-len(kv[1]), kv[0]))
@@ -885,9 +985,14 @@ def site_href(href):
     return href if re.match(r'^[a-z]+:', href) else '../' + href.lstrip('/')
 
 
-def build_index(m, out):
-    """Write search.json (every place, compact), cards/<continent>.json (what a place card shows) and routes.json
-    (the prerequisite graph that directions search); return a hash."""
+def build_index(m, out, pages=None, walk=None):
+    """Write search.json (every place, compact), cards/<continent>.json (what a place card shows), routes.json
+    (the prerequisite graph that directions search) and layers.json (per place, how many site pages and how many
+    papers and news stories are about it); return a hash."""
+    pages = catalogue() if pages is None else pages
+    walk = crosswalk() if walk is None else walk
+    items = layer_items(m, pages, walk)
+    layers = {'site': {}, 'papers': {}}
     import shutil
     target = out / 'cards'
     if target.exists():
@@ -907,15 +1012,21 @@ def build_index(m, out):
                        p['minzoom'], *p['pos'], p.get('parent'), p.get('former_ids', [])])
         card = {'s': p.get('summary', ''), 'st': p['status'], 'pre': p.get('prereqs', []), 'lead': by_name(leads[pid]),
                 'rel': p.get('related', []), 'also': p.get('also_in', []), 'kids': by_name(m.children[pid]),
-                'res': [{'href': site_href(r['href']), 'label': r['label']} for r in p.get('resources', [])],
+                'res': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind']}
+                        for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'site'],
+                'pap': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind'], 'd': i.get('date', '')}
+                        for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'papers'],
                 'src': p.get('sources', [])}
+        for layer, key in (('site', 'res'), ('papers', 'pap')):
+            if card[key]:
+                layers[layer][pid] = len(card[key])
         if p['kind'] in ('continent', 'subfield') or m.children[pid]:
             card['t'] = [[round(x), round(y)] for x, y in m.territory(pid)]
         cards[m.continent(pid)][pid] = {k: v for k, v in card.items() if v}
     routes = {'pre': {pid: p['prereqs'] for pid, p in sorted(m.places.items()) if p.get('prereqs')},
               'effort': {pid: p['effort'] for pid, p in sorted(m.places.items()) if p.get('effort', 1) != 1}}
     digest = hashlib.sha256()
-    for name, data in [('search.json', search), ('routes.json', routes)] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
+    for name, data in [('search.json', search), ('routes.json', routes), ('layers.json', layers)] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
         text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
         (out / name).write_text(text)
         digest.update(name.encode() + text.encode())
@@ -1013,7 +1124,15 @@ def build_synthetic(out, count):
         (out / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / rel, out / rel)
     index, top, version = build_tiles(m, out / 'quantum-map')
-    version = hashlib.sha256((version + build_index(m, out / 'quantum-map')).encode()).hexdigest()[:10]
+    # Layer data as dense as a busy year: 8,000 papers and 3,000 site pages, each on one or two places.
+    rng, ids = random.Random(2), sorted(pid for pid, p in m.places.items() if p['kind'] != 'continent')
+    pages, walk = {}, {}
+    for i in range(11000):
+        key = f'news/papers/{i}/index.html' if i < 8000 else f'education/synthetic/{i}.html'
+        pages[key] = {'label': f'Synthetic page {i}', 'kind': 'paper' if i < 8000 else 'chapter',
+                      **({'date': f'2026-{1 + i % 12:02}-{1 + i % 28:02}'} if i < 8000 else {})}
+        walk[key] = rng.sample(ids, rng.choice((1, 1, 2)))
+    version = hashlib.sha256((version + build_index(m, out / 'quantum-map', pages, walk)).encode()).hexdigest()[:10]
     build_page(m, out / 'quantum-map', index, top, version, nav=False)
     return m, index
 
@@ -1029,6 +1148,7 @@ def main(argv=None):
     sub.add_parser('report')
     p = sub.add_parser('find')
     p.add_argument('term')
+    sub.add_parser('suggest-links')
     p = sub.add_parser('preview')
     p.add_argument('out', type=Path)
     p.add_argument('--zoom', type=int)
@@ -1068,6 +1188,11 @@ def main(argv=None):
         return 1 if errors else 0
     if args.command == 'report':
         print(report(m))
+        return 0
+    if args.command == 'suggest-links':
+        pages = catalogue()
+        for key, pid, hit in suggest_links(m, pages, crosswalk()):
+            print(f'{key}  →  {pid}   ("{hit}" in: {pages[key]["label"][:80]})')
         return 0
     if args.command == 'find':
         print('\n'.join(find(m, args.term)) or 'No match.')

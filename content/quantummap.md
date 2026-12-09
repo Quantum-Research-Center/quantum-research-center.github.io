@@ -31,7 +31,7 @@ These are what make it feel like a map rather than a diagram. Every change must 
 content/quantum-map/           data (committed; private, not published)
   world.json                   the continents: places of kind continent, plus colour token and coastline
   places/<continent>.json      every other place in that continent; one file per continent keeps diffs small
-  crosswalk.json               {"<site page path>": ["place-id", …]}: existing content → places
+  crosswalk.json               {"<site page path>": ["place-id", …]}: existing content → places (§A6 Layers)
   LOG.md                       one entry per session (§B9)
 quantum-map/
   build.py                     builder: place, check, report, build (picked up by scripts/build_all.py)
@@ -42,6 +42,7 @@ quantum-map/
   search.json                  generated: search index
   cards/<continent>.json       generated: what each place card shows, loaded when a place in that continent is selected
   routes.json                  generated: prerequisite graph for directions
+  layers.json                  generated: per place, how many site pages and papers or stories are about it
   places/<id>.html             generated: one page per place that has a page body
 content/quantum-map/pages/<id>.md   hand-written body of a place page
 ```
@@ -156,6 +157,7 @@ python3 quantum-map/build.py place     # give every place without pos a position
 python3 quantum-map/build.py check     # validation gates; non-zero exit on any failure
 python3 quantum-map/build.py report    # coverage, frontier, stubs, crowding, broken links (prints a summary)
 python3 quantum-map/build.py find TERM # search ids, names, aliases (use before adding anything)
+python3 quantum-map/build.py suggest-links   # site pages whose titles name a place they are not linked to (track L)
 python3 quantum-map/build.py preview OUT.svg [--zoom Z] [--center ID]   # SVG snapshot for checking by eye
 python3 quantum-map/build.py add-continent ID NAME X Y RADIUS --colour TOKEN
 python3 quantum-map/build.py           # place-free build: tiles, search, routes, pages, index.html
@@ -223,7 +225,8 @@ Each session starts from this report (§B2).
 
   Tiles are generated for `z = 0…max data zoom` (the deepest `minzoom`); deeper views reuse the deepest tiles. The tile list and a content hash (used to bust caches) go into the page. Coastlines are small, so the page carries them whole rather than in tiles.
 - `search.json`, one row per place: `[id, name, aliases, kind index, continent index, minzoom, x, y, parent, former_ids]`. The client builds breadcrumbs from the parent ids. It is loaded when the search box gets focus, or when a place is first selected. At 50,000 places it is about 6 MB, so split it by continent once the real one passes 2 MB.
-- `cards/<continent>.json`, keyed by id, holding what the card shows: summary, status, prerequisites, **leads to** (the reverse of prerequisites, computed by the builder), related, also in, children, resources (hrefs rewritten relative to the page), sources, and, for continents, subfields and anything with children, the territory polygon that outlines the selection. Empty fields are left out.
+- `cards/<continent>.json`, keyed by id, holding what the card shows: summary, status, prerequisites, **leads to** (the reverse of prerequisites, computed by the builder), related, also in, children, site pages (`res`: the place's `resources` and the crosswalk's course, chapter, tool and game pages, each `{href, label, k: kind}`), papers and news (`pap`: crosswalk papers and stories, `{href, label, k, d: date}`, newest first), sources, and, for continents, subfields and anything with children, the territory polygon that outlines the selection. Empty fields are left out.
+- `layers.json`: `{"site": {id: count}, "papers": {id: count}}`, the counts behind the layer badges. It is loaded when a layer is first turned on.
 - `routes.json`: the prerequisite graph that directions search, `{"pre": {id: [prerequisite ids]}, "effort": {id: effort}}`, listing only places that have prerequisites, and efforts other than 1. It is loaded when directions open.
 - `places/<id>.html`: one page per place with `page: true`, built with the site's shared page template and containing the body from `pages/<id>.md`. Because adding pages changes the site's public pages, run `scripts/build_all.py` and `scripts/check_site.py` after any build that adds one.
 - `index.html`: the shell, plus a JavaScript-free list of every continent and subfield ("Browse fields and subfields"), for accessibility and search engines. Its links are `#place=<id>`, so with JavaScript they select and fly.
@@ -284,20 +287,24 @@ Selecting works by clicking a marker or label on the map (clicking open ground c
 
 ### Layers
 
-Toggle overlays; each one only adds markers to existing places:
+Layers are overlays that only add markers to existing places. The **Layers** disclosure above the zoom buttons turns them on and off:
 
-- On this site: courses, tools, games
-- Recent papers and news
-- Open problems
-- Companies
-- Conferences
-- My progress (places marked learned, saved in `localStorage`)
+- **On this site** (`site`): courses, chapters, tools and games
+- **Papers and news** (`papers`): the site's paper summaries and news stories
+- **What I have learned** (`progress`): places the reader marked learned with the card's **Mark as learned** button. The list is kept in `localStorage` (`quantum-map-learned`), so it stays in that browser and is never sent anywhere. Directions offer to add these places to what you know.
+- Later, when their data is attached to places: open problems, companies, conferences
 
-Layer data comes from existing content via `crosswalk.json` and fields the content already has. For example, a paper's `topic` field maps to a place id.
+Each layer draws a count badge, in its own colour (`--blue-strong`, `--warm`, `--topic-information`), above the place, or below it when a name already stands there. Something attached to a place that is not yet shown at the current zoom is counted at its nearest shown ancestor. Zoomed out, the badges sit on subfields and show where the activity is; zoomed in, they sit on the topics themselves. Rolling up never loses or double-counts anything. Clicking a badge selects its place. A card lists the site pages and the papers and news of the place and of everything inside it, each marked with the place it belongs to (the first five, then the rest behind a disclosure).
+
+**Where layer data comes from.** Site pages, papers and news are attached to places in `crosswalk.json` (and site pages also through `resources`). The builder labels them from the content that builds them (`catalogue` in build.py): approved papers in `content/papers/`, published stories in `content/news-articles/`, courses and their `chapters.json`, `content/tools.json` and `content/games.json`. A crosswalk page that the catalogue does not describe takes its label from the built page's `<title>`. The papers' own `topic` field (`computing`, `information`, `foundations`) is too broad to place a paper, so every paper is attached by hand.
+
+**Attaching a page (track L).** Attach a page to the place it is *about*: the most specific place that a reader looking for that page would search for. A paper on entanglement distillation goes on Entanglement distillation, not on the Entanglement subfield. Use two or three places only when the page is genuinely about each, never as a list of everything it mentions. A page about no place on the map stays unattached, and that is a signal for track E, not a reason to stretch. `suggest-links` lists title matches as a starting point; most of its broad matches ("measurement", "qubits", "entanglement") are wrong.
 
 ### URL
 
 `/quantum-map/#@31744,18820,8z&place=surface-code&layers=site,papers&dir=born-rule,tensor-product..surface-code`
+
+`layers=` lists the layers that are on, in the order `site, papers, progress`.
 
 `dir=` holds what you know (comma-separated) and the destination, either of which may be empty (`dir=..surface-code` is from scratch). It is present while the directions panel is open.
 
@@ -313,7 +320,7 @@ Each milestone is finished before the daily expansion begins at scale. During mi
 | M1 ✓ 2026-12-08 | Map engine | Tiles generated. The canvas renders sea, continents, territories, markers and labels with collision. Pan and zoom work by mouse, touch and keyboard. Holds 60 fps with a 50,000-place synthetic test world (generated only in tests, never committed as content). |
 | M2 ✓ 2026-12-08 | Card, search, URL | The place card, search with fly-to, URL state and the JavaScript-free directory. The page is reachable, and `check_site.py` passes. *Decided 2026-12-08: linked from the homepage (its "Quantum map" links) rather than the site navigation, while places are still undescribed; the old `/map/` is `noindex` from then on.* |
 | M3 ✓ 2026-12-09 | Roads and directions | Roads drawn by level, `routes.json`, the directions interface and the route highlight. *Roads between continents are drawn only for the selection or a route (§A6). The first 53 prerequisites run from Hilbert space through measurement and circuits to the surface code, Shor's algorithm and QKD.* |
-| M4 | Layers | Site-content layer from `resources` and `crosswalk.json`; papers and news layer; progress layer. |
+| M4 ✓ 2026-12-09 | Layers | Site-content layer from `resources` and `crosswalk.json`; papers and news layer; progress layer. *Counts roll up to the nearest shown place. The first crosswalk attaches 320 pages (12 courses, 98 chapters, 4 tools, the game, 22 stories, 183 papers) with 394 links.* |
 | M5 | Place pages | `pages/<id>.md` → `places/<id>.html` with the site template and MathJax. **Read more** wired up. |
 | M6 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. Decide whether the site navigation gets a "Map" item (the homepage already links to the new map). |
 
@@ -407,7 +414,7 @@ Pick one track per session. Rotate the tracks so that none falls more than a wee
 |---|---|---|
 | **D — Describe** | Turn the oldest stubs into `described`: summary and sources. | 20–30 places |
 | **R — Roads** | Audit `prereqs` and `related` in one region; add missing roads; remove ones that are merely related; fix cycles. Try routing to a few places in the region and check that the route makes sense. | 1 region |
-| **L — Link** | Use the report's list of unattached site pages; add `resources`; extend `crosswalk.json` for papers, news, courses, tools, games and companies added since the last run. | all new content |
+| **L — Link** | Start from the report's count of site pages on no place and from `suggest-links`; extend `crosswalk.json` for papers, news, courses, chapters, tools and games added since the last run, following "Attaching a page" (§A6 Layers). | all new content |
 | **P — Page** | Write one place page (§B7) for a well-connected place that has site resources and is often on routes. | 1 page |
 | **C — Crowding** | Resolve the report's crowded labels and full territories: raise `minzoom`, shorten names (keeping the full name as an alias), or split an overloaded parent by adding an intermediate level. | the whole list |
 | **F — Foundation and features** | Milestone work (§A7), engine performance, interface polish or new layers. One focused change per session, with tests. | 1 change |
@@ -515,4 +522,4 @@ python3 quantum-map/build.py synthetic /tmp/qmap-bench --places 50000
 node tests/js/quantum_map_browser.js --root /tmp/qmap-bench --throttle 4 --bench 9088,11648,2.4:9088,11648,9.5
 ```
 
-The benchmark zooms from the whole world to street level and back over the densest area of a throwaway 50,000-place world, and prints draw times. The baseline at M1 (2026-12-08), with the CPU slowed 4×, was 1.4 ms median, 4.2 ms at the 95th percentile and 6.2 ms at worst. At M3 (2026-12-09), with about 50,000 roads in the synthetic world (each place needs the sibling before it; every fifth topic or concept has a related road), it was 1.5 ms, 4.0 ms and 5.8 ms. Investigate anything over 8 ms at the 95th percentile.
+The benchmark zooms from the whole world to street level and back over the densest area of a throwaway 50,000-place world, and prints draw times. The baseline at M1 (2026-12-08), with the CPU slowed 4×, was 1.4 ms median, 4.2 ms at the 95th percentile and 6.2 ms at worst. At M3 (2026-12-09), with about 50,000 roads in the synthetic world (each place needs the sibling before it; every fifth topic or concept has a related road), it was 1.5 ms, 4.0 ms and 5.8 ms. At M4 (2026-12-09), with the site and papers layers on over 11,000 synthetic pages (`--hash '#layers=site,papers'`), it was 2.2 ms, 4.7 ms and 6.7 ms. Investigate anything over 8 ms at the 95th percentile.

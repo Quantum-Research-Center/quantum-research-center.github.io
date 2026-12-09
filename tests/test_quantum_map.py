@@ -224,6 +224,42 @@ class IndexTests(unittest.TestCase):
         self.assertNotIn('t', cards['alpha-0'])
         self.assertEqual(len(cards['alpha']['kids']), 8)
 
+    def test_layers_count_site_pages_and_papers_from_resources_and_the_crosswalk(self):
+        m = placed()
+        m.places['alpha-1']['resources'] = [{'href': '/education/x/01.html', 'label': 'Chapter one'}]
+        pages = {'education/x/01.html': {'label': 'Chapter one (X)', 'kind': 'chapter'},
+                 'news/papers/1/index.html': {'label': 'Old paper', 'kind': 'paper', 'date': '2026-01-05'},
+                 'news/papers/2/index.html': {'label': 'New paper', 'kind': 'paper', 'date': '2026-11-05'},
+                 'news/articles/a/index.html': {'label': 'A story', 'kind': 'news', 'date': '2026-06-01'}}
+        walk = {'news/papers/1/index.html': ['alpha-1'], 'news/papers/2/index.html': ['alpha-1', 'beta'],
+                'news/articles/a/index.html': ['alpha-1'], 'education/x/01.html': ['alpha-1']}  # same page twice
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            qmap.build_index(m, out, pages, walk)
+            layers = json.loads((out / 'layers.json').read_text())
+            cards = json.loads((out / 'cards/land.json').read_text())
+        self.assertEqual(layers, {'site': {'alpha-1': 1}, 'papers': {'alpha-1': 3, 'beta': 1}})
+        self.assertEqual([i['label'] for i in cards['alpha-1']['pap']], ['New paper', 'A story', 'Old paper'])  # newest first
+        self.assertEqual(cards['alpha-1']['pap'][1], {'href': '../news/articles/a/index.html', 'label': 'A story',
+                                                      'k': 'news', 'd': '2026-06-01'})
+        self.assertEqual(cards['alpha-1']['res'], [{'href': '../education/x/01.html', 'label': 'Chapter one', 'k': 'chapter'}])
+
+    def test_crosswalk_suggestions_and_checks(self):
+        m = placed()
+        m.places['alpha-0']['aliases'] = ['ABC']
+        pages = {'p/1.html': {'label': 'New results on alpha 3 and ABC', 'kind': 'paper'},
+                 'p/2.html': {'label': 'Nothing here', 'kind': 'paper'}}
+        self.assertEqual(qmap.suggest_links(m, pages, {'p/1.html': ['alpha-3']}), [('p/1.html', 'alpha-0', 'ABC')])
+        self.assertEqual(qmap.page_key('/news/papers/1/'), 'news/papers/1/index.html')
+        self.assertEqual(qmap.page_key('education/x/01.html#s2'), 'education/x/01.html')
+
+    def test_catalogue_lists_published_papers_stories_chapters_tools_and_games(self):
+        pages = qmap.catalogue()
+        kinds = {info['kind'] for info in pages.values()}
+        self.assertEqual(kinds, {'paper', 'news', 'course', 'chapter', 'tool', 'game'})
+        self.assertIn('education/error-correction/07-surface-codes.html', pages)
+        self.assertTrue(all(info.get('date') for info in pages.values() if info['kind'] in ('paper', 'news')))
+
     def test_directory_lists_every_continent_and_subfield(self):
         m = placed()
         text = qmap.directory(m)
@@ -376,6 +412,47 @@ class PageTests(unittest.TestCase):
         self.assertFalse(clicked['closed'])
         self.assertNotIn('dir=', clicked['hash'])
         self.assertTrue(clicked['card'])  # closing directions brings the selected place's card back
+
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_layers_roll_counts_up_and_learned_places_persist(self):
+        wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
+        (world,) = self.browser('--hash', '#layers=site,papers', '--eval', wait + '''
+          const zoomed = quantumMap.badges(); quantumMap.setView(50500, 21500, 9); await quantumMap.idle();
+          return {zoomed, deep: quantumMap.badges(), hash: location.hash, boxes: [...document.querySelectorAll('.qmap-layers input')].map(b => b.checked),
+                  data: await (await fetch('layers.json')).json()};''')
+        for layer in ('site', 'papers'):
+            with self.subTest(layer=layer):  # rolling up moves counts to ancestors but never loses or adds any
+                self.assertEqual(sum(world['zoomed'][layer].values()), sum(world['data'][layer].values()))
+                self.assertEqual(sum(world['deep'][layer].values()), sum(world['data'][layer].values()))
+        m = qmap.load()
+        self.assertTrue(all(m.places[pid]['kind'] in ('continent', 'subfield') for pid in world['zoomed']['papers']))
+        self.assertEqual(world['deep']['papers'], world['data']['papers'])  # at zoom 9 every place shows
+        self.assertIn('layers=site,papers', world['hash'])
+        self.assertEqual(world['boxes'], [True, True, False])
+        (card,) = self.browser('--hash', '#place=quantum-error-correction', '--eval', wait + '''
+          const heads = [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent);
+          const inside = [...document.querySelectorAll('#qmap-card .qmap-item .meta .qmap-link')].map(b => b.textContent);
+          return {heads, inside};''')
+        self.assertIn('Papers and news', card['heads'])
+        self.assertIn('On this site', card['heads'])
+        self.assertIn('Surface code', card['inside'])  # papers about places inside it, marked with where
+        (learn,) = self.browser('--hash', '#place=qubits&layers=progress', '--eval', wait + '''
+          document.querySelector('.qmap-learned').click();
+          const pressed = document.querySelector('.qmap-learned').getAttribute('aria-pressed');
+          const stored = JSON.parse(localStorage.getItem('quantum-map-learned'));
+          const badges = quantumMap.badges();
+          [...document.querySelectorAll('.qmap-actions button')].find(b => b.textContent === 'Directions from here').click();
+          await new Promise(r => setTimeout(r, 300));
+          quantumMap.select('surface-code'); await new Promise(r => setTimeout(r, 300));
+          const offer = document.getElementById('qmap-dir-learned');
+          return {pressed, stored, badges, offerHidden: offer.hidden, from: quantumMap.directions().from};''')
+        self.assertEqual(learn['pressed'], 'true')
+        self.assertEqual(learn['stored'], ['qubits'])
+        self.assertEqual(sum(learn['badges']['progress'].values()), 1)
+        self.assertEqual(learn['from'], ['qubits'])
+        self.assertTrue(learn['offerHidden'])  # everything learned is already in the list
 
 
 class CommittedDataTests(unittest.TestCase):
