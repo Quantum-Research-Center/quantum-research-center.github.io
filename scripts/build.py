@@ -445,7 +445,7 @@ def main():
         else:target.parent.mkdir(parents=True,exist_ok=True);target.write_text(source)
     if not args.check:record_generated(output)
     for target in orphaned_news_pages(output):
-        if args.check:raise ValueError('Withdrawn paper page still present: '+str(target.relative_to(ROOT)))
+        if args.check:raise ValueError('Withdrawn page still present: '+str(target.relative_to(ROOT)))
         remove_page(target)
     print(f"{sum(name.endswith('.html') for name in output)} HTML pages validated; all local links and page reachability pass.")
 
@@ -455,6 +455,7 @@ def orphaned_news_pages(output):
                   if re.fullmatch(r'(?:[0-9]{4}\.[0-9]{4,5}|quant-ph-[0-9]{7})', p.parent.name)]
     candidates.extend((ROOT/'news/articles').glob('*/index.html'))
     candidates.extend((ROOT/'news/papers/archive').glob('*/index.html'))
+    candidates.extend((ROOT/'website-map/sections').glob('*.html'))  # one per site section; a retired section leaves one behind
     return [p for p in candidates if str(p.relative_to(ROOT)) not in output
             and GENERATED_NOTE in p.read_text()]
 

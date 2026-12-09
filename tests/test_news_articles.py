@@ -198,14 +198,15 @@ class NewsPublishingTests(unittest.TestCase):
                                     ('news/2610.12345/index.html', True),
                                     ('news/papers/2610.54321/index.html', True),
                                     ('news/articles/manual/index.html', False),
-                                    ('news/papers/index.html', True)]:
+                                    ('news/papers/index.html', True),
+                                    ('website-map/sections/retired.html', True)]:
                 target = root / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(build.GENERATED_NOTE if generated else 'Hand-authored page')
             with patch.object(build, 'ROOT', root):
                 stale = {p.relative_to(root).as_posix() for p in build.orphaned_news_pages({})}
             self.assertEqual(stale, {'news/articles/withdrawn/index.html', 'news/2610.12345/index.html',
-                                    'news/papers/2610.54321/index.html'})
+                                    'news/papers/2610.54321/index.html', 'website-map/sections/retired.html'})
 
     def test_paper_store_round_trips_and_drops_removed_papers(self):
         with tempfile.TemporaryDirectory() as directory:

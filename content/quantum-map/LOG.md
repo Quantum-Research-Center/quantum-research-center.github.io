@@ -79,3 +79,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - With M6, the foundation milestones M0–M6 are complete. From here, sessions follow the daily procedure (§B1–B11).
 - Problems: none. / Relocations: none.
 - Next: track D on the six continents and 36 subfields (which also unlocks the navigation item), then tracks R, L and P from the report.
+
+## 2026-12-09 — Track D: the six continents and 36 subfields
+- Described all 42: every continent and subfield now has a summary (what it is, then why it matters, in terms of the places inside it) and one to three sources, chosen from standard textbooks (Sakurai and Napolitano, Griffiths and Schroeter, Nielsen and Chuang, Wilde, Peskin and Schroeder, Altland and Simons) and reviews (Reviews of Modern Physics and Nature reviews for the newer fields). The continents' import-era one-liners were replaced.
+- With track D done on the top two levels, "Map" joins the site navigation between Research and Tools, as decided at M6. The phone header's gap formula is now sized for seven links (with an 11 px font below 350 px), and reader pages beside the sidebar use tighter gaps between 801 and 1000 px; measured with no overflow from 320 px up on every header type.
+- Site fixes found on the way: the website map still labelled the retired `map` section, and its stale section page `website-map/sections/map.html` survived every build. The build now removes generated section pages for sections that no longer exist (with a test), and the website map labels `quantum-map`.
+- Report after: 374 places (42 described, 1 paged, 331 stubs); frontier = every continent's subfields (none judged complete).
+- Problems: none. / Relocations: none.
+- Next: track R across each continent (the subfields have no roads yet); track D on the topics most often on routes (Hilbert space, inner product, linear operators), then track P down the report's list.

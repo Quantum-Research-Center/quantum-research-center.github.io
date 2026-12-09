@@ -6,9 +6,12 @@
     "parent": "quantum-mechanics",
     "minzoom": 2,
     "pos": [7604, 18078],
+    "summary": "The linear algebra in which quantum mechanics is written: Hilbert spaces, inner products, linear operators with their eigenvalues and the spectral theorem, and tensor products for composite systems. Dirac notation is the shorthand used throughout.",
+    "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 3rd edition (Cambridge University Press, 2020), chapter 1", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), §2.1"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "hilbert-space",
@@ -160,9 +163,12 @@
     "parent": "quantum-mechanics",
     "minzoom": 2,
     "pos": [11417, 11686],
+    "summary": "How quantum mechanics describes a system at one moment: a pure state is a vector whose probability amplitudes give outcome probabilities through the Born rule, and a mixed state is a density operator, used when the preparation is uncertain. Superposition and coherence, which have no classical counterpart, are properties of states.",
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), §2.2 and §2.4", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 3rd edition (Cambridge University Press, 2020), chapter 1"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "wavefunction",
@@ -289,9 +295,12 @@
     "parent": "quantum-mechanics",
     "minzoom": 2,
     "pos": [10577, 23464],
+    "summary": "How quantum states change in time: the Schrödinger equation generates unitary time evolution from the Hamiltonian, described equivalently in the Schrödinger, Heisenberg or interaction picture. Slowly changing Hamiltonians lead to the adiabatic theorem and the Berry phase.",
+    "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 3rd edition (Cambridge University Press, 2020), chapter 2", "D. J. Griffiths and D. F. Schroeter, Introduction to Quantum Mechanics, 3rd edition (Cambridge University Press, 2018)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "schrodinger-equation",
@@ -426,9 +435,12 @@
     "parent": "quantum-mechanics",
     "minzoom": 2,
     "pos": [6698, 23158],
+    "summary": "How information is extracted from a quantum system and what that does to it: observables, projective measurements and their generalization to POVMs, the backaction a measurement causes, and the uncertainty relations that limit what can be known jointly.",
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), §2.2.3–2.2.6", "H. M. Wiseman and G. J. Milburn, Quantum Measurement and Control (Cambridge University Press, 2010)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "observables",
@@ -539,9 +551,12 @@
     "parent": "quantum-mechanics",
     "minzoom": 2,
     "pos": [9570, 14148],
+    "summary": "The exactly solvable models that every course works through, such as the particle in a box, the harmonic oscillator and the hydrogen atom, together with angular momentum, spin and the rules for identical particles. They supply the intuition and the building blocks for atoms, molecules, solids and qubits.",
+    "sources": ["D. J. Griffiths and D. F. Schroeter, Introduction to Quantum Mechanics, 3rd edition (Cambridge University Press, 2018), chapters 2, 4 and 5", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 3rd edition (Cambridge University Press, 2020), chapters 3 and 7"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "particle-in-a-box",
@@ -682,9 +697,12 @@
     "parent": "quantum-mechanics",
     "minzoom": 2,
     "pos": [16730, 18338],
+    "summary": "Techniques for systems whose Schrödinger equation cannot be solved exactly: perturbation theory for small corrections, the variational principle for ground-state energies, the WKB approximation for slowly varying potentials, and scattering theory for collisions. Fermi's golden rule, the transition rate under a weak perturbation, comes from this toolbox.",
+    "sources": ["D. J. Griffiths and D. F. Schroeter, Introduction to Quantum Mechanics, 3rd edition (Cambridge University Press, 2018), chapters 7–11", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 3rd edition (Cambridge University Press, 2020), chapters 5 and 6"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "perturbation-theory",
@@ -760,9 +778,12 @@
     "parent": "quantum-mechanics",
     "minzoom": 2,
     "pos": [14386, 13868],
+    "summary": "The study of what quantum theory says about reality: the measurement problem, the nonlocality revealed by Bell inequalities, contextuality, and the interpretations that answer these questions differently. Decoherence explains why classical behaviour emerges, without settling which interpretation is right.",
+    "sources": ["N. Brunner, D. Cavalcanti, S. Pironio, V. Scarani and S. Wehner, Bell nonlocality, Reviews of Modern Physics 86, 419 (2014)", "M. Schlosshauer, Decoherence, the measurement problem, and interpretations of quantum mechanics, Reviews of Modern Physics 76, 1267 (2005)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "measurement-problem",
@@ -909,9 +930,12 @@
     "parent": "quantum-mechanics",
     "minzoom": 2,
     "pos": [14918, 21598],
+    "summary": "Quantum systems that cannot be isolated from their environment, whose state evolves under a master equation such as the Lindblad equation instead of the Schrödinger equation. The theory describes dissipation, dephasing and relaxation, the processes that limit how long qubits keep their information.",
+    "sources": ["H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems (Oxford University Press, 2002)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), chapter 8"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "systemenvironment-coupling",

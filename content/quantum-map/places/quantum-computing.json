@@ -6,9 +6,12 @@
     "parent": "quantum-computing",
     "minzoom": 2,
     "pos": [46026, 19440],
+    "summary": "The ways a quantum computer can be organized: the circuit model of qubits and gates, measurement-based computation on an entangled resource state, adiabatic and analog computation that evolve a Hamiltonian, and topological computation with anyons. The circuit, measurement-based, adiabatic and topological models can simulate one another with polynomial overhead.",
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), chapter 4", "R. Raussendorf and H. J. Briegel, A one-way quantum computer, Physical Review Letters 86, 5188 (2001)", "D. Aharonov, W. van Dam, J. Kempe, Z. Landau, S. Lloyd and O. Regev, Adiabatic quantum computation is equivalent to standard quantum computation, SIAM Journal on Computing 37, 166 (2007)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "qubits",
@@ -118,9 +121,12 @@
     "parent": "quantum-computing",
     "minzoom": 2,
     "pos": [56628, 26246],
+    "summary": "The elementary unitary operations on one or two qubits, such as the Pauli, Hadamard, phase, T and controlled-NOT gates, from which quantum circuits are built. A small set of them, such as the Hadamard, phase, controlled-NOT and T gates, approximates any unitary to arbitrary accuracy.",
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), chapter 4", "A. Barenco et al., Elementary gates for quantum computation, Physical Review A 52, 3457 (1995)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "pauli-gates",
@@ -245,9 +251,12 @@
     "parent": "quantum-computing",
     "minzoom": 2,
     "pos": [56589, 22384],
+    "summary": "Procedures for quantum computers that solve problems faster than the best known classical methods, built from a few primitives: the quantum Fourier transform and phase estimation behind Shor's factoring algorithm, amplitude amplification behind Grover's search, quantum walks, and Hamiltonian simulation.",
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), chapters 5 and 6", "A. Montanaro, Quantum algorithms: an overview, npj Quantum Information 2, 15023 (2016)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-fourier-transform",
@@ -414,9 +423,12 @@
     "parent": "quantum-computing",
     "minzoom": 2,
     "pos": [52944, 17206],
+    "summary": "Algorithms that split the work between a quantum processor, which prepares parameterized states and measures them, and a classical optimizer, which tunes the parameters; the variational quantum eigensolver and the quantum approximate optimization algorithm are examples. They are designed for noisy devices without error correction, and face trainability limits such as barren plateaus.",
+    "sources": ["M. Cerezo et al., Variational quantum algorithms, Nature Reviews Physics 3, 625 (2021)", "K. Bharti et al., Noisy intermediate-scale quantum algorithms, Reviews of Modern Physics 94, 015004 (2022)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "variational-quantum-eigensolver",
@@ -515,9 +527,12 @@
     "parent": "quantum-computing",
     "minzoom": 2,
     "pos": [52735, 25916],
+    "summary": "Methods for computing reliably with components that are themselves faulty, by running every step on encoded logical qubits so that errors do not spread faster than they are corrected. The threshold theorem shows that below a fixed physical error rate, arbitrarily long computations are possible with an overhead that grows only polylogarithmically with their size.",
+    "sources": ["D. Gottesman, An introduction to quantum error correction and fault-tolerant quantum computation, arXiv:0904.2557 (2009)", "D. Aharonov and M. Ben-Or, Fault-tolerant quantum computation with constant error, Proceedings of the 29th ACM Symposium on Theory of Computing, 176 (1997)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "threshold-theorem",
@@ -593,9 +608,12 @@
     "parent": "quantum-computing",
     "minzoom": 2,
     "pos": [47225, 25059],
+    "summary": "The software between an algorithm and a device: languages for writing quantum programs, and compilers that decompose gates into the hardware's native set, route qubits to respect its connectivity and optimize the circuit. Resource estimation, part of the same toolchain, predicts how many qubits and how much time a program needs.",
+    "sources": ["F. T. Chong, D. Franklin and M. Martonosi, Programming languages and compiler design for realistic quantum hardware, Nature 549, 180 (2017)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-programming-languages",
@@ -704,10 +722,13 @@
     "parent": "quantum-computing",
     "minzoom": 2,
     "pos": [41831, 21941],
+    "summary": "Encoding logical qubits redundantly in many physical qubits so that errors can be detected by syndrome measurement and corrected without disturbing the encoded information. Stabilizer codes such as the surface code are the main family; bosonic codes instead encode in the states of an oscillator.",
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), chapter 10", "B. M. Terhal, Quantum error correction for quantum memories, Reviews of Modern Physics 87, 307 (2015)"],
     "children_complete": false,
-    "status": "stub",
+    "status": "described",
     "former_ids": ["error-correction", "quantum-error-correcting-codes"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "stabilizer-codes",
@@ -870,9 +891,12 @@
     "parent": "quantum-computing",
     "minzoom": 2,
     "pos": [56481, 18639],
+    "summary": "Techniques that reduce the bias that noise causes in measured expectation values, without encoding, by running extra circuits and post-processing the results; zero-noise extrapolation and probabilistic error cancellation are the main examples. The price is more samples, a number that grows exponentially with circuit size.",
+    "sources": ["Z. Cai et al., Quantum error mitigation, Reviews of Modern Physics 95, 045005 (2023)", "K. Temme, S. Bravyi and J. M. Gambetta, Error mitigation for short-depth quantum circuits, Physical Review Letters 119, 180509 (2017)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "zero-noise-extrapolation",
@@ -903,10 +927,13 @@
     "parent": "quantum-computing",
     "minzoom": 2,
     "pos": [48395, 14789],
+    "summary": "The classification of computational problems by the resources a quantum computer needs to solve them, through classes such as BQP and QMA and models such as query complexity. It is where claims of quantum advantage are made precise, together with the limits of simulating quantum circuits classically.",
+    "sources": ["J. Watrous, Quantum computational complexity, arXiv:0804.3401 (2008)", "E. Bernstein and U. Vazirani, Quantum complexity theory, SIAM Journal on Computing 26, 1411 (1997)"],
     "children_complete": false,
-    "status": "stub",
+    "status": "described",
     "former_ids": ["complexity-theory"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "bqp",

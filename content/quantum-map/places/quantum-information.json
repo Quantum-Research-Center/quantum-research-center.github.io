@@ -6,9 +6,12 @@
     "parent": "quantum-information",
     "minzoom": 2,
     "pos": [27063, 10936],
+    "summary": "Quantities that measure information and distinguishability for quantum states: entropies such as the von Neumann entropy and its relatives, and distances such as fidelity and trace distance. They make precise how far a state can be compressed, how much information a channel carries, and how well two states can be told apart.",
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), chapters 9 and 11", "M. M. Wilde, Quantum Information Theory, 2nd edition (Cambridge University Press, 2017)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "von-neumann-entropy",
@@ -129,10 +132,13 @@
     "parent": "quantum-information",
     "minzoom": 2,
     "pos": [30980, 19403],
+    "summary": "Correlations between quantum systems that no shared classical randomness can reproduce, present when a joint state cannot be written as a mixture of product states of the parts. It is the resource that teleportation and entanglement-based cryptography consume, and it is studied through measures, witnesses and distillation.",
+    "sources": ["R. Horodecki, P. Horodecki, M. Horodecki and K. Horodecki, Quantum entanglement, Reviews of Modern Physics 81, 865 (2009)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010)"],
     "children_complete": false,
-    "status": "stub",
+    "status": "described",
     "former_ids": ["entanglement-as-a-resource"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "bipartite-entanglement",
@@ -288,9 +294,12 @@
     "parent": "quantum-information",
     "minzoom": 2,
     "pos": [30825, 9808],
+    "summary": "The most general physical transformations of quantum states, described as completely positive, trace-preserving maps; they include noise processes such as depolarizing, dephasing and amplitude damping. Their capacities set how much classical or quantum information can be sent through them reliably.",
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), chapter 8", "M. M. Wilde, Quantum Information Theory, 2nd edition (Cambridge University Press, 2017)", "J. Watrous, The Theory of Quantum Information (Cambridge University Press, 2018)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "completely-positive-maps",
@@ -422,9 +431,12 @@
     "parent": "quantum-information",
     "minzoom": 2,
     "pos": [26669, 16061],
+    "summary": "Tasks that move or process quantum information using entanglement and classical communication, such as teleportation, superdense coding and entanglement swapping, together with the no-go theorems, such as no-cloning, that limit them. They show what quantum information allows, and forbids, compared with classical information.",
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010)", "M. M. Wilde, Quantum Information Theory, 2nd edition (Cambridge University Press, 2017)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-teleportation",
@@ -540,9 +552,12 @@
     "parent": "quantum-information",
     "minzoom": 2,
     "pos": [26883, 19145],
+    "summary": "A common framework that treats a quantum property, such as entanglement, coherence or magic, as a resource: some operations are declared free, and the theory asks which state conversions they allow and at what cost. It unifies results first found separately in different fields.",
+    "sources": ["E. Chitambar and G. Gour, Quantum resource theories, Reviews of Modern Physics 91, 025001 (2019)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "local-operations-and-classical-communication",
@@ -607,9 +622,12 @@
     "parent": "quantum-information",
     "minzoom": 2,
     "pos": [34424, 15383],
+    "summary": "Thermodynamics for systems small enough that quantum effects matter: how work and heat are defined for them, how they reach thermal states, and how heat engines, fluctuation theorems and Landauer's principle carry over to the quantum regime.",
+    "sources": ["S. Vinjanampathy and J. Anders, Quantum thermodynamics, Contemporary Physics 57, 545 (2016)", "J. Goold, M. Huber, A. Riera, L. del Rio and P. Skrzypczyk, The role of quantum information in thermodynamics — a topical review, Journal of Physics A 49, 143001 (2016)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-heat-engines",
@@ -695,10 +713,13 @@
     "parent": "quantum-information",
     "minzoom": 2,
     "pos": [34374, 11416],
+    "summary": "Methods for finding out what a quantum device actually does: tomography reconstructs states and processes, randomized benchmarking estimates average gate errors, and certification tests a claim about a device with far fewer measurements than full reconstruction needs.",
+    "sources": ["J. Eisert, D. Hangleiter, N. Walk, I. Roth, D. Markham, R. Parekh, U. Chabaud and E. Kashefi, Quantum certification and benchmarking, Nature Reviews Physics 2, 382 (2020)"],
     "children_complete": false,
-    "status": "stub",
+    "status": "described",
     "former_ids": ["characterization"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-state-tomography",

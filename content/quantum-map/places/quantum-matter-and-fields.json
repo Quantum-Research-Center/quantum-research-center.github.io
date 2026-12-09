@@ -6,9 +6,12 @@
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
     "pos": [17642, 47391],
+    "summary": "The quantum mechanics of many interacting particles, written in second quantization with creation and annihilation operators and studied through models such as the Hubbard, Ising and Heisenberg models. Its central questions are which phases such systems form, how they change at quantum phase transitions, and whether isolated systems thermalize.",
+    "sources": ["A. Altland and B. Simons, Condensed Matter Field Theory, 2nd edition (Cambridge University Press, 2010)", "S. Sachdev, Quantum Phase Transitions, 2nd edition (Cambridge University Press, 2011)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "second-quantization",
@@ -152,9 +155,12 @@
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
     "pos": [9248, 42060],
+    "summary": "The quantum physics of solids and other condensed phases: how electrons move through crystals, described by band theory, and the collective states they form, such as superconductivity, the quantum Hall effect and topological phases. Several qubit platforms, from superconducting circuits to Majorana devices, are built on these phenomena.",
+    "sources": ["N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)", "S. M. Girvin and K. Yang, Modern Condensed Matter Physics (Cambridge University Press, 2019)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "band-theory",
@@ -296,9 +302,12 @@
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
     "pos": [13515, 39405],
+    "summary": "The framework that combines quantum mechanics with special relativity by quantizing fields rather than particles, so that particles appear as excitations that can be created and destroyed. Through gauge theories such as quantum electrodynamics and quantum chromodynamics, it underlies the Standard Model of particle physics.",
+    "sources": ["M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)", "S. Weinberg, The Quantum Theory of Fields, Volume 1 (Cambridge University Press, 1995)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-fields",
@@ -430,9 +439,12 @@
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
     "pos": [17249, 41601],
+    "summary": "The search for a theory that combines quantum mechanics with general relativity, from semiclassical gravity, where quantum fields live on a curved spacetime and black holes emit Hawking radiation, to full proposals such as string theory and loop quantum gravity. The black-hole information problem and holography are where it meets quantum information.",
+    "sources": ["C. Kiefer, Quantum Gravity, 3rd edition (Oxford University Press, 2012)", "D. Harlow, Jerusalem lectures on black holes and quantum information, Reviews of Modern Physics 88, 015002 (2016)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "semiclassical-gravity",
@@ -518,9 +530,12 @@
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
     "pos": [12887, 49551],
+    "summary": "Quantum mechanics applied to molecules, chiefly to compute their electronic structure, from which bonding, spectra and reaction energies follow. Its methods trade cost for accuracy, from Hartree–Fock and density functional theory to configuration interaction and coupled cluster, and simulating molecules is a leading application for quantum computers.",
+    "sources": ["A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)", "T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "electronic-structure",

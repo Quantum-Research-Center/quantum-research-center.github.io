@@ -6,9 +6,12 @@
     "parent": "quantum-technology",
     "minzoom": 2,
     "pos": [26584, 43260],
+    "summary": "The physical systems used to build qubits, such as superconducting circuits, trapped ions, neutral atoms, photons, and spins in semiconductors or diamond. Each trades coherence time, gate speed, connectivity and ease of scaling differently.",
+    "sources": ["T. D. Ladd, F. Jelezko, R. Laflamme, Y. Nakamura, C. Monroe and J. L. O’Brien, Quantum computers, Nature 464, 45 (2010)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "superconducting-qubits",
@@ -108,9 +111,12 @@
     "parent": "quantum-technology",
     "minzoom": 2,
     "pos": [29607, 47165],
+    "summary": "The quantum theory of light and its interaction with matter: photons and the quantum states of light, such as coherent, squeezed and Fock states, and how they behave in interferometers and cavities. It supplies the tools for photonic qubits, quantum communication and many quantum sensors.",
+    "sources": ["C. C. Gerry and P. L. Knight, Introductory Quantum Optics (Cambridge University Press, 2005)", "D. F. Walls and G. J. Milburn, Quantum Optics, 2nd edition (Springer, 2008)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "photons",
@@ -244,9 +250,12 @@
     "parent": "quantum-technology",
     "minzoom": 2,
     "pos": [31239, 37721],
+    "summary": "Using quantum systems to measure physical quantities, such as time, magnetic fields and gravity, more precisely than classical methods allow. Quantum metrology sets the limits: the standard quantum limit for independent probes, and the Heisenberg limit, reachable with entangled or squeezed ones.",
+    "sources": ["C. L. Degen, F. Reinhard and P. Cappellaro, Quantum sensing, Reviews of Modern Physics 89, 035002 (2017)", "V. Giovannetti, S. Lloyd and L. Maccone, Advances in quantum metrology, Nature Photonics 5, 222 (2011)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-metrology",
@@ -366,9 +375,12 @@
     "parent": "quantum-technology",
     "minzoom": 2,
     "pos": [35730, 45101],
+    "summary": "Steering a quantum system to a desired state or operation with external fields: designing pulses by optimal control, correcting with measurement feedback, and cooling atoms and ions with lasers. It is how qubits are initialized and how gates reach high fidelity.",
+    "sources": ["S. J. Glaser et al., Training Schrödinger’s cat: quantum optimal control, European Physical Journal D 69, 279 (2015)", "H. M. Wiseman and G. J. Milburn, Quantum Measurement and Control (Cambridge University Press, 2010)"],
     "children_complete": false,
-    "status": "stub",
-    "added": "2026-12-08"
+    "status": "described",
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "coherent-control",

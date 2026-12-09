@@ -41,10 +41,11 @@ class NavigationTests(unittest.TestCase):
                                ('education/computing/01-example.html', 'Education'),
                                ('research/students/index.html', 'Research'),
                                ('tools/single-qubit.html', 'Tools'),
-                               ('games/quantum-2028.html', 'Games')]:
+                               ('games/quantum-2028.html', 'Games'),
+                               ('quantum-map/places/quantum-teleportation.html', 'Map')]:
             with self.subTest(source=source):
                 nav = PrimaryNavigation(site_navigation(source)).navs[0]
-                self.assertEqual([a['text'] for a in nav['links']], ['Home', 'News', 'Education', 'Research', 'Tools', 'Games'])
+                self.assertEqual([a['text'] for a in nav['links']], ['Home', 'News', 'Education', 'Research', 'Map', 'Tools', 'Games'])
                 self.assertEqual([a['text'] for a in nav['links'] if 'aria-current' in a], [active])
                 for a in nav['links']:
                     self.assertTrue((ROOT / posixpath.normpath(posixpath.join(posixpath.dirname(source), a['href']))).is_file())
@@ -58,8 +59,8 @@ class NavigationTests(unittest.TestCase):
                 checked += 1
                 with self.subTest(page=str(path.relative_to(ROOT))):
                     self.assertIn('primary-nav', nav['attrs'].get('class', '').split())
-                    self.assertEqual([a['text'] for a in nav['links'][:6]], ['Home', 'News', 'Education', 'Research', 'Tools', 'Games'])
-                    for a in nav['links'][:6]:
+                    self.assertEqual([a['text'] for a in nav['links'][:7]], ['Home', 'News', 'Education', 'Research', 'Map', 'Tools', 'Games'])
+                    for a in nav['links'][:7]:
                         self.assertNotIn('icon-nav', a.get('class', ''))
                         self.assertTrue((path.parent / a['href']).is_file())
         self.assertGreater(checked, 100)
