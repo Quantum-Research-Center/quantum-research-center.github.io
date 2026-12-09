@@ -52,6 +52,7 @@
     "pos": [17899, 48600],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["bose-einstein-condensation"],
     "added": "2026-12-08"
   },
   {
@@ -552,6 +553,7 @@
     "pos": [12381, 47954],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["hartree-fock-method"],
     "added": "2026-12-08"
   },
   {
@@ -597,6 +599,7 @@
     "pos": [13415, 50658],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["born-oppenheimer-approximation"],
     "added": "2026-12-08"
   }
 ]

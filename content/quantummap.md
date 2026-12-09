@@ -8,7 +8,7 @@ The map is never finished. This document has two parts:
 
 Read Part A once. Then follow Part B, starting at §B1, each session.
 
-It replaces the mind-map at `/map/` (`map/build.py`, `map/topics.json`). That map lays topics out by physics simulation, so they move whenever data changes; it cannot grow into a real map. Its 379 topics are a seed list only (§A9). Its layout and code are not reused.
+It replaced the mind-map that was at `/map/` (`map/build.py`, `map/topics.json`, removed at M6). That map laid topics out by physics simulation, so they moved whenever data changed; it could not grow into a real map. Its 379 topics were a seed list only (§A9), and its layout and code were not reused. `/map/` now forwards to the quantum map: `/map/#topic-id` opens the same topic as a place, through `former_ids` where the import renamed it.
 
 ---
 
@@ -323,7 +323,7 @@ Each milestone is finished before the daily expansion begins at scale. During mi
 | M3 ✓ 2026-12-09 | Roads and directions | Roads drawn by level, `routes.json`, the directions interface and the route highlight. *Roads between continents are drawn only for the selection or a route (§A6). The first 53 prerequisites run from Hilbert space through measurement and circuits to the surface code, Shor's algorithm and QKD.* |
 | M4 ✓ 2026-12-09 | Layers | Site-content layer from `resources` and `crosswalk.json`; papers and news layer; progress layer. *Counts roll up to the nearest shown place. The first crosswalk attaches 320 pages (12 courses, 98 chapters, 4 tools, the game, 22 stories, 183 papers) with 394 links.* |
 | M5 ✓ 2026-12-09 | Place pages | `pages/<id>.md` → `places/<id>.html` with the site template and MathJax. **Read more** wired up. *Pages use the editorial article layout and a small markdown subset (§B7); the first page is Quantum teleportation.* |
-| M6 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. Decide whether the site navigation gets a "Map" item (the homepage already links to the new map). |
+| M6 ✓ 2026-12-09 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. Decide whether the site navigation gets a "Map" item (the homepage already links to the new map). *`map/index.html` is now written by `quantum-map/build.py` (`build_redirect`) and forwards topic links; the 24 old ids that the import renamed are `former_ids`. Decided 2026-12-09: no navigation item yet. Add "Map" to the site navigation once all 6 continents and 36 subfields are `described` (track D), and record that in LOG.md.* |
 
 ## A8. Breadth-first growth policy
 
@@ -339,7 +339,7 @@ The map grows outward one level at a time:
 
 ## A9. Seeding from the old map
 
-At M0, import `map/topics.json`:
+At M0, `map/topics.json` was imported as follows (the old map's sources are gone since M6, and remain in git history up to commit e30a976):
 
 - depth 1 → continent
 - depth 2 → subfield

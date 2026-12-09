@@ -284,6 +284,7 @@
     "prereqs": ["phase-estimation"],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["shor-s-algorithm"],
     "added": "2026-12-08"
   },
   {
@@ -297,6 +298,7 @@
     "related": ["quantum-walks"],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["grover-s-algorithm"],
     "added": "2026-12-08"
   },
   {
@@ -390,6 +392,7 @@
     "pos": [57818, 22403],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["deutsch-jozsa-algorithm"],
     "added": "2026-12-08"
   },
   {
@@ -401,6 +404,7 @@
     "pos": [60039, 21061],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["simon-s-algorithm"],
     "added": "2026-12-08"
   },
   {
@@ -702,6 +706,7 @@
     "pos": [41831, 21941],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["error-correction", "quantum-error-correcting-codes"],
     "added": "2026-12-08"
   },
   {
@@ -739,6 +744,7 @@
     "related": ["color-codes", "lattice-surgery"],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["surface-codes"],
     "added": "2026-12-08"
   },
   {
@@ -899,6 +905,7 @@
     "pos": [48395, 14789],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["complexity-theory"],
     "added": "2026-12-08"
   },
   {
@@ -957,6 +964,7 @@
     "pos": [49612, 14607],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["quantum-supremacy"],
     "added": "2026-12-08"
   },
   {

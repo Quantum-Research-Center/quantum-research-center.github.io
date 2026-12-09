@@ -70,3 +70,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - 5 more tests (the markdown subset and what it rejects, the summary-and-sources rule, building and linking pages, the page in the browser with its math and the card link).
 - Problems: none. / Relocations: none.
 - Next: track D on the continents and subfields, then track P down the report's list, starting with Hilbert space. M6 (cutover from the old `/map/`) is the last milestone.
+
+## 2026-12-09 — Milestone M6 (cutover); track F
+- The old mind-map is retired. `map/build.py`, `map.js`, `map.css`, `template.html.in` and `README.md` are removed; `map/index.html` is now written by `quantum-map/build.py` and forwards to the quantum map, turning `/map/#topic-id` into `#place=topic-id`. It is `noindex`, with a refresh fallback for browsers without JavaScript.
+- Of the old map's 379 topic ids, 354 are place ids already. The 24 that the import renamed or merged are now `former_ids` (for example `shor-s-algorithm` on Shor's algorithm, `quantum-supremacy` on Quantum advantage, `rydberg-atoms` on Neutral-atom qubits), so old links land on the same topic. The old root, `quantum-world`, opens the whole map.
+- Decided by the user: no "Map" item in the site navigation yet. Add it once the 6 continents and 36 subfields are described (track D).
+- Tests: the redirect forwards renamed, unchanged and root ids in the browser; the build-order test now names `quantum-map/build.py`.
+- With M6, the foundation milestones M0–M6 are complete. From here, sessions follow the daily procedure (§B1–B11).
+- Problems: none. / Relocations: none.
+- Next: track D on the six continents and 36 subfields (which also unlocks the navigation item), then tracks R, L and P from the report.

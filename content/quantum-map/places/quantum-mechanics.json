@@ -303,6 +303,7 @@
     "prereqs": ["hamiltonian", "state-vectors"],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["schr-dinger-equation"],
     "added": "2026-12-08"
   },
   {
@@ -349,6 +350,7 @@
     "pos": [11963, 22444],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["schr-dinger-picture"],
     "added": "2026-12-08"
   },
   {
@@ -748,6 +750,7 @@
     "pos": [15607, 18857],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["fermi-s-golden-rule"],
     "added": "2026-12-08"
   },
   {
@@ -815,6 +818,7 @@
     "pos": [13885, 16255],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["kochen-specker-theorem"],
     "added": "2026-12-08"
   },
   {
@@ -918,6 +922,7 @@
     "pos": [15236, 23920],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["system-environment-coupling"],
     "added": "2026-12-08"
   },
   {

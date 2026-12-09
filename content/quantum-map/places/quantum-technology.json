@@ -42,6 +42,7 @@
     "pos": [27528, 42457],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["rydberg-atoms"],
     "added": "2026-12-08"
   },
   {
@@ -187,6 +188,7 @@
     "pos": [30229, 45339],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["hong-ou-mandel-effect"],
     "added": "2026-12-08"
   },
   {
@@ -277,6 +279,7 @@
     "pos": [30009, 37738],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["quantum-cram-r-rao-bound"],
     "added": "2026-12-08"
   },
   {

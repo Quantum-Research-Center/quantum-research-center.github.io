@@ -64,6 +64,7 @@
     "pos": [25439, 12404],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["r-nyi-entropies"],
     "added": "2026-12-08"
   },
   {
@@ -130,6 +131,7 @@
     "pos": [30980, 19403],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["entanglement-as-a-resource"],
     "added": "2026-12-08"
   },
   {
@@ -344,6 +346,7 @@
     "pos": [32035, 10067],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["choi-jamio-kowski-isomorphism"],
     "added": "2026-12-08"
   },
   {
@@ -694,6 +697,7 @@
     "pos": [34374, 11416],
     "children_complete": false,
     "status": "stub",
+    "former_ids": ["characterization"],
     "added": "2026-12-08"
   },
   {

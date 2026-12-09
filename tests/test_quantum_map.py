@@ -330,7 +330,6 @@ class PageTests(unittest.TestCase):
         text = page.read_text()
         self.assertNotIn('noindex', text)
         self.assertIn('href="quantum-map/index.html"', (ROOT / 'index.html').read_text())
-        self.assertIn('noindex', (ROOT / 'map/index.html').read_text())  # the old mind-map is retired (M6 removes it)
         data = json.loads(re.search(r'<script id="map-data" type="application/json">(.*?)</script>', text).group(1))
         self.assertEqual(len(data['continents']), len(qmap.load().world))
         for z, keys in enumerate(data['tiles']):
@@ -522,6 +521,24 @@ class PageTests(unittest.TestCase):
         (more,) = self.browser('--hash', '#place=quantum-teleportation', '--eval',
                                "await new Promise(r => setTimeout(r, 800)); return document.querySelector('.qmap-more a')?.getAttribute('href')")
         self.assertEqual(more, 'places/quantum-teleportation.html')
+
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_old_map_links_forward_to_the_same_topic(self):
+        if not (ROOT / 'map/index.html').is_file():
+            self.skipTest('run python3 scripts/build_all.py first')
+        self.assertFalse((ROOT / 'map/build.py').exists())  # the old sources are gone
+        text = (ROOT / 'map/index.html').read_text()
+        self.assertIn('noindex', text)
+        self.assertIn('http-equiv="refresh"', text)
+        for old, place in (('shor-s-algorithm', 'shors-algorithm'), ('qubits', 'qubits'), ('quantum-world', None)):
+            run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', '--url', f'map/index.html#{old}', '--eval',
+                                  "await new Promise(r => setTimeout(r, 1500)); return [location.pathname, window.quantumMap ? quantumMap.selected() : 'no map']"],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=120)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            with self.subTest(old=old):
+                self.assertEqual(json.loads(run.stdout.split('eval: ', 1)[1]), ['/quantum-map/index.html', place])
 
 
 class CommittedDataTests(unittest.TestCase):
