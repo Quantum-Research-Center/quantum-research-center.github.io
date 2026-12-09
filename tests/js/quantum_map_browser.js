@@ -43,7 +43,8 @@ async function main() {
   const server = await serve(), port = await freePort();
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'qmap-chrome-'));
   const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', `--remote-debugging-port=${port}`,
-    `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', `--window-size=${width},${height}`, 'about:blank'],
+    `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', `--window-size=${width},${height}`,
+    ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'],  // CI runners restrict the user namespaces Chrome's sandbox needs
     {stdio: 'ignore'});
   let target;
   for (let i = 0; i < 50 && !target; i++) {

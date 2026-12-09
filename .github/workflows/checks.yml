@@ -18,6 +18,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      # The quantum map's browser tests drive headless Chrome over Node's built-in WebSocket (Node 22+).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Install build dependencies
         run: python3 -m pip install -r requirements.txt
       - name: Build the site
