@@ -32,9 +32,11 @@
     "parent": "computational-models",
     "minzoom": 4,
     "pos": [44273, 18884],
+    "prereqs": ["qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-circuits",
@@ -55,9 +57,11 @@
     "parent": "computational-models",
     "minzoom": 4,
     "pos": [44455, 17600],
+    "prereqs": ["controlled-not-gate", "rotation-gates", "t-gate"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "reversible-computation",
@@ -66,9 +70,11 @@
     "parent": "computational-models",
     "minzoom": 4,
     "pos": [48171, 19199],
+    "prereqs": ["toffoli-gate"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "measurement-based-computation",
@@ -77,9 +83,11 @@
     "parent": "computational-models",
     "minzoom": 4,
     "pos": [46830, 18494],
+    "prereqs": ["controlled-z-gate", "multipartite-entanglement"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "adiabatic-quantum-computing",
@@ -88,9 +96,11 @@
     "parent": "computational-models",
     "minzoom": 4,
     "pos": [46016, 20694],
+    "prereqs": ["adiabatic-theorem", "qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "topological-quantum-computing",
@@ -99,9 +109,11 @@
     "parent": "computational-models",
     "minzoom": 4,
     "pos": [47248, 21468],
+    "prereqs": ["anyons", "universal-gate-sets"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "analog-quantum-computing",
@@ -110,9 +122,11 @@
     "parent": "computational-models",
     "minzoom": 4,
     "pos": [44916, 19960],
+    "prereqs": ["time-evolution", "qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-gates",
@@ -159,9 +173,11 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [56876, 28460],
+    "prereqs": ["quantum-circuits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "t-gate",
@@ -170,9 +186,11 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [55214, 26545],
+    "prereqs": ["phase-gate"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "rotation-gates",
@@ -181,9 +199,11 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [55321, 28401],
+    "prereqs": ["pauli-gates", "bloch-sphere"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "controlled-not-gate",
@@ -205,9 +225,12 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [57289, 25177],
+    "prereqs": ["pauli-gates"],
+    "related": ["controlled-not-gate"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "swap-gate",
@@ -216,9 +239,11 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [58662, 25018],
+    "prereqs": ["quantum-circuits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "toffoli-gate",
@@ -228,9 +253,11 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [56254, 24802],
+    "prereqs": ["controlled-not-gate"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "controlled-unitaries",
@@ -329,9 +356,11 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [56561, 23606],
+    "prereqs": ["amplitude-amplification", "phase-estimation"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-walks",
@@ -341,9 +370,11 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [53559, 21512],
+    "prereqs": ["controlled-unitaries", "time-evolution"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "hamiltonian-simulation",
@@ -352,9 +383,12 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [57564, 21267],
+    "prereqs": ["time-evolution", "rotation-gates"],
+    "related": ["analog-quantum-computing"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-signal-processing",
@@ -364,9 +398,11 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [59482, 22549],
+    "prereqs": ["rotation-gates"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-singular-value-transformation",
@@ -376,9 +412,11 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [54113, 22680],
+    "prereqs": ["quantum-signal-processing", "controlled-unitaries"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "hhl-algorithm",
@@ -388,9 +426,11 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [55024, 21779],
+    "prereqs": ["phase-estimation", "hamiltonian-simulation", "amplitude-amplification"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "deutschjozsa-algorithm",
@@ -399,10 +439,12 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [57818, 22403],
+    "prereqs": ["hadamard-gate", "controlled-unitaries"],
     "children_complete": false,
     "status": "stub",
     "former_ids": ["deutsch-jozsa-algorithm"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "simons-algorithm",
@@ -411,10 +453,12 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [60039, 21061],
+    "prereqs": ["deutschjozsa-algorithm"],
     "children_complete": false,
     "status": "stub",
     "former_ids": ["simon-s-algorithm"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "hybrid-algorithms",
@@ -438,9 +482,11 @@
     "parent": "hybrid-algorithms",
     "minzoom": 4,
     "pos": [53402, 19376],
+    "prereqs": ["variational-quantum-circuits", "variational-principle"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-approximate-optimization-algorithm",
@@ -450,9 +496,12 @@
     "parent": "hybrid-algorithms",
     "minzoom": 4,
     "pos": [54000, 16415],
+    "prereqs": ["variational-quantum-circuits", "time-evolution"],
+    "related": ["adiabatic-quantum-computing"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "variational-quantum-circuits",
@@ -461,9 +510,11 @@
     "parent": "hybrid-algorithms",
     "minzoom": 4,
     "pos": [51207, 18684],
+    "prereqs": ["rotation-gates", "controlled-not-gate"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "parameter-shift-rule",
@@ -472,9 +523,11 @@
     "parent": "hybrid-algorithms",
     "minzoom": 4,
     "pos": [53763, 18160],
+    "prereqs": ["variational-quantum-circuits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "barren-plateaus",
@@ -483,9 +536,11 @@
     "parent": "hybrid-algorithms",
     "minzoom": 4,
     "pos": [51699, 17189],
+    "prereqs": ["parameter-shift-rule"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-machine-learning",
@@ -494,9 +549,11 @@
     "parent": "hybrid-algorithms",
     "minzoom": 4,
     "pos": [52457, 18525],
+    "prereqs": ["variational-quantum-circuits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-kernels",
@@ -505,9 +562,12 @@
     "parent": "hybrid-algorithms",
     "minzoom": 4,
     "pos": [52611, 15952],
+    "prereqs": ["quantum-machine-learning", "fidelity"],
+    "related": ["quantum-neural-networks"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-neural-networks",
@@ -516,9 +576,11 @@
     "parent": "hybrid-algorithms",
     "minzoom": 4,
     "pos": [53554, 15081],
+    "prereqs": ["quantum-machine-learning", "parameter-shift-rule"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "fault-tolerance",
@@ -541,10 +603,11 @@
     "parent": "fault-tolerance",
     "minzoom": 4,
     "pos": [51809, 27055],
-    "prereqs": ["logical-qubits", "decoding"],
+    "prereqs": ["fault-tolerant-gates", "decoding"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "fault-tolerant-gates",
@@ -553,9 +616,11 @@
     "parent": "fault-tolerance",
     "minzoom": 4,
     "pos": [53717, 25038],
+    "prereqs": ["logical-qubits", "syndrome-measurement"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "transversal-gates",
@@ -564,9 +629,11 @@
     "parent": "fault-tolerance",
     "minzoom": 4,
     "pos": [52618, 24526],
+    "prereqs": ["fault-tolerant-gates", "css-codes"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "magic-state-distillation",
@@ -575,9 +642,11 @@
     "parent": "fault-tolerance",
     "minzoom": 4,
     "pos": [53010, 27236],
+    "prereqs": ["magic-states", "transversal-gates"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "lattice-surgery",
@@ -586,9 +655,11 @@
     "parent": "fault-tolerance",
     "minzoom": 4,
     "pos": [53956, 26247],
+    "prereqs": ["surface-code", "fault-tolerant-gates"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "code-switching",
@@ -597,9 +668,11 @@
     "parent": "fault-tolerance",
     "minzoom": 4,
     "pos": [51535, 25690],
+    "prereqs": ["transversal-gates"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "programming-and-compilation",
@@ -622,9 +695,11 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [47834, 23130],
+    "prereqs": ["quantum-circuits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "circuit-synthesis",
@@ -633,9 +708,11 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [46827, 23888],
+    "prereqs": ["gate-decomposition"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "gate-decomposition",
@@ -644,9 +721,11 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [46588, 26172],
+    "prereqs": ["universal-gate-sets", "controlled-unitaries"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "qubit-routing",
@@ -655,9 +734,11 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [45349, 24060],
+    "prereqs": ["swap-gate", "gate-decomposition"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "circuit-optimization",
@@ -666,9 +747,11 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [48194, 25826],
+    "prereqs": ["gate-decomposition"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "resource-estimation",
@@ -677,9 +760,11 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [49275, 25014],
+    "prereqs": ["magic-state-distillation", "surface-code", "circuit-optimization"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "dynamic-circuits",
@@ -688,9 +773,12 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [48235, 24330],
+    "prereqs": ["quantum-circuits"],
+    "related": ["measurement-based-computation"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-intermediate-representations",
@@ -699,9 +787,11 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [45632, 25240],
+    "prereqs": ["quantum-programming-languages"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-verification",
@@ -710,9 +800,11 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [47548, 26996],
+    "prereqs": ["quantum-programming-languages"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-error-correction",
@@ -762,11 +854,12 @@
     "minzoom": 4,
     "pos": [41128, 24380],
     "prereqs": ["toric-code", "syndrome-measurement"],
-    "related": ["color-codes", "lattice-surgery"],
+    "related": ["color-codes"],
     "children_complete": false,
     "status": "stub",
     "former_ids": ["surface-codes"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "toric-code",
@@ -787,9 +880,11 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [42147, 20700],
+    "prereqs": ["css-codes"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-ldpc-codes",
@@ -799,9 +894,12 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [41662, 19394],
+    "prereqs": ["css-codes"],
+    "related": ["surface-code"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "subsystem-codes",
@@ -810,9 +908,11 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [40228, 23410],
+    "prereqs": ["stabilizer-codes"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "bosonic-codes",
@@ -821,9 +921,11 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [41479, 23124],
+    "prereqs": ["quantum-harmonic-oscillator", "logical-qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "gkp-codes",
@@ -833,9 +935,11 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [43052, 21514],
+    "prereqs": ["bosonic-codes"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "cat-codes",
@@ -844,9 +948,11 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [42884, 22654],
+    "prereqs": ["bosonic-codes", "coherent-states"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "syndrome-measurement",
@@ -905,9 +1011,12 @@
     "parent": "quantum-error-mitigation",
     "minzoom": 4,
     "pos": [56056, 19792],
+    "prereqs": ["depolarizing-channel"],
+    "related": ["probabilistic-error-cancellation"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "probabilistic-error-cancellation",
@@ -916,9 +1025,11 @@
     "parent": "quantum-error-mitigation",
     "minzoom": 4,
     "pos": [57607, 18123],
+    "prereqs": ["depolarizing-channel", "quantum-process-tomography"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-complexity-theory",
@@ -943,9 +1054,11 @@
     "parent": "quantum-complexity-theory",
     "minzoom": 4,
     "pos": [47233, 14352],
+    "prereqs": ["universal-gate-sets"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "qma",
@@ -955,9 +1068,11 @@
     "parent": "quantum-complexity-theory",
     "minzoom": 4,
     "pos": [47541, 15665],
+    "prereqs": ["bqp"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-query-complexity",
@@ -966,9 +1081,11 @@
     "parent": "quantum-complexity-theory",
     "minzoom": 4,
     "pos": [49946, 13297],
+    "prereqs": ["grovers-algorithm", "deutschjozsa-algorithm"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-communication-complexity",
@@ -977,9 +1094,11 @@
     "parent": "quantum-complexity-theory",
     "minzoom": 4,
     "pos": [48910, 16052],
+    "prereqs": ["bell-states", "quantum-circuits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-advantage",
@@ -989,10 +1108,12 @@
     "parent": "quantum-complexity-theory",
     "minzoom": 4,
     "pos": [49612, 14607],
+    "prereqs": ["bqp", "classical-simulation"],
     "children_complete": false,
     "status": "stub",
     "former_ids": ["quantum-supremacy"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "classical-simulation",
@@ -1001,9 +1122,11 @@
     "parent": "quantum-complexity-theory",
     "minzoom": 4,
     "pos": [48620, 13530],
+    "prereqs": ["quantum-circuits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "stabilizer-simulation",
@@ -1012,9 +1135,11 @@
     "parent": "quantum-complexity-theory",
     "minzoom": 4,
     "pos": [47433, 13130],
+    "prereqs": ["classical-simulation", "stabilizer-codes", "phase-gate"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "tensor-network-simulation",
@@ -1023,8 +1148,10 @@
     "parent": "quantum-complexity-theory",
     "minzoom": 4,
     "pos": [46103, 15478],
+    "prereqs": ["classical-simulation", "schmidt-decomposition"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   }
 ]

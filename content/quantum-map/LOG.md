@@ -106,3 +106,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 374 places (42 described, 1 paged); Quantum information 114 prerequisite roads.
 - Problems: none. / Relocations: none.
 - Next: track R on Quantum computing (gates, models and complexity first, which also completes the Magic states route); the road-fading track F change remains open.
+
+## 2026-12-09 — Quantum computing (whole continent); track R
+- Roads: +96 prerequisites, −1, +7 related, −1 related, across all nine subfields; every place now has prerequisites. Hybrid algorithms, programming and compilation, error mitigation and complexity theory had none before.
+- Changed: the threshold theorem now needs Fault-tolerant gates (which need Logical qubits) instead of Logical qubits directly, since the theorem is about fault-tolerant gadgets, not only encoding. Lattice surgery is now a prerequisite road from the Surface code, so their related road was removed.
+- Links outward: topological quantum computing needs Anyons, cat codes need Coherent states, bosonic codes the Quantum harmonic oscillator, the variational quantum eigensolver the Variational principle, tensor-network simulation the Schmidt decomposition, magic-state distillation Magic states. Magic states (Quantum information) now has a full route through stabilizer simulation and the T gate.
+- `report`: no implied prerequisites. Routes from scratch: Shor's algorithm 24 steps, threshold theorem 27, VQE 26, quantum advantage 28, cat codes 29, resource estimation 42 (it draws on gates, compilation, distillation and the surface code).
+- Report after: 374 places (42 described, 1 paged); Quantum computing 124 prerequisite roads.
+- Problems: none. / Relocations: none.
+- Next: track R on Quantum technology or Quantum matter and fields (Coherent states and Anyons are now on Quantum computing routes but have no prerequisites yet, so those routes stop short); then Quantum communication. The road-fading track F change remains open.
