@@ -131,7 +131,8 @@ Field rules:
 - **`pos`** — assigned by the builder the first time the place appears, then frozen. Leave it out when adding a place. Never edit it except through a recorded relocation (§B8).
 - **`summary`** — one or two sentences: what it is, and why it matters or where it is used. Prose may contain `\(...\)`; the card typesets it. Write it in the site voice (§B6). Leave it out rather than write filler.
 - **`prereqs`** — what you need to understand first. These become roads and drive directions. They must form a directed acyclic graph.
-- **`related`** — closely connected places at the same depth, drawn as minor roads when both ends are visible.
+- **`related`** — closely connected places at the same depth, drawn as minor roads when both ends are visible. A place is either a prerequisite or related, not both. Roads join separate places: never a place's own ancestors or descendants (being inside a subfield is not needing it). List only direct prerequisites; one already needed through another listed prerequisite is clutter, and `report` names it.
+- **`effort`** — how much work the place is to learn, relative to a typical place (default 1, so leave it out). Directions add it up. Set it only when a place is clearly much larger or smaller than its neighbours.
 - **`resources`** — pages on this site about the place. Only links that resolve (`check_site.py` will tell you).
 - **`page`** — `true` once `content/quantum-map/pages/<id>.md` exists.
 - **`sources`** — at least one authoritative reference (textbook, review, original paper) for any place with a summary. Wikipedia may help you find a source, but is not one.
@@ -190,6 +191,7 @@ A new place goes inside its parent's territory:
 
 - ids unique across all continents, including `former_ids`; every `parent`, `also_in`, `prereqs` and `related` id exists
 - the parent tree has no cycles; the prerequisite graph is acyclic
+- no `prereqs` or `related` entry names the place itself, one of its ancestors or descendants, or the same place twice; no place is both a prerequisite and related; `effort` is a number above 0 and at most 100
 - every place has a `pos` inside its parent's territory and respects minimum spacing
 - `minzoom` is at least the kind's default and greater than the parent's `minzoom`
 - status requirements (§A4) are met; no summary matches the placeholder patterns ("is included under", "is a topic in", "this topic", "various", "etc.")
@@ -207,6 +209,7 @@ Prints:
 - crowded labels
 - territories more than 90 % full at their children's zoom, where the next child will appear one zoom later
 - places with no roads
+- prerequisites already implied by another listed prerequisite (remove them)
 - site pages whose title or headings name a place but that the place does not list (candidates for `resources`). Body text is ignored, because names like "measurement" appear on nearly every page.
 
 Each session starts from this report (§B2).
@@ -216,12 +219,12 @@ Each session starts from this report (§B2).
 - **Tiles:** `tiles/{z}/{x}/{y}.json` is written for every non-empty tile, as `{"p": [...], "b": [...]}`:
   - `p`, the places visible at zoom `z` that stand in the tile: `[id, name, kind index, x, y, minzoom, label rank, continent index, depth]`
   - `b`, the borders between subfields that cross the tile: `[segment id, level, from zoom, x1, y1, x2, y2]`. The client deduplicates them by segment id. Only subfields get borders; borders around every topic would turn the map into a Voronoi diagram.
-  - roads, from M3
+  - `r`, the roads that pass through the tile: `[road id, kind, from zoom, x1, y1, x2, y2, from id, to id, cross]`. Kind 0 is a prerequisite road, which runs from the prerequisite to the place that needs it; kind 1 is a related road, between two places in id order. A road appears from the zoom at which both of its ends show. `cross` is 1 when the ends lie in different continents. The road is a quadratic curve bowed sideways by 0.12 of its length (`road_control` in the builder and `control` in map.js must agree), so roads that share an end fan out rather than overlap.
 
   Tiles are generated for `z = 0…max data zoom` (the deepest `minzoom`); deeper views reuse the deepest tiles. The tile list and a content hash (used to bust caches) go into the page. Coastlines are small, so the page carries them whole rather than in tiles.
 - `search.json`, one row per place: `[id, name, aliases, kind index, continent index, minzoom, x, y, parent, former_ids]`. The client builds breadcrumbs from the parent ids. It is loaded when the search box gets focus, or when a place is first selected. At 50,000 places it is about 6 MB, so split it by continent once the real one passes 2 MB.
 - `cards/<continent>.json`, keyed by id, holding what the card shows: summary, status, prerequisites, **leads to** (the reverse of prerequisites, computed by the builder), related, also in, children, resources (hrefs rewritten relative to the page), sources, and, for continents, subfields and anything with children, the territory polygon that outlines the selection. Empty fields are left out.
-- `routes.json`: the prerequisite graph (adjacency lists plus an effort weight per place, default 1).
+- `routes.json`: the prerequisite graph that directions search, `{"pre": {id: [prerequisite ids]}, "effort": {id: effort}}`, listing only places that have prerequisites, and efforts other than 1. It is loaded when directions open.
 - `places/<id>.html`: one page per place with `page: true`, built with the site's shared page template and containing the body from `pages/<id>.md`. Because adding pages changes the site's public pages, run `scripts/build_all.py` and `scripts/check_site.py` after any build that adds one.
 - `index.html`: the shell, plus a JavaScript-free list of every continent and subfield ("Browse fields and subfields"), for accessibility and search engines. Its links are `#place=<id>`, so with JavaScript they select and fly.
 
@@ -238,6 +241,7 @@ Each session starts from this report (§B2).
   - topics: bold, with a dot in the field's colour
   - concepts regular, and anything deeper small and muted
 - Labels claim screen space in rank order: a label sits to the right of its dot, or to the left if the right is taken, or is skipped while its dot stays. No label may cover a marker.
+- Roads: prerequisite roads solid and related roads dashed, in a quiet grey, wider between larger places. A road with neither end on screen is drawn fainter. A road between two continents is drawn only when one of its ends is selected or it is on a route: foundations feed every field, and drawing all of their roads would net the sea. Roads at the selected place take its field's colour.
 - Colours come from site tokens (`--violet`, `--blue`, `--topic-information`, `--warm`, …), so light and dark themes both work.
 
 ### Interaction
@@ -258,7 +262,7 @@ Selecting a place opens a side panel (a bottom sheet on narrow screens) containi
 - **On this site** (resources)
 - a **Read more** link to the place page, if there is one
 - **Inside** (its children) and **Sources**, as disclosures
-- **Directions from here** and **Directions to here** (from M3)
+- **Directions to here** (a route to it from scratch) and **Directions from here** (it is added to what you know, and the destination field gets focus), for every place but a continent
 
 A stub shows "Not yet described." When a summary contains `\(` or `\[`, the card loads the site's local MathJax bundle and typesets it. Show/hide sections use the site's standard disclosure toggle; every place named in the card is a button that selects and flies to it.
 
@@ -272,9 +276,11 @@ Selecting works by clicking a marker or label on the map (clicking open ground c
 
 ### Directions
 
-- Choose a start ("I know…", multi-select, or "from scratch") and a destination.
-- The route is the minimal set of prerequisites still to learn, ordered so that each step's prerequisites come before it. It is computed with a topological sort over the prerequisite ancestors of the destination, minus the ancestors of what you know.
-- The route is highlighted as a road, with numbered steps on the map and in a list, plus total effort.
+- The **Directions** button beside the search box opens the directions panel in place of the card (with the selected place as the destination, if there is one). It has a **To** field and a **What you already know** field, which collects any number of places; with none, the route is from scratch. Both fields are search comboboxes.
+- The route is the minimal set of places still to learn: the destination and all of its prerequisites, transitively, minus everything you know and everything that needs. It is ordered by a depth-first walk from the destination that visits prerequisites in name order and lists each place after its own prerequisites, so each step comes after everything it needs, and a chain of related steps stays together.
+- On the map, the route's roads are drawn in `--blue-strong` and each step is a numbered marker that is labelled at any zoom when there is room; the destination's marker is larger. A road that starts from something you already know is dashed, and that place gets a hollow marker. The map frames the whole route beside the panel.
+- The panel lists the numbered steps, each with its subfield, and gives the step count, plus the total effort when efforts other than 1 are on the route. A step's name selects and flies to it, without replacing the panel. Closing the panel (×, or Esc inside it) restores the selected place's card.
+- A route can only follow prerequisites that are recorded. While roads are sparse, many routes are a single step; the panel says that the destination "has no prerequisites recorded yet".
 
 ### Layers
 
@@ -291,7 +297,9 @@ Layer data comes from existing content via `crosswalk.json` and fields the conte
 
 ### URL
 
-`/quantum-map/#@31744,18820,8z&place=surface-code&layers=site,papers&dir=linear-algebra..surface-code`
+`/quantum-map/#@31744,18820,8z&place=surface-code&layers=site,papers&dir=born-rule,tensor-product..surface-code`
+
+`dir=` holds what you know (comma-separated) and the destination, either of which may be empty (`dir=..surface-code` is from scratch). It is present while the directions panel is open.
 
 The URL is updated with `history.replaceState` as the view settles, not every frame. A `place=` value that is a former id resolves to the current id.
 
@@ -304,7 +312,7 @@ Each milestone is finished before the daily expansion begins at scale. During mi
 | M0 ✓ 2026-12-08 | Data and builder skeleton | `world.json` with continents and frozen coastlines. Seed places imported (§A9) as stubs. `place`, `check`, `report` and `find` work. Unit tests in `tests/` cover placement determinism, spacing, the never-moves check and cycle detection. |
 | M1 ✓ 2026-12-08 | Map engine | Tiles generated. The canvas renders sea, continents, territories, markers and labels with collision. Pan and zoom work by mouse, touch and keyboard. Holds 60 fps with a 50,000-place synthetic test world (generated only in tests, never committed as content). |
 | M2 ✓ 2026-12-08 | Card, search, URL | The place card, search with fly-to, URL state and the JavaScript-free directory. The page is reachable, and `check_site.py` passes. *Decided 2026-12-08: linked from the homepage (its "Quantum map" links) rather than the site navigation, while places are still undescribed; the old `/map/` is `noindex` from then on.* |
-| M3 | Roads and directions | Roads drawn by level, `routes.json`, the directions interface and the route highlight. |
+| M3 ✓ 2026-12-09 | Roads and directions | Roads drawn by level, `routes.json`, the directions interface and the route highlight. *Roads between continents are drawn only for the selection or a route (§A6). The first 53 prerequisites run from Hilbert space through measurement and circuits to the surface code, Shor's algorithm and QKD.* |
 | M4 | Layers | Site-content layer from `resources` and `crosswalk.json`; papers and news layer; progress layer. |
 | M5 | Place pages | `pages/<id>.md` → `places/<id>.html` with the site template and MathJax. **Read more** wired up. |
 | M6 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. Decide whether the site navigation gets a "Map" item (the homepage already links to the new map). |
@@ -507,4 +515,4 @@ python3 quantum-map/build.py synthetic /tmp/qmap-bench --places 50000
 node tests/js/quantum_map_browser.js --root /tmp/qmap-bench --throttle 4 --bench 9088,11648,2.4:9088,11648,9.5
 ```
 
-The benchmark zooms from the whole world to street level and back over the densest area of a throwaway 50,000-place world, and prints draw times. The baseline at M1 (2026-12-08), with the CPU slowed 4×, was 1.4 ms median, 4.2 ms at the 95th percentile and 6.2 ms at worst. Investigate anything over 8 ms at the 95th percentile.
+The benchmark zooms from the whole world to street level and back over the densest area of a throwaway 50,000-place world, and prints draw times. The baseline at M1 (2026-12-08), with the CPU slowed 4×, was 1.4 ms median, 4.2 ms at the 95th percentile and 6.2 ms at worst. At M3 (2026-12-09), with about 50,000 roads in the synthetic world (each place needs the sibling before it; every fifth topic or concept has a related road), it was 1.5 ms, 4.0 ms and 5.8 ms. Investigate anything over 8 ms at the 95th percentile.

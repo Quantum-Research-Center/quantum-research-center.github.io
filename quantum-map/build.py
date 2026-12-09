@@ -34,8 +34,8 @@ KINDS = {'continent': 0, 'subfield': 2, 'topic': 4, 'concept': 6, 'result': 8, '
          'code': 8, 'experiment': 8, 'platform': 8, 'detail': 10}
 STATUSES = ['stub', 'described', 'connected', 'linked', 'paged']
 KEYS = ['id', 'name', 'aliases', 'kind', 'parent', 'also_in', 'minzoom', 'pos', 'colour', 'coastline', 'summary',
-        'prereqs', 'related', 'resources', 'page', 'sources', 'notes', 'children_complete', 'status', 'former_ids',
-        'added', 'updated']
+        'prereqs', 'related', 'effort', 'resources', 'page', 'sources', 'notes', 'children_complete', 'status',
+        'former_ids', 'added', 'updated']
 LISTS = ['aliases', 'also_in', 'prereqs', 'related', 'resources', 'sources', 'former_ids']
 ID = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 PLACEHOLDER = re.compile(r'is included under|is a topic in|\bthis (topic|concept)\b|\bvarious\b|\betc\.', re.I)
@@ -394,6 +394,12 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
             errors += [f'{where} {key} names unknown place {x}' for x in place.get(key, []) if x not in m.places]
             if pid in place.get(key, []):
                 errors.append(f'{where} {key} names itself')
+            errors += [f'{where} {key} names {x} twice' for x, n in Counter(place.get(key, [])).items() if n > 1]
+        both = set(place.get('prereqs', [])) & set(place.get('related', []))
+        errors += [f'{where} {x} is both a prerequisite and related; keep one' for x in sorted(both)]
+        if 'effort' in place and (not isinstance(place['effort'], (int, float)) or isinstance(place['effort'], bool)
+                                  or not 0 < place['effort'] <= 100):
+            errors.append(f'{where} effort must be a number from 0 to 100 (default 1)')
         zoom = place.get('minzoom')
         if not isinstance(zoom, int) or zoom < KINDS[kind] or zoom > MAX_ZOOM:
             errors.append(f'{where} minzoom must be an integer from {KINDS[kind]} to {MAX_ZOOM}')
@@ -460,7 +466,33 @@ def graph_errors(m):
     for pid in sorted(m.places):
         if pid not in state:
             visit(pid, [pid])
+    for pid, place in sorted(m.places.items()):
+        family = set(m.ancestors(pid)) | set(m.descendants(pid))
+        for key in ('prereqs', 'related'):
+            errors += [f'{pid}: {key} names {x}, which contains it or lies inside it; roads join separate places'
+                       for x in place.get(key, []) if x in family]
     return errors
+
+
+def redundant_prereqs(m):
+    """(place, prereq, via): prereq is already required through another listed prerequisite, so its road is clutter."""
+    memo = {}
+
+    def needs(pid):
+        if pid not in memo:
+            memo[pid] = set()
+            for x in m.places[pid].get('prereqs', []):
+                memo[pid] |= {x} | needs(x)
+        return memo[pid]
+
+    found = []
+    for pid, place in sorted(m.places.items()):
+        pre = place.get('prereqs', [])
+        for x in pre:
+            via = next((y for y in pre if y != x and x in needs(y)), None)
+            if via:
+                found.append((pid, x, via))
+    return found
 
 
 def geometry_errors(m):
@@ -655,6 +687,9 @@ def report(m, root=ROOT, today=None):
                        not (p.get('prereqs') or p.get('related') or any(pid in q.get('prereqs', []) + q.get('related', [])
                                                                         for q in m.places.values())))
     out += ['', 'Places with no roads: ' + (', '.join(f'{k} {n}' for k, n in roadless.items()) or 'none')]
+    extra = redundant_prereqs(m)
+    out += ['', f'Prerequisites already implied by another one (remove them): {len(extra)}'] + \
+           [f'  {pid}: {x} (already needed for {via})' for pid, x, via in extra[:30]]
 
     mentions = unattached_mentions(m, root)
     ranked = sorted(mentions.items(), key=lambda kv: (-len(kv[1]), kv[0]))
@@ -722,6 +757,7 @@ KIND_ORDER = list(KINDS)
 # Child depth → zoom, relative to the children's minzoom, at which the borders between their territories appear.
 # Only subfields have drawn borders: a border around every topic turns the map into a Voronoi diagram.
 BORDER_LEVELS = {1: -1}
+ROAD_BOW = 0.12  # how far a road bows sideways, as a fraction of its length
 
 
 def ranks(m):
@@ -754,6 +790,46 @@ def border_segments(m):
     return [(level, start, *a, *b) for (a, b), (level, start) in sorted(segments.items())]
 
 
+def road_control(a, b):
+    """Control point of the quadratic curve from a to b, bowed to the right of the direction of travel
+    (the y axis points down).
+    map.js computes the same curve, so a road drawn from a tile and a route drawn from the index coincide."""
+    k = ROAD_BOW
+    return ((a[0] + b[0]) / 2 - (b[1] - a[1]) * k, (a[1] + b[1]) / 2 + (b[0] - a[0]) * k)
+
+
+def roads(m):
+    """(kind, from zoom, a, b): a prerequisite road runs from the prerequisite to the place that needs it (kind 0);
+    a related road joins two places in id order (kind 1). A road appears once both of its ends are on the map."""
+    out = {}
+    for pid in sorted(m.places):
+        place = m.places[pid]
+        if not m.placed(pid) or place['kind'] == 'continent':
+            continue
+        for kind, key in ((0, 'prereqs'), (1, 'related')):
+            for x in place.get(key, []):
+                if x not in m.places or not m.placed(x) or m.places[x]['kind'] == 'continent':
+                    continue
+                a, b = (x, pid) if kind == 0 else tuple(sorted((x, pid)))
+                start = max(m.places[a]['minzoom'], m.places[b]['minzoom'])
+                if (a, b) not in out and (b, a) not in out:
+                    out[(a, b)] = (kind, start)
+    return [(kind, start, a, b) for (a, b), (kind, start) in sorted(out.items())]
+
+
+def curve_tiles(a, c, b, z):
+    """Tiles a quadratic curve passes through at zoom z."""
+    size, n = WORLD / 2 ** z, 2 ** z
+    steps = max(1, math.ceil((dist(a, c) + dist(c, b)) / (size / 4)))
+    out = set()
+    for i in range(steps + 1):
+        t = i / steps
+        x = (1 - t) ** 2 * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0]
+        y = (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]
+        out.add((min(n - 1, max(0, int(x // size))), min(n - 1, max(0, int(y // size)))))
+    return out
+
+
 def segment_tiles(x1, y1, x2, y2, z):
     """Tiles a segment passes through at zoom z."""
     size, n = WORLD / 2 ** z, 2 ** z
@@ -772,7 +848,7 @@ def build_tiles(m, out):
     continent = {c['id']: i for i, c in enumerate(m.world)}
     placed = [pid for pid, p in m.places.items() if 'pos' in p and p['kind'] != 'continent']
     top = max([m.places[pid]['minzoom'] for pid in placed] + [2])
-    tiles = defaultdict(lambda: {'p': [], 'b': []})
+    tiles = defaultdict(lambda: {'p': [], 'b': [], 'r': []})
     for pid in sorted(placed, key=rank.get):
         p = m.places[pid]
         x, y = p['pos']
@@ -785,6 +861,12 @@ def build_tiles(m, out):
         for z in range(start, top + 1):
             for tx, ty in segment_tiles(x1, y1, x2, y2, z):
                 tiles[(z, tx, ty)]['b'].append([sid, level, start, x1, y1, x2, y2])
+    for rid, (kind, start, a, b) in enumerate(roads(m)):
+        pa, pb = m.places[a]['pos'], m.places[b]['pos']
+        control = road_control(pa, pb)
+        for z in range(start, top + 1):
+            for tx, ty in curve_tiles(pa, control, pb, z):
+                tiles[(z, tx, ty)]['r'].append([rid, kind, start, *pa, *pb, a, b, int(m.continent(a) != m.continent(b))])
     digest = hashlib.sha256()
     index = [[] for _ in range(top + 1)]
     for (z, x, y), tile in sorted(tiles.items()):
@@ -804,7 +886,8 @@ def site_href(href):
 
 
 def build_index(m, out):
-    """Write search.json (every place, compact) and cards/<continent>.json (what a place card shows); return a hash."""
+    """Write search.json (every place, compact), cards/<continent>.json (what a place card shows) and routes.json
+    (the prerequisite graph that directions search); return a hash."""
     import shutil
     target = out / 'cards'
     if target.exists():
@@ -829,8 +912,10 @@ def build_index(m, out):
         if p['kind'] in ('continent', 'subfield') or m.children[pid]:
             card['t'] = [[round(x), round(y)] for x, y in m.territory(pid)]
         cards[m.continent(pid)][pid] = {k: v for k, v in card.items() if v}
+    routes = {'pre': {pid: p['prereqs'] for pid, p in sorted(m.places.items()) if p.get('prereqs')},
+              'effort': {pid: p['effort'] for pid, p in sorted(m.places.items()) if p.get('effort', 1) != 1}}
     digest = hashlib.sha256()
-    for name, data in [('search.json', search)] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
+    for name, data in [('search.json', search), ('routes.json', routes)] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
         text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
         (out / name).write_text(text)
         digest.update(name.encode() + text.encode())
@@ -903,6 +988,19 @@ def synthetic(count, seed=1):
     m = Map(world, files)
     for c in concepts:
         around(c, 8, per_concept, 'result', 'Result')
+    # Roads as dense as a well-connected map: each place needs the sibling before it, and every fifth is related
+    # to a place in a neighbouring subfield (or, rarely, field).
+    m = Map(world, files)
+    for parent, kids in m.children.items():
+        kids = sorted(kids)
+        for a, b in zip(kids, kids[1:]):
+            if m.places[b]['kind'] != 'subfield':
+                m.places[b]['prereqs'] = [a]
+    pool = [pid for pid, p in m.places.items() if p['kind'] in ('topic', 'concept')]
+    for pid in pool[::5]:
+        other = rng.choice(pool)
+        if other != pid and m.places[pid]['minzoom'] == m.places[other]['minzoom']:
+            m.places[pid]['related'] = [other]
     return Map(world, files)
 
 

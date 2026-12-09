@@ -17,6 +17,7 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [24464, 11425],
+    "prereqs": ["density-operator", "spectral-theorem"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -138,6 +139,7 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [30691, 20607],
+    "prereqs": ["tensor-product", "qubits"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -160,6 +162,7 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [29758, 19140],
+    "prereqs": ["bipartite-entanglement", "hadamard-gate", "controlled-not-gate"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -205,6 +208,7 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [30375, 17335],
+    "prereqs": ["von-neumann-entropy", "bipartite-entanglement"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -426,6 +430,8 @@
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [27126, 17033],
+    "prereqs": ["bell-states", "pauli-gates"],
+    "related": ["superdense-coding"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -437,6 +443,7 @@
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [29349, 15998],
+    "prereqs": ["bell-states", "pauli-gates"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -492,6 +499,7 @@
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [28047, 16251],
+    "prereqs": ["unitary-operators", "tensor-product"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"

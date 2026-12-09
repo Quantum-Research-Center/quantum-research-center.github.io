@@ -1,7 +1,7 @@
 // Drive the quantum map in headless Chrome: screenshots for checking by eye, and the render benchmark.
 //   node tests/js/quantum_map_browser.js [--root DIR] [--size 1400x900] [--dark] [--reduced]
 //        [--view x,y,z --shot out.png]... [--bench FROM_X,FROM_Y,FROM_Z:TO_X,TO_Y,TO_Z] [--throttle 4]
-//        [--eval 'async function body']... [--hash '#place=id'] [--interact]
+//        [--eval 'async function body']... [--hash '#place=id'] [--snap out.png] [--interact]
 // DIR defaults to the repository (build it first); for the 50,000-place benchmark world use
 //   python3 quantum-map/build.py synthetic /tmp/qmap-bench && node tests/js/quantum_map_browser.js --root /tmp/qmap-bench --bench …
 'use strict';
@@ -85,6 +85,12 @@ async function main() {
     if (args[i] !== '--eval') continue;
     // An async function body run in the page; its JSON result is printed on one line prefixed "eval:".
     console.log('eval: ' + JSON.stringify(await evaluate(`(async () => { ${args[i + 1]} })()`)));
+  }
+  if (opt('--snap')) {  // the view as the URL and the evals left it
+    await evaluate('quantumMap.idle()');
+    const png = await send('Page.captureScreenshot', {format: 'png'});
+    fs.writeFileSync(opt('--snap'), Buffer.from(png.result.data, 'base64'));
+    console.log(`${opt('--snap')}: ${JSON.stringify(await evaluate('quantumMap.stats()'))}`);
   }
   if (args.includes('--interact')) {
     // Real input events through Chrome; prints the view after each so tests can check the response.

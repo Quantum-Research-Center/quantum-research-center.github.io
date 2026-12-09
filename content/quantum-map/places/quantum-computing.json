@@ -17,6 +17,7 @@
     "parent": "computational-models",
     "minzoom": 4,
     "pos": [45518, 18291],
+    "prereqs": ["born-rule", "dirac-notation"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -39,6 +40,7 @@
     "parent": "computational-models",
     "minzoom": 4,
     "pos": [47202, 20109],
+    "prereqs": ["qubits", "unitary-operators", "tensor-product", "projective-measurement"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -127,6 +129,7 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [58392, 26171],
+    "prereqs": ["quantum-circuits"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -138,6 +141,7 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [56068, 27438],
+    "prereqs": ["quantum-circuits"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -183,6 +187,7 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [55652, 25501],
+    "prereqs": ["quantum-circuits"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -228,6 +233,7 @@
     "parent": "quantum-gates",
     "minzoom": 4,
     "pos": [57544, 27098],
+    "prereqs": ["controlled-not-gate"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -251,6 +257,7 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [58874, 21436],
+    "prereqs": ["controlled-unitaries", "hadamard-gate"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -262,6 +269,7 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [58453, 23675],
+    "prereqs": ["quantum-fourier-transform"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -273,6 +281,7 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [57324, 23169],
+    "prereqs": ["phase-estimation"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -284,6 +293,8 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [55383, 22982],
+    "prereqs": ["hadamard-gate", "controlled-unitaries"],
+    "related": ["quantum-walks"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -295,6 +306,7 @@
     "parent": "quantum-algorithms",
     "minzoom": 4,
     "pos": [56205, 21190],
+    "prereqs": ["grovers-algorithm"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -510,6 +522,7 @@
     "parent": "fault-tolerance",
     "minzoom": 4,
     "pos": [51809, 27055],
+    "prereqs": ["logical-qubits", "decoding"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -698,6 +711,7 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [44152, 22645],
+    "prereqs": ["pauli-gates", "commutators"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -709,6 +723,7 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [40585, 22039],
+    "prereqs": ["stabilizer-codes"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -720,6 +735,8 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [41128, 24380],
+    "prereqs": ["toric-code", "syndrome-measurement"],
+    "related": ["color-codes", "lattice-surgery"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -731,6 +748,7 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [42448, 25140],
+    "prereqs": ["css-codes"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -810,6 +828,7 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [43189, 20465],
+    "prereqs": ["stabilizer-codes", "controlled-not-gate"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -821,6 +840,7 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [42478, 23855],
+    "prereqs": ["stabilizer-codes"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -832,6 +852,7 @@
     "parent": "quantum-error-correction",
     "minzoom": 4,
     "pos": [40896, 20877],
+    "prereqs": ["syndrome-measurement"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"

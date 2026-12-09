@@ -28,6 +28,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [10230, 18534],
+    "prereqs": ["hilbert-space"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -39,6 +40,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [8346, 17094],
+    "prereqs": ["state-vectors"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -50,6 +52,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [8144, 20092],
+    "prereqs": ["hilbert-space"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -61,6 +64,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [6144, 19355],
+    "prereqs": ["hilbert-space"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -72,6 +76,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [5715, 16889],
+    "prereqs": ["hilbert-space"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -83,6 +88,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [7227, 19270],
+    "prereqs": ["linear-operators"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -94,6 +100,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [9273, 19516],
+    "prereqs": ["hermitian-operators", "eigenvalues-and-eigenvectors"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -105,6 +112,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [6941, 17048],
+    "prereqs": ["linear-operators"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -116,6 +124,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [6233, 15719],
+    "prereqs": ["linear-operators", "inner-product"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -127,6 +136,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [8796, 18357],
+    "prereqs": ["linear-operators", "inner-product"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -138,6 +148,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [9599, 17394],
+    "prereqs": ["linear-operators", "inner-product"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -172,6 +183,7 @@
     "parent": "quantum-states",
     "minzoom": 5,
     "pos": [10833, 11394],
+    "prereqs": ["state-vectors"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -183,6 +195,7 @@
     "parent": "quantum-states",
     "minzoom": 4,
     "pos": [10901, 12638],
+    "prereqs": ["superposition", "inner-product"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -194,6 +207,7 @@
     "parent": "quantum-states",
     "minzoom": 4,
     "pos": [12678, 11763],
+    "prereqs": ["probability-amplitudes"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -216,6 +230,7 @@
     "parent": "quantum-states",
     "minzoom": 4,
     "pos": [10387, 10765],
+    "prereqs": ["density-operator"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -228,6 +243,7 @@
     "parent": "quantum-states",
     "minzoom": 4,
     "pos": [11953, 10626],
+    "prereqs": ["born-rule", "projectors"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -239,6 +255,7 @@
     "parent": "quantum-states",
     "minzoom": 4,
     "pos": [10202, 11899],
+    "prereqs": ["qubits"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -283,6 +300,7 @@
     "parent": "dynamics",
     "minzoom": 4,
     "pos": [11356, 20956],
+    "prereqs": ["hamiltonian", "state-vectors"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -294,6 +312,7 @@
     "parent": "dynamics",
     "minzoom": 4,
     "pos": [9354, 23380],
+    "prereqs": ["schrodinger-equation", "unitary-operators"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -305,6 +324,7 @@
     "parent": "dynamics",
     "minzoom": 4,
     "pos": [9737, 22565],
+    "prereqs": ["hermitian-operators"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -415,6 +435,7 @@
     "parent": "measurement",
     "minzoom": 4,
     "pos": [6568, 24458],
+    "prereqs": ["spectral-theorem"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -426,6 +447,7 @@
     "parent": "measurement",
     "minzoom": 4,
     "pos": [5289, 22190],
+    "prereqs": ["observables", "projectors", "born-rule"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -768,6 +790,7 @@
     "parent": "foundations-and-interpretations",
     "minzoom": 4,
     "pos": [14413, 12643],
+    "prereqs": ["bipartite-entanglement", "projective-measurement"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"
@@ -859,6 +882,7 @@
     "parent": "foundations-and-interpretations",
     "minzoom": 4,
     "pos": [15591, 12405],
+    "prereqs": ["density-operator", "bipartite-entanglement"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08"

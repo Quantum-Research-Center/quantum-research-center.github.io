@@ -49,4 +49,5 @@ scripts/.generated-manifest.json
 /quantum-map/index.html
 /quantum-map/tiles/
 /quantum-map/search.json
+/quantum-map/routes.json
 /quantum-map/cards/

@@ -1,4 +1,4 @@
-// Quantum map renderer (content/quantummap.md §A6): tiles, semantic zoom, labels with collision.
+// Quantum map renderer (content/quantummap.md §A6): tiles, semantic zoom, labels with collision, roads, directions.
 (() => {
   'use strict';
   const meta = JSON.parse(document.getElementById('map-data').textContent);
@@ -27,6 +27,8 @@
   const styleOf = kind => STYLE[KIND[kind]] || LEAF;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const fade = (from, z) => clamp((z - from + FADE) / FADE, 0, 1);
+  const ROAD_BOW = 0.12;  // as build.py: a road bows to the right of its direction of travel
+  const control = (x1, y1, x2, y2) => [(x1 + x2) / 2 - (y2 - y1) * ROAD_BOW, (y1 + y2) / 2 + (x2 - x1) * ROAD_BOW];
 
   // Palette from the site's tokens, so light and dark themes both work.
   let palette;
@@ -35,6 +37,7 @@
     const css = getComputedStyle(document.documentElement), v = name => css.getPropertyValue(name).trim() || '#888';
     palette = {
       sea: v('--blue-wash'), heading: v('--heading'), soft: v('--ink-soft'), muted: v('--muted'),
+      route: v('--blue-strong'), onRoute: v('--on-blue'), card: v('--card'),
       dark: document.documentElement.dataset.theme === 'dark', land: continents.map(c => v(c.colour)),
       family: getComputedStyle(host).fontFamily || 'system-ui, sans-serif',
     };
@@ -201,6 +204,7 @@
     return {
       places: d.p.map(r => ({id: r[0], name: r[1], kind: r[2], x: r[3], y: r[4], minzoom: r[5], rank: r[6], c: r[7]})),
       borders: d.b.map(r => ({id: r[0], level: r[1], from: r[2], x1: r[3], y1: r[4], x2: r[5], y2: r[6]})),
+      roads: (d.r || []).map(r => ({id: r[0], kind: r[1], from: r[2], x1: r[3], y1: r[4], x2: r[5], y2: r[6], a: r[7], b: r[8], cross: r[9]})),
     };
   }
   function want(key) {
@@ -280,9 +284,10 @@
       ctx.stroke();
     });
 
-    const tiles = gather(), places = new Map(), borders = new Map();
+    const tiles = gather(), places = new Map(), borders = new Map(), roads = new Map();
     for (const t of tiles.values()) {
       for (const b of t.data.borders) borders.set(b.id, b);
+      for (const r of t.data.roads) roads.set(r.id, r);
       for (const p of t.data.places) places.set(p.id, p);
     }
     const groups = new Map();
@@ -304,6 +309,8 @@
     }
     ctx.setLineDash([]);
     const sel = selection && selection.e;
+    drawRoads(roads, z, sel && sel.id, inView);
+    const routeMarks = drawRoute();
     if (sel && selection.shape) {
       ctx.beginPath();
       selection.shape.forEach(([x, y], j) => j ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)));
@@ -348,11 +355,41 @@
 
     const visible = [...places.values()].filter(p => p.minzoom - FADE <= z && inView(p.x, p.y, 40 / s));
     if (sel && sel.kind !== 0 && !places.has(sel.id) && inView(sel.x, sel.y, 40 / s)) visible.push({...sel, rank: -1});
-    const selId = sel && sel.id, alpha = p => p.id === selId ? 1 : fade(p.minzoom, z);
+    for (const [id, mark] of routeMarks) {  // every step of a route is labelled when there is room, at any zoom
+      const known = visible.find(p => p.id === id);
+      if (known) known.rank = -0.5;
+      else if (inView(mark.e.x, mark.e.y, 40 / s)) visible.push({...mark.e, rank: -0.5});
+    }
+    const selId = sel && sel.id, alpha = p => p.id === selId || routeMarks.has(p.id) ? 1 : fade(p.minzoom, z);
     visible.sort((p, q) => (q.id === selId) - (p.id === selId) || p.rank - q.rank);  // the selection labels first
+    for (const [id, mark] of routeMarks) {
+      const x = sx(mark.e.x), y = sy(mark.e.y), r = mark.r;
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = mark.n ? palette.route : palette.card;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = mark.n ? palette.card : palette.route;
+      ctx.stroke();
+      if (mark.n) {
+        ctx.font = `700 ${r > 9 ? 12 : 11}px ${palette.family}`;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = palette.onRoute;
+        ctx.fillText(String(mark.n), x, y + 0.5);
+      }
+      claim([x - r - 1, y - r - 1, x + r + 1, y + r + 1]);
+      hits.push({id, b: [x - r - 2, y - r - 2, x + r + 2, y + r + 2]});
+      if (id === selId) {
+        ctx.beginPath();
+        ctx.arc(x, y, r + 4, 0, 2 * Math.PI);
+        ctx.strokeStyle = palette.heading;
+        ctx.stroke();
+      }
+    }
     for (const p of visible) {
       const st = styleOf(p.kind);
-      if (st.region) continue;  // regions are named, not marked
+      if (st.region || routeMarks.has(p.id)) continue;  // regions are named, not marked; route steps are numbered
       ctx.globalAlpha = alpha(p);
       ctx.fillStyle = palette.land[p.c];
       ctx.beginPath();
@@ -372,7 +409,8 @@
     }
     ctx.textAlign = 'left';
     for (const p of visible) {
-      const st = styleOf(p.kind);
+      const mark = routeMarks.get(p.id);
+      const st = mark ? {...styleOf(p.kind), r: mark.r, caps: false, region: false, last: undefined} : styleOf(p.kind);
       if (st.last !== undefined && z > p.minzoom + st.last && p.id !== selId) continue;
       const x = sx(p.x), y = sy(p.y), text = st.caps ? p.name.toUpperCase() : p.name;
       const font = `${st.weight} ${st.size}px ${palette.family}`;
@@ -393,9 +431,77 @@
     ctx.letterSpacing = '0px';
     ctx.globalAlpha = 1;
 
+    ctx.textAlign = 'left';
     const level = LEVELS.find(([limit]) => z < limit)[1];
     if (levelText.textContent !== level) levelText.textContent = level;
-    return {places: places.size, labels: visible.length};
+    return {places: places.size, labels: visible.length, roads: roads.size};
+  }
+  function curve(x1, y1, x2, y2) {
+    const [cx, cy] = control(x1, y1, x2, y2);
+    ctx.moveTo(sx(x1), sy(y1));
+    ctx.quadraticCurveTo(sx(cx), sy(cy), sx(x2), sy(y2));
+  }
+  // Roads: prerequisite roads solid, related roads dashed; wider for roads between larger places.
+  // Roads at the selected place are drawn in its field's colour, so its connections stand out. A road between two
+  // fields is drawn only then (or on a route): foundations feed every field, and their roads would net the sea.
+  function drawRoads(roads, z, selId, inView) {
+    const groups = new Map(), mine = [];
+    for (const r of roads.values()) {
+      const a = fade(r.from, z);
+      if (!a) continue;
+      if (selId && (r.a === selId || r.b === selId)) { mine.push(r); continue; }
+      if (r.cross) continue;
+      const through = !inView(r.x1, r.y1) && !inView(r.x2, r.y2);  // passing through: neither end is on screen
+      const key = r.kind + '|' + r.from + '|' + a.toFixed(2) + '|' + through;
+      if (!groups.has(key)) groups.set(key, {kind: r.kind, from: r.from, a: through ? a * 0.45 : a, list: []});
+      groups.get(key).list.push(r);
+    }
+    const width = from => from <= 2 ? 2.2 : from <= 4 ? 1.6 : from <= 6 ? 1.2 : 1;
+    ctx.strokeStyle = palette.soft;
+    ctx.lineCap = 'round';
+    for (const g of groups.values()) {
+      ctx.beginPath();
+      for (const r of g.list) curve(r.x1, r.y1, r.x2, r.y2);
+      ctx.globalAlpha = g.a * (g.kind ? 0.22 : 0.3);
+      ctx.lineWidth = width(g.from);
+      ctx.setLineDash(g.kind ? [3, 4] : []);
+      ctx.stroke();
+    }
+    if (mine.length) {
+      ctx.strokeStyle = palette.land[selection.e.c];
+      for (const r of mine) {
+        ctx.beginPath();
+        curve(r.x1, r.y1, r.x2, r.y2);
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = width(r.from) + 1;
+        ctx.setLineDash(r.kind ? [3, 4] : []);
+        ctx.stroke();
+      }
+    }
+    ctx.setLineDash([]);
+    ctx.lineCap = 'butt';
+  }
+  // The route: its roads in the route colour (dashed where they leave something you already know), and a map of
+  // place id → {e, n, r} for the numbered step markers (n = 0 marks a known place the route starts from).
+  function drawRoute() {
+    const marks = new Map();
+    if (!dir.open || !dir.steps.length || !index) return marks;
+    ctx.strokeStyle = palette.route;
+    ctx.lineCap = 'round';
+    for (const [a, b, known] of dir.edges) {
+      const p = index.byId.get(a), q = index.byId.get(b);
+      ctx.beginPath();
+      curve(p.x, p.y, q.x, q.y);
+      ctx.globalAlpha = known ? 0.55 : 0.75;
+      ctx.lineWidth = known ? 2 : 3.5;
+      ctx.setLineDash(known ? [5, 5] : []);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.lineCap = 'butt';
+    for (const id of dir.from) marks.set(id, {e: index.byId.get(id), n: 0, r: 6});
+    dir.steps.forEach((id, i) => marks.set(id, {e: index.byId.get(id), n: i + 1, r: i === dir.steps.length - 1 ? 11 : 9}));
+    return marks;
   }
 
   // Frame loop: draw only when something changed.
@@ -414,12 +520,12 @@
     if (!anim && !momentum && !inflight && !queue.length) { const w = waiters; waiters = []; w.forEach(f => f()); }
   }
 
-  // Selection, the place card, search and the address bar.
+  // Selection, the place card, search, directions and the address bar.
   const card = document.getElementById('qmap-card');
-  const input = document.getElementById('qmap-q');
-  const results = document.getElementById('qmap-results');
-  let hits = [], selection = null, index = null, indexing = null;
+  const dirBox = document.getElementById('qmap-dir');
+  let hits = [], selection = null, index = null, indexing = null, routing = null;
   const cards = new Map();
+  const dir = {open: false, from: [], to: null, steps: [], edges: [], effort: 0, done: new Set()};
   const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').toLowerCase();
   const kindName = k => KIND[k][0].toUpperCase() + KIND[k].slice(1);
   function loadIndex() {
@@ -435,6 +541,11 @@
       return index;
     });
     return indexing;
+  }
+  const resolve = id => index && (index.byId.has(id) ? id : index.former.get(id));
+  function loadRoutes() {
+    if (!routing) routing = fetch(`routes.json?v=${meta.version}`).then(r => r.json());
+    return routing;
   }
   function loadCards(c) {
     const id = continents[c].id;
@@ -453,38 +564,42 @@
     }
     return null;
   }
-  function inset() {  // width of map hidden behind the panel on wide screens
-    return card.hidden || W < 720 ? 0 : card.getBoundingClientRect().right - canvas.getBoundingClientRect().left;
+  function covered() {  // map hidden by the open panel: [left, bottom] px (a side panel when wide, a bottom sheet on phones)
+    const open = !card.hidden ? card : !dirBox.hidden ? dirBox : null;
+    if (!open) return [0, 0];
+    const p = open.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+    return W < 720 ? [0, Math.max(0, c.bottom - p.top)] : [p.right - c.left, 0];
+  }
+  function framing(box, most) {  // the view that shows a world box [x0, y0, x1, y1] in the uncovered part of the map
+    const [left, bottom] = covered();
+    const z = clamp(Math.log2(Math.min((W - left) / ((box[2] - box[0]) * 1.15 || 1), (H - bottom) / ((box[3] - box[1]) * 1.15 || 1)) * 256),
+      minZoom, Math.min(most, MAX_ZOOM));
+    const s = 2 ** z / 256;
+    return {x: (box[0] + box[2]) / 2 - left / 2 / s, y: (box[1] + box[3]) / 2 + bottom / 2 / s, z};
   }
   function targetFor(e) {
-    let x = e.x, y = e.y, z;
-    if (e.kind === 0) {
-      const b = continents[e.c].box;
-      z = Math.log2(Math.min((W - inset()) / ((b[2] - b[0]) * 1.15), H / ((b[3] - b[1]) * 1.15)) * 256);
-      x = (b[0] + b[2]) / 2; y = (b[1] + b[3]) / 2;
-    } else {
-      z = Math.max(e.minzoom + 1, view.z);
-    }
-    z = clamp(z, minZoom, MAX_ZOOM);
-    return {x: x - inset() / 2 / (2 ** z / 256), y, z};
+    if (e.kind === 0) return framing(continents[e.c].box, MAX_ZOOM);
+    const z = clamp(Math.max(e.minzoom + 1, view.z), minZoom, MAX_ZOOM), [left, bottom] = covered(), s = 2 ** z / 256;
+    return {x: e.x - left / 2 / s, y: e.y + bottom / 2 / s, z};
+  }
+  function go(t, instant) {
+    if (instant || reduced.matches) { stopMotion(); Object.assign(view, t); settle(); request(); } else animateTo(t);
   }
   async function select(id, {fly = false, instant = false, focus = false} = {}) {
     const ix = await loadIndex();
-    id = ix.byId.has(id) ? id : ix.former.get(id);
+    id = resolve(id);
     const e = id && ix.byId.get(id);
     if (!e) return false;
     selection = {id, e, shape: null};
-    renderCard(e, null, focus);
-    if (fly) {
-      const t = targetFor(e);
-      if (instant || reduced.matches) { stopMotion(); Object.assign(view, t); settle(); } else animateTo(t);
-    }
+    if (!dir.open) renderCard(e, null, focus);
+    else markStep();
+    if (fly) go(targetFor(e), instant);
     writeHash(true);
     request();
     const data = (await loadCards(e.c))[id] || {};
     if (!selection || selection.id !== id) return true;
     selection.shape = data.t || null;
-    renderCard(e, data, false);
+    if (!dir.open) renderCard(e, data, false);
     request();
     return true;
   }
@@ -493,6 +608,7 @@
     selection = null;
     card.hidden = true;
     card.replaceChildren();
+    markStep();
     writeHash(true);
     request();
   }
@@ -531,6 +647,9 @@
     }
     const also = e.aliases.length ? ` · also called ${e.aliases.join(', ')}` : '';
     nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + also}));
+    if (e.kind) nodes.push(el('div', {className: 'qmap-actions'},
+      el('button', {type: 'button', textContent: 'Directions to here', onclick: () => openDirections([], e.id, {fit: true, focus: 'steps'})}),
+      el('button', {type: 'button', textContent: 'Directions from here', onclick: () => openDirections([e.id], null, {focus: 'to'})})));
     const summary = el('p', {className: 'summary'});
     if (!data) summary.textContent = 'Loading…';
     else if (data.s) summary.textContent = data.s;
@@ -550,12 +669,13 @@
     if (focus) title.focus({preventScroll: true});
   }
 
-  let found = [], active = -1;
-  function find(q) {
+  // Search: one matcher, used by the search box and both directions fields (ARIA combobox pattern).
+  function find(q, skip = new Set()) {
     q = norm(q.trim());
     if (!q || !index) return [];
     const scored = [];
     for (const e of index.list) {
+      if (skip.has(e.id)) continue;
       let best = 9;
       for (const k of e.keys) {
         const rank = k === q ? 0 : k.startsWith(q) ? 1 : k.split(/[\s\-–/]+/).some(w => w.startsWith(q)) ? 2 : k.includes(q) ? 3 : 9;
@@ -565,59 +685,150 @@
     }
     return scored.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).slice(0, 8).map(r => r[3]);
   }
-  function openResults(open) { results.hidden = !open; input.setAttribute('aria-expanded', String(open)); }
-  function showResults() {
-    found = find(input.value);
-    active = found.length ? 0 : -1;
-    results.replaceChildren(...found.map((e, i) => {
-      const li = el('li', {id: `qmap-r${i}`, role: 'option'}, el('span', {className: 'name', textContent: e.name}),
-        el('span', {className: 'where', textContent: chain(e).map(p => p.name).join(' › ') || 'Field'}));
-      li.addEventListener('mousedown', ev => { ev.preventDefault(); choose(i); });
-      return li;
-    }));
-    if (!found.length && input.value.trim()) results.append(el('li', {className: 'empty', textContent: 'No place by that name yet.'}));
-    openResults(!!input.value.trim());
-    mark();
+  function combobox(input, results, choose, {skip = () => new Set(), keep = false} = {}) {
+    let found = [], active = -1;
+    const prefix = results.id;
+    const open = on => { results.hidden = !on; input.setAttribute('aria-expanded', String(on)); };
+    function show() {
+      found = find(input.value, skip());
+      active = found.length ? 0 : -1;
+      results.replaceChildren(...found.map((e, i) => {
+        const li = el('li', {id: `${prefix}-${i}`, role: 'option'}, el('span', {className: 'name', textContent: e.name}),
+          el('span', {className: 'where', textContent: chain(e).map(p => p.name).join(' › ') || 'Field'}));
+        li.addEventListener('mousedown', ev => { ev.preventDefault(); pick(i); });
+        return li;
+      }));
+      if (!found.length && input.value.trim()) results.append(el('li', {className: 'empty', textContent: 'No place by that name yet.'}));
+      open(!!input.value.trim());
+      mark();
+    }
+    function mark() {
+      [...results.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === active)));
+      if (active >= 0) { input.setAttribute('aria-activedescendant', `${prefix}-${active}`); results.children[active].scrollIntoView({block: 'nearest'}); }
+      else input.removeAttribute('aria-activedescendant');
+    }
+    function pick(i) {
+      const e = found[i];
+      if (!e) return;
+      input.value = keep ? e.name : '';
+      open(false);
+      choose(e);
+    }
+    input.addEventListener('focus', loadIndex);
+    input.addEventListener('input', () => loadIndex().then(show));
+    input.addEventListener('blur', () => open(false));
+    input.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowDown' && found.length) { active = (active + 1) % found.length; mark(); }
+      else if (ev.key === 'ArrowUp' && found.length) { active = (active - 1 + found.length) % found.length; mark(); }
+      else if (ev.key === 'Enter') loadIndex().then(() => { if (!found.length) show(); pick(Math.max(0, active)); });
+      else if (ev.key === 'Escape' && !results.hidden) open(false);
+      else if (ev.key === 'Escape' && input.value) input.value = '';
+      else return;
+      ev.preventDefault();
+      ev.stopPropagation();
+    });
   }
-  function mark() {
-    [...results.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === active)));
-    if (active >= 0) { input.setAttribute('aria-activedescendant', `qmap-r${active}`); results.children[active].scrollIntoView({block: 'nearest'}); }
-    else input.removeAttribute('aria-activedescendant');
-  }
-  function choose(i) {
-    const e = found[i];
-    if (!e) return;
-    input.value = e.name;
-    openResults(false);
-    select(e.id, {fly: true});
-  }
-  input.addEventListener('focus', loadIndex);
-  input.addEventListener('input', () => loadIndex().then(showResults));
-  input.addEventListener('blur', () => openResults(false));
-  input.addEventListener('keydown', ev => {
-    if (ev.key === 'ArrowDown' && found.length) { active = (active + 1) % found.length; mark(); }
-    else if (ev.key === 'ArrowUp' && found.length) { active = (active - 1 + found.length) % found.length; mark(); }
-    else if (ev.key === 'Enter') loadIndex().then(() => { if (!found.length) showResults(); choose(Math.max(0, active)); });
-    else if (ev.key === 'Escape') { if (!results.hidden) openResults(false); else input.value = ''; }
-    else return;
-    ev.preventDefault();
-  });
+  const input = document.getElementById('qmap-q');
+  combobox(input, document.getElementById('qmap-results'), e => select(e.id, {fly: true}), {keep: true});
   document.addEventListener('keydown', ev => {
     if (ev.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) { ev.preventDefault(); input.focus(); input.select(); }
     else if (ev.key === 'Escape' && card.contains(ev.target)) { deselect(); canvas.focus(); }
+    else if (ev.key === 'Escape' && dirBox.contains(ev.target)) { closeDirections(); canvas.focus(); }
   });
 
-  // The address bar: #@x,y,zz&place=id. Updated as the view settles; read on load and on hashchange.
+  // Directions (§A6): everything the destination needs, minus everything already known, prerequisites first.
+  const dirTo = document.getElementById('qmap-dir-to'), dirAdd = document.getElementById('qmap-dir-add');
+  const dirFrom = document.getElementById('qmap-dir-from'), dirSummary = document.getElementById('qmap-dir-summary');
+  const dirSteps = document.getElementById('qmap-dir-steps');
+  combobox(dirTo, document.getElementById('qmap-dir-to-results'), e => { dir.to = e.id; dirTo.value = e.name; update({fit: true}); }, {keep: true});
+  combobox(dirAdd, document.getElementById('qmap-dir-add-results'), e => { dir.from.push(e.id); update({fit: !!dir.to}); },
+    {skip: () => new Set([...dir.from, dir.to])});
+  dirBox.querySelector('.qmap-close').addEventListener('click', () => { closeDirections(); canvas.focus(); });
+  function route(routes, from, to) {
+    const pre = id => routes.pre[id] || [];
+    const byName = (a, b) => index.byId.get(a).name.localeCompare(index.byId.get(b).name);
+    const done = new Set(), stack = [...from];
+    while (stack.length) { const x = stack.pop(); if (!done.has(x)) { done.add(x); stack.push(...pre(x)); } }
+    const steps = [], seen = new Set();
+    const visit = id => {  // depth-first, prerequisites in name order: each step comes after everything it needs
+      if (seen.has(id) || done.has(id)) return;
+      seen.add(id);
+      [...pre(id)].sort(byName).forEach(visit);
+      steps.push(id);
+    };
+    if (to) visit(to);
+    const edges = [];
+    for (const s of steps) for (const p of pre(s)) if (seen.has(p) || done.has(p)) edges.push([p, s, !seen.has(p)]);
+    const effort = steps.reduce((t, id) => t + (routes.effort[id] || 1), 0);
+    return {steps, edges, done, effort};
+  }
+  async function update({fit = false, focus = null, instant = false} = {}) {
+    const [, routes] = await Promise.all([loadIndex(), loadRoutes()]);
+    dir.from = dir.from.map(resolve).filter(Boolean);
+    dir.to = resolve(dir.to) || null;
+    Object.assign(dir, route(routes, dir.from, dir.to));
+    dirTo.value = dir.to ? index.byId.get(dir.to).name : '';
+    dirFrom.replaceChildren(...dir.from.map(id => el('li', {}, el('span', {textContent: index.byId.get(id).name}),
+      el('button', {type: 'button', className: 'qmap-remove', textContent: '×', ariaLabel: `Remove ${index.byId.get(id).name}`,
+        onclick: () => { dir.from = dir.from.filter(x => x !== id); update(); dirAdd.focus(); }}))));
+    const to = dir.to && index.byId.get(dir.to);
+    const start = dir.from.length ? 'from what you know' : 'from scratch';
+    dirSummary.textContent = !to ? 'Choose where you want to go.'
+      : !dir.steps.length ? `You already know ${to.name}.`
+      : dir.steps.length === 1 ? `${to.name} has no prerequisites recorded yet, so you can start there.`
+      : `${dir.steps.length} steps ${start}` + (dir.effort !== dir.steps.length ? ` · effort ${+dir.effort.toFixed(1)}` : '') + '.';
+    dirSteps.replaceChildren(...dir.steps.map(id => {
+      const e = index.byId.get(id);
+      return el('li', {}, placeButton(id), el('span', {className: 'where', textContent: chain(e).slice(-1).map(p => p.name).join('')}));
+    }));
+    [...dirSteps.children].forEach((li, i) => { li.dataset.id = dir.steps[i]; li.firstChild.onclick = () => select(dir.steps[i], {fly: true}); });
+    markStep();
+    if (fit && dir.steps.length) {
+      const pts = [...dir.steps, ...dir.edges.map(e => e[0])].map(id => index.byId.get(id));
+      const box = [Math.min(...pts.map(p => p.x)), Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.x)), Math.max(...pts.map(p => p.y))];
+      go(framing(box, (to ? to.minzoom : 4) + 1), instant);
+    }
+    if (focus === 'to') dirTo.focus();
+    else if (focus === 'steps') document.getElementById('qmap-dir-title').focus({preventScroll: true});
+    writeHash(true);
+    request();
+  }
+  function markStep() {
+    for (const li of dirSteps.children) li.toggleAttribute('aria-current', !!selection && li.dataset.id === selection.id);
+  }
+  function openDirections(from, to, opts = {}) {
+    dir.open = true;
+    dir.from = [...from];
+    dir.to = to;
+    card.hidden = true;
+    dirBox.hidden = false;
+    return update(opts);
+  }
+  function closeDirections() {
+    if (!dir.open) return;
+    Object.assign(dir, {open: false, from: [], to: null, steps: [], edges: [], done: new Set()});
+    dirBox.hidden = true;
+    if (selection) { const e = selection.e; renderCard(e, null, false); loadCards(e.c).then(d => { if (selection && selection.e === e) renderCard(e, d[e.id] || {}, false); }); }
+    writeHash(true);
+    request();
+  }
+  document.getElementById('qmap-dir-open').addEventListener('click', () =>
+    dir.open ? closeDirections() : selection && selection.e.kind ? openDirections([], selection.id, {fit: true, focus: 'steps'})
+      : openDirections([], null, {focus: 'to'}));
+
+  // The address bar: #@x,y,zz&place=id&dir=known,known..destination. Updated as the view settles;
+  // read on load and on hashchange.
   let hashTimer = 0, lastHash = '';
   function writeHash(now) {
     clearTimeout(hashTimer);
-    const go = () => {
+    const write = () => {
       const parts = [`@${Math.round(view.x)},${Math.round(view.y)},${+view.z.toFixed(2)}z`];
       if (selection) parts.push('place=' + selection.id);
+      if (dir.open) parts.push(`dir=${dir.from.join(',')}..${dir.to || ''}`);
       const h = '#' + parts.join('&');
       if (h !== lastHash) { lastHash = h; history.replaceState(null, '', h); }
     };
-    if (now) go(); else hashTimer = setTimeout(go, 250);
+    if (now) write(); else hashTimer = setTimeout(write, 250);
   }
   function applyHash(initial) {
     const h = {};
@@ -625,9 +836,17 @@
       const at = /^@(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)z$/.exec(part);
       if (at) h.view = {x: +at[1], y: +at[2], z: +at[3]};
       else if (part.startsWith('place=')) h.place = decodeURIComponent(part.slice(6));
+      else if (part.startsWith('dir=')) {
+        const [from, to] = decodeURIComponent(part.slice(4)).split('..');
+        h.dir = {from: (from || '').split(',').filter(Boolean), to: to || null};
+      }
     }
     if (h.view) { stopMotion(); Object.assign(view, h.view); settle(); request(); }
-    if (h.place && h.place !== (selection && selection.id)) select(h.place, {fly: !h.view, instant: initial, focus: !initial});
+    if (h.dir) {
+      if (!dir.open || h.dir.to !== dir.to || h.dir.from.join() !== dir.from.join())
+        openDirections(h.dir.from, h.dir.to, {fit: !h.view && !h.place, instant: initial});
+    } else closeDirections();
+    if (h.place && h.place !== (selection && selection.id)) select(h.place, {fly: !h.view, instant: initial, focus: !initial && !h.dir});
     else if (!h.place && selection) deselect();
   }
   window.addEventListener('hashchange', () => applyHash(false));
@@ -637,6 +856,8 @@
   window.quantumMap = {
     view: () => ({...view}),
     selected: () => selection && selection.id,
+    directions: () => ({open: dir.open, from: [...dir.from], to: dir.to, steps: [...dir.steps], effort: dir.effort}),
+    route: async (from, to) => { const [, routes] = await Promise.all([loadIndex(), loadRoutes()]); return route(routes, from, to).steps; },
     select: id => select(id, {fly: true}),
     screenOf: id => { const e = index && index.byId.get(id); return e && [(e.x - view.x) * scale() + W / 2, (e.y - view.y) * scale() + H / 2]; },
     setView(x, y, z) { stopMotion(); Object.assign(view, {x, y, z}); settle(); request(); },

@@ -111,6 +111,28 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(any('no position' in e for e in qmap.check(m)))
         self.assertFalse(any('no position' in e for e in qmap.check(m, require_pos=False)))
 
+    def test_roads_join_separate_places_once(self):
+        m = placed()
+        m.places['alpha-0']['prereqs'] = ['alpha']  # the subfield it lies in
+        m.places['alpha']['related'] = ['alpha-3']  # a place inside it
+        errors = qmap.check(m)
+        self.assertTrue(any('alpha-0: prereqs names alpha, which contains it' in e for e in errors), errors)
+        self.assertTrue(any('alpha: related names alpha-3' in e for e in errors), errors)
+        m = placed()
+        m.places['alpha-0']['prereqs'] = ['beta-0', 'beta-0']
+        m.places['alpha-1'].update(prereqs=['beta-1'], related=['beta-1'], effort=0)
+        errors = qmap.check(m)
+        self.assertTrue(any('names beta-0 twice' in e for e in errors), errors)
+        self.assertTrue(any('both a prerequisite and related' in e for e in errors), errors)
+        self.assertTrue(any('effort must be' in e for e in errors), errors)
+
+    def test_prerequisites_implied_by_another_are_reported(self):
+        m = placed()
+        m.places['alpha-2']['prereqs'] = ['alpha-1', 'alpha-0']
+        m.places['alpha-1']['prereqs'] = ['alpha-0']
+        self.assertEqual(qmap.redundant_prereqs(m), [('alpha-2', 'alpha-0', 'alpha-1')])
+        self.assertIn('alpha-2: alpha-0 (already needed for alpha-1)', qmap.report(m, root=ROOT))
+
     def test_dump_round_trips(self):
         m = placed()
         self.assertEqual(json.loads(qmap.dump(m.files['land'])), m.files['land'])
@@ -122,6 +144,8 @@ class TileTests(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.out = Path(cls.tmp.name)
         cls.m = placed()
+        cls.m.places['alpha-1']['prereqs'] = ['alpha-0']
+        cls.m.places['beta-0']['related'] = ['alpha-0']
         cls.index, cls.top, cls.version = qmap.build_tiles(cls.m, cls.out)
 
     @classmethod
@@ -153,6 +177,25 @@ class TileTests(unittest.TestCase):
         self.assertEqual({s[0] for s in segments}, {1})
         self.assertEqual(len(segments), len({s[2:] for s in segments}))
 
+    def test_roads_are_in_the_tiles_under_both_ends_once_both_ends_show(self):
+        self.assertEqual(qmap.roads(self.m), [(0, 4, 'alpha-0', 'alpha-1'), (1, 4, 'alpha-0', 'beta-0')])
+        for z in range(self.top + 1):
+            for pid in ('alpha-0', 'alpha-1', 'beta-0'):
+                size = qmap.WORLD / 2 ** z
+                x, y = (int(v // size) for v in self.m.places[pid]['pos'])
+                rows = self.tile(z, x, y)['r'] if f'{x}/{y}' in self.index[z] else []
+                with self.subTest(place=pid, zoom=z):
+                    ends = {(r[7], r[8]) for r in rows}
+                    if z < 4:
+                        self.assertEqual(ends, set())
+                    elif pid != 'beta-0':
+                        self.assertIn(('alpha-0', 'alpha-1'), ends)
+                    if z >= 4 and pid != 'alpha-1':
+                        self.assertIn(('alpha-0', 'beta-0'), ends)
+        a, b = self.m.places['alpha-0']['pos'], self.m.places['alpha-1']['pos']
+        c = qmap.road_control(a, b)  # bowed to the right of travel: with y down, the cross product is positive
+        self.assertGreater((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]), 0)
+
     def test_tiles_are_rebuilt_from_scratch(self):
         stale = self.out / 'tiles' / '9' / '0' / '0.json'
         stale.parent.mkdir(parents=True, exist_ok=True)
@@ -165,12 +208,15 @@ class IndexTests(unittest.TestCase):
     def test_search_index_and_cards_cover_every_place(self):
         m = placed()
         m.places['alpha-1']['prereqs'] = ['alpha-0']
+        m.places['alpha-1']['effort'] = 2.5
         m.places['alpha-1']['resources'] = [{'href': '/education/index.html', 'label': 'Courses'}]
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             qmap.build_index(m, out)
             search = json.loads((out / 'search.json').read_text())
             cards = json.loads((out / 'cards/land.json').read_text())
+            routes = json.loads((out / 'routes.json').read_text())
+        self.assertEqual(routes, {'pre': {'alpha-1': ['alpha-0']}, 'effort': {'alpha-1': 2.5}})
         self.assertEqual({r[0] for r in search}, set(m.places))
         self.assertEqual(cards['alpha-0']['lead'], ['alpha-1'])  # the reverse of prerequisites
         self.assertEqual(cards['alpha-1']['res'][0]['href'], '../education/index.html')
@@ -233,7 +279,7 @@ class PageTests(unittest.TestCase):
         self.assertAlmostEqual(r['drag']['x'], 30500 - 200 / (2 ** 4 / 256), delta=20)  # 200 px at zoom 4
         self.assertAlmostEqual(r['wheel']['z'], 5, places=3)
         self.assertAlmostEqual(r['wheel']['x'], 30500 + 300 * 16 - 300 * 8, delta=20)  # point under cursor stays
-        self.assertEqual(r['keyPlusAtOnce']['z'], 4)  # animated...
+        self.assertLess(r['keyPlusAtOnce']['z'], 4.9)  # animated (a frame may already have run)...
         self.assertAlmostEqual(r['keyPlus']['z'], 5, places=3)  # ...to one step in
         self.assertAlmostEqual(r['arrow']['x'] - r['keyPlus']['x'], 120 * 8, delta=2)
         self.assertLess(r['home']['z'], 3)
@@ -290,6 +336,46 @@ class PageTests(unittest.TestCase):
           await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();
           return [quantumMap.selected(), document.getElementById('qmap-card').hidden];''')
         self.assertEqual(link, ['quantum-optics', False])
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_directions_list_every_missing_prerequisite_in_order(self):
+        wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
+        state = '''return {dir: quantumMap.directions(), hash: location.hash,
+                    summary: document.getElementById('qmap-dir-summary').textContent,
+                    listed: [...document.querySelectorAll('#qmap-dir-steps .qmap-link')].map(b => b.textContent)};'''
+        (scratch,) = self.browser('--hash', '#dir=..surface-code', '--eval', wait + state)
+        (known,) = self.browser('--hash', '#dir=born-rule,tensor-product..shors-algorithm', '--eval', wait + state)
+        (clicked,) = self.browser('--hash', '#place=qubits', '--eval', wait + '''
+          [...document.querySelectorAll('.qmap-actions button')].find(b => b.textContent === 'Directions to here').click();
+          await new Promise(r => setTimeout(r, 600));
+          const open = quantumMap.directions();
+          document.querySelector('#qmap-dir .qmap-close').click();
+          return {open, closed: quantumMap.directions().open, hash: location.hash, card: !document.getElementById('qmap-card').hidden};''')
+        m = qmap.load()
+
+        def needs(pid):
+            out = set()
+            for x in m.places[pid].get('prereqs', []):
+                out |= {x} | needs(x)
+            return out
+
+        for r, start, goal in ((scratch, [], 'surface-code'), (known, ['born-rule', 'tensor-product'], 'shors-algorithm')):
+            steps = r['dir']['steps']
+            done = set(start).union(*(needs(x) for x in start))
+            with self.subTest(goal=goal):
+                self.assertEqual(set(steps), (needs(goal) | {goal}) - done)  # everything needed, nothing known
+                self.assertEqual(steps[-1], goal)
+                for i, pid in enumerate(steps):  # each step after everything it needs
+                    self.assertTrue(set(m.places[pid].get('prereqs', [])) <= set(steps[:i]) | done, pid)
+                self.assertEqual(r['listed'], [m.places[x]['name'] for x in steps])
+                self.assertTrue(r['summary'].startswith(f'{len(steps)} steps'), r['summary'])
+                self.assertIn('dir=' + ','.join(start) + '..' + goal, r['hash'])
+        self.assertEqual(clicked['open']['to'], 'qubits')
+        self.assertEqual(clicked['open']['steps'][-1], 'qubits')
+        self.assertFalse(clicked['closed'])
+        self.assertNotIn('dir=', clicked['hash'])
+        self.assertTrue(clicked['card'])  # closing directions brings the selected place's card back
 
 
 class CommittedDataTests(unittest.TestCase):

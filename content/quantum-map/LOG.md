@@ -37,3 +37,14 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Performance, 52,938 places with the CPU slowed 4×: 1.4 ms median and 4.5 ms p95 (4.2 ms at M1). The synthetic search index is 6 MB; split it by continent once the real one passes 2 MB.
 - Problems: none. / Relocations: none.
 - Next: M3 (roads and directions). Before many people visit the page, track D on the six continents and 36 subfields matters more than new features.
+
+## 2026-12-09 — Milestone M3 (roads and directions); tracks F and R
+- The build now writes roads into the tiles (prerequisite roads solid, related roads dashed, appearing once both ends show) and `routes.json`, the prerequisite graph that directions search. New optional field `effort` (default 1).
+- New checks: roads may not name a place's own ancestors or descendants, the same place twice, or one place as both prerequisite and related. `report` now lists prerequisites already implied by another one.
+- Design decision: a road between two continents is drawn only when one end is selected or it is on a route. Prerequisites from Quantum mechanics feed every field, and drawing all of them netted the sea. A road with neither end on screen is drawn fainter.
+- Directions: a Directions button and card actions ("Directions to here", "Directions from here") open a panel with To and What you already know. The route is every missing prerequisite, ordered so each step follows what it needs, drawn on the map with numbered steps and listed in the panel. The URL carries `dir=known,known..destination`.
+- Track R (test data for M3): 53 prerequisites and 5 related roads, from Hilbert space through measurement, qubits and circuits to the surface code, the threshold theorem, Shor's and Grover's algorithms, teleportation, entanglement entropy and QKD. `report` caught one implied prerequisite (phase estimation → eigenvalues, already needed via the QFT), which was removed. From scratch, the surface code is 26 steps.
+- 6 more tests (road checks, implied prerequisites, roads in tiles, `routes.json`, directions in the browser).
+- Performance, 52,938 places and about 50,000 roads with the CPU slowed 4×: 1.5 ms median, 4.0 ms p95, 5.8 ms max.
+- Problems: none. / Relocations: none.
+- Next: track D (summaries) on the six continents and 36 subfields, then track R across the rest of each continent, before M4 (layers).

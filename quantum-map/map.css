@@ -27,9 +27,9 @@
   display: flex; flex-direction: column; gap: 8px; pointer-events: none;
 }
 .qmap-panel > * { pointer-events: auto; }
-.qmap-search { position: relative; }
+.qmap-search { position: relative; display: flex; gap: 6px; }
 .qmap-search input {
-  width: 100%; box-sizing: border-box; height: 42px; padding: 0 14px; font: 15px var(--sans); color: var(--ink);
+  flex: 1; min-width: 0; box-sizing: border-box; height: 42px; padding: 0 14px; font: 15px var(--sans); color: var(--ink);
   background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px;
 }
 .qmap-search input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
@@ -67,6 +67,44 @@
   background: none; border: 0; border-radius: 6px; cursor: pointer;
 }
 .qmap-close:hover { background: var(--hover); }
+
+.qmap-dir-open {
+  flex-shrink: 0; height: 42px; padding: 0 12px; font: 500 13px var(--sans); color: var(--blue-strong);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer;
+}
+.qmap-dir-open:hover, .qmap-actions button:hover { background: var(--hover); }
+.qmap-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.qmap-actions button {
+  padding: 5px 10px; font: 500 13px/1.3 var(--sans); color: var(--blue-strong); background: var(--card);
+  border: 1px solid var(--line-strong); border-radius: 16px; cursor: pointer;
+}
+
+/* Directions: two place fields, the summary and the numbered steps. */
+.qmap-dir h2:focus { outline: none; }
+.qmap-field { position: relative; margin-top: 12px; }
+.qmap-field label { display: block; margin-bottom: 4px; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.qmap-field input {
+  width: 100%; box-sizing: border-box; height: 36px; padding: 0 10px; font: 14px var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--field-border); border-radius: 6px;
+}
+.qmap-field .qmap-results { top: auto; margin-top: 2px; }
+.qmap-card .qmap-known { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.qmap-card .qmap-known:empty { display: none; }
+.qmap-known li { display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 1px 2px 1px 10px; font-size: 13px; background: var(--blue-soft); border-radius: 14px; }
+.qmap-remove { width: 22px; height: 22px; font: 15px/1 var(--sans); color: var(--muted); background: none; border: 0; border-radius: 11px; cursor: pointer; }
+.qmap-remove:hover { background: var(--hover); }
+.qmap-dir-summary { margin: 14px 0 6px; font-weight: 600; color: var(--heading); }
+.qmap-dir-summary:empty { display: none; }
+.qmap-card .qmap-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.qmap-steps li { position: relative; margin: 0; padding: 4px 0 4px 32px; counter-increment: step; }
+.qmap-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 5px; width: 20px; height: 20px; font: 700 11px/20px var(--sans);
+  text-align: center; color: var(--on-blue); background: var(--blue-strong); border-radius: 50%;
+}
+.qmap-steps li:not(:last-child)::after { content: ''; position: absolute; left: 9px; top: 25px; bottom: -5px; width: 2px; background: var(--blue-soft); }
+.qmap-steps li[aria-current] .qmap-link { font-weight: 700; }
+.qmap-steps .where { display: block; font-size: 12px; color: var(--muted); }
+.qmap-dir-note { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
 
 .qmap-directory { padding: 8px 14px; font: 13px/1.5 var(--sans); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; overflow: auto; min-height: 0; flex-shrink: 0; max-height: 40vh; }
 .qmap-directory ul { margin: 4px 0 0; padding-left: 14px; list-style: none; }
