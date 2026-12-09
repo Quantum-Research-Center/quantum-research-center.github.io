@@ -436,6 +436,7 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
         return errors
     errors += graph_errors(m)
     errors += geometry_errors(m)
+    errors += page_errors(m, root)
     if baseline:
         for pid, pos in baseline.items():
             if pid not in m.places:
@@ -617,6 +618,131 @@ def page_texts(root):
         yield rel.as_posix(), html.unescape(re.sub(r'<[^>]+>', ' ', ' | '.join(h for _, h in heads)))
 
 
+# Place pages ----------------------------------------------------------------------------------------------------
+
+PLACE_LINK = re.compile(r'\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]')
+MATH = re.compile(r'(\\\(.+?\\\)|\\\[.+?\\\])', re.S)
+
+
+def slug(text):
+    return re.sub(r'[^a-z0-9]+', '-', re.sub(r'\\\(.*?\\\)', '', text).lower()).strip('-') or 'section'
+
+
+def markdown(text, place_href, site_href_, problems):
+    """The small markdown of place pages (content/quantummap.md §B7): ## and ### headings, paragraphs, - and 1. lists,
+    display math on its own lines between \\[ and \\], **bold**, *italic*, `code`, [text](href) and [[place-id]] or
+    [[place-id|text]]. TeX between \\( \\) or \\[ \\] is left alone. Anything outside the subset is reported in
+    `problems` rather than guessed at."""
+    def inline(line):
+        out = []
+        for i, part in enumerate(MATH.split(line)):
+            if i % 2:
+                out.append(html.escape(part, quote=False))
+                continue
+            t = html.escape(part, quote=False)
+            if re.search(r'</?[a-z]', part):
+                problems.append(f'raw HTML: {part.strip()[:40]}')
+            t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
+            t = PLACE_LINK.sub(lambda g: f'<a href="{place_href(g[1], problems)}">{g[2] or place_href.name(g[1])}</a>', t)
+            t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda g: f'<a href="{html.escape(site_href_(html.unescape(g[2]), problems))}">{g[1]}</a>', t)
+            t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+            t = re.sub(r'(?<![*\w])\*(?![\s*])(.+?)(?<![\s*])\*(?![*\w])', r'<em>\1</em>', t)
+            out.append(t)
+        return ''.join(out)
+
+    blocks, lines, i = [], text.strip('\n').split('\n'), 0
+    while i < len(lines):
+        line = lines[i]
+        if not line.strip():
+            i += 1
+        elif line.startswith('# '):
+            problems.append('a page has no # heading: its title is the place name')
+            i += 1
+        elif m := re.match(r'(#{2,3}) (.+)', line):
+            tag = 'h2' if len(m[1]) == 2 else 'h3'
+            blocks.append(f'<{tag} id="{slug(m[2])}">{inline(m[2])}</{tag}>')
+            i += 1
+        elif line.startswith('#'):
+            problems.append(f'only ## and ### headings: {line[:40]}')
+            i += 1
+        elif line.strip().startswith('\\['):
+            math = []
+            while i < len(lines):
+                math.append(lines[i])
+                i += 1
+                if '\\]' in math[-1]:
+                    break
+            else:
+                problems.append('display math opened with \\[ is never closed')
+            blocks.append('<p class="math-display">' + html.escape('\n'.join(math), quote=False) + '</p>')
+        elif re.match(r'(- |\d+\. )', line):
+            ordered = not line.startswith('- ')
+            items = []
+            while i < len(lines) and (re.match(r'(- |\d+\. )', lines[i]) or (lines[i].startswith('  ') and items)):
+                if lines[i].startswith('  ') and not re.match(r'(- |\d+\. )', lines[i]):
+                    items[-1] += ' ' + lines[i].strip()
+                else:
+                    items.append(re.sub(r'^(- |\d+\. )', '', lines[i]))
+                i += 1
+            tag = 'ol' if ordered else 'ul'
+            blocks.append(f'<{tag}>' + ''.join(f'<li>{inline(x)}</li>' for x in items) + f'</{tag}>')
+        else:
+            para = []
+            while i < len(lines) and lines[i].strip() and not re.match(r'(#|- |\d+\. |\s*\\\[)', lines[i]):
+                para.append(lines[i].strip())
+                i += 1
+            if not para:  # an indented continuation line with nothing to continue
+                problems.append(f'stray line: {lines[i][:40]}')
+                i += 1
+                continue
+            blocks.append(f'<p>{inline(" ".join(para))}</p>')
+    return '\n'.join(blocks)
+
+
+class PlaceHref:
+    """Where a [[place-id]] in a place page links: its page if it has one, otherwise the map, selecting it."""
+    def __init__(self, m, prefix=''):
+        self.m, self.prefix = m, prefix
+
+    def __call__(self, pid, problems=None):
+        if pid not in self.m.places:
+            if problems is not None:
+                problems.append(f'[[{pid}]] is not a place')
+            return '#'
+        return f'{self.prefix}{pid}.html' if self.m.places[pid].get('page') else f'{self.prefix}../index.html#place={pid}'
+
+    def name(self, pid):
+        return html.escape(self.m.places[pid]['name']) if pid in self.m.places else pid
+
+
+def page_site_href(root):
+    """A [text](href) in a place page: external URLs as they are; site paths (from the site root) made relative to
+    quantum-map/places/ and, when root is given, required to exist."""
+    def href(target, problems):
+        if re.match(r'^[a-z]+:', target) or target.startswith('#'):
+            return target
+        if not target.startswith('/'):
+            problems.append(f'site links start at the site root, with /: {target}')
+        elif root is not None and not site_path(root, target):
+            problems.append(f'{target} is not a page')
+        return '../../' + target.lstrip('/')
+    return href
+
+
+def page_errors(m, root=None):
+    errors = []
+    for pid, place in sorted(m.places.items()):
+        path = DATA / 'pages' / f'{pid}.md'
+        if not place.get('page') or not path.is_file():
+            continue
+        problems = []
+        markdown(path.read_text(), PlaceHref(m), page_site_href(root), problems)
+        if not (place.get('summary') and place.get('sources')):
+            problems.append('a place with a page needs a summary (the page\'s standfirst) and sources')
+        errors += [f'{pid}: page: {p}' for p in problems]
+    return errors
+
+
 # Layers --------------------------------------------------------------------------------------------------------
 
 LAYER_OF = {'course': 'site', 'chapter': 'site', 'tool': 'site', 'game': 'site', 'page': 'site',
@@ -790,6 +916,23 @@ def report(m, root=ROOT, today=None):
     out += ['', 'Site pages on no place (papers and news newer than the last track L run land here): ' +
             (', '.join(f'{k} {n}' for k, n in sorted(loose.items())) or 'none'),
             f'  {len(suggest_links(m, pages, walk))} title matches waiting for review: quantum-map/build.py suggest-links']
+
+    # Track P: pages are most useful for places many routes pass through and that the site already teaches.
+    needed_by = defaultdict(set)
+    for pid in m.places:
+        stack = list(m.places[pid].get('prereqs', []))
+        while stack:
+            x = stack.pop()
+            if pid not in needed_by[x]:
+                needed_by[x].add(pid)
+                stack.extend(m.places[x].get('prereqs', []))
+    items = layer_items(m, pages, walk)
+    paged = [pid for pid, q in m.places.items() if q.get('page')]
+    ranked_pages = sorted(((len(needed_by[pid]) + 2 * sum(LAYER_OF[i['kind']] == 'site' for i in items.get(pid, [])), pid)
+                           for pid, q in m.places.items() if not q.get('page') and q['kind'] != 'continent'), reverse=True)
+    out += ['', f'Place pages: {len(paged)}. Candidates for track P (places needing it on routes + 2 × site pages; '
+                f'a stub needs a summary and sources first):']
+    out += [f'  {pid} ({score}; {m.places[pid]["status"]})' for score, pid in ranked_pages[:10] if score]
 
     mentions = unattached_mentions(m, root)
     ranked = sorted(mentions.items(), key=lambda kv: (-len(kv[1]), kv[0]))
@@ -1020,6 +1163,8 @@ def build_index(m, out, pages=None, walk=None):
         for layer, key in (('site', 'res'), ('papers', 'pap')):
             if card[key]:
                 layers[layer][pid] = len(card[key])
+        if p.get('page') and (DATA / 'pages' / f'{pid}.md').is_file():
+            card['pg'] = f'places/{pid}.html'
         if p['kind'] in ('continent', 'subfield') or m.children[pid]:
             card['t'] = [[round(x), round(y)] for x, y in m.territory(pid)]
         cards[m.continent(pid)][pid] = {k: v for k, v in card.items() if v}
@@ -1040,7 +1185,88 @@ def directory(m):
         subs = sorted(m.children[c['id']], key=lambda x: m.places[x]['name'].lower())
         links = ''.join(f'<li><a href="#place={s}">{html.escape(m.places[s]["name"])}</a></li>' for s in subs)
         items.append(f'<li><a href="#place={c["id"]}">{html.escape(c["name"])}</a><ul>{links}</ul></li>')
-    return '<ul>' + ''.join(items) + '</ul>'
+    paged = sorted((p['name'], pid) for pid, p in m.places.items() if p.get('page') and (DATA / 'pages' / f'{pid}.md').is_file())
+    pages = ('<p class="qmap-directory-head">Places with their own page</p><ul>' +
+             ''.join(f'<li><a href="places/{pid}.html">{html.escape(name)}</a></li>' for name, pid in paged) + '</ul>'
+             if paged else '')
+    return '<ul>' + ''.join(items) + '</ul>' + pages
+
+
+def build_place_pages(m, out, items=None):
+    """Write places/<id>.html for every place with page: true, removing pages of places that no longer have one.
+    Returns the ids written. The body comes from content/quantum-map/pages/<id>.md; the builder adds the breadcrumb,
+    the summary as the standfirst, links back to the map, and the lists of what it needs, leads to and links to."""
+    import shutil
+    sys.path.insert(0, str(ROOT / 'education'))
+    from asset_versions import version_assets
+    from site_logo import site_logo
+    from site_navigation import site_navigation
+    target = out / 'places'
+    if target.exists():
+        shutil.rmtree(target)
+    ids = [pid for pid, p in sorted(m.places.items()) if p.get('page') and (DATA / 'pages' / f'{pid}.md').is_file()]
+    if not ids:
+        return []
+    target.mkdir(parents=True)
+    items = layer_items(m, catalogue(), crosswalk()) if items is None else items
+    site = json.loads((ROOT / 'content/research.json').read_text())
+    base = site.get('url', '').rstrip('/') + '/'
+    leads = defaultdict(list)
+    for pid, place in m.places.items():
+        for x in place.get('prereqs', []):
+            leads[x].append(pid)
+    ref = PlaceHref(m)
+    up = '../../'
+    by_name = lambda xs: sorted(xs, key=lambda x: m.places[x]['name'].lower())
+    for pid in ids:
+        p = m.places[pid]
+        problems = []
+        body = markdown((DATA / 'pages' / f'{pid}.md').read_text(), ref, page_site_href(None), problems)
+        crumbs = ''.join(f'<li><a href="{ref(a) if m.places[a].get("page") else "../index.html#place=" + a}">'
+                         f'{html.escape(m.places[a]["name"])}</a></li>' for a in reversed(m.ancestors(pid)))
+
+        def places(title, xs):
+            if not xs:
+                return ''
+            return (f'<h2>{title}</h2><ul class="place-list">' +
+                    ''.join(f'<li><a href="{ref(x)}">{html.escape(m.places[x]["name"])}</a>'
+                            f'{"" if m.places[x].get("page") else " <span>on the map</span>"}</li>' for x in xs) + '</ul>')
+
+        def pages(title, xs):
+            if not xs:
+                return ''
+            return (f'<h2>{title}</h2><ul class="place-list">' +
+                    ''.join(f'<li><a href="{up}{html.escape(i["href"])}">{html.escape(i["label"])}</a>'
+                            f'<span>{" · ".join(filter(None, [i.get("date", ""), i["kind"].capitalize()]))}</span></li>'
+                            for i in xs) + '</ul>')
+
+        own = items.get(pid, [])
+        extra = (places('Before this', by_name(p.get('prereqs', []))) + places('Where it leads', by_name(leads[pid])) +
+                 places('Related', by_name(p.get('related', []))) +
+                 pages('On this site', [i for i in own if LAYER_OF[i['kind']] == 'site']) +
+                 pages('Papers and news', [i for i in own if LAYER_OF[i['kind']] == 'papers'][:10]) +
+                 '<h2>Sources</h2><ol class="place-sources">' + ''.join(f'<li>{html.escape(x)}</li>' for x in p['sources']) + '</ol>')
+        kind = 'Field' if p['kind'] == 'continent' else p['kind'].capitalize()
+        summary = html.escape(p['summary'], quote=False)
+        text = body + summary
+        mathjax = (f'<script defer src="{up}education/computing/assets/source/mathjax-config.js"></script>'
+                   f'<script defer src="{up}education/computing/assets/source/vendor/mathjax/tex-svg.js"></script>'
+                   if '\\(' in text or '\\[' in text else '')
+        title = html.escape(p['name'])
+        description = html.escape(re.sub(r'\\[()\[\]]', '', p['summary']))
+        page = f"""<!doctype html><!-- Generated by quantum-map/build.py from content/quantum-map/pages/{pid}.md and the map data. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | Quantum map | Quantum Research Center</title><meta name="description" content="{description}"><link rel="canonical" href="{base}quantum-map/places/{pid}.html"><link rel="icon" href="{up}icons/icon.svg"><script src="{up}education/computing/assets/theme.js"></script><script src="{up}navigation.js"></script><link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}news/editorial.css"><link rel="stylesheet" href="../place.css">{mathjax}</head>
+<body class="editorial"><a class="skip-link" href="#main">Skip to content</a><header class="toolbar editorial-header">{site_logo('editorial-brand', up + 'index.html')}{site_navigation(f'quantum-map/places/{pid}.html', 'editorial-nav')}</header><main id="main" tabindex="-1" class="editorial-main"><article class="general-article place-page">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Quantum map</a></li>{crumbs}</ol></nav>
+<header><p class="story-label">{kind}</p><h1>{title}</h1><p class="article-deck">{summary}</p>
+<p class="place-actions"><a href="../index.html#place={pid}">See it on the map</a><a href="../index.html#dir=..{pid}">Directions to here</a></p></header>
+<div class="article-prose">
+{body}
+<section class="place-links">{extra}</section>
+</div></article></main><footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>News, learning, and inquiry into quantum science.</p></div><nav aria-label="Footer"><a href="{up}conferences/index.html">Conferences</a><a href="{up}companies/index.html">Companies</a><a href="{up}references/index.html">Bibliography</a><a href="mailto:{html.escape(site.get('email', ''))}">Contact</a></nav></footer></body></html>
+"""
+        (target / f'{pid}.html').write_text(version_assets(page, target))
+    return ids
 
 
 def build_page(m, out, index, top, version, nav=True):
@@ -1226,7 +1452,9 @@ def main(argv=None):
     index, top, version = build_tiles(m, OUT)
     version = hashlib.sha256((version + build_index(m, OUT)).encode()).hexdigest()[:10]
     build_page(m, OUT, index, top, version)
-    print(f'Built the quantum map: {len(m.places)} places in {sum(map(len, index))} tiles, zoom 0–{top}.')
+    written = build_place_pages(m, OUT)
+    print(f'Built the quantum map: {len(m.places)} places in {sum(map(len, index))} tiles, zoom 0–{top}; '
+          f'{len(written)} place pages.')
     return 0
 
 

@@ -789,6 +789,7 @@
     else if (data.s) summary.textContent = data.s;
     else { summary.textContent = 'Not yet described.'; summary.classList.add('missing'); }
     nodes.push(summary);
+    if (data && data.pg) nodes.push(el('p', {className: 'qmap-more'}, el('a', {href: data.pg, textContent: `Read the full page on ${e.name}`})));
     if (data) {
       const kids = data.kids || [];
       nodes.push(...section('Prerequisites', data.pre), ...section('Leads to', data.lead), ...section('Related', data.rel),

@@ -52,3 +52,4 @@ scripts/.generated-manifest.json
 /quantum-map/routes.json
 /quantum-map/layers.json
 /quantum-map/cards/
+/quantum-map/places/

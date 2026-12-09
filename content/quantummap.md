@@ -212,6 +212,7 @@ Prints:
 - territories more than 90 % full at their children's zoom, where the next child will appear one zoom later
 - places with no roads
 - prerequisites already implied by another listed prerequisite (remove them)
+- candidates for track P: places without a page, ranked by how many places need them on routes plus twice their site pages
 - site pages whose title or headings name a place but that the place does not list (candidates for `resources`). Body text is ignored, because names like "measurement" appear on nearly every page.
 
 Each session starts from this report (§B2).
@@ -228,7 +229,7 @@ Each session starts from this report (§B2).
 - `cards/<continent>.json`, keyed by id, holding what the card shows: summary, status, prerequisites, **leads to** (the reverse of prerequisites, computed by the builder), related, also in, children, site pages (`res`: the place's `resources` and the crosswalk's course, chapter, tool and game pages, each `{href, label, k: kind}`), papers and news (`pap`: crosswalk papers and stories, `{href, label, k, d: date}`, newest first), sources, and, for continents, subfields and anything with children, the territory polygon that outlines the selection. Empty fields are left out.
 - `layers.json`: `{"site": {id: count}, "papers": {id: count}}`, the counts behind the layer badges. It is loaded when a layer is first turned on.
 - `routes.json`: the prerequisite graph that directions search, `{"pre": {id: [prerequisite ids]}, "effort": {id: effort}}`, listing only places that have prerequisites, and efforts other than 1. It is loaded when directions open.
-- `places/<id>.html`: one page per place with `page: true`, built with the site's shared page template and containing the body from `pages/<id>.md`. Because adding pages changes the site's public pages, run `scripts/build_all.py` and `scripts/check_site.py` after any build that adds one.
+- `places/<id>.html`: one page per place with `page: true`, in the site's editorial article layout (`news/editorial.css`, plus `quantum-map/place.css`). The builder writes the breadcrumb (Quantum map › field › subfield), the kind, the name as the title, the summary as the standfirst, **See it on the map** and **Directions to here** links, the body from `pages/<id>.md` (§B7), and then lists of what it needs (**Before this**), what needs it (**Where it leads**), related places, site pages, the ten newest papers and stories, and the sources. Places are linked to their own pages where they have one, and to the map otherwise. MathJax is loaded only when the page has math. The folder is rebuilt from scratch, so a page whose place loses `page: true` disappears. Cards get `pg`, the page's address, for their **Read the full page** link, and the map's directory lists every place page, so search engines and readers without JavaScript reach them. Because adding pages changes the site's public pages, run `scripts/build_all.py` and `scripts/check_site.py` after any build that adds one.
 - `index.html`: the shell, plus a JavaScript-free list of every continent and subfield ("Browse fields and subfields"), for accessibility and search engines. Its links are `#place=<id>`, so with JavaScript they select and fly.
 
 ## A6. The interface
@@ -263,7 +264,7 @@ Selecting a place opens a side panel (a bottom sheet on narrow screens) containi
 - **Prerequisites** and **Leads to** lists
 - related places and `also_in` places
 - **On this site** (resources)
-- a **Read more** link to the place page, if there is one
+- a **Read the full page** link to the place page, if there is one
 - **Inside** (its children) and **Sources**, as disclosures
 - **Directions to here** (a route to it from scratch) and **Directions from here** (it is added to what you know, and the destination field gets focus), for every place but a continent
 
@@ -321,7 +322,7 @@ Each milestone is finished before the daily expansion begins at scale. During mi
 | M2 ✓ 2026-12-08 | Card, search, URL | The place card, search with fly-to, URL state and the JavaScript-free directory. The page is reachable, and `check_site.py` passes. *Decided 2026-12-08: linked from the homepage (its "Quantum map" links) rather than the site navigation, while places are still undescribed; the old `/map/` is `noindex` from then on.* |
 | M3 ✓ 2026-12-09 | Roads and directions | Roads drawn by level, `routes.json`, the directions interface and the route highlight. *Roads between continents are drawn only for the selection or a route (§A6). The first 53 prerequisites run from Hilbert space through measurement and circuits to the surface code, Shor's algorithm and QKD.* |
 | M4 ✓ 2026-12-09 | Layers | Site-content layer from `resources` and `crosswalk.json`; papers and news layer; progress layer. *Counts roll up to the nearest shown place. The first crosswalk attaches 320 pages (12 courses, 98 chapters, 4 tools, the game, 22 stories, 183 papers) with 394 links.* |
-| M5 | Place pages | `pages/<id>.md` → `places/<id>.html` with the site template and MathJax. **Read more** wired up. |
+| M5 ✓ 2026-12-09 | Place pages | `pages/<id>.md` → `places/<id>.html` with the site template and MathJax. **Read more** wired up. *Pages use the editorial article layout and a small markdown subset (§B7); the first page is Quantum teleportation.* |
 | M6 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. Decide whether the site navigation gets a "Map" item (the homepage already links to the new map). |
 
 ## A8. Breadth-first growth policy
@@ -468,17 +469,30 @@ Example:
 
 ## B7. Writing a place page
 
-A place page is the detailed explanation behind a card. It follows AGENTS.md and the book voice: motivate the idea with a genuine question, build it from what the prerequisites established, and define every term at first use. Give a figure only where geometry or structure makes the idea clearer.
+A place page is the detailed explanation behind a card. It follows AGENTS.md and the book voice: motivate the idea with a genuine question, build it from what the prerequisites established, and define every term at first use. Give a figure only where geometry or structure makes the idea clearer. Check every equation and worked example, by hand or numerically, before it goes in.
 
 Structure, at a depth that suits the place (not a mandatory template):
 
 - the question it answers
 - the idea, developed step by step
 - one worked example
-- where it leads (the places it unlocks)
-- further reading (sources)
+- where it leads, in prose: why the places it unlocks need it
 
-Write it in `content/quantum-map/pages/<id>.md`, set `page: true`, then run `build_all.py` and `check_site.py`. Link to the site's existing course chapters instead of repeating them.
+The builder adds the title, the summary as the standfirst, the map links, and the lists of prerequisites, places it leads to, related places, site pages, papers and sources (§A5 Outputs). Do not repeat those lists in the body, and do not start it with a `#` heading.
+
+**Before writing.** The place needs a `summary` and `sources`, which `check` requires for any place with a page, and its `prereqs` should be recorded, because they are what "Before this" lists and what the body may assume. Link to the site's existing course chapters instead of repeating them.
+
+**Syntax.** Write the body in `content/quantum-map/pages/<id>.md`, in this small markdown. `check` reports anything outside it rather than guessing.
+
+- `## Heading` and `### Heading`; paragraphs separated by blank lines
+- lists with `- ` or `1. `; a line indented by two spaces continues the item above
+- inline math `\(...\)`; display math on its own lines, from `\[` to `\]`. TeX is never touched by the other rules, so `*` and `_` are safe inside it.
+- `**bold**`, `*italic*`, `` `code` ``
+- `[text](/path/from/site/root.html)` for site pages (checked to exist) and `[text](https://…)` for external pages
+- `[[place-id]]` links another place, to its page if it has one and to the map otherwise; the text is the place's name. Inside a sentence, give lowercase text: `[[lattice-surgery|lattice surgery]]`.
+- no raw HTML
+
+Then set `page: true` (and `status: paged` once the place is linked), run `python3 quantum-map/build.py check`, `scripts/build_all.py` and `scripts/check_site.py`, and read the built page, for example with `node tests/js/quantum_map_browser.js --url quantum-map/places/<id>.html --snap page.png`.
 
 ## B8. Changes to existing places
 

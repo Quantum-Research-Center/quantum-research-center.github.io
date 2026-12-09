@@ -59,3 +59,14 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Performance, 52,938 places, about 50,000 roads and 11,000 layer pages, with the CPU slowed 4× and both layers on: 2.2 ms median, 4.7 ms p95, 6.7 ms max. Badges are bucketed in a grid per zoom step; without that, p95 was 8.8 ms.
 - Problems: none. / Relocations: none.
 - Next: track D on the six continents and 36 subfields; track L for the 117 papers not yet attached, many of which need places that do not exist yet (track E). Then M5 (place pages).
+
+## 2026-12-09 — Milestone M5 (place pages); tracks F and P
+- The build now writes `quantum-map/places/<id>.html` for each place with `page: true`, in the editorial article layout: breadcrumb, kind, title, the summary as standfirst, map and directions links, the hand-written body, then Before this, Where it leads, Related, On this site, Papers and news, and Sources. MathJax loads only when needed.
+- Bodies are written in a small markdown (§B7) with `[[place-id]]` links; `check` reports anything outside the subset, links to places or site pages that do not exist, and pages on places without a summary and sources.
+- Cards link to the page ("Read the full page on …"); the map's directory lists every place page, so each is reachable without JavaScript; the page is in the site map.
+- `report` now ranks track P candidates by how many places need them on routes plus twice their site pages. The top ten are the foundations at the start of every route (Hilbert space, inner product, linear operators, …), all still stubs.
+- Track P (test data for M5): the first page, Quantum teleportation, with a summary and three sources; the Bell-basis identity, the corrections and the worked example were checked numerically. Status `paged`.
+- The browser harness gained `--url` for full-height screenshots of any site page.
+- 5 more tests (the markdown subset and what it rejects, the summary-and-sources rule, building and linking pages, the page in the browser with its math and the card link).
+- Problems: none. / Relocations: none.
+- Next: track D on the continents and subfields, then track P down the report's list, starting with Hilbert space. M6 (cutover from the old `/map/`) is the last milestone.

@@ -268,6 +268,60 @@ class IndexTests(unittest.TestCase):
         self.assertNotIn('alpha-0', text)
 
 
+class PlacePageTests(unittest.TestCase):
+    def render(self, text, root=None):
+        problems = []
+        out = qmap.markdown(text, qmap.PlaceHref(qmap.load()), qmap.page_site_href(root), problems)
+        return out, problems
+
+    def test_markdown_subset(self):
+        out, problems = self.render('## Why \\(a_*b*\\)?\nSee [[bell-states]], [[bell-states|a pair]] and '
+                                    '[a course](/education/index.html), **bold** and *it*.\n\n- one\n  two\n- `x`\n\n'
+                                    '\\[\nx_*y*\n\\]\n\n1. a\n2. b')
+        self.assertEqual(problems, [])
+        self.assertIn('<h2 id="why">Why \\(a_*b*\\)?</h2>', out)  # TeX is never touched by emphasis
+        self.assertIn('<a href="../index.html#place=bell-states">Bell states</a>', out)
+        self.assertIn('<a href="../index.html#place=bell-states">a pair</a>', out)
+        self.assertIn('<a href="../../education/index.html">a course</a>', out)
+        self.assertIn('<strong>bold</strong> and <em>it</em>', out)
+        self.assertIn('<ul><li>one two</li><li><code>x</code></li></ul>', out)
+        self.assertIn('<p class="math-display">\\[\nx_*y*\n\\]</p>', out)
+        self.assertIn('<ol><li>a</li><li>b</li></ol>', out)
+
+    def test_markdown_reports_what_it_does_not_support(self):
+        _, problems = self.render('# Title\n#### Deep\n[[no-such-place]] <b>raw</b> [x](education/index.html) '
+                                  '[y](/no/such/page.html)\n\n\\[\nunclosed', root=ROOT)
+        joined = '\n'.join(problems)
+        for text in ('no # heading', 'only ## and ###', 'is not a place', 'raw HTML', 'start at the site root',
+                     '/no/such/page.html is not a page', 'never closed'):
+            self.assertIn(text, joined)
+
+    def test_a_page_needs_a_summary_and_sources(self):
+        m = qmap.load()
+        m.places['quantum-teleportation'].pop('sources')
+        self.assertTrue(any('quantum-teleportation: page: a place with a page needs' in e for e in qmap.page_errors(m)))
+
+    def test_pages_are_built_linked_from_cards_and_the_directory_and_rebuilt_from_scratch(self):
+        m = qmap.load()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / 'places').mkdir()
+            (out / 'places' / 'stale.html').write_text('old')
+            written = qmap.build_place_pages(m, out)
+            text = (out / 'places' / 'quantum-teleportation.html').read_text()
+            qmap.build_index(m, out)
+            card = json.loads((out / 'cards/quantum-information.json').read_text())['quantum-teleportation']
+            self.assertFalse((out / 'places' / 'stale.html').exists())
+        self.assertIn('quantum-teleportation', written)
+        self.assertIn('<h1>Quantum teleportation</h1>', text)
+        self.assertIn('<a href="../index.html#place=quantum-teleportation">See it on the map</a>', text)
+        self.assertIn('tex-svg.js', text)  # the page has math, so it loads MathJax
+        self.assertIn('<h2>Before this</h2>', text)
+        self.assertIn('<h2>Sources</h2>', text)
+        self.assertEqual(card['pg'], 'places/quantum-teleportation.html')
+        self.assertIn('<a href="places/quantum-teleportation.html">Quantum teleportation</a>', qmap.directory(m))
+
+
 class PageTests(unittest.TestCase):
     def test_built_page_carries_map_data_and_the_homepage_links_to_it(self):
         page = ROOT / 'quantum-map/index.html'
@@ -453,6 +507,21 @@ class PageTests(unittest.TestCase):
         self.assertEqual(sum(learn['badges']['progress'].values()), 1)
         self.assertEqual(learn['from'], ['qubits'])
         self.assertTrue(learn['offerHidden'])  # everything learned is already in the list
+
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_place_page_renders_its_math_and_the_card_links_to_it(self):
+        if not (ROOT / 'quantum-map/places/quantum-teleportation.html').is_file():
+            self.skipTest('run python3 scripts/build_all.py first')
+        run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', '--url', 'quantum-map/places/quantum-teleportation.html',
+                              '--eval', 'return document.querySelectorAll("mjx-container").length'],
+                             cwd=ROOT, capture_output=True, text=True, timeout=120)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertGreater(json.loads(run.stdout.split('eval: ', 1)[1]), 10)
+        (more,) = self.browser('--hash', '#place=quantum-teleportation', '--eval',
+                               "await new Promise(r => setTimeout(r, 800)); return document.querySelector('.qmap-more a')?.getAttribute('href')")
+        self.assertEqual(more, 'places/quantum-teleportation.html')
 
 
 class CommittedDataTests(unittest.TestCase):

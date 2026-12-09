@@ -2,6 +2,8 @@
 //   node tests/js/quantum_map_browser.js [--root DIR] [--size 1400x900] [--dark] [--reduced]
 //        [--view x,y,z --shot out.png]... [--bench FROM_X,FROM_Y,FROM_Z:TO_X,TO_Y,TO_Z] [--throttle 4]
 //        [--eval 'async function body']... [--hash '#place=id'] [--snap out.png] [--interact]
+//   node tests/js/quantum_map_browser.js --url quantum-map/places/ID.html [--eval …] [--snap out.png]   any site page,
+//        screenshot at full height once MathJax (if any) has typeset
 // DIR defaults to the repository (build it first); for the 50,000-place benchmark world use
 //   python3 quantum-map/build.py synthetic /tmp/qmap-bench && node tests/js/quantum_map_browser.js --root /tmp/qmap-bench --bench …
 'use strict';
@@ -71,6 +73,29 @@ async function main() {
   if (media.length) await send('Emulation.setEmulatedMedia', {features: media});
   if (opt('--throttle')) await send('Emulation.setCPUThrottlingRate', {rate: Number(opt('--throttle'))});
   await send('Page.enable');
+  if (opt('--url')) {
+    await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${opt('--url')}`});
+    for (let i = 0; i < 100; i++) {
+      await sleep(100);
+      if (await evaluate("document.readyState === 'complete' && (!window.MathJax || !!(MathJax.startup && MathJax.startup.document && MathJax.startup.document.state() >= 200))")) break;
+    }
+    await sleep(300);
+    for (let i = 0; i < args.length; i++) if (args[i] === '--eval') console.log('eval: ' + JSON.stringify(await evaluate(`(async () => { ${args[i + 1]} })()`)));
+    if (opt('--snap')) {
+      const h = await evaluate('document.documentElement.scrollHeight');
+      await send('Emulation.setDeviceMetricsOverride', {width, height: h, deviceScaleFactor: 1, mobile: false});
+      await sleep(200);
+      const png = await send('Page.captureScreenshot', {format: 'png'});
+      fs.writeFileSync(opt('--snap'), Buffer.from(png.result.data, 'base64'));
+      console.log(`${opt('--snap')}: ${h}px`);
+    }
+    if (errors.length) { console.error('Page errors:\n' + errors.join('\n')); process.exitCode = 1; }
+    ws.close(); server.close();
+    await new Promise(r => { chrome.on('exit', r); chrome.kill(); });
+    await sleep(500);
+    try { fs.rmSync(profile, {recursive: true, force: true, maxRetries: 5, retryDelay: 200}); } catch {}
+    return;
+  }
   await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/quantum-map/${opt('--hash', '')}`});
   for (let i = 0; i < 50; i++) { await sleep(100); if (await evaluate('!!window.quantumMap')) break; }
   if (args.includes('--dark')) await evaluate("document.documentElement.dataset.theme = 'dark'");
