@@ -97,3 +97,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 374 places (42 described, 1 paged); Quantum mechanics 134 prerequisite roads.
 - Problems: none. / Relocations: none.
 - Next: track R on Quantum information (starting with the Bipartite entanglement → Qubits road), then the other continents; consider a track F change that fades roads not touching the selection or the view's subfield at topic zoom.
+
+## 2026-12-09 — Quantum information (whole continent); track R
+- Roads: +103 prerequisites, −4, +10 related, across all seven subfields; every place now has prerequisites. Channels, resource theories, thermodynamics and characterization had none before.
+- Removed as not prerequisites: Bipartite entanglement → Qubits (entanglement is defined for any composite system; it now needs Tensor product and Superposition), and Bell states → Hadamard gate and Controlled-NOT gate (the circuit prepares the states but is not needed to understand them; Bell states now need Bipartite entanglement and Qubits). Entanglement entropy now needs Schmidt decomposition, which itself needs Bipartite entanglement, instead of Bipartite entanglement directly.
+- `report` caught one implied prerequisite (randomized benchmarking → quantum circuits, already needed via the depolarizing channel and Pauli gates), removed.
+- Routes from scratch: Bell inequalities 16 steps (was 18, no longer through Qubits), entanglement entropy 18, quantum channel capacity 24, bound entanglement 25, fluctuation theorems 22, device-independent certification 22. Magic states is only 3, because T gate and Stabilizer simulation have no roads yet.
+- Report after: 374 places (42 described, 1 paged); Quantum information 114 prerequisite roads.
+- Problems: none. / Relocations: none.
+- Next: track R on Quantum computing (gates, models and complexity first, which also completes the Magic states route); the road-fading track F change remains open.

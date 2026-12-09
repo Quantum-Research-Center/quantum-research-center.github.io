@@ -32,9 +32,11 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [26882, 8534],
+    "prereqs": ["von-neumann-entropy"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-mutual-information",
@@ -43,9 +45,11 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [27865, 9341],
+    "prereqs": ["conditional-quantum-entropy"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "conditional-quantum-entropy",
@@ -54,9 +58,11 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [26301, 9947],
+    "prereqs": ["von-neumann-entropy", "tensor-product"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "renyi-entropies",
@@ -65,10 +71,12 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [25439, 12404],
+    "prereqs": ["von-neumann-entropy"],
     "children_complete": false,
     "status": "stub",
     "former_ids": ["r-nyi-entropies"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "min-entropy",
@@ -77,9 +85,12 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [28267, 10525],
+    "prereqs": ["renyi-entropies"],
+    "related": ["max-entropy"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "max-entropy",
@@ -88,9 +99,11 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [28048, 11743],
+    "prereqs": ["renyi-entropies"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "fidelity",
@@ -99,9 +112,12 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [26846, 12162],
+    "prereqs": ["density-operator"],
+    "related": ["trace-distance"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "trace-distance",
@@ -110,9 +126,11 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [28969, 12667],
+    "prereqs": ["density-operator", "spectral-theorem"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "purity",
@@ -121,9 +139,12 @@
     "parent": "information-measures",
     "minzoom": 4,
     "pos": [25657, 11130],
+    "prereqs": ["density-operator"],
+    "related": ["mixed-states"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "entanglement",
@@ -147,10 +168,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [30691, 20607],
-    "prereqs": ["tensor-product", "qubits"],
+    "prereqs": ["tensor-product", "superposition"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "multipartite-entanglement",
@@ -159,9 +181,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [30364, 22022],
+    "prereqs": ["bipartite-entanglement"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "bell-states",
@@ -170,10 +194,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [29758, 19140],
-    "prereqs": ["bipartite-entanglement", "hadamard-gate", "controlled-not-gate"],
+    "prereqs": ["bipartite-entanglement", "qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "ghz-states",
@@ -183,9 +208,12 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [33405, 19636],
+    "prereqs": ["multipartite-entanglement", "bell-states"],
+    "related": ["w-states"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "w-states",
@@ -194,9 +222,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [31816, 19018],
+    "prereqs": ["multipartite-entanglement", "qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "schmidt-decomposition",
@@ -205,9 +235,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [30372, 18366],
+    "prereqs": ["bipartite-entanglement", "spectral-theorem"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "entanglement-entropy",
@@ -216,10 +248,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [30375, 17335],
-    "prereqs": ["von-neumann-entropy", "bipartite-entanglement"],
+    "prereqs": ["von-neumann-entropy", "schmidt-decomposition"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "entanglement-witnesses",
@@ -228,9 +261,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [29459, 21013],
+    "prereqs": ["bipartite-entanglement", "mixed-states", "observables"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "entanglement-measures",
@@ -239,9 +274,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [31805, 21160],
+    "prereqs": ["entanglement-entropy", "local-operations-and-classical-communication"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "entanglement-distillation",
@@ -250,9 +287,12 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [32607, 18452],
+    "prereqs": ["bell-states", "mixed-states", "local-operations-and-classical-communication"],
+    "related": ["entanglement-dilution"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "entanglement-dilution",
@@ -261,9 +301,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [32075, 19959],
+    "prereqs": ["bell-states", "entanglement-entropy", "local-operations-and-classical-communication"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "bound-entanglement",
@@ -272,9 +314,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [31316, 18185],
+    "prereqs": ["entanglement-distillation", "entanglement-witnesses"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "monogamy-of-entanglement",
@@ -283,9 +327,11 @@
     "parent": "entanglement",
     "minzoom": 4,
     "pos": [33127, 20833],
+    "prereqs": ["entanglement-measures", "multipartite-entanglement"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-channels",
@@ -308,9 +354,12 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [31800, 8802],
+    "prereqs": ["density-operator", "tensor-product"],
+    "related": ["trace-preserving-maps"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "trace-preserving-maps",
@@ -319,9 +368,11 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [30529, 13096],
+    "prereqs": ["density-operator"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "kraus-operators",
@@ -330,9 +381,11 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [31376, 7694],
+    "prereqs": ["completely-positive-maps", "trace-preserving-maps"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "stinespring-dilation",
@@ -341,9 +394,11 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [33043, 8233],
+    "prereqs": ["kraus-operators", "unitary-operators"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "choijamiolkowski-isomorphism",
@@ -353,10 +408,12 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [32035, 10067],
+    "prereqs": ["completely-positive-maps", "bipartite-entanglement"],
     "children_complete": false,
     "status": "stub",
     "former_ids": ["choi-jamio-kowski-isomorphism"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "depolarizing-channel",
@@ -365,9 +422,11 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [31284, 11263],
+    "prereqs": ["kraus-operators", "pauli-gates"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "dephasing-channel",
@@ -376,9 +435,11 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [29374, 9501],
+    "prereqs": ["kraus-operators", "coherence"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "amplitude-damping",
@@ -387,9 +448,11 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [30558, 8600],
+    "prereqs": ["kraus-operators", "qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-channel-capacity",
@@ -398,9 +461,11 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [30295, 11920],
+    "prereqs": ["coherent-information", "quantum-mutual-information"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "coherent-information",
@@ -409,9 +474,11 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [29896, 10629],
+    "prereqs": ["conditional-quantum-entropy", "stinespring-dilation"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "entanglement-breaking-channels",
@@ -420,9 +487,11 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [29411, 8189],
+    "prereqs": ["choijamiolkowski-isomorphism", "povms"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "information-protocols",
@@ -474,9 +543,11 @@
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [25464, 15829],
+    "prereqs": ["quantum-teleportation"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "state-merging",
@@ -485,9 +556,11 @@
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [24641, 16858],
+    "prereqs": ["quantum-teleportation", "conditional-quantum-entropy"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-state-discrimination",
@@ -496,9 +569,11 @@
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [25597, 14384],
+    "prereqs": ["povms", "trace-distance"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-compression",
@@ -507,9 +582,11 @@
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [28087, 15060],
+    "prereqs": ["von-neumann-entropy", "fidelity"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "no-cloning-theorem",
@@ -519,9 +596,11 @@
     "minzoom": 4,
     "pos": [28047, 16251],
     "prereqs": ["unitary-operators", "tensor-product"],
+    "related": ["no-signalling-principle"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "no-broadcasting-theorem",
@@ -530,9 +609,11 @@
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [26845, 14830],
+    "prereqs": ["no-cloning-theorem", "mixed-states"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "no-signalling-principle",
@@ -541,9 +622,11 @@
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [25842, 16985],
+    "prereqs": ["bipartite-entanglement", "density-operator", "projective-measurement"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "resource-theories",
@@ -567,9 +650,11 @@
     "parent": "resource-theories",
     "minzoom": 4,
     "pos": [25698, 18761],
+    "prereqs": ["bipartite-entanglement", "completely-positive-maps"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "coherence-as-a-resource",
@@ -578,9 +663,12 @@
     "parent": "resource-theories",
     "minzoom": 4,
     "pos": [28131, 19102],
+    "prereqs": ["coherence", "kraus-operators"],
+    "related": ["quantum-thermodynamic-resources"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "magic-states",
@@ -589,9 +677,11 @@
     "parent": "resource-theories",
     "minzoom": 4,
     "pos": [27245, 18129],
+    "prereqs": ["t-gate", "stabilizer-simulation"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "asymmetry",
@@ -600,9 +690,11 @@
     "parent": "resource-theories",
     "minzoom": 4,
     "pos": [27428, 20264],
+    "prereqs": ["coherence-as-a-resource"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-thermodynamic-resources",
@@ -611,9 +703,11 @@
     "parent": "resource-theories",
     "minzoom": 4,
     "pos": [26279, 20018],
+    "prereqs": ["thermal-states", "quantum-relative-entropy"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-thermodynamics",
@@ -636,9 +730,12 @@
     "parent": "quantum-thermodynamics",
     "minzoom": 4,
     "pos": [33294, 14877],
+    "prereqs": ["thermal-states", "quantum-work"],
+    "related": ["quantum-batteries"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-work",
@@ -647,9 +744,11 @@
     "parent": "quantum-thermodynamics",
     "minzoom": 4,
     "pos": [33596, 16694],
+    "prereqs": ["time-evolution", "projective-measurement"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "fluctuation-theorems",
@@ -658,9 +757,11 @@
     "parent": "quantum-thermodynamics",
     "minzoom": 4,
     "pos": [34805, 16554],
+    "prereqs": ["quantum-work", "thermal-states"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "thermal-states",
@@ -669,9 +770,11 @@
     "parent": "quantum-thermodynamics",
     "minzoom": 4,
     "pos": [32357, 15674],
+    "prereqs": ["density-operator", "hamiltonian"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "thermalization",
@@ -680,9 +783,12 @@
     "parent": "quantum-thermodynamics",
     "minzoom": 4,
     "pos": [36124, 13990],
+    "prereqs": ["thermal-states", "master-equations"],
+    "related": ["eigenstate-thermalization"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "landauer-principle",
@@ -691,9 +797,11 @@
     "parent": "quantum-thermodynamics",
     "minzoom": 4,
     "pos": [35649, 15468],
+    "prereqs": ["thermal-states", "von-neumann-entropy"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-batteries",
@@ -702,9 +810,11 @@
     "parent": "quantum-thermodynamics",
     "minzoom": 4,
     "pos": [34903, 14223],
+    "prereqs": ["quantum-work"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "characterization-and-benchmarking",
@@ -728,9 +838,11 @@
     "parent": "characterization-and-benchmarking",
     "minzoom": 4,
     "pos": [32894, 11803],
+    "prereqs": ["density-operator", "projective-measurement"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-process-tomography",
@@ -739,9 +851,11 @@
     "parent": "characterization-and-benchmarking",
     "minzoom": 4,
     "pos": [36109, 10549],
+    "prereqs": ["quantum-state-tomography", "choijamiolkowski-isomorphism"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "gate-set-tomography",
@@ -750,9 +864,11 @@
     "parent": "characterization-and-benchmarking",
     "minzoom": 4,
     "pos": [35644, 11709],
+    "prereqs": ["quantum-process-tomography"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "randomized-benchmarking",
@@ -761,9 +877,11 @@
     "parent": "characterization-and-benchmarking",
     "minzoom": 4,
     "pos": [34911, 12572],
+    "prereqs": ["depolarizing-channel", "fidelity"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "classical-shadows",
@@ -772,9 +890,11 @@
     "parent": "characterization-and-benchmarking",
     "minzoom": 4,
     "pos": [34690, 10231],
+    "prereqs": ["quantum-state-tomography"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "quantum-certification",
@@ -783,9 +903,11 @@
     "parent": "characterization-and-benchmarking",
     "minzoom": 4,
     "pos": [33299, 10701],
+    "prereqs": ["fidelity", "quantum-state-tomography"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   },
   {
     "id": "device-independent-certification",
@@ -794,8 +916,10 @@
     "parent": "characterization-and-benchmarking",
     "minzoom": 4,
     "pos": [33793, 12511],
+    "prereqs": ["bell-inequalities", "quantum-certification"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-09"
   }
 ]
