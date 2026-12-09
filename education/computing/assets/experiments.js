@@ -960,6 +960,74 @@
    };
   });
  });
+ document.querySelectorAll('[data-lab="gray-quiz"]').forEach(lab=>{
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  const shuffle=arr=>{const c=[...arr];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+  const flipBit=(s,i)=>s.slice(0,i)+(s[i]==='0'?'1':'0')+s.slice(i+1);
+  const hamming=(x,y)=>{let d=0;for(let i=0;i<x.length;i++)if(x[i]!==y[i])d++;return d};
+  const isValid=(seq,a,b)=>{
+   if(seq[0]!==a||seq[seq.length-1]!==b)return false;
+   for(let i=1;i<seq.length;i++)if(hamming(seq[i-1],seq[i])!==1)return false;
+   return true;
+  };
+  const fmtSeq=seq=>`\\(${seq.join(' \\to ')}\\)`;
+  initMathQuiz(lab,()=>{
+   const n=pick([3,4]);
+   const m=n===3?pick([2,3]):pick([3,4]);
+   let a='';
+   for(let i=0;i<n;i++)a+=Math.random()<0.5?'0':'1';
+   const diffIdx=shuffle([...Array(n).keys()]).slice(0,m);
+   let b=a;
+   for(const i of diffIdx)b=flipBit(b,i);
+   const path=[a];
+   let cur=a;
+   for(const i of diffIdx){cur=flipBit(cur,i);path.push(cur);}
+   const distractors=[];
+   const tryAdd=seq=>{
+    if(isValid(seq,a,b))return;
+    const s=fmtSeq(seq);
+    if(s!==fmtSeq(path)&&!distractors.includes(s))distractors.push(s);
+   };
+   // 1. Skip an intermediate step (creates a 2-bit jump)
+   if(path.length>=3){
+    const skipIdx=1+Math.floor(Math.random()*(path.length-2));
+    tryAdd(path.filter((_,idx)=>idx!==skipIdx));
+   }
+   // 2. Flip two bits at once on the first step, then fix
+   if(diffIdx.length>=2){
+    const jump=[a,flipBit(flipBit(a,diffIdx[0]),diffIdx[1]),...path.slice(2)];
+    tryAdd(jump);
+   }
+   // 3. Swap two intermediate states (breaks single-bit adjacency)
+   if(path.length>=4){
+    const sw=[...path];
+    [sw[1],sw[2]]=[sw[2],sw[1]];
+    tryAdd(sw);
+   }
+   // 4. Flip a wrong bit in the middle
+   const nonDiff=[...Array(n).keys()].filter(i=>!diffIdx.includes(i));
+   if(nonDiff.length){
+    const bad=[a,flipBit(a,nonDiff[0]),...path.slice(2)];
+    tryAdd(bad);
+   }
+   // 5. Fallback: corrupt end or flip two bits at step 1
+   while(distractors.length<3){
+    const alt=[...path];
+    const k=1+Math.floor(Math.random()*(alt.length-1));
+    alt[k]=flipBit(alt[k],diffIdx[0]);
+    tryAdd(alt);
+    if(distractors.length<3)tryAdd([a,b]);
+   }
+   const correct=fmtSeq(path);
+   return {
+    q:`Find a valid Gray code connecting \\(a = ${a}\\) to \\(b = ${b}\\) (differing in ${m} bits), where each step flips exactly one bit.`,
+    hint:`Start at \\(${a}\\) and flip the ${m} differing positions one at a time until you reach \\(${b}\\). Check that every adjacent pair differs in only 1 bit.`,
+    correct,
+    choices:shuffle([correct,...distractors.slice(0,3)]),
+    explain:`In \\(${path.join(' \\to ')}\\), each consecutive pair differs in exactly one bit (${m} steps total).`
+   };
+  });
+ });
  /* Animated figures. Each replaces a static drawing that stays in the page, hidden,
     for readers without scripting. Every frame is redrawn from the figure's state. */
  const gcd=(a,b)=>b?gcd(b,a%b):a;
