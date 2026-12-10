@@ -272,3 +272,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Gaps exposed (track E candidates): Random matrix theory, Nuclear magnetic resonance; Time crystals, Floquet engineering; Quantum Monte Carlo, Dequantization; Solovay–Kitaev theorem, Leakage; Fermi liquid theory, Polaritons.
 - Checked by eye: the five rivers together and the Quasiparticles panel.
 - Problems: none. / Relocations: none.
+
+## 2026-12-10 — The latest threads' ten missing concepts; track E
+- Added as described topics: Random matrix theory, Time crystals and Quantum Monte Carlo (many-body physics), Nuclear magnetic resonance (quantum sensing), Floquet engineering (quantum control), Dequantization (quantum complexity theory), Solovay–Kitaev theorem (quantum gates), Leakage (quantum error correction), Fermi liquid theory (condensed matter), Polaritons (quantum optics). Each has a summary, prerequisites, related places and sources.
+- Roads: `report` caught three implied prerequisites in the new entries (leakage: qubits; polaritons: photons; random matrix theory: eigenvalues and eigenvectors), removed.
+- Threads: every gap became a station; all thirty-three threads are without gaps.
+- Checked by eye: the Solovay–Kitaev card (math and thread panel).
+- Report after: 444 places.
+- Problems: none. / Relocations: none.
+- Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).
