@@ -136,3 +136,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 374 places (42 described, 1 paged).
 - Problems: none. / Relocations: none.
 - Next: decide on the onion layout (M7); track L is due (123 papers and 13 news items unattached); the road-fading track F change remains open.
+
+## 2026-12-10 — The onion (M7); track F
+- Re-surveyed the map on 2026-12-10: distance from the centre now counts prerequisite steps from Hilbert space (decided with the site owner after every field's roads were audited). Quantum mechanics fills the core (steps 1–3, the steps that hold nothing else) and continues outward as its own sector; information, computing, technology, communication, and matter and fields follow round the ring, ordered so neighbours share the most roads. Fields share borders; the sea between them is gone. Every subfield and topic moved, and every coastline was redrawn; place ids are unchanged.
+- Step 1,894.7 units; Quantum computing's sector centred at −60° (north-east), as before. Sectors are as wide as each field's share of topics outside the core; crowding is left to zoom.
+- Before → after: prerequisite roads pointing outward 39 % → 98 %; road crossings within fields 1,301 → 709; topics sit 0.3 steps from their ring on average; the correlation between map distance and prerequisite steps apart rose from 0.35 to 0.51.
+- Builder: `resurvey` command, `layout.json`, the onion score for topics placed from now on (their ring, their links, facing what builds on them), `report` shows how far topics have drifted from their rings, and `check` accepts the moves only while a logged re-survey is uncommitted. Five tests cover the survey, determinism, shared borders, later placement and the waiver.
+- Problems: none. / Relocations: all, by this re-survey.
+- Next: watch the ring gap in `report` (re-survey about once a year, or past 1 step); track L is due (123 papers and 13 news items unattached); the road-fading track F change remains open.

@@ -2,6 +2,7 @@
 """Quantum map builder; see content/quantummap.md.
 
     python3 quantum-map/build.py place [--relocate ID]   give new places a frozen position
+    python3 quantum-map/build.py resurvey [--root ID --anchor ID --anchor-angle DEG]   redraw the onion (§B8)
     python3 quantum-map/build.py check                   every validation gate
     python3 quantum-map/build.py report                  coverage, frontier and problems
     python3 quantum-map/build.py find TERM               search ids, names and aliases
@@ -16,6 +17,7 @@ The site build step never assigns positions; it fails if any place lacks one. It
 import argparse
 import hashlib
 import html
+import itertools
 import json
 import math
 import random
@@ -30,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'content/quantum-map'
 WORLD = 65536
 MAX_ZOOM = 14
-SEA_CHANNEL = 1500  # least distance between two coastlines, or a coastline and the world's edge
+SEA_CHANNEL = 1500  # least distance between a coastline and the world's edge
 KINDS = {'continent': 0, 'subfield': 2, 'topic': 4, 'concept': 6, 'result': 8, 'algorithm': 8, 'protocol': 8,
          'code': 8, 'experiment': 8, 'platform': 8, 'detail': 10}
 STATUSES = ['stub', 'described', 'connected', 'linked', 'paged']
@@ -149,9 +151,10 @@ class Grid:
 # Data -----------------------------------------------------------------------------------------------------------
 
 class Map:
-    def __init__(self, world, files):
-        """world: list of continents; files: {continent id: list of places}."""
-        self.world, self.files = world, files
+    def __init__(self, world, files, layout=None):
+        """world: list of continents; files: {continent id: list of places}; layout: the onion survey's
+        parameters (layout.json), or None for the plain placement score."""
+        self.world, self.files, self.layout = world, files, layout
         self.places, self.home, self.duplicates = {}, {}, []
         for home, entries in [('world', world)] + sorted(files.items()):
             for place in entries:
@@ -223,7 +226,8 @@ class Map:
 def load(data=DATA):
     world = json.loads((data / 'world.json').read_text())
     files = {path.stem: json.loads(path.read_text()) for path in sorted((data / 'places').glob('*.json'))}
-    return Map(world, files)
+    layout = data / 'layout.json'
+    return Map(world, files, json.loads(layout.read_text()) if layout.is_file() else None)
 
 
 def dump(entries):
@@ -242,6 +246,8 @@ def save(m, data=DATA):
     (data / 'places').mkdir(parents=True, exist_ok=True)
     for cid, entries in m.files.items():
         (data / 'places' / f'{cid}.json').write_text(dump(entries))
+    if m.layout:
+        (data / 'layout.json').write_text(json.dumps(m.layout, indent=2, ensure_ascii=False) + '\n')
 
 
 # Placement ------------------------------------------------------------------------------------------------------
@@ -285,6 +291,8 @@ def valid(m, grid, pid, c, zoom):
 
 
 def score(m, pid, c, zoom, border):
+    if m.layout and m.places[pid]['kind'] == 'topic':
+        return onion_score(m, pid, c, zoom, border)
     place = m.places[pid]
     parent = m.places[place['parent']]
     s = spacing(zoom)
@@ -297,6 +305,65 @@ def score(m, pid, c, zoom, border):
     return clearance - 0.15 * dist(c, parent['pos']) - 0.4 * pull
 
 
+def onion_score(m, pid, c, zoom, border):
+    """A topic's score in the onion (§A5 Placement): on the ring for its prerequisite steps, near the places it is
+    linked to, and turned toward the fields of everything that builds on it."""
+    place, centre = m.places[pid], m.layout['centre']
+    s = spacing(zoom)
+    siblings = [m.places[x]['pos'] for x in m.children[place['parent']] if x != pid and m.placed(x)]
+    clearance = min([dist(c, q) for q in siblings] + [1.6 * s, 2 * border])
+    linked = [m.places[x]['pos'] for x in place.get('prereqs', []) + place.get('related', [])
+              if x in m.places and m.placed(x)]
+    pull = sum(dist(c, q) for q in linked) / len(linked) if linked else 0
+    r = ring_radius(m, pid)
+    face = m.facing[pid]
+    target = (centre[0] + r * math.cos(face), centre[1] + r * math.sin(face))
+    return clearance - 2.0 * abs(dist(c, centre) - r) - 0.5 * pull - 1.0 * dist(c, target)
+
+
+def steps(m):
+    """Prerequisite steps from the map's root: 1 + the longest chain of topic prerequisites below each topic."""
+    topics = {pid for pid, p in m.places.items() if p.get('kind') == 'topic'}
+    memo, visiting = {}, set()
+
+    def walk(pid):
+        if pid not in memo:
+            if pid in visiting:  # a cycle; check reports it
+                return 1
+            visiting.add(pid)
+            memo[pid] = 1 + max([walk(q) for q in m.places[pid].get('prereqs', []) if q in topics] or [0])
+            visiting.discard(pid)
+        return memo[pid]
+    return {pid: walk(pid) for pid in topics}
+
+
+def ring_radius(m, pid):
+    return m.layout['step'] * (m.steps.get(pid, 1) - .5)
+
+
+def prepare_onion(m):
+    """Cache each topic's steps, and the direction it faces: the mean direction of the field sectors of everything
+    that builds on it (its own field's sector if nothing does yet)."""
+    m.steps = steps(m)
+    centre = m.layout['centre']
+    mid = {c: math.radians(sum(a) / 2) for c, a in m.layout['sectors'].items()}
+    for c in m.world:
+        mid.setdefault(c['id'], math.atan2(c['pos'][1] - centre[1], c['pos'][0] - centre[0]))
+    after = {pid: set() for pid in m.steps}
+    for pid in sorted(m.steps, key=lambda x: -m.steps[x]):
+        for q in m.places[pid].get('prereqs', []):
+            if q in after:
+                after[q] |= after[pid] | {pid}
+    m.facing = {}
+    for pid, later in after.items():
+        if later:
+            vx = sum(math.cos(mid[m.continent(y)]) for y in later)
+            vy = sum(math.sin(mid[m.continent(y)]) for y in later)
+            m.facing[pid] = math.atan2(vy, vx)
+        else:
+            m.facing[pid] = mid[m.continent(pid)]
+
+
 def place_new(m, relocate=()):
     """Give every place without a position one inside its parent's territory. Returns (placed, raised, failed)."""
     for pid in relocate:
@@ -304,8 +371,11 @@ def place_new(m, relocate=()):
             raise SystemExit(f'{pid} has places inside its territory; relocate only places without children.')
         m.places[pid].pop('pos', None)
     m.refresh()
+    if m.layout:
+        prepare_onion(m)
+    level = getattr(m, 'steps', {}) if m.layout else {}
     queue = sorted((pid for pid, p in m.places.items() if 'pos' not in p),
-                   key=lambda pid: (m.places[pid].get('minzoom', 99), m.depth(pid), pid))
+                   key=lambda pid: (m.places[pid].get('minzoom', 99), m.depth(pid), level.get(pid, 0), pid))
     placed, raised, failed = [], [], []
     grid = m.grid()
     for pid in queue:
@@ -317,9 +387,10 @@ def place_new(m, relocate=()):
             failed.append((pid, f'parent {place["parent"]} has no position'))
             continue
         zoom, rng, best = place['minzoom'], random.Random(seed_of(pid)), None
+        wide = m.layout and place.get('kind') == 'topic'   # onion cells are large and irregular: sample more
         while zoom <= MAX_ZOOM:
             options = []
-            for c in candidates(m, pid, rng):
+            for c in (candidates(m, pid, rng, 400, 6000) if wide else candidates(m, pid, rng)):
                 border = valid(m, grid, pid, c, zoom)
                 if border is not None:
                     options.append((score(m, pid, c, zoom, border), c))
@@ -338,6 +409,226 @@ def place_new(m, relocate=()):
         m._territory = {}
         placed.append(pid)
     return placed, raised, failed
+
+
+# Survey (the onion) ---------------------------------------------------------------------------------------------
+
+BORDER_GAP = 14  # units between two coastlines that share a border
+
+
+def linspace(a, b, n):
+    return [a + (b - a) * i / (n - 1) for i in range(n)]
+
+
+def wrap(a):
+    return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+def wobble(seed, harmonics=((3, .012), (5, .008), (9, .004))):
+    """A smooth periodic offset, reproducible from its seed: what makes borders look drawn rather than ruled."""
+    rng = random.Random(seed_of(seed))
+    phases = [rng.uniform(0, 2 * math.pi) for _ in harmonics]
+    return lambda t: sum(a * math.sin(k * t + p) for (k, a), p in zip(harmonics, phases))
+
+
+def links(place):
+    return place.get('prereqs', []) + place.get('related', [])
+
+
+def survey(m, root, anchor, anchor_angle, date):
+    """Redraw the world as an onion (§A3): ring k holds every topic k prerequisite steps from the root, whatever its
+    field. The root field fills the core (the steps that hold nothing else) and continues outward as its own
+    sector; every other field is a sector of the outer rings. Fields share borders. Subfields are re-sited among
+    their topics, then every place below a subfield is placed again by the onion score. Moves every place but
+    the root's capital; record it in LOG.md as `Re-surveyed the map on DATE` (§B8)."""
+    cx = cy = WORLD // 2
+    centre = (cx, cy)
+    polar = lambda r, t: (cx + r * math.cos(t), cy + r * math.sin(t))
+    for p in m.places.values():
+        if p['kind'] not in ('continent', 'subfield'):
+            p.pop('pos', None)
+    level = steps(m)
+    topics = list(level)
+    field = {x: m.continent(x) for x in topics}
+    core = max(1, min([level[x] for x in topics if field[x] != root] or [2]) - 1)
+    top = max(level.values())
+    step = (cx - 1500 - 1900) / (top + .5)
+    r_core = step * (core + .5)
+
+    # Sectors: the root's (its topics beyond the core) and one per other field, as wide as their share of the
+    # topics outside the core (zoom absorbs crowding); ordered so neighbours share the most roads.
+    fields = [c['id'] for c in m.world]
+    outer = {c: [x for x in topics if field[x] == c and level[x] > core] for c in fields}
+    total = sum(len(v) + 2 for v in outer.values())
+    width = {c: (len(outer[c]) + 2) / total * 2 * math.pi for c in fields}
+    traffic = Counter()
+    for x in topics:
+        for q in links(m.places[x]):
+            if q in field and field[q] != field[x]:
+                traffic[frozenset((field[q], field[x]))] += 1
+    rest = [c for c in fields if c != root]
+    order = max(([root, *p] for p in itertools.permutations(rest)),
+                key=lambda o: sum(traffic[frozenset((o[i], o[(i + 1) % len(o)]))] for i in range(len(o))))
+    start = math.radians(anchor_angle) - sum(width[c] for c in order[:order.index(anchor)]) - width[anchor] / 2
+    sector = {}
+    for c in order:
+        sector[c] = (start, start + width[c])
+        start += width[c]
+
+    # Coastlines: a wavy core disk; the root's polygon is the disk plus its sector (a keyhole); every other
+    # field is a ring sector. Shared borders are one wavy line, offset half the gap to each side.
+    disk_wave = wobble(root + '/coast')
+    r_disk = lambda t: r_core * (1 + disk_wave(t))
+    sides = {c: (lambda r, b=sector[c][0], w=wobble(c + '/side'): b + w(r / 3000)) for c in order}
+
+    def foot(c):  # where a side border leaves the disk
+        r = r_core
+        for _ in range(30):
+            r = r_disk(sides[c](r)) + BORDER_GAP
+        return r
+
+    def side(c, r0, r1, offset):
+        radii = [r0] + [k * 250 for k in range(int(r0 // 250) + 1, int(r1 // 250) + 1) if r0 < k * 250 < r1] + [r1]
+        return [polar(r, sides[c](r) + offset / r) for r in radii]
+
+    world, reach = {c['id']: c for c in m.world}, {}
+    for i, c in enumerate(order):
+        nxt = order[(i + 1) % len(order)]
+        lift = 2 * math.pi if nxt == order[0] else 0
+        r_out = min(max(step * (max([level[x] for x in outer[c]] or [core]) + .6) + 1400, r_core + 7500),
+                    cx - 2400)
+        reach[c] = r_out
+        rim_wave = wobble(c + '/coast', ((2, .012), (3, .008), (5, .005), (8, .0025)))
+        rim_r = lambda t: min(r_out * (1 + rim_wave(t)), cx - 1550)
+
+        def edge(s):
+            r = r_out
+            for _ in range(30):
+                r = rim_r(s(r))
+            return r
+        e0, e1, f0, f1 = edge(sides[c]), edge(sides[nxt]), foot(c), foot(nxt)
+        left, right = side(c, f0, e0, BORDER_GAP / 2), side(nxt, f1, e1, -BORDER_GAP / 2)
+        t0, t1 = sides[c](e0), sides[nxt](e1) + lift
+        if t1 < t0:
+            t1 += 2 * math.pi
+        rim = []
+        for t in linspace(t0, t1, 120)[1:-1]:
+            r = rim_r(t)
+            lo, hi = sides[c](r) + 3 * BORDER_GAP / r, sides[nxt](r) + lift - 3 * BORDER_GAP / r
+            if hi < lo - math.pi:
+                hi += 2 * math.pi
+            rim.append(polar(r, min(max(t, lo), hi)))
+        ti0, ti1 = sides[c](f0), sides[nxt](f1)
+        if ti1 < ti0:
+            ti1 += 2 * math.pi
+        if c == root:  # back round the disk the long way, just inside its edge
+            inner = [polar(r_disk(t) - BORDER_GAP / 2, t) for t in linspace(ti1, ti0 + 2 * math.pi, 400)[1:-1]]
+            left = [polar(r_disk(ti0) - BORDER_GAP / 2, ti0 + BORDER_GAP / f0)] + left[1:]
+            right = [polar(r_disk(ti1) - BORDER_GAP / 2, ti1 - BORDER_GAP / f1)] + right[1:]
+        else:
+            inner = [polar(r_disk(t) + BORDER_GAP / 2, t) for t in linspace(ti1, ti0, 120)[1:-1]]
+        world[c]['coastline'] = [[round(x), round(y)] for x, y in left + rim + right[::-1] + inner]
+    world[root]['pos'] = [cx, cy]
+    m._territory = {}
+
+    # Subfields: ordered across their field's sector by the roads between them and toward the fields they trade
+    # with; each sited near the median ring of its topics, so a subfield is a compact cell among its topics.
+    mid = {c: sum(sector[c]) / 2 for c in order}
+    capitals = [centre]
+    for c in order:
+        lo, hi = sector[c]
+        subs = sorted(s for s in m.children[c] if m.places[s]['kind'] == 'subfield')
+        if not subs:
+            continue
+        aim = subfield_angles(m, c, subs, lo, hi, mid, field)
+        coast = [tuple(p) for p in world[c]['coastline']]
+        grid = [polar(r, t) for r in range(3300, int(reach[c]), 250) for t in linspace(lo, hi, 90)]
+        grid = [p for p in grid if signed_distance(coast, p) > spacing(2) / 2 + 250]
+        sites = [centre]
+        for s in sorted(subs, key=lambda s: (-len(m.children[s]), s)):
+            rings = sorted(step * (level[x] - .5) for x in m.children[s] if x in level) or [r_core + 3000]
+            want = polar(rings[len(rings) // 2], aim[s])
+            free = [p for p in grid if min(dist(p, q) for q in sites) >= spacing(2) + 230]
+            best = min(free, key=lambda p: (dist(p, want), p))
+            m.places[s]['pos'] = [round(best[0]), round(best[1])]
+            sites.append(best)
+        if c != root:  # the field's name: clear of its subfields and the other fields' names, near the middle
+            spots = []
+            for r in linspace(r_core + 1600, reach[c] - 1200, 30):
+                for t in linspace(lo, hi, 61):
+                    p = polar(r, t)
+                    clear = min(dist(p, q) for q in sites[1:])
+                    if clear >= spacing(2) + 130 and signed_distance(coast, p) > 900 and \
+                            min(dist(p, q) for q in capitals) >= spacing(0) + 100:
+                        spots.append((abs(t - (lo + hi) / 2) * r - .3 * clear, p))
+            best = min(spots)[1]
+            world[c]['pos'] = [round(best[0]), round(best[1])]
+            capitals.append(best)
+    m.refresh()
+    m.layout = {'surveyed': date, 'root': root, 'anchor': anchor, 'anchor_angle': anchor_angle,
+                'centre': [cx, cy], 'step': round(step, 1), 'core': core, 'order': order,
+                'sectors': {c: [round(math.degrees(a), 3), round(math.degrees(b), 3)] for c, (a, b) in sector.items()}}
+    return place_new(m)
+
+
+def subfield_angles(m, c, subs, lo, hi, mid, field):
+    """The order of a field's subfields across its sector that keeps the most roads short and turns each toward
+    the other fields it trades with. Each gets a slice as wide as its share of topics; returns slice centres."""
+    inside = {x: s for s in subs for x in m.children[s]}
+    pairs = Counter()
+    for x, s in inside.items():
+        for q in links(m.places[x]):
+            if q in inside and inside[q] != s:
+                pairs[tuple(sorted((s, inside[q])))] += 1
+    leads = defaultdict(list)
+    for x, p in m.places.items():
+        for q in p.get('prereqs', []):
+            leads[q].append(x)
+    want, trade = {}, {}
+    for s in subs:
+        vx = vy = n = 0
+        for x in m.children[s]:
+            for y in links(m.places[x]) + leads[x]:
+                if y in field and field[y] != c:
+                    vx, vy, n = vx + math.cos(mid[field[y]]), vy + math.sin(mid[field[y]]), n + 1
+        want[s], trade[s] = (math.atan2(vy, vx) if n else None), n
+    tp, tx = sum(pairs.values()) or 1, sum(trade.values()) or 1
+
+    def slices(order):
+        weights = [len(m.children[s]) + 2 for s in order]
+        total, out, at = sum(weights), {}, lo
+        for s, w in zip(order, weights):
+            out[s] = at + (hi - lo) * w / total / 2
+            at += (hi - lo) * w / total
+        return out
+
+    def cost(order):
+        a = slices(order)
+        return (sum(k * abs(a[s] - a[t]) for (s, t), k in pairs.items()) / tp
+                + sum(trade[s] * abs(wrap(a[s] - want[s])) for s in order if want[s] is not None) / tx)
+    if len(subs) <= 9:
+        best = min(itertools.permutations(subs), key=lambda o: (cost(o), o))
+    else:  # too many orders to try: sort by the direction each subfield faces
+        best = sorted(subs, key=lambda s: (wrap((want[s] if want[s] is not None else (lo + hi) / 2) - lo), s))
+    return slices(best)
+
+
+def layout_stats(m):
+    """How well distance reads as dependency: prerequisite roads pointing outward, the mean gap between a topic's
+    distance from the centre and its ring (in steps), and crossings between roads within a field."""
+    if not m.layout:
+        return {}
+    level, centre, step = steps(m), m.layout['centre'], m.layout['step']
+    pos = lambda x: m.places[x]['pos']
+    roads_ = [(q, x) for x in level for q in m.places[x].get('prereqs', []) if q in level]
+    outward = sum(dist(pos(b), centre) > dist(pos(a), centre) for a, b in roads_)
+    gap = sum(abs(dist(pos(x), centre) - step * (level[x] - .5)) for x in level) / len(level) / step
+    same = [(a, b) for a, b in roads_ if m.continent(a) == m.continent(b)]
+    turn = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    cross = sum(1 for (a, b), (c, d) in itertools.combinations(same, 2) if len({a, b, c, d}) == 4
+                and turn(pos(a), pos(b), pos(c)) * turn(pos(a), pos(b), pos(d)) < 0
+                and turn(pos(c), pos(d), pos(a)) * turn(pos(c), pos(d), pos(b)) < 0)
+    return {'outward': round(100 * outward / max(1, len(roads_))), 'ring_gap_steps': round(gap, 2), 'crossings': cross}
 
 
 # Checks ---------------------------------------------------------------------------------------------------------
@@ -507,8 +798,8 @@ def geometry_errors(m):
         if any(not (SEA_CHANNEL <= v < WORLD - SEA_CHANNEL) for p in coast for v in p):
             errors.append(f'{a["id"]}: coastline comes within {SEA_CHANNEL} of the world edge')
         for b in continents[i + 1:]:
-            if coast_gap(coast, b['coastline']) < SEA_CHANNEL:
-                errors.append(f'{a["id"]} and {b["id"]}: coastlines closer than {SEA_CHANNEL}')
+            if coast_gap(coast, b['coastline']) < 1:
+                errors.append(f'{a["id"]} and {b["id"]}: coastlines overlap')
     grid = m.grid()
     for pid, place in m.places.items():
         if 'pos' not in place:
@@ -541,6 +832,20 @@ def committed_positions(root=ROOT):
         if path.endswith('world.json') or path.startswith('content/quantum-map/places/'):
             positions.update({p['id']: p['pos'] for p in show(path) if 'pos' in p})
     return positions
+
+
+def resurveyed(data=DATA, root=ROOT):
+    """True while a re-survey is uncommitted: layout.json's survey date differs from the committed one, and LOG.md
+    records it as `Re-surveyed the map on DATE`. Then every place may have moved (§B8)."""
+    path = data / 'layout.json'
+    if not path.is_file():
+        return False
+    date_ = json.loads(path.read_text()).get('surveyed')
+    out = subprocess.run(['git', 'show', 'HEAD:content/quantum-map/layout.json'], cwd=root,
+                         capture_output=True, text=True)
+    committed = json.loads(out.stdout).get('surveyed') if out.returncode == 0 else None
+    log = data / 'LOG.md'
+    return date_ != committed and log.is_file() and f'Re-surveyed the map on {date_}' in log.read_text()
 
 
 def relocations(data=DATA):
@@ -887,6 +1192,12 @@ def report(m, root=ROOT, today=None):
             if m.depth(pid) == level:
                 groups[m.places[m.continent(pid)]['name']].append(f'{m.places[pid]["name"]} ({len(m.children[pid])})')
         out += [f'  {c}: ' + ', '.join(v) for c, v in sorted(groups.items())]
+
+    if m.layout and all('pos' in m.places[x] for x in steps(m)):
+        st = layout_stats(m)
+        out += ['', f'Onion (surveyed {m.layout["surveyed"]}): {st["outward"]} % of prerequisite roads point outward; '
+                    f'topics sit {st["ring_gap_steps"]} steps from their ring on average; {st["crossings"]} road crossings '
+                    'within fields. Re-survey once a year, or sooner if the gap passes 1 step (§B8).']
 
     stale = [pid for pid, p in m.places.items() if p['status'] == 'stub' and
              date.fromisoformat(p.get('added', today.isoformat())) < today - timedelta(days=14)]
@@ -1389,6 +1700,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest='command')
     p = sub.add_parser('place')
     p.add_argument('--relocate', action='append', default=[], metavar='ID')
+    p = sub.add_parser('resurvey')
+    p.add_argument('--root', help='the field at the centre (default: as last surveyed)')
+    p.add_argument('--anchor', help='a field to keep at a fixed direction (default: as last surveyed)')
+    p.add_argument('--anchor-angle', type=float, help='its direction in degrees, clockwise from east')
     sub.add_parser('check')
     sub.add_parser('report')
     p = sub.add_parser('find')
@@ -1427,8 +1742,29 @@ def main(argv=None):
         errors = check(m, require_pos=False)
         print('\n'.join(errors) if errors else 'Checks pass.')
         return 1 if failed or errors else 0
+    if args.command == 'resurvey':
+        last = m.layout or {}
+        root, anchor = args.root or last.get('root'), args.anchor or last.get('anchor')
+        angle = args.anchor_angle if args.anchor_angle is not None else last.get('anchor_angle', 0)
+        if root not in m.places or anchor not in m.places:
+            raise SystemExit('name the central field with --root and a field to orient by with --anchor')
+        before = layout_stats(m)
+        placed, raised, failed = survey(m, root, anchor, angle, date.today().isoformat())
+        save(m)
+        print(f'Re-surveyed {len(placed)} places: step {m.layout["step"]} units, core = steps 1–{m.layout["core"]}, '
+              f'ring {" → ".join(m.layout["order"])}.')
+        print(f'  before: {before or "no onion yet"}\n  after:  {layout_stats(m)}')
+        for pid, old, new in raised:
+            print(f'  {pid}: no room at z{old}; appears from z{new}')
+        for pid, why in failed:
+            print(f'  not placed: {pid} ({why})')
+        print(f'Record it in content/quantum-map/LOG.md as: Re-surveyed the map on {m.layout["surveyed"]}: reason.')
+        errors = check(m)
+        print('\n'.join(errors) if errors else 'Checks pass.')
+        return 1 if failed or errors else 0
     if args.command == 'check':
-        errors = check(m, committed_positions(), relocations(), root=ROOT)
+        baseline = {} if resurveyed() else committed_positions()
+        errors = check(m, baseline, relocations(), root=ROOT)
         print('\n'.join(errors) if errors else f'All checks pass for {len(m.places)} places.')
         return 1 if errors else 0
     if args.command == 'report':

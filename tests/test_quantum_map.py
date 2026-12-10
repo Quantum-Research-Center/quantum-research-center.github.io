@@ -541,6 +541,86 @@ class PageTests(unittest.TestCase):
                 self.assertEqual(json.loads(run.stdout.split('eval: ', 1)[1]), ['/quantum-map/index.html', place])
 
 
+def onion_world():
+    """Three fields: 'core' holds the first steps; 'left' and 'right' build on it. Nothing placed."""
+    def field(cid, x, y):
+        return {'id': cid, 'name': cid.title(), 'kind': 'continent', 'parent': None, 'minzoom': 0, 'pos': [x, y],
+                'coastline': qmap.coastline((x, y), 6000, 1), 'status': 'stub'}
+    world, files = [field('core', 20000, 20000), field('left', 10000, 45000), field('right', 45000, 45000)], {}
+    for cid in ('core', 'left', 'right'):
+        files[cid] = []
+        for sub in ('a', 'b'):
+            sid = f'{cid}-{sub}'
+            files[cid].append({'id': sid, 'name': sid, 'kind': 'subfield', 'parent': cid, 'minzoom': 2,
+                               'status': 'stub'})
+            for i in range(5):
+                files[cid].append({'id': f'{sid}-{i}', 'name': f'{sid} {i}', 'kind': 'topic', 'parent': sid,
+                                   'minzoom': 4, 'status': 'stub'})
+    chain = lambda cid, sub, i: f'{cid}-{sub}-{i}'
+    for p in files['core']:
+        if p['kind'] == 'topic' and p['id'] != 'core-a-0':
+            _, sub, i = p['id'].split('-')
+            p['prereqs'] = [chain('core', sub, int(i) - 1) if int(i) else 'core-a-0']
+    for cid in ('left', 'right'):
+        for p in files[cid]:
+            if p['kind'] == 'topic':
+                _, sub, i = p['id'].split('-')
+                p['prereqs'] = [chain(cid, sub, int(i) - 1) if int(i) else 'core-b-2']
+    return world, files
+
+
+def surveyed():
+    m = qmap.Map(*onion_world())
+    _, _, failed = qmap.survey(m, 'core', 'right', -30, '2026-12-10')
+    assert not failed, failed
+    return m
+
+
+class OnionTests(unittest.TestCase):
+    def test_survey_passes_every_check_and_distance_counts_prerequisite_steps(self):
+        m = surveyed()
+        self.assertEqual(qmap.check(m), [])
+        stats = qmap.layout_stats(m)
+        self.assertGreaterEqual(stats['outward'], 90, stats)
+        self.assertLess(stats['ring_gap_steps'], 1, stats)
+        self.assertEqual(m.places['core']['pos'], m.layout['centre'])
+        self.assertEqual(m.layout['core'], 4)  # core-b-2 is step 4, so left and right start at step 5
+
+    def test_survey_is_deterministic(self):
+        a, b = surveyed(), surveyed()
+        self.assertEqual({k: p['pos'] for k, p in a.places.items()}, {k: p['pos'] for k, p in b.places.items()})
+        self.assertEqual([c['coastline'] for c in a.world], [c['coastline'] for c in b.world])
+
+    def test_fields_share_borders_without_overlapping(self):
+        m = surveyed()
+        coasts = [c['coastline'] for c in m.world]
+        for i, a in enumerate(coasts):
+            for b in coasts[i + 1:]:
+                self.assertTrue(0 <= qmap.coast_gap(a, b) < 60)
+
+    def test_a_new_topic_lands_on_its_ring_and_nothing_moves(self):
+        m = surveyed()
+        before = {k: list(p['pos']) for k, p in m.places.items()}
+        m.files['right'].append({'id': 'right-a-5', 'name': 'right-a 5', 'kind': 'topic', 'parent': 'right-a',
+                                 'minzoom': 4, 'status': 'stub', 'prereqs': ['right-a-4']})
+        m = qmap.Map(m.world, m.files, m.layout)
+        _, _, failed = qmap.place_new(m)
+        self.assertFalse(failed)
+        self.assertEqual({k: m.places[k]['pos'] for k in before}, before)
+        ring = m.layout['step'] * (qmap.steps(m)['right-a-5'] - .5)
+        self.assertLess(abs(qmap.dist(m.places['right-a-5']['pos'], m.layout['centre']) - ring), m.layout['step'])
+        self.assertEqual(qmap.check(m, baseline=before), [])
+
+    def test_a_resurvey_may_move_places_only_while_it_is_logged_and_uncommitted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            (data / 'layout.json').write_text(json.dumps({'surveyed': '2026-12-10'}))
+            (data / 'LOG.md').write_text('## 2026-12-10\n')
+            self.assertFalse(qmap.resurveyed(data, data))
+            (data / 'LOG.md').write_text('## 2026-12-10\n- Re-surveyed the map on 2026-12-10: the onion.\n')
+            self.assertTrue(qmap.resurveyed(data, data))
+
+
 class CommittedDataTests(unittest.TestCase):
     def test_committed_map_data_is_valid(self):
         m = qmap.load()

@@ -18,18 +18,20 @@ It replaced the mind-map that was at `/map/` (`map/build.py`, `map/topics.json`,
 
 These are what make it feel like a map rather than a diagram. Every change must preserve them.
 
-1. **Fixed geography.** A place, once placed, never moves. Adding the 10,000th place does not shift the first 9,999. Readers learn where things are, and shared links keep pointing to the same spot.
-2. **Semantic zoom.** Each place has a minimum zoom at which it appears. Zoomed out, you see only continents. Each zoom step reveals the next level of detail, and the levels never compete for space on screen.
-3. **Breadth before depth.** As on a real map, the coarse levels are complete everywhere before fine detail is drawn anywhere. A continent with no countries next to one with street-level detail looks broken.
-4. **Honest emptiness.** Unmapped territory is shown as uncharted, never filled with invented content. A place may exist with only a name ("Not yet described") until someone writes a real description. Placeholder sentences such as "X is included under Y" are forbidden.
-5. **Every view is a URL.** Position, zoom, the selected place, active layers and directions are all in the address bar.
-6. **Fast at any size.** The browser loads only what is in view (tiles, §A6), so the map stays fast as it grows.
+1. **Fixed geography.** A place, once placed, never moves. Adding the 10,000th place does not shift the first 9,999. Readers learn where things are, and shared links keep pointing to the same spot. The one exception is a re-survey (§B8), a deliberate, logged redraw of the whole map, at most about once a year.
+2. **Distance is dependency.** The map is an onion (§A3): the farther a topic is from the centre, the more prerequisite steps lie between it and the foundations, and roads run outward from what is needed to what needs it.
+3. **Semantic zoom.** Each place has a minimum zoom at which it appears. Zoomed out, you see only continents. Each zoom step reveals the next level of detail, and the levels never compete for space on screen.
+4. **Breadth before depth.** As on a real map, the coarse levels are complete everywhere before fine detail is drawn anywhere. A continent with no countries next to one with street-level detail looks broken.
+5. **Honest emptiness.** Unmapped territory is shown as uncharted, never filled with invented content. A place may exist with only a name ("Not yet described") until someone writes a real description. Placeholder sentences such as "X is included under Y" are forbidden.
+6. **Every view is a URL.** Position, zoom, the selected place, active layers and directions are all in the address bar.
+7. **Fast at any size.** The browser loads only what is in view (tiles, §A6), so the map stays fast as it grows.
 
 ## A2. Files
 
 ```
 content/quantum-map/           data (committed; private, not published)
   world.json                   the continents: places of kind continent, plus colour token and coastline
+  layout.json                  the onion's survey: centre, step length, core depth, ring order and sectors (§A3)
   places/<continent>.json      every other place in that continent; one file per continent keeps diffs small
   crosswalk.json               {"<site page path>": ["place-id", …]}: existing content → places (§A6 Layers)
   LOG.md                       one entry per session (§B9)
@@ -66,6 +68,14 @@ Generated files are build output. Never edit them by hand, and never commit them
 
 Each level has room for the next. Spacing between neighbouring places halves with every zoom step, so a level never runs out of space for its own children. That is why the world can grow without moving anything.
 
+**The onion.** The world is laid out as concentric rings around its centre `[32768, 32768]`. A topic's **steps** are 1 + the longest chain of topic prerequisites below it, so Hilbert space is step 1 and everything it needs comes before it. Ring `k` is at distance `step × (k − ½)` from the centre, where `step` (`layout.json`, about 1,900 units) is set by the survey so that the deepest topic still fits in the world.
+
+- **The core** is the steps that hold nothing but Quantum mechanics (steps 1–3 at the 2026-12-10 survey). Quantum mechanics fills it, as a slightly irregular disk, with Hilbert space at its middle.
+- **The outer rings** are cut into sectors: one for the rest of Quantum mechanics and one for each other field, as wide as its share of the topics outside the core. The ring order puts the fields that share the most roads side by side. Fields share their borders; there is no sea between them, and the sea beyond the outer rim is uncharted.
+- **Subfields** are compact cells among their topics: each is sited near the middle ring of its topics, and ordered across its field's sector so that subfields joined by many roads are neighbours and each faces the fields it trades with.
+
+So distance from the centre counts steps exactly, and distance along a ring separates subjects. Space is never the constraint: if a ring is crowded, a place appears one zoom later (§A5 Placement).
+
 **Minimum spacing.** A place that first appears at zoom `m` must be at least `48 × 256 / 2^m` world units from every other place visible at zoom `m`. That is 48 px on screen at the moment it appears.
 
 ## A4. Data schema
@@ -88,7 +98,7 @@ A continent is a place like any other (the same fields and status ladder), with 
 }
 ```
 
-`pos` is the capital, where the continent's label sits. Coastlines are drawn once and then frozen. They are irregular closed polygons, generated from a seed derived from the id (`build.py add-continent`). A coastline must stay at least 1,500 units from every other coastline and from the edge of the world. Sea separates the continents. About 30 % of the world is left as open, uncharted sea, for fields that do not exist yet. A new continent is added only by a deliberate decision recorded in `LOG.md`.
+`pos` is the capital, where the continent's label sits (the centre, for Quantum mechanics). Coastlines are drawn by the survey (§A3, §B8) and frozen until the next one: the core disk with Quantum mechanics' sector, and a ring sector for each other field. Neighbouring coastlines share a border, 14 units apart; they must never overlap, and must stay at least 1,500 units from the edge of the world. A new continent is added only by a deliberate decision recorded in `LOG.md`: `add-continent` places it beyond the outer rim, and the next re-survey gives it a sector.
 
 ### Places (`places/<continent>.json`, an array)
 
@@ -160,6 +170,7 @@ python3 quantum-map/build.py find TERM # search ids, names, aliases (use before 
 python3 quantum-map/build.py suggest-links   # site pages whose titles name a place they are not linked to (track L)
 python3 quantum-map/build.py preview OUT.svg [--zoom Z] [--center ID]   # SVG snapshot for checking by eye
 python3 quantum-map/build.py add-continent ID NAME X Y RADIUS --colour TOKEN
+python3 quantum-map/build.py resurvey  # redraw the onion: coastlines, subfields, every place below (§B8)
 python3 quantum-map/build.py           # place-free build: tiles, search, routes, pages, index.html
 ```
 
@@ -176,11 +187,17 @@ A new place goes inside its parent's territory:
    - It is at least half a spacing (§A3) inside the territory's border.
    - It is at least the spacing for the deeper of the two zooms from every placed place.
    - It **takes no ground** from places already standing: every existing sibling, and everything inside a sibling's territory, stays at least half its own spacing inside that sibling's territory once the new place's cell is cut out. Without this rule, a new sibling could leave an existing place stranded outside its parent.
-3. Score each remaining point:
+3. Score each remaining point. A **topic** is scored by the onion (`onion_score`):
+   - **Clearance:** the distance to existing siblings, capped at 1.6 × spacing (and at twice the distance to the border).
+   - **Its ring** (weight 2): how far the point is from the ring for the topic's steps.
+   - **Closeness to already-placed `prereqs` and `related` places**, in any field (weight 0.5).
+   - **Facing what builds on it** (weight 1): the distance to the point on its ring in the mean direction of the field sectors of everything that needs it, directly or not. This turns the core toward the fields it feeds: tensor product faces Quantum information.
+
+   Every other place keeps the plain score:
    - **Clearance:** the distance to the parent and to existing siblings, capped at 1.6 × spacing (and at twice the distance to the border). This packs siblings compactly and leaves room for more.
    - **Closeness to the parent** (weight 0.15): children gather around their city.
    - **Closeness to already-placed `prereqs` and `related` places in the same continent** (weight 0.4): connected ideas cluster.
-4. Take the best point, then process the next new place. New places are placed in order of `minzoom`, then depth, then id.
+4. Take the best point, then process the next new place. New places are placed in order of `minzoom`, then depth, then steps, then id, so prerequisites stand before what needs them.
 5. If no point fits, the parent is full at that zoom. Raise the new place's `minzoom` by one, which halves the spacing, and retry. `place` prints each raise.
 
 **Capacity.** At 48 px spacing, a continent holds about 10–12 subfields at zoom 2, and a subfield about a dozen topics at zoom 4. Beyond that, new children appear one zoom later, just as small towns on a road map appear after the large ones. That is normal, not an error. If raises pile up under one parent, it is usually too broad: track C (§B4) splits it with an intermediate level.
@@ -199,7 +216,8 @@ A new place goes inside its parent's territory:
 - status requirements (§A4) are met; no summary matches the placeholder patterns ("is included under", "is a topic in", "this topic", "various", "etc.")
 - every `resources` href and `crosswalk.json` target is an existing page
 - `name` contains no TeX delimiters
-- positions match the last committed version for every place that existed before. The check compares against `git show HEAD:…`, which enforces "never moves". A moved place passes only if `LOG.md` contains the line ``Relocated `ID` from [x, y]: reason``. A place that disappears passes only if its id is kept in some place's `former_ids`.
+- positions match the last committed version for every place that existed before. The check compares against `git show HEAD:…`, which enforces "never moves". A moved place passes only if `LOG.md` contains the line ``Relocated `ID` from [x, y]: reason``. A place that disappears passes only if its id is kept in some place's `former_ids`. While a re-survey is uncommitted (`layout.json`'s `surveyed` date differs from the committed one and `LOG.md` contains `Re-surveyed the map on DATE`), every place may have moved.
+- neighbouring coastlines do not overlap.
 
 ### Report (`report`)
 
@@ -245,7 +263,7 @@ Each session starts from this report (§B2).
   - topics: bold, with a dot in the field's colour
   - concepts regular, and anything deeper small and muted
 - Labels claim screen space in rank order: a label sits to the right of its dot, or to the left if the right is taken, or is skipped while its dot stays. No label may cover a marker.
-- Roads: prerequisite roads solid and related roads dashed, in a quiet grey, wider between larger places. A road with neither end on screen is drawn fainter. A road between two continents is drawn only when one of its ends is selected or it is on a route: foundations feed every field, and drawing all of their roads would net the sea. Roads at the selected place take its field's colour.
+- Roads: prerequisite roads solid and related roads dashed, in a quiet grey, wider between larger places. A road with neither end on screen is drawn fainter. A road between two continents is drawn only when one of its ends is selected or it is on a route: foundations feed every field, and drawing all of their roads would cover the map. Roads at the selected place take its field's colour.
 - Colours come from site tokens (`--violet`, `--blue`, `--topic-information`, `--warm`, …), so light and dark themes both work.
 
 ### Interaction
@@ -324,6 +342,7 @@ Each milestone is finished before the daily expansion begins at scale. During mi
 | M4 ✓ 2026-12-09 | Layers | Site-content layer from `resources` and `crosswalk.json`; papers and news layer; progress layer. *Counts roll up to the nearest shown place. The first crosswalk attaches 320 pages (12 courses, 98 chapters, 4 tools, the game, 22 stories, 183 papers) with 394 links.* |
 | M5 ✓ 2026-12-09 | Place pages | `pages/<id>.md` → `places/<id>.html` with the site template and MathJax. **Read more** wired up. *Pages use the editorial article layout and a small markdown subset (§B7); the first page is Quantum teleportation.* |
 | M6 ✓ 2026-12-09 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. Decide whether the site navigation gets a "Map" item (the homepage already links to the new map). *`map/index.html` is now written by `quantum-map/build.py` (`build_redirect`) and forwards topic links; the 24 old ids that the import renamed are `former_ids`. Decided 2026-12-09: no navigation item yet. Add "Map" to the site navigation once all 6 continents and 36 subfields are `described` (track D), and record that in LOG.md. Done the same day: "Map" sits between Research and Tools.* |
+| M7 ✓ 2026-12-10 | The onion | Distance from the centre counts prerequisite steps (§A3). Quantum mechanics fills the core; the other fields and advanced quantum mechanics are sectors of the outer rings, sharing borders. `resurvey` redraws the world; topics added later are placed on their ring. *Decided 2026-12-10, after every field's roads were audited: the first re-survey moved every subfield and topic and replaced the coastlines and the sea. 98 % of prerequisite roads point outward (39 % before), and road crossings within fields fell from 1,301 to 709.* |
 
 ## A8. Breadth-first growth policy
 
@@ -503,6 +522,7 @@ Then set `page: true` (and `status: paged` once the place is linked), run `pytho
 | Re-parent | Allowed only if the place still lies inside the new parent's territory. Otherwise it is a relocation. |
 | Relocate (moving `pos`) | A last resort for a genuinely misplaced place. Only a place with nothing inside its territory can be relocated. Use `place --relocate <id>`, which re-runs placement for that id, then add ``Relocated `<id>` from [x, y]: reason`` to the log. The never-moves check accepts the move only alongside that line. Avoid relocations in large numbers. |
 | Delete | Only for duplicates or places that turned out not to be real places. Put the id in a related place's `former_ids`, so links still resolve. |
+| Re-survey (redrawing the onion) | Positions are frozen, but steps change as roads are added, so a topic's distance slowly stops matching its steps. `report` shows how far topics sit from their rings. About once a year, or sooner if that gap passes 1 step, run `build.py resurvey` (it remembers the root field and orientation in `layout.json`). It redraws the coastlines, re-sites every subfield and re-places every place below. Screenshot the world before and after, record it in the log as `Re-surveyed the map on DATE: reason`, with the numbers `resurvey` prints, and commit it on its own. Place ids are unchanged, so links by id keep working; only saved coordinates in URLs land elsewhere. |
 
 ## B9. Log entry format
 
@@ -521,7 +541,7 @@ The "Next" line is what the following session starts from.
 
 ## B10. Never
 
-- Move existing places as a side effect, or regenerate all positions.
+- Move existing places as a side effect, or regenerate positions outside a recorded re-survey (§B8).
 - Commit generated files (tiles, `index.html`, place pages, `search.json`).
 - Write placeholder or invented summaries, or cite a source you have not checked.
 - Put notation in names, or detail deeper than the breadth-first gate allows (§A8).

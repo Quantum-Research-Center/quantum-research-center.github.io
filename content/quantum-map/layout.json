@@ -1,0 +1,46 @@
+{
+  "surveyed": "2026-12-10",
+  "root": "quantum-mechanics",
+  "anchor": "quantum-computing",
+  "anchor_angle": -60.0,
+  "centre": [
+    32768,
+    32768
+  ],
+  "step": 1894.7,
+  "core": 3,
+  "order": [
+    "quantum-mechanics",
+    "quantum-information",
+    "quantum-computing",
+    "quantum-technology",
+    "quantum-communication",
+    "quantum-matter-and-fields"
+  ],
+  "sectors": {
+    "quantum-mechanics": [
+      -250.332,
+      -173.112
+    ],
+    "quantum-information": [
+      -173.112,
+      -103.505
+    ],
+    "quantum-computing": [
+      -103.505,
+      -16.495
+    ],
+    "quantum-technology": [
+      -16.495,
+      24.834
+    ],
+    "quantum-communication": [
+      24.834,
+      54.199
+    ],
+    "quantum-matter-and-fields": [
+      54.199,
+      109.668
+    ]
+  }
+}

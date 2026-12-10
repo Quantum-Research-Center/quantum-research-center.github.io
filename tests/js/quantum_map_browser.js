@@ -165,7 +165,9 @@ async function main() {
     out.pinch = await v();
     await send('Emulation.setTouchEmulationEnabled', {enabled: false});
     // Click a place to select it, Esc to close; click open sea to clear.
-    await evaluate('quantumMap.setView(41500, 24400, 5); quantumMap.idle()');
+    // Look the place up rather than hard-coding where it stands: a re-survey (§B8) moves it.
+    const [sx, sy] = await evaluate("fetch('search.json').then(r => r.json()).then(rows => rows.find(r => r[0] === 'surface-code').slice(6, 8))");
+    await evaluate(`quantumMap.setView(${sx}, ${sy}, 5); quantumMap.idle()`);
     await evaluate("fetch('search.json').then(() => document.getElementById('qmap-q').dispatchEvent(new Event('focus')))");
     await sleep(300);
     const pt = await evaluate("quantumMap.screenOf('surface-code')");
