@@ -551,5 +551,21 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "quantum-illumination",
+    "name": "Quantum illumination",
+    "kind": "topic",
+    "parent": "quantum-sensing",
+    "minzoom": 4,
+    "pos": [50156, 28464],
+    "summary": "Detecting a faint object in bright thermal noise with entangled light. One beam of an entangled pair probes the target and the other is kept; a joint measurement on the return and the kept beam decides whether the target is there. The noise destroys the entanglement, yet the error probability falls faster than with any classical light of the same power, by up to 6 dB in its exponent for Gaussian states (Lloyd 2008; Tan et al. 2008). Microwave versions are proposed as quantum radar, but the advantage holds only at very low signal power and has so far been shown only in the laboratory.",
+    "prereqs": ["quantum-state-discrimination", "entanglement-breaking-channels"],
+    "related": ["squeezed-states", "quantum-metrology"],
+    "sources": ["S. Lloyd, Enhanced sensitivity of photodetection via quantum illumination, Science 321, 1463 (2008)", "S.-H. Tan et al., Quantum illumination with Gaussian states, Phys. Rev. Lett. 101, 253601 (2008)", "S. Barzanjeh et al., Microwave quantum illumination using a digital receiver, Sci. Adv. 6, eabb0451 (2020)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

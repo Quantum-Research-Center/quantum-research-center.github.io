@@ -224,3 +224,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the five rivers together and the Locality panel.
 - Problems: none. / Relocations: none.
 - Next: track E for the seven gaps; track L is due (123 papers and 13 news items unattached).
+
+## 2026-12-10 — Seven missing concepts; track E
+- Added as described topics: Quantum Darwinism and Leggett–Garg inequalities (foundations), Indefinite causal order (foundations), Majorization and Catalysis (under Resource theories), Quantum illumination (under Quantum sensing), Proofs of quantumness (quantum complexity theory). Each has a summary, prerequisites, related places and sources.
+- Roads: each new topic has prerequisites; `report` caught one implied prerequisite (indefinite causal order: superposition, implied by Kraus operators), removed.
+- Threads: every gap became a station; all twenty-three threads are without gaps.
+- Checked by eye: the Majorization card (math and thread panel).
+- Report after: 417 places.
+- Problems: none. / Relocations: none.
+- Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).

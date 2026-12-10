@@ -1039,5 +1039,38 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "majorization",
+    "name": "Majorization",
+    "kind": "topic",
+    "parent": "resource-theories",
+    "minzoom": 4,
+    "pos": [22870, 19867],
+    "summary": "A partial order on probability vectors: \\(p\\) majorizes \\(q\\) when the largest \\(k\\) entries of \\(p\\) sum to at least those of \\(q\\), for every \\(k\\), so \\(q\\) is more spread out. Nielsen's theorem says a pure state \\(\\ket{\\psi}\\) can be turned into \\(\\ket{\\phi}\\) by local operations and classical communication exactly when the squared Schmidt coefficients of \\(\\ket{\\phi}\\) majorize those of \\(\\ket{\\psi}\\) (Nielsen 1999). Thermal majorization plays the same part for which transitions are possible at a given temperature. Because the order is only partial, a single number such as entanglement entropy cannot decide convertibility of single copies.",
+    "prereqs": ["local-operations-and-classical-communication", "schmidt-decomposition"],
+    "related": ["entanglement-measures", "quantum-thermodynamic-resources"],
+    "sources": ["M. A. Nielsen, Conditions for a class of entanglement transformations, Phys. Rev. Lett. 83, 436 (1999)", "A. W. Marshall, I. Olkin and B. C. Arnold, Inequalities: Theory of Majorization and Its Applications, 2nd ed., Springer (2011)", "M. Horodecki and J. Oppenheim, Fundamental limitations for quantum and nanoscale thermodynamics, Nat. Commun. 4, 2059 (2013)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "catalysis",
+    "name": "Catalysis",
+    "aliases": ["Entanglement catalysis", "Quantum catalysis"],
+    "kind": "topic",
+    "parent": "resource-theories",
+    "minzoom": 4,
+    "pos": [20530, 19523],
+    "summary": "Borrowing a resource that is returned untouched can make a forbidden conversion possible. Jonathan and Plenio found pure states \\(\\ket{\\psi}\\) and \\(\\ket{\\phi}\\) that local operations cannot interconvert, while \\(\\ket{\\psi}\\otimes\\ket{\\chi}\\) can be turned into \\(\\ket{\\phi}\\otimes\\ket{\\chi}\\) (1999). With catalysts allowed, the many majorization conditions collapse to a smaller family of Rényi-entropy conditions, and the second laws of quantum thermodynamics become a family of free-energy inequalities (Brandão et al. 2015). If the catalyst may end slightly correlated with the system, ordinary entropy alone decides.",
+    "prereqs": ["majorization"],
+    "related": ["entanglement-dilution", "quantum-thermodynamic-resources"],
+    "sources": ["D. Jonathan and M. B. Plenio, Entanglement-assisted local manipulation of pure quantum states, Phys. Rev. Lett. 83, 3566 (1999)", "F. Brandão, M. Horodecki, N. Ng, J. Oppenheim and S. Wehner, The second laws of quantum thermodynamics, Proc. Natl. Acad. Sci. USA 112, 3275 (2015)", "P. Lipka-Bartosik, H. Wilming and N. H. Y. Ng, Catalysis in quantum information theory, Rev. Mod. Phys. 96, 025005 (2024)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

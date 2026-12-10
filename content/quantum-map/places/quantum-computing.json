@@ -1287,5 +1287,22 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "proofs-of-quantumness",
+    "name": "Proofs of quantumness",
+    "aliases": ["Proof of quantumness"],
+    "kind": "topic",
+    "parent": "quantum-complexity-theory",
+    "minzoom": 4,
+    "pos": [43307, 11735],
+    "summary": "Tests by which a classical verifier can confirm that a single untrusted device is quantum, by asking questions that are easy to check but, under a cryptographic assumption such as the hardness of learning with errors, hard to answer classically. They use trapdoor claw-free functions: the device commits to a superposition over a pair of preimages and must then answer either half of a challenge it cannot both answer classically (Brakerski et al. 2018). Unlike sampling experiments, the outcome can be checked efficiently, but current protocols need more qubits and lower error than existing devices; small demonstrations have been reported with trapped ions (Zhu et al. 2023).",
+    "prereqs": ["quantum-advantage", "quantum-cryptography"],
+    "related": ["quantum-verification", "quantum-randomness"],
+    "sources": ["Z. Brakerski, P. Christiano, U. Mahadev, U. Vazirani and T. Vidick, A cryptographic test of quantumness and certifiable randomness from a single quantum device, Proc. FOCS 2018, 320 (2018)", "U. Mahadev, Classical verification of quantum computations, Proc. FOCS 2018, 259 (2018)", "D. Zhu et al., Interactive cryptographic proofs of quantumness using mid-circuit measurements, Nat. Phys. 19, 1725 (2023)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]
