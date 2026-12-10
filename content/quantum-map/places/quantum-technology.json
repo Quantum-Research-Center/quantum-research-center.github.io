@@ -250,7 +250,7 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [51111, 40515],
-    "prereqs": ["fock-states", "interaction-picture"],
+    "prereqs": ["jaynes-cummings-model"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08",
@@ -533,6 +533,23 @@
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "jaynes-cummings-model",
+    "name": "Jaynes–Cummings model",
+    "aliases": ["Jaynes-Cummings model"],
+    "kind": "topic",
+    "parent": "quantum-optics",
+    "minzoom": 4,
+    "pos": [50698, 39579],
+    "summary": "A two-level system coupled to one mode of a harmonic oscillator, in the rotating-wave approximation. It conserves the total number of excitations, so it splits into two-level blocks and is exactly solvable. An excited atom in an empty cavity trades its energy back and forth with the field (vacuum Rabi oscillation), and the collapse and revival of these oscillations in a coherent field show that the field is quantised. It describes atoms in cavities, superconducting qubits coupled to resonators and trapped ions coupled to their motion.",
+    "prereqs": ["fock-states", "qubits", "interaction-picture"],
+    "related": ["circuit-qed", "trapped-ion-qubits"],
+    "sources": ["E. T. Jaynes and F. W. Cummings, Comparison of quantum and semiclassical radiation theories with application to the beam maser, Proc. IEEE 51, 89 (1963)", "G. Rempe, H. Walther and N. Klein, Observation of quantum collapse and revival in a one-atom maser, Phys. Rev. Lett. 58, 353 (1987)", "A. Blais, R.-S. Huang, A. Wallraff, S. M. Girvin and R. J. Schoelkopf, Cavity quantum electrodynamics for superconducting electrical circuits, Phys. Rev. A 69, 062320 (2004)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
     "updated": "2026-12-10"
   }
 ]

@@ -206,3 +206,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the five rivers together and the Separation of scales panel.
 - Problems: none. / Relocations: none.
 - Next: track E for the eight gaps; track L is due (123 papers and 13 news items unattached).
+
+## 2026-12-10 — The latest threads' gaps (8 topics); tracks E and T
+- Added the eight concepts the last five threads exposed, all `described` with summaries and sources: Noether's theorem (Dynamics), Spontaneous symmetry breaking and Neural-network quantum states (Many-body physics), Double-slit experiment (Quantum states), Jaynes–Cummings model (Quantum optics), Phonons (Condensed matter), Effective field theory (Quantum field theory), Schrieffer–Wolff transformation (Approximation methods).
+- Roads: each new topic has prerequisites; cavity QED now needs the Jaynes–Cummings model (in place of Fock states and the interaction picture, which it implies), and Cooper pairs now need phonons. `report` caught one implied prerequisite in the new entries (double-slit: superposition), removed.
+- Threads: every gap became a station; all eighteen threads are without gaps.
+- Checked by eye: the Jaynes–Cummings model and Spontaneous symmetry breaking cards.
+- Report after: 410 places (78 described, 1 paged).
+- Problems: none. / Relocations: none.
+- Next: track L is due (123 papers and 13 news items unattached; `suggest-links` has title matches to review).
