@@ -372,5 +372,39 @@
     "status": "stub",
     "added": "2026-12-08",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "post-quantum-cryptography",
+    "name": "Post-quantum cryptography",
+    "aliases": ["Quantum-resistant cryptography", "Lattice-based cryptography"],
+    "kind": "topic",
+    "parent": "quantum-cryptography",
+    "minzoom": 4,
+    "pos": [45241, 48896],
+    "summary": "Classical public-key cryptography built on problems believed hard even for quantum computers, chiefly problems on lattices such as learning with errors (Regev 2005), and hash functions. NIST standardised the first schemes in 2024: ML-KEM for key exchange and ML-DSA and SLH-DSA for signatures. Unlike quantum key distribution it runs on existing networks and hardware, but its security is computational and some candidates have fallen to classical attacks, such as the isogeny scheme SIKE in 2022. The urgency comes from data recorded today that a future quantum computer could decrypt.",
+    "prereqs": ["shors-algorithm"],
+    "related": ["quantum-key-distribution"],
+    "sources": ["O. Regev, On lattices, learning with errors, random linear codes, and cryptography, J. ACM 56, 34 (2009)", "D. J. Bernstein and T. Lange, Post-quantum cryptography, Nature 549, 188 (2017)", "NIST, FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (2024)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "quantum-money",
+    "name": "Quantum money",
+    "aliases": ["Wiesner money"],
+    "kind": "topic",
+    "parent": "quantum-cryptography",
+    "minzoom": 4,
+    "pos": [39730, 38139],
+    "summary": "Banknotes that carry qubits in secretly chosen bases: a forger cannot copy unknown states, and a bank that knows the bases can check them (Wiesner 1983, written around 1970). The idea of conjugate coding behind it led to BB84. Wiesner's money can be checked only by the bank; public-key quantum money, which anyone could verify but no one could forge, is much harder and has been proposed under computational assumptions (Aaronson and Christiano 2012), with several schemes since broken. Quantum copy protection of software extends the same idea.",
+    "prereqs": ["no-cloning-theorem"],
+    "related": ["quantum-digital-signatures"],
+    "sources": ["S. Wiesner, Conjugate coding, SIGACT News 15, 78 (1983)", "S. Aaronson and P. Christiano, Quantum money from hidden subspaces, Proc. STOC 2012, 41 (2012)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

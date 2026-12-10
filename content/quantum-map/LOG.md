@@ -324,3 +324,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Gaps exposed (track E candidates): Holevo bound, Quantum random access codes; Gleason's theorem, Tsirelson's bound; Boson sampling, Random circuit sampling, Quantum Gibbs sampling; Post-quantum cryptography, Quantum money; Stern–Gerlach experiment, Spin–orbit coupling.
 - Checked by eye: the five rivers together.
 - Problems: none. / Relocations: none.
+
+## 2026-12-10 — The latest threads' eleven missing concepts; track E
+- Added as described topics: Holevo bound (information measures), Quantum random access codes (information protocols), Gleason's theorem and Tsirelson's bound (foundations), Boson sampling and Random circuit sampling (quantum complexity theory), Quantum Gibbs sampling (quantum algorithms), Post-quantum cryptography and Quantum money (quantum cryptography), Stern–Gerlach experiment (measurement), Spin–orbit coupling (canonical systems). Each has a summary, prerequisites, related places and sources.
+- Roads: `report` found no implied prerequisites.
+- Threads: every gap became a station; the Stern–Gerlach experiment now opens the Spin thread. All forty-eight threads are without gaps.
+- Checked by eye: the Holevo bound card (math and thread panel).
+- Report after: 473 places.
+- Problems: none. / Relocations: none.

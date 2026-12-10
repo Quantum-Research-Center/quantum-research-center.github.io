@@ -1089,5 +1089,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "holevo-bound",
+    "name": "Holevo bound",
+    "aliases": ["Holevo information", "Holevo χ quantity"],
+    "kind": "topic",
+    "parent": "information-measures",
+    "minzoom": 4,
+    "pos": [23370, 22141],
+    "summary": "However a sender encodes classical messages into quantum states and however the receiver measures, the information gained is at most the Holevo quantity \\(\\chi = S(\\sum_i p_i \\rho_i) - \\sum_i p_i S(\\rho_i)\\), which is at most \\(n\\) bits for \\(n\\) qubits (Holevo 1973). The exponentially many amplitudes of a quantum state cannot be read out as data. With many uses of a channel the bound becomes achievable, giving its classical capacity (Holevo 1998; Schumacher and Westmoreland 1997); prior entanglement raises the limit to two bits per qubit, as in superdense coding, and no further.",
+    "prereqs": ["von-neumann-entropy", "povms"],
+    "related": ["superdense-coding"],
+    "sources": ["A. S. Holevo, Bounds for the quantity of information transmitted by a quantum communication channel, Probl. Inf. Transm. 9, 177 (1973)", "B. Schumacher and M. D. Westmoreland, Sending classical information via noisy quantum channels, Phys. Rev. A 56, 131 (1997)", "A. S. Holevo, The capacity of the quantum channel with general signal states, IEEE Trans. Inf. Theory 44, 269 (1998)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "quantum-random-access-codes",
+    "name": "Quantum random access codes",
+    "aliases": ["QRACs", "Random access codes"],
+    "kind": "topic",
+    "parent": "information-protocols",
+    "minzoom": 4,
+    "pos": [19840, 21615],
+    "summary": "Encode several bits into fewer qubits so that any one of them, chosen later, can be recovered with good probability, though not all together. Two bits fit into one qubit with success \\(\\cos^2(\\pi/8) \\approx 0.85\\), against 0.75 for the best classical one-bit encoding (Ambainis, Nayak, Ta-Shma and Vazirani 1999). Nayak's bound shows the saving can only be modest: recovering each of \\(n\\) bits with probability \\(p\\) needs at least \\((1 - H(p))\\,n\\) qubits (1999). Random access codes give lower bounds in communication complexity and are the basis of semi-device-independent tests of quantum devices.",
+    "prereqs": ["holevo-bound"],
+    "related": ["quantum-communication-complexity"],
+    "sources": ["A. Ambainis, A. Nayak, A. Ta-Shma and U. Vazirani, Dense quantum coding and a lower bound for 1-way quantum automata, Proc. STOC 1999, 376 (1999)", "A. Nayak, Optimal lower bounds for quantum automata and random access codes, Proc. FOCS 1999, 369 (1999)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]
