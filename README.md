@@ -39,6 +39,34 @@ GitHub Actions builds the site and runs the checks and tests on every push (`.gi
 A passing push to `main` publishes a fresh build to GitHub Pages, which must have **GitHub Actions** as its
 source. Sources such as `content/` and `scripts/` are not published. It also checks external links weekly (`.github/workflows/links.yml`; run locally with `python3 scripts/check_links.py`).
 
+## Organization project websites
+
+The organization site owns `quantumresearch.center`. GitHub Pages automatically
+serves each organization's published project site at
+`https://quantumresearch.center/<repository-name>/` when that project has no
+custom domain of its own. No route or checkout for each project is needed here.
+See [GitHub's custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories).
+
+For every project repository:
+
+1. Provide a static web edition with an `index.html` entry point.
+2. Enable Pages in that repository's **Settings → Pages**. For a plain static
+   repository, publish from `main` and `/` (or `/docs`). For a generated site,
+   select **GitHub Actions** and deploy its built output using a Pages workflow.
+3. Leave the project's custom domain unset; do not add a project `CNAME` for
+   `quantumresearch.center`.
+4. Use relative asset/navigation links or configure the build base path as
+   `/<repository-name>/`. Root-relative paths such as `/assets/` point to the
+   main website instead of the project.
+5. Verify the deployed URL and set the repository's About website link to it.
+   A repository without an enabled, successful Pages deployment has no project site.
+
+Keep project names distinct from main-site sections such as `education`,
+`research`, and `tools`. Project content and deployment remain in each project
+repository; this website's workflow publishes only this repository.
+
+After a rename, update the project's base path and website link, and redeploy it.
+
 ## Styles and accessibility
 
 `styles.css` is loaded by every page and owns the design tokens (`:root`, with dark-mode values under
