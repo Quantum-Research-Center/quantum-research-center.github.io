@@ -921,5 +921,38 @@
     "status": "stub",
     "added": "2026-12-08",
     "updated": "2026-12-09"
+  },
+  {
+    "id": "graph-states",
+    "name": "Graph states",
+    "aliases": ["Cluster states"],
+    "kind": "topic",
+    "parent": "entanglement",
+    "minzoom": 4,
+    "pos": [17344, 26260],
+    "summary": "Multi-qubit entangled states defined by a graph: each vertex is a qubit prepared in \\(\\ket{+}\\), and each edge applies a controlled-Z gate between its ends. Cluster states, the graph states of a square lattice, are the resource that measurement-based computation consumes.",
+    "prereqs": ["multipartite-entanglement", "controlled-z-gate"],
+    "sources": ["M. Hein, W. Dür, J. Eisert, R. Raussendorf, M. Van den Nest and H.-J. Briegel, Entanglement in graph states and its applications, arXiv:quant-ph/0602096 (2006)", "R. Raussendorf and H. J. Briegel, A one-way quantum computer, Phys. Rev. Lett. 86, 5188 (2001)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "wigner-negativity",
+    "name": "Wigner negativity",
+    "aliases": ["Negativity of the Wigner function"],
+    "kind": "topic",
+    "parent": "resource-theories",
+    "minzoom": 4,
+    "pos": [17168, 17551],
+    "summary": "Negative values of the Wigner function, the quasi-probability distribution that represents a quantum state in phase space. Where it is non-negative, a classical phase-space model can mimic the state; for qudits of odd dimension this covers every stabilizer state, so negativity measures a resource for quantum speed-up.",
+    "prereqs": ["magic-states"],
+    "related": ["stabilizer-simulation"],
+    "sources": ["D. Gross, Hudson's theorem for finite-dimensional quantum systems, J. Math. Phys. 47, 122107 (2006)", "V. Veitch, C. Ferrie, D. Gross and J. Emerson, Negative quasi-probability as a resource for quantum computation, New J. Phys. 14, 113011 (2012)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

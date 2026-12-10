@@ -587,7 +587,8 @@ class PageTests(unittest.TestCase):
         self.assertEqual(card['on'], ['local-hamiltonians'])  # opening a thread draws it
         self.assertIn('thread=local-hamiltonians', card['hash'])
         self.assertIn('Where it meets other threads', card['heads'])
-        self.assertIn('Not yet on the map', card['heads'])
+        gaps = next(t for t in m.threads if t['id'] == 'local-hamiltonians')['gaps']
+        self.assertEqual('Not yet on the map' in card['heads'], bool(gaps))  # listed only while the thread has gaps
         (back,) = self.browser('--hash', '#thread=stabilizer', '--eval', wait + '''
           const opened = quantumMap.threadView();
           document.querySelector('#qmap-card .qmap-station .qmap-link').click();

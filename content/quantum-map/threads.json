@@ -9,6 +9,7 @@
       ["hadamard-gate", "One of three generators of the Clifford group, the gates that map Pauli operators to Pauli operators under conjugation."],
       ["phase-gate", "The S gate, a Clifford generator; its square root, T, is not."],
       ["controlled-not-gate", "The two-qubit Clifford generator; it spreads Pauli errors in a fixed, trackable pattern."],
+      ["clifford-group", "The hub of the thread: the gates that permute the Pauli group. Gottesman–Knill simulates their circuits, stabilizer codes apply them cheaply, and benchmarking averages over them."],
       ["t-gate", "The first gate off the stabilizer world: adding T to the Clifford gates makes them universal and ends efficient classical tracking."],
       ["stabilizer-simulation", "Gottesman–Knill: Clifford circuits on stabilizer inputs with Pauli measurements are simulated classically in polynomial time by updating the table of stabilizer generators."],
       ["stabilizer-codes", "A code space is the joint +1 eigenspace of a stabilizer group; the same table that makes simulation easy defines the code."],
@@ -18,9 +19,12 @@
       ["surface-code", "The planar toric code with boundaries; the leading candidate for fault-tolerant hardware because every stabilizer is local."],
       ["quantum-ldpc-codes", "Stabilizer codes where each generator touches few qubits and each qubit few generators; good families with constant rate and linear distance now exist."],
       ["transversal-gates", "Logical gates applied qubit by qubit; for any code they form a finite group (Eastin–Knill), so stabilizer codes cannot be universal transversally."],
+      ["eastin-knill-theorem", "Transversal gates of a code that detects single-qubit errors form a finite group, so a stabilizer-code scheme must supply at least one gate another way, usually T through magic states."],
       ["magic-state-distillation", "The way out of Eastin–Knill: Clifford operations purify noisy non-stabilizer states, which are then injected to perform T gates."],
       ["magic-states", "In the resource theory of magic, stabilizer operations are free and non-stabilizer states are the resource that buys quantum advantage."],
+      ["wigner-negativity", "In odd dimensions, stabilizer states and Clifford operations keep the Wigner function non-negative, so negativity measures part of what magic states add (Veitch et al. 2012)."],
       ["measurement-based-computation", "The cluster state is a stabilizer state (generators X on a site times Z on its neighbours); single-qubit measurements on it drive universal computation."],
+      ["graph-states", "Stabilizer states read off a graph, fixed by X on each vertex times Z on its neighbours; every stabilizer state is a graph state up to single-qubit Clifford gates."],
       ["bell-states", "The simplest entangled stabilizer states, fixed by XX and ZZ."],
       ["ghz-states", "Stabilizer states fixed by all ZZ pairs and by X on every qubit."],
       ["quantum-teleportation", "A Clifford circuit, so the corrections are Pauli operators; teleporting through a gate is how fault-tolerant schemes apply hard gates."],
@@ -32,12 +36,7 @@
       ["kochenspecker-theorem", "The Peres–Mermin square proves state-independent contextuality using nine two-qubit Pauli operators."],
       ["contextuality", "For odd-dimensional qudits the stabilizer subtheory is noncontextual, and contextuality is the resource that magic-state injection supplies (Howard et al. 2014)."]
     ],
-    "gaps": [
-      ["Clifford group", "The central object of the whole thread has no place of its own."],
-      ["Graph states", "The stabilizer family behind measurement-based computing and many network protocols."],
-      ["Eastin–Knill theorem", "The no-go result that forces magic states into fault tolerance."],
-      ["Wigner negativity", "The phase-space picture of magic: stabilizer states in odd dimensions have non-negative Wigner functions."]
-    ]
+    "gaps": []
   },
   {
     "id": "entanglement",
@@ -46,6 +45,7 @@
     "idea": "The amount of entanglement across a cut sets how many numbers a classical description needs. The same quantity decides which many-body states tensor networks can handle, which molecules defeat classical chemistry, which circuits might give a speed-up, when variational training stalls, and, through Ryu–Takayanagi, the geometry of spacetime in holography. The stabilizer thread marks its exception: entanglement is necessary for hardness but not sufficient.",
     "stations": [
       ["schmidt-decomposition", "The Schmidt rank across a cut is exactly the bond dimension a matrix product state needs at that cut."],
+      ["matrix-product-states", "The compact description that bounded entanglement permits: a bond dimension of about exp(S) at each cut is enough, so entanglement sets the memory cost."],
       ["entanglement-entropy", "A classical description costs roughly exp(S) numbers per cut, so entropy measures descriptive complexity."],
       ["tensor-network-simulation", "Tensor networks are efficient precisely when entanglement stays bounded; this is why DMRG works in one dimension."],
       ["classical-simulation", "Vidal (2003): a pure-state circuit that stays slightly entangled throughout can be simulated efficiently."],
@@ -53,6 +53,7 @@
       ["stabilizer-simulation", "The counterexample: stabilizer states can be maximally entangled yet classically easy."],
       ["measurement-based-computation", "Resources need enough entanglement, but most highly entangled states are useless for it (Gross–Flammia–Eisert 2009): too much is as bad as too little."],
       ["quantum-phase-transitions", "Gapped one-dimensional ground states obey an area law (Hastings 2007), so they are easy; at a critical point entropy grows with the logarithm of the size."],
+      ["area-law", "The thread's central result: gapped one-dimensional ground states carry entanglement fixed by their boundary, so they have compact descriptions; volume-law states do not."],
       ["quantum-criticality", "Critical ground states carry logarithmic entanglement, whose coefficient (the central charge) labels the universality class."],
       ["topological-order", "Long-range entanglement: a universal constant correction to the area law, the topological entanglement entropy, detects the order."],
       ["many-body-localization", "Localized eigenstates obey an area law and entanglement after a quench grows only logarithmically in time, which keeps them simulable for longer."],
@@ -66,15 +67,12 @@
       ["monogamy-of-entanglement", "Entanglement shared with one party limits what can be shared with another; a constraint on every many-body state."],
       ["holographic-principle", "Ryu–Takayanagi: the entanglement entropy of a boundary region equals the area of a minimal surface in the bulk, so geometry is built from entanglement."],
       ["ads-cft-correspondence", "Where Ryu–Takayanagi is exact; the bulk's connectivity tracks the boundary's entanglement."],
+      ["ryu-takayanagi-formula", "Boundary entanglement entropy equals the area of a minimal bulk surface, so in holography entanglement builds spacetime geometry."],
       ["black-hole-information-problem", "The Page curve: if evaporation is unitary, the radiation's entanglement entropy must rise and then fall."],
+      ["page-curve", "If evaporation is unitary, the radiation's entanglement entropy must rise and then fall; deriving the fall from gravity (2019) took quantum extremal surfaces."],
       ["hawking-radiation", "Each outgoing mode is entangled with a partner behind the horizon, which is how the information puzzle begins."]
     ],
-    "gaps": [
-      ["Area law", "The single result that ties the thread together has no place of its own."],
-      ["Matrix product states", "Tensor-network simulation exists, but not the states it is built on."],
-      ["Ryu–Takayanagi formula", "The bridge to quantum gravity is not yet a place."],
-      ["Page curve", "The modern resolution of the information problem."]
-    ]
+    "gaps": []
   },
   {
     "id": "local-hamiltonians",
@@ -83,7 +81,10 @@
     "idea": "Nature's Hamiltonians are local: a sum of terms that each act on a few nearby particles. That one constraint links complexity theory (finding ground states is QMA-complete), condensed matter, chemistry, adiabatic and analog computing, error-correcting codes and hardware. It explains why quantum computers are expected to simulate dynamics easily but not to solve every ground-state problem.",
     "stations": [
       ["hamiltonian", "Physical Hamiltonians are sums of k-local terms; this, not quantum mechanics as such, is what makes them tractable to describe."],
+      ["lieb-robinson-bounds", "Locality gives an effective speed of light for information, which is why local dynamics can be simulated at a cost set by the light cone."],
       ["qma", "Estimating the ground energy of a local Hamiltonian is QMA-complete (Kitaev), the quantum Cook–Levin theorem, so no method solves every case efficiently."],
+      ["feynman-kitaev-clock", "Encodes a whole circuit's history in the ground state of a local Hamiltonian, the construction behind both QMA-completeness and adiabatic universality."],
+      ["quantum-pcp-conjecture", "The open question at the thread's heart: whether ground energies stay QMA-hard to estimate when only constant relative precision is asked for."],
       ["hamiltonian-simulation", "Evolving under a local Hamiltonian is efficient on a quantum computer (Lloyd 1996) and BQP-complete: dynamics is easy where ground states are hard."],
       ["phase-estimation", "Measures energies once a state with good overlap is prepared; preparing that state is where QMA-hardness bites."],
       ["adiabatic-quantum-computing", "Any circuit can be encoded in the ground state of a local Hamiltonian (Feynman–Kitaev clock), so adiabatic computing is universal; the spectral gap sets the run time."],
@@ -96,6 +97,8 @@
       ["density-functional-theory", "Exact in principle, but the universal functional hides QMA-hard work, which is why approximate functionals fail on strongly correlated systems."],
       ["electronic-structure", "Chemistry's central problem is a ground-state problem for a molecular Hamiltonian, local in a suitable basis."],
       ["quantum-phase-transitions", "Ground states change character where the spectral gap closes; deciding whether a gap exists is undecidable in general (Cubitt–Perez-Garcia–Wolf 2015)."],
+      ["spectral-gap", "Decides adiabatic run time, the stability of phases and codes, and the decay of correlations; whether a lattice model is gapped is undecidable in general (Cubitt–Perez-Garcia–Wolf 2015)."],
+      ["area-law", "Gapped one-dimensional local Hamiltonians have area-law ground states (Hastings 2007, using Lieb–Robinson bounds), and those ground states can be found in polynomial time (Landau–Vazirani–Vidick 2015)."],
       ["topological-order", "Commuting, frustration-free local Hamiltonians such as the toric code have gapped, degenerate ground spaces that local perturbations cannot split."],
       ["toric-code", "Its Hamiltonian is minus the sum of its stabilizers: the ground space is the code space, and the gap protects it."],
       ["thermal-states", "Gibbs states of local Hamiltonians; preparing them is a target for quantum algorithms and is easy at high temperature."],
@@ -104,11 +107,6 @@
       ["neutral-atom-qubits", "Rydberg arrays natively realise Ising-type local Hamiltonians on programmable geometries."],
       ["trapped-ion-qubits", "Shared motional modes produce tunable long-range Ising couplings, a local Hamiltonian whose range can be dialled."]
     ],
-    "gaps": [
-      ["Lieb–Robinson bounds", "Locality gives an effective speed of light for information; the reason local dynamics is simulable."],
-      ["Quantum PCP conjecture", "Whether approximating ground energies to constant relative precision is still QMA-hard: the field's central open question here."],
-      ["Spectral gap", "Gaps decide adiabatic run time, phase stability and code protection, yet have no place."],
-      ["Feynman–Kitaev clock", "The construction behind both QMA-completeness and adiabatic universality."]
-    ]
+    "gaps": []
   }
 ]

@@ -154,3 +154,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Builder and interface: thread checks in `check`, `threads.json` output with each river's course (shortest tree through its stations), Threads in the Layers menu, rivers and ringed stations, **Threads through here** on cards, the thread panel, `threads=` and `thread=` in the URL. Track T added to §B4. Six tests.
 - Problems: none. / Relocations: none.
 - Next: track E for the twelve gaps (each then becomes a station); track T for the next threads: Fourier transform and hidden structure, monogamy, randomness and unitary designs, noise as channels, error correction as geometry.
+
+## 2026-12-10 — The threads' gaps (12 topics across four subfield groups); tracks E and T
+- Added the twelve concepts the threads exposed, all as `described` topics with summaries and sources: Clifford group (Quantum gates), Eastin–Knill theorem (Fault tolerance), Feynman–Kitaev clock and Quantum PCP conjecture (Quantum complexity theory), Graph states (Entanglement), Wigner negativity (Resource theories), Spectral gap, Area law, Matrix product states and Lieb–Robinson bounds (Many-body physics), Ryu–Takayanagi formula and Page curve (Quantum gravity).
+- Roads: each new topic has prerequisites; existing places now need them where they do: stabilizer simulation needs the Clifford group (in place of the phase gate, which it implies), measurement-based computation needs graph states (in place of multipartite entanglement and the controlled-Z gate), tensor-network simulation needs matrix product states (in place of the Schmidt decomposition), quantum phase transitions need the spectral gap. `report` caught three implied prerequisites in the new entries, removed.
+- Threads: every gap became a station with its line; the area law also joined Local Hamiltonians (Hastings' proof runs on Lieb–Robinson bounds and the gap). Stations 30, 27 and 26; no gaps remain. New confluence: Area law (entanglement + local Hamiltonians), making ten in all.
+- Checked by eye at zooms 3–5: the new labels show; Wigner negativity sits far out in Quantum information because its chain runs through magic states. The two crowded labels (quantum query complexity, quantum teleportation) predate this session.
+- Report after: 386 places (54 described, 1 paged).
+- Problems: none. / Relocations: none.
+- Next: track T for the next threads (Fourier transform and hidden structure, monogamy, randomness and unitary designs, noise as channels, error correction as geometry); track L is due (123 papers and 13 news items unattached).
