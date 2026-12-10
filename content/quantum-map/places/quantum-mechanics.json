@@ -1511,5 +1511,38 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "nonlinear-quantum-mechanics",
+    "name": "Nonlinear quantum mechanics",
+    "aliases": ["Weinberg's nonlinear quantum mechanics"],
+    "kind": "topic",
+    "parent": "foundations-and-interpretations",
+    "minzoom": 4,
+    "pos": [17297, 40939],
+    "summary": "Proposals to add small nonlinear terms to the Schrödinger equation, as a test of how exactly linear the theory is (Białynicki-Birula and Mycielski 1976; Weinberg 1989). Precision spectroscopy of trapped ions and neutrons found no such terms at very small levels (Bollinger et al. 1989). Theory closed in from two sides: deterministic nonlinear evolution lets one party signal faster than light through shared entanglement (Gisin 1990; Polchinski 1991), and it would let quantum computers solve NP-complete problems efficiently (Abrams and Lloyd 1998). Nonlinear equations survive only as effective descriptions of many particles, or, made stochastic, in collapse models.",
+    "prereqs": ["schrodinger-equation", "no-signalling-principle"],
+    "related": ["objective-collapse"],
+    "sources": ["S. Weinberg, Testing quantum mechanics, Ann. Phys. 194, 336 (1989)", "J. J. Bollinger et al., Test of the linearity of quantum mechanics by rf spectroscopy of the ⁹Be⁺ ground state, Phys. Rev. Lett. 63, 1031 (1989)", "N. Gisin, Weinberg's non-linear quantum mechanics and supraluminal communications, Phys. Lett. A 143, 1 (1990)", "D. S. Abrams and S. Lloyd, Nonlinear quantum mechanics implies polynomial-time solution for NP-complete and #P problems, Phys. Rev. Lett. 81, 3992 (1998)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "quantum-reference-frames",
+    "name": "Quantum reference frames",
+    "kind": "topic",
+    "parent": "foundations-and-interpretations",
+    "minzoom": 4,
+    "pos": [18603, 42420],
+    "summary": "Every description of a state is relative to a reference frame, a phase reference, a direction, a clock, a position. If the frame is itself a quantum system, it can be in superposition, and then whether another system is in superposition or entangled depends on which frame is used (Aharonov and Susskind 1967; Giacomini, Castro-Ruiz and Brukner 2019). Lacking a shared frame acts like a superselection rule, which constrains what can be communicated and measured and is the resource that the resource theory of asymmetry prices (Bartlett, Rudolph and Spekkens 2007). The idea treats observers as quantum systems, and is studied as a route toward quantum gravity.",
+    "prereqs": ["bipartite-entanglement"],
+    "related": ["relational-quantum-mechanics", "asymmetry"],
+    "sources": ["Y. Aharonov and L. Susskind, Charge superselection rule, Phys. Rev. 155, 1428 (1967)", "S. D. Bartlett, T. Rudolph and R. W. Spekkens, Reference frames, superselection rules, and quantum information, Rev. Mod. Phys. 79, 555 (2007)", "F. Giacomini, E. Castro-Ruiz and Č. Brukner, Quantum mechanics and the covariance of physical laws in quantum reference frames, Nat. Commun. 10, 494 (2019)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

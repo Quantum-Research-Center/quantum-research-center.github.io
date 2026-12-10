@@ -308,3 +308,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Gaps exposed (track E candidates): Nonlinear quantum mechanics, Photon blockade; Quantum reference frames; Conformal field theory, Extended Church–Turing thesis; Lattice gauge theory; Percolation.
 - Checked by eye: the five rivers together.
 - Problems: none. / Relocations: none.
+
+## 2026-12-10 — The latest threads' seven missing concepts; track E
+- Added as described topics: Nonlinear quantum mechanics and Quantum reference frames (foundations), Photon blockade (quantum optics), Conformal field theory and Lattice gauge theory (quantum field theory), Extended Church–Turing thesis (quantum complexity theory), Percolation (many-body physics). Each has a summary, prerequisites, related places and sources.
+- Roads: `report` caught one implied prerequisite (quantum reference frames: superposition, implied by bipartite entanglement), removed.
+- Threads: every gap became a station; all forty-three threads are without gaps.
+- Checked by eye: the Conformal field theory card.
+- Report after: 462 places.
+- Problems: none. / Relocations: none.

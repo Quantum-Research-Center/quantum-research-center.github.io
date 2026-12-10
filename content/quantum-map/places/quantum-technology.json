@@ -719,5 +719,22 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "photon-blockade",
+    "name": "Photon blockade",
+    "aliases": ["Rydberg blockade of light"],
+    "kind": "topic",
+    "parent": "quantum-optics",
+    "minzoom": 4,
+    "pos": [52879, 40731],
+    "summary": "A nonlinearity at the level of single photons. Strongly coupled to one emitter, a cavity's energy levels are no longer evenly spaced: the splitting grows as the square root of the number of excitations, so a laser tuned to admit one photon is off resonance for a second (Imamoğlu, Schmidt, Woods and Deutsch 1997). The transmitted light then arrives one photon at a time, as first seen with a single atom in an optical cavity (Birnbaum et al. 2005). Rydberg atoms give a similar blockade in free space (Peyronel et al. 2012). Such effects are the route to deterministic photon–photon gates that linear optics lacks.",
+    "prereqs": ["jaynes-cummings-model"],
+    "related": ["single-photon-sources", "cavity-qed"],
+    "sources": ["A. Imamoğlu, H. Schmidt, G. Woods and M. Deutsch, Strongly interacting photons in a nonlinear cavity, Phys. Rev. Lett. 79, 1467 (1997)", "K. M. Birnbaum et al., Photon blockade in an optical cavity with one trapped atom, Nature 436, 87 (2005)", "T. Peyronel et al., Quantum nonlinear optics with single photons enabled by strongly interacting atoms, Nature 488, 57 (2012)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

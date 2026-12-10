@@ -1022,20 +1022,19 @@
       ["completely-positive-maps", "Even open dynamics is linear, on density operators, which is why every channel has a Kraus form."],
       ["no-cloning-theorem", "Copying an unknown state is not a linear map, so no device can do it (Wootters and Zurek 1982; Dieks 1982)."],
       ["no-signalling-principle", "Deterministic nonlinear modifications of quantum mechanics allow faster-than-light signalling through entanglement (Gisin 1990; Polchinski 1991)."],
+      ["nonlinear-quantum-mechanics", "Small nonlinear terms were proposed as a test (Weinberg 1989), bounded by experiment and shown to permit signalling (Gisin 1990; Polchinski 1991)."],
       ["bqp", "Nonlinear evolution would let a quantum computer solve NP-complete and even #P-hard problems efficiently (Abrams and Lloyd 1998)."],
       ["objective-collapse", "Collapse models escape the signalling argument by being nonlinear and stochastic at once, so that the averaged dynamics stays linear."],
       ["beam-splitters", "Linear optics: photons passing beam splitters never interact."],
       ["hongoumandel-effect", "Yet linear optics alone produces two-photon interference, from bosonic statistics rather than interaction (Hong, Ou and Mandel 1987)."],
       ["linear-optical-quantum-computing", "Entangling gates for photons built from measurement, the price of having no nonlinearity (Knill, Laflamme and Milburn 2001)."],
       ["jaynes-cummings-model", "Nonlinearity from a single emitter: an atom saturates after one photon, so a second cannot follow."],
+      ["photon-blockade", "One emitter makes a cavity admit one photon but not two, a nonlinearity at the single-photon level (Birnbaum et al. 2005)."],
       ["superconducting-qubits", "The Josephson junction is the nonlinear inductor that turns a linear resonator into a qubit."],
       ["boseeinstein-condensation", "Nonlinear equations such as Gross–Pitaevskii are effective descriptions of many particles, not changes to the linear theory beneath."],
       ["hhl-algorithm", "Quantum computers are natural solvers of linear problems: HHL inverts a matrix acting on amplitudes (Harrow, Hassidim and Lloyd 2009)."]
     ],
-    "gaps": [
-      ["Nonlinear quantum mechanics", "Proposals to add small nonlinear terms to the Schrödinger equation (Weinberg 1989), bounded by experiment and shown to permit signalling (Gisin 1990; Polchinski 1991); no place."],
-      ["Photon blockade", "A single emitter in a cavity lets one photon through but blocks a second, an optical nonlinearity at the one-photon level (Birnbaum et al. 2005); no place."]
-    ]
+    "gaps": []
   },
   {
     "id": "observer",
@@ -1049,6 +1048,7 @@
       ["von-neumann-wigner-interpretation", "Put the cut at consciousness: abandoned, but the starting point of the observer question."],
       ["wigners-friend", "An observer described by another observer; theorems now show that observer-independent facts conflict with locality and free choice (Frauchiger and Renner 2018; Bong et al. 2020)."],
       ["relational-quantum-mechanics", "Facts are relative to observers, and any physical system can be one."],
+      ["quantum-reference-frames", "Observers as quantum systems: whether a system is in superposition depends on the quantum frame describing it (Giacomini, Castro-Ruiz and Brukner 2019)."],
       ["quantum-bayesianism", "The state is the observer's own degrees of belief."],
       ["many-worlds-interpretation", "Observers branch with everything else, each branch holding one record."],
       ["decoherence", "Why observers need not be special: any environment that records information makes outcomes effectively classical."],
@@ -1057,9 +1057,7 @@
       ["indefinite-causal-order", "Observers whose order of acting is itself in superposition (Oreshkov, Costa and Brukner 2012)."],
       ["quantum-mind", "The reverse question, whether observers' brains rely on quantum effects; decoherence makes it unlikely."]
     ],
-    "gaps": [
-      ["Quantum reference frames", "Treating the reference frame of an observer as a quantum system, so that superposition and entanglement depend on the frame (Giacomini, Castro-Ruiz and Brukner 2019); no place."]
-    ]
+    "gaps": []
   },
   {
     "id": "universality",
@@ -1069,6 +1067,7 @@
     "stations": [
       ["renormalization", "The explanation: details shrink under coarse-graining, and systems that flow to the same fixed point share their long-distance behaviour (Wilson 1971; Wilson and Kogut 1974)."],
       ["quantum-criticality", "Critical exponents depend only on symmetry and dimension, so materials fall into a few universality classes."],
+      ["conformal-field-theory", "Critical points are conformally invariant, and in two dimensions that symmetry fixes the exponents exactly (Belavin, Polyakov and Zamolodchikov 1984)."],
       ["ising-model", "The three-dimensional Ising class covers uniaxial magnets and the liquid–gas critical point alike."],
       ["effective-field-theory", "At low energy only a few couplings matter, whatever lies beyond."],
       ["quantum-hall-effect", "The Hall conductance is quantised identically in every sample, whatever its disorder or material."],
@@ -1078,12 +1077,10 @@
       ["solovay-kitaev-theorem", "And any universal set reaches any gate efficiently."],
       ["quantum-walks", "Even quantum walks on graphs are universal for computation (Childs 2009)."],
       ["bqp", "Every reasonable model of quantum computing, circuits, adiabatic, measurement-based, walks or anyons, computes the same class."],
+      ["extended-church-turing-thesis", "The claim that every physical computer is efficiently simulable classically, the thesis quantum computers are expected to break (Bernstein and Vazirani 1997)."],
       ["heisenberg-model", "Universality for Hamiltonians: simple two-body spin models are already QMA-complete, and some families can simulate every other local Hamiltonian (Cubitt, Montanaro and Piddock 2018)."]
     ],
-    "gaps": [
-      ["Conformal field theory", "Field theories invariant under angle-preserving maps, which describe critical points and classify universality classes, completely so in two dimensions (Belavin, Polyakov and Zamolodchikov 1984); no place."],
-      ["Extended Church–Turing thesis", "The claim that any physically realisable computer can be simulated efficiently by a probabilistic Turing machine, which quantum computers are believed to violate; no place."]
-    ]
+    "gaps": []
   },
   {
     "id": "gauge",
@@ -1096,6 +1093,7 @@
       ["berry-phase", "Berry's connection is a gauge field on parameter space, and the Berry phase is its gauge-invariant loop."],
       ["quantum-electrodynamics", "The U(1) gauge theory of light and charge."],
       ["quantum-chromodynamics", "An SU(3) gauge theory whose gluons interact with each other, giving asymptotic freedom (Gross and Wilczek 1973; Politzer 1973) and confinement."],
+      ["lattice-gauge-theory", "Gauge fields on links of a lattice make confinement and hadron masses computable (Wilson 1974; Dürr et al. 2008), and are a target for quantum simulation."],
       ["standard-model", "Built on SU(3)×SU(2)×U(1) gauge symmetry, with the Higgs mechanism giving the weak bosons their mass."],
       ["quantum-hall-effect", "Gauge invariance under threading one flux quantum forces the Hall conductance to be quantised (Laughlin 1981)."],
       ["toric-code", "A Z₂ lattice gauge theory in disguise: vertex checks are Gauss's law, and the anyons are its charges and fluxes (Kitaev 2003)."],
@@ -1104,9 +1102,7 @@
       ["subsystem-codes", "Codes with gauge qubits, freedoms deliberately left unfixed so that checks can be measured with fewer-body operators (Poulin 2005; Bacon 2006)."],
       ["floquet-engineering", "Shaking or modulating optical lattices gives neutral atoms synthetic gauge fields (Aidelsburger et al. 2013; Miyake et al. 2013)."]
     ],
-    "gaps": [
-      ["Lattice gauge theory", "Gauge fields put on a space-time lattice, which made confinement computable (Wilson 1974) and is a leading target for quantum simulation (Martinez et al. 2016); no place."]
-    ]
+    "gaps": []
   },
   {
     "id": "thresholds",
@@ -1124,11 +1120,10 @@
       ["bb84-protocol", "A secure key can be extracted with one-way processing if the error rate is below about 11% (Shor and Preskill 2000)."],
       ["quantum-repeaters", "Repeater chains need memories and operations above fidelity thresholds, or errors grow faster than distance is gained (Briegel et al. 1998)."],
       ["linear-optical-quantum-computing", "Fusion-based schemes work only if fusions succeed often enough for the entanglement to percolate across the device."],
+      ["percolation", "The threshold behind photonic computing: enough successful fusions and the cluster state spans the device (Kieling, Rudolph and Eisert 2007)."],
       ["measurement-induced-phase-transitions", "A threshold in measurement rate, which can be read as the threshold of a hidden error-correcting code (Choi, Bao, Qi and Altman 2020)."],
       ["self-correcting-quantum-memory", "Thresholds in temperature: the four-dimensional toric code keeps its memory below a critical temperature, the two-dimensional one does not (Dennis et al. 2002; Alicki et al. 2010)."]
     ],
-    "gaps": [
-      ["Percolation", "The sudden appearance of a connected path across a random network as the fraction of working links passes a threshold, the model behind photonic cluster states and some decoders; no place."]
-    ]
+    "gaps": []
   }
 ]

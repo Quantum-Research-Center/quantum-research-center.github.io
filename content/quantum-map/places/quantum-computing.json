@@ -1389,5 +1389,22 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "extended-church-turing-thesis",
+    "name": "Extended Church–Turing thesis",
+    "aliases": ["Strong Church–Turing thesis", "Extended Church-Turing thesis"],
+    "kind": "topic",
+    "parent": "quantum-complexity-theory",
+    "minzoom": 4,
+    "pos": [42665, 13944],
+    "summary": "The Church–Turing thesis says that anything effectively computable can be computed by a Turing machine, and quantum computers do not challenge it. The extended thesis goes further: any physically realisable computer can be simulated by a probabilistic Turing machine with only polynomial slowdown. Quantum computing is the most serious challenge to it (Deutsch 1985; Bernstein and Vazirani 1997), since factoring is easy for a quantum computer (Shor 1994) and believed hard classically. Sampling experiments were designed as tests of the thesis that need no fault tolerance (Aaronson and Arkhipov 2011), though each rests on unproven conjectures about classical hardness.",
+    "prereqs": ["bqp"],
+    "related": ["quantum-advantage"],
+    "sources": ["D. Deutsch, Quantum theory, the Church–Turing principle and the universal quantum computer, Proc. R. Soc. A 400, 97 (1985)", "E. Bernstein and U. Vazirani, Quantum complexity theory, SIAM J. Comput. 26, 1411 (1997)", "S. Aaronson and A. Arkhipov, The computational complexity of linear optics, Proc. STOC 2011, 333 (2011)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]
