@@ -2,6 +2,7 @@ import importlib.util
 import json
 import os
 import re
+import select
 import shutil
 import subprocess
 import tempfile
@@ -12,6 +13,52 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('quantum_map_build', ROOT / 'quantum-map/build.py')
 qmap = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(qmap)
+
+
+class Browser:
+    """One headless Chrome for every browser test: tests/js/quantum_map_browser.js --daemon, started on first use.
+
+    run() takes the driver's command-line arguments and returns what that command would have exited with and
+    printed; each run gets a fresh browser context, so no storage carries over between runs."""
+    proc = None
+
+    @classmethod
+    def run(cls, *args, timeout=120):
+        if cls.proc is None:
+            cls.log = tempfile.TemporaryFile('w+')  # the driver's own errors, should it die
+            cls.proc = subprocess.Popen(['node', 'tests/js/quantum_map_browser.js', '--daemon'], cwd=ROOT, text=True,
+                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=cls.log)
+        cls.proc.stdin.write(json.dumps([str(a) for a in args]) + '\n')
+        cls.proc.stdin.flush()
+        ready, _, _ = select.select([cls.proc.stdout], [], [], timeout)
+        line = cls.proc.stdout.readline() if ready else ''
+        if not line:  # timed out or died: start afresh next time
+            cls.close()
+            cls.log.seek(0)
+            raise AssertionError(f'browser driver gave no answer to {args}: {cls.log.read()}')
+        r = json.loads(line)
+        return subprocess.CompletedProcess(args, r['code'], r['stdout'], r['stderr'])
+
+    @classmethod
+    def close(cls):
+        if cls.proc is not None:
+            proc, cls.proc = cls.proc, None
+            try:
+                proc.stdin.close()
+                proc.wait(timeout=10)
+            except (OSError, subprocess.TimeoutExpired):
+                proc.kill()
+            proc.stdout.close()
+
+    @classmethod
+    def shutdown(cls):
+        cls.close()
+        if getattr(cls, 'log', None):
+            cls.log.close()
+
+
+def tearDownModule():
+    Browser.shutdown()
 
 
 def world():
@@ -408,8 +455,7 @@ class PageTests(unittest.TestCase):
             self.skipTest('run python3 scripts/build_all.py first')
         with tempfile.TemporaryDirectory() as tmp:
             shot = Path(tmp) / 'map.png'
-            run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', '--view', '50500,21500,4.6', '--shot',
-                                  str(shot)], cwd=ROOT, capture_output=True, text=True, timeout=120)
+            run = Browser.run('--view', '50500,21500,4.6', '--shot', str(shot))
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             stats = json.loads(run.stdout.split(': ', 1)[1])
             self.assertGreater(stats['places'], 20)
@@ -425,8 +471,7 @@ class PageTests(unittest.TestCase):
         results = {}
         for mode in ('normal', 'reduced'):
             flags = ['--reduced'] if mode == 'reduced' else []
-            run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', '--interact', *flags], cwd=ROOT,
-                                 capture_output=True, text=True, timeout=120)
+            run = Browser.run('--interact', *flags)
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             results[mode] = json.loads(run.stdout.strip().splitlines()[-1])
         r = results['normal']
@@ -448,8 +493,7 @@ class PageTests(unittest.TestCase):
     def browser(self, *args):
         if not (ROOT / 'quantum-map/index.html').is_file():
             self.skipTest('run python3 scripts/build_all.py first')
-        run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', *args], cwd=ROOT, capture_output=True,
-                             text=True, timeout=120)
+        run = Browser.run(*args)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         return [json.loads(line[6:]) for line in run.stdout.splitlines() if line.startswith('eval: ')]
 
@@ -619,9 +663,8 @@ class PageTests(unittest.TestCase):
     def test_place_page_renders_its_math_and_the_card_links_to_it(self):
         if not (ROOT / 'quantum-map/places/quantum-teleportation.html').is_file():
             self.skipTest('run python3 scripts/build_all.py first')
-        run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', '--url', 'quantum-map/places/quantum-teleportation.html',
-                              '--eval', 'return document.querySelectorAll("mjx-container").length'],
-                             cwd=ROOT, capture_output=True, text=True, timeout=120)
+        run = Browser.run('--url', 'quantum-map/places/quantum-teleportation.html',
+                              '--eval', 'return document.querySelectorAll("mjx-container").length')
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertGreater(json.loads(run.stdout.split('eval: ', 1)[1]), 10)
         (more,) = self.browser('--hash', '#place=quantum-teleportation', '--eval',
@@ -639,9 +682,8 @@ class PageTests(unittest.TestCase):
         self.assertIn('noindex', text)
         self.assertIn('http-equiv="refresh"', text)
         for old, place in (('shor-s-algorithm', 'shors-algorithm'), ('qubits', 'qubits'), ('quantum-world', None)):
-            run = subprocess.run(['node', 'tests/js/quantum_map_browser.js', '--url', f'map/index.html#{old}', '--eval',
-                                  "await new Promise(r => setTimeout(r, 1500)); return [location.pathname, window.quantumMap ? quantumMap.selected() : 'no map']"],
-                                 cwd=ROOT, capture_output=True, text=True, timeout=120)
+            run = Browser.run('--url', f'map/index.html#{old}', '--eval',
+                                  "await new Promise(r => setTimeout(r, 1500)); return [location.pathname, window.quantumMap ? quantumMap.selected() : 'no map']")
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             with self.subTest(old=old):
                 self.assertEqual(json.loads(run.stdout.split('eval: ', 1)[1]), ['/quantum-map/index.html', place])

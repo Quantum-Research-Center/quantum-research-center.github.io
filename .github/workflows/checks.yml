@@ -11,6 +11,8 @@ permissions:
   contents: read
 
 jobs:
+  # The build, the checks of its output, and the two halves of the tests run side by side;
+  # the deploy waits for all three, so nothing is published that has not passed every one.
   build:
     runs-on: ubuntu-latest
     steps:
@@ -18,10 +20,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      # The quantum map's browser tests drive headless Chrome over Node's built-in WebSocket (Node 22+).
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
       - name: Install build dependencies
         run: python3 -m pip install -r requirements.txt
       - name: Build the site
@@ -36,17 +34,46 @@ jobs:
         run: python3 scripts/check_site.py _site
       - name: Course reader quality checks
         run: python3 education/checks/check_courses.py
-      - name: Tests
-        run: python3 -m unittest discover -s tests -v
       - uses: actions/upload-pages-artifact@v3
         if: github.repository == 'Quantum-Research-Center/quantum-research-center.github.io' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: _site
 
+  # The tests read the built pages, so each half builds the site for itself.
+  # The quantum map's tests are the slowest, so they get a job of their own; every other test file is in the second half.
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: quantum map
+            pattern: test_quantum_map.py
+          - part: everything else
+            pattern: test_[!q]*.py
+    name: Tests (${{ matrix.part }})
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      # The quantum map's browser tests drive headless Chrome over Node's built-in WebSocket (Node 22+).
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Install build dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Build the site
+        run: python3 scripts/build_all.py
+      - name: The two halves cover every test file
+        run: test -z "$(ls tests/test_q*.py | grep -vx tests/test_quantum_map.py)"
+      - name: Tests
+        run: python3 -m unittest discover -s tests -p '${{ matrix.pattern }}' -v
+
   # Only the organization repository publishes quantumresearch.center;
   # the personal mirror still builds and checks every push but never deploys.
   deploy:
-    needs: build
+    needs: [build, test]
     if: github.repository == 'Quantum-Research-Center/quantum-research-center.github.io' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
