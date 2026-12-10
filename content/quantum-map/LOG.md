@@ -215,3 +215,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 410 places (78 described, 1 paged).
 - Problems: none. / Relocations: none.
 - Next: track L is due (123 papers and 13 news items unattached; `suggest-links` has title matches to review).
+
+## 2026-12-10 — Five more threads (23 in all); track T
+- Threads added: How the classical world emerges (16 stations, 3 fields), Locality and light cones (15, 5), Resource theories (15, 2), Limits of precision (15, 4), Trust and verification (12, 3).
+- Colours: chosen by ΔE as before; each new thread is at least ΔE 36 from the threads it meets. Threads that never meet now share colours (classicality and resources brown, locality and verification green), so drawing such a pair together is ambiguous; the Layers list and the thread panel still name them.
+- Confluences: 84 → 113. Five threads now meet at Quantum advantage (entanglement, typicality, statistics, nonclassicality, verification) and Decoherence (monogamy, channels, information and disturbance, interference, classicality). Four meet at the toric code (adding locality) and quantum error correction (adding precision), joining topological order, quantum phase transitions, the Page curve, measurement-based computation and anyons.
+- Gaps exposed (track E candidates): Quantum Darwinism, Leggett–Garg inequalities; Indefinite causal order; Majorization, Catalysis; Quantum illumination; Proofs of quantumness.
+- Checked by eye: the five rivers together and the Locality panel.
+- Problems: none. / Relocations: none.
+- Next: track E for the seven gaps; track L is due (123 papers and 13 news items unattached).

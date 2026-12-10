@@ -508,5 +508,135 @@
       ["decoding", "Renormalisation-group decoders correct small errors in small blocks and pass what remains up a hierarchy (Duclos-Cianci and Poulin 2010)."]
     ],
     "gaps": []
+  },
+  {
+    "id": "classicality",
+    "name": "How the classical world emerges",
+    "colour": 8,
+    "idea": "Quantum mechanics has no built-in boundary with the classical world; the boundary is made. Interaction with an environment selects robust pointer states and suppresses interference between them, and large actions make every path cancel except the classical one. Read across the map, the same mechanism is where the interpretations part ways, why qubits lose their coherence, what turns an interaction into a measurement, and why gravity can so far be treated classically.",
+    "stations": [
+      ["measurement-problem", "The question the thread answers in part: unitary evolution gives superpositions of outcomes, yet a measurement shows one."],
+      ["decoherence", "Entanglement with an environment suppresses interference between pointer states in the system's reduced state, typically far faster than energy is lost (Zurek 2003)."],
+      ["systemenvironment-coupling", "The form of the coupling selects the pointer basis, the states least disturbed by the environment, such as position for large objects scattering light and air (Zurek 1981; Joos and Zeh 1985)."],
+      ["dephasing", "The fastest loss of quantumness in qubits: phase information scrambled by fluctuating fields, the T₂ time of every platform."],
+      ["classical-limit", "When the action is large compared with ħ, interference between distinct paths averages away, and expectation values follow classical equations (Ehrenfest 1927) until wavepackets spread."],
+      ["coherent-states", "The most classical states of an oscillator: they have minimum uncertainty, follow classical trajectories and are the pointer states of an oscillator in a typical environment (Zurek, Habib and Paz 1993)."],
+      ["wkb-approximation", "Semiclassical wavefunctions built from the classical action, valid where the potential changes slowly on the scale of a wavelength."],
+      ["double-slit-experiment", "Interference survives for molecules of thousands of atoms when they are isolated, and fades as heated molecules emit photons that carry which-path information (Hackermüller et al. 2004)."],
+      ["quantum-trajectories", "Continuous monitoring turns the averaged, decohering dynamics into individual records, each a definite history."],
+      ["copenhagen-interpretation", "Takes the classical world as given, the setting in which measurement results are recorded (Bohr)."],
+      ["many-worlds-interpretation", "Keeps unitarity everywhere; decoherence explains why branches stop interfering, so each looks classical from inside (Everett 1957)."],
+      ["bohmian-mechanics", "Particles always have positions; decoherence makes the unoccupied branches of the wavefunction irrelevant to their motion."],
+      ["objective-collapse", "Changes the dynamics so that superpositions of large objects collapse on their own, at a rate that grows with the number of particles (Ghirardi, Rimini and Weber 1986); interferometry and heating experiments bound it."],
+      ["quantum-bayesianism", "Treats the quantum state as an agent's degrees of belief, so the classical world is the agent's experience of outcomes."],
+      ["superconducting-qubits", "Superconducting loops were put in superpositions of currents flowing in opposite directions, a test of how large a quantum superposition can be (Friedman et al. 2000; van der Wal et al. 2000)."],
+      ["semiclassical-gravity", "Spacetime is treated classically while matter is quantum; proposals to entangle two masses through gravity alone would test whether gravity can carry superpositions (Bose et al. 2017; Marletto and Vedral 2017)."]
+    ],
+    "gaps": [
+      ["Quantum Darwinism", "Redundant records of a system spread through its environment, so many observers can agree on a classical fact (Zurek 2009); no place."],
+      ["Leggett–Garg inequalities", "Tests of macroscopic realism over time, the counterpart of Bell's inequalities for classicality (Leggett and Garg 1985); no place."]
+    ]
+  },
+  {
+    "id": "locality",
+    "name": "Locality and light cones",
+    "colour": 10,
+    "idea": "Influence spreads at a finite speed: in relativity within a light cone, on a lattice within a Lieb–Robinson cone, in a circuit within its depth. That one constraint explains why entanglement cannot send messages, why teleportation needs classical bits, why ground states of local Hamiltonians obey an area law, how fast information scrambles, what shallow circuits can do, and why chips pay to move qubit states around.",
+    "stations": [
+      ["no-signalling-principle", "Measurements on one half of an entangled pair cannot change the statistics of the other, so entanglement carries no message."],
+      ["epr-paradox", "Einstein, Podolsky and Rosen's argument rests on locality: a measurement here cannot change the real state over there (1935)."],
+      ["bell-inequalities", "Local causality is what Bell inequalities test, and violations with spacelike-separated measurements show it fails (Aspect, Dalibard and Roger 1982; Weihs et al. 1998)."],
+      ["quantum-fields", "Microcausality: field operators at spacelike separation commute, so a measurement here cannot change the statistics there."],
+      ["quantum-teleportation", "Teleporting a qubit needs two classical bits sent to the receiver, so it can go no faster than light (Bennett et al. 1993)."],
+      ["superdense-coding", "The converse exchange: a pre-shared Bell pair lets one qubit carry two classical bits, but nothing arrives before the qubit does (Bennett and Wiesner 1992)."],
+      ["quantum-networks", "Distant nodes share only what light carries between them, so long-distance entanglement is built from links and swaps."],
+      ["lieb-robinson-bounds", "A lattice with local interactions has an emergent light cone: commutators of distant operators are exponentially small outside a cone of finite velocity (Lieb and Robinson 1972)."],
+      ["area-law", "Locality and a gap make entanglement scale with the boundary, proved in one dimension from Lieb–Robinson bounds (Hastings 2007)."],
+      ["scrambling", "Information spreads within the light cone, and out-of-time-order correlators trace its butterfly front."],
+      ["quantum-circuits", "Depth is a light cone: after d layers of two-qubit gates, an output qubit depends on at most 2ᵈ input qubits."],
+      ["dynamic-circuits", "Mid-circuit measurement with feed-forward escapes the unitary light cone: long-range entangled states in constant depth, paid for with classical communication."],
+      ["qubit-routing", "Hardware couples only neighbouring qubits, so distant gates cost SWAP gates; routing is the price of locality on a chip."],
+      ["toric-code", "Local checks, global information: every stabilizer acts on four neighbouring qubits, while logical operators stretch across the system."],
+      ["holographic-codes", "Bulk locality is emergent: a bulk operator can be reconstructed on several boundary regions, which is what makes it a code (Almheiri, Dong and Harlow 2015)."]
+    ],
+    "gaps": [
+      ["Indefinite causal order", "Processes in which the order of two operations is itself in superposition, such as the quantum switch (Oreshkov, Costa and Brukner 2012; Chiribella et al. 2013); no place."]
+    ]
+  },
+  {
+    "id": "resources",
+    "name": "Resource theories",
+    "colour": 8,
+    "idea": "Many questions in quantum information share one shape: some operations are free, some states are not, and the task is to price the expensive ones. Entanglement under local operations, magic under Clifford operations, coherence under incoherent ones, asymmetry under symmetric ones, departure from equilibrium under thermal ones: in each, quantities that free operations cannot increase set exchange rates, and distillation turns noisy copies into pure resource.",
+    "stations": [
+      ["local-operations-and-classical-communication", "The original free set: LOCC cannot create entanglement, so entanglement is exactly what it cannot make."],
+      ["entanglement-measures", "Monotones that LOCC cannot increase; for pure states the entanglement entropy is the unique asymptotic exchange rate (Bennett, Bernstein, Popescu and Schumacher 1996)."],
+      ["entanglement-distillation", "Turning many noisy pairs into fewer Bell pairs by LOCC (Bennett et al. 1996)."],
+      ["entanglement-dilution", "The reverse: making many copies of a weakly entangled state from Bell pairs; for pure states both rates equal the entanglement entropy, so the exchange is reversible."],
+      ["bound-entanglement", "Irreversibility: some entangled states need Bell pairs to make but yield none when distilled (Horodecki, Horodecki and Horodecki 1998)."],
+      ["quantum-teleportation", "An exchange rate between resources: one Bell pair and two classical bits buy one qubit of communication."],
+      ["state-merging", "Conditional entropy as a price: merging costs H(A|B) Bell pairs, and yields Bell pairs when it is negative (Horodecki, Oppenheim and Winter 2005)."],
+      ["quantum-channel-capacity", "Channels as resources: capacities are exchange rates from channel uses to bits, qubits or Bell pairs."],
+      ["coherence-as-a-resource", "Superposition in a fixed basis, priced against operations that cannot create it (Baumgratz, Cramer and Plenio 2014)."],
+      ["magic-states", "Under stabilizer operations, magic is the resource that buys universality, and measures of it price classical simulation."],
+      ["magic-state-distillation", "Distillation again: many noisy T states into fewer cleaner ones with Clifford operations (Bravyi and Kitaev 2005)."],
+      ["asymmetry", "Symmetric operations are free; reference frames and phase references are the resource."],
+      ["quantum-thermodynamic-resources", "Thermal operations are free; free energy and its single-shot relatives price a state's distance from equilibrium (Brandão et al. 2013)."],
+      ["purity", "The simplest case: with unitaries and noise free, purity decides how much information a state can store and how much work it can give."],
+      ["quantum-relative-entropy", "The common currency: the relative entropy to the nearest free state is a monotone in every such theory, and its regularised form often gives the asymptotic rate."]
+    ],
+    "gaps": [
+      ["Majorization", "The ordering that decides when one pure entangled state can be turned into another by LOCC (Nielsen 1999), and which thermal transitions are possible; no place."],
+      ["Catalysis", "An extra state, returned unchanged, can enable otherwise forbidden conversions (Jonathan and Plenio 1999); no place."]
+    ]
+  },
+  {
+    "id": "precision",
+    "name": "Limits of precision",
+    "colour": 6,
+    "idea": "How well a parameter can be estimated is limited by how fast the quantum state changes with it, a quantity called the quantum Fisher information. Read across the map, that one number sets the standard quantum limit of independent probes, the Heisenberg limit reached with entanglement or repeated application, the design of clocks, magnetometers and gravitational-wave detectors, and the cost of learning states. Noise usually cuts the quantum advantage back to a constant factor.",
+    "stations": [
+      ["quantum-fisher-information", "How distinguishable neighbouring states are; it bounds the precision of any estimate and is a metric on the space of states (Braunstein and Caves 1994)."],
+      ["fidelity", "The quantum Fisher information is the curvature of the fidelity between nearby states."],
+      ["quantum-cramerrao-bound", "An unbiased estimate from ν repetitions has variance at least 1/(ν F_Q), and the bound is reachable for one parameter (Helstrom 1967; Braunstein and Caves 1994)."],
+      ["standard-quantum-limit", "N independent probes give an error falling as 1/√N."],
+      ["heisenberg-limit", "Entangled or sequential probes give 1/N, the best scaling quantum mechanics allows (Giovannetti, Lloyd and Maccone 2004)."],
+      ["ghz-states", "An N-qubit GHZ state picks up a phase N times faster than one qubit, reaching the Heisenberg limit in principle but losing it to noise just as fast (Bollinger, Itano, Wineland and Heinzen 1996)."],
+      ["spin-squeezing", "Correlated spins with reduced variance in one direction beat the standard quantum limit in clocks and magnetometers (Wineland et al. 1992; Kitagawa and Ueda 1993)."],
+      ["atomic-clocks", "Optical clocks reach fractional uncertainties near 10⁻¹⁸; the quantum projection noise of the atoms is the limit squeezing attacks (Itano et al. 1993)."],
+      ["quantum-magnetometry", "Spin-based sensors such as NV centres and atomic vapours are limited by their coherence time and the number of spins."],
+      ["optical-interferometry", "Gravitational-wave detectors run at the standard quantum limit for light and go below it with squeezed vacuum (Tse et al. 2019)."],
+      ["phase-estimation", "The algorithmic form: with controlled powers of U, the error falls as 1/N in N uses."],
+      ["quantum-speed-limits", "The same quantity bounds speed: how fast a state becomes distinguishable sets both the precision of sensing and the minimum time of an evolution (Taddei, Escher, Davidovich and de Matos Filho 2013)."],
+      ["dephasing", "Under independent dephasing the Heisenberg scaling collapses to a constant-factor gain (Escher, de Matos Filho and Davidovich 2011; Demkowicz-Dobrzański, Kołodyński and Guţă 2012)."],
+      ["quantum-error-correction", "Error correction restores Heisenberg scaling when the noise can be told apart from the signal (Zhou, Zhang, Preskill and Jiang 2018)."],
+      ["quantum-state-tomography", "Learning a whole state is estimation of many parameters at once, and its cost grows with the dimension."]
+    ],
+    "gaps": [
+      ["Quantum illumination", "Entangled light detects a target in strong thermal noise better than any classical light, although the entanglement does not survive (Lloyd 2008; Tan et al. 2008); no place."]
+    ]
+  },
+  {
+    "id": "verification",
+    "name": "Trust and verification",
+    "colour": 10,
+    "idea": "A quantum computer's answer may be impossible to compute classically, so how can anyone check it? Across the map the answers use a few shared tools: interactive proofs that make a prover commit, Bell violations that certify devices from their statistics alone, random sampling that estimates fidelity cheaply, and assumptions about what a cheating prover could compute.",
+    "stations": [
+      ["quantum-verification", "The problem: checking computations nobody can repeat. A verifier with a few trusted qubits can do it, and a purely classical verifier can under cryptographic assumptions (Mahadev 2018)."],
+      ["bqp", "If BQP is larger than what classical computers can check directly, verification needs interaction or assumptions."],
+      ["qma", "Quantum proofs: QMA is what a quantum verifier can check from a quantum witness, and the local Hamiltonian problem is complete for it."],
+      ["blind-quantum-computing", "Delegating a computation so the server learns nothing; hidden trap qubits then also expose cheating (Broadbent, Fitzsimons and Kashefi 2009; Fitzsimons and Kashefi 2017)."],
+      ["nonlocal-games", "Two non-communicating provers can be checked by playing nonlocal games, enough to verify any quantum computation with a classical verifier (Reichardt, Unger and Vazirani 2013)."],
+      ["device-independent-certification", "Self-testing: states and measurements certified from Bell statistics alone (Mayers and Yao 2004)."],
+      ["quantum-randomness", "Certified randomness from a single untrusted device, using functions that are hard to invert without a trapdoor (Brakerski, Christiano, Mahadev, Vazirani and Vidick 2018)."],
+      ["quantum-advantage", "Random circuit sampling is checked by cross-entropy benchmarking, which needs classical simulation and so works only where simulation is still possible (Arute et al. 2019)."],
+      ["randomized-benchmarking", "Average gate errors from random Clifford sequences, insensitive to errors in preparation and measurement (Magesan, Gambetta and Emerson 2011)."],
+      ["gate-set-tomography", "Self-consistent reconstruction of every gate, preparation and measurement, trusting none of them (Blume-Kohout et al. 2017)."],
+      ["quantum-certification", "Fidelity with a target state estimated from far fewer measurements than tomography needs (Flammia and Liu 2011; da Silva, Landon-Cardinal and Poulin 2011)."],
+      ["classical-shadows", "Many properties predicted at once from few randomised measurements (Huang, Kueng and Preskill 2020)."]
+    ],
+    "gaps": [
+      ["Proofs of quantumness", "Tests in which a classical verifier challenges one untrusted device, relying on post-quantum cryptography (Brakerski et al. 2018); no place."]
+    ]
   }
 ]
