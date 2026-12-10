@@ -291,6 +291,16 @@ class ThreadTests(unittest.TestCase):
             with self.subTest(message):
                 self.assertTrue(any(message in e for e in self.errors(change)), self.errors(change))
 
+    def test_only_threads_that_meet_need_different_colours(self):
+        m = qmap.load()
+        first = {s for s, _ in m.threads[0]['stations']}
+        apart = next(t for t in m.threads[1:] if not first & {s for s, _ in t['stations']})
+        def share(t, m): t['colour'] = apart['colour']
+        self.assertFalse([e for e in self.errors(share) if 'colour' in e])
+        met = next(t for t in m.threads[1:] if first & {s for s, _ in t['stations']})
+        def clash(t, m): t['colour'] = met['colour']
+        self.assertTrue(any(met['id'] in e for e in self.errors(clash) if 'colour' in e))
+
     def test_a_gap_that_the_map_now_has_must_become_a_station(self):
         errors = self.errors(lambda t, m: t['gaps'].append(['Surface code', 'Needed.']))
         self.assertTrue(any('gap Surface code is now on the map as surface-code' in e for e in errors))

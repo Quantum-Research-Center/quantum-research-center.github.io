@@ -1448,7 +1448,12 @@ def thread_errors(m):
     for pid, p in m.places.items():
         for n in [p.get('name', '')] + p.get('aliases', []):
             names[n.lower()] = pid
-    ids, colours = Counter(t.get('id') for t in m.threads), Counter(t.get('colour') for t in m.threads)
+    ids = Counter(t.get('id') for t in m.threads)
+    through = {}  # place id -> threads with a station there
+    for t in m.threads:
+        for st in t.get('stations', []):
+            if isinstance(st, list) and st:
+                through.setdefault(st[0], []).append(t)
     for t in m.threads:
         tid = t.get('id')
         where = f'thread {tid}:'
@@ -1458,8 +1463,11 @@ def thread_errors(m):
             errors.append(f'{where} id is used twice')
         if not t.get('name') or not t.get('idea'):
             errors.append(f'{where} needs a name and an idea')
-        if t.get('colour') not in range(1, THREAD_COLOURS + 1) or colours[t.get('colour')] > 1:
-            errors.append(f'{where} colour must be a number from 1 to {THREAD_COLOURS} that no other thread uses')
+        met = {o.get('id') for st in t.get('stations', []) if isinstance(st, list) and st
+               for o in through.get(st[0], []) if o is not t and o.get('colour') == t.get('colour')}
+        if t.get('colour') not in range(1, THREAD_COLOURS + 1) or met:
+            errors.append(f'{where} colour must be a number from 1 to {THREAD_COLOURS} that no thread it meets uses'
+                          + (f' ({", ".join(sorted(met))})' if met else ''))
         stations = t.get('stations', [])
         if len(stations) < 3:
             errors.append(f'{where} a thread runs through at least three places')

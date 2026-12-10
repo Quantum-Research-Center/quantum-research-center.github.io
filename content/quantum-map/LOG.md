@@ -197,3 +197,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 402 places (70 described, 1 paged).
 - Problems: none. / Relocations: none.
 - Next: track L is due (123 papers and 13 news items unattached; `suggest-links` has 151 title matches to review).
+
+## 2026-12-10 — Five more threads (18 in all); track T
+- Threads added: Symmetry and conservation (15 stations, 5 fields), Interference of amplitudes (15, 4), The harmonic oscillator (16, 4), The variational principle (15, 4), Separation of scales (17, 4).
+- Colours: with 18 threads the 13-colour palette cannot give each its own, so the rule changed: threads that meet must differ (`check` names the clash), threads that never meet may share. The new threads' colours were chosen to be as far as possible (CIE ΔE, light and dark palettes) from those of the threads they meet; each is at least ΔE 43 away. The closest existing meeting pair is Fourier structure and Stabilizer structure (red and orange, ΔE 25). One test added.
+- Confluences: 62 → 84. Four threads now also meet at Quantum phase transitions (entanglement, local Hamiltonians, geometric phase, symmetry) and Decoherence (monogamy, channels, information and disturbance, interference). New three-way meetings: Eastin–Knill theorem, the Hubbard model, Hartree–Fock, the variational quantum eigensolver, barren plateaus, the adiabatic theorem and QAOA.
+- Gaps exposed (track E candidates): Noether's theorem, Spontaneous symmetry breaking; Double-slit experiment; Jaynes–Cummings model, Phonons; Neural-network quantum states; Effective field theory, Schrieffer–Wolff transformation.
+- Checked by eye: the five rivers together and the Separation of scales panel.
+- Problems: none. / Relocations: none.
+- Next: track E for the eight gaps; track L is due (123 papers and 13 news items unattached).

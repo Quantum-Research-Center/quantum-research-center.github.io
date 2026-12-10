@@ -181,7 +181,7 @@ A topic card says what one place is. What only the whole map can show is the sam
 - **`idea`** — the claim the thread makes about the field, in two to four sentences: what the idea is, and what it explains across fields. Not a list of where it appears.
 - **`stations`** — `[place id, how the idea appears there]`, in reading order. Each line is a specific, checkable statement (a theorem, a construction, a named result with its authors and year where that helps). A place the idea merely touches is not a station; one where it does real work is.
 - **`gaps`** — `[name, why the thread needs it]` for ideas the thread depends on that are not yet places. They are track E candidates (§B3): once one is added, `check` fails until it is turned into a station.
-- **`colour`** — 1 to 13, one per thread (`--qmap-thread-N` in map.css); pick one unlike the colours of the threads it meets. The palette is vivid, so a river is not mistaken for a field.
+- **`colour`** — 1 to 13 (`--qmap-thread-N` in map.css). Threads that meet (share a station) must differ, and `check` enforces it; threads that never meet may share a colour, so the palette does not limit how many threads there are. Prefer a colour unlike, not merely unequal to, those of the threads it meets. The palette is vivid, so a river is not mistaken for a field.
 
 Where two or more threads share a station is a **confluence**; nothing records confluences, as the interface finds them. A good thread crosses at least two fields; one that stays inside a subfield is that subfield's summary, not a thread.
 
