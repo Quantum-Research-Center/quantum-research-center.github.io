@@ -1125,5 +1125,128 @@
       ["self-correcting-quantum-memory", "Thresholds in temperature: the four-dimensional toric code keeps its memory below a critical temperature, the two-dimensional one does not (Dennis et al. 2002; Alicki et al. 2010)."]
     ],
     "gaps": []
+  },
+  {
+    "id": "hilbert-size",
+    "name": "How big is Hilbert space?",
+    "colour": 8,
+    "idea": "Describing n qubits takes 2ⁿ complex numbers, more than the atoms in the observable universe once n passes about 270. Yet n qubits carry at most n bits that anyone can read out, and almost all of that vast space cannot be reached by any physical process in the lifetime of the universe. Read across the map, the field's power and its limits both come from this tension between the size of the description and the size of what is accessible.",
+    "stations": [
+      ["tensor-product", "Composite systems multiply dimensions: n qubits live in a space of dimension 2ⁿ."],
+      ["classical-simulation", "Hence the exponential cost of simulating them exactly."],
+      ["quantum-state-tomography", "Learning an unknown state in full needs a number of copies that grows with its dimension, exponential in the number of qubits (O'Donnell and Wright 2016; Haah et al. 2017)."],
+      ["classical-shadows", "But predicting many simple properties needs only a number of measurements logarithmic in how many are asked (Huang, Kueng and Preskill 2020)."],
+      ["superdense-coding", "With prior entanglement one qubit carries two classical bits, and no more (Bennett and Wiesner 1992)."],
+      ["quantum-compression", "A source of quantum states compresses to its von Neumann entropy in qubits, not to its dimension (Schumacher 1995)."],
+      ["quantum-query-complexity", "Amplitudes cannot be read freely: searching N items needs about √N queries even for a quantum computer (Bennett, Bernstein, Brassard and Vazirani 1997)."],
+      ["state-preparation", "Most states need exponentially large circuits to prepare (Knill 1995), so the states that nature and computers make are a tiny corner of the space."],
+      ["area-law", "Physical ground states live in that corner: their entanglement follows an area law instead of filling the volume."],
+      ["matrix-product-states", "Which is why polynomially many parameters describe them."],
+      ["bqp", "Exponentially many amplitudes buy only so much: BQP lies inside PP and PSPACE (Bernstein and Vazirani 1997; Adleman, DeMarrais and Huang 1997)."],
+      ["quantum-advantage", "Computation uses the size of the space while reading out only a little of it, so an advantage needs interference that concentrates amplitude on the answer."]
+    ],
+    "gaps": [
+      ["Holevo bound", "n qubits can convey at most n classical bits, however they are measured (Holevo 1973); no place."],
+      ["Quantum random access codes", "Encoding many bits into few qubits so that any one can be recovered with good probability, though not all at once (Ambainis et al. 1999; Nayak 1999); no place."]
+    ]
+  },
+  {
+    "id": "no-go",
+    "name": "What quantum theory forbids",
+    "colour": 2,
+    "idea": "Many of the field's sharpest results are prohibitions: you cannot copy an unknown state, signal through entanglement, explain the correlations with local hidden variables, give every observable a value at once, treat the quantum state as mere ignorance, or build a code whose logical gates are all transversal. Each no-go theorem names its assumptions, and much of the field's history is the choice of which assumption to give up. Every loophole has become a research programme, and several prohibitions have become resources.",
+    "stations": [
+      ["epr-paradox", "The first argument from stated assumptions: if quantum mechanics is local, it is incomplete (Einstein, Podolsky and Rosen 1935)."],
+      ["bell-inequalities", "Local hidden variables cannot reproduce quantum correlations (Bell 1964), confirmed by loophole-free tests (Hensen et al. 2015; Giustina et al. 2015; Shalm et al. 2015)."],
+      ["kochenspecker-theorem", "Observables cannot all have values fixed independently of what else is measured with them (Kochen and Specker 1967)."],
+      ["pbr-theorem", "The quantum state cannot be mere ignorance of a deeper state, if independently prepared systems are independent (Pusey, Barrett and Rudolph 2012)."],
+      ["leggett-garg-inequalities", "Macroscopic realism with noninvasive measurement fails in time as local realism fails in space."],
+      ["wigners-friend", "Observer-independent facts, locality and free choice cannot all hold (Bong et al. 2020)."],
+      ["no-signalling-principle", "Entanglement cannot be used to send a message."],
+      ["nonlinear-quantum-mechanics", "Nor can the dynamics be made deterministically nonlinear without allowing signalling (Gisin 1990)."],
+      ["no-cloning-theorem", "Unknown states cannot be copied (Wootters and Zurek 1982; Dieks 1982)."],
+      ["no-broadcasting-theorem", "Nor can noncommuting mixed states be broadcast (Barnum et al. 1996)."],
+      ["eastin-knill-theorem", "No error-correcting code has a universal set of transversal gates (Eastin and Knill 2009)."],
+      ["hamiltonian-simulation", "General Hamiltonians cannot be fast-forwarded (Berry, Ahokas, Cleve and Sanders 2007)."],
+      ["quantum-key-distribution", "A prohibition turned into a resource: key distribution is secure because an eavesdropper can neither copy nor measure without disturbing."]
+    ],
+    "gaps": [
+      ["Gleason's theorem", "In three or more dimensions, the only consistent way to assign probabilities to measurement outcomes is the Born rule (Gleason 1957); no place."],
+      ["Tsirelson's bound", "Quantum correlations violate the CHSH inequality by at most a factor of √2 over the local bound, less than no-signalling alone allows (Tsirelson 1980; Popescu and Rohrlich 1994); no place."]
+    ]
+  },
+  {
+    "id": "sampling",
+    "name": "Sampling",
+    "colour": 7,
+    "idea": "A quantum computer's natural output is not a number but a sample: each run returns one outcome, drawn by the Born rule. That made sampling the first place quantum advantage was claimed, it is how properties are estimated from few measurements, and it links quantum computers to the Monte Carlo methods classical computers use for the same problems. Across the map the questions recur: from which distribution, with how many samples, and could a classical sampler do as well?",
+    "stations": [
+      ["born-rule", "Each run gives one outcome, with probability equal to the squared amplitude."],
+      ["quantum-randomness", "Born-rule samples are intrinsically random, and certifiably so in device-independent settings."],
+      ["hongoumandel-effect", "Indistinguishable photons bunch, the two-photon seed of sampling with many photons."],
+      ["quantum-advantage", "Sampling experiments with superconducting qubits and photons were the first claims of quantum advantage (Arute et al. 2019; Zhong et al. 2020)."],
+      ["extended-church-turing-thesis", "Their hardness rests on conjectures whose failure would collapse the polynomial hierarchy (Bremner, Jozsa and Shepherd 2011; Aaronson and Arkhipov 2011)."],
+      ["tensor-network-simulation", "Classical samplers have repeatedly caught up with noisy experiments (Pan, Chen and Zhang 2022)."],
+      ["randomized-benchmarking", "Benchmarks are sampling experiments too, averaging over random sequences of gates."],
+      ["classical-shadows", "Random measurements, one sample each, predict many properties at once."],
+      ["amplitude-estimation", "Estimating a mean to accuracy ε takes about 1/ε quantum samples instead of 1/ε² classical ones (Brassard, Høyer, Mosca and Tapp 2002; Montanaro 2015)."],
+      ["quantum-monte-carlo", "Classical sampling of quantum systems, exact when weights are positive and stopped by the sign problem when not."],
+      ["quantum-walks", "Quantum walks can mix and find marked items faster than classical random walks (Szegedy 2004)."],
+      ["quantum-machine-learning", "Born machines: generative models whose samples come straight from a quantum state."]
+    ],
+    "gaps": [
+      ["Boson sampling", "Sampling the output of indistinguishable photons sent through a large linear-optical network, believed hard classically because the probabilities are matrix permanents (Aaronson and Arkhipov 2011); no place."],
+      ["Random circuit sampling", "Sampling the output of random circuits, scored by cross-entropy, the task of the first superconducting advantage claims (Boixo et al. 2018; Arute et al. 2019); no place."],
+      ["Quantum Gibbs sampling", "Preparing thermal states on a quantum computer, by algorithms modelled on how nature thermalises (Chen, Kastoryano and Gilyén 2023); no place."]
+    ]
+  },
+  {
+    "id": "security",
+    "name": "Security: physics or hardness",
+    "colour": 1,
+    "idea": "Quantum technology has changed cryptography twice. Shor's algorithm threatens the hardness assumptions behind today's public-key cryptography, and quantum key distribution offers security that rests on physics instead of hardness. Between the two lie hybrids: randomness certified by Bell tests, proofs of quantumness that use classical cryptography to test quantum devices, delegated computing that keeps the server blind. Read across the map, each protocol is a choice of what to trust: the laws of physics, the hardness of a problem, or the devices themselves.",
+    "stations": [
+      ["shors-algorithm", "Factoring and discrete logarithms fall to polynomial time, breaking RSA and elliptic-curve cryptography on a large enough machine (Shor 1994)."],
+      ["grovers-algorithm", "Brute-force key search gains only a quadratic speedup, so symmetric ciphers survive by doubling their key length."],
+      ["resource-estimation", "How large a machine: under a million noisy qubits for RSA-2048 by the latest estimate (Gidney 2025)."],
+      ["no-cloning-theorem", "The physical root of quantum security: an eavesdropper cannot copy what she intercepts."],
+      ["bb84-protocol", "Key distribution whose security follows from quantum mechanics alone, given trusted devices (Bennett and Brassard 1984; Mayers 2001; Shor and Preskill 2000)."],
+      ["decoy-state-protocols", "Real devices break ideal assumptions; decoy states close the loophole of multi-photon pulses."],
+      ["measurement-device-independent-qkd", "Removes every attack on the detectors, historically the most exploited weakness (Lo, Curty and Qi 2012)."],
+      ["device-independent-qkd", "Security from a Bell violation alone, trusting nothing about how the devices work (Acín et al. 2007), now demonstrated over short distances (Nadlinger et al. 2022; Zhang et al. 2022)."],
+      ["quantum-randomness", "Random numbers certified by a Bell violation (Pironio et al. 2010)."],
+      ["proofs-of-quantumness", "Classical cryptography turned round to test a quantum device."],
+      ["blind-quantum-computing", "A client can delegate a computation without the server learning its input, output or algorithm (Broadbent, Fitzsimons and Kashefi 2009)."],
+      ["quantum-digital-signatures", "Signatures whose security also rests on physics (Gottesman and Chuang 2001)."]
+    ],
+    "gaps": [
+      ["Post-quantum cryptography", "Classical public-key schemes, mostly lattice-based, believed secure against quantum computers and standardised by NIST in 2024; no place."],
+      ["Quantum money", "Banknotes made of quantum states that cannot be counterfeited because they cannot be cloned (Wiesner 1983), the first quantum cryptographic idea; no place."]
+    ]
+  },
+  {
+    "id": "spin",
+    "name": "Spin, the first qubit",
+    "colour": 9,
+    "idea": "Spin was the first quantum property with no classical counterpart and only two outcomes, and it has been the field's model qubit ever since. The Pauli matrices written for the electron's spin are the gates and error operators of every quantum computer; spins in nuclei, defects, dots and atoms are its sensors and memories; interacting spins are its model of magnetism and its testbed for many-body physics.",
+    "stations": [
+      ["spin", "Intrinsic angular momentum with half-integer values: an electron's gives just two outcomes along any axis."],
+      ["pauli-gates", "The Pauli matrices, written for electron spin (Pauli 1927), are now the basic gates and the basic errors."],
+      ["bloch-sphere", "Every qubit state is a spin pointing in some direction."],
+      ["addition-of-angular-momenta", "Two spins combine into a singlet and three triplets, the first entangled states physicists wrote down."],
+      ["pauli-exclusion-principle", "Spin and antisymmetry together fill atomic shells, and so explain the periodic table."],
+      ["nuclear-magnetic-resonance", "Nuclear spins precessing in a field: the first quantum control technology and the first small quantum computers."],
+      ["dynamical-decoupling", "The spin echo grown into pulse sequences that protect any qubit (Hahn 1950; Carr and Purcell 1954; Viola and Lloyd 1998)."],
+      ["diamond-nv-centers", "An optically readable electron spin at room temperature, sensing fields at the nanoscale."],
+      ["semiconductor-spin-qubits", "Electron spins in silicon, made with the same fabrication as classical chips (Loss and DiVincenzo 1998)."],
+      ["quantum-magnetometry", "Spins precess at a rate set by the field, so they measure it."],
+      ["spin-squeezing", "Entangled spin ensembles beat the projection-noise limit (Kitagawa and Ueda 1993; Wineland et al. 1992)."],
+      ["heisenberg-model", "Interacting spins, the model of magnetism."],
+      ["spin-liquids", "Spins that never order, even at zero temperature."]
+    ],
+    "gaps": [
+      ["Stern–Gerlach experiment", "Silver atoms in an inhomogeneous field split into two beams, the first evidence of quantised angular momentum and the model of a measurement (Gerlach and Stern 1922); no place."],
+      ["Spin–orbit coupling", "The interaction between an electron's spin and its motion, which splits atomic lines and underlies topological insulators and electric control of spin qubits; no place."]
+    ]
   }
 ]

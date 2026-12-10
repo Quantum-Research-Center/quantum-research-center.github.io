@@ -316,3 +316,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the Conformal field theory card.
 - Report after: 462 places.
 - Problems: none. / Relocations: none.
+
+## 2026-12-10 — Five more threads (48 in all); track T
+- Threads added: How big is Hilbert space? (12 stations, 4 fields), What quantum theory forbids (13, 4), Sampling (12, 6), Security: physics or hardness (12, 3), Spin, the first qubit (13, 4).
+- Colours: chosen by ΔE, all five distinct; Security is ΔE 25 from Fourier structure, equal to the closest existing pair (fourier–stabilizer).
+- Confluences: 202 → 225. Quantum advantage and the quantum Hall effect now carry eight threads each.
+- Gaps exposed (track E candidates): Holevo bound, Quantum random access codes; Gleason's theorem, Tsirelson's bound; Boson sampling, Random circuit sampling, Quantum Gibbs sampling; Post-quantum cryptography, Quantum money; Stern–Gerlach experiment, Spin–orbit coupling.
+- Checked by eye: the five rivers together.
+- Problems: none. / Relocations: none.
