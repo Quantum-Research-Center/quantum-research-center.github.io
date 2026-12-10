@@ -299,3 +299,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 455 places.
 - Problems: none. / Relocations: none.
 - Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).
+
+## 2026-12-10 — Five more threads (43 in all); track T
+- Threads added: Linearity (15 stations, 5 fields), The observer (13, 2), Universality (12, 2), Gauge structure (12, 4), Thresholds (12, 4).
+- Considered and not written, because their stations would largely repeat existing threads: quantum chaos (Randomness and typicality, Time), quantum simulation (Local Hamiltonians), distinguishability (Information and disturbance, Noise as channels, Limits of precision).
+- Colours: chosen by ΔE, all five distinct; each new thread is at least ΔE 31 from the threads it meets.
+- Confluences: 177 → 202. The quantum Hall effect now carries eight threads, the most of any place; the toric code, eigenstate thermalization and the Hubbard model carry six.
+- Gaps exposed (track E candidates): Nonlinear quantum mechanics, Photon blockade; Quantum reference frames; Conformal field theory, Extended Church–Turing thesis; Lattice gauge theory; Percolation.
+- Checked by eye: the five rivers together.
+- Problems: none. / Relocations: none.

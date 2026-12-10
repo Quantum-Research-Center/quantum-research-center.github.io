@@ -1009,5 +1009,126 @@
       ["decoy-state-protocols", "Attenuated laser pulses sometimes carry two photons; decoy states expose an eavesdropper who exploits that (Hwang 2003; Lo, Ma and Chen 2005)."]
     ],
     "gaps": []
+  },
+  {
+    "id": "linearity",
+    "name": "Linearity",
+    "colour": 6,
+    "idea": "Quantum mechanics is exactly linear: a sum of solutions is a solution, and every physical operation is a linear map on states. That one property forbids copying unknown states and signalling through entanglement, and it is what makes interference possible at all. Every attempt to add a little nonlinearity to the theory has led to faster-than-light signalling or implausible computing power, so the nonlinearities that experiments need are manufactured instead, from measurement or from strongly interacting matter.",
+    "stations": [
+      ["superposition", "The principle itself: any linear combination of possible states is a possible state."],
+      ["linear-operators", "Observables and evolutions are linear operators on Hilbert space."],
+      ["schrodinger-equation", "The dynamics is linear in the state; experiments bound any added nonlinear term to tiny levels (Bollinger et al. 1989)."],
+      ["completely-positive-maps", "Even open dynamics is linear, on density operators, which is why every channel has a Kraus form."],
+      ["no-cloning-theorem", "Copying an unknown state is not a linear map, so no device can do it (Wootters and Zurek 1982; Dieks 1982)."],
+      ["no-signalling-principle", "Deterministic nonlinear modifications of quantum mechanics allow faster-than-light signalling through entanglement (Gisin 1990; Polchinski 1991)."],
+      ["bqp", "Nonlinear evolution would let a quantum computer solve NP-complete and even #P-hard problems efficiently (Abrams and Lloyd 1998)."],
+      ["objective-collapse", "Collapse models escape the signalling argument by being nonlinear and stochastic at once, so that the averaged dynamics stays linear."],
+      ["beam-splitters", "Linear optics: photons passing beam splitters never interact."],
+      ["hongoumandel-effect", "Yet linear optics alone produces two-photon interference, from bosonic statistics rather than interaction (Hong, Ou and Mandel 1987)."],
+      ["linear-optical-quantum-computing", "Entangling gates for photons built from measurement, the price of having no nonlinearity (Knill, Laflamme and Milburn 2001)."],
+      ["jaynes-cummings-model", "Nonlinearity from a single emitter: an atom saturates after one photon, so a second cannot follow."],
+      ["superconducting-qubits", "The Josephson junction is the nonlinear inductor that turns a linear resonator into a qubit."],
+      ["boseeinstein-condensation", "Nonlinear equations such as Gross–Pitaevskii are effective descriptions of many particles, not changes to the linear theory beneath."],
+      ["hhl-algorithm", "Quantum computers are natural solvers of linear problems: HHL inverts a matrix acting on amplitudes (Harrow, Hassidim and Lloyd 2009)."]
+    ],
+    "gaps": [
+      ["Nonlinear quantum mechanics", "Proposals to add small nonlinear terms to the Schrödinger equation (Weinberg 1989), bounded by experiment and shown to permit signalling (Gisin 1990; Polchinski 1991); no place."],
+      ["Photon blockade", "A single emitter in a cavity lets one photon through but blocks a second, an optical nonlinearity at the one-photon level (Birnbaum et al. 2005); no place."]
+    ]
+  },
+  {
+    "id": "observer",
+    "name": "The observer",
+    "colour": 9,
+    "idea": "Physics usually leaves the observer out, and quantum mechanics is the theory that makes that hard. Where a measurement ends, who holds the state, whether two observers' facts must agree, what makes a record objective, whether minds play any part: the interpretations, the newer no-go theorems and the experiments they inspire are all arguments about what an observer is. Read across the map, the trend is to treat observers as physical systems, quantum ones included.",
+    "stations": [
+      ["measurement-problem", "Where the observer enters: unitary evolution has no moment at which one outcome happens."],
+      ["born-rule", "Probabilities belong to outcomes an observer records; what grounds them differs from interpretation to interpretation."],
+      ["copenhagen-interpretation", "The observer's apparatus is classical by fiat, and the cut can be placed wherever practice requires."],
+      ["von-neumann-wigner-interpretation", "Put the cut at consciousness: abandoned, but the starting point of the observer question."],
+      ["wigners-friend", "An observer described by another observer; theorems now show that observer-independent facts conflict with locality and free choice (Frauchiger and Renner 2018; Bong et al. 2020)."],
+      ["relational-quantum-mechanics", "Facts are relative to observers, and any physical system can be one."],
+      ["quantum-bayesianism", "The state is the observer's own degrees of belief."],
+      ["many-worlds-interpretation", "Observers branch with everything else, each branch holding one record."],
+      ["decoherence", "Why observers need not be special: any environment that records information makes outcomes effectively classical."],
+      ["quantum-darwinism", "Objectivity explained: observers agree because each reads its own copy of the record in the environment (Zurek 2009)."],
+      ["maxwells-demon", "An observer who measures and acts on the result must pay, in heat, to erase its memory (Bennett 1982)."],
+      ["indefinite-causal-order", "Observers whose order of acting is itself in superposition (Oreshkov, Costa and Brukner 2012)."],
+      ["quantum-mind", "The reverse question, whether observers' brains rely on quantum effects; decoherence makes it unlikely."]
+    ],
+    "gaps": [
+      ["Quantum reference frames", "Treating the reference frame of an observer as a quantum system, so that superposition and entanglement depend on the frame (Giacomini, Castro-Ruiz and Brukner 2019); no place."]
+    ]
+  },
+  {
+    "id": "universality",
+    "name": "Universality",
+    "colour": 1,
+    "idea": "Very different systems often behave identically, because only a few features, symmetry, dimension and locality, survive at large scales or long times. A fluid at its critical point and a magnet share exponents; chaotic systems share level statistics; any two universal gate sets reach the same operations; every reasonable model of quantum computing computes the same things. Universality is why physics can be done without knowing every detail, and why a few laboratory systems can stand in for many.",
+    "stations": [
+      ["renormalization", "The explanation: details shrink under coarse-graining, and systems that flow to the same fixed point share their long-distance behaviour (Wilson 1971; Wilson and Kogut 1974)."],
+      ["quantum-criticality", "Critical exponents depend only on symmetry and dimension, so materials fall into a few universality classes."],
+      ["ising-model", "The three-dimensional Ising class covers uniaxial magnets and the liquid–gas critical point alike."],
+      ["effective-field-theory", "At low energy only a few couplings matter, whatever lies beyond."],
+      ["quantum-hall-effect", "The Hall conductance is quantised identically in every sample, whatever its disorder or material."],
+      ["random-matrix-theory", "Chaotic spectra share the statistics of random matrices, whatever the system."],
+      ["eigenstate-thermalization", "Equilibrium is universal: a chaotic system forgets everything but its conserved quantities."],
+      ["universal-gate-sets", "A few gates generate everything, and almost any two-qubit gate is universal (Deutsch, Barenco and Ekert 1995; Lloyd 1995)."],
+      ["solovay-kitaev-theorem", "And any universal set reaches any gate efficiently."],
+      ["quantum-walks", "Even quantum walks on graphs are universal for computation (Childs 2009)."],
+      ["bqp", "Every reasonable model of quantum computing, circuits, adiabatic, measurement-based, walks or anyons, computes the same class."],
+      ["heisenberg-model", "Universality for Hamiltonians: simple two-body spin models are already QMA-complete, and some families can simulate every other local Hamiltonian (Cubitt, Montanaro and Piddock 2018)."]
+    ],
+    "gaps": [
+      ["Conformal field theory", "Field theories invariant under angle-preserving maps, which describe critical points and classify universality classes, completely so in two dimensions (Belavin, Polyakov and Zamolodchikov 1984); no place."],
+      ["Extended Church–Turing thesis", "The claim that any physically realisable computer can be simulated efficiently by a probabilistic Turing machine, which quantum computers are believed to violate; no place."]
+    ]
+  },
+  {
+    "id": "gauge",
+    "name": "Gauge structure",
+    "colour": 2,
+    "idea": "A gauge symmetry is not a symmetry of the world but a redundancy in how we describe it, and the redundancy is surprisingly productive. It dictates the forces of the Standard Model, explains the Aharonov–Bohm phase and Berry's connection, and reappears in quantum codes, where stabilizers play the part of Gauss's law and protected information lives in what the gauge leaves invariant.",
+    "stations": [
+      ["gauge-symmetry", "Demanding invariance under local phase changes forces a gauge field into the theory; electromagnetism follows from a U(1) redundancy (Weyl 1929; Yang and Mills 1954)."],
+      ["aharonov-bohm-effect", "Only gauge-invariant loops are physical: a charge circling a solenoid picks up a phase from a vector potential where the field is zero (Aharonov and Bohm 1959)."],
+      ["berry-phase", "Berry's connection is a gauge field on parameter space, and the Berry phase is its gauge-invariant loop."],
+      ["quantum-electrodynamics", "The U(1) gauge theory of light and charge."],
+      ["quantum-chromodynamics", "An SU(3) gauge theory whose gluons interact with each other, giving asymptotic freedom (Gross and Wilczek 1973; Politzer 1973) and confinement."],
+      ["standard-model", "Built on SU(3)×SU(2)×U(1) gauge symmetry, with the Higgs mechanism giving the weak bosons their mass."],
+      ["quantum-hall-effect", "Gauge invariance under threading one flux quantum forces the Hall conductance to be quantised (Laughlin 1981)."],
+      ["toric-code", "A Z₂ lattice gauge theory in disguise: vertex checks are Gauss's law, and the anyons are its charges and fluxes (Kitaev 2003)."],
+      ["spin-liquids", "Emergent gauge fields: fractionalised spins come with gauge fields that exist only in the collective state."],
+      ["stabilizer-codes", "The code space is the set of states left invariant by a group, as physical states satisfy a gauge constraint."],
+      ["subsystem-codes", "Codes with gauge qubits, freedoms deliberately left unfixed so that checks can be measured with fewer-body operators (Poulin 2005; Bacon 2006)."],
+      ["floquet-engineering", "Shaking or modulating optical lattices gives neutral atoms synthetic gauge fields (Aidelsburger et al. 2013; Miyake et al. 2013)."]
+    ],
+    "gaps": [
+      ["Lattice gauge theory", "Gauge fields put on a space-time lattice, which made confinement computable (Wilson 1974) and is a leading target for quantum simulation (Martinez et al. 2016); no place."]
+    ]
+  },
+  {
+    "id": "thresholds",
+    "name": "Thresholds",
+    "colour": 10,
+    "idea": "Again and again the field's practical questions have sharp answers. Below some error rate, protection works and improves exponentially with effort; above it, more effort only makes things worse. Fault tolerance, distillation, key distribution, repeaters and photonic computing all have such thresholds, and many of them are phase transitions in disguise, which is why statistical mechanics keeps turning up in engineering estimates.",
+    "stations": [
+      ["threshold-theorem", "If every component fails with probability below a constant, arbitrarily long computations can be made reliable with polylogarithmic overhead (Aharonov and Ben-Or 1997; Knill, Laflamme and Zurek 1998; Kitaev 1997)."],
+      ["surface-code", "A threshold near 1% per operation, among the highest known (Raussendorf and Harrington 2007; Fowler et al. 2012)."],
+      ["decoding", "Optimal decoding of the toric code maps onto the random-bond Ising model, and its threshold onto that model's phase transition (Dennis, Kitaev, Landahl and Preskill 2002)."],
+      ["logical-qubits", "Below threshold each step up in code distance divides the logical error rate by a constant factor, observed to be about two with superconducting qubits (Google Quantum AI 2025)."],
+      ["quantum-ldpc-codes", "Good LDPC codes allow fault tolerance with only a constant ratio of physical to logical qubits (Gottesman 2014)."],
+      ["magic-state-distillation", "Distillation helps only if the input states are good enough; below that threshold each round improves them (Bravyi and Kitaev 2005)."],
+      ["entanglement-distillation", "Pairs can be distilled from noisy ones whose fidelity with a Bell state exceeds one half (Bennett et al. 1996)."],
+      ["bb84-protocol", "A secure key can be extracted with one-way processing if the error rate is below about 11% (Shor and Preskill 2000)."],
+      ["quantum-repeaters", "Repeater chains need memories and operations above fidelity thresholds, or errors grow faster than distance is gained (Briegel et al. 1998)."],
+      ["linear-optical-quantum-computing", "Fusion-based schemes work only if fusions succeed often enough for the entanglement to percolate across the device."],
+      ["measurement-induced-phase-transitions", "A threshold in measurement rate, which can be read as the threshold of a hidden error-correcting code (Choi, Bao, Qi and Altman 2020)."],
+      ["self-correcting-quantum-memory", "Thresholds in temperature: the four-dimensional toric code keeps its memory below a critical temperature, the two-dimensional one does not (Dennis et al. 2002; Alicki et al. 2010)."]
+    ],
+    "gaps": [
+      ["Percolation", "The sudden appearance of a connected path across a random network as the fraction of working links passes a threshold, the model behind photonic cluster states and some decoders; no place."]
+    ]
   }
 ]
