@@ -290,3 +290,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Gaps exposed (track E candidates): Scanning tunnelling microscope, Coulomb blockade; Unruh effect, Cosmological constant problem; Dynamical mean-field theory, Landau theory of phase transitions; Superfluidity, Gravitationally mediated entanglement; Laser, Optical tweezers, Optical frequency combs.
 - Checked by eye: the five rivers together and the quantum vacuum panel.
 - Problems: none. / Relocations: none.
+
+## 2026-12-10 — The latest threads' eleven missing concepts; track E
+- Added as described topics: Scanning tunnelling microscope and Optical frequency combs (quantum sensing), Coulomb blockade and Superfluidity (condensed matter), Unruh effect (quantum field theory), Cosmological constant problem and Gravitationally mediated entanglement (quantum gravity), Dynamical mean-field theory and Landau theory of phase transitions (many-body physics), Laser and Optical tweezers (quantum optics). Each has a summary, prerequisites, related places and sources.
+- Roads: `report` found no implied prerequisites.
+- Threads: every gap became a station; the Laser now opens the Coherent light thread. All thirty-eight threads are without gaps. No meeting colour pair got closer (fourier–stabilizer, ΔE 25, is still the closest).
+- Checked by eye: the Unruh effect card (math and thread panel).
+- Report after: 455 places.
+- Problems: none. / Relocations: none.
+- Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).
