@@ -1612,5 +1612,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "generalized-probabilistic-theories",
+    "name": "Generalized probabilistic theories",
+    "aliases": ["GPTs", "Operational probabilistic theories"],
+    "kind": "topic",
+    "parent": "foundations-and-interpretations",
+    "minzoom": 4,
+    "pos": [17371, 42046],
+    "summary": "A framework containing every theory that can be built from preparations, transformations and measurements with outcome probabilities: states form a convex set, measurements are functions on it, and systems combine by a rule of composition (Hardy 2001; Barrett 2007). Classical probability and quantum theory are two points among many, alongside toy theories such as boxworld with its Popescu–Rohrlich boxes. The framework shows which features are specific to quantum theory and which are generic: no-cloning and no-broadcasting hold in every nonclassical theory (Barnum et al. 2007), while Tsirelson's bound and local tomography single quantum theory out.",
+    "prereqs": ["mixed-states", "povms"],
+    "related": ["tsirelsons-bound"],
+    "sources": ["L. Hardy, Quantum theory from five reasonable axioms, arXiv:quant-ph/0101012 (2001)", "J. Barrett, Information processing in generalized probabilistic theories, Phys. Rev. A 75, 032304 (2007)", "H. Barnum, J. Barrett, M. Leifer and A. Wilce, Generalized no-broadcasting theorem, Phys. Rev. Lett. 99, 240501 (2007)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "reconstructions-of-quantum-theory",
+    "name": "Reconstructions of quantum theory",
+    "aliases": ["Axiomatic quantum theory", "Informational derivation of quantum theory"],
+    "kind": "topic",
+    "parent": "foundations-and-interpretations",
+    "minzoom": 4,
+    "pos": [16733, 41535],
+    "summary": "Derivations of quantum theory's formalism, complex Hilbert spaces, the Born rule and unitary dynamics, from a few operational principles within generalized probabilistic theories. Hardy derived it from five axioms, one of them continuity of reversible transformations (2001); later reconstructions use principles such as purification, local tomography and the existence of continuous reversible dynamics (Chiribella, D'Ariano and Perinotti 2011; Masanes and Müller 2011; Dakić and Brukner 2011). They make precise which assumption each quantum feature depends on, though which principles are most natural is still debated.",
+    "prereqs": ["generalized-probabilistic-theories"],
+    "related": ["quantum-bayesianism"],
+    "sources": ["L. Hardy, Quantum theory from five reasonable axioms, arXiv:quant-ph/0101012 (2001)", "G. Chiribella, G. M. D'Ariano and P. Perinotti, Informational derivation of quantum theory, Phys. Rev. A 84, 012311 (2011)", "Ll. Masanes and M. P. Müller, A derivation of quantum theory from physical requirements, New J. Phys. 13, 063001 (2011)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

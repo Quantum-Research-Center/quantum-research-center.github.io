@@ -1457,5 +1457,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "continuous-variable-quantum-computing",
+    "name": "Continuous-variable quantum computing",
+    "aliases": ["CV quantum computing", "Continuous-variable cluster states"],
+    "kind": "topic",
+    "parent": "computational-models",
+    "minzoom": 4,
+    "pos": [53785, 25527],
+    "summary": "Computing with the quadratures of light modes instead of qubits. Gaussian operations, squeezing, beam splitters and homodyne measurement, are easy to perform and efficiently simulable classically (Bartlett et al. 2002); one non-Gaussian element, such as a cubic phase gate or photon counting, makes the model universal (Lloyd and Braunstein 1999). Time-multiplexed cluster states of thousands of entangled modes can be made with a few squeezers and delay lines (Menicucci, van Loock et al. 2006; Larsen et al. 2019; Asavanant et al. 2019). Fault tolerance needs a code such as GKP to digitise the continuous errors.",
+    "prereqs": ["squeezed-states", "homodyne-detection"],
+    "related": ["gkp-codes", "boson-sampling"],
+    "sources": ["S. Lloyd and S. L. Braunstein, Quantum computation over continuous variables, Phys. Rev. Lett. 82, 1784 (1999)", "S. D. Bartlett, B. C. Sanders, S. L. Braunstein and K. Nemoto, Efficient classical simulation of continuous variable quantum information processes, Phys. Rev. Lett. 88, 097904 (2002)", "M. V. Larsen et al., Deterministic generation of a two-dimensional cluster state, Science 366, 369 (2019)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "product-formulas",
+    "name": "Product formulas",
+    "aliases": ["Trotterization", "Trotter–Suzuki decomposition", "Trotter formula"],
+    "kind": "topic",
+    "parent": "quantum-algorithms",
+    "minzoom": 4,
+    "pos": [44998, 18912],
+    "summary": "To simulate evolution under \\(H = \\sum_j H_j\\), alternate short evolutions under each term: \\(e^{-iHt} \\approx (\\prod_j e^{-iH_j t/r})^r\\) (Trotter 1959). The error comes from the terms' failure to commute and shrinks as the number of steps \\(r\\) grows; higher-order symmetric versions reduce it further (Suzuki 1991). Lloyd used this to show that quantum computers can simulate local Hamiltonians efficiently (1996). Newer methods have better asymptotic scaling, but for many physical models product formulas remain competitive, because their error depends on commutators that are small for local terms (Childs, Su, Tran, Wiebe and Zhu 2021).",
+    "prereqs": ["time-evolution", "commutators"],
+    "related": ["hamiltonian-simulation"],
+    "sources": ["H. F. Trotter, On the product of semi-groups of operators, Proc. Am. Math. Soc. 10, 545 (1959)", "M. Suzuki, General theory of fractal path integrals with applications to many-body theories and statistical physics, J. Math. Phys. 32, 400 (1991)", "S. Lloyd, Universal quantum simulators, Science 273, 1073 (1996)", "A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, Theory of Trotter error with commutator scaling, Phys. Rev. X 11, 011020 (2021)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

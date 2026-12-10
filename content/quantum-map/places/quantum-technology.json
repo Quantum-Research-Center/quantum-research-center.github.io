@@ -736,5 +736,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "homodyne-detection",
+    "name": "Homodyne detection",
+    "aliases": ["Balanced homodyne detection", "Heterodyne detection"],
+    "kind": "topic",
+    "parent": "quantum-optics",
+    "minzoom": 4,
+    "pos": [54399, 39279],
+    "summary": "Interfere a weak signal with a strong laser beam, the local oscillator, on a beam splitter, and subtract the photocurrents of the two outputs: the difference is proportional to one quadrature of the signal field, chosen by the local oscillator's phase (Yuen and Chan 1983). It is the basic measurement of continuous-variable quantum optics, how squeezing is seen and how continuous-variable keys are read; scanning the phase and reconstructing the field's Wigner function is optical homodyne tomography (Smithey et al. 1993). Heterodyne detection measures both quadratures at once, at the price of extra noise.",
+    "prereqs": ["coherent-states", "beam-splitters"],
+    "related": ["continuous-variable-qkd", "squeezed-states"],
+    "sources": ["H. P. Yuen and V. W. S. Chan, Noise in homodyne and heterodyne detection, Opt. Lett. 8, 177 (1983)", "D. T. Smithey, M. Beck, M. G. Raymer and A. Faridani, Measurement of the Wigner distribution and the density matrix of a light mode using optical homodyne tomography, Phys. Rev. Lett. 70, 1244 (1993)", "A. I. Lvovsky and M. G. Raymer, Continuous-variable optical quantum-state tomography, Rev. Mod. Phys. 81, 299 (2009)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "neutron-interferometry",
+    "name": "Neutron interferometry",
+    "aliases": ["Neutron interferometer", "COW experiment"],
+    "kind": "topic",
+    "parent": "quantum-sensing",
+    "minzoom": 4,
+    "pos": [51404, 29465],
+    "summary": "A single silicon crystal cut into three parallel slabs splits, redirects and recombines neutron waves, giving interferometers with beam separations of centimetres (Rauch, Treimer and Bonse 1974). They showed that a neutron's spin changes sign under a rotation by 2π and needs 4π to return (Rauch et al. 1975; Werner et al. 1975), that the Earth's gravity shifts a quantum phase, the first experiment where gravity and quantum mechanics meet (Colella, Overhauser and Werner 1975), and that the Earth's rotation does too. Neutron interferometers still test fundamental physics, including searches for new short-range forces.",
+    "prereqs": ["double-slit-experiment", "spin"],
+    "related": ["quantum-gravimetry"],
+    "sources": ["H. Rauch, W. Treimer and U. Bonse, Test of a single crystal neutron interferometer, Phys. Lett. A 47, 369 (1974)", "R. Colella, A. W. Overhauser and S. A. Werner, Observation of gravitationally induced quantum interference, Phys. Rev. Lett. 34, 1472 (1975)", "H. Rauch and S. A. Werner, Neutron Interferometry, 2nd ed., Oxford University Press (2015)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

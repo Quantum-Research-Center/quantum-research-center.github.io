@@ -340,3 +340,17 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Gaps exposed (track E candidates): Homodyne detection, Continuous-variable quantum computing; Product formulas; Radical pair mechanism, Photosynthetic energy transfer; Bekenstein–Hawking entropy, Neutron interferometry; Generalized probabilistic theories, Reconstructions of quantum theory.
 - Checked by eye: the five rivers together and the gravity panel.
 - Problems: none. / Relocations: none.
+
+## 2026-12-10 — The latest threads' nine missing concepts; track E
+- Added as described topics: Homodyne detection (quantum optics), Continuous-variable quantum computing (computational models), Product formulas (quantum algorithms), Radical pair mechanism and Photosynthetic energy transfer (quantum chemistry), Bekenstein–Hawking entropy (quantum gravity), Neutron interferometry (quantum sensing), Generalized probabilistic theories and Reconstructions of quantum theory (foundations). Each has a summary, prerequisites, related places and sources.
+- Roads: `report` caught two implied prerequisites (photosynthetic energy transfer: coherence; radical pair mechanism: spin), removed.
+- Threads: every gap became a station; all fifty-three threads are without gaps.
+- Checked by eye: the Product formulas card.
+- Report after: 482 places.
+- Problems: none. / Relocations: none.
+
+## 2026-12-10 — Track T paused: the thread series is complete for now
+- Fifty-three threads, meeting at 245 places, every one without gaps. The remaining candidate ideas (quantum chaos, quantum simulation, distinguishability, entropy, reversibility, black holes, hybrid quantum–classical computing, optimisation) would mostly repeat the stations and claims of existing threads, so writing them would dilute the map rather than deepen it.
+- The thirteen-colour palette is saturated: the last batch needed a recolouring search to keep the closest meeting pair at ΔE 25. More threads would need a different way to tell rivers apart (for example a dash pattern per thread), not more hues.
+- Resume track T when a new idea joins places that no thread yet connects, or when new places (track E) open one.
+- Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).
