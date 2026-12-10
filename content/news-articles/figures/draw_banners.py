@@ -997,7 +997,30 @@ def proqure_testbeds():
     return svg(''.join(out))
 
 
+def atom_series_d():
+    """A neutral-atom array whose atoms are grouped into logical-qubit blocks, with an arrow to a row of on-premises cabinets of growing size."""
+    out = [grid(0, 0, W, H, 40)]
+    for bi in range(4):
+        for bj in range(2):
+            out.append(rect(70 + 120 * bi, 70 + 130 * bj, 104, 116, 'fig-wash-1', 8))
+    for i in range(16):
+        for j in range(8):
+            x, y = 86 + 30 * i - (6 if i % 4 >= 2 else 0) + (0 if i % 4 < 2 else 6), 86 + 28 * j + (18 if j >= 4 else 0)
+            out.append(circle(x, y, 4.5, 'fig-fill-2' if (i * 5 + j * 3) % 7 else 'fig-fill-muted'))
+    out.append(arrow(580, 200, 680, 200, 'fig-ref'))
+    for k, (w, h) in enumerate(((90, 140), (110, 190), (130, 250))):
+        x = 710 + sum((90, 110, 130)[:k]) + 30 * k
+        y = 330 - h
+        out.append(rect(x, y, w, h, 'fig-wash-2', 6))
+        out.append(rect(x + 12, y + 14, w - 24, 26, 'fig-fill-muted-soft', 3))
+        for r in range(int((h - 60) // 22)):
+            out.append(line(x + 14, y + 56 + 22 * r, x + w - 14, y + 56 + 22 * r, 'fig-link'))
+    out.append(line(700, 330, 1150, 330, 'fig-ref'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'atom-computing-355-million-series-d': atom_series_d,
     'uk-proqure-phase-one-testbeds': proqure_testbeds,
     'government-industry-pqc-statements': pqc_statement,
     'quantinuum-real-time-gpu-decoding-helios': kirigami_decoding,

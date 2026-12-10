@@ -1,6 +1,67 @@
 {
-  "reviewed_on": "2026-12-09",
+  "reviewed_on": "2026-12-10",
   "claims": [
+    {
+      "id": "lovasz-theta-entanglement-assisted-li",
+      "date": "2026-12-09",
+      "field": "Quantum information (zero-error communication)",
+      "problem": "Whether the entanglement-assisted Shannon capacity of every graph equals its Lovász theta function",
+      "known_since": "Asked since Cubitt, Leung, Matthews and Winter (2010) showed that entanglement can raise zero-error capacity; Beigi (2010) and Duan, Severini and Winter (2013) proved that theta is an upper bound, and the equality question was repeated as open in several later papers.",
+      "claimant": "Yinan Li (Wuhan University)",
+      "ai": "ChatGPT 6.2 Astra and Sol (OpenAI): the author states that the main results were obtained during conversations with them and that he independently verified all AI-assisted mathematics",
+      "claim": "Disproof claimed: a new upper bound \\(O(G)\\) satisfies \\(\\Theta_*(G)\\le O(G)<\\vartheta(G)\\) for the McLaughlin graph and for the point graphs of \\(Q^-(5,q)\\), \\(q\\ge3\\)",
+      "verification": "unverified",
+      "summary": "The preprint relaxes a positive-semidefinite formula for the no-signalling simulation cost to Hermitian matrices measured in trace norm, proves that the relaxation is monotone, multiplicative and additive, and evaluates it with fitting matrices on strongly regular graphs, giving \\(O\\le31.2<55=\\vartheta\\) for the McLaughlin graph. The author credits ChatGPT 6.2 Astra and Sol with the main results. Our check of the \\(Q^-(5,3)\\) case (graph construction, theta by SDP, explicit feasibility of the bound) agrees with the paper; no independent review or formal proof has been reported.",
+      "sources": [
+        {
+          "label": "Li, arXiv:2612.15316 (AI disclosure before the references)",
+          "url": "https://arxiv.org/abs/2612.15316"
+        }
+      ],
+      "paper": "2612.15316"
+    },
+    {
+      "id": "weaver-quantum-turan-rank-two-liu",
+      "date": "2026-12-09",
+      "field": "Quantum information (error correction, operator systems)",
+      "problem": "Rank-two case of Weaver's lower quantum Turán conjecture: when do \\(m\\) Hermitian matrices on \\(n\\) levels have a common two-dimensional scalar compression",
+      "known_since": "Weaver (2019) conjectured \\(T^\\downarrow(n,k)=\\lceil n/k\\rceil\\); Allen and Kornell (2025) settled \\(n=4\\), and Sze (2011) singled out three Hermitian matrices on five or six levels as open.",
+      "claimant": "Bowei Liu (Princeton University)",
+      "ai": "Claude (Anthropic) in developing the proof and its Lean formalization; Codex (OpenAI) for checking the source, reviewing the literature and revising the exposition",
+      "claim": "Proof claimed: any \\(m\\) Hermitian \\(n\\times n\\) matrices have a common rank-two scalar compression whenever \\(n\\ge m+2\\), which is sharp, so \\(T^\\downarrow(n,1)=n\\) and every channel whose Kraus products span at most \\(n-1\\) dimensions has a correctable qubit",
+      "verification": "formal",
+      "summary": "The proof minimises the traceless parts of the compressions and rules out a positive minimum with a quaternionic dimension count and four Pauli rotations whose curvatures sum to minus four times the loss. The author's Lean 4 development states and proves the compression theorem, the operator-system corollary, the dephasing obstruction and the Turán formula with no admitted lemmas; the Knill–Laflamme application is proved in the text only. We did not build the Lean repository; our numerical minimisations on random families reach zero loss as the theorem predicts.",
+      "sources": [
+        {
+          "label": "Liu, arXiv:2612.14414 (Declaration of generative AI use)",
+          "url": "https://arxiv.org/abs/2612.14414"
+        },
+        {
+          "label": "Lean repository boweiliu0428/quantum-anticliques-lean",
+          "url": "https://github.com/boweiliu0428/quantum-anticliques-lean"
+        }
+      ],
+      "paper": "2612.14414"
+    },
+    {
+      "id": "ghz-entanglement-depth-lyu",
+      "date": "2026-12-08",
+      "field": "Quantum information (entanglement certification)",
+      "problem": "Exact entanglement-depth thresholds of the white-noise GHZ state for every number of qubits and every depth",
+      "known_since": "Only the two ends were known exactly: full separability (Dür and Cirac, 2000) and biseparability (Gühne and Seevinck, 2010); in between there were one-sided criteria and numerical bounds for at most six qubits.",
+      "claimant": "Liuke Lyu (University of Toronto)",
+      "ai": "Claude Opus 5.5 (Anthropic): the author states that the main theorem and its proof were developed in collaboration with it; Claude also helped test the software and, with Gemini, polish the text",
+      "claim": "Proof claimed: the state is \\(k\\)-producible exactly when the GHZ weight is at most \\(2Y^*/(2^N+2Y^*)\\), with \\(Y^*\\) the optimum of a packing–covering linear program over cuts and \\(k\\)-partitions, plus an exact convex criterion for single-coherence X states",
+      "verification": "unverified",
+      "summary": "The witness rests on the identity \\(\\psi(0^N)\\psi(1^N)=\\psi(z_A)\\psi(\\bar z_A)\\) for products over partitions containing the cut \\(A\\), and the matching decomposition uses phase-averaged block products; exact rational LP certificates are reported up to \\(N=300\\). The author credits Claude Opus 5.5 with collaboration on the main theorem and proof. Our LPs for \\(N\\le7\\) agree with the paper's example and reproduce the two known endpoints exactly; no independent review has been reported.",
+      "sources": [
+        {
+          "label": "Lyu, arXiv:2612.13849 (acknowledgements)",
+          "url": "https://arxiv.org/abs/2612.13849"
+        }
+      ],
+      "paper": "2612.13849"
+    },
     {
       "id": "openai-element-distinctness-circuit-bound",
       "date": "2026-12-05",
@@ -471,11 +532,15 @@
       "ai": "ChatGPT 6.1 (OpenAI): the authors state that the main argument in the proof of Theorem 1 was obtained with its help, and that they checked and rewrote all arguments",
       "claim": "Proof claimed: no classical postprocessing yields key at or above the bit-error rate (5-sqrt5)/10, so this is the exact classical threshold",
       "verification": "unverified",
-      "summary": "The preprint gives one collective attack on the six-state source under which every classical protocol, with unrestricted two-way communication, satisfies \\(\\epsilon_{\\rm sec}+4\\epsilon_{\\rm cor}\\ge1/2\\) whenever the bit-error rate is at least \\(q^*=(5-\\sqrt5)/10\\approx27.64\\%\\). With known protocols below \\(q^*\\), this would fix the exact noise tolerance and show bound secrecy for \\(q^*\\le q<1/3\\). The authors credit ChatGPT 6.1 with the main argument; our numerical check of the attack's operators and its contraction inequality agrees with the paper, but no independent review has been reported.",
+      "summary": "The preprint gives one collective attack on the six-state source under which every classical protocol, with unrestricted two-way communication, satisfies \\(\\epsilon_{\\rm sec}+4\\epsilon_{\\rm cor}\\ge1/2\\) whenever the bit-error rate is at least \\(q^*=(5-\\sqrt5)/10\\approx27.64\\%\\). With known protocols below \\(q^*\\), this would fix the exact noise tolerance and show bound secrecy for \\(q^*\\le q<1/3\\). The authors credit ChatGPT 6.1 with the main argument; our numerical check of the attack's operators and its contraction inequality agrees with the paper, but no independent review has been reported. On 9 December Shi, Ling, Gu and coauthors (arXiv:2612.15380) posted a proof of the same six-state threshold, and of the 20 percent BB84 threshold, by a different technique (a conditional-entropy comparison with erasure channels), with generative AI including DeepSeek credited with help in deriving their Theorem 1. Their note says the earlier upper-bound arguments rely on a conditional independence that preshared randomness can break, so they do not cover the full class of protocols with preshared randomness; that is a question of scope, not a counterexample.",
       "sources": [
         {
           "label": "arXiv:2611.37185",
           "url": "https://arxiv.org/abs/2611.37185"
+        },
+        {
+          "label": "Shi et al., arXiv:2612.15380 (note added; AI use statement)",
+          "url": "https://arxiv.org/abs/2612.15380"
         }
       ],
       "paper": "2611.37185"

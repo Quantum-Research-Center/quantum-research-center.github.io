@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-09",
+ "checked_on": "2026-12-10",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -665,6 +665,7 @@
    "https://openai.com/index/higgsfield-longer-videos-voice",
    "https://openai.com/index/hindsight-experience-replay",
    "https://openai.com/index/holiday-extras",
+   "https://openai.com/index/honoring-human-rights-defenders",
    "https://openai.com/index/horizon-1000",
    "https://openai.com/index/how-agents-are-transforming-work",
    "https://openai.com/index/how-ai-is-expanding-what-people-do-at-work",
@@ -674,6 +675,7 @@
    "https://openai.com/index/how-confessions-can-keep-language-models-honest",
    "https://openai.com/index/how-countries-can-end-the-capability-overhang",
    "https://openai.com/index/how-enterprises-put-ai-to-work",
+   "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
    "https://openai.com/index/how-news-organizations-are-using-ai",
    "https://openai.com/index/how-openai-is-approaching-2024-worldwide-elections",
    "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
@@ -828,6 +830,7 @@
    "https://openai.com/index/introducing-workspace-agents-in-chatgpt",
    "https://openai.com/index/intuit-partnership",
    "https://openai.com/index/investing-in-merge-labs",
+   "https://openai.com/index/investing-in-san-francisco-housing",
    "https://openai.com/index/invideo-ai",
    "https://openai.com/index/invideo-builds-with-gpt-6-astra",
    "https://openai.com/index/inworld-ai-DO-NOT-PUBLISH",
@@ -1415,6 +1418,7 @@
    "https://openai.com/index/viable",
    "https://openai.com/index/video-generation-models-as-world-simulators",
    "https://openai.com/index/vijaye-raji-to-become-cto-of-applications-with-acquisition-of-statsig",
+   "https://openai.com/index/violence-interventions-in-chatgpt",
    "https://openai.com/index/virgin-atlantic",
    "https://openai.com/index/virgin-atlantic-oliver-byers",
    "https://openai.com/index/virgin-atlantic/chatgpt-work",
@@ -2253,7 +2257,8 @@
    "https://github.com/openai/sites",
    "https://github.com/openai/ten-proofs",
    "https://github.com/openai/terraform-provider-openai",
-   "https://github.com/openai/textgrain"
+   "https://github.com/openai/textgrain",
+   "https://github.com/openai/traces.gl"
   ],
   "deepmind-blog": [
    "https://deepmind.google/blog/10-years-of-alphago/",
@@ -2268,6 +2273,7 @@
    "https://deepmind.google/blog/ai-co-clinician/",
    "https://deepmind.google/blog/ai-pointer/",
    "https://deepmind.google/blog/alphaevolve-impact/",
+   "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
    "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
    "https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/",
    "https://deepmind.google/blog/announcing-our-partnership-with-the-republic-of-korea/",
@@ -2584,6 +2590,7 @@
    "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
    "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
    "https://www.anthropic.com/research/migrating-api-to-rust",
+   "https://www.anthropic.com/research/multi-agent-governance",
    "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
    "https://www.anthropic.com/research/provable-inference",
    "https://www.anthropic.com/research/redesigning-source-control",
@@ -2623,6 +2630,7 @@
    "https://github.com/anthropics/launch-your-agent",
    "https://github.com/anthropics/leptos-chartistry",
    "https://github.com/anthropics/mockturtle",
+   "https://github.com/anthropics/multi-agent-political-economy",
    "https://github.com/anthropics/mythos-5-incident-transcript",
    "https://github.com/anthropics/oncall-kit",
    "https://github.com/anthropics/oss-scanner",

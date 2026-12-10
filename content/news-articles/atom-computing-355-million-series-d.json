@@ -1,0 +1,94 @@
+{
+  "slug": "atom-computing-355-million-series-d",
+  "title": "Atom Computing raises $355 million to build and ship neutral-atom machines",
+  "summary": "The Boulder, Colorado, neutral-atom company Atom Computing has raised a US$355 million Series D led by USIT, at a post-money valuation it gives as US$5.9 billion. The money is for manufacturing and for delivering on-premises fault-tolerant systems; the technical firsts quoted with it are the company's own claims.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: an array of trapped atoms grouped into blocks standing for logical qubits, with an arrow to a row of three machine cabinets of increasing size."
+  },
+  "key_points": [
+    "Atom Computing announced a US$355 million Series D on 8 December 2026, led by USIT, with Third Point Ventures, Liquid 2 Ventures and DCVC returning and Fidelity International, J.P. Morgan and General Innovation as new investors.",
+    "The release gives a post-money valuation of US$5.9 billion in its text and US$6 billion in its headline, and says the company secured more than US$780 million in equity and US government contracts in 2026.",
+    "The money is to accelerate deployment of fault-tolerant systems, expand manufacturing and develop software; the company's chief executive says the next 12 to 18 months will be defined by deployment.",
+    "The technical milestones it cites, including more than 1,000 physical qubits and sub-threshold error correction over many rounds, are the company's own description and come without new figures in the announcement."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-10",
+  "status": "published",
+  "topic": "companies",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "On 8 December 2026 Atom Computing, which builds quantum computers from arrays of neutral atoms held in optical tweezers, announced that it had raised US$355 million in Series D funding. The round was led by USIT. Third Point Ventures, Liquid 2 Ventures and DCVC took part again, and Fidelity International and J.P. Morgan, both acting for certain funds, joined as new investors alongside General Innovation.",
+        "The release puts the post-money valuation at US$5.9 billion in its text, while its headline says US$6 billion; Quantum Computing Report, reporting on 9 December, uses US$5.9 billion. The company says that with this round it has secured more than US$780 million in 2026 from equity and US government contracts combined, without giving the split. Quantum Computing Report notes that the round comes less than six months after a US$100 million Series C."
+      ],
+      "stats": [
+        {
+          "value": "$355M",
+          "label": "Series D, announced 8 December 2026"
+        },
+        {
+          "value": "$5.9B",
+          "label": "post-money valuation, as stated by the company"
+        },
+        {
+          "value": ">$780M",
+          "label": "equity and US government contracts in 2026, company figure"
+        }
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "What the money is for",
+      "paragraphs": [
+        "According to the release, the capital will accelerate deployment of the company's next-generation fault-tolerant systems, expand manufacturing capacity and advance its software stack. Quantum Computing Report adds that the manufacturing expansion is at the company's Boulder campus. “The next 12 to 18 months will be defined by deployment,” the chief executive and founder, Ben Bloom, says in the release, adding that progress will be measured “not just by scientific milestones, but by customer outcomes.”",
+        "The emphasis is on on-premises machines, installed at the customer's site rather than reached through a cloud service. Atom Computing says it sold its first such system to QuNorth, a Nordic quantum initiative funded by the Danish export and investment fund EIFO and the Novo Nordisk Foundation. Quantum Computing Report describes that machine, called Magne and delivered together with Microsoft, as configured for 50 logical qubits across more than 1,200 physical ytterbium-atom qubits, with full operation planned for early 2027; those figures are not in the funding release."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "What the company claims, and what is a goal",
+      "paragraphs": [
+        "The release lists three firsts: the first systems to pass 1,000 physical qubits, the first commercial sale of a logical-qubit quantum computer, and the first neutral-atom platform with “sub-threshold performance with full end-to-end quantum error correction over many rounds.” Sub-threshold means that adding more physical qubits to each logical qubit lowers its error rate, the condition for error correction to pay off. The announcement gives no error rates, code sizes or publications for these claims, so they are the company's description rather than results the release lets anyone check.",
+        "It also cites a US$100 million research and development award from the US Department of Commerce and selection, as the only neutral-atom company, for Stage C of DARPA's Quantum Benchmarking Initiative, the programme in which government evaluators test whether a company's design can reach a useful fault-tolerant machine. Quantum Computing Report adds the company's roadmap: a next-generation system with 10,000 physical and 100 logical qubits, and more than 1,000 logical qubits by 2029. These are targets, not demonstrations."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "This is funding, not a technical result. What it adds is scale: at US$5.9 billion, Atom Computing is valued well above the error-correction company Riverlane (more than US$1.2 billion, 30 November) and the control-software company Q-CTRL (12 November), and the investors now include two of the largest asset managers. The quotes from USIT and J.P. Morgan stress execution and deployment, and USIT's managing director, Gaetano Crupi, says the firm believes fault-tolerant systems “will arrive sooner than many realize.”",
+        "The useful test over the next year is the one the company sets itself. Magne's operation at QuNorth in early 2027, and published error-correction data at the logical-qubit counts quoted, would show whether the neutral-atom approach has moved from demonstrations to delivered machines. Until then the valuation is a bet on that schedule."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Atom Computing: Atom Computing raises $355 million Series D at a $6 billion post-money valuation following record year of commercial and technical milestones, 8 December 2026 (press release)",
+      "url": "https://atom-computing.com/atom-computing-raises-355-million-series-d-at-a-6-billion-post-money-valuation-following-record-year-of-commercial-and-technical-milestones/"
+    },
+    {
+      "title": "Quantum Computing Report: Atom Computing raises $355 million Series D at $5.9 billion valuation to scale fault-tolerant quantum system manufacturing, 9 December 2026",
+      "url": "https://quantumcomputingreport.com/atom-computing-raises-355-million-series-d-at-5-9-billion-valuation-to-scale-fault-tolerant-quantum-system-manufacturing/"
+    }
+  ],
+  "related_articles": [
+    "riverlane-140-million-series-d",
+    "q-ctrl-290-million-series-c"
+  ]
+}
