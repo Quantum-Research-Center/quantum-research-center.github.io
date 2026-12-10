@@ -82,6 +82,7 @@
     "stations": [
       ["hamiltonian", "Physical Hamiltonians are sums of k-local terms; this, not quantum mechanics as such, is what makes them tractable to describe."],
       ["lieb-robinson-bounds", "Locality gives an effective speed of light for information, which is why local dynamics can be simulated at a cost set by the light cone."],
+      ["scrambling", "Lieb–Robinson bounds limit how fast local dynamics can scramble: at least a time proportional to the linear size of the system."],
       ["qma", "Estimating the ground energy of a local Hamiltonian is QMA-complete (Kitaev), the quantum Cook–Levin theorem, so no method solves every case efficiently."],
       ["feynman-kitaev-clock", "Encodes a whole circuit's history in the ground state of a local Hamiltonian, the construction behind both QMA-completeness and adiabatic universality."],
       ["quantum-pcp-conjecture", "The open question at the thread's heart: whether ground energies stay QMA-hard to estimate when only constant relative precision is asked for."],
@@ -120,6 +121,7 @@
       ["simons-algorithm", "Fourier sampling over n-bit strings returns random strings orthogonal to the hidden period; about n samples fix it, where a classical search needs exponentially many queries (Simon 1994)."],
       ["quantum-fourier-transform", "The discrete Fourier transform on the amplitudes of n qubits with O(n²) gates (Coppersmith 1994), against O(n·2ⁿ) steps for the classical FFT, but its output can only be sampled, not read."],
       ["shors-algorithm", "Factoring reduces to the period r of aˣ mod N; the QFT concentrates measurement outcomes near multiples of 2ⁿ/r, and continued fractions recover r (Shor 1994)."],
+      ["hidden-subgroup-problem", "The common frame: Simon, Shor and the discrete logarithm are hidden subgroup problems over abelian groups, all solved by Fourier sampling; the non-abelian cases remain open (Jozsa 2001)."],
       ["quantum-query-complexity", "For any finite group the hidden subgroup problem needs only polynomially many queries (Ettinger, Høyer and Knill 2004); for non-abelian groups such as the symmetric group, behind graph isomorphism, the open difficulty is processing the samples, not querying."],
       ["phase-estimation", "The inverse QFT turns phases kicked back by controlled powers of U into the binary digits of an eigenphase (Kitaev 1995); Shor's algorithm is phase estimation on modular multiplication."],
       ["amplitude-estimation", "Phase estimation on the Grover iterate reads an amplitude as an eigenphase, with error falling as 1/N in N uses instead of 1/√N for sampling (Brassard, Høyer, Mosca and Tapp 2002)."],
@@ -133,9 +135,7 @@
       ["band-theory", "Bands are energies as functions of crystal momentum over the Brillouin zone, the Fourier dual of the lattice."],
       ["quantum-fields", "A free field is a sum of Fourier modes, each an independent harmonic oscillator whose quanta are particles of definite momentum."]
     ],
-    "gaps": [
-      ["Hidden subgroup problem", "The frame that unites Simon, Shor and the discrete logarithm, and whose non-abelian cases (graph isomorphism, lattice problems) are open, has no place of its own."]
-    ]
+    "gaps": []
   },
   {
     "id": "monogamy",
@@ -152,19 +152,18 @@
       ["e91-protocol", "Ekert's protocol checks a Bell inequality on the shared pairs; a violation leaves no room for an eavesdropper's correlation with them (Ekert 1991)."],
       ["device-independent-qkd", "Security follows from the observed CHSH value alone: the nearer Tsirelson's bound, the less an eavesdropper can know, whatever the devices do (Acín et al. 2007)."],
       ["quantum-randomness", "Outcomes that violate a Bell inequality cannot be predicted by any third party, which is monogamy read as certified randomness (Pironio et al. 2010)."],
+      ["quantum-de-finetti-theorem", "Monogamy made quantitative: a state shared symmetrically among many parties is close to a mixture of product states, which reduces key-distribution security to attacks on independent signals (Renner 2007)."],
       ["entanglement-swapping", "A Bell measurement at the middle node hands its two pairs' entanglement to the outer nodes and keeps none itself, as monogamy requires."],
       ["quantum-repeaters", "Loss cannot be beaten by amplifying, which would clone; repeaters instead purify pairs over short links and swap them outward (Briegel, Dür, Cirac and Zoller 1998)."],
       ["decoherence", "A system that becomes entangled with its environment loses entanglement with its partner: decoherence is monogamy with an unobserved third party."],
       ["quantum-pcp-conjecture", "One obstruction to a quantum PCP theorem: on interaction graphs of high degree, a particle cannot be strongly entangled with all its neighbours, so low-energy states are close to product states with classical descriptions (Brandão and Harrow 2013)."],
       ["spin-liquids", "In a resonating-valence-bond liquid each spin forms a singlet with one neighbour at a time, in superposition over pairings, because it cannot be a singlet with all its neighbours at once."],
       ["black-hole-information-problem", "The firewall argument (Almheiri, Marolf, Polchinski and Sully 2012): an old black hole's outgoing Hawking quantum must be entangled with the earlier radiation for unitarity and with its partner behind the horizon for a smooth horizon, and monogamy forbids both."],
+      ["firewall-paradox", "The clash itself: unitarity, a smooth horizon and monogamy cannot all hold for an old black hole, and keeping unitarity without smoothness puts a firewall at the horizon."],
       ["page-curve", "After the Page time each new Hawking quantum must be entangled with the earlier radiation for the curve to turn down, which is the premise of the monogamy clash."],
       ["ryu-takayanagi-formula", "Holographic entropies obey monogamy of mutual information, I(A:BC) ≥ I(A:B) + I(A:C), which general quantum states need not (Hayden, Headrick and Maloney 2013)."]
     ],
-    "gaps": [
-      ["Quantum de Finetti theorem", "The general form of monogamy: a state symmetric among many parties is close to a mixture of product states. It underlies key-distribution security proofs and mean-field theory, and has no place."],
-      ["Firewall paradox", "The sharpest form of the black-hole information problem is a monogamy argument and has no place of its own."]
-    ]
+    "gaps": []
   },
   {
     "id": "typicality",
@@ -178,18 +177,17 @@
       ["entanglement-entropy", "A typical state's entanglement entropy across a cut is close to the maximum allowed by the smaller side (Page 1993); ground states of gapped local Hamiltonians, with an area law, are an exponentially small corner."],
       ["page-curve", "Page's typicality result applied to a black hole and its radiation: entropy rises until half the qubits have left, then falls."],
       ["black-hole-information-problem", "Model the black hole as a fast random unitary and information thrown in after the Page time comes out within a scrambling time (Hayden and Preskill 2007)."],
+      ["scrambling", "Random-looking dynamics spreads local information over the whole system; black holes are conjectured to scramble fastest, in a time logarithmic in their entropy (Sekino and Susskind 2008), and out-of-time-order correlators diagnose it."],
       ["state-merging", "Proofs run on decoupling: a random unitary on Alice's side leaves the reference nearly uncorrelated with what she keeps (Horodecki, Oppenheim and Winter 2005; Abeyesinghe, Devetak, Hayden and Winter 2009)."],
       ["quantum-channel-capacity", "Random subspace codes achieve the coherent information, the Lloyd–Shor–Devetak theorem (Lloyd 1997; Shor 2002; Devetak 2005)."],
+      ["unitary-designs", "Ensembles that match random unitaries up to t moments; local random circuits approximate them in polynomial depth (Brandão, Harrow and Horodecki 2016), which is how typicality becomes usable in experiments."],
       ["clifford-group", "The multiqubit Clifford group is a unitary 3-design but not a 4-design (Webb 2016; Zhu 2017): it matches the first three moments of random unitaries with circuits of polynomial size."],
       ["randomized-benchmarking", "Averaging noise over random Clifford sequences twirls it into a depolarizing channel with one decay rate, because the Clifford group is a 2-design (Knill et al. 2008; Magesan, Gambetta and Emerson 2011)."],
       ["classical-shadows", "Random Clifford or Pauli measurements, inverted as a known channel, predict many properties from few copies; the 3-design property bounds the variance (Huang, Kueng and Preskill 2020)."],
       ["barren-plateaus", "When a parametrised circuit is random enough to form a 2-design, gradients vanish exponentially in the number of qubits (McClean et al. 2018)."],
       ["quantum-advantage", "Random circuit sampling: outputs of random circuits follow Porter–Thomas statistics and are believed hard to sample classically; cross-entropy benchmarking tests the claim (Arute et al. 2019)."]
     ],
-    "gaps": [
-      ["Unitary designs", "The central object of the thread, ensembles that reproduce random-unitary averages up to a given moment, has no place."],
-      ["Scrambling", "How fast local information spreads into random-looking global correlations, measured by out-of-time-order correlators; it links black holes, chaos and random circuits, and has no place."]
-    ]
+    "gaps": []
   },
   {
     "id": "channels",
@@ -201,6 +199,7 @@
       ["stinespring-dilation", "Every channel is a unitary on system plus environment followed by tracing out the environment: noise is correlation with what is discarded (Stinespring 1955)."],
       ["kraus-operators", "Any channel is a sum of terms KρK†; the Kraus operators are the possible errors, and the form is unique up to a unitary mixing of them."],
       ["choijamiolkowski-isomorphism", "A channel corresponds to a state, its action on half of a maximally entangled pair, so questions about channels become questions about states."],
+      ["diamond-norm", "The distance between channels, maximised over inputs entangled with a reference; threshold theorems bound gate errors in it, and a semidefinite program computes it (Kitaev 1997; Watrous 2009)."],
       ["quantum-relative-entropy", "Relative entropy never increases under a channel (Lindblad 1975; Uhlmann 1977), the monotonicity behind capacity bounds, resource monotones and the second law."],
       ["depolarizing-channel", "The noise model of threshold theorems; twirling over the Clifford group turns any channel into a depolarizing one with the same average fidelity."],
       ["dephasing-channel", "Phase randomisation, the T₂ process: off-diagonal elements shrink while populations stay."],
@@ -219,9 +218,7 @@
       ["optical-fiber-links", "Fibre is a pure-loss channel of transmissivity η; without repeaters, key and entanglement rates are capped at −log₂(1 − η) ≈ 1.44 η bits per mode (Pirandola, Laurenza, Ottaviani and Banchi 2017)."],
       ["quantum-thermodynamic-resources", "Thermal operations, energy-conserving unitaries with a Gibbs bath, are the channels allowed for free, and the thermal state is their fixed point (Brandão et al. 2013)."]
     ],
-    "gaps": [
-      ["Diamond norm", "The distance between channels that threshold theorems and benchmarking are stated in has no place."]
-    ]
+    "gaps": []
   },
   {
     "id": "qec-geometry",
@@ -240,16 +237,15 @@
       ["quantum-ldpc-codes", "Flat geometry limits codes: local codes in two dimensions obey kd² = O(n) (Bravyi, Poulin and Terhal 2010). Expanding graphs escape the bound, giving codes with constant rate and linear distance (Panteleev and Kalachev 2022)."],
       ["gkp-codes", "Encoding in the geometry of phase space: a lattice in position and momentum whose spacing fixes which shifts are correctable (Gottesman, Kitaev and Preskill 2001)."],
       ["topological-order", "Ground states that no local operator can tell apart: the toric code's code space is a topological phase, and its stability under perturbations is the code's protection (Bravyi, Hastings and Michalakis 2010)."],
+      ["self-correcting-quantum-memory", "Whether geometry alone can protect a qubit at finite temperature: yes in four dimensions, no in two, and open in three, where Haah's cubic code comes partway (Bravyi and Haah 2013)."],
       ["quantum-hall-effect", "The fractional quantum Hall states were the first topological order recognised: their ground-state degeneracy depends on the genus of the surface (Wen and Niu 1990), as a code's number of logical qubits does."],
       ["majorana-zero-modes", "A fermion split into two distant Majorana modes stores its parity non-locally, which is the protection (Kitaev 2001)."],
       ["topological-quantum-computing", "Braiding non-abelian anyons enacts gates that depend only on the topology of the braid (Kitaev 2003; Freedman, Kitaev, Larsen and Wang 2003)."],
       ["ads-cft-correspondence", "A bulk operator can be reconstructed on several different boundary regions, the defining property of an error-correcting code (Almheiri, Dong and Harlow 2015)."],
+      ["holographic-codes", "Codes on a hyperbolic tiling make the bulk–boundary code explicit and obey a discrete Ryu–Takayanagi formula (Pastawski, Yoshida, Harlow and Preskill 2015)."],
       ["ryu-takayanagi-formula", "In the code picture, the minimal-surface formula is the entropy of a code with complementary recovery (Harlow 2017); the entanglement wedge says which boundary region holds which bulk data."],
       ["page-curve", "The island computations of 2019 (Penington; Almheiri, Engelhardt, Marolf and Maxfield): after the Page time part of the black-hole interior is encoded in the radiation, which is entanglement-wedge reconstruction applied to evaporation."]
     ],
-    "gaps": [
-      ["Holographic codes", "Tensor-network codes on hyperbolic tilings make the bulk–boundary code explicit (Pastawski, Yoshida, Harlow and Preskill 2015); no place yet."],
-      ["Self-correcting quantum memory", "Whether a local code in three dimensions can protect a qubit at finite temperature for a time growing with its size; the 2D toric code cannot, the 4D one can, and Haah's cubic code (2011) is part of the 3D story. No place yet."]
-    ]
+    "gaps": []
   }
 ]

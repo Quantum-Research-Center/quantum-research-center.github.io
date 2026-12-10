@@ -1219,5 +1219,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "hidden-subgroup-problem",
+    "name": "Hidden subgroup problem",
+    "aliases": ["HSP"],
+    "kind": "topic",
+    "parent": "quantum-algorithms",
+    "minzoom": 4,
+    "pos": [44956, 13529],
+    "summary": "Given a function on a group \\(G\\) that is constant on the cosets of an unknown subgroup \\(H\\) and distinct on different cosets, find \\(H\\). Simon's problem, factoring and the discrete logarithm are instances over abelian groups, where Fourier sampling finds \\(H\\) efficiently. For non-abelian groups, such as the symmetric group behind graph isomorphism and the dihedral group linked to lattice problems, no efficient algorithm is known.",
+    "prereqs": ["quantum-fourier-transform", "simons-algorithm"],
+    "related": ["shors-algorithm", "quantum-query-complexity"],
+    "sources": ["R. Jozsa, Quantum factoring, discrete logarithms and the hidden subgroup problem, Comput. Sci. Eng. 3(2), 34 (2001), arXiv:quant-ph/0012084", "A. M. Childs and W. van Dam, Quantum algorithms for algebraic problems, Rev. Mod. Phys. 82, 1 (2010)", "O. Regev, Quantum computation and lattice problems, SIAM J. Comput. 33, 738 (2004)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "self-correcting-quantum-memory",
+    "name": "Self-correcting quantum memory",
+    "aliases": ["Self-correction"],
+    "kind": "topic",
+    "parent": "quantum-error-correction",
+    "minzoom": 4,
+    "pos": [37733, 11227],
+    "summary": "A memory whose own physics protects stored quantum information at nonzero temperature, without active error correction, for a time that grows without bound with the size of the system. The four-dimensional toric code is one. The two-dimensional toric code is not, because thermally created anyons wander freely, and whether any three-dimensional local code qualifies is open: in Haah's cubic code the storage time grows with size only up to a size set by the temperature.",
+    "prereqs": ["toric-code", "thermal-states"],
+    "related": ["topological-order"],
+    "sources": ["E. Dennis, A. Kitaev, A. Landahl and J. Preskill, Topological quantum memory, J. Math. Phys. 43, 4452 (2002)", "R. Alicki, M. Horodecki, P. Horodecki and R. Horodecki, On thermal stability of topological qubit in Kitaev's 4D model, Open Syst. Inf. Dyn. 17, 1 (2010)", "S. Bravyi and J. Haah, Quantum self-correction in the 3D cubic code model, Phys. Rev. Lett. 111, 200501 (2013)", "B. J. Brown, D. Loss, J. K. Pachos, C. N. Self and J. R. Wootton, Quantum memories at finite temperature, Rev. Mod. Phys. 88, 045005 (2016)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

@@ -171,3 +171,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: all eight rivers together at the whole-map zoom, and the Error correction as geometry panel.
 - Problems: none. / Relocations: none.
 - Next: track E for the eight gaps (each then becomes a station); track L is due (123 papers and 13 news items unattached).
+
+## 2026-12-10 — The five threads' gaps (8 topics); tracks E and T
+- Added the eight concepts the new threads exposed, all `described` with summaries and sources: Hidden subgroup problem (Quantum algorithms), Quantum de Finetti theorem (Entanglement), Firewall paradox and Holographic codes (Quantum gravity), Unitary designs (Characterization and benchmarking), Scrambling (Many-body physics), Diamond norm (Quantum channels), Self-correcting quantum memory (Quantum error correction).
+- Roads: each new topic has prerequisites; randomized benchmarking and classical shadows now also need unitary designs. `report` found no implied prerequisites.
+- Threads: every gap became a station, and Scrambling also joined Local Hamiltonians (Lieb–Robinson bounds limit how fast local dynamics scrambles). No thread has gaps left. New confluence: Scrambling (local Hamiltonians + typicality).
+- Checked by eye: the Scrambling and Hidden subgroup problem cards, and the Randomness and typicality thread panel; a stray backslash in one summary was fixed.
+- Report after: 394 places (62 described, 1 paged).
+- Problems: none. / Relocations: none.
+- Next: track L is due (123 papers and 13 news items unattached); track T for further threads.
