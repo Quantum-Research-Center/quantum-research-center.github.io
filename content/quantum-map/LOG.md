@@ -332,3 +332,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the Holevo bound card (math and thread panel).
 - Report after: 473 places.
 - Problems: none. / Relocations: none.
+
+## 2026-12-10 — Five more threads (53 in all); track T
+- Threads added: Analog and digital (15 stations, 4 fields), Noncommutativity (13, 4), Quantum effects in living matter (11, 4), Quantum meets gravity (14, 3), Why quantum theory? (12, 2).
+- Colours: the palette is saturated. Quantum meets gravity meets nineteen threads, and no free colour stayed above ΔE 23. A search over single recolourings found the best fix: Interference of amplitudes moved from gold to purple, and gravity and why-quantum both took gold (they never meet). The closest meeting pair is again ΔE 25. A larger palette was not added: thirteen colours already crowd what stays distinct in both themes.
+- Confluences: 225 → 245. Decoherence now carries seven threads, behind quantum advantage and the quantum Hall effect (eight each).
+- Gaps exposed (track E candidates): Homodyne detection, Continuous-variable quantum computing; Product formulas; Radical pair mechanism, Photosynthetic energy transfer; Bekenstein–Hawking entropy, Neutron interferometry; Generalized probabilistic theories, Reconstructions of quantum theory.
+- Checked by eye: the five rivers together and the gravity panel.
+- Problems: none. / Relocations: none.

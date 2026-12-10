@@ -407,7 +407,7 @@
   {
     "id": "interference",
     "name": "Interference of amplitudes",
-    "colour": 3,
+    "colour": 2,
     "idea": "Quantum mechanics adds amplitudes, not probabilities, so alternatives can cancel. Interference is the working part of every quantum algorithm, the signal in every interferometric sensor and atomic clock, and the sum over histories behind field theory. Decoherence is what happens when which-path information leaks out and the cancellation fails.",
     "stations": [
       ["probability-amplitudes", "Probabilities are squared magnitudes of amplitudes, and the amplitudes of indistinguishable alternatives add, so they can cancel."],
@@ -1243,5 +1243,129 @@
       ["spin-liquids", "Spins that never order, even at zero temperature."]
     ],
     "gaps": []
+  },
+  {
+    "id": "analog-digital",
+    "name": "Analog and digital",
+    "colour": 7,
+    "idea": "Quantum states are continuous, since amplitudes and phases can take any value, yet quantum computing is digital. The reason is that measuring an error syndrome turns a continuum of small errors into a few discrete ones, and that is why error correction is possible at all. Across the map the same tension recurs: analog simulators against digital circuits, continuous-variable light against qubits, finite gate sets against continuous rotations, and codes that digitise an oscillator.",
+    "stations": [
+      ["probability-amplitudes", "Amplitudes are continuous complex numbers; nothing in a state is discrete until it is measured."],
+      ["pauli-gates", "Any error on a qubit is a combination of the identity and the three Pauli errors, so correcting those corrects every error."],
+      ["syndrome-measurement", "Measuring the syndrome projects a small continuous error onto one of a few discrete ones, which are then corrected: the digitisation of errors (Shor 1995; Steane 1996)."],
+      ["threshold-theorem", "Digitised errors can be suppressed indefinitely below threshold, the quantum counterpart of why digital electronics beat analog."],
+      ["analog-quantum-computing", "Analog machines evolve a Hamiltonian directly, efficient but without error correction, so their errors accumulate."],
+      ["universal-gate-sets", "A finite set of gates must stand in for a continuum of unitaries."],
+      ["solovay-kitaev-theorem", "Which costs only polylogarithmic overhead."],
+      ["eastin-knill-theorem", "No code implements a continuous set of logical gates transversally, which is why digital fault tolerance needs magic states (Eastin and Knill 2009)."],
+      ["quantum-signal-processing", "Continuous functions of a matrix from discrete sequences of rotations (Low and Chuang 2017)."],
+      ["squeezed-states", "Continuous-variable light: squeezed modes carry information in the field's quadratures."],
+      ["continuous-variable-qkd", "Key distribution with coherent states and homodyne detection, compatible with telecom hardware."],
+      ["gkp-codes", "Digitising an oscillator: grid states make small shifts in position and momentum correctable (Gottesman, Kitaev and Preskill 2001)."],
+      ["bosonic-codes", "Other ways to put a qubit into an oscillator, using its many levels for redundancy."],
+      ["qudits", "Between qubits and oscillators: d-level systems carry more per carrier, at the cost of more ways to err."],
+      ["quantum-metrology", "Sensing stays analog by nature: the parameter is continuous, and precision, not correctness, is the measure."]
+    ],
+    "gaps": [
+      ["Homodyne detection", "Measuring one quadrature of a light field by interfering it with a strong reference beam, the basic measurement of continuous-variable quantum optics; no place."],
+      ["Continuous-variable quantum computing", "Computation with the quadratures of light modes in place of qubits, universal once one non-Gaussian element is added (Lloyd and Braunstein 1999); no place."]
+    ]
+  },
+  {
+    "id": "noncommutativity",
+    "name": "Noncommutativity",
+    "colour": 8,
+    "idea": "The single mathematical feature that separates quantum from classical mechanics is that the order of operations matters. From it follow uncertainty relations, the disturbance caused by measurement, contextuality and the impossibility of broadcasting. Across the map the same algebra is also a working tool: noncommuting generators produce every unitary, commuting checks make codes, and the commutators between a Hamiltonian's terms decide how hard it is to simulate.",
+    "stations": [
+      ["commutators", "The measure of noncommutativity, zero exactly when two operations can be done in either order."],
+      ["canonical-quantization", "Quantisation replaces Poisson brackets by commutators, with position and momentum failing to commute by iħ (Heisenberg 1925; Dirac 1925)."],
+      ["uncertainty-relations", "Noncommuting observables cannot both be sharp; the Robertson bound is half the size of their commutator's expectation (Robertson 1929)."],
+      ["compatible-observables", "Commuting observables share eigenbases and can be measured together."],
+      ["heisenberg-picture", "Operators evolve, and the Heisenberg equation of motion is a commutator with the Hamiltonian."],
+      ["noethers-theorem", "Conserved quantities are exactly those that commute with the Hamiltonian."],
+      ["kochenspecker-theorem", "With noncommuting observables, values cannot be assigned independently of context."],
+      ["no-broadcasting-theorem", "A set of states can be broadcast only if they commute (Barnum et al. 1996)."],
+      ["quantum-nondemolition-measurement", "Repeated measurement without backaction needs an observable that commutes with the Hamiltonian."],
+      ["fermions", "Fermion operators anticommute, which writes exclusion into the algebra."],
+      ["stabilizer-codes", "Checks must commute to be measured together, and errors are detected because they anticommute with some check."],
+      ["universal-gate-sets", "Noncommuting generators produce every unitary: the Lie algebra they generate fills the whole space (Lloyd 1995)."],
+      ["hamiltonian-simulation", "Product formulas split a Hamiltonian into terms, with an error set by the commutators between them (Childs, Su, Tran, Wiebe and Zhu 2021)."]
+    ],
+    "gaps": [
+      ["Product formulas", "Approximating evolution under a sum of terms by alternating short evolutions under each (Trotter 1959; Suzuki 1991), the simplest digital simulation method (Lloyd 1996); no place."]
+    ]
+  },
+  {
+    "id": "living-matter",
+    "name": "Quantum effects in living matter",
+    "colour": 10,
+    "idea": "Life is warm, wet and noisy, which ought to destroy quantum coherence within femtoseconds. Yet chemistry is quantum at root, tunnelling speeds up some enzyme reactions, and spin chemistry may let birds sense the Earth's magnetic field. The question is not whether biology is quantum, since all chemistry is, but where nontrivial coherence survives long enough to matter. The honest answer so far: in a few places, briefly, and with much debate; while quantum technology is already used to look inside living things.",
+    "stations": [
+      ["electronic-structure", "All of biochemistry rests on quantum electronic structure: bonds, spectra and reaction barriers."],
+      ["quantum-tunneling", "Protons and electrons tunnel in enzymes, shown by unusually large kinetic isotope effects (Klinman and Kohen 2013)."],
+      ["decoherence", "The obstacle: in warm, wet environments, superpositions of distinct molecular configurations decohere very fast."],
+      ["coherence", "Long-lived oscillations in photosynthetic complexes (Engel et al. 2007) were first read as electronic coherence; later work attributes them mostly to molecular vibrations (Duan et al. 2017)."],
+      ["dephasing", "Moderate dephasing can even help energy move through a network, environment-assisted transport (Mohseni et al. 2008; Plenio and Huelga 2008)."],
+      ["spin", "Light-made radical pairs in cryptochrome proteins carry correlated electron spins whose evolution depends on the direction of the Earth's field, a proposed compass for migrating birds (Ritz, Adem and Schulten 2000; Xu et al. 2021)."],
+      ["quantum-magnetometry", "Such a compass would be a biological magnetometer for fields of about 50 μT."],
+      ["single-photon-detectors", "The eye's rod cells respond to single photons (Baylor, Lamb and Yau 1979)."],
+      ["nuclear-magnetic-resonance", "Medicine's quantum technology: MRI images the body through its nuclear spins."],
+      ["diamond-nv-centers", "Nanodiamond sensors measure temperature and fields inside living cells (Kucsko et al. 2013)."],
+      ["quantum-mind", "The most speculative claim, that consciousness depends on quantum effects, has no experimental support."]
+    ],
+    "gaps": [
+      ["Radical pair mechanism", "Chemical reactions whose outcome depends on the spin state of a pair of radicals, and so on weak magnetic fields (Schulten, Swenberg and Weller 1978); no place."],
+      ["Photosynthetic energy transfer", "The near-lossless transfer of absorbed light energy through pigment–protein complexes to the reaction centre, and the debate over the role of coherence in it; no place."]
+    ]
+  },
+  {
+    "id": "gravity",
+    "name": "Quantum meets gravity",
+    "colour": 3,
+    "idea": "Quantum theory and general relativity have each passed every test, and they have never been tested together where both matter. Their meeting points are scattered across the map: atoms falling in superposition, clocks that tick slower a millimetre higher, black holes that radiate and seem to lose information, a vacuum energy that should curve space far more than it does, and proposals that gravity collapses wavefunctions or entangles masses. Each is a place where one theory's assumptions strain the other's.",
+    "stations": [
+      ["quantum-gravimetry", "Atoms in superposition fall in the Earth's gravity; neutrons first showed gravity shifting a quantum phase (Colella, Overhauser and Werner 1975)."],
+      ["atomic-clocks", "Optical clocks resolve the gravitational redshift across a millimetre of height within one atomic sample (Bothwell et al. 2022)."],
+      ["semiclassical-gravity", "Quantum matter with classical gravity sourced by its average energy: adequate so far, inconsistent in principle for masses in superposition."],
+      ["gravitationally-mediated-entanglement", "The proposed test of whether gravity itself can carry quantum information."],
+      ["objective-collapse", "Diósi and Penrose tie wavefunction collapse to the gravitational self-energy of a superposed mass."],
+      ["effective-field-theory", "At low energies quantum gravity already works as an effective field theory, with tiny calculable corrections to Newton's law (Donoghue 1994)."],
+      ["hawking-radiation", "Quantum fields near a horizon make black holes radiate (Hawking 1974)."],
+      ["black-hole-information-problem", "Evaporation appears to destroy information, against unitarity (Hawking 1976)."],
+      ["page-curve", "Semiclassical calculations including replica wormholes recover the Page curve, implying that information escapes (Penington 2019; Almheiri et al. 2019)."],
+      ["holographic-principle", "Black-hole entropy grows with area, suggesting that gravity's degrees of freedom live on boundaries ('t Hooft 1993; Susskind 1995)."],
+      ["ads-cft-correspondence", "A complete quantum theory of gravity in one setting, equal to a field theory without gravity."],
+      ["cosmological-constant-problem", "The vacuum's energy should gravitate, and estimates disagree wildly with observation."],
+      ["string-theory", "A candidate in which the graviton is one excitation of a string."],
+      ["loop-quantum-gravity", "A candidate that quantises geometry itself, predicting discrete spectra of area and volume (Rovelli and Smolin 1995)."]
+    ],
+    "gaps": [
+      ["Bekenstein–Hawking entropy", "A black hole's entropy is a quarter of its horizon area in Planck units (Bekenstein 1973; Hawking 1975), the clue behind holography; no place."],
+      ["Neutron interferometry", "Interferometers for single neutrons, which showed gravity and rotation shifting quantum phases (Colella, Overhauser and Werner 1975) and the sign change of a spin-½ particle under a 2π rotation (Rauch et al. 1975); no place."]
+    ]
+  },
+  {
+    "id": "why-quantum",
+    "name": "Why quantum theory?",
+    "colour": 3,
+    "idea": "Quantum theory is usually taught as postulates: complex Hilbert spaces, the Born rule, tensor products. Since 2001 a programme has derived those postulates from operational principles about what can be prepared, combined and distinguished, and a family of results shows how tightly the structure is constrained: change one feature, allow stronger correlations, real amplitudes or nonlinear dynamics, and something observable breaks. Read across the map, these results explain why the theory has the shape it does.",
+    "stations": [
+      ["state-vectors", "The postulate: states are unit vectors in a complex Hilbert space."],
+      ["probability-amplitudes", "Amplitudes must be complex: a theory with only real amplitudes predicts differently in network Bell tests and is ruled out by experiment (Renou et al. 2021; Chen et al. 2022)."],
+      ["unitary-operators", "Reversible dynamics must be unitary; reconstructions derive this from continuity of reversible transformations (Hardy 2001; Masanes and Müller 2011)."],
+      ["born-rule", "Why squared amplitudes?"],
+      ["gleasons-theorem", "One answer: every consistent probability rule on projectors is the Born rule (Gleason 1957)."],
+      ["tensor-product", "Composite systems combine by tensor products; reconstructions derive this from local tomography, global states fixed by local measurements and their correlations (Hardy 2001)."],
+      ["tsirelsons-bound", "Why correlations stop at 2√2: principles such as information causality single out the bound (Pawłowski et al. 2009)."],
+      ["no-signalling-principle", "No-signalling alone permits more than quantum theory, so it cannot be the whole reason."],
+      ["no-cloning-theorem", "No-cloning holds in every nonclassical probabilistic theory, not only quantum theory (Barnum et al. 2007)."],
+      ["contextuality", "Contextuality bounds characterise quantum correlations from another direction (Cabello, Severini and Winter 2014)."],
+      ["nonlinear-quantum-mechanics", "Nonlinear modifications break no-signalling, which keeps the theory linear."],
+      ["quantum-bayesianism", "Reconstructions in the information spirit read the theory as rules for agents' beliefs."]
+    ],
+    "gaps": [
+      ["Generalized probabilistic theories", "A framework of all theories built from preparations, transformations and measurements, in which classical and quantum theory are two points among many (Hardy 2001; Barrett 2007); no place."],
+      ["Reconstructions of quantum theory", "Derivations of quantum theory's formalism from a few operational axioms (Hardy 2001; Chiribella, D'Ariano and Perinotti 2011; Masanes and Müller 2011); no place."]
+    ]
   }
 ]
