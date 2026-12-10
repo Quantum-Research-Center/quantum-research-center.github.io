@@ -163,3 +163,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 386 places (54 described, 1 paged).
 - Problems: none. / Relocations: none.
 - Next: track T for the next threads (Fourier transform and hidden structure, monogamy, randomness and unitary designs, noise as channels, error correction as geometry); track L is due (123 papers and 13 news items unattached).
+
+## 2026-12-10 — Five more threads; track T
+- Threads added, each station a checkable line with its source: Fourier structure (17 stations, 4 fields), Monogamy of correlations (17, 5), Randomness and typicality (13, 3), Noise as channels (21, 5), Error correction as geometry (17, 2). Eight threads in all; colours 7 and 8 added to the palette (indigo, brown) so each keeps its own.
+- Confluences: 10 → 37. The Page curve now carries four threads (entanglement, monogamy, typicality, error correction as geometry), as many as Topological order: the black-hole information problem is where entanglement, its limits, randomness and coding meet. Three meet at the toric code, the Ryu–Takayanagi formula, eigenstate thermalization and the black-hole information problem. New two-way meetings include phase estimation and Hamiltonian simulation (Fourier + local Hamiltonians), GKP codes (Fourier + geometry), decoherence (monogamy + channels), the Clifford group, randomized benchmarking and classical shadows (stabilizer + typicality), the quantum PCP conjecture (local Hamiltonians + monogamy).
+- Gaps exposed (track E candidates): Hidden subgroup problem; Quantum de Finetti theorem, Firewall paradox; Unitary designs, Scrambling; Diamond norm; Holographic codes, Self-correcting quantum memory.
+- Checked by eye: all eight rivers together at the whole-map zoom, and the Error correction as geometry panel.
+- Problems: none. / Relocations: none.
+- Next: track E for the eight gaps (each then becomes a station); track L is due (123 papers and 13 news items unattached).

@@ -574,7 +574,9 @@ class PageTests(unittest.TestCase):
         self.assertEqual(drawn['on'], ids)
         self.assertEqual(drawn['boxes'], [True] * len(ids))
         self.assertIn('threads=' + ','.join(ids), drawn['hash'])
-        self.assertEqual(sorted(drawn['stations']['topological-order']), sorted(ids))  # where all three meet
+        through = lambda place: [t['id'] for t in m.threads if place in [s for s, _ in t['stations']]]
+        self.assertGreater(len(through('topological-order')), 2)
+        self.assertEqual(sorted(drawn['stations']['topological-order']), sorted(through('topological-order')))  # a confluence
         (card,) = self.browser('--hash', '#place=toric-code', '--eval', wait + '''
           const names = [...document.querySelectorAll('#qmap-card .qmap-thread-name')].map(b => b.textContent);
           [...document.querySelectorAll('#qmap-card .qmap-thread-name')].find(b => b.textContent === 'Local Hamiltonians').click();
@@ -582,7 +584,8 @@ class PageTests(unittest.TestCase):
           return {names, view: quantumMap.threadView(), selected: quantumMap.selected(), on: quantumMap.threads(), hash: location.hash,
                   title: document.getElementById('qmap-card-title').textContent,
                   heads: [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent)};''')
-        self.assertEqual(card['names'], ['Stabilizer structure', 'Local Hamiltonians'])  # the card says which threads pass
+        self.assertEqual(card['names'], [t['name'] for t in m.threads if t['id'] in through('toric-code')])  # the card says which threads pass
+        self.assertIn('Local Hamiltonians', card['names'])
         self.assertEqual([card['view'], card['selected'], card['title']], ['local-hamiltonians', None, 'Local Hamiltonians'])
         self.assertEqual(card['on'], ['local-hamiltonians'])  # opening a thread draws it
         self.assertIn('thread=local-hamiltonians', card['hash'])

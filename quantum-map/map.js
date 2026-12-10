@@ -41,7 +41,7 @@
       layer: {site: v('--blue-strong'), papers: v('--warm'), progress: v('--topic-information')},
       dark: document.documentElement.dataset.theme === 'dark', land: continents.map(c => v(c.colour)),
       family: getComputedStyle(host).fontFamily || 'system-ui, sans-serif',
-      thread: [0, 1, 2, 3, 4, 5, 6].map(i => getComputedStyle(host).getPropertyValue(`--qmap-thread-${i}`).trim() || '#888'),
+      thread: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => getComputedStyle(host).getPropertyValue(`--qmap-thread-${i}`).trim() || '#888'),
     };
     widths.clear();
     request();

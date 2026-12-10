@@ -1439,7 +1439,7 @@ def build_tiles(m, out):
 
 # Threads --------------------------------------------------------------------------------------------------------
 
-THREAD_COLOURS = 6  # --qmap-thread-1 … --qmap-thread-6 in map.css
+THREAD_COLOURS = 8  # --qmap-thread-1 … --qmap-thread-8 in map.css
 
 
 def thread_errors(m):
