@@ -180,3 +180,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 394 places (62 described, 1 paged).
 - Problems: none. / Relocations: none.
 - Next: track L is due (123 papers and 13 news items unattached); track T for further threads.
+
+## 2026-12-10 — Five more threads (13 in all); track T
+- Threads added: Geometric phase and adiabatic paths (15 stations, 4 fields), Exchange statistics (17, 4), Information is physical (15, 4), Information and disturbance (16, 5), Nonclassicality as a resource (14, 4). The palette grows to 13 colours (pink, green, slate, black, lime); each new thread's colour differs clearly from those of the threads it meets, now a rule in §A4.
+- Confluences: 38 → 62. Four threads now meet at Quantum advantage (entanglement, typicality, statistics, nonclassicality), Measurement-based computation (stabilizer, entanglement, information and disturbance, nonclassicality) and Anyons (stabilizer, error correction as geometry, geometric phase, statistics), joining Topological order and the Page curve. Three meet at topological quantum computing, the quantum Hall effect, quantum phase transitions, quantum error correction and decoherence.
+- Gaps exposed (track E candidates): Aharonov–Bohm effect, Holonomic quantum computation; Jordan–Wigner transformation; Maxwell's demon, Algorithmic cooling; Quantum Zeno effect, Quantum non-demolition measurement; Nonlocal games.
+- Checked by eye: the five rivers together in light and dark themes, and the Nonclassicality panel.
+- Problems: none. / Relocations: none.
+- Next: track E for the eight gaps; track L is due (123 papers and 13 news items unattached).

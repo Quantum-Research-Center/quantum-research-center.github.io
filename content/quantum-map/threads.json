@@ -247,5 +247,140 @@
       ["page-curve", "The island computations of 2019 (Penington; Almheiri, Engelhardt, Marolf and Maxfield): after the Page time part of the black-hole interior is encoded in the radiation, which is entanglement-wedge reconstruction applied to evaporation."]
     ],
     "gaps": []
+  },
+  {
+    "id": "geometric-phase",
+    "name": "Geometric phase and adiabatic paths",
+    "colour": 10,
+    "idea": "Carry a quantum system slowly round a loop of parameters and it comes back with a phase that depends only on the loop's geometry, not on how long the trip took. That one structure, curvature on a space of Hamiltonians, organises adiabatic computing and its dependence on the gap, the quantised Hall conductance, the classification of topological insulators, the braiding of anyons, and molecular spectra near conical intersections. How fast the path can be followed is set by the gap and by quantum speed limits.",
+    "stations": [
+      ["adiabatic-theorem", "A slowly changed Hamiltonian keeps a gapped eigenstate in its instantaneous eigenstate, and the time needed grows as the minimum gap shrinks (Born and Fock 1928; Kato 1950)."],
+      ["berry-phase", "Round a closed loop the state gains a phase equal to the flux of Berry curvature through the loop, whatever the speed (Berry 1984; Simon 1983 identified it as a holonomy)."],
+      ["bloch-sphere", "For a spin-½ that follows a magnetic field round a loop, the geometric phase is half the solid angle the loop encloses on the Bloch sphere."],
+      ["spectral-gap", "Degeneracies, where the gap closes, act as sources of Berry curvature, and the gap along a path is what lets a state follow it."],
+      ["quantum-speed-limits", "The Mandelstam–Tamm and Margolus–Levitin bounds limit how fast a state can move; along a path, its length in state space sets the minimum time (Anandan and Aharonov 1990)."],
+      ["adiabatic-quantum-computing", "Computation as a slow path from an easy ground state to one that encodes the answer; the running time is set by the minimum gap, and the model is polynomially equivalent to circuits (Farhi et al. 2000; Aharonov et al. 2007)."],
+      ["quantum-approximate-optimization-algorithm", "An adiabatic path cut into p alternating layers with variational angles; as p grows it can reproduce the adiabatic path (Farhi, Goldstone and Gutmann 2014)."],
+      ["quantum-phase-transitions", "At a critical point the gap closes, so no adiabatic path joins two phases; the ground-state fidelity and quantum geometric tensor detect the transition (Zanardi and Paunković 2006)."],
+      ["band-theory", "Crystal momentum makes the Brillouin zone a closed parameter space; the Berry phase across it, the Zak phase, gives a crystal's polarisation (Zak 1989; King-Smith and Vanderbilt 1993)."],
+      ["quantum-hall-effect", "The Hall conductance is e²/h times the Chern number, the Berry curvature integrated over the Brillouin zone, which is why it is quantised (Thouless, Kohmoto, Nightingale and den Nijs 1982)."],
+      ["topological-insulators", "Time-reversal-symmetric band insulators carry a Z₂ invariant built from Berry phases, fixed while the gap stays open (Kane and Mele 2005; Fu and Kane 2006)."],
+      ["bornoppenheimer-approximation", "Electrons follow slow nuclei adiabatically; round a conical intersection the electronic state changes sign, a Berry phase that shifts molecular spectra (Longuet-Higgins 1958; Mead and Truhlar 1979)."],
+      ["optical-interferometry", "Geometric phases were first seen in optics: Pancharatnam's phase for cycles of polarisation (1956) and the rotation of polarisation in a coiled fibre (Tomita and Chiao 1986)."],
+      ["anyons", "Exchanging two anyons is an adiabatic loop in their positions; the phase or matrix it produces is a holonomy fixed by topology."],
+      ["topological-quantum-computing", "Gates are the non-abelian holonomies of braiding, insensitive to the details of the path (Kitaev 2003)."]
+    ],
+    "gaps": [
+      ["Aharonov–Bohm effect", "The first geometric phase: a charge circling a flux it never touches gains a phase (Aharonov and Bohm 1959). No place yet."],
+      ["Holonomic quantum computation", "Gates built from non-abelian Berry phases of degenerate subspaces (Zanardi and Rasetti 1999), robust to timing errors; no place yet."]
+    ]
+  },
+  {
+    "id": "statistics",
+    "name": "Exchange statistics",
+    "colour": 11,
+    "idea": "Whether swapping two identical particles leaves their state alone, flips its sign or does something else is a single rule with consequences across the map. It builds the periodic table and the stability of matter; it makes condensates, lasers and superconductors possible; it makes photons bunch; it makes free fermions easy to simulate and free bosons hard to sample; and in two dimensions it allows anyons, whose braids are fault-tolerant gates.",
+    "stations": [
+      ["identical-particles", "Identical particles carry no labels, so a swap can change the state only by a phase; in three dimensions two swaps are the identity, which leaves +1 (bosons) or −1 (fermions)."],
+      ["spin", "The spin–statistics theorem: in relativistic quantum field theory, integer-spin particles are bosons and half-integer-spin particles are fermions (Pauli 1940)."],
+      ["bosons", "Symmetric states: any number of bosons can share one mode."],
+      ["fermions", "Antisymmetric states: a Slater determinant vanishes when two orbitals coincide."],
+      ["pauli-exclusion-principle", "No two fermions share a state; with the uncertainty principle this gives the periodic table and the stability of bulk matter (Dyson and Lenard 1967; Lieb and Thirring 1975)."],
+      ["second-quantization", "Commutation relations for bosons and anticommutation relations for fermions are written into the creation and annihilation operators, so statistics is built into the formalism."],
+      ["boseeinstein-condensation", "Below a critical temperature bosons pile into the lowest mode (Bose 1924; Einstein 1925; first seen in dilute atomic gases in 1995)."],
+      ["fermi-gases", "Exclusion fills states up to the Fermi energy, so a cold Fermi gas exerts degeneracy pressure, the pressure that holds up white dwarfs and neutron stars."],
+      ["cooper-pairs", "Two electrons bound by a weak attraction form a pair that behaves like a boson, so a system of fermions can condense (Cooper 1956)."],
+      ["hartreefock-method", "Treats the many-electron state as one Slater determinant; antisymmetry alone produces the exchange energy."],
+      ["hongoumandel-effect", "Two identical photons meeting at a balanced beam splitter always leave together: the amplitudes for both-transmitted and both-reflected cancel (Hong, Ou and Mandel 1987)."],
+      ["quantum-advantage", "Boson sampling: the output probabilities of photons in a linear interferometer are permanents, believed hard to sample classically (Aaronson and Arkhipov 2011)."],
+      ["classical-simulation", "Free fermions are the opposite case: their amplitudes are determinants, computable in polynomial time, so matchgate circuits are classically simulable (Valiant 2002; Terhal and DiVincenzo 2002)."],
+      ["anyons", "In two dimensions a double exchange is a loop that cannot be shrunk, so exchange can give any phase or even a matrix (Leinaas and Myrheim 1977; Wilczek 1982)."],
+      ["quantum-hall-effect", "Quasiparticles of the 1/3 fractional quantum Hall state carry charge e/3 and an exchange phase of 2π/3, seen by interferometry (Nakamura et al. 2020)."],
+      ["majorana-zero-modes", "Each mode is half a fermion; exchanging them acts on the shared fermion parity as a non-abelian braid (Ivanov 2001)."],
+      ["topological-quantum-computing", "Gates as braids of non-abelian anyons; braiding Fibonacci anyons alone is universal (Freedman, Larsen and Wang 2002)."]
+    ],
+    "gaps": [
+      ["Jordan–Wigner transformation", "The map between qubits and fermions behind free-fermion solvability and the simulation of chemistry on qubits has no place."]
+    ]
+  },
+  {
+    "id": "information-physical",
+    "name": "Information is physical",
+    "colour": 13,
+    "idea": "Erasing a bit costs at least kT ln 2 of heat, and the entropy of information theory is the entropy of thermodynamics. Read across the map, this ties the second law to measurement and feedback, cooling to error correction (both pump entropy out), extractable work to correlations, coherence and entanglement, and the information a region of space can hold to the area of a black hole's horizon.",
+    "stations": [
+      ["landauer-principle", "Erasing a bit dissipates at least kT ln 2 of heat (Landauer 1961), confirmed with a colloidal particle in a double well (Bérut et al. 2012)."],
+      ["reversible-computation", "Any computation can be done reversibly, so erasure is its only unavoidable cost (Bennett 1973); quantum circuits are reversible by necessity."],
+      ["von-neumann-entropy", "For thermal states it is the thermodynamic entropy, and it is what erasure must pay for."],
+      ["thermal-states", "The Gibbs state is completely passive: no cyclic process draws work from any number of copies of it (Pusz and Woronowicz 1978)."],
+      ["feedback-control", "Measurement and feedback make a Maxwell demon; the second law survives once the demon's memory is erased (Bennett 1982), and its quantum form bounds feedback work by the information gained (Sagawa and Ueda 2008)."],
+      ["fluctuation-theorems", "Jarzynski's equality ties work fluctuations to free energy (Jarzynski 1997); with measurement and feedback it gains a term for the information gained (Sagawa and Ueda 2010)."],
+      ["conditional-quantum-entropy", "Erasing a system entangled with your memory can yield work: the cost is the conditional entropy, negative for entangled states (del Rio, Åberg, Renner, Dahlsten and Vedral 2011)."],
+      ["quantum-thermodynamic-resources", "Under thermal operations free energy is the resource, and single-shot work costs are set by min- and max-relative entropies rather than by averages (Horodecki and Oppenheim 2013)."],
+      ["coherence-as-a-resource", "Coherence between energy levels is a thermodynamic resource beyond free energy: thermal operations cannot create it (Lostaglio, Jennings and Rudolph 2015)."],
+      ["quantum-heat-engines", "A three-level maser is a heat engine bounded by the Carnot efficiency (Scovil and Schulz-DuBois 1959)."],
+      ["quantum-batteries", "Entangling operations charge many cells together faster, an advantage in power rather than in stored energy (Binder et al. 2015; Campaioli et al. 2017)."],
+      ["laser-cooling", "Spontaneously emitted photons carry entropy away, so light can cool atoms to microkelvin temperatures."],
+      ["sideband-cooling", "Each cycle removes one quantum of motion, cooling an ion to its motional ground state; the entropy leaves in scattered photons (Diedrich et al. 1989)."],
+      ["quantum-error-correction", "Error correction is refrigeration: syndrome measurement moves entropy from the data into ancillas, which must then be reset at a Landauer cost."],
+      ["holographic-principle", "A black hole's entropy is a quarter of its horizon area in Planck units (Bekenstein 1973; Hawking 1975); taken as a bound on the information any region can hold, it is the starting point of holography ('t Hooft 1993; Susskind 1995)."]
+    ],
+    "gaps": [
+      ["Maxwell's demon", "The thought experiment the whole thread resolves has no place of its own."],
+      ["Algorithmic cooling", "Cooling qubits by moving entropy between them and to a bath with computation, for state preparation and error correction (Boykin, Mor, Roychowdhury, Vatan and Vrijen 2002); no place yet."]
+    ]
+  },
+  {
+    "id": "information-disturbance",
+    "name": "Information and disturbance",
+    "colour": 12,
+    "idea": "Learning about a quantum system disturbs it, in a trade-off that can be quantified. That trade-off is the security of key distribution, the standard quantum limit of sensors, the mechanism of decoherence and the reason error correction measures only syndromes. Turned around, measurement becomes a resource that drives computation, stabilises states by feedback and steers open systems.",
+    "stations": [
+      ["measurement-backaction", "Measuring an observable randomises what does not commute with it; the disturbance is the price of the information."],
+      ["uncertainty-relations", "Error–disturbance relations make the trade-off precise, and Heisenberg's original form fails as stated (Ozawa 2003; Branciard 2013)."],
+      ["quantum-instruments", "Instruments record what a measurement does to the state as well as its statistics, so information and disturbance are written down together (Davies and Lewis 1970)."],
+      ["quantum-state-discrimination", "Non-orthogonal states cannot be told apart perfectly; the Helstrom bound gives the least error (Helstrom 1976)."],
+      ["no-cloning-theorem", "A copy could be measured while the original stayed untouched; no-cloning is the trade-off in its sharpest form."],
+      ["bb84-protocol", "An eavesdropper measuring in the wrong basis disturbs the states and shows up as errors, so disturbance bounds what she can know (Bennett and Brassard 1984)."],
+      ["weak-measurement", "Couple weakly and each outcome tells little and disturbs little; averages over many give weak values (Aharonov, Albert and Vaidman 1988)."],
+      ["quantum-trajectories", "A continuously monitored system follows a random path; averaged over outcomes it obeys the Lindblad equation (Dalibard, Castin and Mølmer 1992; Carmichael 1993)."],
+      ["decoherence", "The environment measures the system: decoherence is the disturbance of a measurement nobody reads."],
+      ["standard-quantum-limit", "Measuring position continuously kicks momentum, so imprecision and back-action noise trade off and fix a best sensitivity (Braginsky 1968; Caves 1981)."],
+      ["squeezed-states", "Squeezing moves noise into the quadrature that is not measured, beating the standard quantum limit; gravitational-wave detectors use it (Caves 1981; Tse et al. 2019)."],
+      ["quantum-state-tomography", "A single copy reveals little, so reconstructing a d-dimensional state needs a number of copies growing as d² (O'Donnell and Wright 2016; Haah et al. 2017)."],
+      ["syndrome-measurement", "Measures only parities that carry no information about the encoded state, so the code learns the error without disturbing the data."],
+      ["measurement-based-computation", "Measurements alone drive the computation; their random outcomes are absorbed by adapting later measurement bases (Raussendorf and Briegel 2001)."],
+      ["dynamic-circuits", "Mid-circuit measurement and feed-forward let a circuit act on what it learns, for instance to teleport gates or prepare long-range entangled states in constant depth."],
+      ["feedback-control", "Measurement plus feedback stabilises quantum states, such as photon-number states in a cavity (Sayrin et al. 2011)."]
+    ],
+    "gaps": [
+      ["Quantum Zeno effect", "Frequent measurement freezes evolution (Misra and Sudarshan 1977), the disturbance used as a tool; no place yet."],
+      ["Quantum non-demolition measurement", "Measuring an observable that the evolution conserves, so repeated readings agree; the basis of qubit readout and photon counting without absorption. No place yet."]
+    ]
+  },
+  {
+    "id": "nonclassicality",
+    "name": "Nonclassicality as a resource",
+    "colour": 9,
+    "idea": "Bell nonlocality, contextuality and negative quasi-probabilities are three proofs that quantum statistics cannot come from hidden classical values. Read across the map they are one resource: the ingredient that lifts measurement-based and magic-state computing beyond classical simulation, certifies randomness and keys without trusting the devices, and separates shallow quantum circuits from shallow classical ones.",
+    "stations": [
+      ["epr-paradox", "Einstein, Podolsky and Rosen argued from perfect correlations that quantum mechanics is incomplete (1935); Bell turned the question into a test."],
+      ["bell-inequalities", "No local hidden-variable model reproduces quantum correlations between distant labs (Bell 1964), confirmed without loopholes in 2015 (Hensen et al.; Giustina et al.; Shalm et al.)."],
+      ["kochenspecker-theorem", "No assignment of definite values to all observables respects their functional relations, already in dimension three (Kochen and Specker 1967)."],
+      ["contextuality", "The general statement: an outcome cannot be fixed independently of which compatible measurements accompany it; Bell nonlocality is the case where the contexts are in distant labs."],
+      ["bohmian-mechanics", "Hidden variables remain possible if they are nonlocal and contextual, and Bohmian mechanics is both, as the theorems require."],
+      ["no-signalling-principle", "Quantum nonlocality is strong but limited: correlations beyond Tsirelson's bound, such as the PR box, would not signal yet are not quantum (Popescu and Rohrlich 1994)."],
+      ["wigner-negativity", "For qudits of odd dimension, Wigner negativity and contextuality with respect to stabilizer measurements are the same thing (Howard, Wallman, Veitch and Emerson 2014)."],
+      ["magic-states", "Contextuality supplies the magic: magic states that make stabilizer computation universal must be contextual (Howard, Wallman, Veitch and Emerson 2014)."],
+      ["measurement-based-computation", "A measurement-based computation that reliably evaluates a non-linear Boolean function must be contextual (Raussendorf 2013)."],
+      ["quantum-advantage", "Shallow quantum circuits solve a problem that constant-depth classical circuits cannot, and the proof is a nonlocality argument (Bravyi, Gosset and König 2018)."],
+      ["quantum-communication-complexity", "In pseudo-telepathy games, players sharing entanglement win with certainty without communicating, where classical players must sometimes lose (Brassard, Broadbent and Tapp 2005)."],
+      ["device-independent-certification", "Bell violations certify the states and measurements inside untrusted devices up to local changes of basis: self-testing (Mayers and Yao 2004)."],
+      ["device-independent-qkd", "A Bell violation is the only thing the key's security relies on (Acín et al. 2007)."],
+      ["quantum-randomness", "Nonlocal correlations are unpredictable by necessity, so a Bell violation certifies and expands randomness (Colbeck 2006; Pironio et al. 2010)."]
+    ],
+    "gaps": [
+      ["Nonlocal games", "Games such as CHSH and the magic square turn nonlocality into tasks, and their study led to MIP* = RE (Ji, Natarajan, Vidick, Wright and Yuen 2020); no place yet."]
+    ]
   }
 ]
