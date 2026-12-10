@@ -188,3 +188,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the five rivers together in light and dark themes, and the Nonclassicality panel.
 - Problems: none. / Relocations: none.
 - Next: track E for the eight gaps; track L is due (123 papers and 13 news items unattached).
+
+## 2026-12-10 — The latest threads' gaps (8 topics); tracks E and T
+- Added the eight concepts the last five threads exposed, all `described` with summaries and sources: Aharonov–Bohm effect (Dynamics), Holonomic quantum computation (Computational models), Jordan–Wigner transformation (Many-body physics), Maxwell's demon and Algorithmic cooling (Quantum thermodynamics), Quantum Zeno effect and Quantum non-demolition measurement (Measurement), Nonlocal games (Quantum complexity theory).
+- Roads: each new topic has prerequisites; no existing place needed a new one. `report` found no implied prerequisites.
+- Threads: every gap became a station; all thirteen threads are now without gaps.
+- Checked by eye: the Jordan–Wigner transformation and Nonlocal games cards.
+- Report after: 402 places (70 described, 1 paged).
+- Problems: none. / Relocations: none.
+- Next: track L is due (123 papers and 13 news items unattached; `suggest-links` has 151 title matches to review).

@@ -1253,5 +1253,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "holonomic-quantum-computation",
+    "name": "Holonomic quantum computation",
+    "aliases": ["Geometric quantum computation"],
+    "kind": "topic",
+    "parent": "computational-models",
+    "minzoom": 4,
+    "pos": [50932, 25082],
+    "summary": "Quantum computation in which gates are holonomies: the unitary transformations a degenerate subspace undergoes when the Hamiltonian is carried round a loop of parameters. The result depends only on the loop's geometry, so the gates are insensitive to some errors in timing and speed. Non-adiabatic versions shorten the gates so that decoherence does less harm.",
+    "prereqs": ["berry-phase", "universal-gate-sets"],
+    "related": ["topological-quantum-computing", "adiabatic-quantum-computing"],
+    "sources": ["P. Zanardi and M. Rasetti, Holonomic quantum computation, Phys. Lett. A 264, 94 (1999)", "E. Sjöqvist, D. M. Tong, L. M. Andersson, B. Hessmo, M. Johansson and K. Singh, Non-adiabatic holonomic quantum computation, New J. Phys. 14, 103035 (2012)", "A. A. Abdumalikov Jr. et al., Experimental realization of non-Abelian non-adiabatic geometric gates, Nature 496, 482 (2013)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "nonlocal-games",
+    "name": "Nonlocal games",
+    "aliases": ["CHSH game", "MIP* = RE"],
+    "kind": "topic",
+    "parent": "quantum-complexity-theory",
+    "minzoom": 4,
+    "pos": [37942, 20350],
+    "summary": "Cooperative games in which a referee questions players who cannot communicate, and they win if their answers satisfy a rule. The CHSH game is Bell's inequality recast: classical players win at most 75 % of the time, players sharing entanglement about 85 %, and in the magic-square game entangled players always win. With entangled provers, interactive proofs can verify answers to the halting problem, MIP* = RE (Ji, Natarajan, Vidick, Wright and Yuen 2020), a result that also settled Tsirelson's problem and Connes' embedding problem in the negative.",
+    "prereqs": ["bell-inequalities"],
+    "related": ["quantum-communication-complexity", "device-independent-certification"],
+    "sources": ["R. Cleve, P. Høyer, B. Toner and J. Watrous, Consequences and limits of nonlocal strategies, Proc. 19th IEEE CCC, 236 (2004)", "G. Brassard, A. Broadbent and A. Tapp, Quantum pseudo-telepathy, Found. Phys. 35, 1877 (2005)", "Z. Ji, A. Natarajan, T. Vidick, J. Wright and H. Yuen, MIP* = RE, arXiv:2001.04383 (2020)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

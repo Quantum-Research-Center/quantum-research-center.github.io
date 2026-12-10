@@ -875,5 +875,22 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "jordan-wigner-transformation",
+    "name": "Jordan–Wigner transformation",
+    "aliases": ["Jordan-Wigner transformation", "Fermion-to-qubit mapping"],
+    "kind": "topic",
+    "parent": "many-body-physics",
+    "minzoom": 4,
+    "pos": [34932, 49747],
+    "summary": "A map between spin-½ systems, or qubits, and fermions: each fermionic mode becomes a qubit, and a string of Pauli \\(Z\\) operators supplies the signs that make fermion operators anticommute. It solves the one-dimensional transverse-field Ising and XY models as free fermions, and it is the standard way to write molecular Hamiltonians on qubits, at the cost of operators that act on many qubits; the Bravyi–Kitaev encoding shortens them to logarithmic length.",
+    "prereqs": ["creation-and-annihilation-operators", "pauli-gates"],
+    "related": ["electronic-structure", "ising-model", "hamiltonian-simulation"],
+    "sources": ["P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot, Z. Phys. 47, 631 (1928)", "E. Lieb, T. Schultz and D. Mattis, Two soluble models of an antiferromagnetic chain, Ann. Phys. 16, 407 (1961)", "S. B. Bravyi and A. Yu. Kitaev, Fermionic quantum computation, Ann. Phys. 298, 210 (2002)", "J. T. Seeley, M. J. Richard and P. J. Love, The Bravyi–Kitaev transformation for quantum computation of electronic structure, J. Chem. Phys. 137, 224109 (2012)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

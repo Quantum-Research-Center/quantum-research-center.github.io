@@ -256,6 +256,7 @@
     "stations": [
       ["adiabatic-theorem", "A slowly changed Hamiltonian keeps a gapped eigenstate in its instantaneous eigenstate, and the time needed grows as the minimum gap shrinks (Born and Fock 1928; Kato 1950)."],
       ["berry-phase", "Round a closed loop the state gains a phase equal to the flux of Berry curvature through the loop, whatever the speed (Berry 1984; Simon 1983 identified it as a holonomy)."],
+      ["aharonov-bohm-effect", "The first geometric phase: a charge circling a flux it never touches gains a phase set by the enclosed flux (Aharonov and Bohm 1959); Berry's phase generalises it."],
       ["bloch-sphere", "For a spin-½ that follows a magnetic field round a loop, the geometric phase is half the solid angle the loop encloses on the Bloch sphere."],
       ["spectral-gap", "Degeneracies, where the gap closes, act as sources of Berry curvature, and the gap along a path is what lets a state follow it."],
       ["quantum-speed-limits", "The Mandelstam–Tamm and Margolus–Levitin bounds limit how fast a state can move; along a path, its length in state space sets the minimum time (Anandan and Aharonov 1990)."],
@@ -268,12 +269,10 @@
       ["bornoppenheimer-approximation", "Electrons follow slow nuclei adiabatically; round a conical intersection the electronic state changes sign, a Berry phase that shifts molecular spectra (Longuet-Higgins 1958; Mead and Truhlar 1979)."],
       ["optical-interferometry", "Geometric phases were first seen in optics: Pancharatnam's phase for cycles of polarisation (1956) and the rotation of polarisation in a coiled fibre (Tomita and Chiao 1986)."],
       ["anyons", "Exchanging two anyons is an adiabatic loop in their positions; the phase or matrix it produces is a holonomy fixed by topology."],
-      ["topological-quantum-computing", "Gates are the non-abelian holonomies of braiding, insensitive to the details of the path (Kitaev 2003)."]
+      ["topological-quantum-computing", "Gates are the non-abelian holonomies of braiding, insensitive to the details of the path (Kitaev 2003)."],
+      ["holonomic-quantum-computation", "Gates as non-abelian Berry phases of a degenerate subspace (Zanardi and Rasetti 1999), robust to timing errors; non-adiabatic versions have run on superconducting qubits (Abdumalikov et al. 2013)."]
     ],
-    "gaps": [
-      ["Aharonov–Bohm effect", "The first geometric phase: a charge circling a flux it never touches gains a phase (Aharonov and Bohm 1959). No place yet."],
-      ["Holonomic quantum computation", "Gates built from non-abelian Berry phases of degenerate subspaces (Zanardi and Rasetti 1999), robust to timing errors; no place yet."]
-    ]
+    "gaps": []
   },
   {
     "id": "statistics",
@@ -294,14 +293,13 @@
       ["hongoumandel-effect", "Two identical photons meeting at a balanced beam splitter always leave together: the amplitudes for both-transmitted and both-reflected cancel (Hong, Ou and Mandel 1987)."],
       ["quantum-advantage", "Boson sampling: the output probabilities of photons in a linear interferometer are permanents, believed hard to sample classically (Aaronson and Arkhipov 2011)."],
       ["classical-simulation", "Free fermions are the opposite case: their amplitudes are determinants, computable in polynomial time, so matchgate circuits are classically simulable (Valiant 2002; Terhal and DiVincenzo 2002)."],
+      ["jordan-wigner-transformation", "Strings of Z operators turn qubits into fermions, which is how one-dimensional spin chains are solved as free fermions and how molecules are written on qubits (Jordan and Wigner 1928; Lieb, Schultz and Mattis 1961)."],
       ["anyons", "In two dimensions a double exchange is a loop that cannot be shrunk, so exchange can give any phase or even a matrix (Leinaas and Myrheim 1977; Wilczek 1982)."],
       ["quantum-hall-effect", "Quasiparticles of the 1/3 fractional quantum Hall state carry charge e/3 and an exchange phase of 2π/3, seen by interferometry (Nakamura et al. 2020)."],
       ["majorana-zero-modes", "Each mode is half a fermion; exchanging them acts on the shared fermion parity as a non-abelian braid (Ivanov 2001)."],
       ["topological-quantum-computing", "Gates as braids of non-abelian anyons; braiding Fibonacci anyons alone is universal (Freedman, Larsen and Wang 2002)."]
     ],
-    "gaps": [
-      ["Jordan–Wigner transformation", "The map between qubits and fermions behind free-fermion solvability and the simulation of chemistry on qubits has no place."]
-    ]
+    "gaps": []
   },
   {
     "id": "information-physical",
@@ -310,6 +308,7 @@
     "idea": "Erasing a bit costs at least kT ln 2 of heat, and the entropy of information theory is the entropy of thermodynamics. Read across the map, this ties the second law to measurement and feedback, cooling to error correction (both pump entropy out), extractable work to correlations, coherence and entanglement, and the information a region of space can hold to the area of a black hole's horizon.",
     "stations": [
       ["landauer-principle", "Erasing a bit dissipates at least kT ln 2 of heat (Landauer 1961), confirmed with a colloidal particle in a double well (Bérut et al. 2012)."],
+      ["maxwells-demon", "The puzzle the thread resolves: a demon that sorts molecules would beat the second law, until the cost of erasing its memory is counted (Bennett 1982)."],
       ["reversible-computation", "Any computation can be done reversibly, so erasure is its only unavoidable cost (Bennett 1973); quantum circuits are reversible by necessity."],
       ["von-neumann-entropy", "For thermal states it is the thermodynamic entropy, and it is what erasure must pay for."],
       ["thermal-states", "The Gibbs state is completely passive: no cyclic process draws work from any number of copies of it (Pusz and Woronowicz 1978)."],
@@ -322,13 +321,11 @@
       ["quantum-batteries", "Entangling operations charge many cells together faster, an advantage in power rather than in stored energy (Binder et al. 2015; Campaioli et al. 2017)."],
       ["laser-cooling", "Spontaneously emitted photons carry entropy away, so light can cool atoms to microkelvin temperatures."],
       ["sideband-cooling", "Each cycle removes one quantum of motion, cooling an ion to its motional ground state; the entropy leaves in scattered photons (Diedrich et al. 1989)."],
+      ["algorithmic-cooling", "Computation as refrigeration: reversible gates compress entropy into a few qubits and a bath removes it, purifying them beyond the bath's own polarisation (Boykin et al. 2002)."],
       ["quantum-error-correction", "Error correction is refrigeration: syndrome measurement moves entropy from the data into ancillas, which must then be reset at a Landauer cost."],
       ["holographic-principle", "A black hole's entropy is a quarter of its horizon area in Planck units (Bekenstein 1973; Hawking 1975); taken as a bound on the information any region can hold, it is the starting point of holography ('t Hooft 1993; Susskind 1995)."]
     ],
-    "gaps": [
-      ["Maxwell's demon", "The thought experiment the whole thread resolves has no place of its own."],
-      ["Algorithmic cooling", "Cooling qubits by moving entropy between them and to a bath with computation, for state preparation and error correction (Boykin, Mor, Roychowdhury, Vatan and Vrijen 2002); no place yet."]
-    ]
+    "gaps": []
   },
   {
     "id": "information-disturbance",
@@ -344,8 +341,10 @@
       ["bb84-protocol", "An eavesdropper measuring in the wrong basis disturbs the states and shows up as errors, so disturbance bounds what she can know (Bennett and Brassard 1984)."],
       ["weak-measurement", "Couple weakly and each outcome tells little and disturbs little; averages over many give weak values (Aharonov, Albert and Vaidman 1988)."],
       ["quantum-trajectories", "A continuously monitored system follows a random path; averaged over outcomes it obeys the Lindblad equation (Dalibard, Castin and Mølmer 1992; Carmichael 1993)."],
+      ["quantum-zeno-effect", "Frequent measurement freezes evolution: the disturbance used as a tool (Misra and Sudarshan 1977; Itano et al. 1990)."],
       ["decoherence", "The environment measures the system: decoherence is the disturbance of a measurement nobody reads."],
       ["standard-quantum-limit", "Measuring position continuously kicks momentum, so imprecision and back-action noise trade off and fix a best sensitivity (Braginsky 1968; Caves 1981)."],
+      ["quantum-nondemolition-measurement", "Measure an observable the dynamics conserves and the back-action falls entirely on what is not measured, so repeated readings agree (Braginsky, Vorontsov and Thorne 1980)."],
       ["squeezed-states", "Squeezing moves noise into the quadrature that is not measured, beating the standard quantum limit; gravitational-wave detectors use it (Caves 1981; Tse et al. 2019)."],
       ["quantum-state-tomography", "A single copy reveals little, so reconstructing a d-dimensional state needs a number of copies growing as d² (O'Donnell and Wright 2016; Haah et al. 2017)."],
       ["syndrome-measurement", "Measures only parities that carry no information about the encoded state, so the code learns the error without disturbing the data."],
@@ -353,10 +352,7 @@
       ["dynamic-circuits", "Mid-circuit measurement and feed-forward let a circuit act on what it learns, for instance to teleport gates or prepare long-range entangled states in constant depth."],
       ["feedback-control", "Measurement plus feedback stabilises quantum states, such as photon-number states in a cavity (Sayrin et al. 2011)."]
     ],
-    "gaps": [
-      ["Quantum Zeno effect", "Frequent measurement freezes evolution (Misra and Sudarshan 1977), the disturbance used as a tool; no place yet."],
-      ["Quantum non-demolition measurement", "Measuring an observable that the evolution conserves, so repeated readings agree; the basis of qubit readout and photon counting without absorption. No place yet."]
-    ]
+    "gaps": []
   },
   {
     "id": "nonclassicality",
@@ -375,12 +371,11 @@
       ["measurement-based-computation", "A measurement-based computation that reliably evaluates a non-linear Boolean function must be contextual (Raussendorf 2013)."],
       ["quantum-advantage", "Shallow quantum circuits solve a problem that constant-depth classical circuits cannot, and the proof is a nonlocality argument (Bravyi, Gosset and König 2018)."],
       ["quantum-communication-complexity", "In pseudo-telepathy games, players sharing entanglement win with certainty without communicating, where classical players must sometimes lose (Brassard, Broadbent and Tapp 2005)."],
+      ["nonlocal-games", "Nonlocality as a task: CHSH players win at most 75 % classically and about 85 % with entanglement; with entangled provers, interactive proofs reach MIP* = RE (Ji et al. 2020)."],
       ["device-independent-certification", "Bell violations certify the states and measurements inside untrusted devices up to local changes of basis: self-testing (Mayers and Yao 2004)."],
       ["device-independent-qkd", "A Bell violation is the only thing the key's security relies on (Acín et al. 2007)."],
       ["quantum-randomness", "Nonlocal correlations are unpredictable by necessity, so a Bell violation certifies and expands randomness (Colbeck 2006; Pironio et al. 2010)."]
     ],
-    "gaps": [
-      ["Nonlocal games", "Games such as CHSH and the magic square turn nonlocality into tasks, and their study led to MIP* = RE (Ji, Natarajan, Vidick, Wright and Yuen 2020); no place yet."]
-    ]
+    "gaps": []
   }
 ]

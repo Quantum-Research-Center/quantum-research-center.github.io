@@ -1005,5 +1005,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "maxwells-demon",
+    "name": "Maxwell's demon",
+    "aliases": ["Szilard engine"],
+    "kind": "topic",
+    "parent": "quantum-thermodynamics",
+    "minzoom": 4,
+    "pos": [16539, 29061],
+    "summary": "Maxwell's 1867 thought experiment: a being that lets only fast molecules through a door one way and slow ones the other would make heat flow from cold to hot without work, against the second law. Szilard reduced it to an engine run on one bit of information (1929). The resolution is that the demon's memory fills up, and erasing it costs at least the Landauer heat, which pays for the entropy the demon removed (Bennett 1982). Demons have since been built from single electrons and superconducting circuits.",
+    "prereqs": ["landauer-principle"],
+    "related": ["feedback-control"],
+    "sources": ["C. H. Bennett, The thermodynamics of computation — a review, Int. J. Theor. Phys. 21, 905 (1982)", "K. Maruyama, F. Nori and V. Vedral, Colloquium: The physics of Maxwell's demon and information, Rev. Mod. Phys. 81, 1 (2009)", "J. V. Koski, V. F. Maisi, J. P. Pekola and D. V. Averin, Experimental realization of a Szilard engine with a single electron, PNAS 111, 13786 (2014)", "N. Cottet et al., Observing a quantum Maxwell demon at work, PNAS 114, 7561 (2017)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "algorithmic-cooling",
+    "name": "Algorithmic cooling",
+    "aliases": ["Heat-bath algorithmic cooling"],
+    "kind": "topic",
+    "parent": "quantum-thermodynamics",
+    "minzoom": 4,
+    "pos": [16612, 27397],
+    "summary": "Cooling some qubits below the temperature of their surroundings by computation: reversible operations compress entropy into a few qubits, which are then reset by contact with a heat bath, and the cycle repeats. It was proposed to purify the weakly polarised spins of NMR quantum computers, and its analysis gives a limit on how pure a qubit can be made with a given bath and number of qubits.",
+    "prereqs": ["landauer-principle", "quantum-circuits"],
+    "related": ["state-preparation", "sideband-cooling"],
+    "sources": ["L. J. Schulman and U. V. Vazirani, Molecular scale heat engines and scalable quantum computation, Proc. 31st ACM STOC, 322 (1999)", "P. O. Boykin, T. Mor, V. Roychowdhury, F. Vatan and R. Vrijen, Algorithmic cooling and scalable NMR quantum computers, PNAS 99, 3388 (2002)", "S. Raeisi and M. Mosca, Asymptotic bound for heat-bath algorithmic cooling, Phys. Rev. Lett. 114, 100404 (2015)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]
