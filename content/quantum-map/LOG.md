@@ -126,3 +126,13 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 374 places (42 described, 1 paged); 56 topics without roads, all in Quantum technology and Quantum communication.
 - Problems: none. / Relocations: none.
 - Next: track R on Quantum technology (Coherent states is on the cat-code route and still has no prerequisites), then Quantum communication; the road-fading track F change remains open; track L is due (123 papers and 13 news items unattached).
+
+## 2026-12-10 — Quantum technology and Quantum communication (whole continents); track R
+- Roads: +100 prerequisites across Quantum technology (36 topics) and Quantum communication (22 topics; QKD, BB84 and E91 already had roads), +12 related, −1 related. Every topic on the map except Hilbert space now has prerequisites.
+- Links inward: photons need the Quantum harmonic oscillator; superconducting qubits the Josephson effect; quantum dots Band theory; topological qubits Majorana zero modes (so their related road was removed); the Heisenberg limit GHZ states; device-independent QKD Device-independent certification; quantum repeaters Entanglement swapping and Entanglement distillation; blind quantum computing Measurement-based computation.
+- `report` caught four implied prerequisites (distributed quantum computing → quantum circuits, quantum internet → quantum teleportation, semiconductor spin qubits → spin, sideband cooling → quantum harmonic oscillator), removed.
+- Routes from scratch: coherent states 19 steps (cat codes 31), superconducting qubits 34, circuit QED 44, atomic clocks 27, Heisenberg limit 32, topological qubits 38, device-independent QKD 30, satellite quantum communication 26, quantum repeaters 45, quantum internet 47.
+- Layout study (not applied): with every field audited, a prototype "onion" layout places each topic at a distance from the centre equal to its prerequisite steps from Hilbert space: Quantum mechanics fills the core (steps 1–3), and the outer rings are sectors for advanced quantum mechanics and the other five fields, sharing borders. Prerequisite roads pointing outward 97 % (39 % now), road crossings 730 (1,301 now). Applying it needs a decision recorded here, because it moves every subfield and topic and replaces the coastlines and the sea rule (§A1, Continents).
+- Report after: 374 places (42 described, 1 paged).
+- Problems: none. / Relocations: none.
+- Next: decide on the onion layout (M7); track L is due (123 papers and 13 news items unattached); the road-fading track F change remains open.

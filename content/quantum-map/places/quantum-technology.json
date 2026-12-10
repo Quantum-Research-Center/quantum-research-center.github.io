@@ -20,9 +20,11 @@
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [26509, 41656],
+    "prereqs": ["josephson-effect", "qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "trapped-ion-qubits",
@@ -31,9 +33,12 @@
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [28699, 42871],
+    "prereqs": ["laser-cooling", "qubits"],
+    "related": ["neutral-atom-qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "neutral-atom-qubits",
@@ -43,10 +48,12 @@
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [27528, 42457],
+    "prereqs": ["laser-cooling", "qubits"],
     "children_complete": false,
     "status": "stub",
     "former_ids": ["rydberg-atoms"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "photonic-qubits",
@@ -55,9 +62,11 @@
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [25668, 44209],
+    "prereqs": ["photons", "qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "semiconductor-spin-qubits",
@@ -66,9 +75,11 @@
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [26683, 44949],
+    "prereqs": ["quantum-dots", "qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-dots",
@@ -77,9 +88,11 @@
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [25482, 42624],
+    "prereqs": ["band-theory", "particle-in-a-box"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "diamond-nv-centers",
@@ -89,9 +102,11 @@
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [27650, 43972],
+    "prereqs": ["qubits", "spin"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "topological-qubits",
@@ -100,9 +115,12 @@
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [24587, 43414],
+    "prereqs": ["majorana-zero-modes", "qubits"],
+    "related": ["topological-quantum-computing"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-optics",
@@ -125,9 +143,11 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [27359, 46689],
+    "prereqs": ["quantum-harmonic-oscillator"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "coherent-states",
@@ -136,9 +156,11 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [30696, 46469],
+    "prereqs": ["fock-states"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "squeezed-states",
@@ -147,9 +169,11 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [28102, 49213],
+    "prereqs": ["coherent-states", "uncertainty-relations"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "fock-states",
@@ -158,9 +182,11 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [29289, 48686],
+    "prereqs": ["photons"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "beam-splitters",
@@ -169,9 +195,11 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [28701, 46328],
+    "prereqs": ["photons", "unitary-operators"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "optical-interferometry",
@@ -180,9 +208,11 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [31441, 47534],
+    "prereqs": ["beam-splitters"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "hongoumandel-effect",
@@ -192,10 +222,12 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [30229, 45339],
+    "prereqs": ["beam-splitters", "bosons"],
     "children_complete": false,
     "status": "stub",
     "former_ids": ["hong-ou-mandel-effect"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "spontaneous-parametric-down-conversion",
@@ -205,9 +237,11 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [31665, 45572],
+    "prereqs": ["photons"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "cavity-qed",
@@ -216,9 +250,11 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [28441, 47592],
+    "prereqs": ["fock-states", "interaction-picture"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "circuit-qed",
@@ -228,9 +264,11 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [30401, 48156],
+    "prereqs": ["cavity-qed", "superconducting-qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "optomechanics",
@@ -239,9 +277,12 @@
     "parent": "quantum-optics",
     "minzoom": 4,
     "pos": [27295, 48152],
+    "prereqs": ["coherent-states"],
+    "related": ["cavity-qed", "sideband-cooling"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-sensing",
@@ -264,9 +305,11 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [32653, 39507],
+    "prereqs": ["povms", "time-evolution"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-fisher-information",
@@ -275,9 +318,11 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [31402, 38954],
+    "prereqs": ["density-operator", "quantum-metrology"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-cramerrao-bound",
@@ -286,10 +331,12 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [30009, 37738],
+    "prereqs": ["quantum-fisher-information"],
     "children_complete": false,
     "status": "stub",
     "former_ids": ["quantum-cram-r-rao-bound"],
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "standard-quantum-limit",
@@ -298,9 +345,11 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [33379, 37529],
+    "prereqs": ["quantum-cramerrao-bound"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "heisenberg-limit",
@@ -309,9 +358,11 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [32408, 38206],
+    "prereqs": ["ghz-states", "standard-quantum-limit"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "atomic-clocks",
@@ -320,9 +371,11 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [32217, 36939],
+    "prereqs": ["laser-cooling", "quantum-metrology"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-magnetometry",
@@ -331,9 +384,12 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [31762, 35768],
+    "prereqs": ["quantum-metrology", "spin"],
+    "related": ["diamond-nv-centers"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-gravimetry",
@@ -342,9 +398,11 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [30782, 36493],
+    "prereqs": ["laser-cooling", "quantum-metrology"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "spin-squeezing",
@@ -353,9 +411,11 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [33281, 36235],
+    "prereqs": ["addition-of-angular-momenta", "squeezed-states", "standard-quantum-limit"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-imaging",
@@ -364,9 +424,11 @@
     "parent": "quantum-sensing",
     "minzoom": 4,
     "pos": [30210, 39074],
+    "prereqs": ["spontaneous-parametric-down-conversion", "standard-quantum-limit"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-control",
@@ -389,9 +451,11 @@
     "parent": "quantum-control",
     "minzoom": 4,
     "pos": [36865, 45571],
+    "prereqs": ["bloch-sphere", "time-evolution"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "optimal-control",
@@ -400,9 +464,11 @@
     "parent": "quantum-control",
     "minzoom": 4,
     "pos": [34668, 44291],
+    "prereqs": ["coherent-control"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "pulse-shaping",
@@ -411,9 +477,11 @@
     "parent": "quantum-control",
     "minzoom": 4,
     "pos": [34728, 45735],
+    "prereqs": ["coherent-control"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "feedback-control",
@@ -422,9 +490,11 @@
     "parent": "quantum-control",
     "minzoom": 4,
     "pos": [36371, 43994],
+    "prereqs": ["coherent-control", "continuous-measurement"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "laser-cooling",
@@ -433,9 +503,11 @@
     "parent": "quantum-control",
     "minzoom": 4,
     "pos": [35707, 46418],
+    "prereqs": ["hydrogen-atom", "photons"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "sideband-cooling",
@@ -444,9 +516,11 @@
     "parent": "quantum-control",
     "minzoom": 4,
     "pos": [36887, 46809],
+    "prereqs": ["laser-cooling"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "reservoir-engineering",
@@ -455,8 +529,10 @@
     "parent": "quantum-control",
     "minzoom": 4,
     "pos": [33639, 45153],
+    "prereqs": ["coherent-control", "lindblad-equation"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   }
 ]

@@ -58,9 +58,11 @@
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [47382, 49274],
+    "prereqs": ["bb84-protocol", "coherent-states"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "device-independent-qkd",
@@ -70,9 +72,11 @@
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [45902, 47266],
+    "prereqs": ["device-independent-certification", "e91-protocol"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "measurement-device-independent-qkd",
@@ -82,9 +86,11 @@
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [46995, 46690],
+    "prereqs": ["bb84-protocol", "entanglement-swapping"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "continuous-variable-qkd",
@@ -94,9 +100,11 @@
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [47204, 47980],
+    "prereqs": ["coherent-states", "quantum-key-distribution"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-randomness",
@@ -105,9 +113,12 @@
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [45408, 50804],
+    "prereqs": ["born-rule"],
+    "related": ["device-independent-certification"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-digital-signatures",
@@ -116,9 +127,11 @@
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [47390, 50579],
+    "prereqs": ["no-cloning-theorem", "quantum-state-discrimination"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-secret-sharing",
@@ -127,9 +140,11 @@
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [48268, 47141],
+    "prereqs": ["ghz-states", "quantum-key-distribution"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "blind-quantum-computing",
@@ -138,9 +153,11 @@
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [45023, 48194],
+    "prereqs": ["measurement-based-computation"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-networks",
@@ -163,9 +180,11 @@
     "parent": "quantum-networks",
     "minzoom": 4,
     "pos": [53285, 49390],
+    "prereqs": ["network-routing"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-repeaters",
@@ -174,9 +193,11 @@
     "parent": "quantum-networks",
     "minzoom": 4,
     "pos": [52097, 46900],
+    "prereqs": ["entanglement-distillation", "entanglement-distribution", "entanglement-swapping", "quantum-memories"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "entanglement-distribution",
@@ -185,9 +206,11 @@
     "parent": "quantum-networks",
     "minzoom": 4,
     "pos": [52740, 48111],
+    "prereqs": ["bell-states", "photonic-qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-memories",
@@ -196,9 +219,11 @@
     "parent": "quantum-networks",
     "minzoom": 4,
     "pos": [54877, 46687],
+    "prereqs": ["cavity-qed", "photonic-qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-transduction",
@@ -207,9 +232,12 @@
     "parent": "quantum-networks",
     "minzoom": 4,
     "pos": [52006, 49137],
+    "prereqs": ["photonic-qubits", "superconducting-qubits"],
+    "related": ["optomechanics", "quantum-frequency-conversion"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "photonic-interconnects",
@@ -218,9 +246,12 @@
     "parent": "quantum-networks",
     "minzoom": 4,
     "pos": [53522, 46754],
+    "prereqs": ["entanglement-distribution"],
+    "related": ["distributed-quantum-computing"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "network-routing",
@@ -229,9 +260,11 @@
     "parent": "quantum-networks",
     "minzoom": 4,
     "pos": [54522, 49101],
+    "prereqs": ["quantum-repeaters"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "distributed-quantum-computing",
@@ -240,9 +273,11 @@
     "parent": "quantum-networks",
     "minzoom": 4,
     "pos": [55200, 47946],
+    "prereqs": ["entanglement-distribution", "quantum-teleportation"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "communication-platforms",
@@ -265,9 +300,11 @@
     "parent": "communication-platforms",
     "minzoom": 4,
     "pos": [54144, 52745],
+    "prereqs": ["amplitude-damping", "photonic-qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "free-space-quantum-links",
@@ -276,9 +313,12 @@
     "parent": "communication-platforms",
     "minzoom": 4,
     "pos": [54740, 54593],
+    "prereqs": ["photonic-qubits"],
+    "related": ["optical-fiber-links"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "satellite-quantum-communication",
@@ -287,9 +327,11 @@
     "parent": "communication-platforms",
     "minzoom": 4,
     "pos": [53486, 55275],
+    "prereqs": ["entanglement-distribution", "free-space-quantum-links"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "single-photon-sources",
@@ -298,9 +340,12 @@
     "parent": "communication-platforms",
     "minzoom": 4,
     "pos": [55174, 53317],
+    "prereqs": ["fock-states"],
+    "related": ["quantum-dots", "spontaneous-parametric-down-conversion"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "single-photon-detectors",
@@ -309,9 +354,11 @@
     "parent": "communication-platforms",
     "minzoom": 4,
     "pos": [52559, 53019],
+    "prereqs": ["photons", "povms"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   },
   {
     "id": "quantum-frequency-conversion",
@@ -320,8 +367,10 @@
     "parent": "communication-platforms",
     "minzoom": 4,
     "pos": [52447, 54357],
+    "prereqs": ["photonic-qubits"],
     "children_complete": false,
     "status": "stub",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "updated": "2026-12-10"
   }
 ]

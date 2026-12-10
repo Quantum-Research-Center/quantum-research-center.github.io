@@ -329,11 +329,11 @@
     "minzoom": 4,
     "pos": [8003, 40085],
     "prereqs": ["superconductivity", "topological-insulators"],
-    "related": ["anyons", "topological-qubits"],
+    "related": ["anyons"],
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08",
-    "updated": "2026-12-09"
+    "updated": "2026-12-10"
   },
   {
     "id": "spin-liquids",
