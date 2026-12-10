@@ -151,10 +151,11 @@ class Grid:
 # Data -----------------------------------------------------------------------------------------------------------
 
 class Map:
-    def __init__(self, world, files, layout=None):
+    def __init__(self, world, files, layout=None, threads=None):
         """world: list of continents; files: {continent id: list of places}; layout: the onion survey's
-        parameters (layout.json), or None for the plain placement score."""
-        self.world, self.files, self.layout = world, files, layout
+        parameters (layout.json), or None for the plain placement score; threads: the deep ideas that run through
+        many places (threads.json, §A4 Threads)."""
+        self.world, self.files, self.layout, self.threads = world, files, layout, threads or []
         self.places, self.home, self.duplicates = {}, {}, []
         for home, entries in [('world', world)] + sorted(files.items()):
             for place in entries:
@@ -226,8 +227,9 @@ class Map:
 def load(data=DATA):
     world = json.loads((data / 'world.json').read_text())
     files = {path.stem: json.loads(path.read_text()) for path in sorted((data / 'places').glob('*.json'))}
-    layout = data / 'layout.json'
-    return Map(world, files, json.loads(layout.read_text()) if layout.is_file() else None)
+    layout, threads = data / 'layout.json', data / 'threads.json'
+    return Map(world, files, json.loads(layout.read_text()) if layout.is_file() else None,
+               json.loads(threads.read_text()) if threads.is_file() else None)
 
 
 def dump(entries):
@@ -726,6 +728,7 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
     if errors:
         return errors
     errors += graph_errors(m)
+    errors += thread_errors(m)
     errors += geometry_errors(m)
     errors += page_errors(m, root)
     if baseline:
@@ -1434,6 +1437,88 @@ def build_tiles(m, out):
     return index, top, digest.hexdigest()[:10]
 
 
+# Threads --------------------------------------------------------------------------------------------------------
+
+THREAD_COLOURS = 6  # --qmap-thread-1 … --qmap-thread-6 in map.css
+
+
+def thread_errors(m):
+    """A thread names real places, says how its idea appears at each, and lists as gaps only what the map lacks."""
+    errors, names = [], {}
+    for pid, p in m.places.items():
+        for n in [p.get('name', '')] + p.get('aliases', []):
+            names[n.lower()] = pid
+    ids, colours = Counter(t.get('id') for t in m.threads), Counter(t.get('colour') for t in m.threads)
+    for t in m.threads:
+        tid = t.get('id')
+        where = f'thread {tid}:'
+        if not isinstance(tid, str) or not ID.match(tid):
+            errors.append(f'{where} id must be kebab-case')
+        if ids[tid] > 1:
+            errors.append(f'{where} id is used twice')
+        if not t.get('name') or not t.get('idea'):
+            errors.append(f'{where} needs a name and an idea')
+        if t.get('colour') not in range(1, THREAD_COLOURS + 1) or colours[t.get('colour')] > 1:
+            errors.append(f'{where} colour must be a number from 1 to {THREAD_COLOURS} that no other thread uses')
+        stations = t.get('stations', [])
+        if len(stations) < 3:
+            errors.append(f'{where} a thread runs through at least three places')
+        seen = set()
+        for st in stations:
+            if not (isinstance(st, list) and len(st) == 2 and all(isinstance(x, str) for x in st)):
+                errors.append(f'{where} each station is [place id, how the idea appears there]')
+                continue
+            pid, how = st
+            if pid not in m.places:
+                errors.append(f'{where} unknown place {pid}')
+            elif m.places[pid]['kind'] == 'continent' or 'pos' not in m.places[pid]:
+                errors.append(f'{where} {pid} must be a placed place, not a field')
+            if pid in seen:
+                errors.append(f'{where} {pid} is a station twice')
+            seen.add(pid)
+            if not how.strip() or PLACEHOLDER.search(how):
+                errors.append(f'{where} {pid} needs a sentence saying how the idea appears there')
+        for gap in t.get('gaps', []):
+            if not (isinstance(gap, list) and len(gap) == 2 and all(isinstance(x, str) and x for x in gap)):
+                errors.append(f'{where} each gap is [name, why the thread needs it]')
+            elif gap[0].lower() in names:
+                errors.append(f'{where} gap {gap[0]} is now on the map as {names[gap[0].lower()]}; make it a station')
+    return errors
+
+
+def thread_course(m, ids):
+    """The river's course: the shortest tree through a thread's stations (Prim's, from the first station), so it
+    branches where the idea does instead of zigzagging in list order."""
+    pos = {i: m.places[i]['pos'] for i in ids}
+    inside, edges = [ids[0]], []
+    best = {i: (dist(pos[ids[0]], pos[i]), ids[0]) for i in ids[1:]}
+    while best:
+        b = min(best, key=lambda i: (best[i][0], ids.index(i)))
+        edges.append([best.pop(b)[1], b])
+        inside.append(b)
+        for i in best:
+            d = dist(pos[b], pos[i])
+            if d < best[i][0]:
+                best[i] = (d, b)
+    return edges
+
+
+def thread_index(m):
+    """threads.json: every thread with its course."""
+    return [{'id': t['id'], 'name': t['name'], 'colour': t['colour'], 'idea': t['idea'], 'stations': t['stations'],
+             'course': thread_course(m, [s for s, _ in t['stations']]), 'gaps': t.get('gaps', [])} for t in m.threads]
+
+
+def thread_toggles(m):
+    """The Threads checkboxes in the Layers menu."""
+    if not m.threads:
+        return ''
+    boxes = ''.join(f'<label><input type="checkbox" name="thread" value="{t["id"]}"><span class="qmap-swatch qmap-thread" '
+                    f'data-colour="{t["colour"]}"></span>{html.escape(t["name"])}</label>' for t in m.threads)
+    return (f'<p class="qmap-layers-head">Threads</p>{boxes}<p>A thread is one deep idea, drawn through every place '
+            'it shapes. A place card says how each thread appears there.</p>')
+
+
 def site_href(href):
     """A site-root path as linked from /quantum-map/."""
     return href if re.match(r'^[a-z]+:', href) else '../' + href.lstrip('/')
@@ -1441,8 +1526,8 @@ def site_href(href):
 
 def build_index(m, out, pages=None, walk=None):
     """Write search.json (every place, compact), cards/<continent>.json (what a place card shows), routes.json
-    (the prerequisite graph that directions search) and layers.json (per place, how many site pages and how many
-    papers and news stories are about it); return a hash."""
+    (the prerequisite graph that directions search), layers.json (per place, how many site pages and how many
+    papers and news stories are about it) and threads.json (the threads and their courses); return a hash."""
     pages = catalogue() if pages is None else pages
     walk = crosswalk() if walk is None else walk
     items = layer_items(m, pages, walk)
@@ -1482,7 +1567,8 @@ def build_index(m, out, pages=None, walk=None):
     routes = {'pre': {pid: p['prereqs'] for pid, p in sorted(m.places.items()) if p.get('prereqs')},
               'effort': {pid: p['effort'] for pid, p in sorted(m.places.items()) if p.get('effort', 1) != 1}}
     digest = hashlib.sha256()
-    for name, data in [('search.json', search), ('routes.json', routes), ('layers.json', layers)] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
+    for name, data in [('search.json', search), ('routes.json', routes), ('layers.json', layers),
+                       ('threads.json', thread_index(m))] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
         text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
         (out / name).write_text(text)
         digest.update(name.encode() + text.encode())
@@ -1610,7 +1696,7 @@ def build_page(m, out, index, top, version, nav=True):
     data = json.dumps(meta, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     header = site_logo('news-brand', '../index.html') + site_navigation('quantum-map/index.html') if nav else ''
     page = ((ROOT / 'quantum-map/template.html.in').read_text().replace('<!-- NAV -->', header)
-            .replace('<!-- DIRECTORY -->', directory(m))
+            .replace('<!-- DIRECTORY -->', directory(m)).replace('<!-- THREADS -->', thread_toggles(m))
             .replace('<!-- DATA -->', f'<script id="map-data" type="application/json">{data}</script>'))
     (out / 'index.html').write_text('<!-- Generated by quantum-map/build.py; edit template.html.in, map.css and map.js. -->\n'
                                     + version_assets(page, out))

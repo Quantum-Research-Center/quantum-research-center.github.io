@@ -41,6 +41,7 @@
       layer: {site: v('--blue-strong'), papers: v('--warm'), progress: v('--topic-information')},
       dark: document.documentElement.dataset.theme === 'dark', land: continents.map(c => v(c.colour)),
       family: getComputedStyle(host).fontFamily || 'system-ui, sans-serif',
+      thread: [0, 1, 2, 3, 4, 5, 6].map(i => getComputedStyle(host).getPropertyValue(`--qmap-thread-${i}`).trim() || '#888'),
     };
     widths.clear();
     request();
@@ -311,6 +312,7 @@
     ctx.setLineDash([]);
     const sel = selection && selection.e;
     drawRoads(roads, z, sel && sel.id, inView);
+    const stations = drawThreads();
     const routeMarks = drawRoute();
     if (sel && selection.shape) {
       ctx.beginPath();
@@ -356,12 +358,14 @@
 
     const visible = [...places.values()].filter(p => p.minzoom - FADE <= z && inView(p.x, p.y, 40 / s));
     if (sel && sel.kind !== 0 && !places.has(sel.id) && inView(sel.x, sel.y, 40 / s)) visible.push({...sel, rank: -1});
-    for (const [id, mark] of routeMarks) {  // every step of a route is labelled when there is room, at any zoom
-      const known = visible.find(p => p.id === id);
-      if (known) known.rank = -0.5;
-      else if (inView(mark.e.x, mark.e.y, 40 / s)) visible.push({...mark.e, rank: -0.5});
+    for (const [marks, rank] of [[routeMarks, -0.5], [stations, -0.4]]) {  // route steps and thread stations are
+      for (const [id, mark] of marks) {                                     // labelled at any zoom, when there is room
+        const known = visible.find(p => p.id === id);
+        if (known) known.rank = Math.min(known.rank, rank);
+        else if (inView(mark.e.x, mark.e.y, 40 / s)) visible.push({...mark.e, rank});
+      }
     }
-    const selId = sel && sel.id, alpha = p => p.id === selId || routeMarks.has(p.id) ? 1 : fade(p.minzoom, z);
+    const selId = sel && sel.id, alpha = p => p.id === selId || routeMarks.has(p.id) || stations.has(p.id) ? 1 : fade(p.minzoom, z);
     visible.sort((p, q) => (q.id === selId) - (p.id === selId) || p.rank - q.rank);  // the selection labels first
     for (const [id, mark] of routeMarks) {
       const x = sx(mark.e.x), y = sy(mark.e.y), r = mark.r;
@@ -408,10 +412,28 @@
         ctx.stroke();
       }
     }
+    for (const [id, {e, ts}] of stations) {  // a ring per station, split between the threads that meet there
+      if (routeMarks.has(id) || !inView(e.x, e.y, 20 / s)) continue;
+      const x = sx(e.x), y = sy(e.y), r = ts.length > 1 ? 7 : 5;
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = palette.card;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ts.forEach((t, i) => {
+        ctx.beginPath();
+        ctx.arc(x, y, r, -Math.PI / 2 + 2 * Math.PI * i / ts.length, -Math.PI / 2 + 2 * Math.PI * (i + 1) / ts.length);
+        ctx.strokeStyle = palette.thread[t.colour];
+        ctx.stroke();
+      });
+      claim([x - r - 2, y - r - 2, x + r + 2, y + r + 2]);
+      hits.push({id, b: [x - r - 3, y - r - 3, x + r + 3, y + r + 3]});
+    }
     const badges = drawBadges(z, inView, claim, free);
     ctx.textAlign = 'left';
     for (const p of visible) {
-      const mark = routeMarks.get(p.id);
+      const mark = routeMarks.get(p.id) || (stations.has(p.id) && {r: stations.get(p.id).ts.length > 1 ? 8 : 6});
       const st = mark ? {...styleOf(p.kind), r: mark.r, caps: false, region: false, last: undefined} : styleOf(p.kind);
       if (st.last !== undefined && z > p.minzoom + st.last && p.id !== selId) continue;
       const x = sx(p.x), y = sy(p.y), text = st.caps ? p.name.toUpperCase() : p.name;
@@ -575,12 +597,119 @@
     if (write) writeHash(true);
     request();
   }
-  const layerBoxes = [...host.querySelectorAll('.qmap-layers input')];
+  const layerBoxes = [...host.querySelectorAll('.qmap-layers input:not([name=thread])')];
   for (const box of layerBoxes) box.addEventListener('change', () => setLayers(layerBoxes.filter(b => b.checked).map(b => b.value)));
   function setLearned(id, on) {
     if (on) learned.add(id); else learned.delete(id);
     localStorage.setItem('quantum-map-learned', JSON.stringify([...learned].sort()));
     rollups.clear();
+    request();
+  }
+
+  // Threads (§A6): one deep idea drawn as a river along its course, through every place it shapes. Rivers are drawn
+  // for the threads that are on; a place card lists every thread through the place whether or not it is drawn.
+  const threadsOn = new Set();
+  let threadData = null, threading = null, threadView = null;
+  function loadThreads() {
+    if (!threading) threading = Promise.all([loadIndex(), fetch(`threads.json?v=${meta.version}`).then(r => r.json())])
+      .then(([, list]) => {
+        const byId = new Map(list.map(t => [t.id, t])), at = new Map();
+        for (const t of list) {
+          t.stations = t.stations.filter(([id]) => index.byId.has(id));
+          for (const [id, how] of t.stations) { if (!at.has(id)) at.set(id, []); at.get(id).push([t, how]); }
+        }
+        threadData = {list, byId, at};
+        request();
+        return threadData;
+      });
+    return threading;
+  }
+  function drawThreads() {  // the rivers; returns place id → {e, ts: threads drawn through it}
+    const marks = new Map();
+    if (!threadsOn.size || !threadData) return marks;
+    ctx.lineCap = 'round';
+    for (const t of threadData.list) {
+      if (!threadsOn.has(t.id)) continue;
+      ctx.strokeStyle = palette.thread[t.colour];
+      ctx.globalAlpha = threadView && threadView !== t.id ? 0.3 : 0.8;
+      ctx.lineWidth = threadView === t.id ? 4 : 3;
+      ctx.beginPath();
+      for (const [a, b] of t.course) {
+        const p = index.byId.get(a), q = index.byId.get(b);
+        if (p && q) curve(p.x, p.y, q.x, q.y);
+      }
+      ctx.stroke();
+      for (const [id] of t.stations) {
+        if (!marks.has(id)) marks.set(id, {e: index.byId.get(id), ts: []});
+        marks.get(id).ts.push(t);
+      }
+    }
+    ctx.lineCap = 'butt';
+    return marks;
+  }
+  function setThreads(list, write = true) {
+    threadsOn.clear();
+    for (const id of list) threadsOn.add(id);
+    for (const box of threadBoxes) box.checked = threadsOn.has(box.value);
+    if (threadsOn.size) loadThreads().then(d => { for (const id of [...threadsOn]) if (!d.byId.has(id)) threadsOn.delete(id); request(); });
+    if (write) writeHash(true);
+    request();
+  }
+  const threadBoxes = [...host.querySelectorAll('.qmap-layers input[name=thread]')];
+  for (const box of threadBoxes) box.addEventListener('change', () => setThreads(threadBoxes.filter(b => b.checked).map(b => b.value)));
+  function swatch(t) {
+    const n = el('span', {className: 'qmap-swatch qmap-thread', ariaHidden: 'true'});
+    n.dataset.colour = t.colour;
+    return n;
+  }
+  function threadButton(t) {
+    const b = el('button', {type: 'button', className: 'qmap-link qmap-thread-name', onclick: () => openThread(t.id, {fly: true, focus: true})},
+      swatch(t), t.name);
+    return b;
+  }
+  function stationItem(head, how) {
+    return el('li', {className: 'qmap-station'}, head, el('p', {textContent: how}));
+  }
+  async function openThread(id, {fly = false, instant = false, focus = false} = {}) {
+    const d = await loadThreads(), t = d.byId.get(id);
+    if (!t) return false;
+    if (dir.open) closeDirections();
+    selection = null;
+    threadView = id;
+    if (!threadsOn.has(id)) setThreads([...threadsOn, id], false);
+    const title = el('h2', {id: 'qmap-card-title', textContent: t.name, tabindex: '-1'});
+    const nodes = [el('button', {type: 'button', className: 'qmap-close', textContent: '×', ariaLabel: 'Close', onclick: () => { closeThread(); canvas.focus(); }}),
+      title, el('p', {className: 'kind'}, el('span', {className: 'qmap-thread-name'}, swatch(t), `Thread through ${t.stations.length} places`)),
+      el('p', {className: 'summary', textContent: t.idea})];
+    const byField = new Map();
+    for (const [pid, how] of t.stations) {
+      const c = index.byId.get(pid).c;
+      if (!byField.has(c)) byField.set(c, []);
+      byField.get(c).push([pid, how]);
+    }
+    for (const [c, list] of [...byField].sort((a, b) => a[0] - b[0]))
+      nodes.push(el('h3', {textContent: continents[c].name}), el('ul', {}, ...list.map(([pid, how]) => stationItem(placeButton(pid), how))));
+    const meets = t.stations.map(([pid]) => [pid, d.at.get(pid).map(([o]) => o).filter(o => o !== t)]).filter(([, os]) => os.length);
+    if (meets.length) nodes.push(el('h3', {textContent: 'Where it meets other threads'}),
+      el('ul', {}, ...meets.map(([pid, os]) => el('li', {}, placeButton(pid), ' · ', ...os.flatMap((o, i) => i ? [', ', threadButton(o)] : [threadButton(o)])))));
+    if (t.gaps.length) nodes.push(el('h3', {textContent: 'Not yet on the map'}),
+      el('ul', {}, ...t.gaps.map(([name, why]) => stationItem(el('strong', {textContent: name}), why))));
+    card.replaceChildren(...nodes);
+    card.hidden = false;
+    if (focus) title.focus({preventScroll: true});
+    if (fly) {
+      const pts = t.stations.map(([pid]) => index.byId.get(pid));
+      go(framing([Math.min(...pts.map(p => p.x)), Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.x)), Math.max(...pts.map(p => p.y))], 6), instant);
+    }
+    writeHash(true);
+    request();
+    return true;
+  }
+  function closeThread() {
+    if (!threadView) return;
+    threadView = null;
+    if (!selection) { card.hidden = true; card.replaceChildren(); }
+    writeHash(true);
     request();
   }
 
@@ -667,7 +796,7 @@
   }
   async function cardData(e) {
     // The place's own card, with the site pages and papers of everything inside it added (each marked with where).
-    const all = await loadCards(e.c), own = all[e.id] || {};
+    const [all, threads] = await Promise.all([loadCards(e.c), loadThreads()]), own = all[e.id] || {};
     const merge = key => {
       const seen = new Set(), list = [];
       for (const id of [e.id, ...inside(e.id)]) for (const item of (all[id] || {})[key] || [])
@@ -675,7 +804,7 @@
       return list;
     };
     const pap = merge('pap').sort((a, b) => (b.d || '').localeCompare(a.d || ''));
-    return {...own, res: merge('res'), pap};
+    return {...own, res: merge('res'), pap, th: threads.at.get(e.id) || []};
   }
   function chain(e) {
     const out = [];
@@ -716,6 +845,7 @@
     const e = id && ix.byId.get(id);
     if (!e) return false;
     selection = {id, e, shape: null};
+    threadView = null;
     if (!dir.open) renderCard(e, null, focus);
     else markStep();
     if (fly) go(targetFor(e), instant);
@@ -789,6 +919,8 @@
     else if (data.s) summary.textContent = data.s;
     else { summary.textContent = 'Not yet described.'; summary.classList.add('missing'); }
     nodes.push(summary);
+    if (data && data.th.length) nodes.push(el('h3', {textContent: 'Threads through here'}),
+      el('ul', {}, ...data.th.map(([t, how]) => stationItem(threadButton(t), how))));
     if (data && data.pg) nodes.push(el('p', {className: 'qmap-more'}, el('a', {href: data.pg, textContent: `Read the full page on ${e.name}`})));
     if (data) {
       const kids = data.kids || [];
@@ -872,7 +1004,7 @@
   combobox(input, document.getElementById('qmap-results'), e => select(e.id, {fly: true}), {keep: true});
   document.addEventListener('keydown', ev => {
     if (ev.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) { ev.preventDefault(); input.focus(); input.select(); }
-    else if (ev.key === 'Escape' && card.contains(ev.target)) { deselect(); canvas.focus(); }
+    else if (ev.key === 'Escape' && card.contains(ev.target)) { deselect(); closeThread(); canvas.focus(); }
     else if (ev.key === 'Escape' && dirBox.contains(ev.target)) { closeDirections(); canvas.focus(); }
   });
 
@@ -943,6 +1075,7 @@
   }
   function openDirections(from, to, opts = {}) {
     dir.open = true;
+    threadView = null;
     dir.from = [...from];
     dir.to = to;
     card.hidden = true;
@@ -969,7 +1102,9 @@
     const write = () => {
       const parts = [`@${Math.round(view.x)},${Math.round(view.y)},${+view.z.toFixed(2)}z`];
       if (selection) parts.push('place=' + selection.id);
+      else if (threadView) parts.push('thread=' + threadView);
       if (layers.size) parts.push('layers=' + LAYERS.filter(l => layers.has(l)).join(','));
+      if (threadsOn.size) parts.push('threads=' + [...threadsOn].join(','));
       if (dir.open) parts.push(`dir=${dir.from.join(',')}..${dir.to || ''}`);
       const h = '#' + parts.join('&');
       if (h !== lastHash) { lastHash = h; history.replaceState(null, '', h); }
@@ -983,6 +1118,8 @@
       if (at) h.view = {x: +at[1], y: +at[2], z: +at[3]};
       else if (part.startsWith('place=')) h.place = decodeURIComponent(part.slice(6));
       else if (part.startsWith('layers=')) h.layers = part.slice(7).split(',');
+      else if (part.startsWith('threads=')) h.threads = part.slice(8).split(',').filter(Boolean);
+      else if (part.startsWith('thread=')) h.thread = decodeURIComponent(part.slice(7));
       else if (part.startsWith('dir=')) {
         const [from, to] = decodeURIComponent(part.slice(4)).split('..');
         h.dir = {from: (from || '').split(',').filter(Boolean), to: to || null};
@@ -990,12 +1127,15 @@
     }
     if (h.view) { stopMotion(); Object.assign(view, h.view); settle(); request(); }
     setLayers(h.layers || [], false);
+    setThreads(h.threads || [], false);
     if (h.dir) {
       if (!dir.open || h.dir.to !== dir.to || h.dir.from.join() !== dir.from.join())
         openDirections(h.dir.from, h.dir.to, {fit: !h.view && !h.place, instant: initial});
     } else closeDirections();
     if (h.place && h.place !== (selection && selection.id)) select(h.place, {fly: !h.view, instant: initial, focus: !initial && !h.dir});
     else if (!h.place && selection) deselect();
+    if (!h.place && h.thread && h.thread !== threadView) openThread(h.thread, {fly: !h.view, instant: initial, focus: !initial});
+    else if (!h.thread && threadView) closeThread();
   }
   window.addEventListener('hashchange', () => applyHash(false));
 
@@ -1005,6 +1145,9 @@
     view: () => ({...view}),
     selected: () => selection && selection.id,
     layers: () => [...layers],
+    threads: () => [...threadsOn],
+    threadView: () => threadView,
+    stations: () => { const out = {}; if (threadData) for (const [id, list] of threadData.at) out[id] = list.map(([t]) => t.id); return out; },
     learned: () => [...learned],
     badges: () => { const z = view.z, out = {}; if (!layers.size || !layerData) return out;
       for (const [layer, counts] of Object.entries(rollup(z).counts)) out[layer] = Object.fromEntries(counts); return out; },

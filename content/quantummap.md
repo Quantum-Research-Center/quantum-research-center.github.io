@@ -34,6 +34,7 @@ content/quantum-map/           data (committed; private, not published)
   layout.json                  the onion's survey: centre, step length, core depth, ring order and sectors (§A3)
   places/<continent>.json      every other place in that continent; one file per continent keeps diffs small
   crosswalk.json               {"<site page path>": ["place-id", …]}: existing content → places (§A6 Layers)
+  threads.json                 the deep ideas that run through many places (§A4 Threads)
   LOG.md                       one entry per session (§B9)
 quantum-map/
   build.py                     builder: place, check, report, build (picked up by scripts/build_all.py)
@@ -45,6 +46,7 @@ quantum-map/
   cards/<continent>.json       generated: what each place card shows, loaded when a place in that continent is selected
   routes.json                  generated: prerequisite graph for directions
   layers.json                  generated: per place, how many site pages and papers or stories are about it
+  threads.json                 generated: the threads, each with its course
   places/<id>.html             generated: one page per place that has a page body
 content/quantum-map/pages/<id>.md   hand-written body of a place page
 ```
@@ -158,6 +160,31 @@ Field rules:
 | `linked` | + every existing site resource attached |
 | `paged` | + a place page |
 
+### Threads (`threads.json`, an array)
+
+A topic card says what one place is. What only the whole map can show is the same idea at work in places that look unrelated: the stabilizer formalism is at once the language of error correction, the reason Clifford circuits are easy to simulate, the cluster state of measurement-based computing and the toric code's topological order. A **thread** records one such idea and every place it shapes, so the map can draw it as a river and a card can say which ideas pass through.
+
+```json
+{
+  "id": "stabilizer",
+  "name": "Stabilizer structure",
+  "colour": 1,
+  "idea": "A handful of operators, the Pauli group and the Clifford gates that permute it, organise …",
+  "stations": [
+    ["stabilizer-simulation", "Gottesman–Knill: Clifford circuits on stabilizer inputs … are simulated classically in polynomial time …"],
+    ["toric-code", "Stabilizers are local vertex and plaquette operators on a torus; its code space is also the ground space of a physical Hamiltonian."]
+  ],
+  "gaps": [["Clifford group", "The central object of the whole thread has no place of its own."]]
+}
+```
+
+- **`idea`** — the claim the thread makes about the field, in two to four sentences: what the idea is, and what it explains across fields. Not a list of where it appears.
+- **`stations`** — `[place id, how the idea appears there]`, in reading order. Each line is a specific, checkable statement (a theorem, a construction, a named result with its authors and year where that helps). A place the idea merely touches is not a station; one where it does real work is.
+- **`gaps`** — `[name, why the thread needs it]` for ideas the thread depends on that are not yet places. They are track E candidates (§B3): once one is added, `check` fails until it is turned into a station.
+- **`colour`** — 1 to 6, one per thread (`--qmap-thread-N` in map.css). The palette is vivid, so a river is not mistaken for a field.
+
+Where two or more threads share a station is a **confluence**; nothing records confluences, as the interface finds them. A good thread crosses at least two fields; one that stays inside a subfield is that subfield's summary, not a thread.
+
 ## A5. The builder (`quantum-map/build.py`)
 
 Subcommands:
@@ -218,6 +245,7 @@ A new place goes inside its parent's territory:
 - `name` contains no TeX delimiters
 - positions match the last committed version for every place that existed before. The check compares against `git show HEAD:…`, which enforces "never moves". A moved place passes only if `LOG.md` contains the line ``Relocated `ID` from [x, y]: reason``. A place that disappears passes only if its id is kept in some place's `former_ids`. While a re-survey is uncommitted (`layout.json`'s `surveyed` date differs from the committed one and `LOG.md` contains `Re-surveyed the map on DATE`), every place may have moved.
 - neighbouring coastlines do not overlap.
+- every thread has a unique id and colour, a name, an idea and at least three stations; each station is a placed place (not a field), appears once and says how the idea appears there; no gap names a place the map now has.
 
 ### Report (`report`)
 
@@ -246,6 +274,7 @@ Each session starts from this report (§B2).
 - `search.json`, one row per place: `[id, name, aliases, kind index, continent index, minzoom, x, y, parent, former_ids]`. The client builds breadcrumbs from the parent ids. It is loaded when the search box gets focus, or when a place is first selected. At 50,000 places it is about 6 MB, so split it by continent once the real one passes 2 MB.
 - `cards/<continent>.json`, keyed by id, holding what the card shows: summary, status, prerequisites, **leads to** (the reverse of prerequisites, computed by the builder), related, also in, children, site pages (`res`: the place's `resources` and the crosswalk's course, chapter, tool and game pages, each `{href, label, k: kind}`), papers and news (`pap`: crosswalk papers and stories, `{href, label, k, d: date}`, newest first), sources, and, for continents, subfields and anything with children, the territory polygon that outlines the selection. Empty fields are left out.
 - `layers.json`: `{"site": {id: count}, "papers": {id: count}}`, the counts behind the layer badges. It is loaded when a layer is first turned on.
+- `threads.json`: every thread as written, plus its `course`, the pairs of stations its river joins. The course is the shortest tree through the stations (Prim's algorithm from the first station), so a river branches where the idea does instead of zigzagging in list order. It is loaded when a thread is turned on or a place is selected.
 - `routes.json`: the prerequisite graph that directions search, `{"pre": {id: [prerequisite ids]}, "effort": {id: effort}}`, listing only places that have prerequisites, and efforts other than 1. It is loaded when directions open.
 - `places/<id>.html`: one page per place with `page: true`, in the site's editorial article layout (`news/editorial.css`, plus `quantum-map/place.css`). The builder writes the breadcrumb (Quantum map › field › subfield), the kind, the name as the title, the summary as the standfirst, **See it on the map** and **Directions to here** links, the body from `pages/<id>.md` (§B7), and then lists of what it needs (**Before this**), what needs it (**Where it leads**), related places, site pages, the ten newest papers and stories, and the sources. Places are linked to their own pages where they have one, and to the map otherwise. MathJax is loaded only when the page has math. The folder is rebuilt from scratch, so a page whose place loses `page: true` disappears. Cards get `pg`, the page's address, for their **Read the full page** link, and the map's directory lists every place page, so search engines and readers without JavaScript reach them. Because adding pages changes the site's public pages, run `scripts/build_all.py` and `scripts/check_site.py` after any build that adds one.
 - `index.html`: the shell, plus a JavaScript-free list of every continent and subfield ("Browse fields and subfields"), for accessibility and search engines. Its links are `#place=<id>`, so with JavaScript they select and fly.
@@ -281,6 +310,7 @@ Selecting a place opens a side panel (a bottom sheet on narrow screens) containi
 - the name, kind and summary
 - **Prerequisites** and **Leads to** lists
 - related places and `also_in` places
+- **Threads through here**: each thread that has this place as a station, with the line saying how the idea appears here. A thread's name opens the thread (§A6 Threads).
 - **On this site** (resources)
 - a **Read the full page** link to the place page, if there is one
 - **Inside** (its children) and **Sources**, as disclosures
@@ -319,11 +349,23 @@ Each layer draws a count badge, in its own colour (`--blue-strong`, `--warm`, `-
 
 **Attaching a page (track L).** Attach a page to the place it is *about*: the most specific place that a reader looking for that page would search for. A paper on entanglement distillation goes on Entanglement distillation, not on the Entanglement subfield. Use two or three places only when the page is genuinely about each, never as a list of everything it mentions. A page about no place on the map stays unattached, and that is a signal for track E, not a reason to stretch. `suggest-links` lists title matches as a starting point; most of its broad matches ("measurement", "qubits", "entanglement") are wrong.
 
+### Threads
+
+The **Layers** menu lists every thread under **Threads**. A thread that is on is drawn as a river along its course in its colour, under the place markers. Each station gets a white marker ringed in the colour of every thread drawn through it, split into arcs where threads meet, and is labelled at any zoom when there is room, as route steps are.
+
+Opening a thread (its name on a place card, or the URL) turns it on, frames its stations, and shows the thread panel in place of the card:
+- the name, the number of places, and the idea
+- the stations grouped by field, each with its line
+- **Where it meets other threads**: its confluences, with the other threads named (each opens that thread)
+- **Not yet on the map**: its gaps
+
+Other threads that are on fade back while one is open. Choosing a station shows its card in place of the panel; × or Esc closes the panel and leaves the river drawn.
+
 ### URL
 
 `/quantum-map/#@31744,18820,8z&place=surface-code&layers=site,papers&dir=born-rule,tensor-product..surface-code`
 
-`layers=` lists the layers that are on, in the order `site, papers, progress`.
+`layers=` lists the layers that are on, in the order `site, papers, progress`. `threads=` lists the threads that are drawn, and `thread=` names the open thread panel (`place=` takes precedence).
 
 `dir=` holds what you know (comma-separated) and the destination, either of which may be empty (`dir=..surface-code` is from scratch). It is present while the directions panel is open.
 
@@ -343,6 +385,7 @@ Each milestone is finished before the daily expansion begins at scale. During mi
 | M5 ✓ 2026-12-09 | Place pages | `pages/<id>.md` → `places/<id>.html` with the site template and MathJax. **Read more** wired up. *Pages use the editorial article layout and a small markdown subset (§B7); the first page is Quantum teleportation.* |
 | M6 ✓ 2026-12-09 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. Decide whether the site navigation gets a "Map" item (the homepage already links to the new map). *`map/index.html` is now written by `quantum-map/build.py` (`build_redirect`) and forwards topic links; the 24 old ids that the import renamed are `former_ids`. Decided 2026-12-09: no navigation item yet. Add "Map" to the site navigation once all 6 continents and 36 subfields are `described` (track D), and record that in LOG.md. Done the same day: "Map" sits between Research and Tools.* |
 | M7 ✓ 2026-12-10 | The onion | Distance from the centre counts prerequisite steps (§A3). Quantum mechanics fills the core; the other fields and advanced quantum mechanics are sectors of the outer rings, sharing borders. `resurvey` redraws the world; topics added later are placed on their ring. *Decided 2026-12-10, after every field's roads were audited: the first re-survey moved every subfield and topic and replaced the coastlines and the sea. 98 % of prerequisite roads point outward (39 % before), and road crossings within fields fell from 1,301 to 709.* |
+| M8 ✓ 2026-12-10 | Threads | `threads.json`, its checks, rivers on the map, the card's **Threads through here** and the thread panel (§A4, §A6). *Decided 2026-12-10, after the site owner found the map read as scattered topics: the structure worth seeing lies across topics. The first three threads are Stabilizer structure (26 stations), Entanglement as complexity (23) and Local Hamiltonians (21); all three meet at Topological order. A prototype also tried elevation as classical simulability ("how quantum"); on the onion's geography the ratings scattered instead of forming terrain, so it was not adopted.* |
 
 ## A8. Breadth-first growth policy
 
@@ -438,6 +481,7 @@ Pick one track per session. Rotate the tracks so that none falls more than a wee
 | **P — Page** | Write one place page (§B7) for a well-connected place that has site resources and is often on routes. | 1 page |
 | **C — Crowding** | Resolve the report's crowded labels and full territories: raise `minzoom`, shorten names (keeping the full name as an alias), or split an overloaded parent by adding an intermediate level. | the whole list |
 | **F — Foundation and features** | Milestone work (§A7), engine performance, interface polish or new layers. One focused change per session, with tests. | 1 change |
+| **T — Thread** | Write one new thread (§A4 Threads), or extend one: add stations where the idea does real work, turn gaps that are now places into stations, and check each line against its source. Then read the thread panel as a reader would, and record the confluences it adds in the log. | 1 thread |
 | **Q — Quality review** | Read 30 random `described` places end to end, as a reader would. Correct facts, tighten wording, check sources. Read a full route from start to destination. | 30 places + 1 route |
 
 A suggested week:
@@ -446,7 +490,7 @@ A suggested week:
 - Wed L
 - Thu D
 - Fri P
-- Sat C or F
+- Sat C, F or T
 - Sun Q
 
 The log and the report take precedence over the suggestion.

@@ -268,6 +268,60 @@ class IndexTests(unittest.TestCase):
         self.assertNotIn('alpha-0', text)
 
 
+class ThreadTests(unittest.TestCase):
+    def errors(self, change):
+        m = qmap.load()
+        m.threads = json.loads(json.dumps(m.threads))
+        change(m.threads[0], m)
+        return qmap.thread_errors(m)
+
+    def test_committed_threads_are_valid(self):
+        m = qmap.load()
+        self.assertGreaterEqual(len(m.threads), 3)
+        self.assertEqual(qmap.thread_errors(m), [])
+
+    def test_a_thread_names_real_places_once_each_and_says_how(self):
+        def unknown(t, m): t['stations'].append(['no-such-place', 'It appears here.'])
+        def twice(t, m): t['stations'].append(list(t['stations'][0]))
+        def silent(t, m): t['stations'][0][1] = ' '
+        def colour(t, m): t['colour'] = m.threads[1]['colour']
+        def field(t, m): t['stations'].append(['quantum-computing', 'Everywhere.'])
+        for change, message in [(unknown, 'unknown place no-such-place'), (twice, 'is a station twice'),
+                                (silent, 'needs a sentence'), (colour, 'colour must be'), (field, 'not a field')]:
+            with self.subTest(message):
+                self.assertTrue(any(message in e for e in self.errors(change)), self.errors(change))
+
+    def test_a_gap_that_the_map_now_has_must_become_a_station(self):
+        errors = self.errors(lambda t, m: t['gaps'].append(['Surface code', 'Needed.']))
+        self.assertTrue(any('gap Surface code is now on the map as surface-code' in e for e in errors))
+
+    def test_course_is_a_tree_through_every_station(self):
+        m = qmap.load()
+        for t in m.threads:
+            ids = [s for s, _ in t['stations']]
+            course = qmap.thread_course(m, ids)
+            with self.subTest(t['id']):
+                self.assertEqual(len(course), len(ids) - 1)
+                reached = {ids[0]}
+                for a, b in course:  # each edge joins a reached station to a new one
+                    self.assertIn(a, reached)
+                    self.assertNotIn(b, reached)
+                    reached.add(b)
+                self.assertEqual(reached, set(ids))
+                self.assertEqual(course, qmap.thread_course(m, ids))
+
+    def test_threads_are_built_into_the_index_and_the_layers_menu(self):
+        m = qmap.load()
+        with tempfile.TemporaryDirectory() as tmp:
+            qmap.build_index(m, Path(tmp))
+            built = json.loads((Path(tmp) / 'threads.json').read_text())
+        self.assertEqual([t['id'] for t in built], [t['id'] for t in m.threads])
+        self.assertTrue(all(len(t['course']) == len(t['stations']) - 1 for t in built))
+        menu = qmap.thread_toggles(m)
+        for t in m.threads:
+            self.assertIn(f'value="{t["id"]}"', menu)
+
+
 class PlacePageTests(unittest.TestCase):
     def render(self, text, root=None):
         problems = []
@@ -473,7 +527,7 @@ class PageTests(unittest.TestCase):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
         (world,) = self.browser('--hash', '#layers=site,papers', '--eval', wait + '''
           const zoomed = quantumMap.badges(); quantumMap.setView(50500, 21500, 9); await quantumMap.idle();
-          return {zoomed, deep: quantumMap.badges(), hash: location.hash, boxes: [...document.querySelectorAll('.qmap-layers input')].map(b => b.checked),
+          return {zoomed, deep: quantumMap.badges(), hash: location.hash, boxes: [...document.querySelectorAll('.qmap-layers input:not([name=thread])')].map(b => b.checked),
                   data: await (await fetch('layers.json')).json()};''')
         for layer in ('site', 'papers'):
             with self.subTest(layer=layer):  # rolling up moves counts to ancestors but never loses or adds any
@@ -507,6 +561,43 @@ class PageTests(unittest.TestCase):
         self.assertEqual(learn['from'], ['qubits'])
         self.assertTrue(learn['offerHidden'])  # everything learned is already in the list
 
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_threads_draw_as_rivers_and_appear_on_cards_and_their_own_panel(self):
+        wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
+        m = qmap.load()
+        ids = [t['id'] for t in m.threads]
+        (drawn,) = self.browser('--hash', '#threads=' + ','.join(ids), '--eval', wait + '''
+          return {on: quantumMap.threads(), stations: quantumMap.stations(), hash: location.hash,
+                  boxes: [...document.querySelectorAll('.qmap-layers input[name=thread]')].map(b => b.checked)};''')
+        self.assertEqual(drawn['on'], ids)
+        self.assertEqual(drawn['boxes'], [True] * len(ids))
+        self.assertIn('threads=' + ','.join(ids), drawn['hash'])
+        self.assertEqual(sorted(drawn['stations']['topological-order']), sorted(ids))  # where all three meet
+        (card,) = self.browser('--hash', '#place=toric-code', '--eval', wait + '''
+          const names = [...document.querySelectorAll('#qmap-card .qmap-thread-name')].map(b => b.textContent);
+          [...document.querySelectorAll('#qmap-card .qmap-thread-name')].find(b => b.textContent === 'Local Hamiltonians').click();
+          await new Promise(r => setTimeout(r, 300));
+          return {names, view: quantumMap.threadView(), selected: quantumMap.selected(), on: quantumMap.threads(), hash: location.hash,
+                  title: document.getElementById('qmap-card-title').textContent,
+                  heads: [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent)};''')
+        self.assertEqual(card['names'], ['Stabilizer structure', 'Local Hamiltonians'])  # the card says which threads pass
+        self.assertEqual([card['view'], card['selected'], card['title']], ['local-hamiltonians', None, 'Local Hamiltonians'])
+        self.assertEqual(card['on'], ['local-hamiltonians'])  # opening a thread draws it
+        self.assertIn('thread=local-hamiltonians', card['hash'])
+        self.assertIn('Where it meets other threads', card['heads'])
+        self.assertIn('Not yet on the map', card['heads'])
+        (back,) = self.browser('--hash', '#thread=stabilizer', '--eval', wait + '''
+          const opened = quantumMap.threadView();
+          document.querySelector('#qmap-card .qmap-station .qmap-link').click();
+          await new Promise(r => setTimeout(r, 300));
+          return {opened, view: quantumMap.threadView(), selected: quantumMap.selected(), hash: location.hash};''')
+        self.assertEqual(back['opened'], 'stabilizer')
+        self.assertIsNone(back['view'])  # choosing a station shows its card in place of the thread
+        self.assertTrue(back['selected'])
+        self.assertNotIn('thread=', back['hash'])
+        self.assertIn('threads=stabilizer', back['hash'])
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')

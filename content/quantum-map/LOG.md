@@ -144,3 +144,13 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Builder: `resurvey` command, `layout.json`, the onion score for topics placed from now on (their ring, their links, facing what builds on them), `report` shows how far topics have drifted from their rings, and `check` accepts the moves only while a logged re-survey is uncommitted. Five tests cover the survey, determinism, shared borders, later placement and the waiver.
 - Problems: none. / Relocations: all, by this re-survey.
 - Next: watch the ring gap in `report` (re-survey about once a year, or past 1 step); track L is due (123 papers and 13 news items unattached); the road-fading track F change remains open.
+
+## 2026-12-10 — Threads (M8); track F
+- Why: the site owner found the map read as scattered topics, with nothing that is visible only when the field is seen as a whole. Decided to record the deep ideas that run across fields as threads and draw them as rivers (§A4 Threads, §A6 Threads).
+- Data: `threads.json` with three threads, each station a checkable line on how the idea appears there: Stabilizer structure (26 stations, 4 fields), Entanglement as complexity (23, 3 fields), Local Hamiltonians (21, 5 fields).
+- Confluences: Topological order carries all three. Two threads meet at the toric code, measurement-based computation, stabilizer simulation, the Hubbard model, electronic structure, the variational quantum eigensolver, quantum phase transitions and eigenstate thermalization.
+- Gaps the threads expose (track E candidates, the central concept of several threads among them): Clifford group, graph states, Eastin–Knill theorem, Wigner negativity; area law, matrix product states, Ryu–Takayanagi formula, Page curve; Lieb–Robinson bounds, quantum PCP conjecture, spectral gap, Feynman–Kitaev clock.
+- Tried and not adopted: elevation as classical simulability (37 topics rated sea, shore, high or peak from simulability theorems). On the onion's geography the ratings scattered rather than forming terrain.
+- Builder and interface: thread checks in `check`, `threads.json` output with each river's course (shortest tree through its stations), Threads in the Layers menu, rivers and ringed stations, **Threads through here** on cards, the thread panel, `threads=` and `thread=` in the URL. Track T added to §B4. Six tests.
+- Problems: none. / Relocations: none.
+- Next: track E for the twelve gaps (each then becomes a station); track T for the next threads: Fourier transform and hidden structure, monogamy, randomness and unitary designs, noise as channels, error correction as geometry.
