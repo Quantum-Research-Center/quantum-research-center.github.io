@@ -233,3 +233,16 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 417 places.
 - Problems: none. / Relocations: none.
 - Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).
+
+## 2026-12-10 — A new subfield: Interpretations (with quantum consciousness); tracks C and E
+- Split Foundations and interpretations (renamed Foundations; id kept, old name kept as an alias). The new subfield Interpretations is sited at [15900, 47800], the spot nearest the old interpretations that keeps subfield spacing and takes no ground from under any other place.
+- Relocated `copenhagen-interpretation` from [16968, 40838]: moved into the new Interpretations subfield.
+- Relocated `many-worlds-interpretation` from [16731, 41585]: moved into the new Interpretations subfield.
+- Relocated `bohmian-mechanics` from [17158, 42433]: moved into the new Interpretations subfield.
+- Relocated `objective-collapse` from [18394, 42083]: moved into the new Interpretations subfield.
+- Relocated `quantum-bayesianism` from [17231, 43219]: moved into the new Interpretations subfield.
+- The five moved topics are now described. New described topics: Relational quantum mechanics, Consistent histories, PBR theorem, Superdeterminism, Wigner's friend, Consciousness causes collapse (von Neumann–Wigner), Quantum mind (alias Quantum consciousness), Orchestrated objective reduction. The consciousness entries state the decoherence objection and the absence of experimental support.
+- Crosswalk: the Interpretations course and the Consciousness course now attach to the new places (index pages, chapters 4, 8, 9, 10 of Interpretations; chapters 6 and 8 and the index of Consciousness).
+- Checked by eye: the Interpretations territory and the Quantum mind card.
+- Report after: 426 places; 37 subfields.
+- Problems: none.
