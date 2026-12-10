@@ -1304,5 +1304,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "linear-optical-quantum-computing",
+    "name": "Linear optical quantum computing",
+    "aliases": ["LOQC", "KLM scheme", "Fusion-based quantum computation"],
+    "kind": "topic",
+    "parent": "computational-models",
+    "minzoom": 4,
+    "pos": [51359, 26132],
+    "summary": "Universal quantum computation with single photons, beam splitters, phase shifters and photon detectors, with no interaction between photons. Detection after interference gives entangling gates that succeed only some of the time, and gate teleportation with prepared entangled photons pushes the success probability arbitrarily close to one (Knill, Laflamme and Milburn 2001). Later schemes join small entangled states by probabilistic fusion measurements into cluster states (Browne and Rudolph 2005) or build the whole computation from them (Bartolucci et al. 2023). The costs are many photons per logical operation and the need to beat photon loss.",
+    "prereqs": ["photonic-qubits", "quantum-teleportation"],
+    "related": ["measurement-based-computation", "hongoumandel-effect"],
+    "sources": ["E. Knill, R. Laflamme and G. J. Milburn, A scheme for efficient quantum computation with linear optics, Nature 409, 46 (2001)", "P. Kok et al., Linear optical quantum computing with photonic qubits, Rev. Mod. Phys. 79, 135 (2007)", "D. E. Browne and T. Rudolph, Resource-efficient linear optical quantum computation, Phys. Rev. Lett. 95, 010501 (2005)", "S. Bartolucci et al., Fusion-based quantum computation, Nat. Commun. 14, 912 (2023)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "autonomous-quantum-error-correction",
+    "name": "Autonomous quantum error correction",
+    "aliases": ["Autonomous QEC", "Dissipative error correction"],
+    "kind": "topic",
+    "parent": "quantum-error-correction",
+    "minzoom": 4,
+    "pos": [39382, 10075],
+    "summary": "Error correction with no measurement and no classical feedback: an engineered coupling maps each error onto an excitation of a lossy auxiliary mode, whose decay carries the error's entropy away and returns the code to its code space. It avoids the delay and the hardware of measuring and deciding, but corrects only the errors it was built for, usually the dominant one in a resonator. It has extended the lifetime of bosonic qubits, as with a binomial code protected against photon loss (Gertler et al. 2021) and cat qubits stabilised by two-photon dissipation (Leghtas et al. 2013; Lescanne et al. 2020).",
+    "prereqs": ["reservoir-engineering", "bosonic-codes"],
+    "related": ["cat-codes", "syndrome-measurement"],
+    "sources": ["Z. Leghtas et al., Hardware-efficient autonomous quantum memory protection, Phys. Rev. Lett. 111, 120501 (2013)", "E. Kapit, Hardware-efficient and fully autonomous quantum error correction in superconducting circuits, Phys. Rev. Lett. 116, 150501 (2016)", "J. M. Gertler et al., Protecting a bosonic qubit with autonomous quantum error correction, Nature 590, 243 (2021)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

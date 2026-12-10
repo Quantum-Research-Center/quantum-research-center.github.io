@@ -960,5 +960,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "bosonization",
+    "name": "Bosonization",
+    "aliases": ["Luttinger liquids", "Tomonaga–Luttinger liquid"],
+    "kind": "topic",
+    "parent": "many-body-physics",
+    "minzoom": 4,
+    "pos": [33166, 51668],
+    "summary": "In one dimension, interacting fermions can be rewritten exactly as free bosons: the low-energy excitations are collective density waves, and a fermion operator becomes the exponential of a boson field. Interactions that defeat perturbation theory in the fermion language become a simple quadratic theory. The result is the Luttinger liquid, a metal with no electron-like quasiparticles, in which spin and charge travel at different speeds (Tomonaga 1950; Luttinger 1963; Haldane 1981). Coleman showed the same equivalence between the sine-Gordon and massive Thirring field theories (1975).",
+    "prereqs": ["fermi-gases", "creation-and-annihilation-operators"],
+    "related": ["jordan-wigner-transformation"],
+    "sources": ["F. D. M. Haldane, «Luttinger liquid theory» of one-dimensional quantum fluids, J. Phys. C 14, 2585 (1981)", "S. Coleman, Quantum sine-Gordon equation as the massive Thirring model, Phys. Rev. D 11, 2088 (1975)", "T. Giamarchi, Quantum Physics in One Dimension, Oxford University Press (2004)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "measurement-induced-phase-transitions",
+    "name": "Measurement-induced phase transitions",
+    "aliases": ["Monitored quantum circuits", "Entanglement transitions"],
+    "kind": "topic",
+    "parent": "many-body-physics",
+    "minzoom": 4,
+    "pos": [33460, 53432],
+    "summary": "Random unitary gates spread entanglement until it grows with the volume of a subsystem; local measurements destroy it. When measurements are interleaved with the gates, the individual trajectories change abruptly at a critical measurement rate, from volume-law to area-law entanglement (Li, Chen and Fisher 2018; Skinner, Ruhman and Nahum 2019). The volume-law phase can be read as a quantum code that hides information from the measurements (Choi, Bao, Qi and Altman 2020). The transition is invisible in the averaged state, so seeing it needs repeated identical measurement records or classical post-processing; it has been observed with trapped ions and superconducting qubits (Noel et al. 2022; Koh et al. 2023).",
+    "prereqs": ["quantum-trajectories", "area-law"],
+    "related": ["quantum-phase-transitions", "dynamic-circuits"],
+    "sources": ["Y. Li, X. Chen and M. P. A. Fisher, Quantum Zeno effect and the many-body entanglement transition, Phys. Rev. B 98, 205136 (2018)", "B. Skinner, J. Ruhman and A. Nahum, Measurement-induced phase transitions in the dynamics of entanglement, Phys. Rev. X 9, 031009 (2019)", "S. Choi, Y. Bao, X.-L. Qi and E. Altman, Quantum error correction in scrambling dynamics and measurement-induced phase transition, Phys. Rev. Lett. 125, 030505 (2020)", "C. Noel et al., Measurement-induced quantum phases realized in a trapped-ion quantum computer, Nat. Phys. 18, 760 (2022)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

@@ -1494,5 +1494,22 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "landau-zener-transitions",
+    "name": "Landau–Zener transitions",
+    "aliases": ["Landau-Zener transitions", "Avoided crossings", "Landau–Zener–Stückelberg interferometry"],
+    "kind": "topic",
+    "parent": "dynamics",
+    "minzoom": 4,
+    "pos": [20618, 44789],
+    "summary": "Two levels that would cross instead repel, leaving a minimum gap \\(2\\Delta\\). Swept through this avoided crossing at a constant rate, a system jumps to the other level with probability \\(P = e^{-2\\pi\\Delta^2/\\hbar v}\\), where \\(v\\) is the rate at which the uncoupled energies approach (Landau 1932; Zener 1932; Stückelberg 1932; Majorana 1932). Slow sweeps follow the adiabatic theorem; fast ones jump. The formula sets the speed of adiabatic algorithms at their narrowest gap, underlies rapid adiabatic passage and molecule formation by Feshbach sweeps, and repeated sweeps give interference fringes used to read out qubits.",
+    "prereqs": ["adiabatic-theorem"],
+    "related": ["adiabatic-quantum-computing"],
+    "sources": ["C. Zener, Non-adiabatic crossing of energy levels, Proc. R. Soc. A 137, 696 (1932)", "L. D. Landau, Zur Theorie der Energieübertragung. II, Phys. Z. Sowjetunion 2, 46 (1932)", "S. N. Shevchenko, S. Ashhab and F. Nori, Landau–Zener–Stückelberg interferometry, Phys. Rep. 492, 1 (2010)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

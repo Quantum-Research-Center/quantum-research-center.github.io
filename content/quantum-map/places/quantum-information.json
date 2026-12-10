@@ -1072,5 +1072,22 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "purification",
+    "name": "Purification",
+    "aliases": ["Church of the larger Hilbert space"],
+    "kind": "topic",
+    "parent": "entanglement",
+    "minzoom": 4,
+    "pos": [21393, 26152],
+    "summary": "Every mixed state of a system is the reduced state of a pure state of the system and a partner: \\(\\rho_A = \\tr_B \\ketbra{\\psi}{\\psi}_{AB}\\), with a partner no larger than the rank of \\(\\rho_A\\). Any two purifications differ only by a unitary on the partner (Hughston, Jozsa and Wootters 1993), so whoever holds the partner holds everything that is missing from the system. It gives Uhlmann's formula for fidelity (1976), the state-level form of the Stinespring dilation, and the standard move in security proofs: hand the purifying system to the eavesdropper.",
+    "prereqs": ["mixed-states", "schmidt-decomposition"],
+    "related": ["stinespring-dilation"],
+    "sources": ["A. Uhlmann, The «transition probability» in the state space of a *-algebra, Rep. Math. Phys. 9, 273 (1976)", "L. P. Hughston, R. Jozsa and W. K. Wootters, A complete classification of quantum ensembles having a given density matrix, Phys. Lett. A 183, 14 (1993)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), §2.5"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]

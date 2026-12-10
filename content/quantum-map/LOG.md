@@ -255,3 +255,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the five rivers together and the energy-gap panel.
 - Problems: none. / Relocations: none.
 - Test fix: the shared-colour test borrowed a colour from a thread that the first thread does not meet, without checking that no thread it does meet already used it; it now picks a free colour.
+
+## 2026-12-10 — The latest threads' eight missing concepts; track E
+- Added as described topics: Bosonization and Measurement-induced phase transitions (many-body physics), Purification (entanglement), Landau–Zener transitions (dynamics), Linear optical quantum computing (computational models), Optical pumping (quantum control), Autonomous quantum error correction (quantum error correction), Electromagnetically induced transparency (quantum optics). Each has a summary, prerequisites, related places and sources.
+- Roads: `report` found no implied prerequisites.
+- Threads: every gap became a station; all twenty-eight threads are without gaps.
+- Checked by eye: the Purification and Landau–Zener cards (math and thread panel).
+- Report after: 434 places.
+- Problems: none. / Relocations: none.
+- Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).

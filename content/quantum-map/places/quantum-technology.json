@@ -567,5 +567,38 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "optical-pumping",
+    "name": "Optical pumping",
+    "kind": "topic",
+    "parent": "quantum-control",
+    "minzoom": 4,
+    "pos": [52783, 32490],
+    "summary": "Polarised light that excites atoms from every state but one, followed by spontaneous decay into all of them, piles the population into the state the light cannot touch (Kastler 1950). A few scattered photons prepare an atom, ion or defect in a chosen state with high fidelity, which makes it the standard first step of trapped-ion, neutral-atom and NV-centre experiments. It also polarises spins for atomic magnetometers and atomic clocks, and, through spin exchange, the noble-gas nuclei used for lung imaging.",
+    "prereqs": ["relaxation", "angular-momentum"],
+    "related": ["laser-cooling", "state-preparation"],
+    "sources": ["A. Kastler, Quelques suggestions concernant la production optique et la détection optique d'une inégalité de population des niveaux de quantification spatiale des atomes, J. Phys. Radium 11, 255 (1950)", "W. Happer, Optical pumping, Rev. Mod. Phys. 44, 169 (1972)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
+  },
+  {
+    "id": "electromagnetically-induced-transparency",
+    "name": "Electromagnetically induced transparency",
+    "aliases": ["EIT", "Slow light", "Dark-state polaritons"],
+    "kind": "topic",
+    "parent": "quantum-optics",
+    "minzoom": 4,
+    "pos": [49318, 39548],
+    "summary": "A strong control laser makes a medium transparent to a weak probe it would otherwise absorb: the two fields drive the atoms into a dark superposition of two ground states that cannot be excited, because the two excitation paths interfere destructively (Boller, Imamoğlu and Harris 1991). Near the transparency the refractive index changes steeply, so pulses slow down enormously, to 17 m/s in an ultracold gas (Hau et al. 1999). Turning the control off maps a light pulse onto a collective atomic spin and turning it on releases it, which makes EIT a standard quantum memory for photons (Fleischhauer and Lukin 2000).",
+    "prereqs": ["coherence", "photons"],
+    "related": ["quantum-memories"],
+    "sources": ["K.-J. Boller, A. Imamoğlu and S. E. Harris, Observation of electromagnetically induced transparency, Phys. Rev. Lett. 66, 2593 (1991)", "L. V. Hau, S. E. Harris, Z. Dutton and C. H. Behroozi, Light speed reduction to 17 metres per second in an ultracold atomic gas, Nature 397, 594 (1999)", "M. Fleischhauer and M. D. Lukin, Dark-state polaritons in electromagnetically induced transparency, Phys. Rev. Lett. 84, 5094 (2000)", "M. Fleischhauer, A. Imamoğlu and J. P. Marangos, Electromagnetically induced transparency: optics in coherent media, Rev. Mod. Phys. 77, 633 (2005)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-10",
+    "updated": "2026-12-10"
   }
 ]
