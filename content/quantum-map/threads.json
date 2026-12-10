@@ -760,5 +760,137 @@
       ["distributed-quantum-computing", "Gates between processors by teleportation over these links, the plan for scaling beyond a single module."]
     ],
     "gaps": []
+  },
+  {
+    "id": "spectra",
+    "name": "Spectra",
+    "colour": 8,
+    "idea": "Measure an energy and what you get is an eigenvalue. Spectra were the first evidence for quantum mechanics and remain the field's most precise data: an atomic line defines the second, a band structure defines a material, and many of the hardest computational tasks are the search for one eigenvalue. Read across the map, much of quantum science is extracting a spectrum, by light, by interference, or by an algorithm built to read eigenphases.",
+    "stations": [
+      ["eigenvalues-and-eigenvectors", "The mathematical core: an observable's possible values are its eigenvalues, and its eigenvectors are the states that give those values with certainty."],
+      ["spectral-theorem", "Every Hermitian operator is diagonal in an orthonormal basis of eigenvectors, which is why measured values are real and the outcomes mutually exclusive."],
+      ["hamiltonian", "The energy operator: its spectrum fixes both what an energy measurement can give and how states evolve, each eigenstate turning at its own frequency."],
+      ["hydrogen-atom", "The spectrum that founded the theory: energies falling as one over the square of an integer reproduce the Balmer lines (Bohr 1913; Schrödinger 1926)."],
+      ["perturbation-theory", "How spectra shift and split under small changes: the Zeeman and Stark effects and fine structure."],
+      ["quantum-electrodynamics", "The Lamb shift, a tiny splitting between hydrogen's 2s and 2p levels (Lamb and Retherford 1947), was the first precise test of QED."],
+      ["band-theory", "In a crystal the discrete levels of atoms broaden into bands: the band structure is the spectrum of a periodic Hamiltonian, labelled by crystal momentum."],
+      ["atomic-clocks", "The second is defined by an atomic splitting, caesium's 9,192,631,770 Hz hyperfine transition; optical clocks use transitions about 10⁵ times higher in frequency."],
+      ["eigenstate-thermalization", "Statistics of a spectrum: in chaotic systems each eigenstate already looks thermal (Deutsch 1991; Srednicki 1994), and the spacings between levels follow random-matrix statistics."],
+      ["electronic-structure", "Chemistry's central task: the lowest eigenvalues of the molecular Hamiltonian, which set bond energies and reaction rates."],
+      ["variational-quantum-eigensolver", "Estimates the lowest eigenvalue with short circuits and a classical optimiser (Peruzzo et al. 2014)."],
+      ["phase-estimation", "Reads an eigenvalue of a unitary as a phase; each further bit of precision costs one more qubit and twice the evolution time (Kitaev 1995)."],
+      ["shors-algorithm", "Factoring becomes eigenvalue estimation: the period of modular multiplication appears in the eigenphases of a unitary (Shor 1994)."],
+      ["quantum-singular-value-transformation", "Applies polynomials to the eigenvalues or singular values of a block-encoded matrix, unifying phase estimation, amplitude amplification and Hamiltonian simulation (Gilyén, Su, Low and Wiebe 2019)."],
+      ["qma", "Deciding a local Hamiltonian's ground energy to inverse-polynomial precision is QMA-complete (Kitaev 1999): eigenvalue problems are hard even for quantum computers."]
+    ],
+    "gaps": [
+      ["Random matrix theory", "Level spacings of chaotic quantum systems follow the statistics of random matrices (Wigner 1955; Bohigas, Giannoni and Schmit 1984), a test of chaos read straight from a spectrum; no place."],
+      ["Nuclear magnetic resonance", "Spectroscopy of nuclear spins in a magnetic field (Bloch 1946; Purcell, Torrey and Pound 1946), the basis of MRI and of the first small quantum computers; no place."]
+    ]
+  },
+  {
+    "id": "time",
+    "name": "Time",
+    "colour": 7,
+    "idea": "Quantum mechanics treats time unlike any other quantity: it is a parameter, not an observable, yet it is what clocks measure most precisely. How fast a state can change, how long a memory lasts, when a closed system looks thermal, how long a simulation must run, even whether events have an order: across the map, these are versions of one question about what time is in a quantum world.",
+    "stations": [
+      ["schrodinger-equation", "Time enters as a parameter whose translations the Hamiltonian generates, not as an operator; no self-adjoint time operator can be conjugate to a Hamiltonian bounded below (Pauli 1933)."],
+      ["uncertainty-relations", "The energy–time relation is not a commutator bound: it ties a state's energy spread to how quickly it changes (Mandelstam and Tamm 1945)."],
+      ["quantum-speed-limits", "The least time to reach an orthogonal state, set by the energy spread or the mean energy above the ground state (Mandelstam and Tamm 1945; Margolus and Levitin 1998)."],
+      ["relaxation", "T₁ and T₂ are the clocks of every qubit: how long energy and phase survive."],
+      ["quantum-memories", "Storage times run from microseconds in warm vapours to six hours of coherence in a rare-earth crystal (Zhong et al. 2015)."],
+      ["atomic-clocks", "Clocks turn a quantum transition into time; optical clocks now reach fractional uncertainties near 10⁻¹⁸."],
+      ["hamiltonian-simulation", "Simulating evolution for a time t costs at least of order t operations: general Hamiltonians cannot be fast-forwarded (Berry, Ahokas, Cleve and Sanders 2007)."],
+      ["thermalization", "A closed system's state never stops evolving, yet its local observables settle to thermal values."],
+      ["eigenstate-thermalization", "Why: phases between eigenstates drift apart over time, leaving only the diagonal ensemble, which ETH makes thermal."],
+      ["many-body-localization", "Disorder can stop thermalization; entanglement then grows only logarithmically in time (Bardarson, Pollmann and Moore 2012)."],
+      ["scrambling", "How fast information spreads into many-body correlations: black holes scramble in a time logarithmic in their entropy (Sekino and Susskind 2008), and chaos has a speed limit (Maldacena, Shenker and Stanford 2016)."],
+      ["feynman-kitaev-clock", "Time as a register: a history state entangles each step of a computation with a clock, close to Page and Wootters' proposal that time emerges from entanglement with a clock (Page and Wootters 1983)."],
+      ["indefinite-causal-order", "Even the order of events can be put in superposition, as in the quantum switch (Chiribella et al. 2013)."],
+      ["loop-quantum-gravity", "Canonical quantum gravity inherits the Wheeler–DeWitt equation, which has no time in it at all (DeWitt 1967): the problem of time."]
+    ],
+    "gaps": [
+      ["Time crystals", "Driven many-body systems that respond at a multiple of the drive period, breaking time-translation symmetry (Wilczek 2012; Zhang et al. 2017; Choi et al. 2017); no place."],
+      ["Floquet engineering", "Periodic driving that gives a system an effective Hamiltonian it does not have at rest, used to make synthetic gauge fields and topological bands; no place."]
+    ]
+  },
+  {
+    "id": "classical-frontier",
+    "name": "The classical simulation frontier",
+    "colour": 5,
+    "idea": "Every claim of quantum advantage is a claim about a moving line: what classical computers cannot do. Clever classical methods draw that line as much as quantum hardware does. Stabilizer tricks, tensor networks, Monte Carlo, density functionals and neural networks each handle a large class of quantum problems, and each fails for a specific reason: magic, entanglement, signs, strong correlation. Knowing why they fail is knowing where quantum computers can help.",
+    "stations": [
+      ["classical-simulation", "The baseline: storing a state vector takes 16 bytes per amplitude, so about 50 qubits exhaust the largest supercomputers' memory."],
+      ["bqp", "Formally, the frontier is whether BQP is larger than BPP: widely believed, unproven."],
+      ["stabilizer-simulation", "Clifford circuits are simulated efficiently (Gottesman–Knill; Aaronson and Gottesman 2004); the cost grows exponentially only with the number of non-Clifford gates."],
+      ["magic-states", "So magic is what classical simulation pays for, and simulators' costs grow with measures such as stabilizer rank (Bravyi and Gosset 2016)."],
+      ["wigner-negativity", "Circuits whose states and operations have nonnegative Wigner functions can be sampled classically (Mari and Eisert 2012; Veitch et al. 2012)."],
+      ["tensor-network-simulation", "Cost grows with entanglement, so shallow, low-entanglement and noisy circuits are simulated efficiently, which has repeatedly cut claimed advantages down to size."],
+      ["matrix-product-states", "The workhorse in one dimension, the ansatz behind DMRG (White 1992)."],
+      ["neural-network-quantum-states", "Variational states that can carry volume-law entanglement, pushing the frontier for ground states and dynamics."],
+      ["fermions", "Exchange antisymmetry makes quantum Monte Carlo weights negative; in general this sign problem is NP-hard to remove (Troyer and Wiese 2005)."],
+      ["hubbard-model", "Strong correlation in its simplest form: decades on, the phase diagram of the doped two-dimensional model is still disputed, a prime target for quantum simulation."],
+      ["density-functional-theory", "Most of computational chemistry and materials science: exact in principle (Hohenberg and Kohn 1964), approximate in practice, and weakest for strongly correlated electrons."],
+      ["coupled-cluster", "The gold standard for weakly correlated molecules, CCSD(T), with a cost rising as the seventh power of system size."],
+      ["quantum-advantage", "The frontier under test: sampling claims have been followed by better classical simulations, and the line has moved both ways."]
+    ],
+    "gaps": [
+      ["Quantum Monte Carlo", "Sampling a quantum system's path integral or wavefunction stochastically, exact for bosons and unfrustrated magnets and stopped by the sign problem for fermions; no place."],
+      ["Dequantization", "Classical algorithms that match quantum machine-learning speedups when the quantum algorithm's input assumptions are granted to the classical one too (Tang 2019); no place."]
+    ]
+  },
+  {
+    "id": "stack",
+    "name": "The quantum stack",
+    "colour": 2,
+    "idea": "Between an algorithm and a pulse of microwaves lie many layers, each hiding the one below: programs, logical qubits, fault-tolerant gates, circuits, native gates, pulses and the physical devices themselves. Abstraction lets the field divide its labour. Its costs show where layers leak: crosstalk, leakage out of the qubit, and errors that are not the independent noise the layer above assumes.",
+    "stations": [
+      ["quantum-programming-languages", "The top: programs that describe algorithms and data, with type systems that forbid copying a qubit."],
+      ["quantum-intermediate-representations", "A shared language between front ends and back ends, such as OpenQASM 3 and QIR."],
+      ["resource-estimation", "Counting what an algorithm costs at the bottom of the stack; for RSA-2048 the estimate fell from about 20 million noisy qubits over eight hours (Gidney and Ekerå 2021) to under a million over about a week (Gidney 2025)."],
+      ["logical-qubits", "The layer fault tolerance provides: qubits whose errors fall as the code grows, at a cost of hundreds to thousands of physical qubits each."],
+      ["fault-tolerant-gates", "Logical operations built so that one fault cannot spread into an error the code cannot correct."],
+      ["decoding", "A classical layer inside the quantum one: syndromes must be decoded as fast as they arrive, about once a microsecond on superconducting hardware."],
+      ["circuit-synthesis", "Any gate can be approximated from a finite set with sequences only polylogarithmic in the accuracy (Solovay–Kitaev; Dawson and Nielsen 2006)."],
+      ["gate-decomposition", "Rewriting a circuit into the gates a device can actually perform."],
+      ["qubit-routing", "Mapping a circuit onto the chip's connectivity, inserting SWAPs where qubits are not neighbours."],
+      ["universal-gate-sets", "The contract between software and hardware: a finite gate set that approximates any operation."],
+      ["randomized-benchmarking", "Checking the contract: one average error per gate, meaningful only if the errors behave as the model assumes (Knill et al. 2008)."],
+      ["pulse-shaping", "Gates become control pulses; shapes such as DRAG suppress leakage into the transmon's third level (Motzoi et al. 2009)."],
+      ["optimal-control", "Numerical pulse design such as GRAPE (Khaneja et al. 2005), which can bypass the gate layer altogether."],
+      ["qubits", "The bottom: physical systems that are only approximately two-level, which is where leakage comes from."]
+    ],
+    "gaps": [
+      ["Solovay–Kitaev theorem", "Any finite universal gate set approximates every single-qubit gate to accuracy ε with a number of gates polylogarithmic in 1/ε (Kitaev 1997; Dawson and Nielsen 2006); no place."],
+      ["Leakage", "Errors that take a qubit out of its two-level subspace, which standard codes do not detect and which need dedicated reset or leakage-reduction units; no place."]
+    ]
+  },
+  {
+    "id": "quasiparticles",
+    "name": "Quasiparticles",
+    "colour": 3,
+    "idea": "Most of the particles in quantum science are not fundamental. A solid's excitations, phonons, holes, Cooper pairs, anyons and Majorana modes, behave like particles with their own masses, charges and statistics, and a quantum field's particles are the same idea at the bottom of nature. The lesson repeated across the map is that what counts as a particle is a property of the state as well as of the laws: change the ground state and the particles change.",
+    "stations": [
+      ["quantum-harmonic-oscillator", "The template: an oscillator's excitations come in equal quanta, added and removed by ladder operators."],
+      ["creation-and-annihilation-operators", "The language of quasiparticles: an excitation is whatever a creation operator adds to the ground state."],
+      ["quantum-fields", "Elementary particles as quanta of fields: the same construction applied to space itself."],
+      ["photons", "The quanta of the electromagnetic field."],
+      ["phonons", "Quanta of lattice vibration, which carry sound and heat."],
+      ["band-theory", "Electrons in a crystal move as if free, with an effective mass set by the band, and a missing electron behaves as a positively charged hole."],
+      ["spontaneous-symmetry-breaking", "A broken continuous symmetry brings gapless Goldstone quasiparticles, such as magnons in magnets and phonons in crystals (Goldstone 1961)."],
+      ["boseeinstein-condensation", "A weakly interacting condensate's excitations are Bogoliubov quasiparticles, sound-like at long wavelengths, which is why it flows without friction (Bogoliubov 1947)."],
+      ["cooper-pairs", "Two electrons bound through phonons act as a single boson."],
+      ["bcs-theory", "A superconductor's excitations are Bogoliubov quasiparticles, mixtures of electron and hole; stray ones poison superconducting qubits."],
+      ["quantum-hall-effect", "In the fractional effect quasiparticles carry a fraction of the electron's charge, e/3 measured in shot noise (de-Picciotto et al. 1997; Saminadayar et al. 1997)."],
+      ["anyons", "In two dimensions quasiparticles can be neither bosons nor fermions; anyonic statistics of fractional quantum Hall quasiparticles have been observed (Bartolomei et al. 2020; Nakamura et al. 2020)."],
+      ["majorana-zero-modes", "Quasiparticles that are their own antiparticles, bound to defects; a pair stores a qubit nonlocally."],
+      ["spin-liquids", "Spins that never order can fractionalise: a spinon carries an electron's spin without its charge."],
+      ["bosonization", "In one dimension the electron dissolves entirely into separate waves of spin and charge."],
+      ["standard-model", "Even mass can come from the ground state: the Higgs mechanism is the field-theory cousin of a superconductor's gap (Anderson 1963; Higgs 1964)."]
+    ],
+    "gaps": [
+      ["Fermi liquid theory", "Interacting electrons in a metal behave as long-lived quasiparticles with renormalised mass, in one-to-one correspondence with free electrons (Landau 1956); no place."],
+      ["Polaritons", "Mixed light–matter quasiparticles, such as exciton-polaritons in semiconductor microcavities, which can form condensates (Kasprzak et al. 2006); no place."]
+    ]
   }
 ]

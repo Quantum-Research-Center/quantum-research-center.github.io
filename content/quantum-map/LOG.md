@@ -264,3 +264,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 434 places.
 - Problems: none. / Relocations: none.
 - Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).
+
+## 2026-12-10 — Five more threads (33 in all); track T
+- Threads added: Spectra (15 stations, 4 fields), Time (14, 6), The classical simulation frontier (13, 4), The quantum stack (14, 3), Quasiparticles (16, 3).
+- Colours: chosen by ΔE, then Time moved from green to indigo so that the five new threads, which are likely to be viewed together, have distinct colours (Time and the classical frontier do not meet, so both could have been green). Each new thread is at least ΔE 31 from the threads it meets.
+- Confluences: 137 → 159. Quantum advantage now carries six threads (adding the classical frontier), level with measurement-based computation; anyons, eigenstate thermalization and band theory now carry five.
+- Gaps exposed (track E candidates): Random matrix theory, Nuclear magnetic resonance; Time crystals, Floquet engineering; Quantum Monte Carlo, Dequantization; Solovay–Kitaev theorem, Leakage; Fermi liquid theory, Polaritons.
+- Checked by eye: the five rivers together and the Quasiparticles panel.
+- Problems: none. / Relocations: none.
