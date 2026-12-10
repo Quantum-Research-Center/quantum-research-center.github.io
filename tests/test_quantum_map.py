@@ -294,7 +294,8 @@ class ThreadTests(unittest.TestCase):
     def test_only_threads_that_meet_need_different_colours(self):
         m = qmap.load()
         first = {s for s, _ in m.threads[0]['stations']}
-        apart = next(t for t in m.threads[1:] if not first & {s for s, _ in t['stations']})
+        taken = {t['colour'] for t in m.threads[1:] if first & {s for s, _ in t['stations']}}
+        apart = next(t for t in m.threads[1:] if not first & {s for s, _ in t['stations']} and t['colour'] not in taken)
         def share(t, m): t['colour'] = apart['colour']
         self.assertFalse([e for e in self.errors(share) if 'colour' in e])
         met = next(t for t in m.threads[1:] if first & {s for s, _ in t['stations']})

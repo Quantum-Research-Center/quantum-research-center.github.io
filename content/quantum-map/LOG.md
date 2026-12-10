@@ -246,3 +246,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the Interpretations territory and the Quantum mind card.
 - Report after: 426 places; 37 subfields.
 - Problems: none.
+
+## 2026-12-10 — Five more threads (28 in all); track T
+- Threads added: Dualities (16 stations, 4 fields), The energy gap (16, 5), Measurement as an engine (15, 4), Dissipation as a tool (13, 5), Quantum interfaces (14, 2).
+- Colours: chosen by ΔE; each new thread is at least ΔE 31 from the threads it meets (dualities–statistics and gap–entanglement are the closest new pairs). As before, threads that never meet share colours.
+- Confluences: 113 → 137. Measurement-based computation now carries six threads (stabilizer, entanglement, information and disturbance, nonclassicality, dualities, measurement as an engine), the most of any place; the toric code, topological order and quantum phase transitions now carry five.
+- Gaps exposed (track E candidates): Bosonization, Purification; Landau–Zener transitions; Measurement-induced phase transitions, Linear optical quantum computing; Optical pumping, Autonomous quantum error correction; Electromagnetically induced transparency.
+- Checked by eye: the five rivers together and the energy-gap panel.
+- Problems: none. / Relocations: none.
+- Test fix: the shared-colour test borrowed a colour from a thread that the first thread does not meet, without checking that no thread it does meet already used it; it now picks a free colour.

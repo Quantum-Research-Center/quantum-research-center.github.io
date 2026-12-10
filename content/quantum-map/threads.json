@@ -633,5 +633,137 @@
       ["classical-shadows", "Many properties predicted at once from few randomised measurements (Huang, Kueng and Preskill 2020)."]
     ],
     "gaps": []
+  },
+  {
+    "id": "dualities",
+    "name": "Dualities",
+    "colour": 6,
+    "idea": "Many of the field's breakthroughs are a change of description. Two theories that look unrelated turn out to be the same physics, and a question that is hard in one is easy in the other: strong coupling becomes weak, spins become fermions, channels become states, a computation becomes a ground state. Read across the map, dualities are how problems get solved by translation rather than by force.",
+    "stations": [
+      ["heisenberg-picture", "The first duality: evolve the states or evolve the observables. Every prediction is the same, and each picture makes different questions easy."],
+      ["path-integrals", "A third equivalent formulation, a sum over histories in place of operators on Hilbert space (Feynman 1948), natural for semiclassical limits and for fields."],
+      ["hadamard-gate", "The simplest duality in a circuit: the Hadamard gate swaps the X and Z bases, and so swaps bit flips with phase flips."],
+      ["css-codes", "Built from a classical code and its dual: one corrects bit flips, the other phase flips, and the Hadamard duality exchanges their roles (Calderbank and Shor 1996; Steane 1996)."],
+      ["toric-code", "Self-dual: shifting the lattice by half a cell and swapping X with Z exchanges vertex and plaquette checks, and so the electric and magnetic anyons."],
+      ["ising-model", "Kramers–Wannier duality maps the two-dimensional Ising model at high temperature onto itself at low temperature, which located the critical point before Onsager solved the model (Kramers and Wannier 1941)."],
+      ["gauge-symmetry", "Wegner's Ising gauge theory in three dimensions is dual to the ordinary three-dimensional Ising model (Wegner 1971), the prototype of dualities between gauge fields and matter."],
+      ["jordan-wigner-transformation", "Spins on a chain are fermions in disguise: the transformation turns the transverse-field Ising chain into free fermions and solves it exactly (Lieb, Schultz and Mattis 1961; Pfeuty 1970)."],
+      ["choijamiolkowski-isomorphism", "Every channel is a state: applied to half of a maximally entangled pair, a channel yields a state that encodes it completely, so questions about operations become questions about states (Jamiołkowski 1972; Choi 1975)."],
+      ["stinespring-dilation", "Every noisy channel is unitary evolution on a larger system with the environment discarded (Stinespring 1955); what the environment keeps defines the complementary channel, which holds exactly what the output loses."],
+      ["feynman-kitaev-clock", "A computation becomes a ground state: a circuit's history, entangled with a clock, is the lowest-energy state of a local Hamiltonian (Kitaev 1999), which is why estimating ground energies is QMA-complete."],
+      ["adiabatic-quantum-computing", "Through the same construction, adiabatic evolution and the circuit model are equivalent up to polynomial overhead (Aharonov et al. 2007)."],
+      ["measurement-based-computation", "Another equivalent model: a circuit becomes a pattern of single-qubit measurements on a cluster state (Raussendorf and Briegel 2001)."],
+      ["ads-cft-correspondence", "Gravity in anti-de Sitter space is the same theory as a conformal field theory on its boundary, with strong coupling on one side matching weak coupling on the other (Maldacena 1998)."],
+      ["holographic-codes", "The duality read as error correction: each bulk operator is encoded redundantly in the boundary, as in a quantum code (Almheiri, Dong and Harlow 2015; Pastawski et al. 2015)."],
+      ["string-theory", "A web of dualities, T-duality exchanging large and small circles and S-duality strong and weak coupling, joins the five superstring theories as limits of one (Witten 1995)."]
+    ],
+    "gaps": [
+      ["Bosonization", "In one dimension, interacting fermions are equivalent to free bosons, the basis of Luttinger-liquid theory (Haldane 1981); no place."],
+      ["Purification", "Every mixed state is part of a pure state of a larger system, unique up to a unitary on the extra part: the state-level twin of the Stinespring dilation; no place."]
+    ]
+  },
+  {
+    "id": "gap",
+    "name": "The energy gap",
+    "colour": 7,
+    "idea": "The energy between a system's ground state and its first excitation is a single number that decides an unexpected amount. It sets how slowly a state may be changed and still followed, how far correlations reach, whether a solid conducts, how well a qubit or a topological memory is protected, and how cold a device must be. Phase transitions are where it closes, and much of the field's engineering is the craft of opening it.",
+    "stations": [
+      ["particle-in-a-box", "Confinement opens a gap: the levels of a particle in a box are spaced in proportion to one over the square of its size, which is why quantum dots of different sizes glow in different colours."],
+      ["thermal-states", "A gap large compared with the thermal energy leaves a system in its ground state; a superconducting qubit at about 5 GHz must be cooled to some 10–20 mK."],
+      ["spectral-gap", "The gap above a many-body ground state. Whether a two-dimensional lattice model has one is undecidable in general (Cubitt, Pérez-García and Wolf 2015)."],
+      ["adiabatic-theorem", "A slowly changed system stays in its ground state if the change is slow compared with, roughly, the inverse square of the smallest gap along the way (Born and Fock 1928)."],
+      ["adiabatic-quantum-computing", "Its runtime is set by the smallest gap along the path; at first-order transitions the gap closes exponentially with size, and the speedup is lost there."],
+      ["quantum-phase-transitions", "A gap that closes as a parameter is tuned marks a quantum phase transition at zero temperature (Sachdev 2011)."],
+      ["quantum-criticality", "At the critical point the gap vanishes and the correlation length diverges as its inverse, leaving power-law correlations."],
+      ["area-law", "Gapped ground states in one dimension obey an area law for entanglement (Hastings 2007), and their correlations decay exponentially (Hastings and Koma 2006)."],
+      ["matrix-product-states", "Hence gapped chains are captured efficiently by matrix product states, the reason DMRG works so well in one dimension."],
+      ["band-theory", "Whether the Fermi level falls inside a band gap decides whether a crystal is a metal or an insulator; a semiconductor is an insulator with a small gap."],
+      ["quantum-hall-effect", "A gap between Landau levels, or a many-body gap in the fractional effect, makes each Hall plateau incompressible and its conductance exact."],
+      ["bcs-theory", "Pairing opens a gap of about 1.76 times the thermal energy at the critical temperature; no weak scattering can break a pair, so current flows without resistance (Bardeen, Cooper and Schrieffer 1957)."],
+      ["superconducting-qubits", "Two gaps at work: the superconducting gap suppresses quasiparticles, and the Josephson junction's nonlinearity separates the qubit transition from the next, so it can be driven alone."],
+      ["topological-order", "A gap above degenerate ground states that differ only globally: local perturbations below it cannot tell them apart, and their splitting falls exponentially with system size."],
+      ["majorana-zero-modes", "Zero-energy modes protected by a topological superconducting gap; measuring that gap is the key test of a device (Aghaee et al. 2023), and whether devices have passed it is contested."],
+      ["self-correcting-quantum-memory", "A gap is not enough when warm: the two-dimensional toric code is gapped, yet thermal anyons meet no energy barrier and its memory lasts a time independent of size (Alicki, Fannes and Horodecki 2009)."]
+    ],
+    "gaps": [
+      ["Landau–Zener transitions", "The probability of jumping across an avoided crossing swept at a finite rate, exponentially small in the gap squared over the sweep rate (Landau 1932; Zener 1932); no place."]
+    ]
+  },
+  {
+    "id": "measurement-engine",
+    "name": "Measurement as an engine",
+    "colour": 3,
+    "idea": "In textbooks a measurement ends a calculation; in the laboratory it increasingly drives one. Measuring and acting on the outcome can teleport states, entangle particles that never met, run a whole computation, apply gates that photons cannot, correct errors and hold a system in a state. Read across the map, measurement with classical feed-forward is a third primitive beside unitary gates and dissipation.",
+    "stations": [
+      ["projective-measurement", "The primitive: projection onto an eigenspace, picked at random by the Born rule, leaving the state changed."],
+      ["measurement-backaction", "The change a measurement makes is not only loss: it is a nonunitary operation that can be put to work."],
+      ["quantum-zeno-effect", "Measuring often enough freezes evolution, and partial measurements confine it to a chosen subspace (Misra and Sudarshan 1977)."],
+      ["state-preparation", "Detection heralds success: detecting one photon of a down-converted pair announces its partner, and a measurement can project a register into the state wanted."],
+      ["quantum-teleportation", "A Bell measurement and two classical bits move an unknown state onto a distant particle (Bennett et al. 1993)."],
+      ["entanglement-swapping", "A Bell measurement on two particles entangles their partners, which never interacted (Żukowski et al. 1993); every quantum repeater repeats this step."],
+      ["graph-states", "The resource a measurement-based computer consumes: qubits entangled along the edges of a graph by controlled-Z gates."],
+      ["measurement-based-computation", "All the computation is in single-qubit measurements on a cluster state, each basis chosen from earlier outcomes (Raussendorf and Briegel 2001)."],
+      ["photonic-qubits", "Photons barely interact, so their entangling gates come from measurement: detection after beam splitters gives probabilistic gates, made near-deterministic by teleportation (Knill, Laflamme and Milburn 2001)."],
+      ["fault-tolerant-gates", "Gate teleportation: a hard gate is applied by consuming a prepared state, a measurement and a correction (Gottesman and Chuang 1999), the usual route to the T gate."],
+      ["syndrome-measurement", "Error correction is measurement: stabilizer outcomes reveal errors while saying nothing about the encoded information."],
+      ["lattice-surgery", "Logical gates by measuring joint operators across neighbouring surface-code patches (Horsman et al. 2012)."],
+      ["dynamic-circuits", "Mid-circuit measurement with feed-forward in hardware, which lets constant-depth circuits prepare long-range entangled states."],
+      ["feedback-control", "Measuring continuously and acting on the record holds a system in a chosen state, such as photon-number states kept in a cavity by real-time feedback (Sayrin et al. 2011)."],
+      ["quantum-trajectories", "A monitored system follows a random trajectory. Averaged, trajectories give the master equation; one by one, they show entanglement that survives or collapses depending on how often the system is measured (Li, Chen and Fisher 2018; Skinner, Ruhman and Nahum 2019)."]
+    ],
+    "gaps": [
+      ["Measurement-induced phase transitions", "Random circuits interleaved with measurements switch from volume-law to area-law entanglement as the measurement rate rises (Li, Chen and Fisher 2018; Skinner, Ruhman and Nahum 2019); no place."],
+      ["Linear optical quantum computing", "Universal computation with single photons, beam splitters, detectors and feed-forward (Knill, Laflamme and Milburn 2001), the basis of fusion-based photonic architectures; no place."]
+    ]
+  },
+  {
+    "id": "dissipation-tool",
+    "name": "Dissipation as a tool",
+    "colour": 4,
+    "idea": "Losing energy and information to an environment is usually the enemy. Yet nothing gets cold, nothing is reset and no entropy leaves a computation without it. Designed with care, a bath becomes a tool: it cools atoms and mirrors, pumps qubits into a chosen state, and can hold an encoded state in place and correct its errors unaided. Where the thread on noise treats the environment as damage, this one treats it as a machine.",
+    "stations": [
+      ["dissipation", "Irreversible loss of energy to an environment; the useful question is which states it leaves behind."],
+      ["lindblad-equation", "The general form of Markovian open dynamics (Lindblad 1976; Gorini, Kossakowski and Sudarshan 1976): choose the jump operators and the steady state follows."],
+      ["relaxation", "Decay is unwanted while a qubit stores information and essential when it is reset, which needs a fast channel to a cold bath that can be switched on and off."],
+      ["landauer-principle", "Erasing a bit dissipates at least kT ln 2 of heat (Landauer 1961): every reset, and every round of error correction, must export entropy."],
+      ["laser-cooling", "Each absorbed photon is followed by spontaneous emission in a random direction, which carries entropy away (Hänsch and Schawlow 1975; Wineland and Dehmelt 1975)."],
+      ["sideband-cooling", "Driving the red motional sideband and letting the atom decay removes one quantum of motion per cycle, down to the ground state of the trap (Diedrich et al. 1989)."],
+      ["optomechanics", "The same idea with radiation pressure: a detuned cavity damps a mechanical resonator into its quantum ground state (Teufel et al. 2011; Chan et al. 2011)."],
+      ["algorithmic-cooling", "Compress entropy onto a few qubits and dump it into a bath through reset; repeated, this cools other qubits below the bath's temperature (Boykin et al. 2002)."],
+      ["reservoir-engineering", "Designing the bath so that its steady state is the one wanted, even an entangled one (Poyatos, Cirac and Zoller 1996; Kraus et al. 2008), and in principle running a whole computation (Verstraete, Wolf and Cirac 2009)."],
+      ["quantum-zeno-effect", "Strong dissipation acts like frequent measurement, confining the dynamics to a subspace that the bath leaves alone."],
+      ["cat-codes", "Engineered two-photon loss confines a resonator to a two-dimensional space of cat states and suppresses bit flips exponentially in their size (Mirrahimi et al. 2014; Leghtas et al. 2015; Lescanne et al. 2020)."],
+      ["single-photon-sources", "Spontaneous emission as a resource: an emitter whose decay a cavity speeds up and directs (the Purcell effect) releases one photon at a time."],
+      ["quantum-heat-engines", "A working medium cycled between a hot and a cold bath; the flow of heat through both is what lets work be extracted."]
+    ],
+    "gaps": [
+      ["Optical pumping", "Repeated absorption and spontaneous emission pump atoms into one chosen state, the standard way to prepare atomic and ion qubits (Kastler 1950); no place."],
+      ["Autonomous quantum error correction", "Error correction carried out by an engineered bath instead of measurement and feedback, as in dissipatively stabilised cat and binomial codes; no place."]
+    ]
+  },
+  {
+    "id": "interfaces",
+    "name": "Quantum interfaces",
+    "colour": 2,
+    "idea": "No single platform does everything: atoms and spins remember, superconducting circuits compute, photons travel. A large quantum machine will be a hybrid, and its weakest points will be where one carrier hands a state to another. The physics of each hand-off is a coupling, light to matter, motion to spin, microwave to optical, made stronger than every loss on either side.",
+    "stations": [
+      ["photons", "The only carrier that travels well: little decoherence in flight, but hard to store or to make interact."],
+      ["jaynes-cummings-model", "The basic interface: one emitter and one field mode exchanging an excitation at the vacuum Rabi frequency."],
+      ["cavity-qed", "Strong coupling, an exchange faster than the losses of both cavity and emitter, makes the hand-off coherent; atoms in optical cavities become network nodes (Reiserer and Rempe 2015)."],
+      ["circuit-qed", "The same physics with microwave photons and superconducting qubits, reaching strong coupling on a chip (Wallraff et al. 2004)."],
+      ["trapped-ion-qubits", "Inside one trap the interface is motion: shared phonons carry entangling gates between ions (Cirac and Zoller 1995)."],
+      ["diamond-nv-centers", "A spin emits a photon entangled with it, so distant spins can be entangled by detecting photons, as in a loophole-free Bell test (Hensen et al. 2015)."],
+      ["quantum-memories", "Storing a photon's state in atoms, often by electromagnetically induced transparency, and releasing it on demand (Fleischhauer and Lukin 2000)."],
+      ["optomechanics", "A mechanical resonator couples to both microwaves and light, the route many microwave-to-optical converters take."],
+      ["quantum-transduction", "Converting single quanta between microwave and optical frequencies, which superconducting processors need to join networks; efficiency and added noise remain far from what is needed."],
+      ["quantum-frequency-conversion", "Shifting photons from an emitter's wavelength to the low-loss telecom band by nonlinear optics, preserving their quantum state."],
+      ["photonic-interconnects", "Links between modules and chips, whose rate and fidelity set how far modular scaling can go."],
+      ["entanglement-distribution", "Interfaces stitched across distance: heralded entanglement between nodes, the raw material of a network."],
+      ["quantum-repeaters", "Memories and entanglement swapping beat the exponential loss of fibre, but only if every interface is efficient (Briegel et al. 1998; Duan et al. 2001)."],
+      ["distributed-quantum-computing", "Gates between processors by teleportation over these links, the plan for scaling beyond a single module."]
+    ],
+    "gaps": [
+      ["Electromagnetically induced transparency", "A control laser makes an opaque medium transparent and slows light to a crawl, so a photon's state can be written into atoms and read back (Harris 1997; Fleischhauer and Lukin 2000); no place."]
+    ]
   }
 ]
