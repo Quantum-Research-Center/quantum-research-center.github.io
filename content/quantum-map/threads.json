@@ -716,7 +716,7 @@
   {
     "id": "dissipation-tool",
     "name": "Dissipation as a tool",
-    "colour": 4,
+    "colour": 8,
     "idea": "Losing energy and information to an environment is usually the enemy. Yet nothing gets cold, nothing is reset and no entropy leaves a computation without it. Designed with care, a bath becomes a tool: it cools atoms and mirrors, pumps qubits into a chosen state, and can hold an encoded state in place and correct its errors unaided. Where the thread on noise treats the environment as damage, this one treats it as a machine.",
     "stations": [
       ["dissipation", "Irreversible loss of energy to an environment; the useful question is which states it leaves behind."],
@@ -887,5 +887,132 @@
       ["standard-model", "Even mass can come from the ground state: the Higgs mechanism is the field-theory cousin of a superconductor's gap (Anderson 1963; Higgs 1964)."]
     ],
     "gaps": []
+  },
+  {
+    "id": "tunnelling",
+    "name": "Tunnelling",
+    "colour": 1,
+    "idea": "A quantum particle can cross a barrier it lacks the energy to climb, with a probability that falls exponentially with the barrier's width and height. That one exponential runs through the map. It sets how fast nuclei decay, how electrons hop between atoms and through junctions, how qubits are built and coupled, how an annealer might escape a local minimum, and even how black holes radiate. Wherever a rate is exquisitely sensitive to a distance, tunnelling is usually the reason.",
+    "stations": [
+      ["potential-barriers", "Scattering from a barrier: part of the wave is reflected and part transmitted, even below the barrier's height."],
+      ["quantum-tunneling", "Transmission falls exponentially with the barrier's width and with the square root of the missing energy; Gamow, and Gurney and Condon, explained alpha decay this way (1928)."],
+      ["wkb-approximation", "The semiclassical formula for the exponent: the integral of the classically forbidden momentum across the barrier."],
+      ["hubbard-model", "Electrons hop between neighbouring atoms by tunnelling; the hopping amplitude against the on-site repulsion decides between metal and Mott insulator."],
+      ["josephson-effect", "Cooper pairs tunnel coherently through a thin insulator, carrying a supercurrent set by the phase difference across it (Josephson 1962)."],
+      ["superconducting-qubits", "Macroscopic quantum tunnelling of a junction's phase showed that a whole circuit can behave as one quantum degree of freedom (Devoret, Martinis and Clarke 1985)."],
+      ["quantum-dots", "Electrons tunnel on and off a dot one at a time, the Coulomb blockade behind single-electron transistors and spin readout."],
+      ["semiconductor-spin-qubits", "Two-qubit gates switch on the tunnel coupling between neighbouring dots, and with it the exchange interaction."],
+      ["majorana-zero-modes", "Sought by tunnelling spectroscopy as a zero-bias conductance peak (Mourik et al. 2012), evidence that has proved ambiguous."],
+      ["adiabatic-quantum-computing", "Quantum annealers hope to tunnel through tall, thin barriers that trap classical annealing; evidence that this yields a speedup is limited (Denchev et al. 2016)."],
+      ["standard-model", "The Higgs vacuum appears to be metastable, able to decay by tunnelling on a timescale far beyond the age of the universe (Coleman 1977; Degrassi et al. 2012)."],
+      ["hawking-radiation", "Black-hole radiation can be derived as particles tunnelling out through the horizon (Parikh and Wilczek 2000)."]
+    ],
+    "gaps": [
+      ["Scanning tunnelling microscope", "A sharp tip scanned over a surface, whose tunnelling current changes tenfold for each ångström of height, images single atoms (Binnig and Rohrer 1982); no place."],
+      ["Coulomb blockade", "Tunnelling onto a small island is blocked until a voltage pays the charging energy of one extra electron, so charge flows one electron at a time; no place."]
+    ]
+  },
+  {
+    "id": "vacuum",
+    "name": "The quantum vacuum",
+    "colour": 6,
+    "idea": "In quantum theory empty space is the ground state of every field, and it is not empty. Its fluctuations push plates together, shift atomic lines, make excited atoms decay, limit gravitational-wave detectors and seed photon pairs, and a horizon turns them into heat. Its structure, entangled across every surface and free to break the symmetries of the laws, decides what particles exist and what they weigh. Read across the map, the vacuum is the most consequential state in physics.",
+    "stations": [
+      ["quantum-harmonic-oscillator", "The seed: an oscillator's ground state keeps half a quantum of energy, and every mode of a field is an oscillator."],
+      ["quantum-fields", "A field is an oscillator at every point, and the vacuum is their joint ground state."],
+      ["vacuum-fluctuations", "In the vacuum a field has zero mean value but nonzero variance."],
+      ["casimir-effect", "Two plates restrict the vacuum's modes between them and are pushed together (Casimir 1948), measured by Lamoreaux (1997)."],
+      ["cavity-qed", "A cavity reshapes the vacuum: it can speed up spontaneous emission (Purcell 1946) or suppress it, and an atom trades energy with an empty cavity at the vacuum Rabi frequency."],
+      ["quantum-electrodynamics", "Vacuum fluctuations and polarisation shift hydrogen's levels (the Lamb shift) and the electron's magnetic moment, where theory and experiment agree to about a part in a trillion."],
+      ["renormalization", "The vacuum's infinite zero-point energy and self-interactions are absorbed into measured parameters; only differences are physical."],
+      ["squeezed-states", "Vacuum noise can be moved from one quadrature to the other; squeezed vacuum injected into gravitational-wave detectors reduces their quantum noise (Tse et al. 2019; Acernese et al. 2019)."],
+      ["spontaneous-parametric-down-conversion", "Vacuum fluctuations seed the splitting of a pump photon into a correlated pair."],
+      ["area-law", "A field's vacuum is entangled across any surface, with entropy proportional to its area (Bombelli et al. 1986; Srednicki 1993)."],
+      ["spontaneous-symmetry-breaking", "The vacuum need not share the symmetry of the laws, and which vacuum is chosen decides what excitations exist."],
+      ["standard-model", "The Higgs field's nonzero vacuum value gives the elementary particles their masses."],
+      ["hawking-radiation", "Near a horizon, infalling and distant observers disagree about what the vacuum is; the difference is thermal radiation (Hawking 1974)."]
+    ],
+    "gaps": [
+      ["Unruh effect", "An observer accelerating through the vacuum sees a thermal bath at a temperature proportional to the acceleration (Unruh 1976); no place."],
+      ["Cosmological constant problem", "Estimates of the vacuum's energy exceed the observed dark energy by many orders of magnitude, the largest mismatch in physics (Weinberg 1989); no place."]
+    ]
+  },
+  {
+    "id": "mean-field",
+    "name": "Mean fields and where they fail",
+    "colour": 10,
+    "idea": "The first move in almost every many-body problem is to replace a particle's countless interactions by their average: one particle in the field of all the others, solved self-consistently. It gives atomic and molecular orbitals, magnetism, superconductivity and condensates. Its failures teach as much as its successes: near critical points, in low dimensions and in strongly correlated materials, fluctuations and entanglement beyond the average take over, and much of modern many-body physics and quantum simulation lives there.",
+    "stations": [
+      ["variational-principle", "Why mean field gives an upper bound: Hartree–Fock is the variational principle with the trial states restricted to a single product of orbitals."],
+      ["hartreefock-method", "Each electron moves in the average field of the others, with exchange from antisymmetry, iterated until self-consistent (Hartree 1928; Fock 1930)."],
+      ["molecular-orbitals", "The language mean-field theory gives chemistry: electrons in orbitals spread over a whole molecule."],
+      ["configuration-interaction", "What the mean field misses, the correlation energy, recovered by mixing in excited configurations."],
+      ["coupled-cluster", "A systematic route beyond the mean field, exact if carried to all orders."],
+      ["density-functional-theory", "An exact rewriting as a mean-field-like problem (Kohn and Sham 1965), whose unknown exchange–correlation functional carries all the difficulty."],
+      ["ising-model", "Weiss's molecular field predicts ferromagnetism (1907) but gives the wrong critical exponents, and predicts order in one dimension, where there is none."],
+      ["quantum-criticality", "Near a critical point fluctuations dominate, and mean-field exponents hold only above an upper critical dimension."],
+      ["renormalization", "The tool that took over where mean field fails, explaining why exponents are universal (Wilson 1971)."],
+      ["boseeinstein-condensation", "The Gross–Pitaevskii equation, a mean field for the condensate's wavefunction, describes dilute condensates remarkably well (Gross 1961; Pitaevskii 1961)."],
+      ["bcs-theory", "Also a mean-field theory, a self-consistent pairing field, accurate because each Cooper pair overlaps with millions of others."],
+      ["hubbard-model", "Mean field predicts magnetism but not the Mott insulator; strong correlation needs methods beyond it."],
+      ["spin-liquids", "States with no mean-field description at all: no order, and long-range entanglement."],
+      ["quantum-de-finetti-theorem", "When mean field becomes exact: the reduced state of a few out of many symmetric particles is close to a mixture of products, which justifies mean-field limits for large systems."],
+      ["quantum-pcp-conjecture", "Product states approximate the ground energy of local Hamiltonians on high-degree graphs (Brandão and Harrow 2013), so a quantum PCP theorem must rely on low-degree interactions."],
+      ["semiclassical-gravity", "Gravity sourced by the average energy of quantum matter; it fails for masses in superposition of two places (Page and Geilker 1981)."]
+    ],
+    "gaps": [
+      ["Dynamical mean-field theory", "Keeps the full quantum dynamics of one site in a self-consistent bath, capturing the Mott transition that static mean fields miss (Georges, Kotliar, Krauth and Rozenberg 1996); no place."],
+      ["Landau theory of phase transitions", "Phases described by an order parameter and a free energy expanded in its powers, the general form of mean-field theory (Landau 1937); no place."]
+    ]
+  },
+  {
+    "id": "macroscopic",
+    "name": "Quantum at large scales",
+    "colour": 9,
+    "idea": "Quantum effects are usually small, but some appear at the scale of the laboratory: a superconducting ring whose magnetic flux is quantised, a gas whose atoms share one wavefunction, a resistance fixed by fundamental constants, a mirror cooled to its ground state, a molecule of two thousand atoms interfering with itself. These are where quantum mechanics becomes engineering, and where tests of its limits are most sensitive.",
+    "stations": [
+      ["boseeinstein-condensation", "Many thousands of atoms in one quantum state, first made in 1995 (Anderson et al. 1995; Davis et al. 1995)."],
+      ["superconductivity", "A macroscopic wavefunction: the flux through a superconducting ring is quantised in units of h/2e (Deaver and Fairbank 1961; Doll and Näbauer 1961)."],
+      ["josephson-effect", "Voltage and frequency are tied by fundamental constants alone, which is how the volt is realised."],
+      ["quantum-hall-effect", "Hall resistance quantised in fractions of h/e², reproducible to parts in a billion, which is how the ohm is realised (von Klitzing, Dorda and Pepper 1980)."],
+      ["superconducting-qubits", "Circuits of billions of electrons behaving as a single quantum degree of freedom, with quantised levels and tunnelling (Martinis, Devoret and Clarke 1985)."],
+      ["cat-codes", "Schrödinger's cat as a qubit: superpositions of coherent states with many photons, protected from bit flips by their separation."],
+      ["optomechanics", "Mechanical resonators cooled to their ground state and placed in superposition (O'Connell et al. 2010; Teufel et al. 2011)."],
+      ["standard-quantum-limit", "The kilogram mirrors of gravitational-wave detectors are pushed around by quantum noise, and their motion shows quantum correlations with light (Yu et al. 2020)."],
+      ["quantum-gravimetry", "Atom interferometers separate a single atom's wavepackets by up to half a metre to measure gravity (Kovachy et al. 2015)."],
+      ["double-slit-experiment", "Interference with molecules of about 2,000 atoms (Fein et al. 2019)."],
+      ["objective-collapse", "Each larger superposition tightens the bounds on collapse models."],
+      ["leggett-garg-inequalities", "Tests of macrorealism, the claim that large objects always have definite states."],
+      ["semiclassical-gravity", "The frontier: a mass big enough to produce measurable gravity, in superposition, to test whether gravity can entangle (Bose et al. 2017; Marletto and Vedral 2017)."]
+    ],
+    "gaps": [
+      ["Superfluidity", "Liquid helium-4 below 2.17 K flows without viscosity and carries quantised vortices (Kapitza 1938; Allen and Misener 1938); no place."],
+      ["Gravitationally mediated entanglement", "If two masses, each in superposition, become entangled only through gravity, gravity cannot be a classical field (Bose et al. 2017; Marletto and Vedral 2017); no place."]
+    ]
+  },
+  {
+    "id": "laser",
+    "name": "Coherent light as a tool",
+    "colour": 12,
+    "idea": "Almost every quantum experiment begins with a laser. A laser's light is the most classical quantum state, a coherent state, and that is its strength: it can be stabilised to a part in 10¹⁶ or better, tuned to one atomic line, focused to a micron and pulsed in femtoseconds. Lasers cool and trap atoms, drive and read out qubits, keep time, pump photon pairs and carry keys. Read across the map, the laser is the common instrument behind platforms that otherwise share nothing.",
+    "stations": [
+      ["coherent-states", "A laser's output: the quantum state closest to a classical wave, with Poisson photon statistics (Glauber 1963)."],
+      ["laser-cooling", "Light tuned just below resonance slows atoms to microkelvin temperatures (Chu, Cohen-Tannoudji and Phillips, Nobel Prize 1997)."],
+      ["sideband-cooling", "And further, to the motional ground state of a trapped ion."],
+      ["optical-pumping", "Polarised laser light prepares atoms in one chosen state."],
+      ["neutral-atom-qubits", "Atoms held in arrays of optical tweezers, rearranged by moving beams, and entangled through laser excitation to Rydberg states."],
+      ["trapped-ion-qubits", "Laser beams couple an ion's internal state to its motion to make gates, with two-qubit fidelities above 99.9%."],
+      ["diamond-nv-centers", "Green laser light resets the spin and reads it out through its fluorescence."],
+      ["coherent-control", "Shaped laser fields steer quantum systems, from chemical reactions to qubit gates."],
+      ["atomic-clocks", "A laser locked to an atomic line is the clock, and a frequency comb counts its oscillations (Hall and Hänsch, Nobel Prize 2005)."],
+      ["optical-interferometry", "Coherence lets light measure distance to a fraction of its wavelength; LIGO resolves arm-length changes about a thousandth of a proton's width."],
+      ["spontaneous-parametric-down-conversion", "A laser pump splits in a nonlinear crystal into entangled photon pairs, the workhorse source of quantum optics."],
+      ["decoy-state-protocols", "Attenuated laser pulses sometimes carry two photons; decoy states expose an eavesdropper who exploits that (Hwang 2003; Lo, Ma and Chen 2005)."]
+    ],
+    "gaps": [
+      ["Laser", "Light amplified by stimulated emission in a cavity, coherent and nearly monochromatic (Schawlow and Townes 1958; Maiman 1960); no place."],
+      ["Optical tweezers", "A tightly focused beam traps small particles or single atoms at its focus (Ashkin 1970; Ashkin et al. 1986), the basis of neutral-atom arrays; no place."],
+      ["Optical frequency combs", "Mode-locked lasers whose evenly spaced lines link optical frequencies to microwave standards, making optical clocks countable (Hall 2006; Hänsch 2006); no place."]
+    ]
   }
 ]

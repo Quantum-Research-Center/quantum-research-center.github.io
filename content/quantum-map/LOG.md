@@ -281,3 +281,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 444 places.
 - Problems: none. / Relocations: none.
 - Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).
+
+## 2026-12-10 — Five more threads (38 in all); track T
+- Threads added: Tunnelling (12 stations, 4 fields), The quantum vacuum (13, 3), Mean fields and where they fail (16, 4), Quantum at large scales (13, 4), Coherent light as a tool (12, 2).
+- Mean fields first stayed inside one field; three stations outside it (the variational principle, the quantum de Finetti theorem, the quantum PCP conjecture) were added because they carry the argument (why mean field is an upper bound, when it becomes exact, and what it implies for quantum PCP), not to meet the two-field rule.
+- Colours: chosen by ΔE. Quantum at large scales meets seventeen threads and could do no better than ΔE 23 from Dissipation as a tool, so Dissipation as a tool moved from red to brown (ΔE 39 from everything it meets). The closest meeting pair on the map is still fourier–stabilizer at ΔE 25.
+- Confluences: 159 → 177. Hubbard model and quantum Hall effect now carry six threads, level with measurement-based computation and quantum advantage.
+- Gaps exposed (track E candidates): Scanning tunnelling microscope, Coulomb blockade; Unruh effect, Cosmological constant problem; Dynamical mean-field theory, Landau theory of phase transitions; Superfluidity, Gravitationally mediated entanglement; Laser, Optical tweezers, Optical frequency combs.
+- Checked by eye: the five rivers together and the quantum vacuum panel.
+- Problems: none. / Relocations: none.
