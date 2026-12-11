@@ -420,3 +420,13 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 495 places; Quantum mechanics 105 described, 17 stubs.
 - Problems: none. / Relocations: none.
 - Next: track D for the last Quantum mechanics stubs (Foundations, Open quantum systems), or track P, a page for Hilbert space.
+
+## 2026-12-11 — Foundations and Open quantum systems; track D
+- Described the last seventeen Quantum mechanics stubs, with sources. Foundations: measurement problem, EPR paradox, Bell inequalities (CHSH, the 2015 loophole-free tests), contextuality, Kochen–Specker theorem, decoherence, classical limit. Open quantum systems: system–environment coupling (Caldeira–Leggett, spin–boson), master equations (Nakajima–Zwanzig, Redfield), Lindblad equation (GKS; Lindblad), Markovian and non-Markovian dynamics (Breuer–Laine–Piilo; Rivas–Huelga–Plenio), quantum trajectories, dissipation, dephasing, relaxation and dynamical decoupling.
+- Quantum mechanics is now fully described: 122 places, no stubs. It is the first continent with none.
+- Aliases added for search (Bell's theorem, CHSH inequality, Schrödinger's cat, Ehrenfest's theorem, quantum jumps, spin echo, …). A proposed alias for Dissipation, "amplitude damping", was dropped because it is the name of another place; a check across the map found no other alias that names a different place.
+- Roads unchanged.
+- Checked by eye: the Lindblad equation card, its equation fitting the card's width.
+- Report after: 495 places; topics 202 described, 1 paged, 249 stubs, all stubs in the other five continents.
+- Problems: none. / Relocations: none.
+- Next: track P, a page for Hilbert space, the top candidate, now that it has a summary and sources; or track D in Quantum information, whose stubs include the entanglement and channel basics many routes pass through.
