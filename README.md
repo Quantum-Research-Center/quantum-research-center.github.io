@@ -43,31 +43,23 @@ source. Sources such as `content/` and `scripts/` are not published. It also che
 
 ## Organization project websites
 
-The organization site owns `quantumresearch.center`. GitHub Pages automatically
-serves each organization's published project site at
-`https://quantumresearch.center/<repository-name>/` when that project has no
-custom domain of its own. No route or checkout for each project is needed here.
-See [GitHub's custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories).
+The organization site owns `quantumresearch.center`, and every public repository of the organization appears at
+`https://quantumresearch.center/<repository-name>/`, in one of two ways:
 
-For every project repository:
+- **Published by the main site (no setup).** Each deploy, and an hourly scheduled run, copies every other public
+  repository into the site under its name (`scripts/project_sites.py`): its files as they are when it has an
+  `index.html` at the top, otherwise a page made from its README with a link to the repository. Pushes to a
+  project therefore appear within the hour, or at once by running the workflow by hand from the Actions tab.
+- **Published by the project itself.** A repository with GitHub Pages enabled (for example one that needs a
+  build step, like `impossibilities`) is left alone: GitHub serves its own Pages site at the same address.
+  Select **GitHub Actions** as its Pages source, deploy its built output with a Pages workflow, and leave its
+  custom domain unset. See
+  [GitHub's custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories).
 
-1. Provide a static web edition with an `index.html` entry point.
-2. Enable Pages in that repository's **Settings → Pages**. For a plain static
-   repository, publish from `main` and `/` (or `/docs`). For a generated site,
-   select **GitHub Actions** and deploy its built output using a Pages workflow.
-3. Leave the project's custom domain unset; do not add a project `CNAME` for
-   `quantumresearch.center`.
-4. Use relative asset/navigation links or configure the build base path as
-   `/<repository-name>/`. Root-relative paths such as `/assets/` point to the
-   main website instead of the project.
-5. Verify the deployed URL and set the repository's About website link to it.
-   A repository without an enabled, successful Pages deployment has no project site.
-
-Keep project names distinct from main-site sections such as `education`,
-`research`, and `tools`. Project content and deployment remain in each project
-repository; this website's workflow publishes only this repository.
-
-After a rename, update the project's base path and website link, and redeploy it.
+Either way, use relative asset and navigation links, or root-relative ones that include `/<repository-name>/`;
+plain root-relative paths such as `/assets/` point to the main website instead of the project. Private,
+archived and forked repositories are not published, and a repository named like a section of the main site
+(`education`, `research`, `tools`, ...) is skipped so it cannot replace that section.
 
 ## Styles and accessibility
 

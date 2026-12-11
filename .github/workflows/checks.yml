@@ -1,11 +1,15 @@
 # Every push to main of the organization repository builds the whole site from its sources and publishes it;
 # the built pages are never committed. The checks and tests run before the push, on the pushing machine
 # (scripts/check_all.sh, installed as the pre-push hook), so this workflow only builds and deploys.
+# Every other public repository of the organization is published with it under /<repository>/
+# (scripts/project_sites.py); the hourly run picks up pushes to those repositories.
 name: Site deployment
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "41 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +29,10 @@ jobs:
         run: python3 -m pip install -r requirements.txt
       - name: Build the site
         run: python3 scripts/build_all.py --publish _site
+      - name: Publish the organization's other repositories under /<repository>/
+        run: python3 scripts/project_sites.py _site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
