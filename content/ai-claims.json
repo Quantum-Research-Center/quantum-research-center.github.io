@@ -1,6 +1,48 @@
 {
-  "reviewed_on": "2026-12-10",
+  "reviewed_on": "2026-12-11",
   "claims": [
+    {
+      "id": "four-cycle-quantum-query-lower-bound-lee",
+      "date": "2026-12-10",
+      "field": "Quantum computing (query complexity)",
+      "problem": "Whether detecting a four-cycle in an \\(N\\)-vertex graph needs more than \\(O(N)\\) quantum queries",
+      "known_since": "The best lower bound was the \\(\\Omega(N)\\) inherited from unstructured search against an \\(\\widetilde O(N^{5/4})\\) algorithm (Childs and Kothari, 2012; Le Gall, 2014); Gilani and Zhou listed the four-cycle as open in 2026.",
+      "claimant": "Troy Lee",
+      "ai": "GPT-6.2 Astra (OpenAI) obtained the results 'with minimal input' from the author; Claude Opus 5.5 (Anthropic) developed the Lean formalization, audited step by step by GPT-6.2 Astra, and wrote a preliminary draft",
+      "claim": "Lower bound \\(\\Omega(N^{19/18})\\) and a log-free \\(O(N^{5/4})\\) algorithm, both formalized in Lean 4",
+      "verification": "formal",
+      "summary": "The preprint proves that every bounded-error quantum algorithm needs \\(\\Omega(N^{19/18})\\) adjacency queries to detect a four-cycle, the first superlinear bound for a bipartite pattern, and removes the logarithmic factors from the \\(O(N^{5/4})\\) upper bound. The author credits GPT-6.2 Astra with the results and Claude Opus 5.5 with the Lean formalization of both theorems, published in a public repository. Senge obtained the same lower bound independently as a special case of a bound for all 2-connected patterns; we have not built the Lean development.",
+      "sources": [
+        {
+          "label": "Lee, arXiv:2612.16258 (section 'AI use')",
+          "url": "https://arxiv.org/abs/2612.16258"
+        },
+        {
+          "label": "Lean formalization (quantum-query-problems, four-cycle)",
+          "url": "https://github.com/troyjlee/quantum-query-problems/tree/main/four-cycle"
+        }
+      ],
+      "paper": "2612.16258"
+    },
+    {
+      "id": "three-party-linear-entropy-polytope-morelli-huber",
+      "date": "2026-12-10",
+      "field": "Quantum information (entropy inequalities)",
+      "problem": "The complete list of linear inequalities obeyed by the linear entropies of three quantum systems",
+      "known_since": "Strong subadditivity fails for the linear entropy, and Rains's shadow inequalities (1999) were known not to describe the three-party set completely.",
+      "claimant": "Simon Morelli and Felix Huber",
+      "ai": "Claude Opus (Anthropic): the authors state that 'large parts of the proof of Thm B have been found with Claude Opus', Theorem B being the operator inequalities, and that it was also used to refine the text",
+      "claim": "Complete characterization: the convex hull of three-party linear entropy vectors is a polytope with 15 vertices and 22 facets, cut out by \\(\\tau\\le1\\), Rains's inequalities and four new families",
+      "verification": "unverified",
+      "summary": "The preprint characterises every linear inequality between the linear entropies of three quantum systems, adding four new families to Rains's shadow inequalities, three of which hold as operator inequalities in the Löwner order. The authors credit Claude Opus with large parts of the proof of the operator inequalities. Our numerical checks (random states, the polytope's vertices and facets, and the GHZ counterexample to the fourth operator inequality) agree with the paper; no independent review or formal proof has been reported.",
+      "sources": [
+        {
+          "label": "Morelli and Huber, arXiv:2612.17074 (AI statement)",
+          "url": "https://arxiv.org/abs/2612.17074"
+        }
+      ],
+      "paper": "2612.17074"
+    },
     {
       "id": "lovasz-theta-entanglement-assisted-li",
       "date": "2026-12-09",
@@ -730,6 +772,28 @@
         "matrix-multiplication"
       ],
       "article": "matrix-multiplication-exponent-nine-fourths"
+    },
+    {
+      "id": "hadwiger-covering-3d-gemini",
+      "date": "2026-11-24",
+      "field": "Mathematics (convex geometry)",
+      "problem": "Hadwiger's covering conjecture in dimension three: every convex body in \\(\\mathbb R^3\\) is covered by eight smaller homothetic copies of itself",
+      "known_since": "Posed by Hadwiger (1957), with equivalent forms by Levi, Gohberg and Markus and by Boltyanski; settled in the plane by Levi (1955), while in three dimensions the best general bound before this claim was fourteen copies (Prymak).",
+      "claimant": "Dor Aiger, Sariel Har-Peled and Goran Žužić",
+      "ai": "Gemini 4 Carbon (Google): the AI disclosure states that an experimental harness built on it discovered the proof and that an agentic harness produced the Lean 4 formalization",
+      "claim": "Proof claimed of the three-dimensional case, \\(c(K)\\le8\\) for every convex body \\(K\\subset\\mathbb R^3\\), with a Lean 4 formalization",
+      "verification": "formal",
+      "summary": "The preprint claims a proof that every three-dimensional convex body can be covered by eight smaller homothetic copies, the case of Hadwiger's conjecture that had resisted since 1957. The authors' AI disclosure credits an experimental harness on Gemini 4 Carbon with discovering the proof and an agentic harness with the Lean 4 formalization, which version 3 ships in its ancillary files. We have not built the Lean archive, and no independent expert assessment has been published.",
+      "sources": [
+        {
+          "label": "Aiger, Har-Peled and Žužić, arXiv:2611.32334 (AI disclosure; Lean 4 archive in the ancillary files)",
+          "url": "https://arxiv.org/abs/2611.32334"
+        },
+        {
+          "label": "Interesting Engineering, report on the Gemini-assisted proof",
+          "url": "https://interestingengineering.com/ai-robotics/gemini-assisted-proof-hadwiger-covering-conjecture"
+        }
+      ]
     },
     {
       "id": "f-routing-linear-entanglement-bogner",

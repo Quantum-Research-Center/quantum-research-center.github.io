@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-10",
+ "checked_on": "2026-12-11",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -1179,6 +1179,7 @@
    "https://openai.com/index/rakuten-2024",
    "https://openai.com/index/ramp",
    "https://openai.com/index/reasoning-models-chain-of-thought-controllability",
+   "https://openai.com/index/reconstructing-molecular-structures-with-ai",
    "https://openai.com/index/red-teaming-network",
    "https://openai.com/index/reducing-bias-and-improving-safety-in-dall-e-2",
    "https://openai.com/index/reimagining-advertising-with-ai",
@@ -1454,6 +1455,7 @@
    "https://openai.com/index/zenken",
    "https://openai.com/index/zico-kolter-joins-openais-board-of-directors",
    "https://openai.com/openai-o1-contributions",
+   "https://openai.com/policies/au-privacy-information",
    "https://openai.com/signals/research/2026q1-update"
   ],
   "openai-math-preprints": [
@@ -2268,6 +2270,7 @@
    "https://deepmind.google/blog/accelerating-discovery-of-liver-disease-mechanisms/",
    "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/",
    "https://deepmind.google/blog/accelerating-the-frontiers-of-scientific-discovery-googles-40m-commitment-to-the-genesis-mission/",
+   "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
    "https://deepmind.google/blog/advancing-private-ai-compute-with-secure-server-side-memory/",
    "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity/",
    "https://deepmind.google/blog/ai-co-clinician/",
@@ -2563,6 +2566,7 @@
    "https://www.anthropic.com/news/policy",
    "https://www.anthropic.com/news/product",
    "https://www.anthropic.com/news/public-benefit-fund",
+   "https://www.anthropic.com/news/risk-report-updates",
    "https://www.anthropic.com/news/roadshow-launch",
    "https://www.anthropic.com/news/s1-sec",
    "https://www.anthropic.com/news/safeguards",
@@ -2571,6 +2575,7 @@
   ],
   "anthropic-research": [
    "https://www.anthropic.com/research/2026-midterms",
+   "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
    "https://www.anthropic.com/research/agents-judgment-calls",
    "https://www.anthropic.com/research/ai-expectations-gap",
    "https://www.anthropic.com/research/alignment-assessment-ukaisi",

@@ -1,0 +1,45 @@
+{
+  "id": "2612.15921",
+  "topic": "foundations",
+  "title": "A proof that two-branch classical models cannot exceed 1/4 on a no-input coherence witness, and why the quantum value is a branch count",
+  "authors": "Yang Xiang",
+  "submitted": "2026-12-10",
+  "version": "v1",
+  "kind": "Theory",
+  "problem": "Bibak, Del Santo and Dakić proposed a witness \\(C_n\\) of single-particle coherence in a ring of \\(n\\) parties fed by independent single-particle sources, detectable without any change of measurement setting. They found numerically that classical models reach at most \\(C_n=1/4\\) for \\(n\\le10\\) and conjectured this for all \\(n\\), while the quantum value is \\(1/2-2^{-n}\\). Is the classical bound true in general, and what exactly does the gap measure?",
+  "result": "The conjecture holds for every \\(n\\ge2\\). For the classical two-branch model, \\(C_n\\) equals \\(\\tfrac{\\gamma(1-\\gamma)}2\\,|g(\\mathbf r,\\mathbf s)|\\) for a multilinear function \\(g\\) of the parties' output biases, so its maximum sits at a vertex of a hypercube and is \\(1/4\\); the paper also characterises every model that attains it. A mixture of \\(m\\) product branches reaches at most \\(\\tfrac12(1-1/m)\\), with supremum \\(\\tfrac12(1-1/\\min(m,2^{n-1}))\\), and the quantum distribution is exactly the equal-weight mixture of \\(2^{n-1}\\) deterministic branches.",
+  "significance": "The proof replaces a numerical observation by a closed-form identity and shows precisely what the witness certifies. The violation excludes classical models whose shared randomness takes at most two values, which the ring topology enforces through postselection; it does not exclude classical models with more branches. The paper also gives the fully local bound \\(2^{\\lceil N/2\\rceil}\\) for the Svetlichny operator.",
+  "limitations": "The result concerns the classical model of the original Letter, in which postselection leaves two source configurations. As the paper stresses, without a bound on the number of branches the classical set contains the quantum value, so the witness is only as strong as the topological argument that fixes \\(m=2\\). The work is a single-author analysis of an existing witness, with no experiment.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-11: Sections II to VII in full; Appendix A by statement. Editorial checks: identity (11) agrees with the definition of \\(C_n\\) to \\(3\\times10^{-16}\\) on 600 random two-branch models with \\(n=3,4,5\\); numerical maximisation over two-branch models gives exactly \\(0.25\\) for \\(n=3\\) to \\(6\\); random \\(m\\)-branch models stay below \\(\\tfrac12(1-1/m)\\), and the construction with \\(m\\) distinct even-parity vertices attains it; and brute force over deterministic strategies gives the Svetlichny bound \\(2,4,4,8,8\\) for \\(N=2\\) to \\(6\\), equal to \\(2^{\\lceil N/2\\rceil}\\).",
+  "verified_on": "2026-12-11",
+  "methods_source_section": "Sections III and IV (identity (11), Lemmas 1 and 2, Theorem 3) and Section VI (Theorem 6)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "In a ring network each neighbouring pair of parties shares a source that emits a single particle, and the experiment keeps only the runs in which every party receives exactly one particle. Classically, the surviving runs are those in which all sources send clockwise or all send anticlockwise, so the joint distribution is a mixture of two product distributions with weight \\(\\gamma\\). The witness \\(C_n\\) compares the products of probabilities of pairs of distinct even-parity outcomes with those of odd-parity outcomes; in the quantum protocol the postselected outcomes are uniform over even parity, giving \\(C_n^Q=1/2-2^{-n}\\).",
+    "The paper first computes \\(C_n\\) exactly. Using \\(E+O=1\\) and the parity formula for product distributions, it obtains \\[C_n=\\frac{\\gamma(1-\\gamma)}2\\Bigl|\\prod_ir_i+\\prod_is_i-2\\prod_i\\frac{r_i+s_i}2\\Bigr|,\\] where \\(r_i,s_i\\in[-1,1]\\) are the biases of party \\(i\\) in the two branches. The bracket is affine in each bias, so its extremes are at \\(r_i,s_i=\\pm1\\), where it is at most 2 in absolute value. Hence \\(C_n\\le\\gamma(1-\\gamma)\\le1/4\\), with equality exactly when \\(\\gamma=1/2\\), the biases are at vertices, the two products agree and the branches differ somewhere.",
+    "The same reasoning with \\(m\\) branches gives \\(C_n\\le\\tfrac12(1-\\sum_j\\gamma_j^2)\\le\\tfrac12(1-1/m)\\), reached by mixing \\(m\\) distinct even-parity deterministic outcomes. Since the quantum distribution is itself the uniform mixture of the \\(2^{n-1}\\) even-parity outcomes, the quantum–classical gap \\(1/4-2^{-n}\\) is the gap between two branches and \\(2^{n-1}\\). Section VII places \\(C_n\\) beside the CHSH and Svetlichny operators: all three are multilinear, but only for \\(C_n\\) do the variables have to be pushed to the vertices first.",
+    "The analysis leaves the operational question where the original Letter put it. The witness certifies coherence because the ring allows only two source configurations; networks with more sources or several particles per source would raise the classical ceiling, and the paper's bound shows by how much."
+  ],
+  "methods": [
+    {
+      "technique": "Reducing a nonlinear witness to a multilinear function of biases",
+      "explanation": "\\(C_n\\) is quadratic in the probabilities, so its classical maximum is not obviously at a deterministic point. Rewriting it through parity sums makes it multilinear in the local biases, and multilinear functions on a cube peak at vertices.",
+      "math": [
+        "For a product distribution \\(u\\), \\(\\sum_{\\vec a}(-1)^{|\\vec a|}u(\\vec a)=\\prod_i(u_i(0)-u_i(1))\\). Applying this to \\(p\\) and to \\(p^2\\), and using \\(p_i(0)^2-p_i(1)^2=r_i\\) and \\(p_i(0)q_i(0)-p_i(1)q_i(1)=(r_i+s_i)/2\\), gives \\[\\sum_{\\vec a}(-1)^{|\\vec a|}p(\\vec a)^2=\\gamma^2\\prod_ir_i+(1-\\gamma)^2\\prod_is_i+2\\gamma(1-\\gamma)\\prod_i\\frac{r_i+s_i}2 .\\] Since \\(C_n=\\tfrac12|(E-O)-\\sum(-1)^{|\\vec a|}p^2|\\) and \\(E-O=\\gamma\\prod r_i+(1-\\gamma)\\prod s_i\\), the terms combine into identity (11).",
+        "At a vertex, \\((r_i+s_i)/2\\) is \\(0\\) wherever the branches differ, so either the branches coincide and \\(g=0\\), or the last product vanishes and \\(g=\\prod r_i+\\prod s_i\\in[-2,2]\\). Editorial remark: the identity also shows why two branches cannot imitate the quantum distribution, since the quantum value requires \\(\\sum_j\\gamma_j^2=2^{-(n-1)}\\), a uniform spread over \\(2^{n-1}\\) distinct outcomes."
+      ],
+      "transfer": "Many network witnesses are polynomials in output probabilities. Rewriting them in terms of local biases, where they often become multilinear, reduces their classical bounds to a finite check over vertices."
+    },
+    {
+      "technique": "Counting branches with the collision probability of the shared variable",
+      "explanation": "Once every branch is deterministic, each pair of distinct branches contributes at most its product of weights, and the total is one minus the collision probability of the shared random variable. That turns the bound into a statement about how many values the shared variable takes.",
+      "math": [
+        "For \\(m\\) branches with weights \\(\\gamma_j\\), Lemma 5 gives \\(C_n=\\tfrac12|\\sum_{j,k}\\gamma_j\\gamma_k(P_j-M_{jk})|\\), with \\(P_j\\) the product of biases of branch \\(j\\) and \\(M_{jk}\\) the product of averaged biases of branches \\(j\\) and \\(k\\). At a vertex \\(|P_j-M_{jk}|\\le1\\) and the diagonal terms vanish, so \\[C_n\\le\\frac12\\sum_{j\\ne k}\\gamma_j\\gamma_k=\\frac12\\Bigl(1-\\sum_j\\gamma_j^2\\Bigr)\\le\\frac12\\Bigl(1-\\frac1m\\Bigr).\\]",
+        "For \\(m>2^{n-1}\\) branches, grouping those that coincide and splitting the groups by parity shows that the even-parity weight \\(\\alpha\\) gives \\(F\\le\\alpha^2(1-2^{-(n-1)})\\), so the supremum saturates at the quantum value. Editorial remark: an observed \\(C_n>\\tfrac12(1-1/m)\\) therefore lower-bounds the number of values of any classical shared variable, a dimension witness for classical randomness in the network."
+      ],
+      "transfer": "Bounding a correlation functional by the collision probability of a hidden variable gives dimension witnesses for classical shared randomness. The argument applies to other network scenarios where postselection limits the number of source configurations."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-11"
+}

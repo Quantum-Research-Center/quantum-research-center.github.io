@@ -1,0 +1,84 @@
+{
+  "slug": "ibm-quantum-investor-day-30-billion-projection",
+  "title": "IBM tells investors quantum could bring in $30 billion a year within a decade",
+  "summary": "At an investor event on 10 December 2026, IBM projected a quantum book of business of nearly US$5 billion a year by 2030 and US$30 billion in annual quantum revenue potential within a decade. Both are forecasts, the second based on IBM's own roadmap and a report it commissioned from BCG; the technical figures given with them restate milestones IBM had already announced.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a row of quantum processor chips of growing size, with a rising bar chart whose later bars are drawn as dashed outlines to mark projections."
+  },
+  "key_points": [
+    "IBM said on 10 December 2026 that it projects a quantum book of business of nearly US$5 billion a year by 2030, a measure it defines as quantum signings less revenue recognized, so contracted work not yet booked as revenue.",
+    "It also projects US$30 billion in annual quantum revenue potential within a decade; a footnote says this rests on an analysis of IBM's roadmap milestones and a proprietary BCG report commissioned by IBM.",
+    "The operating figures given with the forecast are company statements: about 350 organizations running quantum workloads, a cloud fleet online 97 percent of the time running 1.5 billion circuits a day, and Nighthawk r2 completing up to 7,500 operations on 120 qubits.",
+    "No new hardware result was announced; the release restates the plan for a 520-qubit Nighthawk r3 in 2027 and a linked pair of more than 1,000 qubits."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-11",
+  "status": "published",
+  "topic": "companies",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "IBM held an investor event on its quantum business at IBM Research headquarters in Yorktown Heights, New York, on 10 December 2026, and announced two projections. The first is a quantum book of business of nearly US$5 billion a year by 2030. The release defines book of business as quantum signings less revenue recognized: roughly, the value of contracts signed but not yet earned, which says how much work is committed rather than how much money has come in.",
+        "The second is US$30 billion in annual quantum revenue potential within a decade. A footnote gives its basis as an analysis of IBM's roadmap milestones together with a proprietary report on the quantum computing landscape by the consultancy BCG, commissioned by IBM. “We expect to realize $30 billion in annual revenue potential from quantum within a decade,” said Arvind Krishna, IBM's chairman and chief executive. Quartz, reporting the same day, gives the same two figures and the same definition."
+      ],
+      "stats": [
+        {
+          "value": "~$5B",
+          "label": "annual quantum book of business projected for 2030"
+        },
+        {
+          "value": "$30B",
+          "label": "annual quantum revenue potential projected within a decade"
+        },
+        {
+          "value": "~350",
+          "label": "organizations running quantum workloads, company figure"
+        }
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "What stands behind the forecast",
+      "paragraphs": [
+        "The release lists the year's steps as evidence. On hardware, it says Nighthawk r2, IBM's current processor, runs up to 100,000 circuits a second and accurately completes up to 7,500 operations on 120 qubits, and that the cloud fleet is online 97 percent of the time and runs 1.5 billion circuits a day. For 2027 it repeats the plan to reach 10,000 operations on the 520-qubit Nighthawk r3 and then to link two r3 processors into one system of more than 1,000 qubits, a plan we covered in November. It also cites demonstrations of modular cryogenics and long-range interconnects in 2026, without figures.",
+        "On the business side it lists a plan to invest more than US$10 billion in quantum over five years, announced earlier in the year; the acquisition of HRL Laboratories in August, which adds silicon spin qubits to IBM's superconducting approach; and Anderon, the quantum foundry IBM set up, which finalized a US$1 billion award under the CHIPS and Science Act in September, matched by US$1 billion from IBM, and in December signed a manufacturing agreement with Rigetti Computing. IBM was also selected in October for Stage C of DARPA's Quantum Benchmarking Initiative, the independent evaluation of whether a design can reach a useful fault-tolerant machine, and in November opened co-design platforms with Oak Ridge and AMD and with Fermilab and NVIDIA."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "This is a financial forecast, not a technical result, and the release carries the usual warning that forward-looking statements may differ materially from what happens. The two numbers measure different things: the 2030 figure is committed contracts, the ten-year figure is “revenue potential”, a term the release does not define further and that rests on a study IBM paid for. The release gives no current quantum revenue or book of business to compare them with; IBM says the measure will be defined further in the presentation materials on its investor relations website.",
+        "What can be checked is the hardware schedule the forecast depends on. The release says IBM has “delivered on every milestone” of its roadmap so far; the next test is whether Nighthawk r3 reaches 10,000 operations on 520 qubits in 2027, and whether two of them run as one machine. If those land on time, the revenue story gains a technical footing; if they slip, the forecast slips with them."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "IBM Newsroom: IBM showcases scale of its quantum business; projects annual revenue potential of $30 billion within a decade, 10 December 2026 (press release)",
+      "url": "https://newsroom.ibm.com/2026-12-10-ibm-showcases-scale-of-its-quantum-business-projects-annual-revenue-potential-of-30-billion-within-a-decade"
+    },
+    {
+      "title": "Quartz: IBM is projecting $30 billion in annual quantum revenue potential within a decade, 10 December 2026",
+      "url": "https://qz.com/ibm-quantum-revenue-potential-30-billion-decade-121026"
+    }
+  ],
+  "related_articles": [
+    "ibm-nighthawk-r3-1040-qubit-plan",
+    "ibm-ornl-amd-error-correction-platform",
+    "ibm-fermilab-nvidia-modular-codesign-slurm"
+  ]
+}

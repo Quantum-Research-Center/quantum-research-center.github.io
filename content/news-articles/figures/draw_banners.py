@@ -1019,7 +1019,30 @@ def atom_series_d():
     return svg(''.join(out))
 
 
+def ibm_investor_day():
+    """Three processor chips of growing size, then a bar chart whose early bars are solid and later bars dashed outlines, for projections."""
+    out = [grid(0, 0, W, H, 40)]
+    x = 70
+    for n in (4, 6, 8):
+        size = 26 * n + 20
+        y = 200 - size / 2
+        out.append(rect(x, y, size, size, 'fig-wash-1', 8))
+        for i in range(n):
+            for j in range(n):
+                out.append(circle(x + 23 + 26 * i, y + 23 + 26 * j, 4, 'fig-node' if (i + 2 * j) % 5 else 'fig-fill-2'))
+        x += size + 30
+    out.append(arrow(x - 10, 200, x + 50, 200, 'fig-ref'))
+    bx, base = x + 80, 340
+    out.append(line(bx - 10, base, 1160, base, 'fig-axis'))
+    heights = [20, 32, 48, 70, 110, 170, 250]
+    for k, h in enumerate(heights):
+        cls = 'fig-fill-1' if k < 3 else 'fig-ref'
+        out.append(rect(bx + 46 * k, base - h, 30, h, cls, 3))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'ibm-quantum-investor-day-30-billion-projection': ibm_investor_day,
     'atom-computing-355-million-series-d': atom_series_d,
     'uk-proqure-phase-one-testbeds': proqure_testbeds,
     'government-industry-pqc-statements': pqc_statement,
