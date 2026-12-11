@@ -125,6 +125,7 @@ def render(book):
         if source.startswith('research/') or source=='references/index.html':
             sidebar_contents+=f'<a class="intro-link" '+('aria-current="page" ' if source==THEOREM_HOME else '')+f'href="{relative(THEOREM_HOME,source)}">Theorem of the Day</a>'
             sidebar_contents+=f'<a class="intro-link" '+('aria-current="page" ' if source=='research/students/index.html' else '')+f'href="{relative("research/students/index.html",source)}">Students and Contributions</a>'
+            sidebar_contents+=f'<a class="intro-link" '+('aria-current="page" ' if source=='research/projects/index.html' else '')+f'href="{relative("research/projects/index.html",source)}">Projects</a>'
         intro_target='index.html'  if source=='index.html' else ('education/index.html' if source=='education/index.html' else 'research/index.html')
         intro_label='Home' if source=='index.html' else ('Course catalog' if source=='education/index.html' else 'Research introduction')
         section_home = source in {'education/index.html', 'research/index.html'}
@@ -152,7 +153,8 @@ def render(book):
     for number,category in enumerate(children[None],1):
         intro+='<section class="research-category"><p class="kicker">'+f'{number:02} · {len(children.get(path(category),[]))} questions'+'</p><h3>'+link(category,'research/index.html')+'</h3><p>'+esc(category['summary'])+'</p>'+keywords(children.get(path(category),[]),'research/index.html')+'</section>'
     intro+='</div></section><section id="literature"><h2>Sources</h2><p>Known results link to papers near the claims they support. Each question also has an annotated reading list. Model assumptions and theorem scope matter as much as the equation itself.</p><a href="../references/index.html">Browse the bibliography →</a></section>'+theorem_teaser+'<section id="students"><h2>People and contributions</h2><p>Student projects and documented contributions to work at the Center.</p><a href="students/index.html">Students and contributions →</a></section>'
-    page('research/index.html','Quantum Research',intro,[('introduction','Method'),('contents-overview','Research questions'),('literature','Sources'),('theorem-of-the-day','Theorem of the Day'),('students','People')],
+    intro+='<section id="projects"><h2>Projects</h2><p>Interactive maps and guides developed at the Center, each with its own website and an open repository.</p><a href="projects/index.html">All projects →</a></section>'
+    page('research/index.html','Quantum Research',intro,[('introduction','Method'),('contents-overview','Research questions'),('literature','Sources'),('theorem-of-the-day','Theorem of the Day'),('students','People'),('projects','Projects')],
          description='Research questions in four fields, each developed as a model, a worked calculation, and an account of what is established and what is not.')
     render_news(ROOT, page, outputs, book['url'])
     article_dates = render_editorial(ROOT, outputs, book, site_logo, social_meta, json_ld)
@@ -227,6 +229,7 @@ def render(book):
     student_body+='</section><p class="research-parent"><a href="../index.html">← Back to Research</a></p>'
     page(student_source,'Students and contributions',student_body,[('contributions','Student contributions')],
          description='Student projects, papers, and documented contributions to work at the Center.')
+    render_projects(json.loads((ROOT/'content/projects.json').read_text()),page)
     render_theorems(theorem_book,theorem_list,page)
     used=list(dict.fromkeys(ref for item in entries for ref in item['papers']))
     page('references/index.html','Bibliography','<p class="kicker">Reference material</p><h1>Bibliography</h1><p class="lead">Papers cited across the research questions, with links to the sources.</p><section id="papers"><h2>Research papers and reviews</h2>'+bibliography(used)+'</section>',[('papers','Papers and reviews')],
@@ -249,6 +252,25 @@ def render(book):
 
 THEOREM_HOME='research/theorem-of-the-day/index.html'
 THEOREM_SECTIONS=[('statement','The theorem'),('proof','The proof'),('discovery','New result'),('check','Worked check')]
+def render_projects(book,page):
+    """research/projects/index.html: the organization's project repositories, each with its website when it has one."""
+    body=('<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Research</a></li><li><span aria-current="page">Projects</span></li></ol></nav>'
+          '<header class="title-page"><p class="kicker">Research projects</p><h1>Projects</h1><p class="subtitle">Interactive maps and guides developed at the Center. Each project lives in its own open repository and is published on this site under its name.</p></header>'
+          '<section id="projects"><h2>The projects</h2>')
+    for project in book['projects']:
+        repo=project['repo']
+        if not re.fullmatch(r'[A-Za-z0-9._-]+',repo):raise ValueError('Unsupported repository name: '+repo)
+        body+='<section class="research-project"><h3>'+esc(project['title'])+'</h3>'
+        if project.get('question'):body+='<p><strong>Question:</strong> '+esc(project['question'])+'</p>'
+        if project.get('description'):body+='<p>'+esc(project['description'])+'</p>'
+        if project.get('status'):body+='<p class="contribution-meta">'+esc(project['status'])+'</p>'
+        links=([('Open the project',f"{book['site']}/{repo}/")] if project.get('website') else [])+[('Repository on GitHub',f"{book['org']}/{repo}")]
+        body+='<ul class="contribution-outputs">'+''.join(f'<li><a href="{esc(url)}">{label}</a></li>' for label,url in links)+'</ul></section>'
+    body+='</section><p class="research-parent"><a href="../index.html">← Back to Research</a></p>'
+    page('research/projects/index.html','Projects',body,[('projects','The projects')],
+         description='Interactive maps and guides developed at the Quantum Research Center, each with its website and open repository.')
+
+
 def theorem_date(value):
     import datetime
     day=datetime.date.fromisoformat(value)

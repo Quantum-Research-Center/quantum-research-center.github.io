@@ -1,0 +1,42 @@
+{
+  "org": "https://github.com/Quantum-Research-Center",
+  "site": "https://quantumresearch.center",
+  "projects": [
+    {
+      "title": "No-go atlas",
+      "repo": "impossibilities",
+      "question": "Which tasks does quantum theory forbid, and how firmly is each limit established?",
+      "description": "An interactive map of impossibility results in quantum computing, quantum information and generalised probabilistic theories, from no-cloning and Bell's theorem to quantum bit commitment and the computability of channel capacity. Each result is marked as established, partly settled, conjectured, open or refuted.",
+      "website": true
+    },
+    {
+      "title": "Quantum experiments",
+      "repo": "quantumexperiments",
+      "question": "How are experiments that build entangled photonic states represented, designed by computers, and bounded by theory?",
+      "description": "A map of the claims in this field, each linked to the publications behind it and marked as settled, partly settled or open.",
+      "website": true
+    },
+    {
+      "title": "Asteroid research",
+      "repo": "asteroid",
+      "question": "How are small bodies observed, modelled and interpreted?",
+      "description": "A structured guide by Mithilesh Kumar and Upasana Rai, with a searchable web edition generated from the book manuscript.",
+      "website": true
+    },
+    {
+      "title": "Kets",
+      "repo": "kets",
+      "status": "In preparation"
+    },
+    {
+      "title": "Unitary",
+      "repo": "unitary",
+      "status": "In preparation"
+    },
+    {
+      "title": "Consciousness",
+      "repo": "consciousness",
+      "status": "In preparation"
+    }
+  ]
+}

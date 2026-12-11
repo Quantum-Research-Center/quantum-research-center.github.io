@@ -338,8 +338,8 @@ html[data-theme=dark] .key-idea-portrait{filter:invert(1);mix-blend-mode:screen}
   .breadcrumbs{font-size:11px}
 }
 /* People and their contributions, grouped by student. */
-.student-profile{padding:24px 0;border-top:1px solid var(--line)}
-.student-profile h3{font-size:26px;margin:0 0 12px}
+.student-profile,.research-project{padding:24px 0;border-top:1px solid var(--line)}
+.student-profile h3,.research-project h3{font-size:26px;margin:0 0 12px}
 .student-affiliation,.contribution-meta{font:13px/1.7 system-ui,sans-serif;color:var(--muted)}
 .student-contributions{list-style:none;padding:0;margin:20px 0 0}
 .student-contributions>li{padding:4px 0 18px}
