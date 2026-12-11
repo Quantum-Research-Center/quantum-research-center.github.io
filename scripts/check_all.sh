@@ -5,7 +5,7 @@
 #   ln -s ../../scripts/check_all.sh .git/hooks/pre-push
 # Run it by hand with `sh scripts/check_all.sh`; skip it once with `git push --no-verify`.
 set -e
-cd "$(dirname "$0")/.."
+cd "$(git rev-parse --show-toplevel)"
 
 # git runs pre-push hooks with GIT_DIR and friends set; the tests start git commands of their own.
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
