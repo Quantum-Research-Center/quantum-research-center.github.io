@@ -384,3 +384,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 495 places, 153 topics described, 298 stubs. Quantum mechanics now has more described places (73) than stubs (49).
 - Problems: none. / Relocations: none.
 - Next: track D for the rest of the core: Dynamics (Schrödinger equation, time evolution, Hamiltonian, the three pictures, propagators, path integrals, adiabatic theorem, Berry phase, speed limits) and the remaining Measurement stubs (weak and continuous measurement, quantum instruments). Then track P: Hilbert space now has the summary and sources a page needs.
+
+## 2026-12-11 — Dynamics; track D
+- Described all eleven Dynamics stubs, with summaries and sources (original papers for named results, Sakurai and Napolitano for textbook material): Schrödinger equation, time evolution, Hamiltonian, Heisenberg, Schrödinger and interaction pictures, propagators, path integrals, adiabatic theorem (Born and Fock; Kato), Berry phase, quantum speed limits (Mandelstam–Tamm; Margolus–Levitin). Dynamics now has no stubs.
+- Aliases added for search (Dirac picture, sum over histories, geometric phase, Margolus–Levitin theorem, …); two that only repeated a place's own name were removed.
+- Roads unchanged.
+- Checked by eye: the Berry phase card and, in the dark theme, the Propagators card.
+- Report after: 495 places, 164 topics described, 287 stubs; Quantum mechanics 84 described, 38 stubs.
+- Problems: none. / Relocations: none.
+- Next: track D for the last Measurement stubs (weak measurement, continuous measurement, quantum instruments), then Canonical systems and Approximation methods; or track P, a page for Hilbert space.
