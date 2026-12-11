@@ -375,3 +375,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the Quantum steering card with the Nonclassicality and Noncommutativity rivers.
 - Problems: none. / Relocations: none.
 - Next: track D (the foundations that start every route, Hilbert space first, are still stubs).
+
+## 2026-12-11 — The foundations every route starts from; track D
+- Described 28 stubs, with summaries and sources (standard texts where the content is textbook, original papers for named results): all twelve of Mathematical foundations (Hilbert space, state vectors, Dirac notation, inner product, tensor product, linear operators, eigenvalues and eigenvectors, spectral theorem, commutators, unitary operators, Hermitian operators, projectors); the ten stubs of Quantum states (superposition, probability amplitudes, Born rule, wavefunction, pure states, mixed states, density operator, Bloch sphere, coherence, state preparation); and six of Measurement (observables, projective measurement, POVMs, measurement back-action, uncertainty relations, compatible observables).
+- Aliases added where the literature uses other names (self-adjoint operators, spectral decomposition, uncertainty principle, joint measurability, …), so search finds them.
+- Roads unchanged; each summary names other places only along existing roads.
+- Checked by eye: the Hilbert space card (dark theme) and the Spectral theorem card; one Hilbert space sentence reworded for clarity and precision.
+- Report after: 495 places, 153 topics described, 298 stubs. Quantum mechanics now has more described places (73) than stubs (49).
+- Problems: none. / Relocations: none.
+- Next: track D for the rest of the core: Dynamics (Schrödinger equation, time evolution, Hamiltonian, the three pictures, propagators, path integrals, adiabatic theorem, Berry phase, speed limits) and the remaining Measurement stubs (weak and continuous measurement, quantum instruments). Then track P: Hilbert space now has the summary and sources a page needs.
