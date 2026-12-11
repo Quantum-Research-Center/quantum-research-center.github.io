@@ -393,3 +393,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 495 places, 164 topics described, 287 stubs; Quantum mechanics 84 described, 38 stubs.
 - Problems: none. / Relocations: none.
 - Next: track D for the last Measurement stubs (weak measurement, continuous measurement, quantum instruments), then Canonical systems and Approximation methods; or track P, a page for Hilbert space.
+
+## 2026-12-11 — The last Measurement stubs; track D
+- Described weak measurement (weak values: Aharonov, Albert and Vaidman; direct wavefunction measurement; average photon trajectories), continuous measurement (stochastic master equations: Belavkin, Wiseman and Milburn; catching a quantum jump, Minev et al.) and quantum instruments (Davies and Lewis; Ozawa's realisation theorem), with sources. Measurement now has no stubs, and neither do Mathematical foundations, Quantum states or Dynamics.
+- Roads unchanged.
+- Checked by eye: the Quantum instruments card, beside its Information and disturbance station.
+- Report after: 495 places; Quantum mechanics 87 described, 35 stubs.
+- Problems: none. / Relocations: none.
+- Next: track D for Canonical systems and Approximation methods, or track P, a page for Hilbert space.

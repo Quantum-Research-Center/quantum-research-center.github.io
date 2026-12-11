@@ -649,28 +649,34 @@
   {
     "id": "weak-measurement",
     "name": "Weak measurement",
+    "aliases": ["weak values", "weak value"],
     "kind": "topic",
     "parent": "measurement",
     "minzoom": 4,
     "pos": [21773, 41187],
+    "summary": "A measurement that couples only weakly to the system, so each outcome carries little information and disturbs the state little; averages over many runs recover what a strong measurement would give. Selecting runs by a later final state \\(\\ket{\\phi}\\) gives the weak value \\(\\bra{\\phi}A\\ket{\\psi}/\\braket{\\phi}{\\psi}\\), which can lie far outside the range of \\(A\\)'s eigenvalues (Aharonov, Albert and Vaidman 1988). Weak measurements are the building block of continuous monitoring and have been used to measure a wavefunction directly (Lundeen et al. 2011) and to trace average photon paths through two slits (Kocsis et al. 2011); what weak values mean beyond their statistics is debated.",
     "prereqs": ["povms", "measurement-backaction"],
+    "sources": ["Y. Aharonov, D. Z. Albert and L. Vaidman, How the result of a measurement of a component of the spin of a spin-1/2 particle can turn out to be 100, Physical Review Letters 60, 1351 (1988)", "J. S. Lundeen, B. Sutherland, A. Patel, C. Stewart and C. Bamber, Direct measurement of the quantum wavefunction, Nature 474, 188 (2011)", "S. Kocsis et al., Observing the average trajectories of single photons in a two-slit interferometer, Science 332, 1170 (2011)"],
     "children_complete": false,
-    "status": "stub",
+    "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-09"
+    "updated": "2026-12-11"
   },
   {
     "id": "continuous-measurement",
     "name": "Continuous measurement",
+    "aliases": ["continuous monitoring", "continuous weak measurement"],
     "kind": "topic",
     "parent": "measurement",
     "minzoom": 4,
     "pos": [19287, 40021],
+    "summary": "Monitoring a system without interruption: a sequence of weak measurements in the limit where each step is infinitely weak and short. The record is a noisy signal, and the state conditioned on it follows a stochastic master equation, a quantum trajectory, which averaged over all records gives the Lindblad equation (Belavkin 1989; Wiseman and Milburn 1993). Homodyne readout of superconducting qubits is a continuous measurement; the same theory underlies quantum feedback control and let an experiment catch a quantum jump in flight and reverse it (Minev et al. 2019).",
     "prereqs": ["weak-measurement"],
+    "sources": ["H. M. Wiseman and G. J. Milburn, Quantum Measurement and Control, Cambridge University Press (2010)", "V. P. Belavkin, A new wave equation for a continuous nondemolition measurement, Physics Letters A 140, 355 (1989)", "Z. K. Minev et al., To catch and reverse a quantum jump mid-flight, Nature 570, 200 (2019)"],
     "children_complete": false,
-    "status": "stub",
+    "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-09"
+    "updated": "2026-12-11"
   },
   {
     "id": "uncertainty-relations",
@@ -708,15 +714,18 @@
   {
     "id": "quantum-instruments",
     "name": "Quantum instruments",
+    "aliases": ["instrument", "measurement instrument"],
     "kind": "topic",
     "parent": "measurement",
     "minzoom": 4,
     "pos": [20627, 40304],
+    "summary": "The complete description of a measurement: for each outcome \\(i\\) a completely positive map \\(\\mathcal I_i\\), where \\(\\tr\\,\\mathcal I_i(\\rho)\\) is the probability of \\(i\\) and \\(\\mathcal I_i(\\rho)\\), normalised, is the state left behind; summed over outcomes they form a channel (Davies and Lewis 1970). A POVM records only the statistics, so many instruments share one POVM, from the Lüders rule \\(\\rho\\mapsto\\sqrt{E_i}\\,\\rho\\sqrt{E_i}\\) to measurements that destroy the system. Instruments are the right object for sequences of measurements, information–disturbance trade-offs and mid-circuit measurements, and every one can be realised by coupling to a probe and measuring it (Ozawa 1984).",
     "prereqs": ["povms", "measurement-backaction", "completely-positive-maps"],
+    "sources": ["E. B. Davies and J. T. Lewis, An operational approach to quantum probability, Communications in Mathematical Physics 17, 239 (1970)", "M. Ozawa, Quantum measuring processes of continuous observables, Journal of Mathematical Physics 25, 79 (1984)"],
     "children_complete": false,
-    "status": "stub",
+    "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-09"
+    "updated": "2026-12-11"
   },
   {
     "id": "canonical-systems",
