@@ -401,3 +401,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 495 places; Quantum mechanics 87 described, 35 stubs.
 - Problems: none. / Relocations: none.
 - Next: track D for Canonical systems and Approximation methods, or track P, a page for Hilbert space.
+
+## 2026-12-11 — Canonical systems; track D
+- Described the twelve Canonical systems stubs, with sources (original papers for named results, Griffiths and Schroeter and Sakurai and Napolitano for textbook material): particle in a box, quantum harmonic oscillator, hydrogen atom, potential barriers, quantum tunneling (Gamow; Gurney and Condon), angular momentum, spin (Gerlach and Stern; Uhlenbeck and Goudsmit), addition of angular momenta, identical particles (spin–statistics, Pauli 1940; parastatistics and anyons noted as the exceptions), bosons, fermions and the Pauli exclusion principle (with the stability of matter: Dyson and Lenard; Lieb and Thirring). Canonical systems now has no stubs.
+- Aliases added for search (infinite square well, ladder operators, Clebsch–Gordan coefficients, spin–statistics theorem, …).
+- Roads unchanged.
+- Checked by eye: the Identical particles card beside its Exchange statistics and Symmetry stations.
+- Report after: 495 places; Quantum mechanics 99 described, 23 stubs.
+- Problems: none. / Relocations: none.
+- Next: track D for Approximation methods, then Foundations and Open quantum systems; or track P, a page for Hilbert space.
