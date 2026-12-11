@@ -912,6 +912,7 @@
   {
     "id": "device-independent-certification",
     "name": "Device-independent certification",
+    "aliases": ["self-testing"],
     "kind": "topic",
     "parent": "characterization-and-benchmarking",
     "minzoom": 4,
@@ -920,7 +921,7 @@
     "children_complete": false,
     "status": "stub",
     "added": "2026-12-08",
-    "updated": "2026-12-09"
+    "updated": "2026-12-11"
   },
   {
     "id": "graph-states",
@@ -1123,5 +1124,55 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "quantum-hypothesis-testing",
+    "name": "Quantum hypothesis testing",
+    "aliases": ["quantum Stein's lemma", "quantum Chernoff bound", "channel discrimination"],
+    "kind": "topic",
+    "parent": "information-protocols",
+    "minzoom": 4,
+    "pos": [19059, 23016],
+    "summary": "Deciding from \\(n\\) copies whether a source prepares \\(\\rho\\) or \\(\\sigma\\), and asking how fast the two error probabilities can fall. If the error of rejecting \\(\\rho\\) is only kept bounded, the other error falls as \\(e^{-nD(\\rho\\|\\sigma)}\\), the quantum Stein's lemma (Hiai and Petz 1991; Ogawa and Nagaoka 2000), which gives the quantum relative entropy its operational meaning. If both errors count equally, the rate is the quantum Chernoff bound (Audenaert et al. 2007). Discriminating channels, where the input can be chosen and adapted, is the harder relative of the problem.",
+    "prereqs": ["quantum-state-discrimination", "quantum-relative-entropy"],
+    "sources": ["F. Hiai and D. Petz, The proper formula for relative entropy and its asymptotics in quantum probability, Communications in Mathematical Physics 143, 99 (1991)", "T. Ogawa and H. Nagaoka, Strong converse and Stein's lemma in quantum hypothesis testing, IEEE Transactions on Information Theory 46, 2428 (2000)", "K. M. R. Audenaert et al., Discriminating states: the quantum Chernoff bound, Physical Review Letters 98, 160501 (2007)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-11",
+    "updated": "2026-12-11"
+  },
+  {
+    "id": "entropy-inequalities",
+    "name": "Entropy inequalities",
+    "aliases": ["strong subadditivity", "subadditivity of entropy"],
+    "kind": "topic",
+    "parent": "information-measures",
+    "minzoom": 4,
+    "pos": [23349, 22992],
+    "summary": "The constraints that the entropies of every quantum state and its parts must satisfy. Von Neumann entropy is subadditive, \\(S(AB) \\le S(A) + S(B)\\), and strongly subadditive, \\(S(ABC) + S(B) \\le S(AB) + S(BC)\\) (Lieb and Ruskai 1973), which says that conditional mutual information is never negative and underlies most coding theorems. Unlike Shannon entropy, the entropy of a whole can be smaller than that of a part. Classical entropies obey further inequalities once there are four variables; whether quantum entropies do is open.",
+    "prereqs": ["von-neumann-entropy"],
+    "related": ["quantum-mutual-information", "conditional-quantum-entropy"],
+    "sources": ["E. H. Lieb and M. B. Ruskai, Proof of the strong subadditivity of quantum-mechanical entropy, Journal of Mathematical Physics 14, 1938 (1973)", "N. Pippenger, The inequalities of quantum information theory, IEEE Transactions on Information Theory 49, 773 (2003)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-11",
+    "updated": "2026-12-11"
+  },
+  {
+    "id": "quantum-steering",
+    "name": "Quantum steering",
+    "aliases": ["EPR steering", "Einstein–Podolsky–Rosen steering"],
+    "kind": "topic",
+    "parent": "entanglement",
+    "minzoom": 4,
+    "pos": [20224, 27230],
+    "summary": "By choosing how to measure her half of an entangled pair, Alice steers Bob's half into different ensembles of states, which no model of Bob's system on its own can explain (Schrödinger 1935). Wiseman, Jones and Doherty (2007) made it a task in which Bob trusts his device and Alice's is a black box, which places steering strictly between entanglement and Bell nonlocality: some entangled states cannot steer, and some states that steer violate no Bell inequality. It needs incompatible measurements on Alice's side and underlies one-sided device-independent key distribution.",
+    "prereqs": ["epr-paradox"],
+    "related": ["bell-inequalities", "entanglement-witnesses", "compatible-observables"],
+    "sources": ["H. M. Wiseman, S. J. Jones and A. C. Doherty, Steering, entanglement, nonlocality, and the Einstein–Podolsky–Rosen paradox, Physical Review Letters 98, 140402 (2007)", "R. Uola, A. C. S. Costa, H. C. Nguyen and O. Gühne, Quantum steering, Reviews of Modern Physics 92, 015001 (2020)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-11",
+    "updated": "2026-12-11"
   }
 ]

@@ -354,3 +354,15 @@ One entry per session, newest last (content/quantummap.md §B9).
 - The thirteen-colour palette is saturated: the last batch needed a recolouring search to keep the closest meeting pair at ΔE 25. More threads would need a different way to tell rivers apart (for example a dash pattern per thread), not more hues.
 - Resume track T when a new idea joins places that no thread yet connects, or when new places (track E) open one.
 - Next: track L is due (papers and news unattached; `suggest-links` has title matches to review).
+
+## 2026-12-11 — Track L, and the thirteen concepts it exposed; track E
+- Attached 169 site pages that were on no place: 35 chapters, 4 news stories and 130 papers, each to the most specific place it is about (two or three only where the page is about each).
+- Gaps exposed by the pages, added as described topics with summaries, prerequisites, related places and sources: Mutually unbiased bases, SIC-POVMs and Interaction-free measurement (measurement), Complementarity (foundations), Knill–Laflamme conditions (quantum error correction), Quantum arithmetic and Block encoding (quantum algorithms), Shallow quantum circuits (quantum complexity theory), Quantum hypothesis testing (information protocols), Entropy inequalities (information measures), Quantum steering (entanglement), Pseudorandom quantum states and Quantum position verification (quantum cryptography). Each has at least one attached page; shallow circuits carry five papers, mutually unbiased bases four, entropy inequalities four.
+- Roads: Quantum singular value transformation now needs Block encoding (in place of controlled unitaries, which block encoding needs). `report` caught one implied prerequisite (quantum steering: bipartite entanglement, implied by the EPR paradox), removed. Device-independent certification gained the alias "self-testing".
+- Left unattached, because they are about no place: policy and funding news (EU Quantum Act, India's mission, New York, the US $350 million, UK ProQure, IBM's investor day, the IBM–Fermilab–NVIDIA platform), non-quantum mathematics claims (matrix multiplication, ETH, Riemann hypothesis, VP ≠ VNP), and course chapters on method rather than a concept (experimental evidence, audits, control infrastructure, processor architecture, programming workflow, practicum, defining intelligence).
+- Track E candidates from unattached papers: Petz recovery map (quantum Bayes rule), Quantum cellular automata, Quantum marginal problem, Conservation laws in measurement, Quantum learning theory (learning with quantum memory).
+- Threads: none of the new places is a station yet. Complementarity fits Information and disturbance, mutually unbiased bases Fourier structure, and shallow circuits Analog and digital or Thresholds; add them when track T resumes.
+- Checked by eye: the Complementarity card (math, aliases, the three experiment chapters).
+- Report after: 495 places; site pages on no place 196 → 27.
+- Problems: none. / Relocations: none.
+- Next: track D (all 326+ stubs are topics; the foundations that start every route, Hilbert space first, are still stubs), or track T to add the new places as stations.

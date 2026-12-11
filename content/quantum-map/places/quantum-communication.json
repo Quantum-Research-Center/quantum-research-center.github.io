@@ -406,5 +406,39 @@
     "status": "described",
     "added": "2026-12-10",
     "updated": "2026-12-10"
+  },
+  {
+    "id": "pseudorandom-quantum-states",
+    "name": "Pseudorandom quantum states",
+    "aliases": ["pseudorandom unitaries", "PRS", "PRU"],
+    "kind": "topic",
+    "parent": "quantum-cryptography",
+    "minzoom": 4,
+    "pos": [38864, 38859],
+    "summary": "Families of states, or of unitaries, that are efficient to prepare from a short secret key yet look Haar-random to any efficient observer, even one given many copies (Ji, Liu and Song 2018). Unitary designs match only a fixed number of moments; pseudorandomness fools every efficient test. They are the quantum counterpart of pseudorandom generators, give commitments and encryption, and may exist even if one-way functions do not (Kretschmer 2021). Pseudorandom unitaries built from one-way functions were constructed by Ma and Huang (2025).",
+    "prereqs": ["unitary-designs"],
+    "related": ["post-quantum-cryptography", "scrambling"],
+    "sources": ["Z. Ji, Y.-K. Liu and F. Song, Pseudorandom quantum states, Advances in Cryptology – CRYPTO 2018, 126", "W. Kretschmer, Quantum pseudorandomness and classical complexity, Proceedings of TQC 2021, 2:1", "F. Ma and H.-Y. Huang, How to construct random unitaries, Proceedings of STOC 2025, arXiv:2410.10116"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-11",
+    "updated": "2026-12-11"
+  },
+  {
+    "id": "quantum-position-verification",
+    "name": "Quantum position verification",
+    "aliases": ["position-based quantum cryptography", "non-local quantum computation", "NLQC", "f-routing"],
+    "kind": "topic",
+    "parent": "quantum-cryptography",
+    "minzoom": 4,
+    "pos": [45876, 43951],
+    "summary": "Certifying where a party is from how fast it answers signals that cannot travel faster than light. Colluding attackers at other places always defeat classical schemes; quantum schemes resist attackers who share no entanglement, because the challenge qubit cannot be copied, but any scheme falls to attackers who share enough of it (Buhrman et al. 2014), exponentially much in general (Beigi and König 2011). An attack is a non-local quantum computation, so the field asks how much entanglement such computations really need.",
+    "prereqs": ["quantum-teleportation"],
+    "related": ["no-cloning-theorem"],
+    "sources": ["H. Buhrman et al., Position-based quantum cryptography: impossibility and constructions, SIAM Journal on Computing 43, 150 (2014)", "S. Beigi and R. König, Simplified instantaneous non-local quantum computation with applications to position-based cryptography, New Journal of Physics 13, 093036 (2011)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-11",
+    "updated": "2026-12-11"
   }
 ]
