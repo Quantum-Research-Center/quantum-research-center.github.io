@@ -366,3 +366,12 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 495 places; site pages on no place 196 → 27.
 - Problems: none. / Relocations: none.
 - Next: track D (all 326+ stubs are topics; the foundations that start every route, Hilbert space first, are still stubs), or track T to add the new places as stations.
+
+## 2026-12-11 — The thirteen new places as stations; track T
+- 20 stations added to 14 existing threads, each a checkable line with its source, in reading order: Information and disturbance (mutually unbiased bases: Maassen–Uffink; complementarity: Englert's \(D^2+V^2\le1\)), Interference (complementarity, interaction-free measurement), Fourier structure (quantum arithmetic: Draper's adder; mutually unbiased bases: Wootters–Fields), Why quantum theory? (SIC-POVMs: the Fuchs–Schack form of the Born rule), Error correction as geometry and Analog and digital (Knill–Laflamme conditions), Local Hamiltonians (block encoding: LCU normalisation \(\alpha=\sum|c_j|\)), Locality (shallow circuits' light cones; position verification), Nonclassicality (steering; the shallow-circuit separation), Noncommutativity (steering ⇔ incompatibility), Resource theories (hypothesis testing: generalised Stein's lemma), Monogamy (entropy inequalities: squashed entanglement, monogamy of mutual information), Randomness and typicality and Security (pseudorandom states; Security also gains position verification).
+- Not threaded: none of the thirteen was left out, but six are on one thread only (SIC-POVMs, interaction-free measurement, quantum arithmetic, block encoding, hypothesis testing, entropy inequalities); no other thread's idea does real work there.
+- Colours: two thread pairs meet for the first time, Locality–Security (ΔE 103) and Security–Typicality (ΔE 106); the closest meeting pair is still fourier–security at ΔE 25. No recolouring needed.
+- Confluences: 245 → 252, at mutually unbiased bases, complementarity, the Knill–Laflamme conditions, shallow quantum circuits, quantum steering, pseudorandom quantum states and quantum position verification.
+- Checked by eye: the Quantum steering card with the Nonclassicality and Noncommutativity rivers.
+- Problems: none. / Relocations: none.
+- Next: track D (the foundations that start every route, Hilbert space first, are still stubs).
