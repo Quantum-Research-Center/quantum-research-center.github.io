@@ -35,8 +35,10 @@ without JavaScript matches the one the script then maintains. Course chapters un
 described in `content/PAPERS.md`. General-audience articles and homepage selection are described in
 `content/NEWS.md`.
 
-GitHub Actions builds the site and runs the checks and tests on every push (`.github/workflows/checks.yml`).
-A passing push to `main` publishes a fresh build to GitHub Pages, which must have **GitHub Actions** as its
+Run every check and test with `sh scripts/check_all.sh` before pushing; install it once as the pre-push hook
+(`ln -s ../../scripts/check_all.sh .git/hooks/pre-push`) so a failing push never leaves the machine. GitHub Actions
+only builds and deploys (`.github/workflows/checks.yml`): every push to `main` publishes a fresh build to GitHub
+Pages, which must have **GitHub Actions** as its
 source. Sources such as `content/` and `scripts/` are not published. It also checks external links weekly (`.github/workflows/links.yml`; run locally with `python3 scripts/check_links.py`).
 
 ## Organization project websites
