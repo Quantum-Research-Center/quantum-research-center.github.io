@@ -410,3 +410,13 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 495 places; Quantum mechanics 99 described, 23 stubs.
 - Problems: none. / Relocations: none.
 - Next: track D for Approximation methods, then Foundations and Open quantum systems; or track P, a page for Hilbert space.
+
+## 2026-12-11 — Approximation methods; track D
+- Described the six Approximation methods stubs, with sources: perturbation theory (including its asymptotic character, Dyson 1952), variational principle (Ritz 1909), WKB approximation (Wentzel, Kramers and Brillouin 1926), scattering theory (partial waves, scattering length), Born approximation (Born 1926) and Fermi's golden rule (Dirac 1927; named by Fermi 1950). Approximation methods now has no stubs.
+- Aliases added for search, including the straight-apostrophe spelling "Fermi's golden rule".
+- Roads unchanged.
+- Checked by eye: the WKB approximation card beside its three thread stations.
+- Test: the search test expected exactly two results for "schrodinger"; the new alias "Rayleigh–Schrödinger perturbation theory" rightly adds a third, so the test now checks that both accented names are found (tests/test_quantum_map.py).
+- Report after: 495 places; Quantum mechanics 105 described, 17 stubs.
+- Problems: none. / Relocations: none.
+- Next: track D for the last Quantum mechanics stubs (Foundations, Open quantum systems), or track P, a page for Hilbert space.

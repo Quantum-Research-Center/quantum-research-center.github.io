@@ -513,7 +513,8 @@ class PageTests(unittest.TestCase):
           return {accents, alias, selected: quantumMap.selected(), z: quantumMap.view().z, hash: location.hash,
                   card: document.getElementById('qmap-card-title').textContent};'''
         (r,) = self.browser('--eval', script)
-        self.assertEqual(set(r['accents']), {'Schrödinger picture', 'Schrödinger equation'})
+        # Typing without the accent finds the accented names; other places may match through aliases.
+        self.assertLessEqual({'Schrödinger picture', 'Schrödinger equation'}, set(r['accents']))
         self.assertEqual(r['alias'][0], 'Quantum key distribution')
         self.assertEqual(r['selected'], qmap.load().places[r['selected']]['id'])
         self.assertEqual(r['card'], qmap.load().places[r['selected']]['name'])
