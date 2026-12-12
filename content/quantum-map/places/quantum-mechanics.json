@@ -122,11 +122,12 @@
     "pos": [37575, 33581],
     "summary": "A nonzero vector that an operator only rescales, \\(A\\ket{v}=\\lambda\\ket{v}\\), is an eigenvector with eigenvalue \\(\\lambda\\). In quantum mechanics they are the possible results and the states that give them with certainty: measuring an observable yields one of its eigenvalues, and energy eigenstates are the stationary states, whose only change in time is a phase. Finding them, diagonalising the operator, is most of what solving a quantum problem means.",
     "prereqs": ["linear-operators"],
-    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1"],
+    "page": true,
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1", "R. P. Feynman, R. B. Leighton and M. Sands, The Feynman Lectures on Physics, vol. III (Addison-Wesley, 1965), chapters 8–9", "J. P. Gordon, H. J. Zeiger and C. H. Townes, The maser—new type of microwave amplifier, frequency standard, and spectrometer, Physical Review 99, 1264 (1955)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "spectral-theorem",

@@ -522,3 +522,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page, with its formulas typeset.
 - Report after: place pages 7. Problems: none. / Relocations: none.
 - Next: track P for Eigenvalues and eigenvectors (396), or another track per §B4.
+
+## 2026-12-12 — Mathematical foundations › Eigenvalues and eigenvectors; track P
+- Wrote the place page for Eigenvalues and eigenvectors, the top track-P candidate (396). It explains why the eigenbasis makes operators simple: powers and functions act coefficient by coefficient, and \(e^{-iHt/\hbar}\) gives stationary states and phases. It covers finding eigenvalues from \(\det(A-\lambda I)=0\) (the \(2\times2\) trace–determinant form), degeneracy and a non-diagonalisable example, with the spectral theorem as the guarantee for Hermitian and unitary operators. It proves that unitary eigenvalues are phases, which leads to phase estimation. It does not repeat the Hermitian operators page. Worked example: a double well, \(H\) with tunnelling \(\Delta\), eigenstates \((\ket L\pm\ket R)/\sqrt2\) at \(E_0\mp\Delta\), \(P_R(t)=\sin^2(\Delta t/\hbar)\); ammonia's 23.87 GHz splitting gives a crossing in about 21 ps. Derived by hand.
+- Place: page true, status paged; Feynman Lectures vol. III and Gordon, Zeiger and Townes (1955) added to sources. Links Rabi Oscillations and Coherent Control (Quantum Experiments).
+- Checked by eye: the built page; one wide display was split so it fits the column.
+- Report after: place pages 8. Problems: none. / Relocations: none.
+- Next: track P for Spectral theorem (395), or another track per §B4.
