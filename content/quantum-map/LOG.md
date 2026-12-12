@@ -529,3 +529,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page; one wide display was split so it fits the column.
 - Report after: place pages 8. Problems: none. / Relocations: none.
 - Next: track P for Spectral theorem (395), or another track per §B4.
+
+## 2026-12-12 — Mathematical foundations › Spectral theorem; track P
+- Wrote the place page for Spectral theorem, the top track-P candidate (395). It proves the finite-dimensional theorem by induction: an eigenvector exists over \(\mathbb C\) (a \(90^\circ\) rotation shows why real numbers fail), and Hermiticity keeps the orthogonal complement invariant. It shows the projectors are unique even under degeneracy. Normality is the exact condition: the induction breaks for \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\), and unitaries are covered; commuting observables share an eigenbasis. It defines functions of operators, with entropy and trace distance as uses. Worked example: \(\rho=\tfrac12(I+A/\sqrt2)\), with \(A\) from the Hermitian operators page, decomposed as \(0.854P_++0.146P_-\); entropy ≈ 0.601 bits and trace distance ≈ 0.354 from \(I/2\), checked numerically. For infinite dimensions: position has no eigenvectors, so the theorem uses a projection-valued measure \(P(\Delta)\) and Dirac's \(\ket x\) is shorthand for it.
+- Place: page true, status paged; Axler (2015) and Reed–Simon I (1980) added to sources. Links Observables and Uncertainty and Infinite Dimensions (Quantum Foundations).
+- Checked by eye: the built page, with its formulas typeset.
+- Report after: place pages 9. Problems: none. / Relocations: none.
+- Next: track P for Probability amplitudes (383), or another track per §B4. Eight track-P pages in a row today: rotate soon (§B4).

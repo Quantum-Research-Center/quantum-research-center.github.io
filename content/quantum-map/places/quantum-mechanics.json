@@ -139,11 +139,12 @@
     "pos": [38671, 33532],
     "summary": "Every Hermitian operator, and more generally every normal one (\\(AA^\\dagger=A^\\dagger A\\)), has an orthonormal basis of eigenvectors, so it can be written \\(A=\\sum_i\\lambda_iP_i\\) with orthogonal projectors \\(P_i\\) onto its eigenspaces. This is what makes an observable a measurement: the projectors are the outcomes and the eigenvalues their values. It also defines functions of operators, \\(f(A)=\\sum_if(\\lambda_i)P_i\\), such as \\(e^{-iHt/\\hbar}\\). In infinite dimensions it needs projection-valued measures, because position has no normalisable eigenvectors (von Neumann 1932).",
     "prereqs": ["hermitian-operators", "eigenvalues-and-eigenvectors"],
-    "sources": ["J. von Neumann, Mathematische Grundlagen der Quantenmechanik, Springer (1932); English translation, Mathematical Foundations of Quantum Mechanics, Princeton University Press (1955)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2"],
+    "page": true,
+    "sources": ["J. von Neumann, Mathematische Grundlagen der Quantenmechanik, Springer (1932); English translation, Mathematical Foundations of Quantum Mechanics, Princeton University Press (1955)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "S. Axler, Linear Algebra Done Right, 3rd edition (Springer, 2015), chapter 7", "M. Reed and B. Simon, Methods of Modern Mathematical Physics I: Functional Analysis, revised edition (Academic Press, 1980), chapter VIII"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "commutators",
