@@ -556,3 +556,14 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page, including TeX in a source title.
 - Report after: place pages 11. Problems: none. / Relocations: none.
 - Next: rotate tracks (ten track-P pages today); then track P for Observables (372).
+
+## 2026-12-12 — Measurement › Observables; track P
+- Wrote the place page for Observables, the top track-P candidate (372). It builds on the Hermitian operators and Spectral theorem pages without repeating them:
+  - Which operator is which quantity: momentum derived as the generator of translations, \(p=-i\hbar\,d/dx\), through Stone's theorem; likewise rotations, energy and spin.
+  - Sequential Stern–Gerlach measurements: z, then x, then z gives half down, the erased value as the mark of non-commuting observables.
+  - Whether values exist beforehand: Kochen–Specker, shown with the Mermin–Peres square as the worked example. Row products are \(+I\); the columns give \(+I,+I,-I\), checked numerically; counting the values by row and by column gives opposite signs.
+  - Links the site's article on Google's 98.3% magic-square result (classical limit 8/9).
+- Place: page true, status paged; Gerlach–Stern (1922), Kochen–Specker (1967), Mermin (1990) and Peres (1990) added to sources. Links Observables and Uncertainty (Quantum Foundations) and the Google contextuality article.
+- Checked by eye: the built page; a notation clash between two-qubit labels and a single-qubit product was reworded.
+- Report after: place pages 12. Problems: none. / Relocations: none.
+- Next: rotate tracks (eleven track-P pages today); then track P for Tensor product (286).

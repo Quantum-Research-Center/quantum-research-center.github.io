@@ -603,11 +603,12 @@
     "pos": [26745, 39571],
     "summary": "Measurable quantities, represented by Hermitian operators whose eigenvalues are the possible results and whose eigenspaces are the outcomes; the mean in state \\(\\ket{\\psi}\\) is \\(\\bra{\\psi}A\\ket{\\psi}\\). Position, momentum, energy and spin are observables. Quantum mechanics specifies their algebra rather than their values, and observables that do not commute need not have values at the same time.",
     "prereqs": ["spectral-theorem"],
-    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1"],
+    "page": true,
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1", "W. Gerlach and O. Stern, Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld, Zeitschrift für Physik 9, 349 (1922)", "S. Kochen and E. P. Specker, The problem of hidden variables in quantum mechanics, Journal of Mathematics and Mechanics 17, 59 (1967)", "N. D. Mermin, Simple unified form for the major no-hidden-variables theorems, Physical Review Letters 65, 3373 (1990)", "A. Peres, Incompatible results of quantum measurements, Physics Letters A 151, 107 (1990)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "projective-measurement",
