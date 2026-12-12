@@ -5,15 +5,9 @@
     "kind": "subfield",
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
-    "pos": [
-      32855,
-      50818
-    ],
+    "pos": [32855, 50818],
     "summary": "The quantum mechanics of many interacting particles, written in second quantization with creation and annihilation operators and studied through models such as the Hubbard, Ising and Heisenberg models. Its central questions are which phases such systems form, how they change at quantum phase transitions, and whether isolated systems thermalize.",
-    "sources": [
-      "A. Altland and B. Simons, Condensed Matter Field Theory, 2nd edition (Cambridge University Press, 2010)",
-      "S. Sachdev, Quantum Phase Transitions, 2nd edition (Cambridge University Press, 2011)"
-    ],
+    "sources": ["A. Altland and B. Simons, Condensed Matter Field Theory, 2nd edition (Cambridge University Press, 2010)", "S. Sachdev, Quantum Phase Transitions, 2nd edition (Cambridge University Press, 2011)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -22,28 +16,15 @@
   {
     "id": "second-quantization",
     "name": "Second quantization",
-    "aliases": [
-      "occupation-number representation"
-    ],
+    "aliases": ["occupation-number representation"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      35296,
-      51196
-    ],
+    "pos": [35296, 51196],
     "summary": "A way of writing many-particle quantum mechanics in terms of operators that create and remove particles in single-particle states, instead of wavefunctions of a fixed number of particles. Symmetrisation for bosons and antisymmetrisation for fermions are then built into the operators' commutation or anticommutation rules, and Hamiltonians become sums such as \\(\\sum t_{ij}c_i^\\dagger c_j\\) plus interaction terms. It is the standard language of condensed matter, quantum chemistry and quantum field theory, and of the fermion-to-qubit mappings used to simulate them.",
-    "prereqs": [
-      "creation-and-annihilation-operators"
-    ],
-    "related": [
-      "jordan-wigner-transformation"
-    ],
-    "sources": [
-      "A. L. Fetter and J. D. Walecka, Quantum Theory of Many-Particle Systems (McGraw-Hill, 1971; Dover, 2003)",
-      "A. Altland and B. Simons, Condensed Matter Field Theory, 2nd edition (Cambridge University Press, 2010)",
-      "V. Fock, Konfigurationsraum und zweite Quantelung, Zeitschrift für Physik 75, 622 (1932)"
-    ],
+    "prereqs": ["creation-and-annihilation-operators"],
+    "related": ["jordan-wigner-transformation"],
+    "sources": ["A. L. Fetter and J. D. Walecka, Quantum Theory of Many-Particle Systems (McGraw-Hill, 1971; Dover, 2003)", "A. Altland and B. Simons, Condensed Matter Field Theory, 2nd edition (Cambridge University Press, 2010)", "V. Fock, Konfigurationsraum und zweite Quantelung, Zeitschrift für Physik 75, 622 (1932)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -52,28 +33,15 @@
   {
     "id": "fock-space",
     "name": "Fock space",
-    "aliases": [
-      "occupation-number space"
-    ],
+    "aliases": ["occupation-number space"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      33697,
-      41312
-    ],
+    "pos": [33697, 41312],
     "summary": "The state space of a system whose number of identical particles is not fixed: the direct sum of the symmetric (for bosons) or antisymmetric (for fermions) spaces of zero, one, two and more particles (Fock 1932). It is spanned by occupation-number states, which list how many particles occupy each single-particle mode, and is where creation and annihilation operators act. Quantum fields and photons in a mode live in Fock space, and so do the Fock states of optics.",
-    "prereqs": [
-      "identical-particles"
-    ],
-    "related": [
-      "fock-states"
-    ],
-    "sources": [
-      "V. Fock, Konfigurationsraum und zweite Quantelung, Zeitschrift für Physik 75, 622 (1932)",
-      "J. W. Negele and H. Orland, Quantum Many-Particle Systems (Addison-Wesley, 1988)",
-      "A. L. Fetter and J. D. Walecka, Quantum Theory of Many-Particle Systems (McGraw-Hill, 1971; Dover, 2003)"
-    ],
+    "prereqs": ["identical-particles"],
+    "related": ["fock-states"],
+    "sources": ["V. Fock, Konfigurationsraum und zweite Quantelung, Zeitschrift für Physik 75, 622 (1932)", "J. W. Negele and H. Orland, Quantum Many-Particle Systems (Addison-Wesley, 1988)", "A. L. Fetter and J. D. Walecka, Quantum Theory of Many-Particle Systems (McGraw-Hill, 1971; Dover, 2003)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -82,25 +50,14 @@
   {
     "id": "creation-and-annihilation-operators",
     "name": "Creation and annihilation operators",
-    "aliases": [
-      "raising and lowering operators"
-    ],
+    "aliases": ["raising and lowering operators"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      35560,
-      48606
-    ],
+    "pos": [35560, 48606],
     "summary": "Operators \\(a^\\dagger\\) and \\(a\\) that add or remove one particle, or one quantum of an oscillator, from a mode: \\(a^\\dagger\\ket n=\\sqrt{n+1}\\ket{n+1}\\) and \\(a\\ket n=\\sqrt n\\ket{n-1}\\). For bosons they satisfy \\([a,a^\\dagger]=1\\), for fermions \\(\\{c,c^\\dagger\\}=1\\), which forbids two fermions in one mode. Dirac (1927) introduced them to quantise the electromagnetic field, and every Hamiltonian of second quantization, from the harmonic oscillator to the Hubbard model, is written with them.",
-    "prereqs": [
-      "fock-space",
-      "quantum-harmonic-oscillator"
-    ],
-    "sources": [
-      "P. A. M. Dirac, The quantum theory of the emission and absorption of radiation, Proceedings of the Royal Society A 114, 243 (1927)",
-      "A. L. Fetter and J. D. Walecka, Quantum Theory of Many-Particle Systems (McGraw-Hill, 1971; Dover, 2003)"
-    ],
+    "prereqs": ["fock-space", "quantum-harmonic-oscillator"],
+    "sources": ["P. A. M. Dirac, The quantum theory of the emission and absorption of radiation, Proceedings of the Royal Society A 114, 243 (1927)", "A. L. Fetter and J. D. Walecka, Quantum Theory of Many-Particle Systems (McGraw-Hill, 1971; Dover, 2003)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -109,67 +66,33 @@
   {
     "id": "boseeinstein-condensation",
     "name": "Bose–Einstein condensation",
-    "aliases": [
-      "BEC",
-      "Bose–Einstein condensate"
-    ],
+    "aliases": ["BEC", "Bose–Einstein condensate"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      34429,
-      48764
-    ],
+    "pos": [34429, 48764],
     "summary": "The macroscopic occupation of a single quantum state by bosons cooled below a critical temperature, predicted by Einstein in 1925 from Bose's counting of photons. In dilute atomic gases it was achieved in 1995 by laser and evaporative cooling to below a microkelvin (Anderson et al.; Davis et al.), giving a matter wave that interferes and flows without friction. Condensates are platforms for atom interferometry and for simulating many-body physics, and the same physics underlies superfluid helium.",
-    "prereqs": [
-      "bosons",
-      "thermal-states"
-    ],
-    "related": [
-      "superfluidity",
-      "laser-cooling"
-    ],
-    "sources": [
-      "A. Einstein, Quantentheorie des einatomigen idealen Gases, Sitzungsberichte der Preußischen Akademie der Wissenschaften, 261 (1924) and 3 (1925)",
-      "M. H. Anderson, J. R. Ensher, M. R. Matthews, C. E. Wieman and E. A. Cornell, Observation of Bose–Einstein condensation in a dilute atomic vapor, Science 269, 198 (1995)",
-      "K. B. Davis et al., Bose–Einstein condensation in a gas of sodium atoms, Physical Review Letters 75, 3969 (1995)",
-      "L. Pitaevskii and S. Stringari, Bose–Einstein Condensation and Superfluidity (Oxford University Press, 2016)"
-    ],
+    "prereqs": ["bosons", "thermal-states"],
+    "related": ["superfluidity", "laser-cooling"],
+    "sources": ["A. Einstein, Quantentheorie des einatomigen idealen Gases, Sitzungsberichte der Preußischen Akademie der Wissenschaften, 261 (1924) and 3 (1925)", "M. H. Anderson, J. R. Ensher, M. R. Matthews, C. E. Wieman and E. A. Cornell, Observation of Bose–Einstein condensation in a dilute atomic vapor, Science 269, 198 (1995)", "K. B. Davis et al., Bose–Einstein condensation in a gas of sodium atoms, Physical Review Letters 75, 3969 (1995)", "L. Pitaevskii and S. Stringari, Bose–Einstein Condensation and Superfluidity (Oxford University Press, 2016)"],
     "children_complete": false,
     "status": "described",
-    "former_ids": [
-      "bose-einstein-condensation"
-    ],
+    "former_ids": ["bose-einstein-condensation"],
     "added": "2026-12-08",
     "updated": "2026-12-12"
   },
   {
     "id": "fermi-gases",
     "name": "Fermi gases",
-    "aliases": [
-      "degenerate Fermi gas",
-      "BEC–BCS crossover"
-    ],
+    "aliases": ["degenerate Fermi gas", "BEC–BCS crossover"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      35643,
-      50429
-    ],
+    "pos": [35643, 50429],
     "summary": "Collections of fermions in which the exclusion principle fills states one by one up to the Fermi energy, so that even at zero temperature the particles move fast and push back with degeneracy pressure. The model describes electrons in metals, neutrons in neutron stars and, since 1999, ultracold atomic gases (DeMarco and Jin 1999). In atomic gases the interaction can be tuned with Feshbach resonances, taking the gas continuously from a BCS superfluid of loose pairs to a condensate of tightly bound molecules.",
-    "prereqs": [
-      "pauli-exclusion-principle",
-      "thermal-states"
-    ],
-    "related": [
-      "boseeinstein-condensation"
-    ],
-    "sources": [
-      "N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)",
-      "B. DeMarco and D. S. Jin, Onset of Fermi degeneracy in a trapped atomic gas, Science 285, 1703 (1999)",
-      "S. Giorgini, L. P. Pitaevskii and S. Stringari, Theory of ultracold atomic Fermi gases, Reviews of Modern Physics 80, 1215 (2008)"
-    ],
+    "prereqs": ["pauli-exclusion-principle", "thermal-states"],
+    "related": ["boseeinstein-condensation"],
+    "sources": ["N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)", "B. DeMarco and D. S. Jin, Onset of Fermi degeneracy in a trapped atomic gas, Science 285, 1703 (1999)", "S. Giorgini, L. P. Pitaevskii and S. Stringari, Theory of ultracold atomic Fermi gases, Reviews of Modern Physics 80, 1215 (2008)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -178,31 +101,15 @@
   {
     "id": "hubbard-model",
     "name": "Hubbard model",
-    "aliases": [
-      "Mott insulator",
-      "Fermi–Hubbard model"
-    ],
+    "aliases": ["Mott insulator", "Fermi–Hubbard model"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      32931,
-      52621
-    ],
+    "pos": [32931, 52621],
     "summary": "The simplest model of interacting electrons on a lattice: electrons hop between neighbouring sites with amplitude \\(t\\) and pay energy \\(U\\) when two occupy the same site (Hubbard 1963). At half filling and large \\(U\\) it gives a Mott insulator with antiferromagnetic order, although band theory predicts a metal; whether its two-dimensional doped version superconducts like the copper oxides is still debated after decades of numerical work. It is exactly solvable only in one dimension (Lieb and Wu 1968), is simulated with ultracold atoms in optical lattices, and is a leading target for quantum computers.",
-    "prereqs": [
-      "second-quantization",
-      "fermions"
-    ],
-    "related": [
-      "quantum-monte-carlo",
-      "dynamical-mean-field-theory"
-    ],
-    "sources": [
-      "J. Hubbard, Electron correlations in narrow energy bands, Proceedings of the Royal Society A 276, 238 (1963)",
-      "E. H. Lieb and F. Y. Wu, Absence of Mott transition in an exact solution of the short-range, one-band model in one dimension, Physical Review Letters 20, 1445 (1968)",
-      "D. P. Arovas, E. Berg, S. A. Kivelson and S. Raghu, The Hubbard model, Annual Review of Condensed Matter Physics 13, 239 (2022)"
-    ],
+    "prereqs": ["second-quantization", "fermions"],
+    "related": ["quantum-monte-carlo", "dynamical-mean-field-theory"],
+    "sources": ["J. Hubbard, Electron correlations in narrow energy bands, Proceedings of the Royal Society A 276, 238 (1963)", "E. H. Lieb and F. Y. Wu, Absence of Mott transition in an exact solution of the short-range, one-band model in one dimension, Physical Review Letters 20, 1445 (1968)", "D. P. Arovas, E. Berg, S. A. Kivelson and S. Raghu, The Hubbard model, Annual Review of Condensed Matter Physics 13, 239 (2022)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -211,28 +118,14 @@
   {
     "id": "ising-model",
     "name": "Ising model",
-    "aliases": [
-      "transverse-field Ising model",
-      "Ising spin glass"
-    ],
+    "aliases": ["transverse-field Ising model", "Ising spin glass"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      33352,
-      46705
-    ],
+    "pos": [33352, 46705],
     "summary": "A lattice of spins that each point up or down, with energy lowered when neighbours align (Ising 1925). Onsager's exact solution in two dimensions (1944) gave the first rigorous phase transition, and adding a transverse field gives the standard example of a quantum phase transition. Many optimisation problems can be written as finding the Ising ground state, which is why quantum annealers and the quantum approximate optimisation algorithm target it.",
-    "prereqs": [
-      "spin",
-      "hamiltonian"
-    ],
-    "sources": [
-      "E. Ising, Beitrag zur Theorie des Ferromagnetismus, Zeitschrift für Physik 31, 253 (1925)",
-      "L. Onsager, Crystal statistics. I. A two-dimensional model with an order-disorder transition, Physical Review 65, 117 (1944)",
-      "P. Pfeuty, The one-dimensional Ising model with a transverse field, Annals of Physics 57, 79 (1970)",
-      "A. Lucas, Ising formulations of many NP problems, Frontiers in Physics 2, 5 (2014)"
-    ],
+    "prereqs": ["spin", "hamiltonian"],
+    "sources": ["E. Ising, Beitrag zur Theorie des Ferromagnetismus, Zeitschrift für Physik 31, 253 (1925)", "L. Onsager, Crystal statistics. I. A two-dimensional model with an order-disorder transition, Physical Review 65, 117 (1944)", "P. Pfeuty, The one-dimensional Ising model with a transverse field, Annals of Physics 57, 79 (1970)", "A. Lucas, Ising formulations of many NP problems, Frontiers in Physics 2, 5 (2014)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -241,33 +134,15 @@
   {
     "id": "heisenberg-model",
     "name": "Heisenberg model",
-    "aliases": [
-      "Heisenberg antiferromagnet",
-      "Haldane gap",
-      "XXZ model"
-    ],
+    "aliases": ["Heisenberg antiferromagnet", "Haldane gap", "XXZ model"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      34303,
-      46920
-    ],
+    "pos": [34303, 46920],
     "summary": "A model of magnetism in which neighbouring quantum spins interact through \\(J\\,\\mathbf S_i\\cdot\\mathbf S_j\\), the form that exchange between localised electrons takes (Heisenberg 1928). Bethe solved the spin-1/2 chain exactly in 1931, and Haldane predicted in 1983 that chains of spin-1 have an energy gap while spin-1/2 chains do not. A proof of the gap for even rings, found by an OpenAI model and independently checked and formalised, is reported on this site.",
-    "prereqs": [
-      "spin",
-      "hamiltonian"
-    ],
-    "related": [
-      "hubbard-model",
-      "ising-model"
-    ],
-    "sources": [
-      "W. Heisenberg, Zur Theorie des Ferromagnetismus, Zeitschrift für Physik 49, 619 (1928)",
-      "H. Bethe, Zur Theorie der Metalle. I. Eigenwerte und Eigenfunktionen der linearen Atomkette, Zeitschrift für Physik 71, 205 (1931)",
-      "F. D. M. Haldane, Nonlinear field theory of large-spin Heisenberg antiferromagnets, Physical Review Letters 50, 1153 (1983)",
-      "A. Auerbach, Interacting Electrons and Quantum Magnetism (Springer, 1994)"
-    ],
+    "prereqs": ["spin", "hamiltonian"],
+    "related": ["hubbard-model", "ising-model"],
+    "sources": ["W. Heisenberg, Zur Theorie des Ferromagnetismus, Zeitschrift für Physik 49, 619 (1928)", "H. Bethe, Zur Theorie der Metalle. I. Eigenwerte und Eigenfunktionen der linearen Atomkette, Zeitschrift für Physik 71, 205 (1931)", "F. D. M. Haldane, Nonlinear field theory of large-spin Heisenberg antiferromagnets, Physical Review Letters 50, 1153 (1983)", "A. Auerbach, Interacting Electrons and Quantum Magnetism (Springer, 1994)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -276,27 +151,14 @@
   {
     "id": "quantum-phase-transitions",
     "name": "Quantum phase transitions",
-    "aliases": [
-      "QPT",
-      "quantum critical point"
-    ],
+    "aliases": ["QPT", "quantum critical point"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      33497,
-      48884
-    ],
+    "pos": [33497, 48884],
     "summary": "Changes in the ground state of a many-body system as a parameter such as a magnetic field or pressure is tuned at zero temperature, driven by quantum rather than thermal fluctuations. At a continuous transition the energy gap above the ground state closes and correlations become long-ranged, as in the transverse-field Ising chain; ultracold atoms showed the transition from a superfluid to a Mott insulator directly (Greiner et al. 2002). Because the gap closes, adiabatic quantum algorithms slow down when they cross such transitions.",
-    "prereqs": [
-      "ising-model",
-      "spectral-gap"
-    ],
-    "sources": [
-      "S. Sachdev, Quantum Phase Transitions, 2nd edition (Cambridge University Press, 2011)",
-      "S. L. Sondhi, S. M. Girvin, J. P. Carini and D. Shahar, Continuous quantum phase transitions, Reviews of Modern Physics 69, 315 (1997)",
-      "M. Greiner, O. Mandel, T. Esslinger, T. W. Hänsch and I. Bloch, Quantum phase transition from a superfluid to a Mott insulator in a gas of ultracold atoms, Nature 415, 39 (2002)"
-    ],
+    "prereqs": ["ising-model", "spectral-gap"],
+    "sources": ["S. Sachdev, Quantum Phase Transitions, 2nd edition (Cambridge University Press, 2011)", "S. L. Sondhi, S. M. Girvin, J. P. Carini and D. Shahar, Continuous quantum phase transitions, Reviews of Modern Physics 69, 315 (1997)", "M. Greiner, O. Mandel, T. Esslinger, T. W. Hänsch and I. Bloch, Quantum phase transition from a superfluid to a Mott insulator in a gas of ultracold atoms, Nature 415, 39 (2002)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -305,30 +167,15 @@
   {
     "id": "quantum-criticality",
     "name": "Quantum criticality",
-    "aliases": [
-      "quantum critical region",
-      "strange metals"
-    ],
+    "aliases": ["quantum critical region", "strange metals"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      34596,
-      50654
-    ],
+    "pos": [34596, 50654],
     "summary": "The behaviour of a system at and near a continuous quantum phase transition, where it has no characteristic length or energy scale and is described by scale-invariant critical exponents. The influence of the critical point extends to finite temperatures in a fan-shaped region, and it is thought to explain the strange metals of heavy-fermion compounds and copper oxides (Coleman and Schofield 2005). In one dimension, critical ground states have entanglement entropy growing as \\(\\tfrac c3\\log\\ell\\), where \\(c\\) is the central charge of the conformal field theory that describes them.",
-    "prereqs": [
-      "quantum-phase-transitions"
-    ],
-    "related": [
-      "renormalization",
-      "conformal-field-theory"
-    ],
-    "sources": [
-      "S. Sachdev, Quantum Phase Transitions, 2nd edition (Cambridge University Press, 2011)",
-      "P. Coleman and A. J. Schofield, Quantum criticality, Nature 433, 226 (2005)",
-      "P. Calabrese and J. Cardy, Entanglement entropy and quantum field theory, Journal of Statistical Mechanics P06002 (2004)"
-    ],
+    "prereqs": ["quantum-phase-transitions"],
+    "related": ["renormalization", "conformal-field-theory"],
+    "sources": ["S. Sachdev, Quantum Phase Transitions, 2nd edition (Cambridge University Press, 2011)", "P. Coleman and A. J. Schofield, Quantum criticality, Nature 433, 226 (2005)", "P. Calabrese and J. Cardy, Entanglement entropy and quantum field theory, Journal of Statistical Mechanics P06002 (2004)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -337,28 +184,14 @@
   {
     "id": "many-body-localization",
     "name": "Many-body localization",
-    "aliases": [
-      "MBL",
-      "local integrals of motion"
-    ],
+    "aliases": ["MBL", "local integrals of motion"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      32527,
-      54459
-    ],
+    "pos": [32527, 54459],
     "summary": "A proposed phase of interacting quantum systems with strong disorder that never thermalise: local memory of the initial state persists forever, because the system has an extensive set of conserved local quantities (Basko, Aleiner and Altshuler 2006; Pal and Huse 2010). It was seen in cold-atom experiments over accessible times (Schreiber et al. 2015) and proved in one dimension under an assumption on level statistics (Imbrie 2016). Whether it survives in the thermodynamic limit and in higher dimensions is disputed, since rare thermal regions may trigger avalanches that melt it.",
-    "prereqs": [
-      "eigenstate-thermalization",
-      "heisenberg-model"
-    ],
-    "sources": [
-      "D. M. Basko, I. L. Aleiner and B. L. Altshuler, Metal–insulator transition in a weakly interacting many-electron system with localized single-particle states, Annals of Physics 321, 1126 (2006)",
-      "A. Pal and D. A. Huse, Many-body localization phase transition, Physical Review B 82, 174411 (2010)",
-      "J. Z. Imbrie, On many-body localization for quantum spin chains, Journal of Statistical Physics 163, 998 (2016)",
-      "D. A. Abanin, E. Altman, I. Bloch and M. Serbyn, Colloquium: Many-body localization, thermalization, and entanglement, Reviews of Modern Physics 91, 021001 (2019)"
-    ],
+    "prereqs": ["eigenstate-thermalization", "heisenberg-model"],
+    "sources": ["D. M. Basko, I. L. Aleiner and B. L. Altshuler, Metal–insulator transition in a weakly interacting many-electron system with localized single-particle states, Annals of Physics 321, 1126 (2006)", "A. Pal and D. A. Huse, Many-body localization phase transition, Physical Review B 82, 174411 (2010)", "J. Z. Imbrie, On many-body localization for quantum spin chains, Journal of Statistical Physics 163, 998 (2016)", "D. A. Abanin, E. Altman, I. Bloch and M. Serbyn, Colloquium: Many-body localization, thermalization, and entanglement, Reviews of Modern Physics 91, 021001 (2019)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -367,30 +200,15 @@
   {
     "id": "eigenstate-thermalization",
     "name": "Eigenstate thermalization",
-    "aliases": [
-      "eigenstate thermalization hypothesis",
-      "ETH"
-    ],
+    "aliases": ["eigenstate thermalization hypothesis", "ETH"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      34186,
-      52521
-    ],
+    "pos": [34186, 52521],
     "summary": "The hypothesis that in a chaotic many-body system each energy eigenstate already looks thermal to local observables (Deutsch 1991; Srednicki 1994). It explains why an isolated quantum system thermalises: expectation values in eigenstates vary smoothly with energy, and off-diagonal matrix elements are small and random, so after dephasing the system shows the values a thermal ensemble would. Numerics support it in non-integrable models (Rigol, Dunjko and Olshanii 2008); integrable and many-body-localised systems are the known exceptions.",
-    "prereqs": [
-      "thermalization"
-    ],
-    "related": [
-      "random-matrix-theory"
-    ],
-    "sources": [
-      "J. M. Deutsch, Quantum statistical mechanics in a closed system, Physical Review A 43, 2046 (1991)",
-      "M. Srednicki, Chaos and quantum thermalization, Physical Review E 50, 888 (1994)",
-      "M. Rigol, V. Dunjko and M. Olshanii, Thermalization and its mechanism for generic isolated quantum systems, Nature 452, 854 (2008)",
-      "L. D'Alessio, Y. Kafri, A. Polkovnikov and M. Rigol, From quantum chaos and eigenstate thermalization to statistical mechanics and thermodynamics, Advances in Physics 65, 239 (2016)"
-    ],
+    "prereqs": ["thermalization"],
+    "related": ["random-matrix-theory"],
+    "sources": ["J. M. Deutsch, Quantum statistical mechanics in a closed system, Physical Review A 43, 2046 (1991)", "M. Srednicki, Chaos and quantum thermalization, Physical Review E 50, 888 (1994)", "M. Rigol, V. Dunjko and M. Olshanii, Thermalization and its mechanism for generic isolated quantum systems, Nature 452, 854 (2008)", "L. D'Alessio, Y. Kafri, A. Polkovnikov and M. Rigol, From quantum chaos and eigenstate thermalization to statistical mechanics and thermodynamics, Advances in Physics 65, 239 (2016)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -402,15 +220,9 @@
     "kind": "subfield",
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
-    "pos": [
-      27934,
-      54025
-    ],
+    "pos": [27934, 54025],
     "summary": "The quantum physics of solids and other condensed phases: how electrons move through crystals, described by band theory, and the collective states they form, such as superconductivity, the quantum Hall effect and topological phases. Several qubit platforms, from superconducting circuits to Majorana devices, are built on these phenomena.",
-    "sources": [
-      "N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)",
-      "S. M. Girvin and K. Yang, Modern Condensed Matter Physics (Cambridge University Press, 2019)"
-    ],
+    "sources": ["N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)", "S. M. Girvin and K. Yang, Modern Condensed Matter Physics (Cambridge University Press, 2019)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -419,26 +231,14 @@
   {
     "id": "band-theory",
     "name": "Band theory",
-    "aliases": [
-      "electronic band structure",
-      "energy bands"
-    ],
+    "aliases": ["electronic band structure", "energy bands"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      28208,
-      49941
-    ],
+    "pos": [28208, 49941],
     "summary": "The description of electrons in crystals as moving independently in the periodic potential of the ions, which splits their energies into bands separated by gaps. Whether the highest occupied band is full or partly full decides whether a solid is an insulator, semiconductor or metal, which explains much of electronics. It fails where interactions dominate, as in Mott insulators, and its geometric refinement, the Berry curvature of bands, underlies topological insulators.",
-    "prereqs": [
-      "bloch-theorem",
-      "pauli-exclusion-principle"
-    ],
-    "sources": [
-      "N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)",
-      "C. Kittel, Introduction to Solid State Physics, 8th edition (Wiley, 2005)"
-    ],
+    "prereqs": ["bloch-theorem", "pauli-exclusion-principle"],
+    "sources": ["N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)", "C. Kittel, Introduction to Solid State Physics, 8th edition (Wiley, 2005)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -447,26 +247,14 @@
   {
     "id": "bloch-theorem",
     "name": "Bloch theorem",
-    "aliases": [
-      "Bloch waves",
-      "crystal momentum",
-      "Brillouin zone"
-    ],
+    "aliases": ["Bloch waves", "crystal momentum", "Brillouin zone"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      27186,
-      49063
-    ],
+    "pos": [27186, 49063],
     "summary": "In a periodic potential, energy eigenstates can be chosen as plane waves multiplied by functions with the lattice's periodicity, \\(\\psi_{\\mathbf k}(\\mathbf r)=e^{i\\mathbf k\\cdot\\mathbf r}u_{\\mathbf k}(\\mathbf r)\\) (Bloch 1929). The crystal momentum \\(\\mathbf k\\) labels states within the Brillouin zone, which turns the problem of an electron in a whole crystal into one in a single unit cell and makes band structures possible. It also explains why a perfect crystal has no resistance: Bloch waves move without scattering, and resistance comes from defects and vibrations.",
-    "prereqs": [
-      "schrodinger-equation"
-    ],
-    "sources": [
-      "F. Bloch, Über die Quantenmechanik der Elektronen in Kristallgittern, Zeitschrift für Physik 52, 555 (1929)",
-      "N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)"
-    ],
+    "prereqs": ["schrodinger-equation"],
+    "sources": ["F. Bloch, Über die Quantenmechanik der Elektronen in Kristallgittern, Zeitschrift für Physik 52, 555 (1929)", "N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -475,29 +263,15 @@
   {
     "id": "superconductivity",
     "name": "Superconductivity",
-    "aliases": [
-      "Meissner effect",
-      "high-temperature superconductivity"
-    ],
+    "aliases": ["Meissner effect", "high-temperature superconductivity"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      30564,
-      54186
-    ],
+    "pos": [30564, 54186],
     "summary": "The state of some materials below a critical temperature in which electrical resistance vanishes and magnetic fields are expelled, the Meissner effect (Kamerlingh Onnes 1911; Meissner and Ochsenfeld 1933). It is a macroscopic quantum state of paired electrons with a single phase, explained for conventional metals by BCS theory; the copper oxides found in 1986 superconduct far above BCS expectations, by a mechanism still not settled. Superconductors give MRI magnets and particle-accelerator magnets, and superconducting circuits are among the leading qubit platforms.",
-    "prereqs": [
-      "cooper-pairs"
-    ],
-    "related": [
-      "superconducting-qubits"
-    ],
-    "sources": [
-      "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)",
-      "W. Meissner and R. Ochsenfeld, Ein neuer Effekt bei Eintritt der Supraleitfähigkeit, Naturwissenschaften 21, 787 (1933)",
-      "J. G. Bednorz and K. A. Müller, Possible high Tc superconductivity in the Ba–La–Cu–O system, Zeitschrift für Physik B 64, 189 (1986)"
-    ],
+    "prereqs": ["cooper-pairs"],
+    "related": ["superconducting-qubits"],
+    "sources": ["M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)", "W. Meissner and R. Ochsenfeld, Ein neuer Effekt bei Eintritt der Supraleitfähigkeit, Naturwissenschaften 21, 787 (1933)", "J. G. Bednorz and K. A. Müller, Possible high Tc superconductivity in the Ba–La–Cu–O system, Zeitschrift für Physik B 64, 189 (1986)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -506,26 +280,14 @@
   {
     "id": "cooper-pairs",
     "name": "Cooper pairs",
-    "aliases": [
-      "electron pairing"
-    ],
+    "aliases": ["electron pairing"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      29904,
-      52593
-    ],
+    "pos": [29904, 52593],
     "summary": "Pairs of electrons bound by a weak effective attraction in the presence of a filled Fermi sea, which Cooper showed form for any attraction however small (Cooper 1956). In conventional superconductors the attraction comes from lattice vibrations, and the pairs, with opposite momenta and spins, act as bosons that condense into one coherent state. Their charge \\(2e\\) shows up in the flux quantum \\(h/2e\\) measured in superconducting rings (Deaver and Fairbank 1961; Doll and Näbauer 1961).",
-    "prereqs": [
-      "fermi-gases",
-      "phonons"
-    ],
-    "sources": [
-      "L. N. Cooper, Bound electron pairs in a degenerate Fermi gas, Physical Review 104, 1189 (1956)",
-      "B. S. Deaver and W. M. Fairbank, Experimental evidence for quantized flux in superconducting cylinders, Physical Review Letters 7, 43 (1961)",
-      "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)"
-    ],
+    "prereqs": ["fermi-gases", "phonons"],
+    "sources": ["L. N. Cooper, Bound electron pairs in a degenerate Fermi gas, Physical Review 104, 1189 (1956)", "B. S. Deaver and W. M. Fairbank, Experimental evidence for quantized flux in superconducting cylinders, Physical Review Letters 7, 43 (1961)", "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -534,26 +296,14 @@
   {
     "id": "bcs-theory",
     "name": "BCS theory",
-    "aliases": [
-      "Bardeen–Cooper–Schrieffer theory",
-      "superconducting gap"
-    ],
+    "aliases": ["Bardeen–Cooper–Schrieffer theory", "superconducting gap"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      30929,
-      56446
-    ],
+    "pos": [30929, 56446],
     "summary": "The microscopic theory of conventional superconductivity (Bardeen, Cooper and Schrieffer 1957): electrons near the Fermi surface form Cooper pairs through phonon-mediated attraction, and the ground state is a coherent superposition of pair occupations. It predicts an energy gap \\(\\Delta\\approx1.76\\,k_BT_c\\) for breaking a pair, which explains zero resistance, the specific heat and the isotope effect. Its ideas, a paired condensate with a gap, recur in superfluid helium-3, nuclear matter and atomic Fermi gases.",
-    "prereqs": [
-      "superconductivity",
-      "second-quantization"
-    ],
-    "sources": [
-      "J. Bardeen, L. N. Cooper and J. R. Schrieffer, Theory of superconductivity, Physical Review 108, 1175 (1957)",
-      "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)"
-    ],
+    "prereqs": ["superconductivity", "second-quantization"],
+    "sources": ["J. Bardeen, L. N. Cooper and J. R. Schrieffer, Theory of superconductivity, Physical Review 108, 1175 (1957)", "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -562,31 +312,15 @@
   {
     "id": "josephson-effect",
     "name": "Josephson effect",
-    "aliases": [
-      "Josephson junction",
-      "SQUID"
-    ],
+    "aliases": ["Josephson junction", "SQUID"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      30362,
-      55630
-    ],
+    "pos": [30362, 55630],
     "summary": "Cooper pairs tunnel through a thin barrier between two superconductors, carrying a current \\(I=I_c\\sin\\varphi\\) set by the difference \\(\\varphi\\) of their phases, with no voltage (Josephson 1962). A constant voltage \\(V\\) makes the current oscillate at frequency \\(2eV/h\\), which now defines the volt, and loops with junctions form SQUIDs, the most sensitive magnetometers. The junction's nonlinear inductance is what makes superconducting qubits possible; macroscopic quantum tunnelling and quantised levels in junction circuits (Martinis, Devoret and Clarke 1985) won the 2025 Nobel Prize in Physics.",
-    "prereqs": [
-      "superconductivity",
-      "quantum-tunneling"
-    ],
-    "related": [
-      "superconducting-qubits"
-    ],
-    "sources": [
-      "B. D. Josephson, Possible new effects in superconductive tunnelling, Physics Letters 1, 251 (1962)",
-      "P. W. Anderson and J. M. Rowell, Probable observation of the Josephson superconducting tunneling effect, Physical Review Letters 10, 230 (1963)",
-      "J. M. Martinis, M. H. Devoret and J. Clarke, Energy-level quantization in the zero-voltage state of a current-biased Josephson junction, Physical Review Letters 55, 1543 (1985)",
-      "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)"
-    ],
+    "prereqs": ["superconductivity", "quantum-tunneling"],
+    "related": ["superconducting-qubits"],
+    "sources": ["B. D. Josephson, Possible new effects in superconductive tunnelling, Physics Letters 1, 251 (1962)", "P. W. Anderson and J. M. Rowell, Probable observation of the Josephson superconducting tunneling effect, Physical Review Letters 10, 230 (1963)", "J. M. Martinis, M. H. Devoret and J. Clarke, Energy-level quantization in the zero-voltage state of a current-biased Josephson junction, Physical Review Letters 55, 1543 (1985)", "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -595,32 +329,15 @@
   {
     "id": "quantum-hall-effect",
     "name": "Quantum Hall effect",
-    "aliases": [
-      "fractional quantum Hall effect",
-      "Chern number",
-      "TKNN invariant"
-    ],
+    "aliases": ["fractional quantum Hall effect", "Chern number", "TKNN invariant"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      28909,
-      52506
-    ],
+    "pos": [28909, 52506],
     "summary": "In a two-dimensional electron gas in a strong magnetic field, the Hall resistance forms plateaus at exactly \\(h/(\\nu e^2)\\) with integer \\(\\nu\\), independent of the sample's details (von Klitzing, Dorda and Pepper 1980). Thouless, Kohmoto, Nightingale and den Nijs (1982) showed that \\(\\nu\\) is a topological invariant of the filled bands, the Chern number, which explains its precision; the effect now realises the SI ohm. At fractional fillings interactions produce the fractional quantum Hall effect (Tsui, Störmer and Gossard 1982; Laughlin 1983), whose excitations carry fractional charge and are anyons.",
-    "prereqs": [
-      "band-theory",
-      "berry-phase"
-    ],
-    "related": [
-      "anyons"
-    ],
-    "sources": [
-      "K. v. Klitzing, G. Dorda and M. Pepper, New method for high-accuracy determination of the fine-structure constant based on quantized Hall resistance, Physical Review Letters 45, 494 (1980)",
-      "D. J. Thouless, M. Kohmoto, M. P. Nightingale and M. den Nijs, Quantized Hall conductance in a two-dimensional periodic potential, Physical Review Letters 49, 405 (1982)",
-      "D. C. Tsui, H. L. Stormer and A. C. Gossard, Two-dimensional magnetotransport in the extreme quantum limit, Physical Review Letters 48, 1559 (1982)",
-      "R. B. Laughlin, Anomalous quantum Hall effect: an incompressible quantum fluid with fractionally charged excitations, Physical Review Letters 50, 1395 (1983)"
-    ],
+    "prereqs": ["band-theory", "berry-phase"],
+    "related": ["anyons"],
+    "sources": ["K. v. Klitzing, G. Dorda and M. Pepper, New method for high-accuracy determination of the fine-structure constant based on quantized Hall resistance, Physical Review Letters 45, 494 (1980)", "D. J. Thouless, M. Kohmoto, M. P. Nightingale and M. den Nijs, Quantized Hall conductance in a two-dimensional periodic potential, Physical Review Letters 49, 405 (1982)", "D. C. Tsui, H. L. Stormer and A. C. Gossard, Two-dimensional magnetotransport in the extreme quantum limit, Physical Review Letters 48, 1559 (1982)", "R. B. Laughlin, Anomalous quantum Hall effect: an incompressible quantum fluid with fractionally charged excitations, Physical Review Letters 50, 1395 (1983)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -629,31 +346,15 @@
   {
     "id": "topological-insulators",
     "name": "Topological insulators",
-    "aliases": [
-      "quantum spin Hall effect",
-      "topological band theory"
-    ],
+    "aliases": ["quantum spin Hall effect", "topological band theory"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      27836,
-      52021
-    ],
+    "pos": [27836, 52021],
     "summary": "Materials that are insulators in their bulk but conduct along their surfaces or edges through states protected by time-reversal symmetry and the topology of the bulk bands (Kane and Mele 2005; Bernevig, Hughes and Zhang 2006). The edge states cannot be removed without closing the bulk gap, and electrons in them have spin locked to their direction of motion, so non-magnetic impurities cannot backscatter them. They were found in HgTe quantum wells (König et al. 2007) and bismuth compounds, and paired with superconductors they are one route to Majorana zero modes.",
-    "prereqs": [
-      "band-theory",
-      "berry-phase"
-    ],
-    "related": [
-      "quantum-hall-effect"
-    ],
-    "sources": [
-      "C. L. Kane and E. J. Mele, Z2 topological order and the quantum spin Hall effect, Physical Review Letters 95, 146802 (2005)",
-      "B. A. Bernevig, T. L. Hughes and S.-C. Zhang, Quantum spin Hall effect and topological phase transition in HgTe quantum wells, Science 314, 1757 (2006)",
-      "M. König et al., Quantum spin Hall insulator state in HgTe quantum wells, Science 318, 766 (2007)",
-      "M. Z. Hasan and C. L. Kane, Colloquium: Topological insulators, Reviews of Modern Physics 82, 3045 (2010)"
-    ],
+    "prereqs": ["band-theory", "berry-phase"],
+    "related": ["quantum-hall-effect"],
+    "sources": ["C. L. Kane and E. J. Mele, Z2 topological order and the quantum spin Hall effect, Physical Review Letters 95, 146802 (2005)", "B. A. Bernevig, T. L. Hughes and S.-C. Zhang, Quantum spin Hall effect and topological phase transition in HgTe quantum wells, Science 314, 1757 (2006)", "M. König et al., Quantum spin Hall insulator state in HgTe quantum wells, Science 318, 766 (2007)", "M. Z. Hasan and C. L. Kane, Colloquium: Topological insulators, Reviews of Modern Physics 82, 3045 (2010)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -662,32 +363,15 @@
   {
     "id": "topological-order",
     "name": "Topological order",
-    "aliases": [
-      "topological entanglement entropy",
-      "long-range entanglement"
-    ],
+    "aliases": ["topological entanglement entropy", "long-range entanglement"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      31356,
-      54711
-    ],
+    "pos": [31356, 54711],
     "summary": "A kind of order in gapped quantum phases that no local measurement detects and no symmetry breaking describes (Wen 1990). Its signatures are a ground-state degeneracy that depends on the topology of the surface, excitations with anyonic statistics, and a constant correction to the entanglement area law, the topological entanglement entropy (Kitaev and Preskill 2006; Levin and Wen 2006). The fractional quantum Hall states and the toric code have it, and because local noise cannot distinguish its ground states it underlies topological quantum memories and codes; the toric-code state has been prepared on quantum processors (Satzinger et al. 2021).",
-    "prereqs": [
-      "quantum-hall-effect",
-      "entanglement-entropy"
-    ],
-    "related": [
-      "toric-code",
-      "area-law"
-    ],
-    "sources": [
-      "X.-G. Wen, Topological orders in rigid states, International Journal of Modern Physics B 4, 239 (1990)",
-      "A. Kitaev and J. Preskill, Topological entanglement entropy, Physical Review Letters 96, 110404 (2006)",
-      "M. Levin and X.-G. Wen, Detecting topological order in a ground state wave function, Physical Review Letters 96, 110405 (2006)",
-      "K. J. Satzinger et al., Realizing topologically ordered states on a quantum processor, Science 374, 1237 (2021)"
-    ],
+    "prereqs": ["quantum-hall-effect", "entanglement-entropy"],
+    "related": ["toric-code", "area-law"],
+    "sources": ["X.-G. Wen, Topological orders in rigid states, International Journal of Modern Physics B 4, 239 (1990)", "A. Kitaev and J. Preskill, Topological entanglement entropy, Physical Review Letters 96, 110404 (2006)", "M. Levin and X.-G. Wen, Detecting topological order in a ground state wave function, Physical Review Letters 96, 110405 (2006)", "K. J. Satzinger et al., Realizing topologically ordered states on a quantum processor, Science 374, 1237 (2021)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -696,31 +380,15 @@
   {
     "id": "anyons",
     "name": "Anyons",
-    "aliases": [
-      "non-Abelian anyons",
-      "braiding",
-      "Fibonacci anyons"
-    ],
+    "aliases": ["non-Abelian anyons", "braiding", "Fibonacci anyons"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      31756,
-      56279
-    ],
+    "pos": [31756, 56279],
     "summary": "Particles possible only in two dimensions, whose exchange multiplies the state by a phase other than \\(\\pm1\\) (abelian anyons) or by a matrix (non-abelian anyons) (Leinaas and Myrheim 1977; Wilczek 1982). Abelian anyons appear as excitations of fractional quantum Hall states, where their statistics was measured in 2020 (Bartolomei et al.; Nakamura et al.). Braiding non-abelian anyons would perform quantum gates protected by topology; such braiding has been emulated on quantum processors, but anyons of this kind in a material have not been confirmed.",
-    "prereqs": [
-      "topological-order"
-    ],
-    "related": [
-      "topological-quantum-computing"
-    ],
-    "sources": [
-      "J. M. Leinaas and J. Myrheim, On the theory of identical particles, Il Nuovo Cimento B 37, 1 (1977)",
-      "F. Wilczek, Quantum mechanics of fractional-spin particles, Physical Review Letters 49, 957 (1982)",
-      "J. Nakamura, S. Liang, G. C. Gardner and M. J. Manfra, Direct observation of anyonic braiding statistics, Nature Physics 16, 931 (2020)",
-      "C. Nayak, S. H. Simon, A. Stern, M. Freedman and S. Das Sarma, Non-Abelian anyons and topological quantum computation, Reviews of Modern Physics 80, 1083 (2008)"
-    ],
+    "prereqs": ["topological-order"],
+    "related": ["topological-quantum-computing"],
+    "sources": ["J. M. Leinaas and J. Myrheim, On the theory of identical particles, Il Nuovo Cimento B 37, 1 (1977)", "F. Wilczek, Quantum mechanics of fractional-spin particles, Physical Review Letters 49, 957 (1982)", "J. Nakamura, S. Liang, G. C. Gardner and M. J. Manfra, Direct observation of anyonic braiding statistics, Nature Physics 16, 931 (2020)", "C. Nayak, S. H. Simon, A. Stern, M. Freedman and S. Das Sarma, Non-Abelian anyons and topological quantum computation, Reviews of Modern Physics 80, 1083 (2008)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -729,32 +397,15 @@
   {
     "id": "majorana-zero-modes",
     "name": "Majorana zero modes",
-    "aliases": [
-      "Majorana modes",
-      "Kitaev chain"
-    ],
+    "aliases": ["Majorana modes", "Kitaev chain"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      29759,
-      56238
-    ],
+    "pos": [29759, 56238],
     "summary": "Zero-energy states at defects or wire ends of topological superconductors, each half of an ordinary fermion, so that a pair of them stores one qubit non-locally (Kitaev 2001). Proposals using semiconductor nanowires with strong spin–orbit coupling on superconductors (Lutchyn, Sau and Das Sarma 2010; Oreg, Refael and von Oppen 2010) led to many experiments with zero-bias conductance peaks, but such peaks also arise without Majoranas and a prominent 2018 report was retracted. Microsoft's 2025 parity measurements in such devices were published with an editorial note that they do not establish Majorana modes, so their existence in these systems remains unconfirmed.",
-    "prereqs": [
-      "superconductivity",
-      "topological-insulators"
-    ],
-    "related": [
-      "anyons",
-      "topological-qubits"
-    ],
-    "sources": [
-      "A. Yu. Kitaev, Unpaired Majorana fermions in quantum wires, Physics-Uspekhi 44, 131 (2001)",
-      "R. M. Lutchyn, J. D. Sau and S. Das Sarma, Majorana fermions and a topological phase transition in semiconductor-superconductor heterostructures, Physical Review Letters 105, 077001 (2010)",
-      "Y. Oreg, G. Refael and F. von Oppen, Helical liquids and Majorana bound states in quantum wires, Physical Review Letters 105, 177002 (2010)",
-      "Microsoft Azure Quantum et al., Interferometric single-shot parity measurement in InAs–Al hybrid devices, Nature 638, 651 (2025)"
-    ],
+    "prereqs": ["superconductivity", "topological-insulators"],
+    "related": ["anyons", "topological-qubits"],
+    "sources": ["A. Yu. Kitaev, Unpaired Majorana fermions in quantum wires, Physics-Uspekhi 44, 131 (2001)", "R. M. Lutchyn, J. D. Sau and S. Das Sarma, Majorana fermions and a topological phase transition in semiconductor-superconductor heterostructures, Physical Review Letters 105, 077001 (2010)", "Y. Oreg, G. Refael and F. von Oppen, Helical liquids and Majorana bound states in quantum wires, Physical Review Letters 105, 177002 (2010)", "Microsoft Azure Quantum et al., Interferometric single-shot parity measurement in InAs–Al hybrid devices, Nature 638, 651 (2025)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -763,33 +414,15 @@
   {
     "id": "spin-liquids",
     "name": "Spin liquids",
-    "aliases": [
-      "quantum spin liquids",
-      "resonating valence bond",
-      "Kitaev honeycomb model"
-    ],
+    "aliases": ["quantum spin liquids", "resonating valence bond", "Kitaev honeycomb model"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      31662,
-      55417
-    ],
+    "pos": [31662, 55417],
     "summary": "Magnetic states in which spins stay strongly correlated and fluctuating down to zero temperature instead of ordering, typically because the lattice frustrates any arrangement (Anderson 1973). Quantum spin liquids are expected to carry topological order and fractionalised excitations such as spinons; Kitaev's honeycomb model (2006) is an exactly solvable example. No material is accepted as a definitive spin liquid, but signatures of one were prepared in a Rydberg-atom simulator (Semeghini et al. 2021).",
-    "prereqs": [
-      "heisenberg-model",
-      "topological-order"
-    ],
-    "related": [
-      "anyons",
-      "neutral-atom-qubits"
-    ],
-    "sources": [
-      "P. W. Anderson, Resonating valence bonds: a new kind of insulator?, Materials Research Bulletin 8, 153 (1973)",
-      "A. Kitaev, Anyons in an exactly solved model and beyond, Annals of Physics 321, 2 (2006)",
-      "L. Savary and L. Balents, Quantum spin liquids: a review, Reports on Progress in Physics 80, 016502 (2017)",
-      "G. Semeghini et al., Probing topological spin liquids on a programmable quantum simulator, Science 374, 1242 (2021)"
-    ],
+    "prereqs": ["heisenberg-model", "topological-order"],
+    "related": ["anyons", "neutral-atom-qubits"],
+    "sources": ["P. W. Anderson, Resonating valence bonds: a new kind of insulator?, Materials Research Bulletin 8, 153 (1973)", "A. Kitaev, Anyons in an exactly solved model and beyond, Annals of Physics 321, 2 (2006)", "L. Savary and L. Balents, Quantum spin liquids: a review, Reports on Progress in Physics 80, 016502 (2017)", "G. Semeghini et al., Probing topological spin liquids on a programmable quantum simulator, Science 374, 1242 (2021)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -798,21 +431,13 @@
   {
     "id": "quantum-field-theory",
     "name": "Quantum field theory",
-    "aliases": [
-      "QFT"
-    ],
+    "aliases": ["QFT"],
     "kind": "subfield",
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
-    "pos": [
-      40014,
-      51195
-    ],
+    "pos": [40014, 51195],
     "summary": "The framework that combines quantum mechanics with special relativity by quantizing fields rather than particles, so that particles appear as excitations that can be created and destroyed. Through gauge theories such as quantum electrodynamics and quantum chromodynamics, it underlies the Standard Model of particle physics.",
-    "sources": [
-      "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)",
-      "S. Weinberg, The Quantum Theory of Fields, Volume 1 (Cambridge University Press, 1995)"
-    ],
+    "sources": ["M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)", "S. Weinberg, The Quantum Theory of Fields, Volume 1 (Cambridge University Press, 1995)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -821,26 +446,14 @@
   {
     "id": "quantum-fields",
     "name": "Quantum fields",
-    "aliases": [
-      "field operators",
-      "quantum field"
-    ],
+    "aliases": ["field operators", "quantum field"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      36994,
-      48004
-    ],
+    "pos": [36994, 48004],
     "summary": "Operator-valued fields defined at every point of space, whose excitations are particles: the photon is a quantum of the electromagnetic field, the electron of the electron field. Combining quantum mechanics with special relativity forces this description, because energy can turn into new particles and causality requires that measurements at spacelike separation commute. Each mode of a free field is a harmonic oscillator, which is why field theory is built from creation and annihilation operators on Fock space.",
-    "prereqs": [
-      "fock-space",
-      "quantum-harmonic-oscillator"
-    ],
-    "sources": [
-      "S. Weinberg, The Quantum Theory of Fields, vols. 1–2 (Cambridge University Press, 1995–1996)",
-      "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"
-    ],
+    "prereqs": ["fock-space", "quantum-harmonic-oscillator"],
+    "sources": ["S. Weinberg, The Quantum Theory of Fields, vols. 1–2 (Cambridge University Press, 1995–1996)", "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -849,25 +462,14 @@
   {
     "id": "canonical-quantization",
     "name": "Canonical quantization",
-    "aliases": [
-      "canonical quantisation"
-    ],
+    "aliases": ["canonical quantisation"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      37230,
-      49938
-    ],
+    "pos": [37230, 49938],
     "summary": "Quantising a classical field theory by promoting the fields and their conjugate momenta to operators obeying equal-time commutation relations, as for a particle's position and momentum (Heisenberg and Pauli 1929). Expanding free fields in modes turns them into collections of harmonic oscillators, giving particles and Fock space directly. The method keeps the Hilbert space and unitarity explicit but hides relativistic symmetry, and gauge theories need extra care with constraints.",
-    "prereqs": [
-      "quantum-fields"
-    ],
-    "sources": [
-      "W. Heisenberg and W. Pauli, Zur Quantendynamik der Wellenfelder, Zeitschrift für Physik 56, 1 (1929)",
-      "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)",
-      "S. Weinberg, The Quantum Theory of Fields, vols. 1–2 (Cambridge University Press, 1995–1996)"
-    ],
+    "prereqs": ["quantum-fields"],
+    "sources": ["W. Heisenberg and W. Pauli, Zur Quantendynamik der Wellenfelder, Zeitschrift für Physik 56, 1 (1929)", "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)", "S. Weinberg, The Quantum Theory of Fields, vols. 1–2 (Cambridge University Press, 1995–1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -876,29 +478,15 @@
   {
     "id": "path-integral-quantization",
     "name": "Path-integral quantization",
-    "aliases": [
-      "functional integral"
-    ],
+    "aliases": ["functional integral"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      38519,
-      52127
-    ],
+    "pos": [38519, 52127],
     "summary": "Quantising a field theory by summing over every field configuration weighted by \\(e^{iS/\\hbar}\\), where \\(S\\) is the classical action, extending Feynman's path integral for particles (Feynman 1948). It keeps symmetries such as Lorentz and gauge invariance manifest, gives Feynman rules and the Faddeev–Popov treatment of gauge fields, and, rotated to imaginary time, becomes the partition function of a statistical system. That equivalence is what lattice Monte Carlo simulations of QCD use.",
-    "prereqs": [
-      "quantum-fields",
-      "path-integrals"
-    ],
-    "related": [
-      "lattice-gauge-theory"
-    ],
-    "sources": [
-      "R. P. Feynman, Space-time approach to non-relativistic quantum mechanics, Reviews of Modern Physics 20, 367 (1948)",
-      "L. D. Faddeev and V. N. Popov, Feynman diagrams for the Yang–Mills field, Physics Letters B 25, 29 (1967)",
-      "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"
-    ],
+    "prereqs": ["quantum-fields", "path-integrals"],
+    "related": ["lattice-gauge-theory"],
+    "sources": ["R. P. Feynman, Space-time approach to non-relativistic quantum mechanics, Reviews of Modern Physics 20, 367 (1948)", "L. D. Faddeev and V. N. Popov, Feynman diagrams for the Yang–Mills field, Physics Letters B 25, 29 (1967)", "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -907,26 +495,14 @@
   {
     "id": "feynman-diagrams",
     "name": "Feynman diagrams",
-    "aliases": [
-      "Feynman rules"
-    ],
+    "aliases": ["Feynman rules"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      39873,
-      53381
-    ],
+    "pos": [39873, 53381],
     "summary": "Pictures that stand for the terms of a perturbative expansion in quantum field theory: lines are particles propagating and vertices are interactions, and fixed rules translate each picture into an integral (Feynman 1949; Dyson 1949). They organise calculations of scattering and decay rates order by order in the coupling, and in quantum electrodynamics they predict the electron's magnetic moment in agreement with experiment to about one part in a trillion. They do not capture effects beyond perturbation theory, such as confinement.",
-    "prereqs": [
-      "path-integral-quantization",
-      "perturbation-theory"
-    ],
-    "sources": [
-      "R. P. Feynman, Space-time approach to quantum electrodynamics, Physical Review 76, 769 (1949)",
-      "F. J. Dyson, The radiation theories of Tomonaga, Schwinger, and Feynman, Physical Review 75, 486 (1949)",
-      "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"
-    ],
+    "prereqs": ["path-integral-quantization", "perturbation-theory"],
+    "sources": ["R. P. Feynman, Space-time approach to quantum electrodynamics, Physical Review 76, 769 (1949)", "F. J. Dyson, The radiation theories of Tomonaga, Schwinger, and Feynman, Physical Review 75, 486 (1949)", "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -935,30 +511,15 @@
   {
     "id": "renormalization",
     "name": "Renormalization",
-    "aliases": [
-      "renormalization group",
-      "RG flow",
-      "universality"
-    ],
+    "aliases": ["renormalization group", "RG flow", "universality"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      40502,
-      53995
-    ],
+    "pos": [40502, 53995],
     "summary": "Making a field theory predictive despite infinities from short distances. In practice the infinities are absorbed into a few measured parameters such as charge and mass; Wilson's renormalization group gave the deeper view that a theory's parameters change, or flow, with the scale of observation, and details at short distances fade at long ones (Wilson and Kogut 1974). This explains universality, why very different systems share critical exponents, and why low-energy physics can be described by effective field theories.",
-    "prereqs": [
-      "feynman-diagrams"
-    ],
-    "related": [
-      "effective-field-theory"
-    ],
-    "sources": [
-      "K. G. Wilson and J. Kogut, The renormalization group and the ε expansion, Physics Reports 12, 75 (1974)",
-      "K. G. Wilson, The renormalization group and critical phenomena, Reviews of Modern Physics 55, 583 (1983)",
-      "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"
-    ],
+    "prereqs": ["feynman-diagrams"],
+    "related": ["effective-field-theory"],
+    "sources": ["K. G. Wilson and J. Kogut, The renormalization group and the ε expansion, Physics Reports 12, 75 (1974)", "K. G. Wilson, The renormalization group and critical phenomena, Reviews of Modern Physics 55, 583 (1983)", "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -967,31 +528,15 @@
   {
     "id": "gauge-symmetry",
     "name": "Gauge symmetry",
-    "aliases": [
-      "gauge invariance",
-      "Yang–Mills theory",
-      "gauge theory"
-    ],
+    "aliases": ["gauge invariance", "Yang–Mills theory", "gauge theory"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      38076,
-      50109
-    ],
+    "pos": [38076, 50109],
     "summary": "A redundancy in the description of a field theory: changes of the fields that vary from point to point but leave every observable unchanged. Requiring such local invariance forces the existence of force-carrying fields, electromagnetism for phase invariance and the Yang–Mills fields for non-abelian groups (Yang and Mills 1954), and 't Hooft showed these theories are renormalisable (1971). The Standard Model is a gauge theory; whether four-dimensional Yang–Mills theory exists rigorously, with a mass gap, is a Millennium Prize Problem, and a claimed AI-assisted proof of the existence half is under review, as reported on this site.",
-    "prereqs": [
-      "quantum-fields"
-    ],
-    "related": [
-      "lattice-gauge-theory"
-    ],
-    "sources": [
-      "C. N. Yang and R. L. Mills, Conservation of isotopic spin and isotopic gauge invariance, Physical Review 96, 191 (1954)",
-      "G. 't Hooft, Renormalizable Lagrangians for massive Yang–Mills fields, Nuclear Physics B 35, 167 (1971)",
-      "S. Weinberg, The Quantum Theory of Fields, vols. 1–2 (Cambridge University Press, 1995–1996)",
-      "A. Jaffe and E. Witten, Quantum Yang–Mills theory, in The Millennium Prize Problems (Clay Mathematics Institute, 2006)"
-    ],
+    "prereqs": ["quantum-fields"],
+    "related": ["lattice-gauge-theory"],
+    "sources": ["C. N. Yang and R. L. Mills, Conservation of isotopic spin and isotopic gauge invariance, Physical Review 96, 191 (1954)", "G. 't Hooft, Renormalizable Lagrangians for massive Yang–Mills fields, Nuclear Physics B 35, 167 (1971)", "S. Weinberg, The Quantum Theory of Fields, vols. 1–2 (Cambridge University Press, 1995–1996)", "A. Jaffe and E. Witten, Quantum Yang–Mills theory, in The Millennium Prize Problems (Clay Mathematics Institute, 2006)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1000,27 +545,14 @@
   {
     "id": "quantum-electrodynamics",
     "name": "Quantum electrodynamics",
-    "aliases": [
-      "QED",
-      "Lamb shift"
-    ],
+    "aliases": ["QED", "Lamb shift"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      41236,
-      54893
-    ],
+    "pos": [41236, 54893],
     "summary": "The quantum field theory of electrons, positrons and photons, the abelian gauge theory of the electromagnetic force (Tomonaga, Schwinger, Feynman and Dyson, 1946–1949). Renormalised perturbation theory in the fine-structure constant explained the Lamb shift (Lamb and Retherford 1947) and predicts the electron's magnetic moment to about one part in a trillion, the most precise test of any physical theory. It is the template for the rest of the Standard Model, and cavity and circuit QED apply it to engineered systems.",
-    "prereqs": [
-      "gauge-symmetry",
-      "feynman-diagrams"
-    ],
-    "sources": [
-      "W. E. Lamb and R. C. Retherford, Fine structure of the hydrogen atom by a microwave method, Physical Review 72, 241 (1947)",
-      "F. J. Dyson, The radiation theories of Tomonaga, Schwinger, and Feynman, Physical Review 75, 486 (1949)",
-      "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"
-    ],
+    "prereqs": ["gauge-symmetry", "feynman-diagrams"],
+    "sources": ["W. E. Lamb and R. C. Retherford, Fine structure of the hydrogen atom by a microwave method, Physical Review 72, 241 (1947)", "F. J. Dyson, The radiation theories of Tomonaga, Schwinger, and Feynman, Physical Review 75, 486 (1949)", "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1029,31 +561,15 @@
   {
     "id": "quantum-chromodynamics",
     "name": "Quantum chromodynamics",
-    "aliases": [
-      "QCD",
-      "asymptotic freedom",
-      "confinement"
-    ],
+    "aliases": ["QCD", "asymptotic freedom", "confinement"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      41382,
-      53907
-    ],
+    "pos": [41382, 53907],
     "summary": "The gauge theory of the strong force, in which quarks interact through eight gluons carrying colour charge, the group \\(SU(3)\\). Its coupling weakens at short distances, asymptotic freedom (Gross and Wilczek 1973; Politzer 1973), so high-energy collisions are calculable, but it grows at long distances, confining quarks inside protons and neutrons. Confinement has never been proved; lattice computations reproduce the masses of hadrons from QCD (Dürr et al. 2008), and real-time dynamics are a target for quantum simulation.",
-    "prereqs": [
-      "quantum-electrodynamics",
-      "renormalization"
-    ],
-    "related": [
-      "lattice-gauge-theory"
-    ],
-    "sources": [
-      "D. J. Gross and F. Wilczek, Ultraviolet behavior of non-abelian gauge theories, Physical Review Letters 30, 1343 (1973)",
-      "H. D. Politzer, Reliable perturbative results for strong interactions?, Physical Review Letters 30, 1346 (1973)",
-      "S. Dürr et al., Ab initio determination of light hadron masses, Science 322, 1224 (2008)"
-    ],
+    "prereqs": ["quantum-electrodynamics", "renormalization"],
+    "related": ["lattice-gauge-theory"],
+    "sources": ["D. J. Gross and F. Wilczek, Ultraviolet behavior of non-abelian gauge theories, Physical Review Letters 30, 1343 (1973)", "H. D. Politzer, Reliable perturbative results for strong interactions?, Physical Review Letters 30, 1346 (1973)", "S. Dürr et al., Ab initio determination of light hadron masses, Science 322, 1224 (2008)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1062,27 +578,14 @@
   {
     "id": "standard-model",
     "name": "Standard Model",
-    "aliases": [
-      "Higgs boson",
-      "electroweak theory"
-    ],
+    "aliases": ["Higgs boson", "electroweak theory"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      41498,
-      53141
-    ],
+    "pos": [41498, 53141],
     "summary": "The quantum field theory of all known elementary particles and of three of the four forces: QCD for the strong force and the electroweak theory, unified by Glashow, Weinberg and Salam, for electromagnetism and the weak force, with the Higgs field giving particles their masses. The discovery of the Higgs boson at CERN in 2012 completed its particle content, and it agrees with nearly every experiment. It omits gravity, dark matter and the origin of neutrino masses, and its parameters, about two dozen, are measured rather than explained.",
-    "prereqs": [
-      "quantum-chromodynamics"
-    ],
-    "sources": [
-      "S. Weinberg, A model of leptons, Physical Review Letters 19, 1264 (1967)",
-      "ATLAS Collaboration, Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC, Physics Letters B 716, 1 (2012)",
-      "CMS Collaboration, Observation of a new boson at a mass of 125 GeV with the CMS experiment at the LHC, Physics Letters B 716, 30 (2012)",
-      "S. Navas et al. (Particle Data Group), Review of particle physics, Physical Review D 110, 030001 (2024)"
-    ],
+    "prereqs": ["quantum-chromodynamics"],
+    "sources": ["S. Weinberg, A model of leptons, Physical Review Letters 19, 1264 (1967)", "ATLAS Collaboration, Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC, Physics Letters B 716, 1 (2012)", "CMS Collaboration, Observation of a new boson at a mass of 125 GeV with the CMS experiment at the LHC, Physics Letters B 716, 30 (2012)", "S. Navas et al. (Particle Data Group), Review of particle physics, Physical Review D 110, 030001 (2024)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1091,29 +594,15 @@
   {
     "id": "vacuum-fluctuations",
     "name": "Vacuum fluctuations",
-    "aliases": [
-      "zero-point energy",
-      "quantum vacuum"
-    ],
+    "aliases": ["zero-point energy", "quantum vacuum"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      37432,
-      50849
-    ],
+    "pos": [37432, 50849],
     "summary": "In quantum field theory even the lowest-energy state, the vacuum, has fields that fluctuate, because each mode keeps the zero-point motion of a harmonic oscillator. The fluctuations have measurable effects: they shift atomic levels (the Lamb shift), trigger spontaneous emission, produce the Casimir force, and have been sampled directly in the electric field of light (Riek et al. 2015). Squeezed light reduces them in one quadrature, and their energy density, summed naively, gives the cosmological constant problem.",
-    "prereqs": [
-      "quantum-fields"
-    ],
-    "related": [
-      "squeezed-states",
-      "cosmological-constant-problem"
-    ],
-    "sources": [
-      "P. W. Milonni, The Quantum Vacuum: An Introduction to Quantum Electrodynamics (Academic Press, 1994)",
-      "C. Riek et al., Direct sampling of electric-field vacuum fluctuations, Science 350, 420 (2015)"
-    ],
+    "prereqs": ["quantum-fields"],
+    "related": ["squeezed-states", "cosmological-constant-problem"],
+    "sources": ["P. W. Milonni, The Quantum Vacuum: An Introduction to Quantum Electrodynamics (Academic Press, 1994)", "C. Riek et al., Direct sampling of electric-field vacuum fluctuations, Science 350, 420 (2015)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1122,25 +611,14 @@
   {
     "id": "casimir-effect",
     "name": "Casimir effect",
-    "aliases": [
-      "Casimir force"
-    ],
+    "aliases": ["Casimir force"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      37944,
-      51554
-    ],
+    "pos": [37944, 51554],
     "summary": "An attraction between two uncharged conducting plates in vacuum, because the plates restrict the electromagnetic modes between them (Casimir 1948). For ideal plates a distance \\(d\\) apart the pressure is \\(\\pi^2\\hbar c/(240d^4)\\), significant only below a micrometre; it was measured precisely in 1997 (Lamoreaux) and 1998 (Mohideen and Roy). It can also be derived from fluctuating currents in the plates rather than vacuum energy, and it matters in practice for the sticking of parts in micromechanical devices.",
-    "prereqs": [
-      "vacuum-fluctuations"
-    ],
-    "sources": [
-      "H. B. G. Casimir, On the attraction between two perfectly conducting plates, Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen 51, 793 (1948)",
-      "S. K. Lamoreaux, Demonstration of the Casimir force in the 0.6 to 6 μm range, Physical Review Letters 78, 5 (1997)",
-      "U. Mohideen and A. Roy, Precision measurement of the Casimir force from 0.1 to 0.9 μm, Physical Review Letters 81, 4549 (1998)"
-    ],
+    "prereqs": ["vacuum-fluctuations"],
+    "sources": ["H. B. G. Casimir, On the attraction between two perfectly conducting plates, Proceedings of the Koninklijke Nederlandse Akademie van Wetenschappen 51, 793 (1948)", "S. K. Lamoreaux, Demonstration of the Casimir force in the 0.6 to 6 μm range, Physical Review Letters 78, 5 (1997)", "U. Mohideen and A. Roy, Precision measurement of the Casimir force from 0.1 to 0.9 μm, Physical Review Letters 81, 4549 (1998)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1152,15 +630,9 @@
     "kind": "subfield",
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
-    "pos": [
-      44138,
-      51368
-    ],
+    "pos": [44138, 51368],
     "summary": "The search for a theory that combines quantum mechanics with general relativity, from semiclassical gravity, where quantum fields live on a curved spacetime and black holes emit Hawking radiation, to full proposals such as string theory and loop quantum gravity. The black-hole information problem and holography are where it meets quantum information.",
-    "sources": [
-      "C. Kiefer, Quantum Gravity, 3rd edition (Oxford University Press, 2012)",
-      "D. Harlow, Jerusalem lectures on black holes and quantum information, Reviews of Modern Physics 88, 015002 (2016)"
-    ],
+    "sources": ["C. Kiefer, Quantum Gravity, 3rd edition (Oxford University Press, 2012)", "D. Harlow, Jerusalem lectures on black holes and quantum information, Reviews of Modern Physics 88, 015002 (2016)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1169,28 +641,15 @@
   {
     "id": "semiclassical-gravity",
     "name": "Semiclassical gravity",
-    "aliases": [
-      "quantum field theory in curved spacetime"
-    ],
+    "aliases": ["quantum field theory in curved spacetime"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      42605,
-      47952
-    ],
+    "pos": [42605, 47952],
     "summary": "Quantum fields on a classical curved spacetime, with gravity left unquantised. It predicts particle creation by expanding universes and Hawking radiation from black holes (Birrell and Davies 1982), and lets the expected energy of the quantum fields curve spacetime through Einstein's equations. It fails when quantum fluctuations of the energy are large, for instance for superpositions of masses in different places (Page and Geilker 1981), which is what proposed tests of gravitationally mediated entanglement probe.",
-    "prereqs": [
-      "quantum-fields"
-    ],
-    "related": [
-      "gravitationally-mediated-entanglement"
-    ],
-    "sources": [
-      "N. D. Birrell and P. C. W. Davies, Quantum Fields in Curved Space (Cambridge University Press, 1982)",
-      "R. M. Wald, Quantum Field Theory in Curved Spacetime and Black Hole Thermodynamics (University of Chicago Press, 1994)",
-      "D. N. Page and C. D. Geilker, Indirect evidence for quantum gravity, Physical Review Letters 47, 979 (1981)"
-    ],
+    "prereqs": ["quantum-fields"],
+    "related": ["gravitationally-mediated-entanglement"],
+    "sources": ["N. D. Birrell and P. C. W. Davies, Quantum Fields in Curved Space (Cambridge University Press, 1982)", "R. M. Wald, Quantum Field Theory in Curved Spacetime and Black Hole Thermodynamics (University of Chicago Press, 1994)", "D. N. Page and C. D. Geilker, Indirect evidence for quantum gravity, Physical Review Letters 47, 979 (1981)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1199,31 +658,15 @@
   {
     "id": "hawking-radiation",
     "name": "Hawking radiation",
-    "aliases": [
-      "black-hole evaporation",
-      "Hawking temperature"
-    ],
+    "aliases": ["black-hole evaporation", "Hawking temperature"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      42611,
-      50096
-    ],
+    "pos": [42611, 50096],
     "summary": "Black holes emit thermal radiation at temperature \\(T=\\hbar c^3/(8\\pi GMk_B)\\), because quantum fields near the horizon are in a state that outside observers see as thermal (Hawking 1974, 1975). For a black hole of the Sun's mass this is about 60 nanokelvin, far too cold to observe, but analogous radiation has been seen in sound waves of flowing Bose–Einstein condensates (Steinhauer 2016). Radiation that is exactly thermal would carry no information about what fell in, which is the black-hole information problem.",
-    "prereqs": [
-      "semiclassical-gravity",
-      "thermal-states"
-    ],
-    "related": [
-      "unruh-effect",
-      "bekenstein-hawking-entropy"
-    ],
-    "sources": [
-      "S. W. Hawking, Black hole explosions?, Nature 248, 30 (1974)",
-      "S. W. Hawking, Particle creation by black holes, Communications in Mathematical Physics 43, 199 (1975)",
-      "J. Steinhauer, Observation of quantum Hawking radiation and its entanglement in an analogue black hole, Nature Physics 12, 959 (2016)"
-    ],
+    "prereqs": ["semiclassical-gravity", "thermal-states"],
+    "related": ["unruh-effect", "bekenstein-hawking-entropy"],
+    "sources": ["S. W. Hawking, Black hole explosions?, Nature 248, 30 (1974)", "S. W. Hawking, Particle creation by black holes, Communications in Mathematical Physics 43, 199 (1975)", "J. Steinhauer, Observation of quantum Hawking radiation and its entanglement in an analogue black hole, Nature Physics 12, 959 (2016)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1232,32 +675,15 @@
   {
     "id": "black-hole-information-problem",
     "name": "Black-hole information problem",
-    "aliases": [
-      "information paradox",
-      "entanglement islands"
-    ],
+    "aliases": ["information paradox", "entanglement islands"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      42818,
-      52112
-    ],
+    "pos": [42818, 52112],
     "summary": "If a black hole evaporates completely into thermal radiation, a pure initial state would end mixed, contradicting unitary quantum mechanics (Hawking 1976). Page (1993) showed that unitary evaporation requires the entanglement entropy of the radiation to rise and then fall, the Page curve, and semiclassical gravity calculations including replica wormholes and entanglement islands reproduced that curve in 2019 (Penington; Almheiri et al.). Most physicists now expect information to escape, but how it is encoded in the radiation and what happens at the horizon remain open.",
-    "prereqs": [
-      "hawking-radiation",
-      "entanglement-entropy"
-    ],
-    "related": [
-      "ads-cft-correspondence",
-      "page-curve",
-      "firewall-paradox"
-    ],
-    "sources": [
-      "S. W. Hawking, Breakdown of predictability in gravitational collapse, Physical Review D 14, 2460 (1976)",
-      "D. N. Page, Information in black hole radiation, Physical Review Letters 71, 3743 (1993)",
-      "A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian and A. Tajdini, The entropy of Hawking radiation, Reviews of Modern Physics 93, 035002 (2021)"
-    ],
+    "prereqs": ["hawking-radiation", "entanglement-entropy"],
+    "related": ["ads-cft-correspondence", "page-curve", "firewall-paradox"],
+    "sources": ["S. W. Hawking, Breakdown of predictability in gravitational collapse, Physical Review D 14, 2460 (1976)", "D. N. Page, Information in black hole radiation, Physical Review Letters 71, 3743 (1993)", "A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian and A. Tajdini, The entropy of Hawking radiation, Reviews of Modern Physics 93, 035002 (2021)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1266,25 +692,14 @@
   {
     "id": "holographic-principle",
     "name": "Holographic principle",
-    "aliases": [
-      "holography"
-    ],
+    "aliases": ["holography"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      43295,
-      51117
-    ],
+    "pos": [43295, 51117],
     "summary": "The proposal that the physics inside a region of space can be fully described by degrees of freedom on its boundary, of order one per Planck area at most ('t Hooft 1993; Susskind 1995). It follows from black-hole thermodynamics: the largest entropy a region can hold is that of a black hole filling it, which grows with the area, not the volume. AdS/CFT is the best-understood realisation, and covariant entropy bounds make the principle precise (Bousso 2002).",
-    "prereqs": [
-      "hawking-radiation"
-    ],
-    "sources": [
-      "G. 't Hooft, Dimensional reduction in quantum gravity, arXiv:gr-qc/9310026 (1993)",
-      "L. Susskind, The world as a hologram, Journal of Mathematical Physics 36, 6377 (1995)",
-      "R. Bousso, The holographic principle, Reviews of Modern Physics 74, 825 (2002)"
-    ],
+    "prereqs": ["hawking-radiation"],
+    "sources": ["G. 't Hooft, Dimensional reduction in quantum gravity, arXiv:gr-qc/9310026 (1993)", "L. Susskind, The world as a hologram, Journal of Mathematical Physics 36, 6377 (1995)", "R. Bousso, The holographic principle, Reviews of Modern Physics 74, 825 (2002)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1293,32 +708,15 @@
   {
     "id": "ads-cft-correspondence",
     "name": "AdS/CFT correspondence",
-    "aliases": [
-      "AdS/CFT",
-      "gauge/gravity duality",
-      "Maldacena duality"
-    ],
+    "aliases": ["AdS/CFT", "gauge/gravity duality", "Maldacena duality"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      42728,
-      54286
-    ],
+    "pos": [42728, 54286],
     "summary": "A conjectured exact equivalence between quantum gravity in an anti-de Sitter spacetime and a conformal field theory without gravity on its boundary, first proposed for string theory and \\(\\mathcal N=4\\) super Yang–Mills theory (Maldacena 1997). It turns hard problems at strong coupling in one description into tractable ones in the other, and through the Ryu–Takayanagi formula ties spacetime geometry to entanglement. Claims reported on this site, from Anthropic's Claude, concern the order of the Hawking–Page transition and the modular bootstrap bound, and remain unverified.",
-    "prereqs": [
-      "holographic-principle",
-      "gauge-symmetry"
-    ],
-    "related": [
-      "ryu-takayanagi-formula",
-      "conformal-field-theory"
-    ],
-    "sources": [
-      "J. Maldacena, The large N limit of superconformal field theories and supergravity, Advances in Theoretical and Mathematical Physics 2, 231 (1998)",
-      "S. S. Gubser, I. R. Klebanov and A. M. Polyakov, Gauge theory correlators from non-critical string theory, Physics Letters B 428, 105 (1998)",
-      "E. Witten, Anti de Sitter space and holography, Advances in Theoretical and Mathematical Physics 2, 253 (1998)"
-    ],
+    "prereqs": ["holographic-principle", "gauge-symmetry"],
+    "related": ["ryu-takayanagi-formula", "conformal-field-theory"],
+    "sources": ["J. Maldacena, The large N limit of superconformal field theories and supergravity, Advances in Theoretical and Mathematical Physics 2, 231 (1998)", "S. S. Gubser, I. R. Klebanov and A. M. Polyakov, Gauge theory correlators from non-critical string theory, Physics Letters B 428, 105 (1998)", "E. Witten, Anti de Sitter space and holography, Advances in Theoretical and Mathematical Physics 2, 253 (1998)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1327,26 +725,14 @@
   {
     "id": "loop-quantum-gravity",
     "name": "Loop quantum gravity",
-    "aliases": [
-      "spin networks",
-      "LQG"
-    ],
+    "aliases": ["spin networks", "LQG"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      43305,
-      49567
-    ],
+    "pos": [43305, 49567],
     "summary": "A non-perturbative quantisation of general relativity built from Ashtekar's connection variables (Ashtekar 1986), in which space is a network of quantised loops, the spin networks. It predicts discrete spectra for area and volume, with a smallest nonzero area near the Planck scale (Rovelli and Smolin 1995), and applied to cosmology it replaces the big bang by a bounce. Recovering ordinary general relativity at large scales, and any experimental test, remain open.",
-    "prereqs": [
-      "canonical-quantization"
-    ],
-    "sources": [
-      "A. Ashtekar, New variables for classical and quantum gravity, Physical Review Letters 57, 2244 (1986)",
-      "C. Rovelli and L. Smolin, Discreteness of area and volume in quantum gravity, Nuclear Physics B 442, 593 (1995)",
-      "C. Rovelli, Quantum Gravity (Cambridge University Press, 2004)"
-    ],
+    "prereqs": ["canonical-quantization"],
+    "sources": ["A. Ashtekar, New variables for classical and quantum gravity, Physical Review Letters 57, 2244 (1986)", "C. Rovelli and L. Smolin, Discreteness of area and volume in quantum gravity, Nuclear Physics B 442, 593 (1995)", "C. Rovelli, Quantum Gravity (Cambridge University Press, 2004)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1355,30 +741,15 @@
   {
     "id": "string-theory",
     "name": "String theory",
-    "aliases": [
-      "superstring theory"
-    ],
+    "aliases": ["superstring theory"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      42599,
-      52922
-    ],
+    "pos": [42599, 52922],
     "summary": "A framework in which particles are vibrations of tiny strings, whose spectrum always contains a massless spin-2 particle, the graviton, so that gravity comes out automatically and the theory is finite order by order (Green, Schwarz and Witten 1987). Consistent superstring theories need ten spacetime dimensions, with the extra ones curled up, and their many possible vacua make firm low-energy predictions hard. It has produced AdS/CFT and a microscopic count of black-hole entropy (Strominger and Vafa 1996), but no experimental confirmation.",
-    "prereqs": [
-      "path-integral-quantization"
-    ],
-    "related": [
-      "ads-cft-correspondence",
-      "loop-quantum-gravity",
-      "bekenstein-hawking-entropy"
-    ],
-    "sources": [
-      "M. B. Green, J. H. Schwarz and E. Witten, Superstring Theory, vols. 1–2 (Cambridge University Press, 1987)",
-      "J. Polchinski, String Theory, vols. 1–2 (Cambridge University Press, 1998)",
-      "A. Strominger and C. Vafa, Microscopic origin of the Bekenstein–Hawking entropy, Physics Letters B 379, 99 (1996)"
-    ],
+    "prereqs": ["path-integral-quantization"],
+    "related": ["ads-cft-correspondence", "loop-quantum-gravity", "bekenstein-hawking-entropy"],
+    "sources": ["M. B. Green, J. H. Schwarz and E. Witten, Superstring Theory, vols. 1–2 (Cambridge University Press, 1987)", "J. Polchinski, String Theory, vols. 1–2 (Cambridge University Press, 1998)", "A. Strominger and C. Vafa, Microscopic origin of the Bekenstein–Hawking entropy, Physics Letters B 379, 99 (1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1390,15 +761,9 @@
     "kind": "subfield",
     "parent": "quantum-matter-and-fields",
     "minzoom": 2,
-    "pos": [
-      36879,
-      54177
-    ],
+    "pos": [36879, 54177],
     "summary": "Quantum mechanics applied to molecules, chiefly to compute their electronic structure, from which bonding, spectra and reaction energies follow. Its methods trade cost for accuracy, from Hartree–Fock and density functional theory to configuration interaction and coupled cluster, and simulating molecules is a leading application for quantum computers.",
-    "sources": [
-      "A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)",
-      "T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000)"
-    ],
+    "sources": ["A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)", "T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1407,27 +772,14 @@
   {
     "id": "electronic-structure",
     "name": "Electronic structure",
-    "aliases": [
-      "electronic structure problem",
-      "ab initio quantum chemistry"
-    ],
+    "aliases": ["electronic structure problem", "ab initio quantum chemistry"],
     "kind": "topic",
     "parent": "quantum-chemistry",
     "minzoom": 4,
-    "pos": [
-      35969,
-      52341
-    ],
+    "pos": [35969, 52341],
     "summary": "Finding the states and energies of the electrons in a molecule or solid with the nuclei held fixed, which determines bonding, reactions, spectra and material properties. The exact problem grows exponentially with the number of electrons, so chemistry uses a hierarchy of approximations, from Hartree–Fock and density functional theory to coupled cluster, aiming at chemical accuracy of about 1 kcal/mol. Strongly correlated cases such as the FeMoco cluster of nitrogenase are proposed showcases for quantum computers (Reiher et al. 2017); a 2026 Gordon Bell Prize calculation of FeMoco on a classical supercomputer is reported on this site.",
-    "prereqs": [
-      "bornoppenheimer-approximation",
-      "pauli-exclusion-principle"
-    ],
-    "sources": [
-      "A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)",
-      "T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000)",
-      "M. Reiher, N. Wiebe, K. M. Svore, D. Wecker and M. Troyer, Elucidating reaction mechanisms on quantum computers, Proceedings of the National Academy of Sciences 114, 7555 (2017)"
-    ],
+    "prereqs": ["bornoppenheimer-approximation", "pauli-exclusion-principle"],
+    "sources": ["A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)", "T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000)", "M. Reiher, N. Wiebe, K. M. Svore, D. Wecker and M. Troyer, Elucidating reaction mechanisms on quantum computers, Proceedings of the National Academy of Sciences 114, 7555 (2017)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1436,26 +788,14 @@
   {
     "id": "molecular-orbitals",
     "name": "Molecular orbitals",
-    "aliases": [
-      "LCAO",
-      "molecular orbital theory"
-    ],
+    "aliases": ["LCAO", "molecular orbital theory"],
     "kind": "topic",
     "parent": "quantum-chemistry",
     "minzoom": 4,
-    "pos": [
-      34654,
-      54194
-    ],
+    "pos": [34654, 54194],
     "summary": "One-electron wavefunctions that spread over a whole molecule, built in the simplest approach as linear combinations of atomic orbitals (Mulliken 1928; Lennard-Jones 1929). Filling them with electron pairs in order of energy explains bonding and antibonding, bond orders, and properties such as the paramagnetism of oxygen that simpler bond pictures miss. They are the starting point of Hartree–Fock and of the correlated methods built on it.",
-    "prereqs": [
-      "electronic-structure"
-    ],
-    "sources": [
-      "R. S. Mulliken, The assignment of quantum numbers for electrons in molecules. I, Physical Review 32, 186 (1928)",
-      "J. E. Lennard-Jones, The electronic structure of some diatomic molecules, Transactions of the Faraday Society 25, 668 (1929)",
-      "A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)"
-    ],
+    "prereqs": ["electronic-structure"],
+    "sources": ["R. S. Mulliken, The assignment of quantum numbers for electrons in molecules. I, Physical Review 32, 186 (1928)", "J. E. Lennard-Jones, The electronic structure of some diatomic molecules, Transactions of the Faraday Society 25, 668 (1929)", "A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1464,65 +804,32 @@
   {
     "id": "hartreefock-method",
     "name": "Hartree–Fock method",
-    "aliases": [
-      "self-consistent field",
-      "SCF",
-      "Slater determinant"
-    ],
+    "aliases": ["self-consistent field", "SCF", "Slater determinant"],
     "kind": "topic",
     "parent": "quantum-chemistry",
     "minzoom": 4,
-    "pos": [
-      36279,
-      56125
-    ],
+    "pos": [36279, 56125],
     "summary": "The mean-field approximation for many electrons: the wavefunction is a single Slater determinant of orbitals, and each electron moves in the average field of the others, found self-consistently (Hartree 1928; Fock 1930). Expanding the orbitals in a basis turns it into the Roothaan matrix equations (1951). It captures about 99 percent of the total energy, but the missing part, the correlation energy, is what decides most chemistry, so Hartree–Fock is mainly the reference for configuration interaction, coupled cluster and perturbation theory.",
-    "prereqs": [
-      "molecular-orbitals",
-      "variational-principle"
-    ],
-    "sources": [
-      "D. R. Hartree, The wave mechanics of an atom with a non-Coulomb central field, Proceedings of the Cambridge Philosophical Society 24, 89 (1928)",
-      "V. Fock, Näherungsmethode zur Lösung des quantenmechanischen Mehrkörperproblems, Zeitschrift für Physik 61, 126 (1930)",
-      "C. C. J. Roothaan, New developments in molecular orbital theory, Reviews of Modern Physics 23, 69 (1951)",
-      "A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)"
-    ],
+    "prereqs": ["molecular-orbitals", "variational-principle"],
+    "sources": ["D. R. Hartree, The wave mechanics of an atom with a non-Coulomb central field, Proceedings of the Cambridge Philosophical Society 24, 89 (1928)", "V. Fock, Näherungsmethode zur Lösung des quantenmechanischen Mehrkörperproblems, Zeitschrift für Physik 61, 126 (1930)", "C. C. J. Roothaan, New developments in molecular orbital theory, Reviews of Modern Physics 23, 69 (1951)", "A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)"],
     "children_complete": false,
     "status": "described",
-    "former_ids": [
-      "hartree-fock-method"
-    ],
+    "former_ids": ["hartree-fock-method"],
     "added": "2026-12-08",
     "updated": "2026-12-12"
   },
   {
     "id": "density-functional-theory",
     "name": "Density functional theory",
-    "aliases": [
-      "DFT",
-      "Kohn–Sham equations",
-      "exchange–correlation functional"
-    ],
+    "aliases": ["DFT", "Kohn–Sham equations", "exchange–correlation functional"],
     "kind": "topic",
     "parent": "quantum-chemistry",
     "minzoom": 4,
-    "pos": [
-      35708,
-      54193
-    ],
+    "pos": [35708, 54193],
     "summary": "A reformulation of the many-electron problem in terms of the electron density instead of the wavefunction: the ground-state energy is a functional of the density (Hohenberg and Kohn 1964), which Kohn and Sham (1965) computed through fictitious non-interacting electrons. All many-body effects are put into the exchange–correlation functional, which is unknown and must be approximated, and the resulting balance of cost and accuracy makes DFT the most used method in chemistry and materials science. It is unreliable for strongly correlated electrons, where the approximate functionals fail.",
-    "prereqs": [
-      "electronic-structure",
-      "variational-principle"
-    ],
-    "related": [
-      "hartreefock-method"
-    ],
-    "sources": [
-      "P. Hohenberg and W. Kohn, Inhomogeneous electron gas, Physical Review 136, B864 (1964)",
-      "W. Kohn and L. J. Sham, Self-consistent equations including exchange and correlation effects, Physical Review 140, A1133 (1965)",
-      "K. Burke, Perspective on density functional theory, Journal of Chemical Physics 136, 150901 (2012)"
-    ],
+    "prereqs": ["electronic-structure", "variational-principle"],
+    "related": ["hartreefock-method"],
+    "sources": ["P. Hohenberg and W. Kohn, Inhomogeneous electron gas, Physical Review 136, B864 (1964)", "W. Kohn and L. J. Sham, Self-consistent equations including exchange and correlation effects, Physical Review 140, A1133 (1965)", "K. Burke, Perspective on density functional theory, Journal of Chemical Physics 136, 150901 (2012)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1531,27 +838,14 @@
   {
     "id": "configuration-interaction",
     "name": "Configuration interaction",
-    "aliases": [
-      "CI",
-      "full configuration interaction",
-      "FCI"
-    ],
+    "aliases": ["CI", "full configuration interaction", "FCI"],
     "kind": "topic",
     "parent": "quantum-chemistry",
     "minzoom": 4,
-    "pos": [
-      36285,
-      57788
-    ],
+    "pos": [36285, 57788],
     "summary": "Writing the many-electron wavefunction as a linear combination of Slater determinants built from Hartree–Fock orbitals, with coefficients found variationally. Including all determinants, full configuration interaction, gives the exact answer within the chosen basis but costs exponentially; truncating at single and double excitations is affordable but loses accuracy as molecules grow, because it is not size-consistent. Full CI results remain the benchmark against which other methods, and quantum algorithms, are tested.",
-    "prereqs": [
-      "hartreefock-method"
-    ],
-    "sources": [
-      "A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)",
-      "T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000)",
-      "G. H. Booth, A. J. W. Thom and A. Alavi, Fermion Monte Carlo without fixed nodes: a game of life, death, and annihilation in Slater determinant space, Journal of Chemical Physics 131, 054106 (2009)"
-    ],
+    "prereqs": ["hartreefock-method"],
+    "sources": ["A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)", "T. Helgaker, P. Jørgensen and J. Olsen, Molecular Electronic-Structure Theory (Wiley, 2000)", "G. H. Booth, A. J. W. Thom and A. Alavi, Fermion Monte Carlo without fixed nodes: a game of life, death, and annihilation in Slater determinant space, Journal of Chemical Physics 131, 054106 (2009)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1560,30 +854,15 @@
   {
     "id": "coupled-cluster",
     "name": "Coupled cluster",
-    "aliases": [
-      "CCSD(T)",
-      "unitary coupled cluster"
-    ],
+    "aliases": ["CCSD(T)", "unitary coupled cluster"],
     "kind": "topic",
     "parent": "quantum-chemistry",
     "minzoom": 4,
-    "pos": [
-      37462,
-      57953
-    ],
+    "pos": [37462, 57953],
     "summary": "A correlated method that writes the wavefunction as \\(e^{T}\\) acting on the Hartree–Fock determinant, where \\(T\\) creates excitations (Čížek 1966). The exponential makes the method size-consistent, and coupled cluster with singles, doubles and perturbative triples, CCSD(T), is the gold standard of quantum chemistry for molecules near equilibrium (Raghavachari et al. 1989). It fails for strongly correlated systems such as stretched bonds, and its unitary variant is a common ansatz for variational quantum algorithms.",
-    "prereqs": [
-      "hartreefock-method",
-      "second-quantization"
-    ],
-    "related": [
-      "configuration-interaction"
-    ],
-    "sources": [
-      "J. Čížek, On the correlation problem in atomic and molecular systems, Journal of Chemical Physics 45, 4256 (1966)",
-      "K. Raghavachari, G. W. Trucks, J. A. Pople and M. Head-Gordon, A fifth-order perturbation comparison of electron correlation theories, Chemical Physics Letters 157, 479 (1989)",
-      "R. J. Bartlett and M. Musiał, Coupled-cluster theory in quantum chemistry, Reviews of Modern Physics 79, 291 (2007)"
-    ],
+    "prereqs": ["hartreefock-method", "second-quantization"],
+    "related": ["configuration-interaction"],
+    "sources": ["J. Čížek, On the correlation problem in atomic and molecular systems, Journal of Chemical Physics 45, 4256 (1966)", "K. Raghavachari, G. W. Trucks, J. A. Pople and M. Head-Gordon, A fifth-order perturbation comparison of electron correlation theories, Chemical Physics Letters 157, 479 (1989)", "R. J. Bartlett and M. Musiał, Coupled-cluster theory in quantum chemistry, Reviews of Modern Physics 79, 291 (2007)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
@@ -1592,58 +871,32 @@
   {
     "id": "bornoppenheimer-approximation",
     "name": "Born–Oppenheimer approximation",
-    "aliases": [
-      "potential energy surface"
-    ],
+    "aliases": ["potential energy surface"],
     "kind": "topic",
     "parent": "quantum-chemistry",
     "minzoom": 4,
-    "pos": [
-      36503,
-      51326
-    ],
+    "pos": [36503, 51326],
     "summary": "Separating the motion of electrons and nuclei in a molecule, because nuclei are thousands of times heavier and move much more slowly (Born and Oppenheimer 1927). The electrons are solved for with the nuclei fixed, and their energy as a function of nuclear positions, the potential energy surface, then governs how nuclei vibrate and react. The approximation fails where two surfaces come close, at conical intersections, which control many photochemical processes such as vision.",
-    "prereqs": [
-      "hydrogen-atom",
-      "adiabatic-theorem"
-    ],
-    "sources": [
-      "M. Born and R. Oppenheimer, Zur Quantentheorie der Molekeln, Annalen der Physik 389, 457 (1927)",
-      "D. R. Yarkony, Diabolical conical intersections, Reviews of Modern Physics 68, 985 (1996)",
-      "A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)"
-    ],
+    "prereqs": ["hydrogen-atom", "adiabatic-theorem"],
+    "sources": ["M. Born and R. Oppenheimer, Zur Quantentheorie der Molekeln, Annalen der Physik 389, 457 (1927)", "D. R. Yarkony, Diabolical conical intersections, Reviews of Modern Physics 68, 985 (1996)", "A. Szabo and N. S. Ostlund, Modern Quantum Chemistry (Dover, 1996)"],
     "children_complete": false,
     "status": "described",
-    "former_ids": [
-      "born-oppenheimer-approximation"
-    ],
+    "former_ids": ["born-oppenheimer-approximation"],
     "added": "2026-12-08",
     "updated": "2026-12-12"
   },
   {
     "id": "spectral-gap",
     "name": "Spectral gap",
-    "aliases": [
-      "Energy gap"
-    ],
+    "aliases": ["Energy gap"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      34203,
-      44990
-    ],
+    "pos": [34203, 44990],
     "summary": "The energy difference between a Hamiltonian's ground state and its first excited state; for a family of growing systems, the question is whether it stays bounded away from zero. A gap sets how slowly an adiabatic process must run and keeps ground-state correlations short-ranged, and it closes at quantum phase transitions.",
-    "prereqs": [
-      "hamiltonian"
-    ],
-    "related": [
-      "adiabatic-theorem"
-    ],
-    "sources": [
-      "S. Sachdev, Quantum Phase Transitions, 2nd ed., Cambridge University Press (2011), ch. 1",
-      "T. S. Cubitt, D. Perez-Garcia and M. M. Wolf, Undecidability of the spectral gap, Nature 528, 207 (2015)"
-    ],
+    "prereqs": ["hamiltonian"],
+    "related": ["adiabatic-theorem"],
+    "sources": ["S. Sachdev, Quantum Phase Transitions, 2nd ed., Cambridge University Press (2011), ch. 1", "T. S. Cubitt, D. Perez-Garcia and M. M. Wolf, Undecidability of the spectral gap, Nature 528, 207 (2015)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1652,28 +905,15 @@
   {
     "id": "area-law",
     "name": "Area law",
-    "aliases": [
-      "Entanglement area law"
-    ],
+    "aliases": ["Entanglement area law"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      34750,
-      47961
-    ],
+    "pos": [34750, 47961],
     "summary": "The property that the entanglement entropy of a region grows with the size of its boundary rather than its volume. Ground states of gapped one-dimensional Hamiltonians obey it, which is why they have compact classical descriptions; typical states and highly excited states obey a volume law instead.",
-    "prereqs": [
-      "entanglement-entropy",
-      "spectral-gap"
-    ],
-    "related": [
-      "matrix-product-states"
-    ],
-    "sources": [
-      "J. Eisert, M. Cramer and M. B. Plenio, Colloquium: Area laws for the entanglement entropy, Rev. Mod. Phys. 82, 277 (2010)",
-      "M. B. Hastings, An area law for one-dimensional quantum systems, J. Stat. Mech. P08024 (2007)"
-    ],
+    "prereqs": ["entanglement-entropy", "spectral-gap"],
+    "related": ["matrix-product-states"],
+    "sources": ["J. Eisert, M. Cramer and M. B. Plenio, Colloquium: Area laws for the entanglement entropy, Rev. Mod. Phys. 82, 277 (2010)", "M. B. Hastings, An area law for one-dimensional quantum systems, J. Stat. Mech. P08024 (2007)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1682,27 +922,15 @@
   {
     "id": "matrix-product-states",
     "name": "Matrix product states",
-    "aliases": [
-      "MPS"
-    ],
+    "aliases": ["MPS"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      36283,
-      42586
-    ],
+    "pos": [36283, 42586],
     "summary": "A way of writing the state of a chain of particles as a product of small matrices, one per site, whose size (the bond dimension) bounds the entanglement across each cut. They describe one-dimensional states that obey an area law efficiently, and they are the states the density-matrix renormalization group optimizes.",
-    "prereqs": [
-      "schmidt-decomposition"
-    ],
-    "related": [
-      "area-law"
-    ],
-    "sources": [
-      "U. Schollwöck, The density-matrix renormalization group in the age of matrix product states, Ann. Phys. 326, 96 (2011)",
-      "R. Orús, A practical introduction to tensor networks, Ann. Phys. 349, 117 (2014)"
-    ],
+    "prereqs": ["schmidt-decomposition"],
+    "related": ["area-law"],
+    "sources": ["U. Schollwöck, The density-matrix renormalization group in the age of matrix product states, Ann. Phys. 326, 96 (2011)", "R. Orús, A practical introduction to tensor networks, Ann. Phys. 349, 117 (2014)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1711,25 +939,14 @@
   {
     "id": "lieb-robinson-bounds",
     "name": "Lieb–Robinson bounds",
-    "aliases": [
-      "Lieb-Robinson bounds",
-      "Lieb–Robinson velocity"
-    ],
+    "aliases": ["Lieb-Robinson bounds", "Lieb–Robinson velocity"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      33906,
-      50292
-    ],
+    "pos": [33906, 50292],
     "summary": "Bounds showing that in a lattice system with local interactions, influence spreads no faster than a finite velocity, up to corrections that fall off exponentially outside an effective light cone. They underlie the efficient simulation of local dynamics, the decay of correlations in gapped ground states, and the proof of the one-dimensional area law.",
-    "prereqs": [
-      "heisenberg-picture"
-    ],
-    "sources": [
-      "E. H. Lieb and D. W. Robinson, The finite group velocity of quantum spin systems, Commun. Math. Phys. 28, 251 (1972)",
-      "M. B. Hastings and T. Koma, Spectral gap and exponential decay of correlations, Commun. Math. Phys. 265, 781 (2006)"
-    ],
+    "prereqs": ["heisenberg-picture"],
+    "sources": ["E. H. Lieb and D. W. Robinson, The finite group velocity of quantum spin systems, Commun. Math. Phys. 28, 251 (1972)", "M. B. Hastings and T. Koma, Spectral gap and exponential decay of correlations, Commun. Math. Phys. 265, 781 (2006)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1738,26 +955,14 @@
   {
     "id": "ryu-takayanagi-formula",
     "name": "Ryu–Takayanagi formula",
-    "aliases": [
-      "Ryu-Takayanagi formula",
-      "Holographic entanglement entropy"
-    ],
+    "aliases": ["Ryu-Takayanagi formula", "Holographic entanglement entropy"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      42471,
-      56286
-    ],
+    "pos": [42471, 56286],
     "summary": "The formula that equates the entanglement entropy of a region in a holographic field theory with the area of the smallest surface in the higher-dimensional bulk that ends on the region's boundary: \\(S = \\mathrm{Area}/4G_N\\). It makes bulk geometry a measure of boundary entanglement, and led to the view of holography as a quantum error-correcting code.",
-    "prereqs": [
-      "ads-cft-correspondence",
-      "entanglement-entropy"
-    ],
-    "sources": [
-      "S. Ryu and T. Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys. Rev. Lett. 96, 181602 (2006)",
-      "A. Almheiri, X. Dong and D. Harlow, Bulk locality and quantum error correction in AdS/CFT, JHEP 04, 163 (2015)"
-    ],
+    "prereqs": ["ads-cft-correspondence", "entanglement-entropy"],
+    "sources": ["S. Ryu and T. Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys. Rev. Lett. 96, 181602 (2006)", "A. Almheiri, X. Dong and D. Harlow, Bulk locality and quantum error correction in AdS/CFT, JHEP 04, 163 (2015)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1769,21 +974,11 @@
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      43682,
-      53666
-    ],
+    "pos": [43682, 53666],
     "summary": "The entanglement entropy of a black hole's radiation over time if evaporation is unitary: it rises at first, then falls back to zero after the Page time, when about half of the black hole's entropy has been radiated. Hawking's calculation gives only the rise; deriving the fall from gravity, done in 2019 using quantum extremal surfaces, is the modern form of the information problem.",
-    "prereqs": [
-      "black-hole-information-problem"
-    ],
-    "related": [
-      "ryu-takayanagi-formula"
-    ],
-    "sources": [
-      "D. N. Page, Information in black hole radiation, Phys. Rev. Lett. 71, 3743 (1993)",
-      "A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian and A. Tajdini, The entropy of Hawking radiation, Rev. Mod. Phys. 93, 035002 (2021)"
-    ],
+    "prereqs": ["black-hole-information-problem"],
+    "related": ["ryu-takayanagi-formula"],
+    "sources": ["D. N. Page, Information in black hole radiation, Phys. Rev. Lett. 71, 3743 (1993)", "A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian and A. Tajdini, The entropy of Hawking radiation, Rev. Mod. Phys. 93, 035002 (2021)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1792,29 +987,15 @@
   {
     "id": "firewall-paradox",
     "name": "Firewall paradox",
-    "aliases": [
-      "AMPS paradox",
-      "Black-hole firewall"
-    ],
+    "aliases": ["AMPS paradox", "Black-hole firewall"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      42387,
-      55207
-    ],
+    "pos": [42387, 55207],
     "summary": "The argument that an old black hole cannot have unitary evaporation, a smooth horizon for an infalling observer and ordinary physics outside it all at once. A late Hawking quantum would have to be maximally entangled with the earlier radiation and also with its partner behind the horizon, which monogamy of entanglement forbids. Keeping unitarity by giving up smoothness would put a \"firewall\" of high-energy quanta at the horizon.",
-    "prereqs": [
-      "black-hole-information-problem",
-      "monogamy-of-entanglement"
-    ],
-    "related": [
-      "page-curve"
-    ],
-    "sources": [
-      "A. Almheiri, D. Marolf, J. Polchinski and J. Sully, Black holes: complementarity or firewalls?, JHEP 02, 062 (2013)",
-      "D. Harlow, Jerusalem lectures on black holes and quantum information, Rev. Mod. Phys. 88, 015002 (2016)"
-    ],
+    "prereqs": ["black-hole-information-problem", "monogamy-of-entanglement"],
+    "related": ["page-curve"],
+    "sources": ["A. Almheiri, D. Marolf, J. Polchinski and J. Sully, Black holes: complementarity or firewalls?, JHEP 02, 062 (2013)", "D. Harlow, Jerusalem lectures on black holes and quantum information, Rev. Mod. Phys. 88, 015002 (2016)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1823,31 +1004,15 @@
   {
     "id": "scrambling",
     "name": "Scrambling",
-    "aliases": [
-      "Information scrambling",
-      "Out-of-time-order correlators"
-    ],
+    "aliases": ["Information scrambling", "Out-of-time-order correlators"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      34796,
-      51911
-    ],
+    "pos": [34796, 51911],
     "summary": "The spreading of initially local quantum information into correlations among many degrees of freedom, after which no small subsystem can recover it. Out-of-time-order correlators diagnose it by measuring how much a local perturbation fails to commute with a later local probe. With local interactions, Lieb–Robinson bounds make it take at least a time proportional to the system's size; black holes are conjectured to be the fastest scramblers, taking a time that grows only logarithmically with their entropy.",
-    "prereqs": [
-      "lieb-robinson-bounds"
-    ],
-    "related": [
-      "black-hole-information-problem",
-      "eigenstate-thermalization"
-    ],
-    "sources": [
-      "Y. Sekino and L. Susskind, Fast scramblers, JHEP 10, 065 (2008)",
-      "P. Hosur, X.-L. Qi, D. A. Roberts and B. Yoshida, Chaos in quantum channels, JHEP 02, 004 (2016)",
-      "J. Maldacena, S. H. Shenker and D. Stanford, A bound on chaos, JHEP 08, 106 (2016)",
-      "B. Swingle, Unscrambling the physics of out-of-time-order correlators, Nat. Phys. 14, 988 (2018)"
-    ],
+    "prereqs": ["lieb-robinson-bounds"],
+    "related": ["black-hole-information-problem", "eigenstate-thermalization"],
+    "sources": ["Y. Sekino and L. Susskind, Fast scramblers, JHEP 10, 065 (2008)", "P. Hosur, X.-L. Qi, D. A. Roberts and B. Yoshida, Chaos in quantum channels, JHEP 02, 004 (2016)", "J. Maldacena, S. H. Shenker and D. Stanford, A bound on chaos, JHEP 08, 106 (2016)", "B. Swingle, Unscrambling the physics of out-of-time-order correlators, Nat. Phys. 14, 988 (2018)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1856,31 +1021,15 @@
   {
     "id": "holographic-codes",
     "name": "Holographic codes",
-    "aliases": [
-      "HaPPY code",
-      "Holographic quantum error-correcting codes"
-    ],
+    "aliases": ["HaPPY code", "Holographic quantum error-correcting codes"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      43264,
-      56132
-    ],
+    "pos": [43264, 56132],
     "summary": "Quantum error-correcting codes built as tensor networks on a tiling of the hyperbolic plane, with logical qubits in the bulk and physical qubits on the boundary. They make the holographic dictionary explicit: a bulk operator can be recovered from several different boundary regions, and boundary entanglement entropies obey a discrete Ryu–Takayanagi formula.",
-    "prereqs": [
-      "ads-cft-correspondence",
-      "stabilizer-codes"
-    ],
-    "related": [
-      "ryu-takayanagi-formula",
-      "matrix-product-states"
-    ],
-    "sources": [
-      "F. Pastawski, B. Yoshida, D. Harlow and J. Preskill, Holographic quantum error-correcting codes: toy models for the bulk/boundary correspondence, JHEP 06, 149 (2015)",
-      "A. Almheiri, X. Dong and D. Harlow, Bulk locality and quantum error correction in AdS/CFT, JHEP 04, 163 (2015)",
-      "P. Hayden, S. Nezami, X.-L. Qi, N. Thomas, M. Walter and Z. Yang, Holographic duality from random tensor networks, JHEP 11, 009 (2016)"
-    ],
+    "prereqs": ["ads-cft-correspondence", "stabilizer-codes"],
+    "related": ["ryu-takayanagi-formula", "matrix-product-states"],
+    "sources": ["F. Pastawski, B. Yoshida, D. Harlow and J. Preskill, Holographic quantum error-correcting codes: toy models for the bulk/boundary correspondence, JHEP 06, 149 (2015)", "A. Almheiri, X. Dong and D. Harlow, Bulk locality and quantum error correction in AdS/CFT, JHEP 04, 163 (2015)", "P. Hayden, S. Nezami, X.-L. Qi, N. Thomas, M. Walter and Z. Yang, Holographic duality from random tensor networks, JHEP 11, 009 (2016)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1889,33 +1038,15 @@
   {
     "id": "jordan-wigner-transformation",
     "name": "Jordan–Wigner transformation",
-    "aliases": [
-      "Jordan-Wigner transformation",
-      "Fermion-to-qubit mapping"
-    ],
+    "aliases": ["Jordan-Wigner transformation", "Fermion-to-qubit mapping"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      34932,
-      49747
-    ],
+    "pos": [34932, 49747],
     "summary": "A map between spin-½ systems, or qubits, and fermions: each fermionic mode becomes a qubit, and a string of Pauli \\(Z\\) operators supplies the signs that make fermion operators anticommute. It solves the one-dimensional transverse-field Ising and XY models as free fermions, and it is the standard way to write molecular Hamiltonians on qubits, at the cost of operators that act on many qubits; the Bravyi–Kitaev encoding shortens them to logarithmic length.",
-    "prereqs": [
-      "creation-and-annihilation-operators",
-      "pauli-gates"
-    ],
-    "related": [
-      "electronic-structure",
-      "ising-model",
-      "hamiltonian-simulation"
-    ],
-    "sources": [
-      "P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot, Z. Phys. 47, 631 (1928)",
-      "E. Lieb, T. Schultz and D. Mattis, Two soluble models of an antiferromagnetic chain, Ann. Phys. 16, 407 (1961)",
-      "S. B. Bravyi and A. Yu. Kitaev, Fermionic quantum computation, Ann. Phys. 298, 210 (2002)",
-      "J. T. Seeley, M. J. Richard and P. J. Love, The Bravyi–Kitaev transformation for quantum computation of electronic structure, J. Chem. Phys. 137, 224109 (2012)"
-    ],
+    "prereqs": ["creation-and-annihilation-operators", "pauli-gates"],
+    "related": ["electronic-structure", "ising-model", "hamiltonian-simulation"],
+    "sources": ["P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot, Z. Phys. 47, 631 (1928)", "E. Lieb, T. Schultz and D. Mattis, Two soluble models of an antiferromagnetic chain, Ann. Phys. 16, 407 (1961)", "S. B. Bravyi and A. Yu. Kitaev, Fermionic quantum computation, Ann. Phys. 298, 210 (2002)", "J. T. Seeley, M. J. Richard and P. J. Love, The Bravyi–Kitaev transformation for quantum computation of electronic structure, J. Chem. Phys. 137, 224109 (2012)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1924,33 +1055,15 @@
   {
     "id": "spontaneous-symmetry-breaking",
     "name": "Spontaneous symmetry breaking",
-    "aliases": [
-      "Symmetry breaking",
-      "Goldstone modes"
-    ],
+    "aliases": ["Symmetry breaking", "Goldstone modes"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      33726,
-      51133
-    ],
+    "pos": [33726, 51133],
     "summary": "A ground state, or a phase, with less symmetry than the laws that govern it. In a large system the symmetric superposition of the possible ordered states is fragile, and the system settles into one of them, as a magnet picks a direction. A broken continuous symmetry brings gapless excitations, Goldstone modes (Goldstone 1961), unless the symmetry is a gauge symmetry, in which case the gauge field becomes massive instead, as in superconductors and the Higgs mechanism (Anderson 1963; Englert and Brout 1964; Higgs 1964).",
-    "prereqs": [
-      "ising-model",
-      "noethers-theorem"
-    ],
-    "related": [
-      "boseeinstein-condensation",
-      "superconductivity",
-      "standard-model"
-    ],
-    "sources": [
-      "J. Goldstone, Field theories with «superconductor» solutions, Nuovo Cimento 19, 154 (1961)",
-      "P. W. Anderson, Plasmons, gauge invariance, and mass, Phys. Rev. 130, 439 (1963)",
-      "F. Englert and R. Brout, Broken symmetry and the mass of gauge vector mesons, Phys. Rev. Lett. 13, 321 (1964)",
-      "P. W. Higgs, Broken symmetries and the masses of gauge bosons, Phys. Rev. Lett. 13, 508 (1964)"
-    ],
+    "prereqs": ["ising-model", "noethers-theorem"],
+    "related": ["boseeinstein-condensation", "superconductivity", "standard-model"],
+    "sources": ["J. Goldstone, Field theories with «superconductor» solutions, Nuovo Cimento 19, 154 (1961)", "P. W. Anderson, Plasmons, gauge invariance, and mass, Phys. Rev. 130, 439 (1963)", "F. Englert and R. Brout, Broken symmetry and the mass of gauge vector mesons, Phys. Rev. Lett. 13, 321 (1964)", "P. W. Higgs, Broken symmetries and the masses of gauge bosons, Phys. Rev. Lett. 13, 508 (1964)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1959,31 +1072,15 @@
   {
     "id": "phonons",
     "name": "Phonons",
-    "aliases": [
-      "Phonon",
-      "Lattice vibrations"
-    ],
+    "aliases": ["Phonon", "Lattice vibrations"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      27413,
-      50487
-    ],
+    "pos": [27413, 50487],
     "summary": "The quanta of a crystal's vibrations. Each normal mode of the lattice is a harmonic oscillator labelled by a crystal momentum, and its excitations behave like particles: they carry sound and heat, scatter electrons to give metals their resistance, and in conventional superconductors supply the attraction that binds Cooper pairs. Their bosonic statistics gives the Debye law, by which a solid's heat capacity falls as the cube of the temperature.",
-    "prereqs": [
-      "quantum-harmonic-oscillator",
-      "bloch-theorem"
-    ],
-    "related": [
-      "bcs-theory",
-      "optomechanics"
-    ],
-    "sources": [
-      "P. Debye, Zur Theorie der spezifischen Wärmen, Ann. Phys. 344, 789 (1912)",
-      "N. W. Ashcroft and N. D. Mermin, Solid State Physics, Saunders (1976), ch. 22–23",
-      "C. Kittel, Introduction to Solid State Physics, 8th ed., Wiley (2005), ch. 4–5"
-    ],
+    "prereqs": ["quantum-harmonic-oscillator", "bloch-theorem"],
+    "related": ["bcs-theory", "optomechanics"],
+    "sources": ["P. Debye, Zur Theorie der spezifischen Wärmen, Ann. Phys. 344, 789 (1912)", "N. W. Ashcroft and N. D. Mermin, Solid State Physics, Saunders (1976), ch. 22–23", "C. Kittel, Introduction to Solid State Physics, 8th ed., Wiley (2005), ch. 4–5"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -1992,29 +1089,15 @@
   {
     "id": "neural-network-quantum-states",
     "name": "Neural-network quantum states",
-    "aliases": [
-      "Neural quantum states"
-    ],
+    "aliases": ["Neural quantum states"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      35387,
-      46802
-    ],
+    "pos": [35387, 46802],
     "summary": "Neural networks used as variational wavefunctions: the network takes a configuration of the system and returns its amplitude, and its parameters are trained to minimise the energy by variational Monte Carlo (Carleo and Troyer 2017). Restricted Boltzmann machines and later deep architectures can represent states with volume-law entanglement, which matrix product states cannot, and are used for ground states, dynamics and reconstructing states from measurements.",
-    "prereqs": [
-      "variational-principle"
-    ],
-    "related": [
-      "matrix-product-states",
-      "quantum-machine-learning"
-    ],
-    "sources": [
-      "G. Carleo and M. Troyer, Solving the quantum many-body problem with artificial neural networks, Science 355, 602 (2017)",
-      "D.-L. Deng, X. Li and S. Das Sarma, Quantum entanglement in neural network states, Phys. Rev. X 7, 021021 (2017)",
-      "G. Torlai et al., Neural-network quantum state tomography, Nat. Phys. 14, 447 (2018)"
-    ],
+    "prereqs": ["variational-principle"],
+    "related": ["matrix-product-states", "quantum-machine-learning"],
+    "sources": ["G. Carleo and M. Troyer, Solving the quantum many-body problem with artificial neural networks, Science 355, 602 (2017)", "D.-L. Deng, X. Li and S. Das Sarma, Quantum entanglement in neural network states, Phys. Rev. X 7, 021021 (2017)", "G. Torlai et al., Neural-network quantum state tomography, Nat. Phys. 14, 447 (2018)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2023,29 +1106,15 @@
   {
     "id": "effective-field-theory",
     "name": "Effective field theory",
-    "aliases": [
-      "EFT"
-    ],
+    "aliases": ["EFT"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      40717,
-      53086
-    ],
+    "pos": [40717, 53086],
     "summary": "A description of physics at one energy scale that keeps only the degrees of freedom that matter there and includes every interaction the symmetries allow, ordered by powers of the energy over a higher cutoff scale. Unknown short-distance physics enters only through a few measurable coefficients. Fermi's theory of beta decay, chiral perturbation theory, the Standard Model itself and general relativity treated as a quantum theory at low energies are all effective field theories.",
-    "prereqs": [
-      "renormalization"
-    ],
-    "related": [
-      "standard-model",
-      "bornoppenheimer-approximation"
-    ],
-    "sources": [
-      "S. Weinberg, Phenomenological Lagrangians, Physica A 96, 327 (1979)",
-      "H. Georgi, Effective field theory, Annu. Rev. Nucl. Part. Sci. 43, 209 (1993)",
-      "J. F. Donoghue, General relativity as an effective field theory: the leading quantum corrections, Phys. Rev. D 50, 3874 (1994)"
-    ],
+    "prereqs": ["renormalization"],
+    "related": ["standard-model", "bornoppenheimer-approximation"],
+    "sources": ["S. Weinberg, Phenomenological Lagrangians, Physica A 96, 327 (1979)", "H. Georgi, Effective field theory, Annu. Rev. Nucl. Part. Sci. 43, 209 (1993)", "J. F. Donoghue, General relativity as an effective field theory: the leading quantum corrections, Phys. Rev. D 50, 3874 (1994)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2054,30 +1123,15 @@
   {
     "id": "bosonization",
     "name": "Bosonization",
-    "aliases": [
-      "Luttinger liquids",
-      "Tomonaga–Luttinger liquid"
-    ],
+    "aliases": ["Luttinger liquids", "Tomonaga–Luttinger liquid"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      33166,
-      51668
-    ],
+    "pos": [33166, 51668],
     "summary": "In one dimension, interacting fermions can be rewritten exactly as free bosons: the low-energy excitations are collective density waves, and a fermion operator becomes the exponential of a boson field. Interactions that defeat perturbation theory in the fermion language become a simple quadratic theory. The result is the Luttinger liquid, a metal with no electron-like quasiparticles, in which spin and charge travel at different speeds (Tomonaga 1950; Luttinger 1963; Haldane 1981). Coleman showed the same equivalence between the sine-Gordon and massive Thirring field theories (1975).",
-    "prereqs": [
-      "fermi-gases",
-      "creation-and-annihilation-operators"
-    ],
-    "related": [
-      "jordan-wigner-transformation"
-    ],
-    "sources": [
-      "F. D. M. Haldane, «Luttinger liquid theory» of one-dimensional quantum fluids, J. Phys. C 14, 2585 (1981)",
-      "S. Coleman, Quantum sine-Gordon equation as the massive Thirring model, Phys. Rev. D 11, 2088 (1975)",
-      "T. Giamarchi, Quantum Physics in One Dimension, Oxford University Press (2004)"
-    ],
+    "prereqs": ["fermi-gases", "creation-and-annihilation-operators"],
+    "related": ["jordan-wigner-transformation"],
+    "sources": ["F. D. M. Haldane, «Luttinger liquid theory» of one-dimensional quantum fluids, J. Phys. C 14, 2585 (1981)", "S. Coleman, Quantum sine-Gordon equation as the massive Thirring model, Phys. Rev. D 11, 2088 (1975)", "T. Giamarchi, Quantum Physics in One Dimension, Oxford University Press (2004)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2086,32 +1140,15 @@
   {
     "id": "measurement-induced-phase-transitions",
     "name": "Measurement-induced phase transitions",
-    "aliases": [
-      "Monitored quantum circuits",
-      "Entanglement transitions"
-    ],
+    "aliases": ["Monitored quantum circuits", "Entanglement transitions"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      33460,
-      53432
-    ],
+    "pos": [33460, 53432],
     "summary": "Random unitary gates spread entanglement until it grows with the volume of a subsystem; local measurements destroy it. When measurements are interleaved with the gates, the individual trajectories change abruptly at a critical measurement rate, from volume-law to area-law entanglement (Li, Chen and Fisher 2018; Skinner, Ruhman and Nahum 2019). The volume-law phase can be read as a quantum code that hides information from the measurements (Choi, Bao, Qi and Altman 2020). The transition is invisible in the averaged state, so seeing it needs repeated identical measurement records or classical post-processing; it has been observed with trapped ions and superconducting qubits (Noel et al. 2022; Koh et al. 2023).",
-    "prereqs": [
-      "quantum-trajectories",
-      "area-law"
-    ],
-    "related": [
-      "quantum-phase-transitions",
-      "dynamic-circuits"
-    ],
-    "sources": [
-      "Y. Li, X. Chen and M. P. A. Fisher, Quantum Zeno effect and the many-body entanglement transition, Phys. Rev. B 98, 205136 (2018)",
-      "B. Skinner, J. Ruhman and A. Nahum, Measurement-induced phase transitions in the dynamics of entanglement, Phys. Rev. X 9, 031009 (2019)",
-      "S. Choi, Y. Bao, X.-L. Qi and E. Altman, Quantum error correction in scrambling dynamics and measurement-induced phase transition, Phys. Rev. Lett. 125, 030505 (2020)",
-      "C. Noel et al., Measurement-induced quantum phases realized in a trapped-ion quantum computer, Nat. Phys. 18, 760 (2022)"
-    ],
+    "prereqs": ["quantum-trajectories", "area-law"],
+    "related": ["quantum-phase-transitions", "dynamic-circuits"],
+    "sources": ["Y. Li, X. Chen and M. P. A. Fisher, Quantum Zeno effect and the many-body entanglement transition, Phys. Rev. B 98, 205136 (2018)", "B. Skinner, J. Ruhman and A. Nahum, Measurement-induced phase transitions in the dynamics of entanglement, Phys. Rev. X 9, 031009 (2019)", "S. Choi, Y. Bao, X.-L. Qi and E. Altman, Quantum error correction in scrambling dynamics and measurement-induced phase transition, Phys. Rev. Lett. 125, 030505 (2020)", "C. Noel et al., Measurement-induced quantum phases realized in a trapped-ion quantum computer, Nat. Phys. 18, 760 (2022)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2120,32 +1157,15 @@
   {
     "id": "random-matrix-theory",
     "name": "Random matrix theory",
-    "aliases": [
-      "Quantum chaos",
-      "Level statistics",
-      "Wigner–Dyson statistics"
-    ],
+    "aliases": ["Quantum chaos", "Level statistics", "Wigner–Dyson statistics"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      35093,
-      45120
-    ],
+    "pos": [35093, 45120],
     "summary": "Wigner modelled the energy levels of heavy nuclei as the eigenvalues of a random Hermitian matrix (1955), and found what the data showed: levels repel, so small spacings are rare. Which ensemble applies depends only on symmetry, chiefly whether time reversal holds (Dyson 1962). The Bohigas–Giannoni–Schmit conjecture says that quantum systems whose classical limit is chaotic follow these statistics, while integrable ones show uncorrelated Poisson spacings (1984; Berry and Tabor 1977), so level statistics became the standard test of quantum chaos, used today for many-body localization and black-hole models.",
-    "prereqs": [
-      "hamiltonian"
-    ],
-    "related": [
-      "eigenstate-thermalization",
-      "scrambling"
-    ],
-    "sources": [
-      "E. P. Wigner, Characteristic vectors of bordered matrices with infinite dimensions, Ann. Math. 62, 548 (1955)",
-      "F. J. Dyson, Statistical theory of the energy levels of complex systems. I, J. Math. Phys. 3, 140 (1962)",
-      "O. Bohigas, M. J. Giannoni and C. Schmit, Characterization of chaotic quantum spectra and universality of level fluctuation laws, Phys. Rev. Lett. 52, 1 (1984)",
-      "M. L. Mehta, Random Matrices, 3rd ed., Elsevier (2004)"
-    ],
+    "prereqs": ["hamiltonian"],
+    "related": ["eigenstate-thermalization", "scrambling"],
+    "sources": ["E. P. Wigner, Characteristic vectors of bordered matrices with infinite dimensions, Ann. Math. 62, 548 (1955)", "F. J. Dyson, Statistical theory of the energy levels of complex systems. I, J. Math. Phys. 3, 140 (1962)", "O. Bohigas, M. J. Giannoni and C. Schmit, Characterization of chaotic quantum spectra and universality of level fluctuation laws, Phys. Rev. Lett. 52, 1 (1984)", "M. L. Mehta, Random Matrices, 3rd ed., Elsevier (2004)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2154,30 +1174,14 @@
   {
     "id": "time-crystals",
     "name": "Time crystals",
-    "aliases": [
-      "Discrete time crystals",
-      "Floquet time crystals"
-    ],
+    "aliases": ["Discrete time crystals", "Floquet time crystals"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      32346,
-      53679
-    ],
+    "pos": [32346, 53679],
     "summary": "Can a system break time-translation symmetry as a crystal breaks spatial symmetry? Wilczek proposed a ground state that moves forever (2012), but no system in equilibrium can (Watanabe and Oshikawa 2015). A driven one can: a many-body system kicked with period \\(T\\) that responds robustly at period \\(2T\\), whatever the exact kick, breaks the drive's discrete time symmetry, and many-body localization stops it from heating (Khemani et al. 2016; Else, Bauer and Nayak 2016). Signatures were seen in trapped ions and diamond spins (Zhang et al. 2017; Choi et al. 2017) and with superconducting qubits (Mi et al. 2022).",
-    "prereqs": [
-      "spontaneous-symmetry-breaking",
-      "floquet-engineering",
-      "many-body-localization"
-    ],
-    "sources": [
-      "F. Wilczek, Quantum time crystals, Phys. Rev. Lett. 109, 160401 (2012)",
-      "H. Watanabe and M. Oshikawa, Absence of quantum time crystals, Phys. Rev. Lett. 114, 251603 (2015)",
-      "D. V. Else, B. Bauer and C. Nayak, Floquet time crystals, Phys. Rev. Lett. 117, 090402 (2016)",
-      "J. Zhang et al., Observation of a discrete time crystal, Nature 543, 217 (2017)",
-      "X. Mi et al., Time-crystalline eigenstate order on a quantum processor, Nature 601, 531 (2022)"
-    ],
+    "prereqs": ["spontaneous-symmetry-breaking", "floquet-engineering", "many-body-localization"],
+    "sources": ["F. Wilczek, Quantum time crystals, Phys. Rev. Lett. 109, 160401 (2012)", "H. Watanabe and M. Oshikawa, Absence of quantum time crystals, Phys. Rev. Lett. 114, 251603 (2015)", "D. V. Else, B. Bauer and C. Nayak, Floquet time crystals, Phys. Rev. Lett. 117, 090402 (2016)", "J. Zhang et al., Observation of a discrete time crystal, Nature 543, 217 (2017)", "X. Mi et al., Time-crystalline eigenstate order on a quantum processor, Nature 601, 531 (2022)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2186,32 +1190,15 @@
   {
     "id": "quantum-monte-carlo",
     "name": "Quantum Monte Carlo",
-    "aliases": [
-      "QMC",
-      "Sign problem",
-      "Fermion sign problem"
-    ],
+    "aliases": ["QMC", "Sign problem", "Fermion sign problem"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      31525,
-      52621
-    ],
+    "pos": [31525, 52621],
     "summary": "Methods that estimate quantum properties by random sampling: of a trial wavefunction (variational Monte Carlo), of imaginary-time evolution (diffusion Monte Carlo), or of the path integral at finite temperature. For bosons and unfrustrated magnets the sampled weights are positive and the results are exact up to statistical error; Ceperley and Alder's electron-gas energies (1980) underlie the most common density functionals. For fermions and frustrated magnets weights turn negative, the statistical error grows exponentially with system size and inverse temperature, and removing this sign problem in general is NP-hard (Troyer and Wiese 2005). Hamiltonians free of it are called stoquastic.",
-    "prereqs": [
-      "path-integrals",
-      "fermions"
-    ],
-    "related": [
-      "neural-network-quantum-states",
-      "density-functional-theory"
-    ],
-    "sources": [
-      "D. M. Ceperley and B. J. Alder, Ground state of the electron gas by a stochastic method, Phys. Rev. Lett. 45, 566 (1980)",
-      "W. M. C. Foulkes, L. Mitas, R. J. Needs and G. Rajagopal, Quantum Monte Carlo simulations of solids, Rev. Mod. Phys. 73, 33 (2001)",
-      "M. Troyer and U.-J. Wiese, Computational complexity and fundamental limitations to fermionic quantum Monte Carlo simulations, Phys. Rev. Lett. 94, 170201 (2005)"
-    ],
+    "prereqs": ["path-integrals", "fermions"],
+    "related": ["neural-network-quantum-states", "density-functional-theory"],
+    "sources": ["D. M. Ceperley and B. J. Alder, Ground state of the electron gas by a stochastic method, Phys. Rev. Lett. 45, 566 (1980)", "W. M. C. Foulkes, L. Mitas, R. J. Needs and G. Rajagopal, Quantum Monte Carlo simulations of solids, Rev. Mod. Phys. 73, 33 (2001)", "M. Troyer and U.-J. Wiese, Computational complexity and fundamental limitations to fermionic quantum Monte Carlo simulations, Phys. Rev. Lett. 94, 170201 (2005)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2220,30 +1207,15 @@
   {
     "id": "fermi-liquid-theory",
     "name": "Fermi liquid theory",
-    "aliases": [
-      "Landau Fermi liquid",
-      "Landau quasiparticles"
-    ],
+    "aliases": ["Landau Fermi liquid", "Landau quasiparticles"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      29282,
-      51782
-    ],
+    "pos": [29282, 51782],
     "summary": "Why the free-electron picture of metals works although electrons repel strongly: switching interactions on slowly turns each free electron into a quasiparticle with the same charge, spin and momentum but a renormalised mass, and near the Fermi surface these quasiparticles barely scatter, their decay rate vanishing as the square of their energy (Landau 1956). The theory explains helium-3 and ordinary metals, including resistivity rising as the square of the temperature. Its failures are as instructive: in one dimension electrons become a Luttinger liquid, and the strange metals of cuprate superconductors have no long-lived quasiparticles at all.",
-    "prereqs": [
-      "fermi-gases",
-      "band-theory"
-    ],
-    "related": [
-      "bosonization"
-    ],
-    "sources": [
-      "L. D. Landau, The theory of a Fermi liquid, Sov. Phys. JETP 3, 920 (1957)",
-      "D. Pines and P. Nozières, The Theory of Quantum Liquids, vol. 1, Benjamin (1966)",
-      "G. Baym and C. Pethick, Landau Fermi-Liquid Theory, Wiley (1991)"
-    ],
+    "prereqs": ["fermi-gases", "band-theory"],
+    "related": ["bosonization"],
+    "sources": ["L. D. Landau, The theory of a Fermi liquid, Sov. Phys. JETP 3, 920 (1957)", "D. Pines and P. Nozières, The Theory of Quantum Liquids, vol. 1, Benjamin (1966)", "G. Baym and C. Pethick, Landau Fermi-Liquid Theory, Wiley (1991)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2252,29 +1224,15 @@
   {
     "id": "coulomb-blockade",
     "name": "Coulomb blockade",
-    "aliases": [
-      "Single-electron transistor",
-      "Single-electron tunnelling"
-    ],
+    "aliases": ["Single-electron transistor", "Single-electron tunnelling"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      28688,
-      50994
-    ],
+    "pos": [28688, 50994],
     "summary": "Adding one electron to a small island costs a charging energy \\(e^2/2C\\). When that exceeds the thermal energy and the tunnel junctions' resistance exceeds \\(h/e^2 \\approx 25.8\\) kΩ, current is blocked until a gate voltage lines up two charge states, and then electrons pass one at a time (Averin and Likharev 1986; Fulton and Dolan 1987). The resulting single-electron transistor is an exquisitely sensitive electrometer, which is how the spin of a semiconductor qubit is read: converted to charge and sensed nearby. Islands clocked to move one electron per cycle are candidate current standards.",
-    "prereqs": [
-      "quantum-tunneling"
-    ],
-    "related": [
-      "quantum-dots"
-    ],
-    "sources": [
-      "D. V. Averin and K. K. Likharev, Coulomb blockade of single-electron tunneling, and coherent oscillations in small tunnel junctions, J. Low Temp. Phys. 62, 345 (1986)",
-      "T. A. Fulton and G. J. Dolan, Observation of single-electron charging effects in small tunnel junctions, Phys. Rev. Lett. 59, 109 (1987)",
-      "M. A. Kastner, The single-electron transistor, Rev. Mod. Phys. 64, 849 (1992)"
-    ],
+    "prereqs": ["quantum-tunneling"],
+    "related": ["quantum-dots"],
+    "sources": ["D. V. Averin and K. K. Likharev, Coulomb blockade of single-electron tunneling, and coherent oscillations in small tunnel junctions, J. Low Temp. Phys. 62, 345 (1986)", "T. A. Fulton and G. J. Dolan, Observation of single-electron charging effects in small tunnel junctions, Phys. Rev. Lett. 59, 109 (1987)", "M. A. Kastner, The single-electron transistor, Rev. Mod. Phys. 64, 849 (1992)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2283,29 +1241,15 @@
   {
     "id": "unruh-effect",
     "name": "Unruh effect",
-    "aliases": [
-      "Fulling–Davies–Unruh effect",
-      "Unruh radiation"
-    ],
+    "aliases": ["Fulling–Davies–Unruh effect", "Unruh radiation"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      39229,
-      51663
-    ],
+    "pos": [39229, 51663],
     "summary": "An observer with constant acceleration \\(a\\) through the vacuum of a quantum field sees thermal radiation at temperature \\(T = \\hbar a / 2\\pi c k_B\\) (Fulling 1973; Davies 1975; Unruh 1976). The vacuum is entangled across the horizon that the accelerating observer can never see past, and tracing out the hidden side leaves a thermal state. One kelvin needs an acceleration of about \\(2.5 \\times 10^{20}\\) m/s², so the effect has not been observed directly; it underlies the equivalence between Hawking radiation and horizons, and analogue versions are studied in cold atoms and optics.",
-    "prereqs": [
-      "vacuum-fluctuations"
-    ],
-    "related": [
-      "hawking-radiation"
-    ],
-    "sources": [
-      "W. G. Unruh, Notes on black-hole evaporation, Phys. Rev. D 14, 870 (1976)",
-      "P. C. W. Davies, Scalar production in Schwarzschild and Rindler metrics, J. Phys. A 8, 609 (1975)",
-      "L. C. B. Crispino, A. Higuchi and G. E. A. Matsas, The Unruh effect and its applications, Rev. Mod. Phys. 80, 787 (2008)"
-    ],
+    "prereqs": ["vacuum-fluctuations"],
+    "related": ["hawking-radiation"],
+    "sources": ["W. G. Unruh, Notes on black-hole evaporation, Phys. Rev. D 14, 870 (1976)", "P. C. W. Davies, Scalar production in Schwarzschild and Rindler metrics, J. Phys. A 8, 609 (1975)", "L. C. B. Crispino, A. Higuchi and G. E. A. Matsas, The Unruh effect and its applications, Rev. Mod. Phys. 80, 787 (2008)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2314,30 +1258,15 @@
   {
     "id": "cosmological-constant-problem",
     "name": "Cosmological constant problem",
-    "aliases": [
-      "Vacuum energy problem",
-      "Dark energy"
-    ],
+    "aliases": ["Vacuum energy problem", "Dark energy"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      43730,
-      55513
-    ],
+    "pos": [43730, 55513],
     "summary": "Gravity responds to all energy, including the vacuum's, which acts as a cosmological constant. Summing zero-point energies up to the Planck scale overshoots the observed dark-energy density, measured from the accelerating expansion of the universe (Riess et al. 1998; Perlmutter et al. 1999), by about 120 orders of magnitude, and even cutting off at energies already explored by particle physics leaves a mismatch of dozens. No known mechanism cancels the contributions so precisely (Weinberg 1989). Weinberg's anthropic bound (1987) anticipated a small nonzero value; whether that is an explanation remains disputed.",
-    "prereqs": [
-      "vacuum-fluctuations",
-      "renormalization"
-    ],
-    "related": [
-      "effective-field-theory"
-    ],
-    "sources": [
-      "S. Weinberg, The cosmological constant problem, Rev. Mod. Phys. 61, 1 (1989)",
-      "S. Weinberg, Anthropic bound on the cosmological constant, Phys. Rev. Lett. 59, 2607 (1987)",
-      "A. G. Riess et al., Observational evidence from supernovae for an accelerating universe and a cosmological constant, Astron. J. 116, 1009 (1998)"
-    ],
+    "prereqs": ["vacuum-fluctuations", "renormalization"],
+    "related": ["effective-field-theory"],
+    "sources": ["S. Weinberg, The cosmological constant problem, Rev. Mod. Phys. 61, 1 (1989)", "S. Weinberg, Anthropic bound on the cosmological constant, Phys. Rev. Lett. 59, 2607 (1987)", "A. G. Riess et al., Observational evidence from supernovae for an accelerating universe and a cosmological constant, Astron. J. 116, 1009 (1998)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2346,30 +1275,15 @@
   {
     "id": "dynamical-mean-field-theory",
     "name": "Dynamical mean-field theory",
-    "aliases": [
-      "DMFT",
-      "DFT+DMFT"
-    ],
+    "aliases": ["DMFT", "DFT+DMFT"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      30787,
-      52253
-    ],
+    "pos": [30787, 52253],
     "summary": "A mean field that keeps time: one lattice site is treated exactly, with all its quantum fluctuations in time, while the rest of the lattice is replaced by a self-consistent bath that electrons hop into and out of (Georges and Kotliar 1992). It becomes exact in infinitely many dimensions (Metzner and Vollhardt 1989) and captures what static mean fields miss, above all the Mott transition from metal to insulator. Combined with density-functional theory it computes real correlated materials, such as transition-metal oxides and actinides (Kotliar et al. 2006). It neglects spatial correlations, which cluster extensions restore in part.",
-    "prereqs": [
-      "hubbard-model"
-    ],
-    "related": [
-      "density-functional-theory"
-    ],
-    "sources": [
-      "A. Georges and G. Kotliar, Hubbard model in infinite dimensions, Phys. Rev. B 45, 6479 (1992)",
-      "W. Metzner and D. Vollhardt, Correlated lattice fermions in d = ∞ dimensions, Phys. Rev. Lett. 62, 324 (1989)",
-      "A. Georges, G. Kotliar, W. Krauth and M. J. Rozenberg, Dynamical mean-field theory of strongly correlated fermion systems and the limit of infinite dimensions, Rev. Mod. Phys. 68, 13 (1996)",
-      "G. Kotliar et al., Electronic structure calculations with dynamical mean-field theory, Rev. Mod. Phys. 78, 865 (2006)"
-    ],
+    "prereqs": ["hubbard-model"],
+    "related": ["density-functional-theory"],
+    "sources": ["A. Georges and G. Kotliar, Hubbard model in infinite dimensions, Phys. Rev. B 45, 6479 (1992)", "W. Metzner and D. Vollhardt, Correlated lattice fermions in d = ∞ dimensions, Phys. Rev. Lett. 62, 324 (1989)", "A. Georges, G. Kotliar, W. Krauth and M. J. Rozenberg, Dynamical mean-field theory of strongly correlated fermion systems and the limit of infinite dimensions, Rev. Mod. Phys. 68, 13 (1996)", "G. Kotliar et al., Electronic structure calculations with dynamical mean-field theory, Rev. Mod. Phys. 78, 865 (2006)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2378,30 +1292,15 @@
   {
     "id": "landau-theory-of-phase-transitions",
     "name": "Landau theory of phase transitions",
-    "aliases": [
-      "Ginzburg–Landau theory",
-      "Order parameters",
-      "Landau–Ginzburg–Wilson paradigm"
-    ],
+    "aliases": ["Ginzburg–Landau theory", "Order parameters", "Landau–Ginzburg–Wilson paradigm"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      32348,
-      51639
-    ],
+    "pos": [32348, 51639],
     "summary": "Describe a phase by an order parameter, a quantity that is zero in the symmetric phase and nonzero in the ordered one, and write the free energy as the simplest power series in it that the symmetry allows (Landau 1937). Minimising it gives every mean-field result at once: continuous and first-order transitions, critical exponents, and with gradient terms Ginzburg–Landau theory of superconductors (1950). Fluctuations invalidate it close to a critical point below four dimensions (the Ginzburg criterion), and phases with no local order parameter, such as topological order, lie outside it entirely, as may some transitions between ordered phases (Senthil et al. 2004).",
-    "prereqs": [
-      "spontaneous-symmetry-breaking"
-    ],
-    "related": [
-      "quantum-criticality"
-    ],
-    "sources": [
-      "L. D. Landau, On the theory of phase transitions, Zh. Eksp. Teor. Fiz. 7, 19 (1937)",
-      "V. L. Ginzburg and L. D. Landau, On the theory of superconductivity, Zh. Eksp. Teor. Fiz. 20, 1064 (1950)",
-      "T. Senthil et al., Deconfined quantum critical points, Science 303, 1490 (2004)"
-    ],
+    "prereqs": ["spontaneous-symmetry-breaking"],
+    "related": ["quantum-criticality"],
+    "sources": ["L. D. Landau, On the theory of phase transitions, Zh. Eksp. Teor. Fiz. 7, 19 (1937)", "V. L. Ginzburg and L. D. Landau, On the theory of superconductivity, Zh. Eksp. Teor. Fiz. 20, 1064 (1950)", "T. Senthil et al., Deconfined quantum critical points, Science 303, 1490 (2004)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2410,30 +1309,15 @@
   {
     "id": "superfluidity",
     "name": "Superfluidity",
-    "aliases": [
-      "Superfluid helium",
-      "Superfluids"
-    ],
+    "aliases": ["Superfluid helium", "Superfluids"],
     "kind": "topic",
     "parent": "condensed-matter",
     "minzoom": 4,
-    "pos": [
-      29747,
-      53621
-    ],
+    "pos": [29747, 53621],
     "summary": "Liquid helium-4 below 2.17 K flows through narrow channels without any viscosity (Kapitza 1938; Allen and Misener 1938). Landau explained why: the liquid's excitations, phonons and rotons, cost too much energy to be created by slow flow, so there is no way to dissipate it (1941). The flow is that of a single macroscopic wavefunction, so rotation enters only as vortices with circulation quantised in units of \\(h/m\\) (Onsager 1949; Feynman 1955; Vinen 1961). Helium-3 becomes superfluid at about 2 mK by forming pairs, like electrons in a superconductor (Osheroff, Richardson and Lee 1972), and atomic condensates show vortex lattices (Abo-Shaeer et al. 2001).",
-    "prereqs": [
-      "boseeinstein-condensation"
-    ],
-    "related": [
-      "superconductivity"
-    ],
-    "sources": [
-      "P. Kapitza, Viscosity of liquid helium below the λ-point, Nature 141, 74 (1938)",
-      "J. F. Allen and A. D. Misener, Flow of liquid helium II, Nature 141, 75 (1938)",
-      "D. D. Osheroff, R. C. Richardson and D. M. Lee, Evidence for a new phase of solid He3, Phys. Rev. Lett. 28, 885 (1972)",
-      "A. J. Leggett, Quantum Liquids, Oxford University Press (2006)"
-    ],
+    "prereqs": ["boseeinstein-condensation"],
+    "related": ["superconductivity"],
+    "sources": ["P. Kapitza, Viscosity of liquid helium below the λ-point, Nature 141, 74 (1938)", "J. F. Allen and A. D. Misener, Flow of liquid helium II, Nature 141, 75 (1938)", "D. D. Osheroff, R. C. Richardson and D. M. Lee, Evidence for a new phase of solid He3, Phys. Rev. Lett. 28, 885 (1972)", "A. J. Leggett, Quantum Liquids, Oxford University Press (2006)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2442,30 +1326,15 @@
   {
     "id": "gravitationally-mediated-entanglement",
     "name": "Gravitationally mediated entanglement",
-    "aliases": [
-      "Gravity-mediated entanglement",
-      "BMV experiment"
-    ],
+    "aliases": ["Gravity-mediated entanglement", "BMV experiment"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      42613,
-      49111
-    ],
+    "pos": [42613, 49111],
     "summary": "Two masses, each in a superposition of two places, interact only through gravity; if they become entangled, the argument goes, gravity cannot be a classical field, because local operations and classical communication cannot create entanglement (Bose et al. 2017; Marletto and Vedral 2017). Proposals use micron-sized crystals of about \\(10^{-14}\\) kg held in superpositions a few hundred microns apart for seconds, far beyond present technology; the smallest masses whose gravity has been measured are around 90 mg (Westphal et al. 2021). Whether a positive result would prove gravity quantum, rather than only nonclassical, is debated.",
-    "prereqs": [
-      "semiclassical-gravity",
-      "entanglement-witnesses"
-    ],
-    "related": [
-      "optomechanics"
-    ],
-    "sources": [
-      "S. Bose et al., Spin entanglement witness for quantum gravity, Phys. Rev. Lett. 119, 240401 (2017)",
-      "C. Marletto and V. Vedral, Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity, Phys. Rev. Lett. 119, 240402 (2017)",
-      "T. Westphal, H. Hepach, J. Pfaff and M. Aspelmeyer, Measurement of gravitational coupling between millimetre-sized masses, Nature 591, 225 (2021)"
-    ],
+    "prereqs": ["semiclassical-gravity", "entanglement-witnesses"],
+    "related": ["optomechanics"],
+    "sources": ["S. Bose et al., Spin entanglement witness for quantum gravity, Phys. Rev. Lett. 119, 240401 (2017)", "C. Marletto and V. Vedral, Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity, Phys. Rev. Lett. 119, 240402 (2017)", "T. Westphal, H. Hepach, J. Pfaff and M. Aspelmeyer, Measurement of gravitational coupling between millimetre-sized masses, Nature 591, 225 (2021)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2474,31 +1343,15 @@
   {
     "id": "conformal-field-theory",
     "name": "Conformal field theory",
-    "aliases": [
-      "CFT",
-      "Conformal bootstrap"
-    ],
+    "aliases": ["CFT", "Conformal bootstrap"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      39307,
-      52465
-    ],
+    "pos": [39307, 52465],
     "summary": "At a critical point a system looks the same at every scale, and in most cases also under every angle-preserving map; field theories with that symmetry are conformal (Polyakov 1970). In two dimensions the symmetry is infinite and fixes the critical exponents of whole families of models exactly (Belavin, Polyakov and Zamolodchikov 1984), and a single number, the central charge, counts their degrees of freedom; it sets, for example, how entanglement entropy grows with the logarithm of a block's size (Calabrese and Cardy 2004). In three dimensions the conformal bootstrap computes the Ising exponents to record precision (El-Showk et al. 2012). CFTs are also the boundary side of AdS/CFT.",
-    "prereqs": [
-      "quantum-criticality",
-      "quantum-fields"
-    ],
-    "related": [
-      "ads-cft-correspondence"
-    ],
-    "sources": [
-      "A. A. Belavin, A. M. Polyakov and A. B. Zamolodchikov, Infinite conformal symmetry in two-dimensional quantum field theory, Nucl. Phys. B 241, 333 (1984)",
-      "P. Calabrese and J. Cardy, Entanglement entropy and quantum field theory, J. Stat. Mech. P06002 (2004)",
-      "S. El-Showk et al., Solving the 3D Ising model with the conformal bootstrap, Phys. Rev. D 86, 025022 (2012)",
-      "P. Di Francesco, P. Mathieu and D. Sénéchal, Conformal Field Theory, Springer (1997)"
-    ],
+    "prereqs": ["quantum-criticality", "quantum-fields"],
+    "related": ["ads-cft-correspondence"],
+    "sources": ["A. A. Belavin, A. M. Polyakov and A. B. Zamolodchikov, Infinite conformal symmetry in two-dimensional quantum field theory, Nucl. Phys. B 241, 333 (1984)", "P. Calabrese and J. Cardy, Entanglement entropy and quantum field theory, J. Stat. Mech. P06002 (2004)", "S. El-Showk et al., Solving the 3D Ising model with the conformal bootstrap, Phys. Rev. D 86, 025022 (2012)", "P. Di Francesco, P. Mathieu and D. Sénéchal, Conformal Field Theory, Springer (1997)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2507,31 +1360,15 @@
   {
     "id": "lattice-gauge-theory",
     "name": "Lattice gauge theory",
-    "aliases": [
-      "Lattice QCD"
-    ],
+    "aliases": ["Lattice QCD"],
     "kind": "topic",
     "parent": "quantum-field-theory",
     "minzoom": 4,
-    "pos": [
-      40223,
-      52351
-    ],
+    "pos": [40223, 52351],
     "summary": "Gauge fields put on a lattice of space-time points, with matter on the sites and the gauge field on the links, so that gauge invariance survives exactly (Wilson 1974; Kogut and Susskind 1975). At strong coupling it shows confinement directly, and Monte Carlo sampling of its path integral made QCD computable: lattice calculations reproduce the masses of the proton and other hadrons from the quarks' theory (Dürr et al. 2008). Real-time dynamics and matter at high density give sign problems that sampling cannot handle, which makes lattice gauge theories a leading target for quantum simulation, begun with the Schwinger model on four trapped ions (Martinez et al. 2016). The toric code is the simplest lattice gauge theory.",
-    "prereqs": [
-      "gauge-symmetry",
-      "path-integral-quantization"
-    ],
-    "related": [
-      "quantum-chromodynamics",
-      "toric-code"
-    ],
-    "sources": [
-      "K. G. Wilson, Confinement of quarks, Phys. Rev. D 10, 2445 (1974)",
-      "J. Kogut and L. Susskind, Hamiltonian formulation of Wilson's lattice gauge theories, Phys. Rev. D 11, 395 (1975)",
-      "S. Dürr et al., Ab initio determination of light hadron masses, Science 322, 1224 (2008)",
-      "E. A. Martinez et al., Real-time dynamics of lattice gauge theories with a few-qubit quantum computer, Nature 534, 516 (2016)"
-    ],
+    "prereqs": ["gauge-symmetry", "path-integral-quantization"],
+    "related": ["quantum-chromodynamics", "toric-code"],
+    "sources": ["K. G. Wilson, Confinement of quarks, Phys. Rev. D 10, 2445 (1974)", "J. Kogut and L. Susskind, Hamiltonian formulation of Wilson's lattice gauge theories, Phys. Rev. D 11, 395 (1975)", "S. Dürr et al., Ab initio determination of light hadron masses, Science 322, 1224 (2008)", "E. A. Martinez et al., Real-time dynamics of lattice gauge theories with a few-qubit quantum computer, Nature 534, 516 (2016)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2540,29 +1377,15 @@
   {
     "id": "percolation",
     "name": "Percolation",
-    "aliases": [
-      "Percolation threshold"
-    ],
+    "aliases": ["Percolation threshold"],
     "kind": "topic",
     "parent": "many-body-physics",
     "minzoom": 4,
-    "pos": [
-      31514,
-      51058
-    ],
+    "pos": [31514, 51058],
     "summary": "Remove links of a large network at random: when the fraction kept passes a threshold, a connected path suddenly spans the whole network, as for bonds on a square lattice at exactly one half (Broadbent and Hammersley 1957; Kesten 1980). Near the threshold the system shows the critical behaviour and universal exponents of a phase transition. In photonic quantum computing, probabilistic fusion gates create the edges of a cluster state, and computation is possible once they succeed often enough to percolate (Kieling, Rudolph and Eisert 2007). Percolation also bounds when erasures in a code can be corrected and when a quantum network can connect distant nodes.",
-    "prereqs": [
-      "graph-states"
-    ],
-    "related": [
-      "linear-optical-quantum-computing",
-      "decoding"
-    ],
-    "sources": [
-      "S. R. Broadbent and J. M. Hammersley, Percolation processes, Proc. Camb. Phil. Soc. 53, 629 (1957)",
-      "K. Kieling, T. Rudolph and J. Eisert, Percolation, renormalization, and quantum computing with nondeterministic gates, Phys. Rev. Lett. 99, 130501 (2007)",
-      "M. Pant, D. Towsley, D. Englund and S. Guha, Percolation thresholds for photonic quantum computing, Nat. Commun. 10, 1070 (2019)"
-    ],
+    "prereqs": ["graph-states"],
+    "related": ["linear-optical-quantum-computing", "decoding"],
+    "sources": ["S. R. Broadbent and J. M. Hammersley, Percolation processes, Proc. Camb. Phil. Soc. 53, 629 (1957)", "K. Kieling, T. Rudolph and J. Eisert, Percolation, renormalization, and quantum computing with nondeterministic gates, Phys. Rev. Lett. 99, 130501 (2007)", "M. Pant, D. Towsley, D. Englund and S. Guha, Percolation thresholds for photonic quantum computing, Nat. Commun. 10, 1070 (2019)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2571,30 +1394,15 @@
   {
     "id": "radical-pair-mechanism",
     "name": "Radical pair mechanism",
-    "aliases": [
-      "Avian magnetoreception",
-      "Spin chemistry"
-    ],
+    "aliases": ["Avian magnetoreception", "Spin chemistry"],
     "kind": "topic",
     "parent": "quantum-chemistry",
     "minzoom": 4,
-    "pos": [
-      37605,
-      53894
-    ],
+    "pos": [37605, 53894],
     "summary": "When light or a reaction creates two radicals whose unpaired electron spins start in a correlated state, the pair oscillates between singlet and triplet under the nuclear spins' and the external magnetic field's influence, and singlet and triplet pairs react to different products (Schulten, Swenberg and Weller 1978). Even a field as weak as the Earth's can then change reaction yields, and its direction can matter. Radical pairs in the protein cryptochrome are the leading explanation of how migratory birds sense magnetic direction (Ritz, Adem and Schulten 2000), supported by the magnetic sensitivity of purified robin cryptochrome (Xu et al. 2021), though not yet established in a living bird.",
-    "prereqs": [
-      "electronic-structure"
-    ],
-    "related": [
-      "quantum-magnetometry"
-    ],
-    "sources": [
-      "K. Schulten, C. E. Swenberg and A. Weller, A biomagnetic sensory mechanism based on magnetic field modulated coherent electron spin motion, Z. Phys. Chem. 111, 1 (1978)",
-      "T. Ritz, S. Adem and K. Schulten, A model for photoreceptor-based magnetoreception in birds, Biophys. J. 78, 707 (2000)",
-      "J. Xu et al., Magnetic sensitivity of cryptochrome 4 from a migratory songbird, Nature 594, 535 (2021)",
-      "P. J. Hore and H. Mouritsen, The radical-pair mechanism of magnetoreception, Annu. Rev. Biophys. 45, 299 (2016)"
-    ],
+    "prereqs": ["electronic-structure"],
+    "related": ["quantum-magnetometry"],
+    "sources": ["K. Schulten, C. E. Swenberg and A. Weller, A biomagnetic sensory mechanism based on magnetic field modulated coherent electron spin motion, Z. Phys. Chem. 111, 1 (1978)", "T. Ritz, S. Adem and K. Schulten, A model for photoreceptor-based magnetoreception in birds, Biophys. J. 78, 707 (2000)", "J. Xu et al., Magnetic sensitivity of cryptochrome 4 from a migratory songbird, Nature 594, 535 (2021)", "P. J. Hore and H. Mouritsen, The radical-pair mechanism of magnetoreception, Annu. Rev. Biophys. 45, 299 (2016)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2603,30 +1411,15 @@
   {
     "id": "photosynthetic-energy-transfer",
     "name": "Photosynthetic energy transfer",
-    "aliases": [
-      "Excitation energy transfer",
-      "FMO complex"
-    ],
+    "aliases": ["Excitation energy transfer", "FMO complex"],
     "kind": "topic",
     "parent": "quantum-chemistry",
     "minzoom": 4,
-    "pos": [
-      35204,
-      52741
-    ],
+    "pos": [35204, 52741],
     "summary": "In photosynthesis, light absorbed by pigments is passed through protein-bound networks of chlorophylls to a reaction centre, and almost every absorbed photon ends in charge separation. Long-lived oscillations seen in two-dimensional spectra of the bacterial FMO complex (Engel et al. 2007) were read as electronic quantum coherence guiding the transfer, and the idea that noise and coherence together optimise it drew wide interest (Ishizaki and Fleming 2009). Later experiments and analysis traced the long-lived signals mainly to molecular vibrations, and found electronic coherence too short-lived to matter for efficiency (Duan et al. 2017; Cao et al. 2020). Transfer is now understood as mostly incoherent hopping between delocalised excitons, shaped by quantum vibronic effects.",
-    "prereqs": [
-      "dephasing"
-    ],
-    "related": [
-      "polaritons"
-    ],
-    "sources": [
-      "G. S. Engel et al., Evidence for wavelike energy transfer through quantum coherence in photosynthetic systems, Nature 446, 782 (2007)",
-      "A. Ishizaki and G. R. Fleming, Theoretical examination of quantum coherence in a photosynthetic system at physiological temperature, Proc. Natl. Acad. Sci. USA 106, 17255 (2009)",
-      "H.-G. Duan et al., Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer, Proc. Natl. Acad. Sci. USA 114, 8493 (2017)",
-      "J. Cao et al., Quantum biology revisited, Sci. Adv. 6, eaaz4888 (2020)"
-    ],
+    "prereqs": ["dephasing"],
+    "related": ["polaritons"],
+    "sources": ["G. S. Engel et al., Evidence for wavelike energy transfer through quantum coherence in photosynthetic systems, Nature 446, 782 (2007)", "A. Ishizaki and G. R. Fleming, Theoretical examination of quantum coherence in a photosynthetic system at physiological temperature, Proc. Natl. Acad. Sci. USA 106, 17255 (2009)", "H.-G. Duan et al., Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer, Proc. Natl. Acad. Sci. USA 114, 8493 (2017)", "J. Cao et al., Quantum biology revisited, Sci. Adv. 6, eaaz4888 (2020)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
@@ -2635,30 +1428,15 @@
   {
     "id": "bekenstein-hawking-entropy",
     "name": "Bekenstein–Hawking entropy",
-    "aliases": [
-      "Black-hole entropy",
-      "Bekenstein-Hawking entropy"
-    ],
+    "aliases": ["Black-hole entropy", "Bekenstein-Hawking entropy"],
     "kind": "topic",
     "parent": "quantum-gravity",
     "minzoom": 4,
-    "pos": [
-      43591,
-      52036
-    ],
+    "pos": [43591, 52036],
     "summary": "A black hole has entropy \\(S = k_B c^3 A / 4 G \\hbar\\), a quarter of its horizon area in Planck units (Bekenstein 1973; Hawking 1975), about \\(10^{77} k_B\\) for one of the Sun's mass, vastly more than the star that formed it. That entropy grows with area, not volume, is the clue behind the holographic principle. String theory reproduced the formula by counting microstates for certain black holes (Strominger and Vafa 1996), and the Ryu–Takayanagi formula generalises it to entanglement entropy. What its microstates are, in general, is a central question of quantum gravity.",
-    "prereqs": [
-      "hawking-radiation",
-      "von-neumann-entropy"
-    ],
-    "related": [
-      "holographic-principle"
-    ],
-    "sources": [
-      "J. D. Bekenstein, Black holes and entropy, Phys. Rev. D 7, 2333 (1973)",
-      "S. W. Hawking, Particle creation by black holes, Commun. Math. Phys. 43, 199 (1975)",
-      "A. Strominger and C. Vafa, Microscopic origin of the Bekenstein–Hawking entropy, Phys. Lett. B 379, 99 (1996)"
-    ],
+    "prereqs": ["hawking-radiation", "von-neumann-entropy"],
+    "related": ["holographic-principle"],
+    "sources": ["J. D. Bekenstein, Black holes and entropy, Phys. Rev. D 7, 2333 (1973)", "S. W. Hawking, Particle creation by black holes, Commun. Math. Phys. 43, 199 (1975)", "A. Strominger and C. Vafa, Microscopic origin of the Bekenstein–Hawking entropy, Phys. Lett. B 379, 99 (1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
