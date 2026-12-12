@@ -430,3 +430,13 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Report after: 495 places; topics 202 described, 1 paged, 249 stubs, all stubs in the other five continents.
 - Problems: none. / Relocations: none.
 - Next: track P, a page for Hilbert space, the top candidate, now that it has a summary and sources; or track D in Quantum information, whose stubs include the entanglement and channel basics many routes pass through.
+
+## 2026-12-12 — Quantum information; track D
+- Described all sixty-one Quantum information stubs, with sources (original papers for named results; Nielsen and Chuang, Watrous and Wilde for textbook material): ten information measures, thirteen entanglement topics, eleven channel topics, eight protocols, five resource theories, seven thermodynamics topics and seven characterization methods. Quantum information now has no stubs, the second continent after Quantum mechanics.
+- Site reports reflected in the summaries: the NPT bound entangled Werner state (arXiv:2611.34921, checked in exact arithmetic by arXiv:2611.37775, peer review pending); the claimed small explicit channel with superadditive classical capacity (arXiv:2612.06131) and the claimed proof that the squared negativity is monogamous (arXiv:2611.40361), both called claims because the site lists them as unverified; bound magic (arXiv:2611.34872), improved amplitude-damping capacity bounds (arXiv:2611.29650) and the magic-rectangle self-test (arXiv:2612.01489).
+- Aliases added for search (Bell basis, PPT criterion, concurrence, Choi matrix, Helstrom bound, Schumacher compression, Jarzynski equality, ergotropy, GST, …). Two proposed aliases named existing places, "Page curve" and "quantum reference frames"; they were dropped and the places linked as related instead.
+- Roads: related added from Entanglement entropy to Area law and Page curve, and from Asymmetry to Quantum reference frames. No pos or minzoom changed.
+- Checked by eye: the Quantum relative entropy card with its two thread stations.
+- Report after: 495 places; Quantum information 83 described, 1 paged, no stubs; topics 263 described, 1 paged, 188 stubs (computing 78, matter and fields 49, technology 36, communication 25).
+- Problems: none. / Relocations: none.
+- Next: track P, a page for Hilbert space; or track D in Quantum communication, the smallest remaining set (25), whose key distribution and repeater stubs build directly on the entanglement and channel places just described.
