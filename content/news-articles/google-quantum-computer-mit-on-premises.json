@@ -1,0 +1,95 @@
+{
+  "slug": "google-quantum-computer-mit-on-premises",
+  "title": "Google will install its first on-premises quantum computer at MIT",
+  "summary": "Google Quantum AI has signed its first commercial agreement to put one of its superconducting quantum computers on a customer's site: a dedicated machine at MIT's new Quantum Systems Laboratory, to be installed from 2027 and available in 2028. Neither party has disclosed the price, the processor's size or its performance.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a cloud of networked nodes on the left, an arrow to a cutaway laboratory building on the right in which a cryostat with stacked plates hangs among work benches."
+  },
+  "key_points": [
+    "Google and MIT announced on 9 December 2026 a multi-year agreement under which MIT buys dedicated, on-premises access to a Google quantum computer that Google will build, operate and support on the MIT campus.",
+    "It is Google Quantum AI's first commercial on-premises agreement and, according to MIT, the first time Google installs one of its machines in a university laboratory; until now its hardware has been reached remotely from Google's own labs.",
+    "Installation is to begin in 2027 and the machine is expected to be available in 2028, when MIT's Quantum Systems Laboratory opens in a renovated Building 39.",
+    "The announcements give no price, qubit count or error rates; Google says only that the system will use its newest available superconducting processor, with a path to upgrades."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-12",
+  "status": "published",
+  "topic": "companies",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "On 9 December 2026 Google Quantum AI and the Massachusetts Institute of Technology announced that MIT's Quantum Systems Laboratory will be the first site outside Google to host one of its quantum computers. In Google's words, MIT is purchasing, for the first time, dedicated on-premises access to a commercial quantum computing system, which Google will build, deploy, operate and continuously support in Cambridge, Massachusetts, under a multi-year agreement.",
+        "Google says installation will begin next year, and MIT expects the machine to be available for use in 2028, when the laboratory opens. MIT adds that this is the first time it has engaged an outside provider to site a quantum computer on its campus, and the first time Google installs one of its machines in a university research lab. Digitimes, reporting on 10 December, describes it as Google's first on-premises commercial quantum computer."
+      ],
+      "stats": [
+        {
+          "value": "2027",
+          "label": "installation begins, according to Google"
+        },
+        {
+          "value": "2028",
+          "label": "expected availability, when the laboratory opens"
+        }
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "The machine and the laboratory",
+      "paragraphs": [
+        "Google says the system will feature its newest available superconducting processor, with a path to future hardware upgrades. Hartmut Neven, who founded Google Quantum AI, is quoted by MIT as saying that the performance of the company's processors in 2026 and into 2027 greatly exceeds the system it announced in 2024, the Willow chip. Neither announcement gives the number of qubits, gate or readout error rates, or what share of the machine's time MIT will have, and the price of the agreement is not disclosed.",
+        "The Quantum Systems Laboratory was announced in May 2026 and is being built by renovating Building 39, with funding from the Commonwealth of Massachusetts, MIT and donors including Thomas Tull. MIT describes it as a shared-use facility on the model of MIT.nano, open to researchers from MIT and other eligible institutions, start-ups and other collaborators. The same building housed Project MAC and the Multics time-sharing work of the 1960s, a precedent MIT invokes for sharing one scarce machine among many users."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "What on-site access changes",
+      "paragraphs": [
+        "Most researchers outside the companies that build quantum computers reach them through the cloud: they submit circuits to a queue and receive results. A machine on campus allows longer and more frequent experiments, and closer work between the people running the hardware and those designing algorithms. Google says the facility will let experimentalists, theorists and algorithm developers “run high-throughput experiments and test new ideas in real time.” Isaac Chuang, who is helping to lead the laboratory, names modelling new chemical systems and quantum-enhanced sensing as aims.",
+        "The announcements do not say how much control MIT researchers will have over the hardware itself, as opposed to running programs on a system that Google operates. For calibration, pulse-level or device-physics research that distinction matters; for algorithm and application studies it matters less."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "This is a commercial and institutional agreement, not a technical result. Its significance is the change in Google's model: its processors have so far been run only in its own laboratories, while other companies have begun selling machines for installation at customers' sites, as Atom Computing has with its system for the Nordic QuNorth initiative. Google itself calls the deal a step as its systems evolve from experimental prototypes into scientific instruments in the field.",
+        "What the agreement does not establish is the capability of the machine MIT will receive. That will be known only when Google publishes the specifications of the processor installed in 2027 and 2028, and when the first experiments run on it appear."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google: Bringing a Google quantum computer to MIT’s campus, 9 December 2026",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit"
+    },
+    {
+      "title": "MIT News: MIT to site a Google quantum computer at its new Quantum Systems Laboratory, 9 December 2026",
+      "url": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209"
+    },
+    {
+      "title": "Digitimes: Google to install its first on-premise quantum computer at MIT, 10 December 2026",
+      "url": "https://www.digitimes.com/news/a20261210VL223/mit-google-quantum-computer-commercial-quantum.html"
+    }
+  ],
+  "related_articles": [
+    "atom-computing-355-million-series-d",
+    "ibm-quantum-investor-day-30-billion-projection"
+  ]
+}

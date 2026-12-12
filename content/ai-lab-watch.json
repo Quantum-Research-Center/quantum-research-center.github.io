@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-11",
+ "checked_on": "2026-12-12",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -50,6 +50,7 @@
    "https://openai.com/business/customer-stories/intuit",
    "https://openai.com/business/customer-stories/leave-a-nest",
    "https://openai.com/business/customer-stories/momentic",
+   "https://openai.com/business/customer-stories/mozilla-firefox-security",
    "https://openai.com/business/customer-stories/netomi-2026",
    "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
    "https://openai.com/business/customer-stories/pillsbury",
@@ -768,6 +769,7 @@
    "https://openai.com/index/introducing-gpt-6-1-sol",
    "https://openai.com/index/introducing-gpt-6-1-terra",
    "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+   "https://openai.com/index/introducing-gpt-6-3-astra",
    "https://openai.com/index/introducing-gpt-6-cyber",
    "https://openai.com/index/introducing-gpt-6-sol-and-luna",
    "https://openai.com/index/introducing-gpt-live",
@@ -2281,6 +2283,7 @@
    "https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/",
    "https://deepmind.google/blog/announcing-our-partnership-with-the-republic-of-korea/",
    "https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/",
+   "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
    "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
    "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
    "https://deepmind.google/blog/d4rt-teaching-ai-to-see-the-world-in-four-dimensions/",
@@ -2371,6 +2374,7 @@
    "https://deepmind.google/blog/were-launching-the-google-deepmind-accelerator-program-in-asia-pacific-to-tackle-environmental-risks/"
   ],
   "google-research-blog": [
+   "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
    "https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/",
    "https://research.google/blog/a-game-you-cannot-win-unless-you-have-a-quantum-computer/",
    "https://research.google/blog/a-low-carbon-computing-platform-from-your-retired-phones/",

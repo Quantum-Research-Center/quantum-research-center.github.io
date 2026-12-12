@@ -1,0 +1,45 @@
+{
+  "id": "2612.17255",
+  "topic": "information",
+  "title": "Only Schur channels can be masked with the identity: the qubit conditions of unitality and a pure fixed point fail already for qutrits",
+  "authors": "Mallika Mondal, Indu Bala, Debanjan Dey Sarkar, Swapan Rana, Preeti Parashar",
+  "submitted": "2026-12-10",
+  "version": "v1",
+  "kind": "Theory",
+  "problem": "Masking hides which of several inputs was used in the correlations of two systems, so that neither system alone reveals it. Honeycutt, Murray and Chitambar extended the idea to channels: an isometry masks a channel \\(\\Phi\\) with the identity if every input gives the same local states whether or not \\(\\Phi\\) was applied. For qubits they showed this happens exactly when \\(\\Phi\\) is unital with a pure-state fixed point, and asked whether the same conditions characterise higher dimensions.",
+  "result": "Unitality remains necessary in every dimension, but unitality together with a pure fixed point is not sufficient: an explicit qutrit mixture of two unitaries has both properties and cannot be masked. The paper proves that a channel can be masked with the identity if and only if it preserves an orthonormal basis, equivalently its Kraus operators commute, equivalently it is a Schur channel \\(\\rho\\mapsto C\\odot\\rho\\) with \\(C\\ge0\\) and \\(C_{ii}=1\\). The isometry \\(\\ket l\\mapsto\\ket{ll}\\) then masks it.",
+  "significance": "The answer closes the question left open for qubits and identifies the maskable channels with a well-known class, the channels that only damp off-diagonal entries in a fixed basis. Because the local marginals then reveal only the populations, masking a channel amounts to hiding coherences that the channel alters, which explains why noncommuting dynamics cannot be hidden.",
+  "limitations": "The result concerns masking a single channel with the identity by an isometry; families of several channels and masking by general completely positive maps are left open. The proof of the intermediate Proposition 1 is loosely argued, although its conclusion follows from the no-masking theorem for states; the main theorem's proof does not depend on that step. Bai and Luo treat related questions in arXiv:2612.03461. The paper makes no statement about the use of AI tools.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-12: Sections I to IV in full. Editorial checks: for the qutrit counterexample, the range of \\(\\mathrm{id}-\\Phi\\) has dimension 7 and contains \\(\\ket2\\!\\bra3\\), \\(\\ket2\\!\\bra2-\\ket3\\!\\bra3\\), \\(\\ket1\\!\\bra2\\) and \\(\\ket1\\!\\bra3\\), and the two Kraus unitaries do not commute; for a random Schur channel on a qutrit, the isometry \\(\\ket l\\mapsto\\ket{ll}\\) gives identical marginals with and without the channel on random inputs, to machine precision.",
+  "verified_on": "2026-12-12",
+  "methods_source_section": "Section II.2 (Eq. (2)), Theorems 1 to 4 and Proposition 2",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "Masking a channel \\(\\Phi\\) with the identity means finding an isometry \\(M\\) from the system into two parties \\(A\\) and \\(B\\) such that, for every input \\(\\rho\\), the reduced states of \\(M\\rho M^\\dagger\\) and \\(M\\Phi(\\rho)M^\\dagger\\) agree on both \\(A\\) and \\(B\\). Whether \\(\\Phi\\) acted is then stored only in the correlations. For qubits, this is possible exactly when \\(\\Phi\\) is unital and fixes a pure state.",
+    "The paper first shows that unitality is necessary in any dimension, using the equality conditions of strong subadditivity of entropy. Then it gives a qutrit counterexample to sufficiency: \\(\\Phi(X)=\\tfrac12(U_1XU_1^\\dagger+U_2XU_2^\\dagger)\\), where \\(U_1\\) swaps \\(\\ket2\\) and \\(\\ket3\\) and \\(U_2=\\mathrm{diag}(1,1,-1)\\). It is unital and fixes \\(\\ket1\\), but the masking conditions force every operator in the range of \\(\\mathrm{id}-\\Phi\\) to have zero marginals. That range includes \\(\\ket2\\!\\bra3\\) and \\(\\ket2\\!\\bra2-\\ket3\\!\\bra3\\), so the isometry would have to hide every pure state of the qubit spanned by \\(\\ket2\\) and \\(\\ket3\\), which the no-masking theorem forbids.",
+    "The characterisation follows. If \\(\\Phi\\) is maskable, it is unital and has a nontrivial projector as fixed point; its Kraus operators commute with that projector, the problem splits into two smaller blocks, and induction gives a full orthonormal basis of pure fixed points. In that basis every Kraus operator is diagonal, so they commute, and \\(\\Phi\\) multiplies the matrix of \\(\\rho\\) entrywise by a correlation matrix \\(C\\).",
+    "Conversely, any Schur channel is masked by copying the basis label, \\(\\ket l\\mapsto\\ket{ll}\\): both marginals then show only the diagonal of \\(\\rho\\), which a Schur channel leaves unchanged. Dephasing channels are the typical example; generic unital noise is not maskable."
+  ],
+  "methods": [
+    {
+      "technique": "Reducing channel masking to state masking on the range of id − Φ",
+      "explanation": "The masking conditions are linear in the input, so they say that both marginal maps vanish on every operator of the form ρ − Φ(ρ). If that range contains all traceless operators of a subspace, the isometry would have to mask all pure states of that subspace, which the state no-masking theorem forbids.",
+      "math": [
+        "Write \\(\\mathcal N(\\rho)=\\operatorname{tr}_B(M\\rho M^\\dagger)\\) and \\(\\mathcal N^c(\\rho)=\\operatorname{tr}_A(M\\rho M^\\dagger)\\). Masking means \\(\\mathcal N=\\mathcal N\\circ\\Phi\\) and \\(\\mathcal N^c=\\mathcal N^c\\circ\\Phi\\), so both vanish on \\(\\mathrm{ran}(\\mathrm{id}-\\Phi)\\). For the counterexample, \\(\\Phi(\\ket2\\!\\bra2)=\\Phi(\\ket3\\!\\bra3)=\\tfrac12(\\ket2\\!\\bra2+\\ket3\\!\\bra3)\\) and \\(\\Phi(\\ket2\\!\\bra3)=\\tfrac12(\\ket3\\!\\bra2-\\ket2\\!\\bra3)\\), so the range contains \\(\\ket2\\!\\bra2-\\ket3\\!\\bra3\\) and, with its conjugate image, \\(\\ket2\\!\\bra3\\) and \\(\\ket3\\!\\bra2\\).",
+        "Editorial derivation: these span all traceless operators on \\(\\mathrm{span}\\{\\ket2,\\ket3\\}\\), so every pure state \\(\\ket\\psi\\) there has the same marginals as \\(\\tfrac12(\\ket2\\!\\bra2+\\ket3\\!\\bra3)\\) on both sides. An isometry masking all pure states of a qubit is impossible by the no-masking theorem of Modi and coauthors, so \\(\\Phi\\) is not maskable. A direct computation confirms that \\(\\mathrm{id}-\\Phi\\) has rank 7 on \\(3\\times3\\) matrices, with \\(\\ket1\\!\\bra2\\) and \\(\\ket1\\!\\bra3\\) also in the range."
+      ],
+      "transfer": "The same reduction, computing the range of id − Φ and checking whether it contains a full traceless block, gives a quick test of maskability for any explicit channel or family of channels, and an analogous one for hiding channels from a single party."
+    },
+    {
+      "technique": "Splitting along fixed projectors to reach a commuting Kraus representation",
+      "explanation": "A unital channel that is not ergodic fixes some nontrivial projector, and its Kraus operators commute with that projector. Splitting the space along it gives smaller maskable channels, so induction produces a whole basis of pure fixed points.",
+      "math": [
+        "If \\(\\Phi\\) is maskable it is unital, and Proposition 2 shows it fixes a projector \\(0<P<I\\). For unital channels this forces \\([A_k,P]=0\\) for every Kraus operator, so \\(A_k=A_{k,1}\\oplus A_{k,2}\\) on \\(\\mathrm{ran}\\,P\\oplus\\mathrm{ran}\\,P^\\perp\\), and restricting \\(M\\) gives maskers for the two smaller channels. Induction on dimension yields an orthonormal basis \\(\\{\\ket l\\}\\) of pure fixed points, in which every \\(A_k\\) is diagonal. Writing \\(A_k=\\sum_la_{kl}\\ket l\\!\\bra l\\) gives \\[\\Phi(\\rho)_{lm}=\\Bigl(\\sum_ka_{kl}\\overline{a_{km}}\\Bigr)\\rho_{lm}=C_{lm}\\rho_{lm},\\] with \\(C\\) a Gram matrix, so \\(C\\ge0\\) and \\(C_{ll}=1\\).",
+        "For the converse, take \\(M\\ket l=\\ket{ll}\\). Then \\(M\\rho M^\\dagger=\\sum_{l,m}\\rho_{lm}\\ket{ll}\\!\\bra{mm}\\), and tracing out either party leaves \\(\\sum_l\\rho_{ll}\\ket l\\!\\bra l\\). A Schur channel keeps the diagonal fixed, so the marginals agree with and without \\(\\Phi\\). Editorial check: for a random qutrit Schur channel and random inputs, the marginals agree to machine precision."
+      ],
+      "transfer": "The decomposition by fixed projectors is a standard route from non-ergodicity to block structure; it may settle masking of families of channels, which the authors list as open, and related questions about hiding dynamics in multipartite correlations."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-12"
+}

@@ -1041,7 +1041,45 @@ def ibm_investor_day():
     return svg(''.join(out))
 
 
+def on_premises_lab():
+    """A cloud of networked nodes, an arrow, then a cutaway lab building with a cryostat among benches."""
+    out = [grid(0, 0, W, H, 40)]
+    rnd = random.Random(12)
+    pts = [(120 + rnd.random() * 260, 110 + rnd.random() * 180) for _ in range(14)]
+    for k, (x, y) in enumerate(pts):
+        for x2, y2 in pts[k + 1:]:
+            if math.hypot(x - x2, y - y2) < 95:
+                out.append(line(x, y, x2, y2, 'fig-ref'))
+    out.append(circle(250, 200, 150, 'fig-wash-1'))
+    for x, y in pts:
+        out.append(circle(x, y, 7, 'fig-node'))
+    out.append(arrow(430, 200, 560, 200, 'fig-link', 16))
+    # building cutaway
+    bx, by, bw, bh = 610, 70, 520, 290
+    out.append(rect(bx, by, bw, bh, 'fig-wash-2', 6))
+    out.append(path([(bx - 20, by + 10), (bx + bw / 2, by - 40), (bx + bw + 20, by + 10)], 'fig-axis'))
+    out.append(line(bx, by + bh, bx + bw, by + bh, 'fig-axis'))
+    # cryostat: stacked plates narrowing downward
+    cx = bx + bw / 2
+    y = by + 30
+    for k, half in enumerate((90, 76, 62, 48, 36)):
+        out.append(rect(cx - half, y, 2 * half, 10, 'fig-fill-1', 3))
+        if k < 4:
+            for dx in (-0.6, 0, 0.6):
+                out.append(line(cx + dx * half, y + 10, cx + dx * half * 0.85, y + 42, 'fig-link'))
+        y += 42
+    out.append(rect(cx - 18, y - 2, 36, 26, 'fig-fill-2', 4))
+    # benches with screens
+    for x0 in (bx + 30, bx + bw - 150):
+        out.append(line(x0, by + bh - 60, x0 + 120, by + bh - 60, 'fig-axis'))
+        out.append(line(x0 + 10, by + bh - 60, x0 + 10, by + bh, 'fig-link'))
+        out.append(line(x0 + 110, by + bh - 60, x0 + 110, by + bh, 'fig-link'))
+        out.append(rect(x0 + 30, by + bh - 110, 60, 42, 'fig-wash-1', 3))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'google-quantum-computer-mit-on-premises': on_premises_lab,
     'ibm-quantum-investor-day-30-billion-projection': ibm_investor_day,
     'atom-computing-355-million-series-d': atom_series_d,
     'uk-proqure-phase-one-testbeds': proqure_testbeds,

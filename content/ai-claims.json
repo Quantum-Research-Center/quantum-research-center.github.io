@@ -1,6 +1,44 @@
 {
-  "reviewed_on": "2026-12-11",
+  "reviewed_on": "2026-12-12",
   "claims": [
+    {
+      "id": "qaoa-depth-hierarchy-herman-et-al",
+      "date": "2026-12-10",
+      "field": "Quantum computing (algorithms, query complexity)",
+      "problem": "Whether each additional layer of the quantum approximate optimization algorithm (QAOA) can be necessary, and whether constant-depth QAOA can give an exponential query separation for optimisation",
+      "known_since": "Farhi, Goldstone and Gutmann introduced QAOA in 2014 and showed convergence only as the depth grows without bound; Akshay and coauthors studied critical depths empirically in 2022, but no sharp depth threshold or constant-depth exponential separation for optimisation was known.",
+      "claimant": "Dylan Herman, Guneykan Ozgul, Sami Boulebnane, Junhyung Lyle Kim, Ruslan Shaydulin and Shouvanik Chakrabarti (JPMorganChase)",
+      "ai": "GPT-6.1 Sol (OpenAI): the authors' AI methodology section states that it 'developed the objective functions and proofs' over a series of exchanges the authors directed, including the nonuniform results; Claude Opus 5.5 assisted with writing",
+      "claim": "Proof claimed: for every depth \\(p\\), oracle objectives that \\(p\\)-layer QAOA with fixed angles solves with probability \\(1-2^{-\\Omega(N)}\\), while any quantum algorithm with fewer than \\(p\\) queries, any QAOA with fewer layers and any angles, and classical algorithms with \\(2^{o(N)}\\) queries succeed with probability \\(2^{-\\Omega(N)}\\)",
+      "verification": "unverified",
+      "summary": "The preprint builds objectives from \\(p\\) nested hidden linear systems, encodes bits as parities of \\(2^{p-i}\\) qubits so that one global mixer schedule solves one system per layer, and proves matching lower bounds, giving strict oracle hierarchies for QAOA and for query-bounded \\(\\mathsf{FBQP}\\). The authors credit GPT-6.1 Sol with the objective functions and proofs and state that they verified all proofs. Our checks of the key identities and small simulations agree with the paper; no independent review or formal proof has been reported.",
+      "sources": [
+        {
+          "label": "Herman et al., The Power of Depth in QAOA, arXiv:2612.17208 (AI methodology section)",
+          "url": "https://arxiv.org/abs/2612.17208"
+        }
+      ],
+      "paper": "2612.17208"
+    },
+    {
+      "id": "symmetric-group-qft-rajakumar-rathore-zhou",
+      "date": "2026-12-10",
+      "field": "Quantum computing (algorithms)",
+      "problem": "Gate complexity of the quantum Fourier transform over the symmetric group \\(S_n\\)",
+      "known_since": "Beals gave the first efficient construction in 1997; the best gate count, \\(\\widetilde O(n^3)\\), was due to Bruinsma, Grinko and Ozols, and Rathore and Zhou had reached \\(\\widetilde O(n^{5/2})\\) only for the related character transform.",
+      "claimant": "Joel Rajakumar, Dikshant Rathore and Leo Zhou (UCLA)",
+      "ai": "Claude Opus 5.5 (Anthropic) and GPT 6.1 Sol (OpenAI): the authors state that the tools 'were used substantially in this work: in developing the construction and its proofs, in writing the accompanying software and resource estimates, and in drafting and editing the text'",
+      "claim": "Algorithm claimed: an explicit circuit with \\(\\widetilde O(n^{5/2})\\) gates and \\(\\tfrac32n\\log_2n+O(n)\\) qubits, replacing the linear erasure loop of Beals' induction by exact oblivious amplitude amplification",
+      "verification": "unverified",
+      "summary": "The preprint lowers the cost of the Fourier transform over \\(S_n\\) from \\(\\widetilde O(n^3)\\) to \\(\\widetilde O(n^{5/2})\\) gates by erasing the coset digit at each level with about \\(\\tfrac\\pi4\\sqrt m\\) rounds of amplitude amplification instead of \\(m\\) sequential passes, and releases open-source resource estimates. The authors credit Claude Opus 5.5 and GPT 6.1 Sol with substantial help in developing the construction and proofs, without separating their contributions. Our checks of the amplification parameters, the rotation-count bound and a toy erasure agree with the paper; no independent review has been reported.",
+      "sources": [
+        {
+          "label": "Rajakumar, Rathore and Zhou, arXiv:2612.17325 (AI statement)",
+          "url": "https://arxiv.org/abs/2612.17325"
+        }
+      ],
+      "paper": "2612.17325"
+    },
     {
       "id": "four-cycle-quantum-query-lower-bound-lee",
       "date": "2026-12-10",
@@ -105,6 +143,32 @@
       "paper": "2612.13849"
     },
     {
+      "id": "alpoge-abc-number-fields-claude",
+      "date": "2026-12-07",
+      "field": "Mathematics (number theory)",
+      "problem": "The abc conjecture, here over number fields, with Szpiro's and Vojta's conjectures and effective forms of Roth's and Mordell's theorems",
+      "known_since": "Formulated by Masser and Oesterlé in 1985; Mochizuki's 2012 claimed proof is not accepted by most number theorists, and the number-field version and the effective Mordell problem are open.",
+      "claimant": "Levent Alpöge (Anthropic) and an unnamed colleague",
+      "ai": "Claude (Anthropic), which Alpöge says they used 'heavily heavily'; the model and its role in specific steps are not described",
+      "claim": "Proofs claimed of an eight-item list, beginning with abc and Szpiro over number fields and including effective Roth, effective Mordell, Vojta with Bombieri–Lang and an effective Zilber–Pink statement",
+      "verification": "unverified",
+      "summary": "In an X post on 7 December Alpöge said that, a few days after his Riemann-hypothesis release, he and a colleague he has not named obtained proofs of abc over number fields and several related conjectures with heavy use of Claude. Only theorem statements have been released: the archive on his website holds 41 Lean files, 7,424 lines in all, and each of the 41 files contains exactly one sorry, Lean's placeholder for a missing proof (we downloaded and counted them). No proofs, written or formal, and no timeline for them have been published.",
+      "sources": [
+        {
+          "label": "Alpöge on X (7 Dec)",
+          "url": "https://x.com/__alpoge__/status/2130080183470411888"
+        },
+        {
+          "label": "Lean statements archive (statements only)",
+          "url": "https://alpo.ge/statements_only.tar.gz"
+        },
+        {
+          "label": "CryptoSlate report (8 Dec)",
+          "url": "https://cryptoslate.com/mathematician-claims-a-claude-assisted-proof-of-the-abc-conjecture/"
+        }
+      ]
+    },
+    {
       "id": "openai-element-distinctness-circuit-bound",
       "date": "2026-12-05",
       "field": "Computer science (circuit complexity)",
@@ -195,6 +259,32 @@
         }
       ],
       "paper": "2612.06404"
+    },
+    {
+      "id": "deepmind-cohen-lenstra-5-torsion",
+      "date": "2026-12-02",
+      "field": "Mathematics (number theory)",
+      "problem": "Average size of the 5-torsion in class groups of imaginary quadratic fields (a case of the Cohen–Lenstra heuristics)",
+      "known_since": "Cohen and Lenstra predicted the distribution of class groups in 1984; the average 3-torsion was known from Davenport and Heilbronn (1971) and the 2-part from genus theory, but no average had been proved for any prime 5 or larger.",
+      "claimant": "Google DeepMind (Superhuman Reasoning and Cogentic teams, with Carlo Pagano)",
+      "ai": "The Cogentic multi-agent harness running an internal Gemini 4 model, which the repository says achieved 'both the initial breakthrough and the subsequent advances', steered by Pagano, who also used Aletheia 2; Cogentic is said to have produced the Lean formalizations",
+      "claim": "Proof claimed that the average size of the 5-torsion subgroup of class groups of imaginary quadratic fields equals 2, as Cohen and Lenstra predicted; a second paper claims a bounded second moment of the 3-torsion of quadratic fields",
+      "verification": "unverified",
+      "summary": "Two manuscripts were posted to the google-deepmind/superhuman repository on 2 December. The first claims the first proved average for the \\(p\\)-torsion of class groups at any prime \\(p\\ge5\\); the second implies that 3 divides the class number of a positive proportion of both real and imaginary quadratic fields. The repository states that Lean 4 formalizations of the main theorems, using only the standard axioms, were obtained and 'will be added here shortly'; as of 12 December the directory holds only the two PDFs and the README. No arXiv version, lab blog post or outside expert assessment has appeared.",
+      "sources": [
+        {
+          "label": "google-deepmind/superhuman: Cohen–Lenstra Heuristics (README)",
+          "url": "https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra"
+        },
+        {
+          "label": "The average 5-torsion in class groups of imaginary quadratic fields (PDF)",
+          "url": "https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/average_5_torsion.pdf"
+        },
+        {
+          "label": "Second moment of the 3-torsion in class groups of quadratic fields (PDF)",
+          "url": "https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/second_moment_3_torsion.pdf"
+        }
+      ]
     },
     {
       "id": "tencent-hym140-hy4-hyprover",
@@ -907,7 +997,7 @@
       "ai": "Claude (Anthropic)",
       "claim": "Proof claimed, with an extension to the generalized Riemann hypothesis",
       "verification": "formal",
-      "summary": "Alpöge says he found a proof with Claude over several weeks and released it only as a Lean library of about 17 million lines. On 21 November the Lean FRO and the Mathlib Initiative certified that the library proves exactly Mathlib's statement of the Riemann hypothesis. Independent checks by Andrew Sutherland (MIT) with several separate kernels passed by 25 November, and confirm that the library also proves the generalized hypothesis for Dirichlet L-functions; other L-functions were not checked. A shorter Lean proof of about 76,000 lines appeared on 25 November and passes the same checks. No human-readable proof has been released. Mathematicians quoted in the press say understanding it will take a long time, and the Association for Human Mathematics objects that no person can take responsibility for it. A separate, human-written proposed proof of the generalized hypothesis by Alessandro Masullo, announced the same day by Ravi Vakil, is in major revision after problems were reported.",
+      "summary": "Alpöge says he found a proof with Claude over several weeks and released it only as a Lean library of about 17 million lines. On 21 November the Lean FRO and the Mathlib Initiative certified that the library proves exactly Mathlib's statement of the Riemann hypothesis. Independent checks by Andrew Sutherland (MIT) with several separate kernels passed by 25 November, and confirm that the library also proves the generalized hypothesis for Dirichlet L-functions; other L-functions were not checked. A shorter Lean proof of about 76,000 lines appeared on 25 November and passes the same checks. A critique by Nielsen argues that the formalization's geometric witnesses are trivial; an independent audit by Schiller (arXiv:2611.37492, 27 November) rebuilt the archive without error, confirmed the standard axioms and the use of a constant-True geometry predicate, and concluded that this alone does not invalidate a kernel-checked theorem, while stressing that it is not a certification of the mathematics. No human-readable proof has been released. Mathematicians quoted in the press say understanding it will take a long time, and the Association for Human Mathematics objects that no person can take responsibility for it. A separate, human-written proposed proof of the generalized hypothesis by Alessandro Masullo, announced the same day by Ravi Vakil, is in major revision after problems were reported.",
       "sources": [
         {
           "label": "Alpöge's note (20 Nov)",
@@ -928,6 +1018,10 @@
         {
           "label": "Vakil's announcement of Masullo's draft (20 Nov)",
           "url": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/"
+        },
+        {
+          "label": "Schiller, independent build and dependency audit of the Lean archive (arXiv:2611.37492)",
+          "url": "https://arxiv.org/abs/2611.37492"
         }
       ],
       "register": [

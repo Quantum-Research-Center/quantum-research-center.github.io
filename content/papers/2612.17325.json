@@ -1,0 +1,45 @@
+{
+  "id": "2612.17325",
+  "topic": "computing",
+  "title": "The quantum Fourier transform over the symmetric group \\(S_n\\) needs only \\(\\widetilde O(n^{5/2})\\) gates, using amplitude amplification to erase a coset digit",
+  "authors": "Joel Rajakumar, Dikshant Rathore, Leo Zhou",
+  "submitted": "2026-12-10",
+  "version": "v1",
+  "kind": "Algorithm and resource estimates",
+  "problem": "The quantum Fourier transform over the symmetric group \\(S_n\\), the group of permutations of \\(n\\) objects, is a basic subroutine for problems with permutation symmetry, from Schur–Weyl transforms to proposed attacks on graph isomorphism. Beals' inductive construction, as optimised by Bruinsma, Grinko and Ozols, uses \\(\\widetilde O(n^3)\\) gates, and Rathore and Zhou recently reached \\(\\widetilde O(n^{5/2})\\) for the related character transform. Could the full transform reach the same cost?",
+  "result": "The paper gives an explicit circuit for the Fourier transform over \\(S_n\\) with \\(\\widetilde O(n^{5/2})\\) one- and two-qubit gates and \\(\\tfrac32n\\log_2n+O(n)+\\mathrm{polylog}(n/\\epsilon)\\) qubits. The saving comes from one step of the induction from \\(S_{m-1}\\) to \\(S_m\\): the \\(m\\) sequential passes that reset an ancilla register holding the coset digit are replaced by about \\(\\tfrac\\pi4\\sqrt m\\) rounds of exact oblivious amplitude amplification. Open-source logical resource estimates at any \\(n\\) identify the coherent computation of \\(\\arcsin\\) rotation angles as the dominant constant-factor cost.",
+  "significance": "Nonabelian Fourier transforms are the main tool for extending Shor-type algorithms beyond abelian groups, and \\(S_n\\) is the hardest and most studied case. A polynomial improvement in the exponent makes the transform cheaper for every algorithm that calls it, and the resource estimates give the first concrete costs for implementing it.",
+  "limitations": "The gain is a factor of about \\(\\sqrt n\\) in gates; the space cost stays near \\(\\tfrac32n\\log_2n\\) qubits, and the arithmetic for rotation angles carries large constant factors and precision loss. No new algorithmic application that needs the transform is given, and Fourier sampling over \\(S_n\\) is known to be weak for graph isomorphism. The authors state that generative AI tools, Claude Opus 5.5 and GPT 6.1 Sol, were used substantially in developing the construction and its proofs, in writing the software and resource estimates, and in drafting and editing.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-12: Sections 1, 3 and 4 in full, Section 5 and the resource-estimate appendix by statement. Editorial checks: for every \\(m\\le5000\\), \\(k_m=\\lceil\\pi/(4\\arcsin(1/\\sqrt m))-\\tfrac12\\rceil\\) gives \\(\\theta_m=\\pi/(4k_m+2)\\) with \\(\\sin\\theta_m\\le1/\\sqrt m\\); the stated bound on the number of rotations, \\(N_{\\rm rot}\\le(\\pi/5)n^{5/2}+n^2\\), holds for every \\(n\\le3000\\); and a small simulation of the attempt circuit with this \\(\\mathsf{Mix}\\) rotation and \\(k_m\\) rounds of oblivious amplification resets the digit register exactly, with overlap \\(1.0\\), for \\(m=2,3,5,8\\) on random superposition inputs.",
+  "verified_on": "2026-12-12",
+  "methods_source_section": "Section 1.1 (Beals' induction, Eqs. (1.2)–(1.6)) and Section 4 (Eq. (4.1), Theorem 4.2 and the attempt circuit)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "Every permutation \\(g\\in S_m\\) factors uniquely as a cycle \\((j,\\ldots,m)\\) times a permutation \\(h\\) of the first \\(m-1\\) objects, with \\(j=g(m)\\), the coset digit. Repeating this writes \\(g\\) as a string of digits, and Beals' construction builds the Fourier transform \\(F_m\\) from \\(F_{m-1}\\) by absorbing one digit at a time. Two subroutines from Bruinsma, Grinko and Ozols, Grow and Move, each costing \\(\\widetilde O(m)\\) gates, map \\(\\ket{j}\\otimes F_{m-1}\\ket h\\) to \\(\\ket j\\otimes F_m\\ket{(j,\\ldots,m)h}\\), the correct output with the digit still attached.",
+    "The digit must then be erased coherently, on superpositions of all its values, or it stays entangled with the output. The earlier construction erases one value at a time, \\(m\\) passes of \\(\\widetilde O(m)\\) gates at each of \\(n\\) levels, giving \\(\\widetilde O(n^3)\\).",
+    "This paper instead rotates the digit register so that every value is sent to zero with the same amplitude \\(\\sin\\theta_m\\), close to \\(1/\\sqrt m\\), whatever the input. Because this success amplitude does not depend on the input state, oblivious amplitude amplification raises it to exactly one in about \\(\\tfrac\\pi4\\sqrt m\\) rounds, acting correctly on any superposition. Each round costs \\(\\widetilde O(m)\\) gates, so a level costs \\(\\widetilde O(m^{3/2})\\) and the whole transform \\(\\widetilde O(n^{5/2})\\).",
+    "The released resource estimates show that most of the cost lies not in Grow and Move but in computing rotation angles such as square roots and \\(\\arcsin\\) coherently in arithmetic circuits, which the authors flag as the place to optimise next."
+  ],
+  "methods": [
+    {
+      "technique": "Partial erasure with an input-independent success amplitude",
+      "explanation": "Amplitude amplification usually needs to know the success amplitude, which can depend on the input. Here a fixed rotation of the digit register gives every digit value the same amplitude of being reset, so one schedule of rounds works for all inputs at once.",
+      "math": [
+        "Choose \\[k_m=\\Bigl\\lceil\\frac{\\pi}{4\\arcsin(1/\\sqrt m)}-\\frac12\\Bigr\\rceil,\\qquad\\theta_m=\\frac{\\pi}{4k_m+2},\\] so that \\((2k_m+1)\\theta_m=\\pi/2\\) exactly and \\(\\sin\\theta_m\\le1/\\sqrt m\\). Then define \\(\\mathsf{Mix}\\) by \\(\\mathsf{Mix}^\\dagger\\ket0=\\sqrt{1-m\\sin^2\\theta_m}\\,\\ket0+\\sin\\theta_m\\sum_{j=1}^m\\ket j\\), so that \\(\\bra0\\mathsf{Mix}\\ket j=\\sin\\theta_m\\) for every digit \\(j\\). After Grow and Move, applying \\(\\mathsf{Mix}\\) to the digit register produces the desired output with digit \\(0\\) and amplitude exactly \\(\\sin\\theta_m\\), plus an orthogonal failure part.",
+        "Editorial derivation: the condition \\(\\sin\\theta_m\\le1/\\sqrt m\\) is what makes \\(\\mathsf{Mix}\\) exist, since the amplitudes on the \\(m\\) digits and on \\(\\ket0\\) must have squared sum one. Taking \\(k_m\\) as the smallest integer with \\(\\pi/(4k_m+2)\\le\\arcsin(1/\\sqrt m)\\) gives \\(k_m\\approx\\tfrac\\pi4\\sqrt m\\), and a check over \\(m\\le5000\\) confirms both conditions."
+      ],
+      "transfer": "Whenever an ancilla register must be uncomputed but each value can only be handled by a controlled pass, a uniform partial reset followed by oblivious amplification can replace the linear sweep by a square-root number of rounds. Uncomputation in other nonabelian Fourier transforms and in quantum Schur transforms has the same structure."
+    },
+    {
+      "technique": "Exact oblivious amplitude amplification",
+      "explanation": "If an attempt circuit succeeds with the same amplitude on every input, the reflection about the success subspace and the reflection about the input subspace rotate every input in its own two-dimensional plane by the same angle. Choosing the angle so that an integer number of rounds lands exactly at success gives a deterministic, coherent procedure.",
+      "math": [
+        "Write the attempt as \\(U\\ket v=\\sin\\theta_m\\ket0\\ket{\\Phi_v}+\\cos\\theta_m\\ket{\\perp_v}\\) for every input \\(v\\). Because \\(\\bra wU^\\dagger\\Pi_{\\rm success}U\\ket v=\\sin^2\\theta_m\\braket{w}{v}\\), the map \\(v\\mapsto\\Phi_v\\) is an isometry, and the round \\(W_m\\), built from \\(U\\), \\(U^\\dagger\\) and reflections about the success and input subspaces, acts on each plane spanned by the success and failure vectors as a rotation by \\(2\\theta_m\\). After \\(k_m\\) rounds the angle from the failure direction is \\((2k_m+1)\\theta_m=\\pi/2\\), so \\[W^{k_m}U\\ket v=\\ket0\\ket{\\Phi_v}\\] exactly, using \\(k_m+1\\) attempts and \\(k_m\\) inverses.",
+        "Each attempt costs \\(\\widetilde O(m)\\) gates, so level \\(m\\) costs \\(\\widetilde O(m^{3/2})\\) and the sum over levels is \\(\\widetilde O(n^{5/2})\\); the paper bounds the count of rotations by \\(N_{\\rm rot}\\le(\\pi/5)n^{5/2}+n^2\\). Editorial check: simulating \\(U\\) with a random isometry for the correct branch and the \\(\\mathsf{Mix}\\) rotation above, \\(k_m\\) rounds reset the digit with overlap \\(1.0\\) for \\(m=2,3,5,8\\)."
+      ],
+      "transfer": "Exact rather than approximate amplification matters inside recursive constructions, where errors would compound across levels. Rounding the rotation angle down to make (2k+1)θ = π/2 is a general trick for any subroutine with a known, input-independent success probability."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-12"
+}
