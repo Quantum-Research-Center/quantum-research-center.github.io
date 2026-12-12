@@ -487,3 +487,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page, with its formulas, matrices and display equations typeset.
 - Report after: place pages 2. Problems: none. / Relocations: none.
 - Next: track P for Inner product (438), or another track per §B4.
+
+## 2026-12-12 — Mathematical foundations › Inner product; track P
+- Wrote the place page for Inner product, the top track-P candidate (438). It motivates each axiom by its job (linearity gives interference, conjugate symmetry gives symmetric transition probabilities and real lengths, positivity gives normalisation; the vector \((1,i)\) shows why the first slot is conjugated). It then covers amplitudes as inner products with an orthonormal basis and the projection proof of Cauchy–Schwarz (probabilities never exceed one). The section on overlap and distinguishability covers the Helstrom bound, \(\approx0.854\) for \(\ket0\) against \(\ket+\), and the Hong–Ou–Mandel coincidence \(\tfrac12(1-|\braket{\psi_a}{\psi_b}|^2)\). Worked example: \(\tfrac15(3\ket0+4i\ket1)\) in the \(\ket{\pm i}\), \(\ket\pm\) and computational bases (49/50 and 1/50; 1/2 and 1/2; 9/25 and 16/25), showing the error from a missing conjugation. All values checked by hand.
+- Place: page true, status paged; Helstrom (1976) added to sources. Links the Two-Photon Interference chapter (Quantum Experiments) and Quantum States and Measurement (Quantum Computing).
+- Checked by eye: the built page, with its formulas typeset.
+- Report after: place pages 3. Problems: none. / Relocations: none.
+- Next: track P for Linear operators (427), or another track per §B4.

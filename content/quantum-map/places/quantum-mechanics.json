@@ -71,11 +71,12 @@
     "pos": [30861, 30999],
     "summary": "A rule \\(\\braket{\\phi}{\\psi}\\) that assigns a complex number to two vectors: linear in the second, conjugate-symmetric, and positive for any nonzero vector with itself. It gives lengths, so states can be normalised, and angles: orthogonal states are perfectly distinguishable, and \\(|\\braket{\\phi}{\\psi}|^2\\) is the probability that a system in \\(\\ket{\\psi}\\) passes a test for \\(\\ket{\\phi}\\).",
     "prereqs": ["hilbert-space"],
-    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1"],
+    "page": true,
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1", "C. W. Helstrom, Quantum Detection and Estimation Theory (Academic Press, 1976)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "tensor-product",
