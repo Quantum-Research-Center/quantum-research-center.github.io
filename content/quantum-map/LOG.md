@@ -567,3 +567,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page; a notation clash between two-qubit labels and a single-qubit product was reworded.
 - Report after: place pages 12. Problems: none. / Relocations: none.
 - Next: rotate tracks (eleven track-P pages today); then track P for Tensor product (286).
+
+## 2026-12-12 — Mathematical foundations › Tensor product; track P
+- Wrote the place page for Tensor product, the top track-P candidate (286). It starts from counting joint outcomes: four distinguishable outcomes, so dimensions multiply rather than add. It then covers the construction (product components \(a_ib_j\), the basis \(\ket{ij}\), inner products that multiply), local tomography as the physical reason (linked to Composite Systems), and the factorisation test \(c_{00}c_{11}=c_{01}c_{10}\) for two qubits (the Bell state fails). Parameter counts are \(2n\) for products against \(2^{n+1}-2\) in general. Operators on parts \(S\otimes T\) (Kronecker product) keep products as products. Worked example: CZ on \(\ket{++}\) gives an entangled state, \(c_{00}c_{11}=-\tfrac14\ne\tfrac14\), regrouped as \((\ket0\ket++\ket1\ket-)/\sqrt2\) to show the correlation.
+- Place: page true, status paged; Schrödinger (1935) and Hardy (2001) added to sources. Links Composite Systems (Quantum Foundations) and Multi-Qubit Computation (Quantum Computing).
+- Checked by eye: the built page, with its formulas typeset.
+- Report after: place pages 13. Problems: none. / Relocations: none.
+- Next: rotate tracks (twelve track-P pages today); then track P for Projectors (286).

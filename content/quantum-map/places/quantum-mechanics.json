@@ -89,11 +89,12 @@
     "pos": [34343, 30163],
     "summary": "How quantum mechanics combines systems: the state space of A and B together is \\(\\mathcal H_A\\otimes\\mathcal H_B\\), whose dimension is the product of theirs, not the sum. Product vectors \\(\\ket{a}\\otimes\\ket{b}\\) span it, yet most of its vectors are not products, and those are the entangled states. Because dimensions multiply, \\(n\\) qubits need \\(2^n\\) amplitudes, which is both why quantum systems are hard to simulate and where quantum computers get their room.",
     "prereqs": ["hilbert-space"],
-    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2"],
+    "page": true,
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "E. Schrödinger, Discussion of probability relations between separated systems, Mathematical Proceedings of the Cambridge Philosophical Society 31, 555 (1935)", "L. Hardy, Quantum theory from five reasonable axioms, arXiv:quant-ph/0101012 (2001)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "linear-operators",
