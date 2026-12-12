@@ -536,3 +536,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page, with its formulas typeset.
 - Report after: place pages 9. Problems: none. / Relocations: none.
 - Next: track P for Probability amplitudes (383), or another track per §B4. Eight track-P pages in a row today: rotate soon (§B4).
+
+## 2026-12-12 — Quantum states › Probability amplitudes; track P
+- Wrote the place page for Probability amplitudes, the top track-P candidate (383). It frames amplitudes as chaining uncertain steps: the product and sum rules apply to amplitudes, and squaring comes last. The sum over intermediate states is derived from expanding in a basis, with the record case left to the Superposition page. It contrasts the classical rule \(p(f|i)=\sum_k p(f|k)p(k|i)\) (a new route can only help) and explains that conserving probability makes steps unitary, as stochastic matrices are classically. Worked example: two Hadamards return \(\ket0\) with certainty because the routes to \(\ket1\) cancel; with \(n\) qubits, \(2^{-n}\sum_x(-1)^{x\cdot y}=\delta_{y,0}\), leading to Deutsch–Jozsa. A section covers Feynman's sum over paths and the classical limit by stationary phase.
+- Place: page true, status paged; Feynman (1948) and Gleason (1957) added to sources. Links Probability Amplitudes and Interference (Quantum Computing).
+- Checked by eye: the built page, with its formulas typeset.
+- Report after: place pages 10. Problems: none. / Relocations: none.
+- Next: rotate tracks (nine track-P pages today); then track P for the Born rule (381).

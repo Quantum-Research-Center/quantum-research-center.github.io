@@ -268,11 +268,12 @@
     "pos": [24948, 33263],
     "summary": "The complex numbers, such as \\(\\braket{x}{\\psi}\\), whose squared moduli give probabilities. Amplitudes for alternatives that leave no record add before squaring, so they can cancel: \\(|a_1+a_2|^2\\) differs from \\(|a_1|^2+|a_2|^2\\) by the interference term \\(2\\,\\mathrm{Re}(a_1^*a_2)\\). Feynman made this rule the starting point of quantum mechanics, and every quantum algorithm works by arranging for the amplitudes of wrong answers to cancel.",
     "prereqs": ["superposition", "inner-product"],
-    "sources": ["R. P. Feynman, R. B. Leighton and M. Sands, The Feynman Lectures on Physics, volume III, Addison-Wesley (1965), chapter 1", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2"],
+    "page": true,
+    "sources": ["R. P. Feynman, R. B. Leighton and M. Sands, The Feynman Lectures on Physics, volume III, Addison-Wesley (1965), chapter 1", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "R. P. Feynman, Space-time approach to non-relativistic quantum mechanics, Reviews of Modern Physics 20, 367 (1948)", "A. M. Gleason, Measures on the closed subspaces of a Hilbert space, Journal of Mathematics and Mechanics 6, 885 (1957)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "born-rule",
