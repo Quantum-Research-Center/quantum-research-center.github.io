@@ -186,11 +186,12 @@
     "pos": [37458, 32018],
     "summary": "Operators equal to their own adjoint, \\(A=A^\\dagger\\), so that \\(\\bra{\\psi}A\\ket{\\psi}\\) is real for every state. Their eigenvalues are real and their eigenvectors for different eigenvalues are orthogonal, which is why observables are Hermitian: real values, perfectly distinguishable outcomes. Each Hermitian operator \\(H\\) generates a family of unitaries \\(e^{-iHt}\\) and every continuous family arises this way (Stone 1932), which ties observables to symmetries and the Hamiltonian to time evolution.",
     "prereqs": ["linear-operators", "inner-product"],
-    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "M. H. Stone, On one-parameter unitary groups in Hilbert space, Annals of Mathematics 33, 643 (1932)"],
+    "page": true,
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "M. H. Stone, On one-parameter unitary groups in Hilbert space, Annals of Mathematics 33, 643 (1932)", "J. von Neumann, Mathematische Grundlagen der Quantenmechanik, Springer (1932); English translation, Mathematical Foundations of Quantum Mechanics, Princeton University Press (1955)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "projectors",

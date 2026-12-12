@@ -515,3 +515,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page, with its formulas typeset.
 - Report after: place pages 6. Problems: none. / Relocations: none.
 - Next: track P for Hermitian operators (396), or another track per §B4.
+
+## 2026-12-12 — Mathematical foundations › Hermitian operators; track P
+- Wrote the place page for Hermitian operators, the top track-P candidate (396). It builds \(A=\sum_k a_kP_k\) from a measurement with real outcomes and orthogonal outcome states, so that \(\bra\psi A\ket\psi\) is the average, and shows the result is Hermitian. Going back, it proves real eigenvalues and orthogonal eigenvectors and points to the spectral theorem to close the equivalence. A counterexample shows real eigenvalues alone are not enough (\(B\) with non-orthogonal eigenvectors, overlap squared 1/5). Hermitian operators as generators: \(e^{-iHt}\) is unitary, and Stone's theorem gives the converse; energy, momentum and angular momentum generate time, translations and rotations. Worked example: \(A=(X+Z)/\sqrt2\), with eigenvalues \(\pm1\), average 0.707 in \(\ket0\) (0.854 − 0.146), spread 1/2, and \(e^{-iAt}=\cos t\,I-i\sin t\,A\); \(A\) is the Hadamard gate. Checked numerically.
+- Place: page true, status paged; von Neumann (1932) added to sources. Links Observables and Uncertainty and Infinite Dimensions (Quantum Foundations).
+- Checked by eye: the built page, with its formulas typeset.
+- Report after: place pages 7. Problems: none. / Relocations: none.
+- Next: track P for Eigenvalues and eigenvectors (396), or another track per §B4.
