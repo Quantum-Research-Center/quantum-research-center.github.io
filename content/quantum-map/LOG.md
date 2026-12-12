@@ -508,3 +508,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page, with its formulas typeset.
 - Report after: place pages 5. Problems: none. / Relocations: none.
 - Next: track P for Superposition (403), or another track per §B4.
+
+## 2026-12-12 — Quantum states › Superposition; track P
+- Wrote the place page for Superposition, the top track-P candidate (403). It opens with the silent detector of a balanced interferometer, which no one-arm-or-the-other story explains. Amplitudes add before squaring, which gives the interference term \(2\,\mathrm{Re}(\overline{\alpha A_a}\beta A_b)\). Which-path traces multiply that term by \(\braket{m_a}{m_b}\), which makes complementarity quantitative and leads to decoherence. Worked example: \(P_{0,1}=\tfrac12(1\mp c\cos\varphi)\), giving the silent detector, \(1/4\) at \(\varphi=\pi/3\), 0.35 and visibility 0.6 for \(c=0.6\), and \(1/2\) for a full record; derived by hand, consistent with the Linear operators beam splitter. Further sections: basis relativity, and the size of superpositions (Schrödinger 1935; C60, Arndt et al. 1999; >25 kDa, Fein et al. 2019; SQUID, Friedman et al. 2000). Avoids repeating the mixture comparison on the State vectors page.
+- Place: page true, status paged; the four papers above added to sources. Links Ramsey, Decoherence, and Echo and Schrödinger's Cat and the Measurement Problem (Quantum Experiments).
+- Checked by eye: the built page, with its formulas typeset.
+- Report after: place pages 6. Problems: none. / Relocations: none.
+- Next: track P for Hermitian operators (396), or another track per §B4.

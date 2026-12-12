@@ -248,11 +248,12 @@
     "pos": [25146, 34025],
     "summary": "If \\(\\ket{\\psi_1}\\) and \\(\\ket{\\psi_2}\\) are possible states, so is any normalised combination \\(\\alpha\\ket{\\psi_1}+\\beta\\ket{\\psi_2}\\): a single state with its own predictions, not a mixture of the two. The difference shows in interference, since changing the relative phase of \\(\\alpha\\) and \\(\\beta\\) changes outcome probabilities. Superposition depends on the basis: \\(\\ket{+}=(\\ket{0}+\\ket{1})/\\sqrt2\\) is a superposition of 0 and 1 but a definite state for a measurement in the \\(X\\) basis.",
     "prereqs": ["state-vectors"],
-    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1"],
+    "page": true,
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1", "E. Schrödinger, Die gegenwärtige Situation in der Quantenmechanik, Naturwissenschaften 23, 807 (1935)", "M. Arndt, O. Nairz, J. Vos-Andreae, C. Keller, G. van der Zouw and A. Zeilinger, Wave–particle duality of C60 molecules, Nature 401, 680 (1999)", "J. R. Friedman, V. Patel, W. Chen, S. K. Tolpygo and J. E. Lukens, Quantum superposition of distinct macroscopic states, Nature 406, 43 (2000)", "Y. Y. Fein, P. Geyer, P. Zwick, F. Kiałka, S. Pedalino, M. Mayor, S. Gerlich and M. Arndt, Quantum superposition of molecules beyond 25 kDa, Nature Physics 15, 1242 (2019)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "probability-amplitudes",
