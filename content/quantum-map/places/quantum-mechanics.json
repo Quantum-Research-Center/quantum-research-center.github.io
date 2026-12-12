@@ -21,11 +21,13 @@
     "minzoom": 4,
     "pos": [31711, 32650],
     "summary": "The space in which quantum states live: a complex vector space with an inner product, complete, so that every sequence of vectors that converges has its limit in the space. Its dimension is the largest number of perfectly distinguishable states: 2 for a qubit, \\(2^n\\) for \\(n\\) qubits, and infinite for a particle on a line, whose states are square-integrable wavefunctions. Every other postulate of quantum mechanics, about states, observables, dynamics and composite systems, is stated in its terms (von Neumann 1932).",
+    "page": true,
     "sources": ["J. von Neumann, Mathematische Grundlagen der Quantenmechanik, Springer (1932); English translation, Mathematical Foundations of Quantum Mechanics, Princeton University Press (1955)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2"],
+    "notes": "No roads in: the starting point of the mathematical foundations, assuming only complex numbers and vectors.",
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "state-vectors",

@@ -480,3 +480,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the Surface code card, its formulas typeset, beside its two thread stations.
 - Problems: none. / Relocations: none.
 - Next: track P, a page for Hilbert space, the top candidate; track D is complete.
+
+## 2026-12-12 — Mathematical foundations › Hilbert space; track P
+- Wrote the place page for Hilbert space, the top track-P candidate (455). It builds the space from three demands on states: combining them (vector space, rays), comparing them (inner product, Born rule, dimension as the number of perfectly distinguishable states), and the step to infinite dimensions (completeness, \(\ell^2\)). A determinant argument shows why a "half swap" forces complex numbers. Worked example: \(\ket\psi=(\sqrt6/\pi)\sum_n n^{-1}\ket n\), with lowest-level probability \(6/\pi^2\approx0.608\), first ten levels \(\approx0.942\), and truncation distance \(\approx0.24\) at \(N=10\), all checked numerically; \(c_n=1/\sqrt n\) is the counterexample. Links Larger Systems and Infinite Dimensions in Quantum Foundations rather than repeating them.
+- Place: page true, status paged, with notes explaining why it has no roads in (the starting point of the foundations).
+- Checked by eye: the built page, with its formulas, matrices and display equations typeset.
+- Report after: place pages 2. Problems: none. / Relocations: none.
+- Next: track P for Inner product (438), or another track per §B4.
