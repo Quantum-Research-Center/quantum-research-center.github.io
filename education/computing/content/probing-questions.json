@@ -424,6 +424,11 @@
     "application": "On three qubits, give a Gray code from \\(000\\) to \\(111\\) and describe the gates for a two-level unitary that mixes \\(000\\) and \\(111\\).",
     "challenge": "Explain why the universality argument fails if the only gates are CNOT, \\(H\\), and \\(X\\)."
   },
+  "topic-8-5-1": {
+    "foundation": "In the Cosine–Sine Decomposition of a two-qubit unitary \\(U\\), how many singly controlled single-qubit gates appear, and which wire is the target of each?",
+    "application": "Compute the Cosine–Sine Decomposition of the two-qubit \\(\\mathrm{SWAP}\\) gate (identify \\(L_0,L_1,R_0,R_1\\) and the angles \\(\\theta_0,\\theta_1\\)).",
+    "challenge": "Verify by induction that the recurrence \\(T(1)=1\\), \\(T(n)=4T(n-1)+2^{n-1}\\) has the closed-form solution \\(T(n)=2\\cdot 4^{n-1}-2^{n-1}=N(N-1)/2\\) for \\(N=2^n\\)."
+  },
   "topic-8-3-3": {
     "foundation": "Repeat the parameter count for one qubit. How many real numbers specify a one-qubit unitary up to global phase?",
     "application": "For \\(n=10\\), how many gates does the counting bound require for almost every unitary? Compare with the reflection \\(D\\) on ten qubits.",

@@ -1028,6 +1028,319 @@
    };
   });
  });
+ document.querySelectorAll('[data-lab="swap-toff-quiz"]').forEach(lab=>{
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  const shuffle=arr=>{const c=[...arr];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+  const fmtTof=(tIdx,zeros)=>{
+   const ctrl=[0,1,2].filter(i=>i!==tIdx);
+   const core=`\\mathrm{Toffoli}_{${ctrl[0]+1},${ctrl[1]+1}\\to ${tIdx+1}}`;
+   const zs=[...zeros].sort((a,b)=>a-b);
+   if(!zs.length)return core;
+   const mask=zs.map(i=>`X_${i+1}`).join('');
+   return `${mask}\\,${core}\\,${mask}`;
+  };
+  const drawTofSvg=(tIdx,zeros)=>{
+   const ys=[22,54,86],lbls=['q₁','q₂','q₃'],zSet=new Set(zeros);
+   const parts=[];
+   for(let i=0;i<3;i++){
+    const y=ys[i],hasX=zSet.has(i),isT=i===tIdx;
+    const segs=[];
+    let cur=34;
+    if(hasX){segs.push(`M${cur} ${y}H56`);cur=84;}
+    if(isT){segs.push(`M${cur} ${y}H119`);cur=141;}
+    if(hasX){segs.push(`M${cur} ${y}H176`);cur=204;}
+    segs.push(`M${cur} ${y}H226`);
+    parts.push(`<path class="circuit-wire" d="${segs.join(' ')}"></path>`);
+    parts.push(`<text x="26" y="${y+4}" text-anchor="end" font-size="12" fill="currentColor">${lbls[i]}</text>`);
+   }
+   const yt=ys[tIdx];
+   if(tIdx===0)parts.push('<path class="circuit-wire" d="M130 33V86"></path>');
+   else if(tIdx===1)parts.push('<path class="circuit-wire" d="M130 22V43 M130 65V86"></path>');
+   else parts.push('<path class="circuit-wire" d="M130 22V75"></path>');
+   for(let i=0;i<3;i++){
+    const y=ys[i];
+    if(zSet.has(i)){
+     parts.push(`<rect class="circuit-gate" x="56" y="${y-11}" width="28" height="22" rx="4"></rect><text x="70" y="${y+4}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">X</text>`);
+     parts.push(`<rect class="circuit-gate" x="176" y="${y-11}" width="28" height="22" rx="4"></rect><text x="190" y="${y+4}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">X</text>`);
+    }
+    if(i===tIdx){
+     parts.push(`<circle class="circuit-gate" cx="130" cy="${y}" r="11"></circle><path class="circuit-wire" d="M120 ${y}H140 M130 ${y-10}V${y+10}"></path>`);
+    }else{
+     parts.push(`<circle cx="130" cy="${y}" r="4.2" fill="currentColor"></circle>`);
+    }
+   }
+   const zStr=[...zSet].sort((a,b)=>a-b).map(i=>`q${i+1}`).join(',');
+   const aria=`3-qubit Toffoli targeting q${tIdx+1}`+(zStr?` with X gates flanking ${zStr}`:'');
+   return `<svg class="swap-opt-svg" viewBox="0 0 240 108" width="220" height="99" role="img" aria-label="${aria}">${parts.join('')}</svg>`;
+  };
+  initMathQuiz(lab,()=>{
+   const tIdx=pick([0,1,2]);
+   const ctrl=[0,1,2].filter(i=>i!==tIdx);
+   const bits=[0,0,0];
+   bits[ctrl[0]]=Math.random()<0.55?0:1;
+   bits[ctrl[1]]=Math.random()<0.55?0:1;
+   const uArr=[...bits],vArr=[...bits];
+   if(Math.random()<0.5){uArr[tIdx]=0;vArr[tIdx]=1;}else{uArr[tIdx]=1;vArr[tIdx]=0;}
+   const u=uArr.join(''),v=vArr.join('');
+   const zeros=ctrl.filter(i=>bits[i]===0);
+   const ones=ctrl.filter(i=>bits[i]===1);
+   const correctTex=fmtTof(tIdx,zeros);
+   const correctKey=`${tIdx}|${[...zeros].sort((a,b)=>a-b).join(',')}`;
+   const correct=drawTofSvg(tIdx,zeros);
+   const seen=new Set([correctKey]);
+   const distractors=[];
+   const addD=(t,zs)=>{
+    const key=`${t}|${[...new Set(zs)].sort((a,b)=>a-b).join(',')}`;
+    if(!seen.has(key)){seen.add(key);distractors.push(drawTofSvg(t,zs));}
+   };
+   // 1. Flip 0-controls and 1-controls (mask the 1s instead of 0s)
+   addD(tIdx,ones);
+   // 2. Wrong target wire (use one of the controls as target)
+   const wrongT=pick(ctrl);
+   const wrongCtrl=[0,1,2].filter(i=>i!==wrongT);
+   addD(wrongT,wrongCtrl.filter(i=>bits[i]===0));
+   // 3. Drop one X mask or add X on target wire
+   if(zeros.length>=1)addD(tIdx,zeros.slice(1));
+   else addD(tIdx,[ctrl[0]]);
+   addD(tIdx,[...zeros,tIdx]);
+   addD(ctrl[0],zeros);
+   const sharedDesc=ctrl.map(i=>`q_${i+1}=${bits[i]}`).join(',\\; ');
+   const zeroDesc=zeros.length?`flank the \\(0\\)-control wire${zeros.length>1?'s':''} (${zeros.map(i=>`\\(q_${i+1}\\)`).join(', ')}) with \\(X\\) gates`:'no \\(X\\) gates are needed since both control bits are \\(1\\)';
+   return {
+    q:`Which Toffoli circuit implements the two-level swap \\(S_{${u},${v}}\\) on three qubits?`,
+    hint:`Compare \\(${u}\\) and \\(${v}\\): they differ only at bit \\(q_${tIdx+1}\\) (the Toffoli target \\(\\oplus\\)) and share \\(${sharedDesc}\\). Place \\(X\\) gates before and after any control wire whose shared bit is \\(0\\).`,
+    correct,
+    choices:shuffle([correct,...distractors.slice(0,3)]),
+    explain:`\\(${u}\\) and \\(${v}\\) differ only at \\(q_${tIdx+1}\\) and share \\(${sharedDesc}\\), so the target is \\(q_${tIdx+1}\\) and we ${zeroDesc}, giving \\(S_{${u},${v}} = ${correctTex}\\).`
+   };
+  });
+ });
+ document.querySelectorAll('[data-lab="twolevel-decomp-demo"]').forEach(lab=>{
+  const BITS=['000','001','010','011','100','101','110','111'];
+  const NS='http://www.w3.org/2000/svg';
+  const S2=Math.SQRT1_2;
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  const eye8=()=>Array.from({length:8},(_,i)=>Array.from({length:8},(_,j)=>i===j?1:0));
+  const cloneM=M=>M.map(r=>[...r]);
+  const applyTL=(M,a,b,G)=>{
+   const R=cloneM(M);
+   for(let col=0;col<8;col++){
+    const va=M[a][col],vb=M[b][col];
+    R[a][col]=G[0][0]*va+G[0][1]*vb;
+    R[b][col]=G[1][0]*va+G[1][1]*vb;
+   }
+   return R;
+  };
+  const RADS=[
+   [S2,'1/√2','\\tfrac{1}{\\sqrt{2}}'],
+   [Math.sqrt(3)/2,'√3/2','\\tfrac{\\sqrt{3}}{2}'],
+   [1/Math.sqrt(3),'1/√3','\\tfrac{1}{\\sqrt{3}}'],
+   [1/Math.sqrt(5),'1/√5','\\tfrac{1}{\\sqrt{5}}'],
+   [2/Math.sqrt(5),'2/√5','\\tfrac{2}{\\sqrt{5}}'],
+   [S2/2,'1/(2√2)','\\tfrac{1}{2\\sqrt{2}}'],
+   [3*S2/5,'3/(5√2)','\\tfrac{3}{5\\sqrt{2}}'],
+   [4*S2/5,'4/(5√2)','\\tfrac{4}{5\\sqrt{2}}'],
+   [1/Math.sqrt(6),'1/√6','\\tfrac{1}{\\sqrt{6}}'],
+   [Math.sqrt(2/3),'√(2/3)','\\sqrt{\\tfrac{2}{3}}']
+  ];
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const fmtVal=(x,tex)=>{
+   if(Math.abs(x)<1e-8)return '0';
+   const s=x<0?'-':'',ax=Math.abs(x);
+   if(Math.abs(ax-1)<1e-8)return s+'1';
+   for(let q=2;q<=25;q++){
+    const p=Math.round(ax*q);
+    if(Math.abs(ax-p/q)<1e-8){
+     const g=gcd(p,q),pn=p/g,qn=q/g;
+     if(qn===1)return s+pn;
+     return tex?`${s}\\tfrac{${pn}}{${qn}}`:`${s}${pn}/${qn}`;
+    }
+   }
+   for(const [v,pl,tx] of RADS){
+    if(Math.abs(ax-v)<1e-7)return s+(tex?tx:pl);
+   }
+   return s+Number(ax.toFixed(2)).toString();
+  };
+  const fmtG=G=>`\\begin{pmatrix}${fmtVal(G[0][0],true)}&${fmtVal(G[0][1],true)}\\\\${fmtVal(G[1][0],true)}&${fmtVal(G[1][1],true)}\\end{pmatrix}`;
+  const findNextStep=M=>{
+   for(let j=0;j<8;j++){
+    for(let k=j+1;k<8;k++){
+     if(Math.abs(M[k][j])>1e-7){
+      const p=M[j][j],q=M[k][j],r=Math.hypot(p,q);
+      const G=[[p/r,q/r],[-q/r,p/r]];
+      return {type:'elim',j,k,a:j,b:k,p,q,r,G};
+     }
+    }
+    if(Math.abs(M[j][j]-1)>1e-7){
+     const a=j<7?j:6,b=j<7?j+1:7;
+     const G=j<7?[[-1,0],[0,1]]:[[1,0],[0,-1]];
+     return {type:'phase',j,k:j,a,b,p:M[j][j],q:0,r:1,G};
+    }
+   }
+   return null;
+  };
+  const computeTrace=U=>{
+   const mats=[cloneM(U)],steps=[];
+   let M=cloneM(U);
+   while(steps.length<20){
+    const st=findNextStep(M);
+    if(!st)break;
+    steps.push(st);
+    M=applyTL(M,st.a,st.b,st.G);
+    mats.push(cloneM(M));
+   }
+   return {mats,steps};
+  };
+  const BLOCKS=[
+   [[S2,S2],[S2,-S2]],
+   [[S2,-S2],[S2,S2]],
+   [[0.6,0.8],[-0.8,0.6]],
+   [[0.8,-0.6],[0.6,0.8]],
+   [[0,1],[1,0]]
+  ];
+  const makeRandomU=()=>{
+   for(let tries=0;tries<80;tries++){
+    let U=eye8();
+    const usedPairs=[];
+    const kCount=pick([3,3,4]);
+    for(let t=0;t<kCount;t++){
+     const a=t===0?pick([0,1]):Math.floor(Math.random()*7);
+     const b=a+1+Math.floor(Math.random()*(7-a));
+     const key=`${a}-${b}`;
+     if(usedPairs.includes(key))continue;
+     usedPairs.push(key);
+     U=applyTL(U,a,b,pick(BLOCKS));
+    }
+    const {steps}=computeTrace(U);
+    if(steps.length>=3&&steps.length<=5)return U;
+   }
+   let U=eye8();
+   U=applyTL(U,0,3,[[0.6,0.8],[-0.8,0.6]]);
+   U=applyTL(U,1,5,[[S2,S2],[S2,-S2]]);
+   U=applyTL(U,2,7,[[0,1],[1,0]]);
+   return U;
+  };
+  const matEl=lab.querySelector('[data-matrix]');
+  const eqEl=lab.querySelector('[data-eq]');
+  const circEl=lab.querySelector('[data-circuit]');
+  const promptEl=lab.querySelector('[data-prompt]');
+  const scoreEl=lab.querySelector('[data-score]');
+  const prevBtn=lab.querySelector('[data-prev]');
+  const nextBtn=lab.querySelector('[data-next]');
+  const resetBtn=lab.querySelector('[data-reset]');
+  const randBtn=lab.querySelector('[data-random]');
+  let trace=null,stepIdx=0;
+  const renderMatrix=(M,step)=>{
+   let html='<table class="tl-mat"><thead><tr><th></th>';
+   for(let c=0;c<8;c++)html+=`<th>${BITS[c]}</th>`;
+   html+='</tr></thead><tbody>';
+   const clearedCols=step?step.j:8;
+   for(let r=0;r<8;r++){
+    html+=`<tr><th>${BITS[r]}</th>`;
+    for(let c=0;c<8;c++){
+     const v=M[r][c],txt=fmtVal(v,false);
+     let cls='';
+     if(step&&step.type==='elim'&&r===step.j&&c===step.j)cls='tl-pivot';
+     else if(step&&step.type==='elim'&&r===step.k&&c===step.j)cls='tl-target';
+     else if(step&&step.type==='phase'&&r===step.j&&c===step.j)cls='tl-target';
+     else if(r<clearedCols&&c<clearedCols&&r===c)cls='tl-done';
+     else if(Math.abs(v)<1e-8)cls='tl-zero';
+     html+=`<td class="${cls}">${txt}</td>`;
+    }
+    html+='</tr>';
+   }
+   html+='</tbody></table>';
+   matEl.innerHTML=html;
+  };
+  const renderCircuit=(steps,done)=>{
+   const items=[];
+   if(!done)items.push({label:'M',sub:'\\text{remaining}',dashed:true});
+   for(let i=steps.length-1;i>=0;i--){
+    const s=steps[i];
+    items.push({label:`T_${i+1}^\\dagger`,sub:`\\{${BITS[s.a]},${BITS[s.b]}\\}`,dashed:false});
+   }
+   const gap=78,startX=76,endPad=66;
+   const W=Math.max(380,startX+items.length*gap+endPad);
+   const H=146,ys=[28,60,92];
+   const svg=document.createElementNS(NS,'svg');
+   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+   svg.setAttribute('width',String(W));
+   svg.setAttribute('height',String(H));
+   svg.setAttribute('role','img');
+   svg.setAttribute('aria-label',done?'Completed three-qubit circuit for U in terms of two-level unitaries':'Partial three-qubit circuit for U in terms of two-level unitaries');
+   const el=(tag,attrs,text)=>{
+    const n=document.createElementNS(NS,tag);
+    Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));
+    if(text!=null)n.textContent=text;
+    svg.append(n);
+    return n;
+   };
+   const wireStart=52,wireEnd=W-50;
+   ys.forEach((y,idx)=>{
+    el('path',{class:'circuit-wire',d:`M${wireStart} ${y}H${wireEnd}`});
+    el('text',{'data-tex':`q_${idx+1}`,x:wireStart-8,y:y+4,'text-anchor':'end'},`q${idx+1}`);
+   });
+   el('text',{'data-tex':'\\ket{\\psi}',x:wireStart-28,y:64,'text-anchor':'end'},'|ψ⟩');
+   el('text',{'data-tex':'U\\ket{\\psi}',x:wireEnd+6,y:64,'text-anchor':'start'},'U|ψ⟩');
+   items.forEach((it,idx)=>{
+    const cx=startX+idx*gap+28;
+    const bw=52,bx=cx-bw/2;
+    el('rect',{
+     x:bx,y:15,width:bw,height:90,rx:5,
+     fill:it.dashed?'#fbf2eb':'#eaf1f7',
+     stroke:it.dashed?'#b27142':'#246593',
+     'stroke-width':'1.6',
+     ...(it.dashed?{'stroke-dasharray':'5 3'}:{})
+    });
+    el('text',{'data-tex':it.label,x:cx,y:64,'text-anchor':'middle',fill:it.dashed?'#9a5424':'#1b4f78'},it.label);
+    el('text',{'data-tex':it.sub,x:cx,y:126,'text-anchor':'middle',fill:it.dashed?'#b27142':'#377e80'},it.sub);
+   });
+   circEl.replaceChildren(svg);
+   typesetSvg(svg);
+  };
+  const renderEquation=(steps,done)=>{
+   if(!steps.length){
+    math(eqEl,'Current factorization: \\(U = M\\) (click <strong>Next step</strong> to peel off the first two-level unitary).');
+    return;
+   }
+   const prod=steps.map((_,i)=>`T_${i+1}^{\\dagger}`).join(' ');
+   if(done){
+    const detail=steps.map((s,i)=>`T_${i+1}^{\\dagger}\\text{ on }\\{${BITS[s.a]},${BITS[s.b]}\\}`).join(',\\; ');
+    math(eqEl,`Complete factorization: \\(U = ${prod}\\) — ${steps.length} two-level unitaries: \\(${detail}\\).`);
+   }else{
+    math(eqEl,`Current factorization: \\(U = ${prod} M\\) — in circuit time, left to right: \\(M\\), then \\(${steps.map((_,i)=>`T_${i+1}^{\\dagger}`).reverse().join(',\\,')}\\).`);
+   }
+  };
+  const render=()=>{
+   const {mats,steps}=trace;
+   const curM=mats[stepIdx];
+   const applied=steps.slice(0,stepIdx);
+   const nextStep=stepIdx<steps.length?steps[stepIdx]:null;
+   const done=!nextStep;
+   renderMatrix(curM,nextStep);
+   renderEquation(applied,done);
+   renderCircuit(applied,done);
+   if(prevBtn)prevBtn.disabled=stepIdx===0;
+   if(nextBtn)nextBtn.disabled=done;
+   if(done){
+    scoreEl.textContent=`Done (${steps.length} of ${steps.length} steps)`;
+    math(promptEl,`<strong>Reduction complete!</strong> After ${steps.length} two-level steps, \\(M = I_8\\), so \\(U = ${steps.map((_,i)=>`T_${i+1}^{\\dagger}`).join(' ')}\\). In the circuit above, the gates act left to right (reversing the matrix product order).`);
+   }else{
+    scoreEl.textContent=`Step ${stepIdx+1} of ${steps.length}`;
+    if(nextStep.type==='elim'){
+     math(promptEl,`<strong>Next step (${stepIdx+1} of ${steps.length}):</strong> Clear \\(q = ${fmtVal(nextStep.q,true)}\\) in row \\(\\ket{${BITS[nextStep.k]}}\\), column \\(\\ket{${BITS[nextStep.j]}}\\) against pivot \\(p = ${fmtVal(nextStep.p,true)}\\) (\\(r = \\sqrt{|p|^2+|q|^2} = ${fmtVal(nextStep.r,true)}\\)) by left-multiplying by \\(T_{${stepIdx+1}} = ${fmtG(nextStep.G)}\\) on \\(\\{\\ket{${BITS[nextStep.a]}},\\ket{${BITS[nextStep.b]}}\\}\\)`);
+    }else{
+     math(promptEl,`<strong>Next step (${stepIdx+1} of ${steps.length}):</strong> Column \\(\\ket{${BITS[nextStep.j]}}\\) is already zero below the diagonal with diagonal entry \\(-1\\). Left-multiply by the diagonal two-level phase gate \\(T_{${stepIdx+1}} = ${fmtG(nextStep.G)}\\) on \\(\\{\\ket{${BITS[nextStep.a]}},\\ket{${BITS[nextStep.b]}}\\}\\) to set entry \\((\\ket{${BITS[nextStep.j]}},\\ket{${BITS[nextStep.j]}})\\) to \\(+1\\).`);
+    }
+   }
+  };
+  const startNew=()=>{trace=computeTrace(makeRandomU());stepIdx=0;render();};
+  prevBtn?.addEventListener('click',()=>{if(stepIdx>0){stepIdx--;render();}});
+  nextBtn?.addEventListener('click',()=>{if(trace&&stepIdx<trace.steps.length){stepIdx++;render();}});
+  resetBtn?.addEventListener('click',()=>{stepIdx=0;render();});
+  randBtn?.addEventListener('click',startNew);
+  startNew();
+ });
  /* Animated figures. Each replaces a static drawing that stays in the page, hidden,
     for readers without scripting. Every frame is redrawn from the figure's state. */
  const gcd=(a,b)=>b?gcd(b,a%b):a;

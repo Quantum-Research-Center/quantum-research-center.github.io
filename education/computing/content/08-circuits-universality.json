@@ -88,6 +88,13 @@
       "number": "8.4.2",
       "group": "8.4 · Physical Constraints",
       "part_id": "section-8-4"
+    },
+    {
+      "id": "topic-8-5-1",
+      "title": "Direct decomposition into multi-controlled gates",
+      "number": "8.5.1",
+      "group": "8.5 · Extra Reading",
+      "part_id": "section-8-5"
     }
   ],
   "parts": [
@@ -110,6 +117,11 @@
       "id": "section-8-4",
       "title": "Physical Constraints",
       "number": "8.4"
+    },
+    {
+      "id": "section-8-5",
+      "title": "Extra Reading",
+      "number": "8.5"
     }
   ],
   "opening": "Chapter 7 turned reversible function evaluation into phase oracles. We now ask how to construct such operations from gates acting on one or two qubits.",
