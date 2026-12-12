@@ -494,3 +494,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page, with its formulas typeset.
 - Report after: place pages 3. Problems: none. / Relocations: none.
 - Next: track P for Linear operators (427), or another track per §B4.
+
+## 2026-12-12 — Mathematical foundations › Linear operators; track P
+- Wrote the place page for Linear operators, the top track-P candidate (427). It covers why maps on states are linear: a device acts on each branch without sensing the weights; linearity is a postulate; Weinberg's nonlinear corrections would allow signalling (Gisin 1990; Polchinski 1991). No-cloning follows as a consequence. The page then treats matrices \(A_{ij}=\bra iA\ket j\), order of products (\(ZX=-XZ\)), outer products, and the adjoint as conjugate transpose, with unitary, Hermitian and projector defined by it. Worked example: a balanced beam splitter \(B\), checked unitary but not Hermitian, with \(B^2=iX\), so a Mach–Zehnder sends every photon to one port; this ties back to the Hilbert space page's half-swap. Matrix products checked numerically.
+- Place: page true, status paged; Weinberg (1989), Gisin (1990), Polchinski (1991) and Wootters–Zurek (1982) added to sources. Links Infinite Dimensions (Quantum Foundations) and States and Operators (Quantum Programming).
+- Checked by eye: the built page, with its matrices and formulas typeset.
+- Report after: place pages 4. Problems: none. / Relocations: none.
+- Next: track P for State vectors (424), or another track per §B4.

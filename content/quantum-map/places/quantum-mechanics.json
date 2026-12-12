@@ -104,11 +104,12 @@
     "pos": [30132, 31684],
     "summary": "Maps on a Hilbert space that respect superposition, \\(A(\\alpha\\ket{\\psi}+\\beta\\ket{\\phi})=\\alpha A\\ket{\\psi}+\\beta A\\ket{\\phi}\\); in a basis they are matrices. Observables, symmetries, gates and time evolution are all linear operators, each role carried by a special kind: Hermitian, unitary or projector. What distinguishes those kinds is the adjoint \\(A^\\dagger\\), defined by \\(\\braket{\\phi}{A\\psi}=\\braket{A^\\dagger\\phi}{\\psi}\\).",
     "prereqs": ["hilbert-space"],
-    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1"],
+    "page": true,
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1", "S. Weinberg, Testing quantum mechanics, Annals of Physics 194, 336 (1989)", "N. Gisin, Weinberg's non-linear quantum mechanics and supraluminal communications, Physics Letters A 143, 1 (1990)", "J. Polchinski, Weinberg's nonlinear quantum mechanics and the Einstein–Podolsky–Rosen paradox, Physical Review Letters 66, 397 (1991)", "W. K. Wootters and W. H. Zurek, A single quantum cannot be cloned, Nature 299, 802 (1982)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "eigenvalues-and-eigenvectors",
