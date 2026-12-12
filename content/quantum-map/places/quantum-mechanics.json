@@ -285,11 +285,12 @@
     "pos": [24149, 32629],
     "summary": "The link between the formalism and experiment: measuring a system in state \\(\\ket{\\psi}\\) gives outcome \\(i\\) with probability \\(|\\braket{i}{\\psi}|^2\\), or \\(\\bra{\\psi}P_i\\ket{\\psi}\\) for the projector of outcome \\(i\\), and \\(\\tr(\\rho P_i)\\) for a density operator. Born proposed it, in a footnote, in 1926. Gleason's theorem derives it from the structure of measurements in dimension three or more; why it holds in many-worlds is still debated.",
     "prereqs": ["probability-amplitudes"],
-    "sources": ["M. Born, Zur Quantenmechanik der Stoßvorgänge, Zeitschrift für Physik 37, 863 (1926)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2"],
+    "page": true,
+    "sources": ["M. Born, Zur Quantenmechanik der Stoßvorgänge, Zeitschrift für Physik 37, 863 (1926)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "A. M. Gleason, Measures on the closed subspaces of a Hilbert space, Journal of Mathematics and Mechanics 6, 885 (1957)", "P. Busch, Quantum states and generalized observables: a simple proof of Gleason's theorem, Physical Review Letters 91, 120403 (2003)", "R. D. Sorkin, Quantum mechanics as quantum measure theory, Modern Physics Letters A 9, 3119 (1994)", "U. Sinha, C. Couteau, T. Jennewein, R. Laflamme and G. Weihs, Ruling out multi-order interference in quantum mechanics, Science 329, 418 (2010)", "D. Deutsch, Quantum theory of probability and decisions, Proceedings of the Royal Society A 455, 3129 (1999)", "W. H. Zurek, Probabilities from entanglement, Born's rule \\(p_k=|\\psi_k|^2\\) from envariance, Physical Review A 71, 052105 (2005)", "D. Wallace, The Emergent Multiverse (Oxford University Press, 2012)", "J. V. R. Alencar, A. R. P. Moreira and J. B. R. Silva, Commuting phase controls on separate arms, with every pair of paths exactly quantum, still allow interference of every finite order, arXiv:2612.17141 (2026)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "pure-states",

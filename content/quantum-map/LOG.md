@@ -543,3 +543,16 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page, with its formulas typeset.
 - Report after: place pages 10. Problems: none. / Relocations: none.
 - Next: rotate tracks (nine track-P pages today); then track P for the Born rule (381).
+
+## 2026-12-12 — Quantum states › Born rule; track P
+- Wrote the place page for the Born rule, the top track-P candidate (381). It covers:
+  - Born's 1926 note added in proof.
+  - The rule's forms for pure states, projectors, density operators and POVMs.
+  - Frequency meaning and statistical checking (\(\sqrt{p(1-p)/N}\approx0.0043\) for \(p=1/4\), \(N=10^4\)).
+  - Why the square: with \(|c|^q\), \(\ket+\) sums to \(2\cdot2^{-q/2}\), so \(q=2\); unitaries preserve only the 2-norm.
+  - Gleason's theorem and Busch's qubit extension, and the many-worlds derivations, described as debated.
+- Worked example: Sorkin's \(I_3=0\) at amplitudes \(a=b=1\), \(c=-1\) (two-slit term 2, three-slit term 0). Experiments put \(I_3\) below about 1% of the two-slit term (Sinha et al. 2010). The page notes the site-reviewed paper 2612.17141 on models with every pair of paths quantum but \(I_3\ne0\).
+- Place: page true, status paged; Gleason, Busch, Sorkin, Sinha et al., Deutsch, Zurek, Wallace and arXiv:2612.17141 added to sources. Links The Qubit (Quantum Foundations).
+- Checked by eye: the built page, including TeX in a source title.
+- Report after: place pages 11. Problems: none. / Relocations: none.
+- Next: rotate tracks (ten track-P pages today); then track P for Observables (372).
