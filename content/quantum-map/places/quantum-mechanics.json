@@ -39,11 +39,12 @@
     "pos": [32654, 29726],
     "summary": "A pure quantum state is a unit vector \\(\\ket{\\psi}\\) in the system's Hilbert space. Vectors that differ only by an overall phase \\(e^{i\\varphi}\\) give identical predictions, so a state is really a ray, not a vector. A qubit's state is \\(\\alpha\\ket{0}+\\beta\\ket{1}\\) with \\(|\\alpha|^2+|\\beta|^2=1\\); everything that can be predicted about a system in a pure state follows from this vector.",
     "prereqs": ["hilbert-space"],
-    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1"],
+    "page": true,
+    "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1", "A. S. Holevo, Bounds for the quantity of information transmitted by a quantum communication channel, Problems of Information Transmission 9, 177 (1973)"],
     "children_complete": false,
-    "status": "described",
+    "status": "paged",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-12"
   },
   {
     "id": "dirac-notation",

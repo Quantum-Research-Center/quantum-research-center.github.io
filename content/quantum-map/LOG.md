@@ -501,3 +501,10 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the built page, with its matrices and formulas typeset.
 - Report after: place pages 4. Problems: none. / Relocations: none.
 - Next: track P for State vectors (424), or another track per §B4.
+
+## 2026-12-12 — Mathematical foundations › State vectors; track P
+- Wrote the place page for State vectors, the top track-P candidate (424). It treats a state vector as a record of every test's probabilities. It counts parameters: two for a qubit (the Bloch-sphere angles), \(2d-2\) in general, and \(2^{n+1}-2\) for \(n\) qubits. It separates the invisible global phase from the physical relative phase (\(\ket\pm\)). A superposition is contrasted with a coin-flip mixture, which a test in the \(\ket\pm\) basis tells apart. Worked example: \(\tfrac{\sqrt3}{2}\ket0+\tfrac i2\ket1\) in three bases (3/4 and 1/4; 1/2 and 1/2; ≈0.933 and 0.067), whose averages \((1/2,0,\sqrt3/2)\) reconstruct the Bloch angles; the global phase leaves them unchanged and a shift of \(\varphi\) by \(\pi\) reverses the last. It closes on reading the state back (tomography and \(1/\epsilon^2\) copies; Holevo bound of \(n\) bits). Probabilities checked numerically.
+- Place: page true, status paged; Holevo (1973) added to sources. Links Quantum States and Measurement (Quantum Computing) and States as Predictions (Quantum Foundations).
+- Checked by eye: the built page, with its formulas typeset.
+- Report after: place pages 5. Problems: none. / Relocations: none.
+- Next: track P for Superposition (403), or another track per §B4.
