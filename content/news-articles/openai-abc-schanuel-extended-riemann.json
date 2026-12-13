@@ -1,0 +1,276 @@
+{
+  "slug": "openai-abc-schanuel-extended-riemann",
+  "title": "OpenAI posts proofs of abc, Schanuel and the extended Riemann hypothesis, with Lean checks",
+  "summary": "On 12 December OpenAI released twelve manuscripts claiming proofs of three central conjectures of number theory, each with a Lean formalization. Independent reruns confirm most of the formal statements within hours. What each conjecture says, how the proofs are said to work, what the checks cover, and what no one has reviewed yet.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a shaded vertical strip with a dashed centre line carrying a column of dots; two bars laid end to end matching a third, marked with ticks; a triangle of three nodes wired to a central hub; and a spiral that starts at 1 on a pair of axes and winds once around the origin."
+  },
+  "key_points": [
+    "On 12 December 2026 OpenAI added twelve manuscripts to its public mathematics repository. They claim proofs of the extended Riemann hypothesis for every number field, the abc conjecture with an explicit constant, and Schanuel's conjecture, among others, each with a Lean formalization of the main statements.",
+    "The same evening Andrew Sutherland (MIT) and Michael Rubinstein rebuilt the Lean proofs independently. Every check passed for the extended Riemann hypothesis. For abc, three of four statement files passed and the fourth failed one comparison over a difference in an auxiliary proof. For Schanuel, all nine files passed, with one whole-library replay still running.",
+    "The checks confirm the formal statements in OpenAI's own challenge files. They do not cover the manuscripts' arguments, and several claimed results, including the Mumford–Tate conjecture, are not formalized at all.",
+    "Five days earlier Levent Alpöge of Anthropic had claimed Claude-assisted proofs of overlapping problems, releasing only Lean statements. OpenAI's papers say their work was done without knowledge of his proofs and make no claim of priority.",
+    "No number theorist has published a review of the manuscripts. Scientific American reports that bugs were found in some of the other proofs, possibly easy to fix."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-13",
+  "status": "published",
+  "topic": "discoveries",
+  "format": "Explainer",
+  "sections": [
+    {
+      "kicker": "The news",
+      "heading": "What OpenAI released",
+      "paragraphs": [
+        "On Saturday 12 December 2026 OpenAI added twelve manuscripts, dated 9 to 11 December, to its public repository of AI-generated mathematics. They come in three groups. A 145-page paper claims the extended Riemann hypothesis: for every number field, the zeros of its zeta function lie on the critical line. Three papers claim the abc conjecture with an explicit constant, together with Vojta's conjecture and related results in Diophantine geometry. Eight papers claim Schanuel's conjecture on exponentials and a list of consequences, from the algebraic independence of \\(e\\) and \\(\\pi\\) to the conjectures of Leopoldt and Mumford–Tate.",
+        "The manuscripts are credited to “OpenAI” alone. The release does not name a model or say what people contributed, although the Schanuel paper describes its main tool, arithmetic tensor geometry, as “developed with AI”. Each group comes with a library for the Lean proof assistant and a list of the statements it proves. Within hours, two mathematicians rebuilt those libraries from the public repository and ran their own checks: Andrew Sutherland at MIT, who checked all three groups, and Michael Rubinstein, who checked the Riemann group.",
+        "The release lands in the middle of a contest. On 20 November Levent Alpöge of Anthropic released a Lean proof, found with Claude, of the Riemann hypothesis; our explainer covers it. On 7 December he said that he and an unnamed colleague had used Claude to prove further conjectures, including abc over number fields, but he released only the statements, with every proof left as a placeholder. OpenAI's history page names that announcement and says it “wanted to share our own approach”. The cards below explain each conjecture and the idea behind each proof as the manuscripts describe it; after them we come back to what has and has not been checked."
+      ],
+      "stats": [
+        {
+          "value": "12",
+          "label": "manuscripts released on 12 December"
+        },
+        {
+          "value": "3",
+          "label": "headline conjectures: extended Riemann, abc, Schanuel"
+        },
+        {
+          "value": "1.41 million",
+          "label": "lines of Lean behind the Schanuel statements"
+        },
+        {
+          "value": "0",
+          "label": "published reviews of the manuscripts so far"
+        }
+      ],
+      "source_refs": [
+        1,
+        2,
+        3,
+        5,
+        9,
+        12,
+        14
+      ]
+    },
+    {
+      "card": true,
+      "heading": "What does the extended Riemann hypothesis add?",
+      "paragraphs": [
+        "The Riemann hypothesis concerns the zeta function \\(\\zeta(s)=\\sum_{n\\ge1}n^{-s}\\), which encodes the primes because every whole number factors into primes in exactly one way. It says that every zero of \\(\\zeta\\) in the strip \\(0<\\operatorname{Re}s<1\\) has real part \\(\\tfrac12\\), which is the same as saying that primes are spread as evenly as random fluctuations allow.",
+        "Number fields extend the integers. The field \\(\\mathbb{Q}(i)\\), for instance, contains the Gaussian integers \\(a+bi\\), where \\(5=(2+i)(2-i)\\) is no longer prime. Every number field \\(K\\) has its own primes (prime ideals \\(\\mathfrak p\\), each with a size \\(N\\mathfrak p\\)) and its own zeta function, introduced by Dedekind: \\[ \\zeta_K(s)=\\sum_{\\mathfrak a\\ne0}\\frac{1}{(N\\mathfrak a)^{s}}=\\prod_{\\mathfrak p}\\frac{1}{1-(N\\mathfrak p)^{-s}}\\qquad(\\operatorname{Re}s>1). \\] Hecke showed in 1917 that it extends to the whole plane with a single pole at \\(s=1\\). The extended Riemann hypothesis says that its zeros in the strip also lie on \\(\\operatorname{Re}s=\\tfrac12\\), for every \\(K\\). Taking \\(K=\\mathbb{Q}\\) gives back the Riemann hypothesis.",
+        "This is a large step beyond Alpöge's November library, which covers \\(\\zeta\\) and the \\(L\\)-functions of Dirichlet characters. Through known factorizations, the hypothesis for \\(\\zeta_K\\) also places the zeros of Hecke \\(L\\)-functions of finite order, and the zeros and poles of Artin \\(L\\)-functions, on the critical line, and OpenAI's library proves those statements too. Many results in algebraic number theory and in algorithms, such as bounds on the least prime ideal in a given class, have been proved assuming this hypothesis."
+      ],
+      "source_refs": [
+        2,
+        6,
+        12
+      ]
+    },
+    {
+      "card": true,
+      "heading": "How is the Riemann proof said to work?",
+      "paragraphs": [
+        "The manuscript models its argument on a proof that already exists in a simpler world. For curves over a finite field with \\(Q\\) elements, the analogue of the Riemann hypothesis was proved by Weil, and in 1969 Stepanov found an elementary route. To count the \\(N\\) points of the curve, build a nonzero function \\(f\\) that vanishes to order at least \\(r\\) at each of them, with poles of total degree at most \\(D\\). A nonzero function has as many zeros as poles, counted with order, so \\(rN\\le D\\). High multiplicity at every point, with few poles, gives a sharp bound on \\(N\\).",
+        "Over the integers, “vanishing at \\(p\\)” means being divisible by \\(p\\), and the size of an integer plays the role of the degree. If a nonzero integer \\(n\\) is divisible by \\(p^{r}\\) for every prime \\(p\\le M\\), then \\[ r\\sum_{p\\le M}\\log p\\;\\le\\;\\log|n| . \\] The paper builds such an \\(n\\) as a Vandermonde determinant: evaluate \\(1,t,\\dots,t^{M}\\) at \\(M+1\\) distinct integers. By Fermat's little theorem the columns for \\(t^{p}\\) and \\(t\\) agree modulo \\(p\\), so \\(p\\) divides the determinant. Changing basis column by column reveals higher powers of each prime, and this alone yields Mertens's classical bound \\(\\sum_{p\\le M}(\\log p)/p\\le\\log M+O(1)\\).",
+        "To reach the Riemann hypothesis, the paper assumes a zero off the line, which would make primes in certain ranges slightly too dense, and needs to count those primes with multiplicity \\(m\\) without letting \\(\\log|n|\\) grow by the same factor. Raising the determinant to the \\(m\\)-th power does not help, since it multiplies both sides by \\(m\\). Here the paper replaces the determinant by a tensor and uses arithmetic tensor geometry, a theory that grew out of OpenAI's November work on matrix multiplication. The manuscript says its approach is “very different” from Alpöge's even for the ordinary zeta function, although both name Stepanov's method as the model: Alpöge's note gets multiplicity from a chain of theta lifts, OpenAI's from the geometry of tensors."
+      ],
+      "source_refs": [
+        2,
+        16
+      ]
+    },
+    {
+      "card": true,
+      "heading": "What is the abc conjecture?",
+      "paragraphs": [
+        "Take coprime positive integers with \\(a+b=c\\), and write \\(\\operatorname{rad}(abc)\\) for the product of the distinct primes dividing \\(abc\\). Usually \\(\\operatorname{rad}(abc)\\) is much larger than \\(c\\). Sometimes it is not: for \\(1+8=9\\), \\(\\operatorname{rad}(72)=2\\cdot3=6<9\\). The conjecture of Masser and Oesterlé from 1985 says this can only happen by a little. For every \\(\\varepsilon>0\\) there is a constant \\(K_\\varepsilon\\) with \\[ c\\le K_\\varepsilon\\,\\operatorname{rad}(abc)^{1+\\varepsilon}. \\] The exponent cannot be lowered to 1. Take \\(c=3^{m}\\) with \\(m=2^{j}\\): repeated squaring shows that \\(2^{j+2}\\) divides \\(3^{m}-1\\), so the triple \\(1+(3^{m}-1)=3^{m}\\) has \\(c/\\operatorname{rad}(abc)\\ge 2^{j+1}/3\\), which grows without bound.",
+        "The conjecture ties addition to multiplication, and many open problems would follow from it; Elkies showed in 1991, for example, that abc over number fields implies Faltings's theorem on rational points of curves. Shinichi Mochizuki claimed a proof in 2012, but most number theorists do not accept it.",
+        "OpenAI's manuscript gives the constant explicitly. With \\(N=1+\\lceil1/\\varepsilon\\rceil\\) it takes \\(K_\\varepsilon=\\mathrm{tow}_6(10^{15}N)\\), a tower of six powers of two topped by \\(10^{15}N\\): finite, but far too large to compute with. It also claims that the least possible \\(K_\\varepsilon\\) is computable for rational \\(\\varepsilon\\), that abc holds over every number field, and an effective form of Vojta's conjecture from which abc follows as a special case. An effective abc matters because it would make results like Faltings's theorem effective, turning “finitely many solutions” into a bound one can search below."
+      ],
+      "source_refs": [
+        3,
+        4,
+        7,
+        15
+      ]
+    },
+    {
+      "card": true,
+      "heading": "What is Schanuel's conjecture?",
+      "paragraphs": [
+        "A number is transcendental if it is not a root of any nonzero polynomial with rational coefficients; \\(e\\) and \\(\\pi\\) are, by theorems of 1873 and 1882. Several numbers are algebraically independent if no nonzero polynomial relation holds among them. Even simple questions are open here: nobody knew whether \\(e+\\pi\\) is irrational.",
+        "Exponentials can lose information: \\(e^{i\\pi}=-1\\) is algebraic although \\(i\\pi\\) is not. Schanuel proposed in the 1960s to count the arguments together with their exponentials. If \\(z_1,\\dots,z_m\\) are linearly independent over \\(\\mathbb{Q}\\), then among the \\(2m\\) numbers \\[ z_1,\\dots,z_m,\\;e^{z_1},\\dots,e^{z_m} \\] at least \\(m\\) are algebraically independent. Apply it to \\(z=(1,i\\pi)\\), whose exponentials are \\(e\\) and \\(-1\\): two of \\(1,i\\pi,e,-1\\) must be independent, which forces \\(e\\) and \\(\\pi\\) to be algebraically independent. So \\(e+\\pi\\) and \\(e\\pi\\) are both transcendental. The conjecture also implies the four exponentials conjecture and, by a theorem of Macintyre and Wilkie, that the theory of the real numbers with addition, multiplication and exponentiation is decidable, a question Tarski asked.",
+        "The 21-page Schanuel manuscript writes each \\(z_j\\) as a period, the integral \\(\\int du/u\\) along the path \\(u=e^{sz_j}\\), \\(0\\le s\\le1\\), from 1 to \\(e^{z_j}\\), and adds the loop around zero, whose period is \\(2\\pi i\\). Algebraic relations among such integrals are then controlled by a monodromy theorem and by estimates from arithmetic tensor geometry, proved in the companion papers. Hector Pasten, a number theorist at the Pontifical Catholic University of Chile, told Scientific American: “We had no idea how to approach it, the proof by OpenAI is very short, and Anthropic has not claimed it.”"
+      ],
+      "source_refs": [
+        5,
+        8,
+        11,
+        13
+      ]
+    },
+    {
+      "kicker": "Back to the claim",
+      "heading": "What the Lean checks show",
+      "paragraphs": [
+        "A Lean proof is reduced to steps that a small trusted program, the kernel, checks one at a time. The checks therefore rest on three things outside the proof: that the formal statements say what the papers claim, that the kernel is sound, and that nothing extra was assumed. Sutherland's reports address the last two thoroughly. Each library builds in a sandbox without errors, depends only on Mathlib's three standard axioms, and is accepted by more than one independent kernel. Rubinstein's report adds five checkers on an exported copy of the Riemann proof, all of which accepted it.",
+        "The statements are another matter. They sit in challenge files written by OpenAI, and both reports say that whether these files match the papers is a separate question that the checks do not settle. For the Riemann group the answer is reassuring: Rubinstein read the statements by hand, and the Riemann hypothesis is Mathlib's own definition, not one written for the occasion. The extended statement speaks about every continuation of Mathlib's Dedekind series that is complex-differentiable away from 1; since such a continuation is unique, this is the intended function.",
+        "The table summarizes the state of the checks on the evening of 12 December. The single abc failure is technical. Lean's comparator requires every constant a statement uses to be identical in challenge and solution, proofs included, and one auxiliary fact, that a certain polynomial ideal is prime, was proved by a different route in the two files. Sutherland judges that this cannot change what the theorems say, and checkers that compare statements rather than proofs accept the file. Sutherland notes that his checks were run with Claude Code."
+      ],
+      "table": {
+        "columns": [
+          "Group",
+          "Statements rerun independently",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Extended Riemann hypothesis (1,081 modules, about 200,000 lines)",
+            "Riemann, Dirichlet, Dedekind, Hecke and Artin statements; by Sutherland and by Rubinstein",
+            "Every check passes in both reruns"
+          ],
+          [
+            "abc (1,189 modules, about 248,000 lines)",
+            "abc with finitely many exceptions, explicit and least constants, higher abc, four-term exceptional set; by Sutherland",
+            "First three files pass every check; the four-term file fails the comparator on an auxiliary proof, and every kernel accepts it"
+          ],
+          [
+            "Schanuel (5,993 modules, about 1.41 million lines)",
+            "Schanuel, \\(e\\) and \\(\\pi\\), \\(e^{e}\\), four exponentials, logarithms: nine files; by Sutherland",
+            "All nine pass every finished check; one whole-library kernel replay was still running at 22:01 UTC"
+          ],
+          [
+            "Formalized but not yet rerun",
+            "p-adic Schanuel, Leopoldt and Gross–Kuz'min, odd zeta values, Zagier's formula, Vojta, Bombieri–Lang, Zilber–Pink",
+            "OpenAI's own report only"
+          ],
+          [
+            "Not formalized",
+            "Mumford–Tate, decidability of the real exponential field, the general tensor bounds",
+            "Rests on the manuscripts alone"
+          ]
+        ],
+        "caption": "Independent reruns of OpenAI's Lean libraries, from Sutherland's three status pages (last updated 21:00, 21:39 and 22:01 UTC on 12 December) and Rubinstein's report (22:19 UTC). The rows on unchecked results follow OpenAI's scope notes."
+      },
+      "source_refs": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "heading": "What is still missing",
+      "paragraphs": [
+        "A Lean check answers whether a statement is true. It does not tell anyone why, and it says nothing about the parts of the papers that were never formalized. Here, unlike in Alpöge's November release, there are human-readable manuscripts, but no number theorist has yet published a reading of them. Scientific American reports that mathematicians have already found bugs in some of the other OpenAI proofs, which may be easy to fix; it does not say which.",
+        "The early reactions are about method as much as truth. David Loeffler told Scientific American that the work “really doesn't seem to use any of the methods of contemporary number theory at all”, and that it left him worrying that thirty years of number theory might have been “completely on the wrong track”. Michael Harris said that “time will undoubtedly tell whether or not this is the kind of theory anyone will want to study.” Nestor Guillen compared the rush of announcements to looting, and Daniel Litt observed that spite has always motivated interesting work.",
+        "Priority is unsettled and both sides say so. Alpöge's claims of 7 December cover abc over number fields and, according to OpenAI's paper, the extended hypothesis, but no proofs have appeared. OpenAI's paper “makes no claims of priority” and says the work “was conducted independently of any knowledge about the proofs” in that announcement. It also mentions AI-assisted proofs of the extended hypothesis for totally real and CM fields announced by others after Alpöge's November release."
+      ],
+      "source_refs": [
+        1,
+        2,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "heading": "Why a quantum site cares about tensors",
+      "paragraphs": [
+        "The common tool of all three groups, arithmetic tensor geometry, builds on Strassen's asymptotic spectrum of tensors, a theory created to bound the complexity of matrix multiplication. The same mathematics governs a question in quantum information: how many copies of one entangled state of three or more parties can be turned into copies of another by local operations, in the limit of many copies. Christandl, Vrana and Zuiddam built the first infinite family of points of this spectrum, the quantum functionals, from the geometry of entanglement. If OpenAI's tensor methods hold up, they may also bear on that question; the manuscripts do not discuss it.",
+        "None of the three conjectures touches deployed cryptography. RSA, elliptic curves and lattice schemes do not rest on them, and Shor's algorithm is unaffected."
+      ],
+      "asks": [
+        "Will a number theorist publish a reading of the Riemann manuscript, and does its tensor step survive?",
+        "Do the remaining Lean files, Vojta and Leopoldt among them, pass independent reruns, and does the last Schanuel replay finish cleanly?",
+        "Which of the other OpenAI proofs contain bugs, and are they fixed?",
+        "Will Alpöge release proofs of his 7 December statements, and how do the two approaches compare?"
+      ],
+      "source_refs": [
+        1,
+        17
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenAI math repository: history entry for 12 December 2026",
+      "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+      "title": "OpenAI: The extended Riemann hypothesis for Dedekind zeta functions (manuscript)",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf"
+    },
+    {
+      "title": "OpenAI: The abc conjecture (manuscript)",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    },
+    {
+      "title": "OpenAI: Vojta's conjecture and strong Bombieri–Lang (manuscript)",
+      "url": "https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    },
+    {
+      "title": "OpenAI: Schanuel's conjecture (manuscript)",
+      "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf"
+    },
+    {
+      "title": "OpenAI: Lean scope note for the extended Riemann hypothesis (family 384)",
+      "url": "https://github.com/openai/math/blob/main/lean/docs/384.md"
+    },
+    {
+      "title": "OpenAI: Lean scope note for the Diophantine problems (family 383)",
+      "url": "https://github.com/openai/math/blob/main/lean/docs/383.md"
+    },
+    {
+      "title": "OpenAI: Lean scope note for arithmetic tensor geometry and transcendence (family 382)",
+      "url": "https://github.com/openai/math/blob/main/lean/docs/382.md"
+    },
+    {
+      "title": "Andrew Sutherland: the extended Riemann hypothesis, verification status",
+      "url": "https://math.mit.edu/~drew/erh/"
+    },
+    {
+      "title": "Andrew Sutherland: the abc conjecture, verification status",
+      "url": "https://math.mit.edu/~drew/abc/"
+    },
+    {
+      "title": "Andrew Sutherland: Schanuel's conjecture, verification status",
+      "url": "https://math.mit.edu/~drew/schanuel/"
+    },
+    {
+      "title": "Michael Rubinstein: an independent check of the Lean proof of the extended Riemann hypothesis",
+      "url": "https://mrubinst.github.io/openai-erh-lean-check/"
+    },
+    {
+      "title": "Scientific American: Math war erupts as OpenAI undercuts Anthropic proof claims (12 December 2026)",
+      "url": "https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/"
+    },
+    {
+      "title": "Levent Alpöge on X (7 December 2026)",
+      "url": "https://x.com/__alpoge__/status/2130080183470411888"
+    },
+    {
+      "title": "Noam Elkies: ABC implies Mordell (1991)",
+      "url": "https://doi.org/10.1155/S1073792891000144"
+    },
+    {
+      "title": "Levent Alpöge: announcement note on the Riemann hypothesis (20 November 2026)",
+      "url": "https://alpo.ge/remark.pdf"
+    },
+    {
+      "title": "Matthias Christandl, Péter Vrana and Jeroen Zuiddam: Universal points in the asymptotic spectrum of tensors",
+      "url": "https://arxiv.org/abs/1709.07851"
+    }
+  ],
+  "related_articles": [
+    "riemann-hypothesis-lean-proof",
+    "matrix-multiplication-exponent-nine-fourths",
+    "openai-yang-mills-existence"
+  ]
+}

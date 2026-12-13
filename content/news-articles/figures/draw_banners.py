@@ -1078,7 +1078,54 @@ def on_premises_lab():
     return svg(''.join(out))
 
 
+def openai_number_theory():
+    """Zeros on a critical line, two bars adding to a third, a triangle of wires, and a spiral path from 1 to e^z."""
+    out = [grid(0, 0, W, H, 40)]
+    # Critical strip with zeros on its centre line.
+    out.append(rect(90, 0, 120, H, 'fig-wash-1'))
+    out.append(line(150, 0, 150, H, 'fig-measure'))
+    for t in (14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33, 48.01, 49.77, 52.97, 56.45):
+        for y in (200 - t * 3.3, 200 + t * 3.3):
+            if 8 < y < H - 8:
+                out.append(circle(150, y, 6, 'fig-fill-1'))
+    # a + b = c: two bars laid end to end match a third; ticks mark prime factors.
+    x0, w1, w2 = 290, 40, 180
+    out.append(rect(x0, 130, w1, 34, 'fig-fill-muted-soft', 3))
+    out.append(rect(x0 + w1, 130, w2, 34, 'fig-wash-2', 3))
+    out.append(rect(x0, 236, w1 + w2, 34, 'fig-fill-2', 3))
+    out.append(line(x0, 110, x0, 290, 'fig-ref'))
+    out.append(line(x0 + w1 + w2, 110, x0 + w1 + w2, 290, 'fig-ref'))
+    for k in range(1, 4):
+        out.append(line(x0 + w1 + k * w2 / 4, 124, x0 + w1 + k * w2 / 4, 170, 'fig-link'))
+    for k in range(1, 9):
+        out.append(line(x0 + k * (w1 + w2) / 9, 230, x0 + k * (w1 + w2) / 9, 276, 'fig-link'))
+    # A tensor: three points of a plane joined by wires through a hub.
+    cx, cy, r = 680, 205, 105
+    tips = [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in (-math.pi / 2, math.pi / 6, 5 * math.pi / 6)]
+    out.append(path(tips, 'fig-ref', close=True))
+    for t in tips:
+        out.append(line(cx, cy, t[0], t[1], 'fig-line-2'))
+        out.append(circle(t[0], t[1], 17, 'fig-node'))
+    out.append(circle(cx, cy, 9, 'fig-fill-2'))
+    # The path u = exp(s z), 0 <= s <= 1, from 1 to e^z, winding once round 0.
+    ox, oy, sc = 1000, 205, 34
+    out.append(line(ox - 150, oy, ox + 170, oy, 'fig-axis'))
+    out.append(line(ox, oy - 185, ox, oy + 185, 'fig-axis'))
+    zr, zi = 1.3, 2 * math.pi + 0.9
+    pts = []
+    for i in range(401):
+        s = i / 400
+        m = math.exp(s * zr)
+        pts.append((ox + sc * m * math.cos(s * zi), oy - sc * m * math.sin(s * zi)))
+    out.append(path(pts, 'fig-line-1'))
+    out.append(circle(ox + sc, oy, 6, 'fig-fill-muted'))
+    out.append(circle(pts[-1][0], pts[-1][1], 7, 'fig-fill-1'))
+    out.append(circle(ox, oy, 4, 'fig-hollow'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'openai-abc-schanuel-extended-riemann': openai_number_theory,
     'google-quantum-computer-mit-on-premises': on_premises_lab,
     'ibm-quantum-investor-day-30-billion-projection': ibm_investor_day,
     'atom-computing-355-million-series-d': atom_series_d,
