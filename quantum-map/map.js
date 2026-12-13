@@ -424,7 +424,7 @@
       ts.forEach((t, i) => {
         ctx.beginPath();
         ctx.arc(x, y, r, -Math.PI / 2 + 2 * Math.PI * i / ts.length, -Math.PI / 2 + 2 * Math.PI * (i + 1) / ts.length);
-        ctx.strokeStyle = palette.thread[t.colour];
+        ctx.strokeStyle = t === MOVE_MARK ? palette.heading : palette.thread[t.colour];
         ctx.stroke();
       });
       claim([x - r - 2, y - r - 2, x + r + 2, y + r + 2]);
@@ -626,6 +626,8 @@
   }
   function drawThreads() {  // the rivers; returns place id → {e, ts: threads drawn through it}
     const marks = new Map();
+    if (moveView && moveData && moveData.byId.has(moveView))
+      for (const [id] of moveData.byId.get(moveView).uses) marks.set(id, {e: index.byId.get(id), ts: [MOVE_MARK]});
     if (!threadsOn.size || !threadData) return marks;
     ctx.lineCap = 'round';
     for (const t of threadData.list) {
@@ -675,6 +677,7 @@
     if (!t) return false;
     if (dir.open) closeDirections();
     selection = null;
+    moveView = null;
     threadView = id;
     if (!threadsOn.has(id)) setThreads([...threadsOn, id], false);
     const title = el('h2', {id: 'qmap-card-title', textContent: t.name, tabindex: '-1'});
@@ -712,6 +715,78 @@
     writeHash(true);
     request();
   }
+
+  // Proof moves (§A4 Arguments): a way of proving that recurs, where a thread is an idea that recurs. They have their
+  // own list in the Layers menu. A move's panel lists every result it decides, places by field and then papers, and
+  // its places are ringed on the map while the panel is open.
+  const MOVE_MARK = {};
+  let moveData = null, moving = null, moveView = null;
+  function loadMoves() {
+    if (!moving) moving = Promise.all([loadIndex(), fetch(`moves.json?v=${meta.version}`).then(r => r.json())])
+      .then(([, list]) => {
+        for (const a of list) a.uses = a.uses.filter(([id]) => index.byId.has(id));
+        moveData = {list, byId: new Map(list.map(a => [a.id, a]))};
+        request();
+        return moveData;
+      });
+    return moving;
+  }
+  const YIELDS = {impossibility: 'an impossibility', uniqueness: 'uniqueness', bound: 'a bound', existence: 'existence',
+    construction: 'a construction', equivalence: 'an equivalence'};
+  function moveButton(id, name) {
+    return el('button', {type: 'button', className: 'qmap-link', textContent: name, onclick: () => openMove(id, {fly: true, focus: true})});
+  }
+  function resultItem(head, conclusion, step) {
+    return el('li', {className: 'qmap-station'}, head, el('p', {textContent: conclusion}), el('p', {className: 'meta', textContent: step}));
+  }
+  async function openMove(id, {fly = false, instant = false, focus = false} = {}) {
+    const d = await loadMoves(), a = d.byId.get(id);
+    if (!a) return false;
+    if (dir.open) closeDirections();
+    selection = null;
+    threadView = null;
+    moveView = id;
+    const title = el('h2', {id: 'qmap-card-title', textContent: a.name, tabindex: '-1'});
+    const results = a.uses.length + a.papers.length;
+    const nodes = [el('button', {type: 'button', className: 'qmap-close', textContent: '×', ariaLabel: 'Close', onclick: () => { closeMove(); canvas.focus(); }}),
+      title, el('p', {className: 'kind', textContent: `Proof move · decides ${results} results · reaches ${YIELDS[a.yields] || a.yields}`}),
+      el('p', {className: 'summary', textContent: a.move}),
+      el('p', {className: 'qmap-instance'}, el('strong', {textContent: 'Smallest case. '}), a.instance)];
+    const byField = new Map();
+    for (const [pid, conclusion, step] of a.uses) {
+      const c = index.byId.get(pid).c;
+      if (!byField.has(c)) byField.set(c, []);
+      byField.get(c).push(resultItem(placeButton(pid), conclusion, step));
+    }
+    for (const [c, items] of [...byField].sort((x, y) => x[0] - y[0]))
+      nodes.push(el('h3', {textContent: continents[c].name}), el('ul', {}, ...items));
+    if (a.papers.length) nodes.push(el('h3', {textContent: 'In papers'}), el('ul', {}, ...a.papers.map(([pid, ptitle, conclusion, step]) =>
+      resultItem(el('a', {href: `../news/papers/${pid}/index.html`, textContent: ptitle}), conclusion, step))));
+    card.replaceChildren(...nodes);
+    card.hidden = false;
+    if (focus) title.focus({preventScroll: true});
+    const typeset = nodes.filter(n => /\\\(|\\\[/.test(n.textContent));
+    if (typeset.length) loadMathJax().then(() => MathJax.typesetPromise(typeset)).catch(() => {});
+    if (fly && a.uses.length) {
+      const pts = a.uses.map(([pid]) => index.byId.get(pid));
+      go(framing([Math.min(...pts.map(q => q.x)), Math.min(...pts.map(q => q.y)), Math.max(...pts.map(q => q.x)), Math.max(...pts.map(q => q.y))], 6), instant);
+    }
+    writeHash(true);
+    request();
+    return true;
+  }
+  function closeMove() {
+    if (!moveView) return;
+    moveView = null;
+    if (!selection) { card.hidden = true; card.replaceChildren(); }
+    writeHash(true);
+    request();
+  }
+  for (const b of host.querySelectorAll('.qmap-moves [data-move]')) b.addEventListener('click', () => {
+    const menu = b.closest('details');
+    if (menu) menu.open = false;
+    openMove(b.dataset.move, {fly: true, focus: true});
+  });
 
   // The route: its roads in the route colour (dashed where they leave something you already know), and a map of
   // place id → {e, n, r} for the numbered step markers (n = 0 marks a known place the route starts from).
@@ -846,6 +921,7 @@
     if (!e) return false;
     selection = {id, e, shape: null};
     threadView = null;
+    moveView = null;
     if (!dir.open) renderCard(e, null, focus);
     else markStep();
     if (fly) go(targetFor(e), instant);
@@ -924,8 +1000,8 @@
     let proved = null;  // the proof moves that decide a result here, and the other places they decide results in
     if (data && data.arg && data.arg.length) {
       proved = el('div', {className: 'qmap-proved'}, el('h3', {textContent: 'Proved the same way'}),
-        el('ul', {}, ...data.arg.map(([, name, , step, others, papers = []]) => el('li', {className: 'qmap-station'},
-          el('strong', {textContent: name}), el('p', {textContent: step}),
+        el('ul', {}, ...data.arg.map(([id, name, , step, others, papers = []]) => el('li', {className: 'qmap-station'},
+          el('strong', {}, moveButton(id, name)), el('p', {textContent: step}),
           el('p', {className: 'meta'}, 'Also in ', ...others.flatMap(([o], i) => i ? [', ', placeButton(o)] : [placeButton(o)])),
           ...(papers.length ? [el('p', {className: 'meta'}, 'In papers: ', ...papers.flatMap(([id, title], i) => {
             const link = el('a', {href: `../news/papers/${id}/index.html`, textContent: title});
@@ -1017,7 +1093,7 @@
   combobox(input, document.getElementById('qmap-results'), e => select(e.id, {fly: true}), {keep: true});
   document.addEventListener('keydown', ev => {
     if (ev.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) { ev.preventDefault(); input.focus(); input.select(); }
-    else if (ev.key === 'Escape' && card.contains(ev.target)) { deselect(); closeThread(); canvas.focus(); }
+    else if (ev.key === 'Escape' && card.contains(ev.target)) { deselect(); closeThread(); closeMove(); canvas.focus(); }
     else if (ev.key === 'Escape' && dirBox.contains(ev.target)) { closeDirections(); canvas.focus(); }
   });
 
@@ -1089,6 +1165,7 @@
   function openDirections(from, to, opts = {}) {
     dir.open = true;
     threadView = null;
+    moveView = null;
     dir.from = [...from];
     dir.to = to;
     card.hidden = true;
@@ -1116,6 +1193,7 @@
       const parts = [`@${Math.round(view.x)},${Math.round(view.y)},${+view.z.toFixed(2)}z`];
       if (selection) parts.push('place=' + selection.id);
       else if (threadView) parts.push('thread=' + threadView);
+      else if (moveView) parts.push('move=' + moveView);
       if (layers.size) parts.push('layers=' + LAYERS.filter(l => layers.has(l)).join(','));
       if (threadsOn.size) parts.push('threads=' + [...threadsOn].join(','));
       if (dir.open) parts.push(`dir=${dir.from.join(',')}..${dir.to || ''}`);
@@ -1133,6 +1211,7 @@
       else if (part.startsWith('layers=')) h.layers = part.slice(7).split(',');
       else if (part.startsWith('threads=')) h.threads = part.slice(8).split(',').filter(Boolean);
       else if (part.startsWith('thread=')) h.thread = decodeURIComponent(part.slice(7));
+      else if (part.startsWith('move=')) h.move = decodeURIComponent(part.slice(5));
       else if (part.startsWith('dir=')) {
         const [from, to] = decodeURIComponent(part.slice(4)).split('..');
         h.dir = {from: (from || '').split(',').filter(Boolean), to: to || null};
@@ -1149,6 +1228,8 @@
     else if (!h.place && selection) deselect();
     if (!h.place && h.thread && h.thread !== threadView) openThread(h.thread, {fly: !h.view, instant: initial, focus: !initial});
     else if (!h.thread && threadView) closeThread();
+    if (!h.place && !h.thread && h.move && h.move !== moveView) openMove(h.move, {fly: !h.view, instant: initial, focus: !initial});
+    else if (!h.move && moveView) closeMove();
   }
   window.addEventListener('hashchange', () => applyHash(false));
 
@@ -1160,6 +1241,7 @@
     layers: () => [...layers],
     threads: () => [...threadsOn],
     threadView: () => threadView,
+    moveView: () => moveView,
     stations: () => { const out = {}; if (threadData) for (const [id, list] of threadData.at) out[id] = list.map(([t]) => t.id); return out; },
     learned: () => [...learned],
     badges: () => { const z = view.z, out = {}; if (!layers.size || !layerData) return out;

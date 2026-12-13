@@ -77,7 +77,7 @@ def description_html(p):
 
 def map_moves(root, papers):
     """Proof moves (content/quantum-map/arguments.json) that a paper's method shares with places on the map:
-    (paper id, method number) -> [(move name, step in this paper, [(href, place name, conclusion)],
+    (paper id, method number) -> [(move id, move name, step in this paper, [(href, place name, conclusion)],
     [(href, other paper's title, conclusion)])], with hrefs relative to the paper's page."""
     path = root/'content/quantum-map/arguments.json'
     if not path.is_file(): return {}
@@ -90,13 +90,13 @@ def map_moves(root, papers):
         cites = a.get('papers', [])
         for pid, k, _, step in cites:
             others = [('../'+o.replace('/', '-')+'/index.html', titles[o], c) for o, _, c, _ in cites if o != pid and o in titles]
-            out.setdefault((pid, k), []).append((a['name'], step, uses, others))
+            out.setdefault((pid, k), []).append((a['id'], a['name'], step, uses, others))
     return out
 
 def moves_html(moves):
     out = ''
-    for name, step, uses, others in moves:
-        out += (f'<div class="paper-reuse"><p class="paper-reuse-label">Same move on the map</p><p><strong>{esc(name)}.</strong> {esc(step)}</p><ul>'
+    for mid, name, step, uses, others in moves:
+        out += (f'<div class="paper-reuse"><p class="paper-reuse-label">Same move on the map</p><p><strong><a href="../../../quantum-map/index.html#move={esc(mid)}">{esc(name)}</a>.</strong> {esc(step)}</p><ul>'
                 + ''.join(f'<li><a href="{esc(href)}">{esc(label)}</a>: {esc(said)}</li>' for href, label, said in uses + others) + '</ul></div>')
     return out
 

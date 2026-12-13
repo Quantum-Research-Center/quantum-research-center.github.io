@@ -115,6 +115,14 @@ html[data-theme=dark] .qmap { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7
 .qmap-thread[data-colour="13"] { background: var(--qmap-thread-13); }
 .qmap-layers .qmap-layers-head { margin: 12px 0 4px; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); clear: both; }
 .qmap-layers fieldset { max-height: calc(100dvh - 200px); overflow-y: auto; }
+.qmap-moves { font-size: 14px; }
+.qmap-moves ul { margin: 0; padding: 0; list-style: none; }
+.qmap-moves li { padding: 3px 0; }
+.qmap-controls .qmap-moves button { width: auto; height: auto; min-width: 0; padding: 0; font: 14px/1.4 var(--sans); color: var(--blue-strong);
+  background: none; border: 0; border-radius: 0; text-align: left; }
+.qmap-controls .qmap-moves button:hover { background: none; text-decoration: underline; }
+.qmap-card .qmap-instance { margin: 8px 0 0; }
+.qmap-moves p { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 .qmap-card .qmap-station { margin: 6px 0 0; }
 .qmap-card .qmap-station p { margin: 2px 0 0; }
 .qmap-thread-name { display: inline-flex; align-items: center; gap: 6px; }

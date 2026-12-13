@@ -379,6 +379,22 @@ class ThreadTests(unittest.TestCase):
         for t in m.threads:
             self.assertIn(f'value="{t["id"]}"', menu)
 
+    def test_moves_have_their_own_list_apart_from_the_threads(self):
+        m = qmap.load()
+        with tempfile.TemporaryDirectory() as tmp:
+            qmap.build_index(m, Path(tmp))
+            built = json.loads((Path(tmp) / 'moves.json').read_text())
+        self.assertEqual([a['id'] for a in built], [a['id'] for a in m.arguments])
+        for a, b in zip(m.arguments, built):
+            self.assertEqual(len(b['uses']), len(a['uses']))
+            self.assertEqual([q[0] for q in b['papers']], [q[0] for q in a.get('papers', [])])
+        moves, threads = qmap.move_list(m), qmap.thread_toggles(m)
+        for a in m.arguments:
+            self.assertIn(f'data-move="{a["id"]}"', moves)
+            self.assertNotIn(a['id'], threads)
+        self.assertNotIn('name="thread"', moves)
+        self.assertIn('Proof moves', moves)
+
 
 class ArgumentTests(unittest.TestCase):
     def errors(self, change):
@@ -474,11 +490,13 @@ class ArgumentTests(unittest.TestCase):
         spec.loader.exec_module(news)
         data = news.load_papers(ROOT)
         moves = news.map_moves(ROOT, data['papers'])
-        (name, said, places, _), = [x for x in moves[(paper, k)] if x[0] == a['name']]
+        (mid, name, said, places, _), = [x for x in moves[(paper, k)] if x[1] == a['name']]
+        self.assertEqual(mid, a['id'])
         self.assertEqual(said, step)
         self.assertIn(f'../../../quantum-map/places/{pid}.html', [h for h, _, _ in places])
         page = news.paper_page(next(p for p in data['papers'] if p['id'] == paper), None, None, moves)
         self.assertIn('Same move on the map', page)
+        self.assertIn(f'quantum-map/index.html#move={a["id"]}', page)
 
 
 class PlacePageTests(unittest.TestCase):
