@@ -36,6 +36,7 @@ content/quantum-map/           data (committed; private, not published)
   crosswalk.json               {"<site page path>": ["place-id", …]}: existing content → places (§A6 Layers)
   threads.json                 the deep ideas that run through many places (§A4 Threads)
   arguments.json               the proof moves that decide results in many places (§A4 Arguments)
+  strategies.json              the proof strategies that theorems in different fields share (§A4 Strategies)
   LOG.md                       one entry per session (§B9)
 quantum-map/
   build.py                     builder: place, check, report, build (picked up by scripts/build_all.py)
@@ -48,6 +49,7 @@ quantum-map/
   routes.json                  generated: prerequisite graph for directions
   layers.json                  generated: per place, how many site pages and papers or stories are about it
   threads.json                 generated: the threads, each with its course
+  moves.json, strategies.json  generated: the proof moves and the strategies, for their panels
   places/<id>.html             generated: one page per place that has a page body
 content/quantum-map/pages/<id>.md   hand-written body of a place page
 ```
@@ -220,7 +222,40 @@ Prerequisites and related links connect terms: to read about the Born rule you n
 
 **Admission.** A move enters only when it decides results at two places or more and at least three results in all, places and papers together, spanning at least two subfields; `check` enforces all three. The two places keep every move on the map, so that a paper is always linked to places that share its step. Candidates below the bar go in `LOG.md` until a page brings them to it. Write uses only for places whose derivation is written out, that is places with pages or a paper's method, so that the step can be checked against the text.
 
-**Shown.** A place card and a place page list, under **Proved the same way**, each move with the step at that place, the other places with their conclusions, and the papers. A paper's page (`scripts/paper_news.py`) shows **Same move on the map** under the method, with the step in the paper and the places and other papers that share it. Moves have their own list, **Proof moves**, in the Layers menu, kept apart from the Threads: a thread is an idea that recurs, a move is a way of proving that recurs. Choosing a move opens its panel (`#move=ID`): the schema, the smallest case, every place it decides grouped by field and every paper, each with its conclusion and step, while its places are ringed on the map. The builder writes the list from `arguments.json` into `moves.json`; move names on place cards, place pages and paper pages open the same panel.
+**Shown.** A place card and a place page list, under **Proved the same way**, each move with the step at that place, the other places with their conclusions, and the papers. A paper's page (`scripts/paper_news.py`) shows **Same move on the map** under the method, with the step in the paper and the places and other papers that share it. Choosing a move opens its panel (`#move=ID`): the schema, the smallest case, every place it decides grouped by field and every paper, each with its conclusion and step, while its places are ringed on the map. Moves are elementary steps inside the core of the map, so they are reached from cards and pages only; the Layers menu lists the Strategies instead (below). The builder writes `moves.json` from `arguments.json`.
+
+### Theorems (places of kind `result`)
+
+Prerequisite roads connect topics, and threads and moves connect ideas, but the results that make a field non-trivial are what a researcher compares. Every topic that has well-known theorems holds them as places of kind `result` inside it: the statement in the summary, in the site voice and with MathJax where it is clearer, the authors and year, and the original paper or a standard text in `sources`. A topic that is itself a theorem (Gleason's theorem, the Eastin–Knill theorem, the adiabatic theorem) is not duplicated; it stands for the theorem. Only established results go in, never conjectures dressed as theorems; a famous open conjecture (Zauner's) may be a result place if its summary says it is open and what is proved.
+
+### Strategies (`strategies.json`, an array)
+
+A move is one step inside a textbook derivation. A **strategy** is the plan of a whole proof that theorems in different fields share: the Lieb–Robinson light cone proves exponential clustering, the 1D area law, efficient lattice simulation and the stability of topological order; averaging and concentration of measure prove Page's theorem, canonical typicality, barren plateaus and the Hayden–Preskill decoding. A strategy is shown so that its theorems can be read side by side, each filling the same steps.
+
+```json
+{
+  "id": "light-cone",
+  "name": "Light-cone bound",
+  "question": "When can distant parts of a quantum many-body system be treated as independent?",
+  "idea": "Local Hamiltonians spread influence at a bounded speed …",
+  "engine": "lieb-robinson-theorem",
+  "steps": ["Bound how fast influence spreads", "Treat what lies outside the cone as independent", "Add the ingredient that reaches the conclusion"],
+  "instances": [["exponential-clustering", "The Lieb–Robinson bound for the gapped Hamiltonian.", "A correlation … is written through \\(A(t)\\) …", "The gap \\(\\Delta\\): …"]],
+  "breaks": "The bound concerns locality, so it says nothing about interactions that decay slowly …"
+}
+```
+
+- **`question`**: the kind of question the strategy answers, so a reader can recognise a new problem it fits.
+- **`idea`**: why it works, in two or three sentences.
+- **`engine`** (optional): the place of the lemma the strategy rests on.
+- **`steps`**: two to four steps, stated generally.
+- **`instances`**: `[place id, one sentence per step]`. Each sentence says how that theorem fills the step, checked against the derivation in the theorem's sources; the last step names what this case adds that the others lack.
+- **`breaks`**: where the analogy breaks: what the strategy does not cover, and how the instances differ.
+
+**Admission.** At least three instances at placed results or topics, spanning at least two subfields; `check` enforces both. Prefer strategies whose instances lie in different fields: the payoff is a pattern only the whole map shows.
+
+**Shown.** The Layers menu lists the **Strategies**, apart from the Threads. Choosing one opens its panel (`#strategy=ID`): the question, the idea, the tool it rests on, the steps, then the theorems side by side, either each theorem with its sentence for every step or step by step across the theorems, and where the analogy breaks; its theorems are ringed on the map. A place card and a place page show **Strategies used here** with this theorem's sentence for each step and the other theorems proved the same way.
+
 
 ## A5. The builder (`quantum-map/build.py`)
 
@@ -284,6 +319,7 @@ A new place goes inside its parent's territory:
 - neighbouring coastlines do not overlap.
 - every thread has a unique id and colour, a name, an idea and at least three stations; each station is a placed place (not a field), appears once and says how the idea appears there; no gap names a place the map now has.
 - every argument has a unique kebab-case id, a name, a move, an instance and a valid `yields`; each use is a placed place (not a field), appears once, and gives both the conclusion and the step; each paper use cites an approved paper once, one of its methods, the conclusion and the step; a move has at least two places, three results with its papers, and two subfields.
+- every strategy has a unique kebab-case id, a name, a question, an idea, two to four steps and where the analogy breaks; each instance is a placed result or topic, appears once and has one sentence per step; an engine, if given, is a placed place; a strategy has at least three instances across two subfields.
 
 ### Report (`report`)
 

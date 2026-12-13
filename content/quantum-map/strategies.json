@@ -1,0 +1,498 @@
+[
+  {
+    "id": "light-cone",
+    "name": "Light-cone bound",
+    "question": "When can distant parts of a quantum many-body system be treated as independent?",
+    "idea": "Local Hamiltonians spread influence at a bounded speed: an operator evolved for a time \\(t\\) stays, up to an exponentially small tail, within a distance \\(vt\\) of where it started. Each result below turns that one estimate into independence of distant regions, then adds one ingredient to reach its own conclusion.",
+    "engine": "lieb-robinson-theorem",
+    "steps": [
+      "Bound how fast influence spreads",
+      "Treat what lies outside the cone as independent",
+      "Add the ingredient that reaches the conclusion"
+    ],
+    "instances": [
+      [
+        "exponential-clustering",
+        "The Lieb–Robinson bound for the gapped Hamiltonian.",
+        "A correlation \\(\\langle AB\\rangle-\\langle A\\rangle\\langle B\\rangle\\) is written through \\(A(t)\\) for times up to about \\(d/v\\), while \\(A(t)\\) and \\(B\\) still nearly commute.",
+        "The gap \\(\\Delta\\): filtering out frequencies below \\(\\Delta\\) makes the remaining part decay in time, so correlations fall as \\(e^{-d/\\xi}\\) with \\(\\xi\\) of order \\(v/\\Delta\\)."
+      ],
+      [
+        "hastings-1d-area-law",
+        "The Lieb–Robinson bound for a gapped chain.",
+        "Correlations across a cut decay exponentially, and the ground state near the cut is reached by an operation localized around it.",
+        "One dimension: a cut is a single point, so only a bounded amount of entanglement can cross it, \\(e^{O(\\log d/\\Delta)}\\)."
+      ],
+      [
+        "haah-local-simulation",
+        "The Lieb–Robinson bound for any lattice Hamiltonian, gapped or not.",
+        "Evolving a region for a short time depends only on its neighbourhood, so the global evolution splits into overlapping patches whose seams cost errors exponentially small in the overlap.",
+        "Nothing more: simulating each patch separately costs \\(nt\\,\\mathrm{polylog}(nt/\\epsilon)\\) gates in all."
+      ],
+      [
+        "bravyi-hastings-verstraete-entanglement",
+        "The Lieb–Robinson bound for the dynamics that prepares a state.",
+        "Regions farther apart than \\(vt\\) stay almost uncorrelated, whatever product state the dynamics starts from.",
+        "Topological order: its logical operators span the whole system, so preparing it takes a time that grows linearly with the system size."
+      ],
+      [
+        "quasi-adiabatic-continuation",
+        "The Lieb–Robinson bound along a path of gapped Hamiltonians.",
+        "The generator that carries the ground state along the path, filtered in time, is a sum of quasi-local terms.",
+        "The gap along the path: the two ground states are related by a quasi-local unitary of finite depth, which defines a gapped phase."
+      ],
+      [
+        "bhm-stability",
+        "The Lieb–Robinson bound, through quasi-adiabatic continuation.",
+        "A weak local perturbation, carried through the quasi-local unitary, stays local.",
+        "Local indistinguishability of the ground states: no local term can tell them apart, so the perturbation splits them by at most \\(e^{-\\Omega(L)}\\) and the gap survives."
+      ],
+      [
+        "lsm-hastings-oshikawa",
+        "The Lieb–Robinson bound for a gapped two-dimensional magnet.",
+        "Threading a flux quantum through the system is done by a quasi-local unitary if the gap stays open.",
+        "Half-integer spin per unit cell: the twist changes the crystal momentum, so it produces a second low-energy state, and a unique gapped ground state is impossible without topological order."
+      ]
+    ],
+    "breaks": "The bound concerns locality, so it says nothing about interactions that decay slowly with distance, where light cones become polynomial or disappear. In the gapped results the gap does the essential work and the light cone only makes its consequences local; simulation needs no gap at all. The bound controls how fast information moves, not whether a system thermalizes."
+  },
+  {
+    "id": "average-then-concentrate",
+    "name": "Average, then concentrate",
+    "question": "What does a typical state, unitary or circuit do, when no single one can be analysed?",
+    "idea": "Average the quantity over the uniform (Haar) measure, or over a design that matches its first moments, where symmetry makes the average computable. Then show that in high dimension almost every instance lies within an exponentially small distance of the average: by Lévy's lemma, a function that changes slowly on a sphere of dimension \\(d\\) deviates from its mean by \\(\\epsilon\\) with probability at most \\(e^{-c\\,d\\,\\epsilon^2}\\). A typical instance then behaves like the average one.",
+    "steps": [
+      "Average the quantity over random instances",
+      "Bound the fluctuations about the average in high dimension",
+      "Conclude what a typical instance does"
+    ],
+    "instances": [
+      [
+        "page-theorem",
+        "Entanglement entropy of the smaller part, averaged over random pure states of \\(m\\times n\\) dimensions: \\(\\ln m-m/2n\\).",
+        "Fluctuations about the average shrink as the total dimension grows (made into an exponential bound by Hayden, Leung and Winter 2006).",
+        "Almost every state of a large system is nearly maximally entangled between a small part and the rest."
+      ],
+      [
+        "canonical-typicality",
+        "Reduced state of a small part, averaged over pure states in an energy window: the Gibbs-like state of that part.",
+        "Lévy's lemma: the trace distance to the average is exponentially unlikely to exceed a small value.",
+        "Almost every pure state of system and bath looks thermal on the system, with no ensemble postulated."
+      ],
+      [
+        "mcclean-barren-plateau",
+        "Gradient of a cost function, averaged over random parameterized circuits: zero.",
+        "If the circuits form a 2-design, the variance of the gradient is exponentially small in the number of qubits.",
+        "A typical starting point lies on a flat plateau; resolving the gradient takes exponentially many shots."
+      ],
+      [
+        "kernel-exponential-concentration",
+        "Kernel value between two encoded data points, averaged over the embedding.",
+        "For expressive, global or noisy embeddings the variance is exponentially small in the number of qubits.",
+        "Kernel values for different inputs cannot be told from a constant with polynomially many shots, so the model cannot learn."
+      ],
+      [
+        "hastings-superadditivity",
+        "Output entropy of a channel built from random unitaries, for a given input.",
+        "Lévy's lemma with a net over all product inputs: every product input gives nearly maximal output entropy.",
+        "A maximally entangled input to the channel and its conjugate gives provably lower output entropy, so minimum output entropy is not additive."
+      ],
+      [
+        "hayden-preskill-mirror",
+        "Correlation between a reference for the diary and the black hole left behind, averaged over a Haar-random scrambling unitary.",
+        "The decoupling bound: on average it is exponentially small in the number of further radiated qubits, and typical unitaries are close to the average.",
+        "A few qubits of radiation after the diary falls in suffice to decode it from outside."
+      ]
+    ],
+    "breaks": "Concentration describes random instances, and physical systems are seldom random: Page's curve needs dynamics that scramble, and barren plateaus need circuits expressive enough to look like designs, so structured circuits escape them. The same fact is welcome in thermalization and capacity theory and fatal for variational training."
+  },
+  {
+    "id": "twirl-and-schur",
+    "name": "Average over a symmetry group",
+    "question": "How can a general state, channel or estimator be reduced to a handful of numbers?",
+    "idea": "If a task is unchanged by a group of symmetries, averaging (twirling) any candidate over the group gives a candidate that is just as good and commutes with the group. Schur's lemma then fixes its form up to one number for each irreducible block, so the general problem reduces to a small one.",
+    "steps": [
+      "Find the symmetry of the task",
+      "Average the object over the group",
+      "Schur's lemma leaves one number per irreducible block"
+    ],
+    "instances": [
+      [
+        "wigner-eckart-theorem",
+        "Rotations of an atom act on states and on tensor operators.",
+        "Tensor operators transform as irreducible representations of \\(SU(2)\\).",
+        "A matrix element is a Clebsch–Gordan coefficient times a single reduced matrix element, and selection rules follow."
+      ],
+      [
+        "rb-exponential-decay",
+        "Average gate fidelity is unchanged by conjugating the noise with Clifford gates.",
+        "Random Clifford sequences average the noise over the Clifford group, a unitary 2-design.",
+        "Any gate-independent noise becomes depolarizing, with one parameter \\(p\\) read off from an exponential decay."
+      ],
+      [
+        "gisin-theorem",
+        "States of two systems that are unchanged by \\(U\\otimes U\\).",
+        "Averaging any state over \\(U\\otimes U\\) gives a Werner state.",
+        "One parameter, the weight of the antisymmetric part, describes the family; for it Werner found entangled states with a local hidden-variable model."
+      ],
+      [
+        "hashing-bound",
+        "Distillation treats both members of each pair alike.",
+        "Random bilateral rotations turn any two-qubit state into a Bell-diagonal state.",
+        "Only four Bell weights remain, and hashing distils \\(1-H(p)\\) ebits per pair."
+      ],
+      [
+        "optimal-universal-cloning",
+        "Cloning should work equally well for every input state.",
+        "Averaging a cloner over \\(U^{\\otimes N}\\) on the input and \\(U^{\\otimes M}\\) on the output gives a covariant cloner that is no worse.",
+        "Covariant cloners act on the symmetric subspace with few parameters; optimizing them gives fidelity \\(5/6\\) for one qubit to two."
+      ],
+      [
+        "postselection-technique",
+        "A key-distribution protocol treats all its signals alike: permutation symmetry.",
+        "Averaging over permutations; Schur–Weyl duality pairs permutations with \\(U^{\\otimes n}\\).",
+        "Every permutation-invariant state is dominated by a mixture of i.i.d. states, so security against collective attacks gives security against all attacks."
+      ],
+      [
+        "tomography-sample-complexity",
+        "Estimating \\(\\rho\\) from \\(\\rho^{\\otimes n}\\), which is unchanged by permutations of the copies.",
+        "Schur–Weyl duality splits \\(n\\) copies into blocks labelled by Young diagrams.",
+        "Measuring the Young diagram estimates the spectrum, and building on it gives the optimal \\(\\Theta(dr/\\epsilon^2)\\) copies."
+      ]
+    ],
+    "breaks": "Twirling needs the task, not only the object, to be symmetric: randomized benchmarking stops measuring the gate fidelity when noise depends on the gate, and twirled distillation throws away structure that an unsymmetric state had. Schur's lemma gives the form; the remaining numbers still have to be optimized or measured."
+  },
+  {
+    "id": "fixed-point-threshold",
+    "name": "Iterate a map; the threshold is its fixed point",
+    "question": "Why do so many questions in the field have a sharp threshold?",
+    "idea": "Repeat one step: a level of encoding, a round of distillation, a coarse-graining. If one step maps an error \\(\\epsilon\\) to about \\(c\\,\\epsilon^k\\) with \\(k>1\\), repeating it drives the error to zero below the unstable fixed point \\(\\epsilon^*=c^{-1/(k-1)}\\) and away from zero above it. The threshold of the whole process is that fixed point.",
+    "steps": [
+      "Define one step that maps a quantity to an improved version",
+      "Find the fixed points of the map",
+      "Below the unstable fixed point, repeat to reach the stable one"
+    ],
+    "instances": [
+      [
+        "aharonov-ben-or-threshold",
+        "One level of concatenation maps a component's failure rate \\(p\\) to about \\(c\\,p^2\\).",
+        "Fixed points at \\(0\\) and at the threshold \\(p_{\\text{th}}=1/c\\).",
+        "Below \\(p_{\\text{th}}\\), \\(k\\) levels give \\((cp)^{2^k}/c\\), so polylogarithmic overhead reaches any accuracy."
+      ],
+      [
+        "bravyi-haah-distillation",
+        "One round of 15-to-1 distillation maps a magic state's error \\(\\epsilon\\) to \\(35\\epsilon^3\\).",
+        "Unstable fixed point near \\(\\epsilon=1/\\sqrt{35}\\approx0.17\\).",
+        "Below it, each round multiplies the cost by 15 and cubes the error, so the overhead is polylogarithmic in the target accuracy."
+      ],
+      [
+        "briegel-repeater",
+        "One nesting level swaps two links and purifies, mapping their fidelity to a new fidelity.",
+        "Purification has a threshold fidelity below which it makes pairs worse.",
+        "Above it, nesting keeps the fidelity at a working level at a cost polynomial in distance."
+      ],
+      [
+        "wilson-rg-fixed-points",
+        "One coarse-graining step maps the couplings \\(K\\) to new couplings \\(K'\\).",
+        "A critical point is an unstable fixed point; the eigenvalues of the map there give the critical exponents.",
+        "Away from it the flow runs to a trivial fixed point, ordered or disordered, which is why phases are robust and transitions sharp."
+      ],
+      [
+        "algorithmic-cooling-limit",
+        "One round of compression and reset maps the qubits' polarizations to new ones.",
+        "The rounds converge to the fixed point of that map.",
+        "Its value, about \\(2^{n-2}\\epsilon\\) for small reset polarization \\(\\epsilon\\), is the cooling limit."
+      ]
+    ],
+    "breaks": "Concatenation and distillation are designed to improve the quantity faster than linearly near zero; the renormalization map is given by nature, and its fixed point is a phase transition, not a design target. Real thresholds also depend on correlated noise and on the cost of each step, which the one-number map leaves out."
+  },
+  {
+    "id": "polynomial-degree",
+    "name": "Bound the degree of a polynomial",
+    "question": "How can one prove that few queries, gates or uses of an input cannot do a task?",
+    "idea": "What a quantum algorithm outputs after \\(T\\) uses of its input is a polynomial of degree at most about \\(T\\) in the input, or a trigonometric polynomial in a parameter. A polynomial of low degree cannot change sharply or match a function of high degree, so the degree a task needs bounds the uses from below; and polynomials of the right degree can be implemented, which bounds them from above.",
+    "steps": [
+      "Write the output as a polynomial in the input or a parameter",
+      "Bound its degree by the number of uses",
+      "Compare with the degree the task needs"
+    ],
+    "instances": [
+      [
+        "polynomial-method",
+        "Acceptance probability of a \\(T\\)-query algorithm, as a function of the input bits.",
+        "Each query raises the degree of the amplitudes by at most one, so the probability has degree at most \\(2T\\).",
+        "OR has approximate degree \\(\\Theta(\\sqrt N)\\) and parity degree \\(N\\): Grover search is optimal and parity needs \\(N/2\\) queries."
+      ],
+      [
+        "aaronson-shi-collision",
+        "Acceptance probability, averaged over relabellings of the input function, as a polynomial in a few numbers.",
+        "Degree at most \\(2T\\).",
+        "A polynomial that separates one-to-one from two-to-one functions needs degree \\(\\Omega(N^{1/3})\\)."
+      ],
+      [
+        "no-fast-forwarding",
+        "A Hamiltonian built from an input string whose evolution for time \\(t\\) reveals the string's parity.",
+        "A simulation using fewer than about \\(t\\) queries would compute parity with fewer queries.",
+        "Parity needs \\(N/2\\) queries by the polynomial method, so simulating for time \\(t\\) needs \\(\\Omega(t)\\) queries."
+      ],
+      [
+        "bfnv-average-case-hardness",
+        "Output probability of a circuit whose gates are interpolated between a worst-case circuit and random ones.",
+        "It is a polynomial of low degree in the interpolation parameter.",
+        "Its values at random circuits determine its value at the worst case, so computing it on average is as hard as in the worst case."
+      ],
+      [
+        "parameter-shift-theorem",
+        "Expectation value as a function of one rotation angle.",
+        "A trigonometric polynomial of degree one in \\(\\theta\\).",
+        "Two values determine it, so the exact derivative is a difference of values at \\(\\theta\\pm\\pi/2\\)."
+      ],
+      [
+        "qsp-polynomial-theorem",
+        "The block of a signal-processing circuit, as a function of the signal \\(x\\).",
+        "With \\(d\\) uses of the signal it is a polynomial of degree \\(d\\) with definite parity.",
+        "Every bounded polynomial of that kind is attainable, so the cost of a task is the degree of the polynomial that approximates it."
+      ]
+    ],
+    "breaks": "The method sees only the input–output function, so it cannot use structure in how the input is stored, and for some problems polynomials give weak bounds that the adversary method beats. In parameter shifts and signal processing the same degree count is a tool for algorithms rather than a limit."
+  },
+  {
+    "id": "dual-certificate",
+    "name": "Optimize, then certify with the dual",
+    "question": "How can one prove that no strategy, measurement or algorithm does better than a given one?",
+    "idea": "Write the best achievable value as a convex optimization, usually a semidefinite program, over measurements, states or correlations. Any feasible point of the dual program is a certificate that bounds every strategy at once, and when the two values meet, a strategy and its certificate prove each other optimal.",
+    "steps": [
+      "Write the best value as a convex optimization",
+      "Exhibit a solution of the dual",
+      "Matching values prove optimality"
+    ],
+    "instances": [
+      [
+        "helstrom-holevo-bound",
+        "Best probability of telling \\(\\rho\\) from \\(\\sigma\\), over two-outcome measurements.",
+        "The dual certificate is built from the positive part of \\(\\rho-\\sigma\\).",
+        "With equal priors the optimum is \\(\\tfrac12+\\tfrac12T(\\rho,\\sigma)\\), reached by projecting onto that positive part."
+      ],
+      [
+        "tsirelsons-bound",
+        "Largest CHSH value over quantum states and observables.",
+        "A sum of squares: \\(2\\sqrt2\\,I\\) minus the CHSH operator is a sum of squares of operators.",
+        "No quantum strategy exceeds \\(2\\sqrt2\\), and the singlet with Pauli measurements reaches it."
+      ],
+      [
+        "npa-hierarchy",
+        "Quantum value of a Bell inequality, over moment matrices of the observables.",
+        "Each level of the hierarchy is a semidefinite relaxation whose value bounds the quantum one from above.",
+        "Converging upper bounds for any Bell inequality, used to certify device-independent protocols."
+      ],
+      [
+        "adversary-method-tight",
+        "Quantum query complexity of a function.",
+        "The general adversary bound is a semidefinite program whose dual is a span program.",
+        "The dual solution is an algorithm, so the bound is tight up to a constant factor for every function."
+      ],
+      [
+        "diamond-norm-sdp",
+        "Worst-case distinguishability of two channels, using an ancilla.",
+        "A semidefinite program and its dual with equal values.",
+        "The diamond distance is computed efficiently and comes with a certificate."
+      ],
+      [
+        "witness-theorem-horodecki",
+        "Whether \\(\\rho\\) lies in the convex set of separable states.",
+        "The separating-hyperplane theorem, the geometric form of duality.",
+        "An observable negative on \\(\\rho\\) and nonnegative on every separable state certifies the entanglement."
+      ]
+    ],
+    "breaks": "Duality certifies an optimum only for problems that are convex; separability is convex but NP-hard to optimize over, so its dual certificates exist without being easy to find. Hierarchies such as NPA converge from one side only, and for entangled provers the limit may be unreachable, as MIP* = RE shows."
+  },
+  {
+    "id": "positive-weights",
+    "name": "Positive weights can be sampled",
+    "question": "When can a classical computer simulate a quantum process efficiently?",
+    "idea": "Write the quantum quantity as a sum or integral over classical configurations: paths, phase-space points or basis states. If every weight is nonnegative, the sum is an average over a probability distribution and Monte Carlo sampling estimates it; with negative or complex weights the samples cancel and the cost grows exponentially. Where the negativity sits is where a quantum advantage, and the sign problem, live.",
+    "steps": [
+      "Expand the quantity over classical configurations",
+      "Check that every weight is nonnegative",
+      "Sample the configurations as a probability distribution"
+    ],
+    "instances": [
+      [
+        "feynman-kac-formula",
+        "The imaginary-time propagator \\(e^{-tH}\\), as a sum over Brownian paths.",
+        "Each path's weight \\(e^{-\\int V}\\) is positive.",
+        "Path-integral and diffusion Monte Carlo sample it."
+      ],
+      [
+        "perron-frobenius-theorem",
+        "The ground state of a stoquastic Hamiltonian, in its computational basis.",
+        "The off-diagonal elements of \\(-H\\) are nonnegative, so \\(e^{-tH}\\) has nonnegative entries.",
+        "The ground state has nonnegative amplitudes, which quantum Monte Carlo samples as a distribution."
+      ],
+      [
+        "sign-problem-np-hard",
+        "Fermionic or frustrated Hamiltonians, expanded the same way.",
+        "Weights take both signs; the average sign shrinks exponentially with system size and inverse temperature.",
+        "A general cure would solve NP-hard problems, so the negativity cannot be removed in general."
+      ],
+      [
+        "veitch-positive-wigner-simulation",
+        "A circuit, written through the discrete Wigner functions of its states, gates and measurements.",
+        "For stabilizer operations in odd dimension all are nonnegative.",
+        "Sample phase-space trajectories classically; magic states must be negative for any speed-up."
+      ],
+      [
+        "gaussian-simulability",
+        "Gaussian states, operations and homodyne measurements, in phase space.",
+        "Their Wigner functions are Gaussian probability densities.",
+        "Track means and covariances; a non-Gaussian element is needed for advantage."
+      ],
+      [
+        "glauber-sudarshan-p",
+        "A state of light as a mixture of coherent states with weight \\(P(\\alpha)\\).",
+        "If \\(P\\ge0\\), the light is a classical random field.",
+        "Nonclassical light, squeezed or single-photon, is exactly where \\(P\\) fails to be a probability."
+      ],
+      [
+        "hudson-theorem",
+        "A pure state, through its Wigner function.",
+        "Nonnegative exactly for Gaussian states, and for stabilizer states in odd finite dimension.",
+        "Negativity singles out the states that can carry a computational advantage."
+      ]
+    ],
+    "breaks": "Positivity is sufficient for sampling but not necessary for efficient simulation: Clifford circuits on qubits and free fermions are easy for algebraic reasons, not positive ones. Positivity also depends on the chosen basis or representation; a sign problem in one basis may vanish in another, though finding that basis is itself hard."
+  },
+  {
+    "id": "rate-then-integrate",
+    "name": "Bound the rate, then integrate",
+    "question": "How fast can a quantum process run, and how many steps must a task take?",
+    "idea": "Choose a quantity that must change by a fixed amount for the task to succeed, show that each step or each unit of time changes it by at most a small amount, and divide. The work is in choosing the quantity: the distance between runs with different inputs, the overlap with the initial state, or the information about a parameter.",
+    "steps": [
+      "Choose a measure the task must change by a fixed amount",
+      "Bound its change per step or per unit time",
+      "Divide to bound the steps or time needed"
+    ],
+    "instances": [
+      [
+        "bbbv-lower-bound",
+        "The squared distance between runs with and without a marked item, summed over all \\(N\\) possible items; success needs it to be \\(\\Omega(N)\\).",
+        "After \\(T\\) queries the sum is at most \\(4T^2\\).",
+        "\\(4T^2=\\Omega(N)\\), so \\(T=\\Omega(\\sqrt N)\\): Grover search is optimal."
+      ],
+      [
+        "mandelstam-tamm-bound",
+        "The overlap \\(|\\braket{\\psi_0}{\\psi_t}|\\), which must fall from one to zero.",
+        "Its rate of change is bounded by the energy spread, \\(\\Delta E/\\hbar\\).",
+        "Reaching an orthogonal state takes at least \\(\\pi\\hbar/2\\Delta E\\)."
+      ],
+      [
+        "margolus-levitin-bound",
+        "The real part of the overlap with the initial state.",
+        "An inequality on the cosine bounds how fast it can fall by the mean energy above the ground state.",
+        "Reaching an orthogonal state takes at least \\(\\pi\\hbar/2\\langle E\\rangle\\)."
+      ],
+      [
+        "heisenberg-scaling-noon",
+        "The quantum Fisher information about a phase, which sets the best precision.",
+        "Each use of the phase can add at most the square of the generator's spread, so \\(N\\) uses give at most \\(N^2\\) times it.",
+        "Precision cannot beat \\(1/N\\): the Heisenberg limit."
+      ],
+      [
+        "noise-kills-heisenberg",
+        "The quantum Fisher information with noisy uses of the phase.",
+        "Simulating each noisy use by a classical mixture of channels bounds the information per use by a constant.",
+        "The information grows only linearly in \\(N\\), so precision scales as \\(1/\\sqrt N\\) with at most a constant gain."
+      ]
+    ],
+    "breaks": "The bound is only as good as the measure: the simple hybrid measure fails for many problems, which is why adversary methods exist, and speed limits are loose for most states. Query bounds count oracle steps and speed limits count time; they share the arithmetic, not the physics."
+  },
+  {
+    "id": "decoupling",
+    "name": "Decouple from the reference",
+    "question": "When can a receiver recover quantum information, or a party be sure who holds it?",
+    "idea": "Purify the information with a reference system. If what the receiver lacks ends up uncorrelated with the reference, then by Uhlmann's theorem the receiver's systems hold a purification of the reference, and a decoding operation exists. Recovering quantum information becomes showing that something else learned nothing.",
+    "engine": "uhlmann-theorem",
+    "steps": [
+      "Purify the information with a reference",
+      "Show the leftover system is nearly uncorrelated with the reference",
+      "Uhlmann's theorem gives an operation on what remains"
+    ],
+    "instances": [
+      [
+        "knill-laflamme-theorem",
+        "The code space, purified by a reference; errors act on the code.",
+        "The condition \\(PE_a^\\dagger E_bP=c_{ab}P\\) says that the environment's record of which error occurred does not depend on the encoded state.",
+        "A recovery operation exists that works for every encoded state."
+      ],
+      [
+        "lsd-theorem",
+        "Half of a maximally entangled state, sent through \\(n\\) uses of the channel.",
+        "A random code leaves the environment nearly uncorrelated with the reference when the rate is below the coherent information.",
+        "The receiver can decode, so the coherent information is an achievable rate."
+      ],
+      [
+        "state-merging-theorem",
+        "The state \\(\\psi_{ABR}\\), with \\(R\\) the reference.",
+        "A random measurement on \\(A\\) leaves \\(R\\) nearly uncorrelated with what remains of \\(A\\).",
+        "Bob holds a purification of \\(R\\) and rebuilds \\(A\\) locally, at a cost of \\(S(A|B)\\) ebits."
+      ],
+      [
+        "hayden-preskill-mirror",
+        "A diary thrown into an old black hole, purified by a reference outside.",
+        "After a scrambling time the remaining black hole is nearly uncorrelated with the reference.",
+        "Whoever holds the early and late radiation holds a purification of the reference and can decode the diary."
+      ],
+      [
+        "almheiri-dong-harlow",
+        "Bulk operators as logical operators of the boundary theory.",
+        "The complement of a boundary region carries no information about bulk operators inside the region's entanglement wedge.",
+        "Those bulk operators can be reconstructed on the region alone: AdS/CFT as erasure correction."
+      ],
+      [
+        "mayers-lo-chau-bit-commitment",
+        "A bit commitment, with everything Alice keeps treated as the purifying system.",
+        "Concealment means Bob's state is nearly the same for either committed bit.",
+        "Uhlmann's theorem gives Alice a unitary on her own systems that switches the commitment, so no protocol is also binding."
+      ]
+    ],
+    "breaks": "The bit-commitment result uses the step in reverse, as an attack rather than a decoder. Decoupling proves that a decoder exists without saying how to build an efficient one: for black holes and holographic codes the decoder may be exponentially complex, which is a separate question."
+  },
+  {
+    "id": "map-to-statistical-mechanics",
+    "name": "Map to a classical statistical-mechanics model",
+    "question": "Where does a quantum threshold or transition sit, and what governs it?",
+    "idea": "Rewrite the quantum quantity as the partition function or correlation function of a classical model, in one dimension more or with disorder. A known phase transition of the classical model then locates the quantum threshold, and its universality class gives the exponents.",
+    "steps": [
+      "Rewrite the quantity as a classical partition function",
+      "Identify the classical model and its phase transition",
+      "Translate the transition back"
+    ],
+    "instances": [
+      [
+        "quantum-classical-mapping",
+        "The ground state of a \\(d\\)-dimensional quantum system, through the path integral in imaginary time.",
+        "A classical model in \\(d+1\\) dimensions, anisotropic by the dynamical exponent \\(z\\).",
+        "The quantum critical point is a classical critical point; the transverse-field Ising chain is the two-dimensional Ising model."
+      ],
+      [
+        "surface-code-threshold",
+        "The probability that optimal decoding fails, summed over error chains in each logical class.",
+        "A random-bond Ising model on the Nishimori line, with error rate as temperature and disorder.",
+        "The decoding threshold is the ordering transition, near 10.3% for independent bit flips."
+      ],
+      [
+        "mipt-entanglement-transition",
+        "Entanglement entropy along trajectories of random circuits with measurements.",
+        "For Haar gates, averaged entropies become free energies of a classical model of permutations, percolation in a limit.",
+        "The volume-law to area-law transition is that model's ordering transition."
+      ],
+      [
+        "kramers-wannier-duality",
+        "The 2D Ising partition function at high temperature.",
+        "The same model at a dual low temperature.",
+        "A unique transition must sit at the self-dual point, located exactly before Onsager solved the model."
+      ]
+    ],
+    "breaks": "The mappings are exact for the averaged or optimal quantity and approximate otherwise: practical decoders have lower thresholds than the Nishimori point, and the measurement-induced transition maps cleanly only at infinite qudit dimension. Kramers–Wannier duality relates the model to itself rather than to a new one."
+  }
+]

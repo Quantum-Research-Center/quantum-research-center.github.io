@@ -151,13 +151,15 @@ class Grid:
 # Data -----------------------------------------------------------------------------------------------------------
 
 class Map:
-    def __init__(self, world, files, layout=None, threads=None, arguments=None):
+    def __init__(self, world, files, layout=None, threads=None, arguments=None, strategies=None):
         """world: list of continents; files: {continent id: list of places}; layout: the onion survey's
         parameters (layout.json), or None for the plain placement score; threads: the deep ideas that run through
         many places (threads.json, §A4 Threads); arguments: the proof moves that decide results in several places
-        (arguments.json, §A4 Arguments)."""
+        (arguments.json, §A4 Arguments); strategies: the proof strategies shared by theorems in different fields
+        (strategies.json, §A4 Strategies)."""
         self.world, self.files, self.layout, self.threads = world, files, layout, threads or []
         self.arguments = arguments or []
+        self.strategies = strategies or []
         self.papers = {}  # approved papers that arguments may cite: id -> {title, methods}; load() fills it
         self.places, self.home, self.duplicates = {}, {}, []
         for home, entries in [('world', world)] + sorted(files.items()):
@@ -190,6 +192,13 @@ class Map:
     def continent(self, pid):
         chain = [pid] + self.ancestors(pid)
         return chain[-1]
+
+    def subfield(self, pid):
+        """The subfield a place lies in (itself if it is one), or its continent above the subfield level."""
+        for a in [pid] + self.ancestors(pid):
+            if self.places[a]['kind'] in ('subfield', 'continent'):
+                return a
+        return pid
 
     def depth(self, pid):
         return len(self.ancestors(pid))
@@ -231,9 +240,11 @@ def load(data=DATA):
     world = json.loads((data / 'world.json').read_text())
     files = {path.stem: json.loads(path.read_text()) for path in sorted((data / 'places').glob('*.json'))}
     layout, threads, arguments = data / 'layout.json', data / 'threads.json', data / 'arguments.json'
+    strategies = data / 'strategies.json'
     m = Map(world, files, json.loads(layout.read_text()) if layout.is_file() else None,
             json.loads(threads.read_text()) if threads.is_file() else None,
-            json.loads(arguments.read_text()) if arguments.is_file() else None)
+            json.loads(arguments.read_text()) if arguments.is_file() else None,
+            json.loads(strategies.read_text()) if strategies.is_file() else None)
     m.papers = paper_index()
     return m
 
@@ -746,6 +757,7 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
     errors += graph_errors(m)
     errors += thread_errors(m)
     errors += argument_errors(m)
+    errors += strategy_errors(m)
     errors += geometry_errors(m)
     errors += page_errors(m, root)
     if baseline:
@@ -1600,15 +1612,78 @@ def move_index(m):
             for a in m.arguments]
 
 
-def move_list(m):
-    """The Proof moves list in the Layers menu, kept apart from the Threads: a thread is an idea that recurs, a move
-    is a way of proving that recurs. Each button opens the move's panel and marks the places it decides."""
-    if not m.arguments:
+def strategy_errors(m):
+    """A strategy is a proof strategy shared by theorems in different subfields: a question, an idea, two to four
+    steps, at least three instances, each a placed place with one sentence per step, and where the analogy breaks."""
+    errors = []
+    ids = Counter(x.get('id') for x in m.strategies)
+    for x in m.strategies:
+        sid = x.get('id')
+        where = f'strategy {sid}:'
+        if not isinstance(sid, str) or not ID.match(sid):
+            errors.append(f'{where} id must be kebab-case')
+        if ids[sid] > 1:
+            errors.append(f'{where} id is used twice')
+        for key in ('name', 'question', 'idea', 'breaks'):
+            if not isinstance(x.get(key), str) or not x[key].strip() or PLACEHOLDER.search(x[key]):
+                errors.append(f'{where} needs a {key}')
+        steps = x.get('steps')
+        if not (isinstance(steps, list) and 2 <= len(steps) <= 4 and all(isinstance(t, str) and t.strip() for t in steps)):
+            errors.append(f'{where} needs two to four steps')
+            continue
+        engine = x.get('engine')
+        if engine is not None and (engine not in m.places or 'pos' not in m.places[engine]):
+            errors.append(f'{where} engine {engine} must be a placed place')
+        seen, parents = set(), set()
+        for inst in x.get('instances', []):
+            if not (isinstance(inst, list) and len(inst) == 1 + len(steps) and all(isinstance(t, str) for t in inst)):
+                errors.append(f'{where} each instance is [place id, one sentence per step]')
+                continue
+            pid = inst[0]
+            if pid not in m.places:
+                errors.append(f'{where} unknown place {pid}')
+            elif m.places[pid]['kind'] in ('continent', 'subfield') or 'pos' not in m.places[pid]:
+                errors.append(f'{where} {pid} must be a placed result or topic')
+            else:
+                parents.add(m.subfield(pid))
+            if pid in seen:
+                errors.append(f'{where} {pid} is an instance twice')
+            seen.add(pid)
+            if any(not t.strip() or PLACEHOLDER.search(t) for t in inst[1:]):
+                errors.append(f'{where} {pid} needs a sentence for every step')
+        if len(seen) < 3:
+            errors.append(f'{where} a strategy needs at least three instances')
+        elif len(parents) < 2:
+            errors.append(f'{where} its instances must span at least two subfields')
+    return errors
+
+
+def strategy_links(m):
+    """place id -> [[strategy id, name, steps, this place's sentence for each step, [other instances]], …]."""
+    out = defaultdict(list)
+    for x in m.strategies:
+        inst = [i for i in x.get('instances', []) if i[0] in m.places]
+        for i in inst:
+            out[i[0]].append([x['id'], x['name'], x['steps'], i[1:], [o[0] for o in inst if o[0] != i[0]]])
+    return out
+
+
+def strategy_index(m):
+    """strategies.json: every strategy with its question, idea, steps, instances and where the analogy breaks."""
+    return [{'id': x['id'], 'name': x['name'], 'question': x['question'], 'idea': x['idea'], 'steps': x['steps'],
+             'engine': x.get('engine'), 'instances': [i for i in x['instances'] if i[0] in m.places and 'pos' in m.places[i[0]]],
+             'breaks': x['breaks']} for x in m.strategies]
+
+
+def strategy_list(m):
+    """The Strategies list in the Layers menu, kept apart from the Threads: a thread is an idea that recurs, a
+    strategy is a way of proving that recurs across fields. Each button opens the strategy's panel."""
+    if not m.strategies:
         return ''
-    items = ''.join(f'<li><button type="button" class="qmap-link" data-move="{a["id"]}">{html.escape(a["name"])}</button></li>'
-                    for a in m.arguments)
-    return (f'<div class="qmap-moves"><p class="qmap-layers-head">Proof moves</p><ul>{items}</ul><p>A proof move is one '
-            'step of reasoning that decides results in several places and papers. Choose one to see where.</p></div>')
+    items = ''.join(f'<li><button type="button" class="qmap-link" data-strategy="{x["id"]}">{html.escape(x["name"])}</button></li>'
+                    for x in m.strategies)
+    return (f'<div class="qmap-strategies"><p class="qmap-layers-head">Strategies</p><ul>{items}</ul><p>A strategy is a '
+            'way of proving that theorems in different fields share. Choose one to compare them step by step.</p></div>')
 
 
 def thread_course(m, ids):
@@ -1652,8 +1727,8 @@ def site_href(href):
 def build_index(m, out, pages=None, walk=None):
     """Write search.json (every place, compact), cards/<continent>.json (what a place card shows), routes.json
     (the prerequisite graph that directions search), layers.json (per place, how many site pages and how many
-    papers and news stories are about it), threads.json (the threads and their courses) and moves.json (the proof
-    moves and the results they decide); return a hash."""
+    papers and news stories are about it), threads.json (the threads and their courses), moves.json (the proof
+    moves and the results they decide) and strategies.json (the proof strategies and their theorems); return a hash."""
     pages = catalogue() if pages is None else pages
     walk = crosswalk() if walk is None else walk
     items = layer_items(m, pages, walk)
@@ -1670,6 +1745,7 @@ def build_index(m, out, pages=None, walk=None):
             leads[prereq].append(pid)
     by_name = lambda ids: sorted(ids, key=lambda x: m.places[x]['name'].lower())
     args = argument_links(m)
+    strats = strategy_links(m)
     search, cards = [], defaultdict(dict)
     for pid, p in sorted(m.places.items()):
         if 'pos' not in p:
@@ -1682,7 +1758,8 @@ def build_index(m, out, pages=None, walk=None):
                         for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'site'],
                 'pap': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind'], 'd': i.get('date', '')}
                         for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'papers'],
-                'src': p.get('sources', []), 'arg': args.get(pid, [])}
+                'src': p.get('sources', []), 'arg': args.get(pid, []),
+                'str': [[sid, name, vals, others] for sid, name, _, vals, others in strats.get(pid, [])]}
         for layer, key in (('site', 'res'), ('papers', 'pap')):
             if card[key]:
                 layers[layer][pid] = len(card[key])
@@ -1695,7 +1772,8 @@ def build_index(m, out, pages=None, walk=None):
               'effort': {pid: p['effort'] for pid, p in sorted(m.places.items()) if p.get('effort', 1) != 1}}
     digest = hashlib.sha256()
     for name, data in [('search.json', search), ('routes.json', routes), ('layers.json', layers),
-                       ('threads.json', thread_index(m)), ('moves.json', move_index(m))] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
+                       ('threads.json', thread_index(m)), ('moves.json', move_index(m)),
+                       ('strategies.json', strategy_index(m))] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
         text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
         (out / name).write_text(text)
         digest.update(name.encode() + text.encode())
@@ -1741,6 +1819,7 @@ def build_place_pages(m, out, items=None):
             leads[x].append(pid)
     ref = PlaceHref(m)
     args = argument_links(m)
+    strats = strategy_links(m)
     up = '../../'
     by_name = lambda xs: sorted(xs, key=lambda x: m.places[x]['name'].lower())
     for pid in ids:
@@ -1778,8 +1857,19 @@ def build_place_pages(m, out, items=None):
                 for aid, name, _, step, others, cites in uses)
             return '<h2>Proved the same way</h2>' + blocks
 
+        def strategies(uses):
+            if not uses:
+                return ''
+            return '<h2>Strategies used here</h2>' + ''.join(
+                f'<h3><a href="../index.html#strategy={sid}">{html.escape(name)}</a></h3><dl class="place-steps">' +
+                ''.join(f'<dt>{html.escape(t)}</dt><dd>{html.escape(v, quote=False)}</dd>' for t, v in zip(steps, vals)) +
+                '</dl><ul class="place-list">' +
+                ''.join(f'<li><a href="{ref(o)}">{html.escape(m.places[o]["name"])}</a>'
+                        f'{"" if m.places[o].get("page") else " <span>on the map</span>"}</li>' for o in others) + '</ul>'
+                for sid, name, steps, vals, others in uses)
+
         own = items.get(pid, [])
-        extra = (proved(args.get(pid, [])) +
+        extra = (strategies(strats.get(pid, [])) + proved(args.get(pid, [])) +
                  places('Before this', by_name(p.get('prereqs', []))) + places('Where it leads', by_name(leads[pid])) +
                  places('Related', by_name(p.get('related', []))) +
                  pages('On this site', [i for i in own if LAYER_OF[i['kind']] == 'site']) +
@@ -1839,7 +1929,7 @@ def build_page(m, out, index, top, version, nav=True):
     header = site_logo('news-brand', '../index.html') + site_navigation('quantum-map/index.html') if nav else ''
     page = ((ROOT / 'quantum-map/template.html.in').read_text().replace('<!-- NAV -->', header)
             .replace('<!-- DIRECTORY -->', directory(m)).replace('<!-- THREADS -->', thread_toggles(m))
-            .replace('<!-- MOVES -->', move_list(m))
+            .replace('<!-- STRATEGIES -->', strategy_list(m))
             .replace('<!-- DATA -->', f'<script id="map-data" type="application/json">{data}</script>'))
     (out / 'index.html').write_text('<!-- Generated by quantum-map/build.py; edit template.html.in, map.css and map.js. -->\n'
                                     + version_assets(page, out))

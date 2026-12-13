@@ -628,6 +628,8 @@
     const marks = new Map();
     if (moveView && moveData && moveData.byId.has(moveView))
       for (const [id] of moveData.byId.get(moveView).uses) marks.set(id, {e: index.byId.get(id), ts: [MOVE_MARK]});
+    if (strategyView && strategyData && strategyData.byId.has(strategyView))
+      for (const [id] of strategyData.byId.get(strategyView).instances) marks.set(id, {e: index.byId.get(id), ts: [MOVE_MARK]});
     if (!threadsOn.size || !threadData) return marks;
     ctx.lineCap = 'round';
     for (const t of threadData.list) {
@@ -678,6 +680,7 @@
     if (dir.open) closeDirections();
     selection = null;
     moveView = null;
+    strategyView = null;
     threadView = id;
     if (!threadsOn.has(id)) setThreads([...threadsOn, id], false);
     const title = el('h2', {id: 'qmap-card-title', textContent: t.name, tabindex: '-1'});
@@ -745,6 +748,7 @@
     if (dir.open) closeDirections();
     selection = null;
     threadView = null;
+    strategyView = null;
     moveView = id;
     const title = el('h2', {id: 'qmap-card-title', textContent: a.name, tabindex: '-1'});
     const results = a.uses.length + a.papers.length;
@@ -765,8 +769,7 @@
     card.replaceChildren(...nodes);
     card.hidden = false;
     if (focus) title.focus({preventScroll: true});
-    const typeset = nodes.filter(n => /\\\(|\\\[/.test(n.textContent));
-    if (typeset.length) loadMathJax().then(() => MathJax.typesetPromise(typeset)).catch(() => {});
+    typeset(nodes);
     if (fly && a.uses.length) {
       const pts = a.uses.map(([pid]) => index.byId.get(pid));
       go(framing([Math.min(...pts.map(q => q.x)), Math.min(...pts.map(q => q.y)), Math.max(...pts.map(q => q.x)), Math.max(...pts.map(q => q.y))], 6), instant);
@@ -782,10 +785,90 @@
     writeHash(true);
     request();
   }
-  for (const b of host.querySelectorAll('.qmap-moves [data-move]')) b.addEventListener('click', () => {
+
+  // Strategies (§A4 Strategies): a way of proving that theorems in different fields share. The panel gives the
+  // question it answers, the idea and its steps, then shows every theorem filling the same steps, read by theorem
+  // or step by step, and where the analogy breaks. Its theorems are ringed on the map while the panel is open.
+  const STRATEGY_MARK = {};
+  let strategyData = null, strategizing = null, strategyView = null, strategyByStep = false;
+  function loadStrategies() {
+    if (!strategizing) strategizing = Promise.all([loadIndex(), fetch(`strategies.json?v=${meta.version}`).then(r => r.json())])
+      .then(([, list]) => {
+        for (const x of list) x.instances = x.instances.filter(([id]) => index.byId.has(id));
+        strategyData = {list, byId: new Map(list.map(x => [x.id, x]))};
+        request();
+        return strategyData;
+      });
+    return strategizing;
+  }
+  function strategyButton(id, name) {
+    return el('button', {type: 'button', className: 'qmap-link', textContent: name, onclick: () => openStrategy(id, {fly: true, focus: true})});
+  }
+  function stepList(steps, says) {
+    return el('dl', {className: 'qmap-steps'}, ...steps.flatMap((step, i) => [el('dt', {textContent: step}), el('dd', {textContent: says[i]})]));
+  }
+  function strategyBody(x) {  // the theorems side by side: each filling every step, or each step across the theorems
+    const field = pid => continents[index.byId.get(pid).c].name;
+    if (!strategyByStep) return [el('ul', {}, ...x.instances.map(([pid, ...says]) => el('li', {className: 'qmap-station'},
+      el('strong', {}, placeButton(pid)), el('span', {className: 'meta', textContent: ` · ${field(pid)}`}), stepList(x.steps, says))))];
+    return x.steps.flatMap((step, i) => [el('h4', {textContent: `${i + 1}. ${step}`}),
+      el('ul', {}, ...x.instances.map(([pid, ...says]) => el('li', {className: 'qmap-station'}, el('strong', {}, placeButton(pid)), el('p', {textContent: says[i]}))))]);
+  }
+  async function openStrategy(id, {fly = false, instant = false, focus = false} = {}) {
+    const d = await loadStrategies(), x = d.byId.get(id);
+    if (!x) return false;
+    if (dir.open) closeDirections();
+    selection = null;
+    threadView = null;
+    moveView = null;
+    strategyView = id;
+    const title = el('h2', {id: 'qmap-card-title', textContent: x.name, tabindex: '-1'});
+    const fields = new Set(x.instances.map(([pid]) => index.byId.get(pid).c));
+    const body = el('div', {}, ...strategyBody(x));
+    const views = [['By theorem', false], ['Step by step', true]].map(([label, byStep]) => {
+      const b = el('button', {type: 'button', textContent: label, ariaPressed: String(strategyByStep === byStep), onclick: () => {
+        strategyByStep = byStep;
+        for (const v of views) v.setAttribute('aria-pressed', String(v === b));
+        body.replaceChildren(...strategyBody(x));
+        typeset([body]);
+      }});
+      return b;
+    });
+    const nodes = [el('button', {type: 'button', className: 'qmap-close', textContent: '×', ariaLabel: 'Close', onclick: () => { closeStrategy(); canvas.focus(); }}),
+      title, el('p', {className: 'kind', textContent: `Strategy · ${x.instances.length} theorems in ${fields.size} ${fields.size === 1 ? 'field' : 'fields'}`}),
+      el('p', {className: 'qmap-question'}, el('strong', {textContent: 'The question. '}), x.question),
+      el('p', {className: 'summary', textContent: x.idea})];
+    if (x.engine && index.byId.has(x.engine)) nodes.push(el('p', {className: 'meta'}, 'The tool it rests on: ', placeButton(x.engine)));
+    nodes.push(el('h3', {textContent: 'The steps'}), el('ol', {className: 'qmap-step-names'}, ...x.steps.map(t => el('li', {textContent: t}))),
+      el('h3', {textContent: 'Side by side'}), el('div', {className: 'qmap-actions qmap-views', role: 'group', ariaLabel: 'Arrange the theorems'}, ...views), body,
+      el('h3', {textContent: 'Where the analogy breaks'}), el('p', {textContent: x.breaks}));
+    card.replaceChildren(...nodes);
+    card.hidden = false;
+    if (focus) title.focus({preventScroll: true});
+    typeset(nodes);
+    if (fly && x.instances.length) {
+      const pts = x.instances.map(([pid]) => index.byId.get(pid));
+      go(framing([Math.min(...pts.map(q => q.x)), Math.min(...pts.map(q => q.y)), Math.max(...pts.map(q => q.x)), Math.max(...pts.map(q => q.y))], 6), instant);
+    }
+    writeHash(true);
+    request();
+    return true;
+  }
+  function typeset(nodes) {
+    const list = nodes.filter(n => /\\\(|\\\[/.test(n.textContent));
+    if (list.length) loadMathJax().then(() => MathJax.typesetPromise(list)).catch(() => {});
+  }
+  function closeStrategy() {
+    if (!strategyView) return;
+    strategyView = null;
+    if (!selection) { card.hidden = true; card.replaceChildren(); }
+    writeHash(true);
+    request();
+  }
+  for (const b of host.querySelectorAll('.qmap-strategies [data-strategy]')) b.addEventListener('click', () => {
     const menu = b.closest('details');
     if (menu) menu.open = false;
-    openMove(b.dataset.move, {fly: true, focus: true});
+    openStrategy(b.dataset.strategy, {fly: true, focus: true});
   });
 
   // The route: its roads in the route colour (dashed where they leave something you already know), and a map of
@@ -922,6 +1005,7 @@
     selection = {id, e, shape: null};
     threadView = null;
     moveView = null;
+    strategyView = null;
     if (!dir.open) renderCard(e, null, focus);
     else markStep();
     if (fly) go(targetFor(e), instant);
@@ -1009,6 +1093,18 @@
           }))] : [])))));
       nodes.push(proved);
     }
+    let strategies = null;  // the strategies a theorem here is proved by, with how it fills each step
+    if (data && data.str && data.str.length) {
+      strategies = el('div', {className: 'qmap-proved'}, el('h3', {textContent: 'Strategies used here'}),
+        el('ul', {}, ...data.str.map(([id, name, says, others]) => {
+          const steps = strategyData && strategyData.byId.get(id);
+          return el('li', {className: 'qmap-station'}, el('strong', {}, strategyButton(id, name)),
+            steps ? stepList(steps.steps, says) : el('p', {textContent: says[says.length - 1]}),
+            el('p', {className: 'meta'}, 'Also proved this way: ', ...others.flatMap((o, i) => i ? [', ', placeButton(o)] : [placeButton(o)])));
+        })));
+      nodes.push(strategies);
+      if (!strategyData) loadStrategies().then(() => { if (selection && selection.e === e) renderCard(e, data, false); });
+    }
     if (data && data.pg) nodes.push(el('p', {className: 'qmap-more'}, el('a', {href: data.pg, textContent: `Read the full page on ${e.name}`})));
     if (data) {
       const kids = data.kids || [];
@@ -1022,8 +1118,7 @@
         ...(items.length > first ? [el('details', {}, el('summary', {textContent: `${items.length - first} more`}), el('ul', {}, ...items.slice(first).map(item)))] : [])];
       nodes.push(...list('On this site', data.res), ...list('Papers and news', data.pap));
       if (data.src) nodes.push(el('details', {}, el('summary', {textContent: 'Sources'}), el('ul', {}, ...data.src.map(t => el('li', {textContent: t})))));
-      const typeset = [summary, proved].filter(n => n && /\\\(|\\\[/.test(n.textContent));
-      if (typeset.length) loadMathJax().then(() => MathJax.typesetPromise(typeset)).catch(() => {});
+      typeset([summary, proved, strategies].filter(Boolean));
     }
     card.replaceChildren(...nodes);
     card.hidden = false;
@@ -1093,7 +1188,7 @@
   combobox(input, document.getElementById('qmap-results'), e => select(e.id, {fly: true}), {keep: true});
   document.addEventListener('keydown', ev => {
     if (ev.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) { ev.preventDefault(); input.focus(); input.select(); }
-    else if (ev.key === 'Escape' && card.contains(ev.target)) { deselect(); closeThread(); closeMove(); canvas.focus(); }
+    else if (ev.key === 'Escape' && card.contains(ev.target)) { deselect(); closeThread(); closeMove(); closeStrategy(); canvas.focus(); }
     else if (ev.key === 'Escape' && dirBox.contains(ev.target)) { closeDirections(); canvas.focus(); }
   });
 
@@ -1166,6 +1261,7 @@
     dir.open = true;
     threadView = null;
     moveView = null;
+    strategyView = null;
     dir.from = [...from];
     dir.to = to;
     card.hidden = true;
@@ -1194,6 +1290,7 @@
       if (selection) parts.push('place=' + selection.id);
       else if (threadView) parts.push('thread=' + threadView);
       else if (moveView) parts.push('move=' + moveView);
+      else if (strategyView) parts.push('strategy=' + strategyView);
       if (layers.size) parts.push('layers=' + LAYERS.filter(l => layers.has(l)).join(','));
       if (threadsOn.size) parts.push('threads=' + [...threadsOn].join(','));
       if (dir.open) parts.push(`dir=${dir.from.join(',')}..${dir.to || ''}`);
@@ -1212,6 +1309,7 @@
       else if (part.startsWith('threads=')) h.threads = part.slice(8).split(',').filter(Boolean);
       else if (part.startsWith('thread=')) h.thread = decodeURIComponent(part.slice(7));
       else if (part.startsWith('move=')) h.move = decodeURIComponent(part.slice(5));
+      else if (part.startsWith('strategy=')) h.strategy = decodeURIComponent(part.slice(9));
       else if (part.startsWith('dir=')) {
         const [from, to] = decodeURIComponent(part.slice(4)).split('..');
         h.dir = {from: (from || '').split(',').filter(Boolean), to: to || null};
@@ -1230,6 +1328,8 @@
     else if (!h.thread && threadView) closeThread();
     if (!h.place && !h.thread && h.move && h.move !== moveView) openMove(h.move, {fly: !h.view, instant: initial, focus: !initial});
     else if (!h.move && moveView) closeMove();
+    if (!h.place && !h.thread && !h.move && h.strategy && h.strategy !== strategyView) openStrategy(h.strategy, {fly: !h.view, instant: initial, focus: !initial});
+    else if (!h.strategy && strategyView) closeStrategy();
   }
   window.addEventListener('hashchange', () => applyHash(false));
 
@@ -1242,6 +1342,7 @@
     threads: () => [...threadsOn],
     threadView: () => threadView,
     moveView: () => moveView,
+    strategyView: () => strategyView,
     stations: () => { const out = {}; if (threadData) for (const [id, list] of threadData.at) out[id] = list.map(([t]) => t.id); return out; },
     learned: () => [...learned],
     badges: () => { const z = view.z, out = {}; if (!layers.size || !layerData) return out;

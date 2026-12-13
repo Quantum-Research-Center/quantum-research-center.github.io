@@ -379,21 +379,76 @@ class ThreadTests(unittest.TestCase):
         for t in m.threads:
             self.assertIn(f'value="{t["id"]}"', menu)
 
-    def test_moves_have_their_own_list_apart_from_the_threads(self):
+    def test_strategies_have_their_own_list_apart_from_the_threads(self):
         m = qmap.load()
         with tempfile.TemporaryDirectory() as tmp:
             qmap.build_index(m, Path(tmp))
-            built = json.loads((Path(tmp) / 'moves.json').read_text())
-        self.assertEqual([a['id'] for a in built], [a['id'] for a in m.arguments])
-        for a, b in zip(m.arguments, built):
-            self.assertEqual(len(b['uses']), len(a['uses']))
-            self.assertEqual([q[0] for q in b['papers']], [q[0] for q in a.get('papers', [])])
-        moves, threads = qmap.move_list(m), qmap.thread_toggles(m)
-        for a in m.arguments:
-            self.assertIn(f'data-move="{a["id"]}"', moves)
-            self.assertNotIn(a['id'], threads)
-        self.assertNotIn('name="thread"', moves)
-        self.assertIn('Proof moves', moves)
+            built = json.loads((Path(tmp) / 'strategies.json').read_text())
+            self.assertEqual([a['id'] for a in json.loads((Path(tmp) / 'moves.json').read_text())], [a['id'] for a in m.arguments])
+        self.assertEqual([x['id'] for x in built], [x['id'] for x in m.strategies])
+        for x, b in zip(m.strategies, built):
+            self.assertEqual([i[0] for i in b['instances']], [i[0] for i in x['instances']])
+            self.assertEqual(b['steps'], x['steps'])
+        menu, threads = qmap.strategy_list(m), qmap.thread_toggles(m)
+        for x in m.strategies:
+            self.assertIn(f'data-strategy="{x["id"]}"', menu)
+            self.assertNotIn(x['id'], threads)
+        self.assertNotIn('name="thread"', menu)
+        self.assertNotIn('data-move', menu)
+        self.assertIn('Strategies', menu)
+
+
+class StrategyTests(unittest.TestCase):
+    def errors(self, change):
+        m = qmap.load()
+        m.strategies = json.loads(json.dumps(m.strategies))
+        change(m.strategies[0], m)
+        return qmap.strategy_errors(m)
+
+    def test_committed_strategies_are_valid(self):
+        m = qmap.load()
+        self.assertGreaterEqual(len(m.strategies), 3)
+        self.assertEqual(qmap.strategy_errors(m), [])
+
+    def test_every_instance_fills_every_step_once_at_a_real_place(self):
+        def unknown(x, m): x['instances'].append(['no-such-place'] + ['A sentence.'] * len(x['steps']))
+        def twice(x, m): x['instances'].append(list(x['instances'][0]))
+        def short(x, m): x['instances'][0] = x['instances'][0][:-1]
+        def silent(x, m): x['instances'][0][1] = ' '
+        def field(x, m): x['instances'].append(['quantum-computing'] + ['A sentence.'] * len(x['steps']))
+        def steps(x, m): x['steps'] = x['steps'][:1]
+        def few(x, m): del x['instances'][2:]
+        def question(x, m): x['question'] = ''
+        def engine(x, m): x['engine'] = 'no-such-place'
+        for change, message in [(unknown, 'unknown place no-such-place'), (twice, 'an instance twice'),
+                                (short, 'one sentence per step'), (silent, 'a sentence for every step'),
+                                (field, 'placed result or topic'), (steps, 'two to four steps'),
+                                (few, 'at least three instances'), (question, 'needs a question'), (engine, 'engine')]:
+            with self.subTest(message):
+                self.assertTrue(any(message in e for e in self.errors(change)), self.errors(change))
+
+    def test_a_strategy_must_cross_subfields(self):
+        m = qmap.load()
+        first = m.strategies[0]['instances'][0][0]
+        same = [p for p, v in m.places.items() if m.subfield(p) == m.subfield(first) and v['kind'] == 'result'][:3]
+        def narrow(x, m): x['instances'] = [[p] + ['A sentence.'] * len(x['steps']) for p in same]
+        self.assertTrue(any('at least two subfields' in e for e in self.errors(narrow)))
+
+    def test_strategies_reach_cards_and_pages(self):
+        m = qmap.load()
+        x = m.strategies[0]
+        pid, says = x['instances'][0][0], x['instances'][0][1:]
+        here = next(l for l in qmap.strategy_links(m)[pid] if l[0] == x['id'])
+        self.assertEqual(here[1:4], [x['name'], x['steps'], says])
+        self.assertEqual(here[4], [i[0] for i in x['instances'][1:]])
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / 'places').mkdir()
+            qmap.build_index(m, out)
+            cards = {}
+            for f in (out / 'cards').glob('*.json'):
+                cards.update(json.loads(f.read_text()))
+        self.assertEqual(cards[pid]['str'][0][:3], [x['id'], x['name'], says])
 
 
 class ArgumentTests(unittest.TestCase):

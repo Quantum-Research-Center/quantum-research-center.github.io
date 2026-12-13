@@ -52,5 +52,6 @@ scripts/.generated-manifest.json
 /quantum-map/layers.json
 /quantum-map/threads.json
 /quantum-map/moves.json
+/quantum-map/strategies.json
 /quantum-map/cards/
 /quantum-map/places/

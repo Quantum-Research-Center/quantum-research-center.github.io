@@ -620,3 +620,11 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Test fixture `few` in `ArgumentTests` now also clears `papers`, since the first move has papers.
 - Checked by eye: the 2611.09814 paper page and the Observables place page (no MathJax errors, no overflow at 390 px).
 - Report after: place pages 13; 8 moves, 15 places, 28 papers. Problems: none. / Relocations: none.
+
+## 2026-12-13 — Theorems as places; strategies across fields
+- The site owner found the proof moves opaque: they linked textbook facts in the core of the map, not the non-trivial theories that make each topic. Decided: first put each topic's well-known theorems on the map, then connect theorems by the strategies of their proofs.
+- Added 461 places of kind `result` inside 342 topics (§A4 Theorems), each with its statement, authors and year, and the original paper or a standard text. Topics that are themselves theorems stand for the theorem and were not duplicated; topics with no well-known theorem (most engineering topics) got none rather than a filler.
+- Added `strategies.json` (§A4 Strategies): ten strategies with 59 instances. Light-cone bound (7), Average then concentrate (6), Average over a symmetry group (7), Iterate a map with the threshold at its fixed point (5), Bound the degree of a polynomial (6), Optimize then certify with the dual (6), Positive weights can be sampled (7), Bound the rate then integrate (5), Decouple from the reference (6), Map to a classical statistical-mechanics model (4). Each instance fills every step from its own derivation; each strategy says where the analogy breaks.
+- The Layers menu lists Strategies in place of the Proof moves; moves stay on cards and pages, where they explain derivations. Strategy panel at `#strategy=ID`, with the theorems by theorem or step by step; cards and pages show **Strategies used here**.
+- Report after: 956 places (461 results); 10 strategies; 8 moves. Problems: none. / Relocations: none.
+- Next: theorems for topics added later; strategies whose instances so far lie in one field (polynomial degree) should gain a physics instance before more are added.
