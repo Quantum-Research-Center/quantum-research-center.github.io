@@ -1,0 +1,89 @@
+[
+  {
+    "stem": "01-shared-labels",
+    "title": "Shared Labels",
+    "question": "What does it take to let several parties see the same label, and how does matrix multiplication fit in?",
+    "prerequisites": "Vectors, bases, and matrix multiplication.",
+    "example": "One label written in three notebooks, against three labels written in pairs around a triangle.",
+    "method": "Read a tensor as the list of label assignments that occur together, and read contraction as moving an index.",
+    "pitfall": "A label seen by three parties does not contain three independent pairwise labels.",
+    "sections": [
+      {
+        "id": "section-1-1",
+        "number": "1.1",
+        "title": "One label seen by several parties",
+        "subsections": [
+          "A tensor records which labels occur together",
+          "Independent labels multiply"
+        ]
+      },
+      {
+        "id": "section-1-2",
+        "number": "1.2",
+        "title": "Wires",
+        "subsections": [
+          "A wire is an identity matrix",
+          "Contracting with a wire moves an index"
+        ]
+      },
+      {
+        "id": "section-1-3",
+        "number": "1.3",
+        "title": "The triangle of wires multiplies matrices",
+        "subsections": [
+          "Three wires around a triangle",
+          "Reading the tensor as an algorithm"
+        ]
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "stem": "02-local-maps",
+    "title": "What Local Maps Can Do",
+    "question": "Which tensors can be turned into which by maps acting separately at each party?",
+    "prerequisites": "Chapter 1; matrix rank and determinants.",
+    "example": "The shared bit, a wire, the W tensor, and the matrix tensor for two-by-two matrices.",
+    "method": "Prove a conversion by exhibiting local maps; rule one out with a quantity that local maps cannot increase.",
+    "pitfall": "Equal cut ranks do not make two tensors interconvertible.",
+    "sections": [
+      {
+        "id": "section-2-1",
+        "number": "2.1",
+        "title": "Restriction",
+        "subsections": [
+          "One linear map at each party",
+          "From a shared label to a wire"
+        ]
+      },
+      {
+        "id": "section-2-2",
+        "number": "2.2",
+        "title": "Rank",
+        "subsections": [
+          "Rank is the size of the smallest shared label",
+          "Seven products for two-by-two matrices"
+        ]
+      },
+      {
+        "id": "section-2-3",
+        "number": "2.3",
+        "title": "Cuts",
+        "subsections": [
+          "Flattening across a cut",
+          "What cuts can and cannot tell apart"
+        ]
+      },
+      {
+        "id": "section-2-4",
+        "number": "2.4",
+        "title": "Approximation",
+        "subsections": [
+          "W is a limit of rank-two tensors",
+          "Degeneration, and what it costs"
+        ]
+      }
+    ],
+    "status": "draft"
+  }
+]

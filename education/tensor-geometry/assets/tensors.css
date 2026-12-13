@@ -1,0 +1,34 @@
+/* Figures for Tensor Geometry and Entanglement: parties as sites, wires as lines, shared labels as shaded hulls. */
+.tg-figure{--tg-accent:#225c66;--tg-warm:#b0683a;--tg-hull:rgba(34,92,102,.16);--tg-paper:var(--bg,#fff)}
+html[data-theme="dark"] .tg-figure{--tg-accent:#63c7c4;--tg-warm:#e39a68;--tg-hull:rgba(99,199,196,.2)}
+.tg-svg{width:100%;height:auto;min-width:520px}
+.tg-svg text{font:15px Georgia,serif;fill:var(--ink,#272c30)}
+.tg-svg .tg-title{font:600 13.5px system-ui,-apple-system,sans-serif}
+.tg-svg .tg-small{font:12.5px system-ui,-apple-system,sans-serif;fill:var(--muted,#6b7175)}
+.tg-svg .tg-tiny{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;fill:var(--muted,#6b7175)}
+.tg-svg .tg-label{font-style:italic;fill:var(--tg-accent)}
+.tg-site{fill:var(--tg-paper);stroke:var(--ink,#272c30);stroke-width:2}
+.tg-site.tg-isolated{fill:var(--tg-warm);stroke:var(--tg-warm)}
+.tg-faint{opacity:.35}
+.tg-hull{fill:var(--tg-hull);stroke:var(--tg-accent);stroke-width:1.5}
+.tg-wire{stroke:var(--tg-accent);stroke-width:3;fill:none}
+.tg-leg{stroke:var(--ink,#272c30);stroke-width:2;fill:none}
+.tg-box{fill:var(--tg-paper);stroke:var(--ink,#272c30);stroke-width:1.5}
+.tg-arrow{stroke:var(--muted,#6b7175);stroke-width:2;marker-end:none}
+.tg-cut{stroke:var(--tg-warm);stroke-width:2;stroke-dasharray:7 5}
+.tg-cell{fill:none;stroke:var(--line,#d5ddd9);stroke-width:1}
+.tg-cell.tg-on{fill:var(--tg-accent);stroke:var(--tg-accent)}
+.tg-cell[data-ijk]{cursor:pointer}
+.tg-cell[data-ijk]:focus{outline:none;stroke:var(--tg-warm);stroke-width:3}
+.tg-cell.tg-picked{fill:var(--tg-warm);stroke:var(--tg-warm)}
+.tg-bar{fill:var(--tg-accent)}
+.tg-target{fill:none;stroke:var(--tg-warm);stroke-width:1.5;stroke-dasharray:4 3}
+.tg-axis{stroke:var(--ink,#272c30);stroke-width:1}
+.tg-grid{stroke:var(--line,#d5ddd9);stroke-width:1;stroke-dasharray:3 4}
+.tg-controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 10px;font:14px/1.4 var(--sans,system-ui)}
+.tg-controls label{display:inline-flex;gap:8px;align-items:center}
+.tg-controls output{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;min-width:3.5em}
+.tg-readout-line{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted,#6b7175);margin:8px 0 0;min-height:1.5em}
+.tg-figure:not(.tg-live) .tg-controls,.tg-figure:not(.tg-live) .tg-readout-line{display:none}
+details.tg-proof{margin:1em 0}
+.tg-head{fill:var(--muted,#6b7175)}

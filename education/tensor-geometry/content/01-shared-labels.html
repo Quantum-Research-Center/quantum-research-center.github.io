@@ -1,0 +1,170 @@
+<p>Three parties, \(A\), \(B\) and \(C\), each keep a notebook. A referee can prepare them in two ways. In the first, she picks one number from \(1\) to \(q\) and writes it in all three notebooks. In the second, she picks three numbers independently and writes each one in two notebooks: one number for \(A\) and \(B\), one for \(B\) and \(C\), one for \(C\) and \(A\). Which preparation gives the parties more to work with? Can either be turned into the other if each party may only process its own notebook?</p>
+<p>These questions look like puzzles about correlations, but they have exact algebraic versions. The algebraic version of the second question is the question of how fast two matrices can be multiplied. Its quantum version asks how many GHZ states three laboratories need to make three EPR pairs. The course builds one answer to these questions, which is geometric. Place the parties at points of a plane. Then a label shared by two parties costs the distance between them, and a label shared by three costs half the perimeter of their triangle. This chapter sets up the objects that such prices are about. They are tensors, read as records of which labels occur together.</p>
+<aside class="prediction"><p><strong>Predict first.</strong> On a triangle whose sides have length \(1\), one label seen by all three parties will cost half the perimeter, \(3/2\) per bit. Three independent pairwise labels will cost the full perimeter, \(3\) per bit. Before reading on, guess which preparation should be harder to produce from the other with local processing only.</p><details class="prediction-answer"><summary>What the chapter shows</summary><p>Each party can turn a common label into any pairwise label by ignoring part of it: Section 2.1 makes this precise. The reverse direction is expensive. Making three independent labels from one common label is exactly what an algorithm for matrix multiplication does, and the size of the common label it needs is the number of multiplications.</p></details></aside>
+<section aria-labelledby="section-1-1-heading" class="book-section" id="section-1-1"><h2 id="section-1-1-heading">1.1 One label seen by several parties</h2><h3>1.1.1 A tensor records which labels occur together</h3>
+<p>Write the referee’s first preparation as a list of the outcomes that can occur. If \(q=2\), the notebooks read \((1,1,1)\) or \((2,2,2)\), and nothing else. Give each party a vector space with one basis vector per possible entry: \(A\) has \(e_1,e_2\), and so do \(B\) and \(C\). The preparation is then the sum of one product vector for each possible outcome,</p>
+\[\Delta_{ABC}(2)=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2 .\]
+<p>A <em>tensor</em> on the parties \(A,B,C\) is any element of a product space \(V_A\otimes V_B\otimes V_C\). Once each space has a basis, the tensor is a three-dimensional array of numbers,</p>
+\[T=\sum_{a,b,c} T_{abc}\; e_a\otimes e_b\otimes e_c ,\]
+<p>with one index per party. The indices \(a\), \(b\), \(c\) are the parties’ entries, and the <em>support</em> of \(T\) is the set of index triples whose coefficient is nonzero. For the referee’s first preparation the support is the diagonal \(\{(1,1,1),(2,2,2)\}\). We will not insist that coefficients be probabilities. A coefficient can be any number from a field, usually the complex numbers, and two tensors with the same support can still differ.</p>
+<p>The general version of the first preparation, with \(q\) values shared by a set \(S\) of parties, is the <em>shared label</em></p>
+\[\Delta_S(q)=\sum_{s=1}^{q}\;\bigotimes_{x\in S} e_s .\]
+<p>A party outside \(S\) holds a one-dimensional space and plays no role. When \(S\) has two parties, \(\Delta_S(q)\) is the \(q\times q\) identity matrix. Section 1.2 studies that case.</p>
+<p><strong>The quantum reading.</strong> A tensor on three parties, divided by its length, is a pure state of three quantum systems. The shared label \(\Delta_{ABC}(q)/\sqrt q\) is the GHZ state \(\ket{\mathrm{GHZ}_q}=\frac1{\sqrt q}\sum_s\ket{sss}\). We keep tensors unnormalized because the operations we allow in Chapter 2 are not required to preserve length. A quantum laboratory can still carry them out, but only with some probability of success.</p>
+<h3>1.1.2 Independent labels multiply</h3>
+<p>Suppose the referee runs the first preparation twice, independently. Each notebook now holds a pair of entries, and an outcome is a pair of triples. The corresponding tensor is the <em>tensor product</em>. At each party we group the two factors that belong to it, so that party \(A\) holds \(V_A\otimes V_A'\), and so on:</p>
+\[\Delta_{ABC}(2)\otimes\Delta_{ABC}(2)=\sum_{s,t=1}^{2}(e_s\otimes e_t)_A\otimes(e_s\otimes e_t)_B\otimes(e_s\otimes e_t)_C .\]
+<p>Rename the pair \((s,t)\) as a single value from \(1\) to \(4\). The right-hand side becomes \(\Delta_{ABC}(4)\). Two shared bits are one shared label with four values. In general \(\Delta_S(q)\otimes\Delta_S(q')=\Delta_S(qq')\) after renaming. This is why we will measure a shared label by \(\log_2 q\), its number of bits. Bits of independent labels add, while their numbers of values multiply.</p>
+<p>The grouping rule matters. The tensor product does not create new parties. It enlarges each party’s space, so that each party can later process everything it holds with one joint map. A single party that holds two labels may act on both of them together.</p>
+<div class="exercise"><p><strong>Worked check 1.1.</strong> How many nonzero entries has \(\Delta_{ABC}(2)^{\otimes 3}\), and which shared label is it?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>Each factor contributes two nonzero entries, and the entries of a tensor product are products of entries, so there are \(2^3=8\) nonzero entries. Each party holds three bits \((s,t,u)\), and the nonzero entries are exactly those in which the three parties hold the same triple. Renaming the triples as \(1,\dots,8\) gives \(\Delta_{ABC}(8)\): three shared bits form one shared label with eight values.</p></details></div></section>
+<section aria-labelledby="section-1-2-heading" class="book-section" id="section-1-2"><h2 id="section-1-2-heading">1.2 Wires</h2><h3>1.2.1 A wire is an identity matrix</h3>
+<p>The referee’s second preparation is built from labels shared by only two parties. For a pair \(x,y\) we call</p>
+\[E_{xy}(q)=\Delta_{\{x,y\}}(q)=\sum_{s=1}^{q} e_s\otimes e_s\]
+<p>a <em>wire</em> of dimension \(q\) between \(x\) and \(y\). Its coefficient array is the identity matrix, with rows indexed by \(x\) and columns by \(y\). In quantum language \(E_{xy}(q)/\sqrt q\) is the maximally entangled state \(\ket{\Phi_q}\) of two \(q\)-level systems, an EPR pair when \(q=2\). The name <em>wire</em> describes what the tensor does when it is connected to other tensors, which the next paragraphs explain.</p>
+<figure class="book-drawing tg-figure" id="figure-two-preparations"><div class="drawing-scroll" role="region" tabindex="0" aria-label="Two tensors on the same triangle; scroll horizontally on small screens"><svg class="book-figure tg-svg" viewBox="0 0 640 250" role="img" aria-labelledby="fig-1-1-title fig-1-1-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-1-1-title">One shared label versus three wires on a triangle</title><desc id="fig-1-1-desc">Left: the three parties A, B, C at the corners of a triangle all see the same label l, drawn as a shaded triangle. Right: the same parties connected by three separate wires, labelled j between A and B, k between B and C, and i between C and A.</desc>
+<text class="tg-title" x="160" y="26" text-anchor="middle">One label seen by all three</text>
+<polygon class="tg-hull" points="80,200 240,200 160,62"/>
+<circle class="tg-site" cx="80" cy="200" r="7"/><circle class="tg-site" cx="240" cy="200" r="7"/><circle class="tg-site" cx="160" cy="62" r="7"/>
+<text x="64" y="224" data-tex="A">A</text><text x="248" y="224" data-tex="B">B</text><text x="172" y="54" data-tex="C">C</text>
+<text class="tg-label" x="160" y="160" text-anchor="middle" data-tex="\ell">ℓ</text>
+<text class="tg-small" x="160" y="242" text-anchor="middle" data-tex="\Delta_{ABC}(q)">Δ_ABC(q)</text>
+<text class="tg-title" x="480" y="26" text-anchor="middle">A separate label on each side</text>
+<line class="tg-wire" x1="400" y1="200" x2="560" y2="200"/><line class="tg-wire" x1="560" y1="200" x2="480" y2="62"/><line class="tg-wire" x1="480" y1="62" x2="400" y2="200"/>
+<circle class="tg-site" cx="400" cy="200" r="7"/><circle class="tg-site" cx="560" cy="200" r="7"/><circle class="tg-site" cx="480" cy="62" r="7"/>
+<text x="384" y="224" data-tex="A">A</text><text x="568" y="224" data-tex="B">B</text><text x="492" y="54" data-tex="C">C</text>
+<text class="tg-label" x="480" y="192" text-anchor="middle" data-tex="j">j</text><text class="tg-label" x="530" y="128" data-tex="k">k</text><text class="tg-label" x="422" y="128" text-anchor="end" data-tex="i">i</text>
+<text class="tg-small" x="480" y="242" text-anchor="middle" data-tex="E_{AB}(q)\otimes E_{BC}(q)\otimes E_{CA}(q)">E_AB(q) ⊗ E_BC(q) ⊗ E_CA(q)</text>
+</svg></div><figcaption>The referee’s two preparations as tensors. On the left one label \(\ell\) is written in all three notebooks; the shaded triangle marks the parties that see it. On the right each side of the triangle carries its own label. When \(q=n\), the right-hand tensor is the matrix multiplication tensor of Section 1.3.</figcaption></figure>
+<h3>1.2.2 Contracting with a wire moves an index</h3>
+<p>Two tensors can be joined by <em>contraction</em>: choose an index of each with the same range, set them equal, and sum over the common value. Contraction is how tensors compose. Matrix multiplication \((MN)_{ac}=\sum_b M_{ab}N_{bc}\) contracts the column index of \(M\) with the row index of \(N\).</p>
+<p>Now let a tensor \(T\) have an index of dimension \(q\) held by party \(x\), and let a wire \(E_{x'y}(q)\) run from a party \(x'\) next to \(x\) to a distant party \(y\). Contract the index of \(T\) with the \(x'\) end of the wire:</p>
+\[\sum_{s} T_{\dots s\dots}\,(E_{x'y})_{s t}=\sum_s T_{\dots s\dots}\,\delta_{st}=T_{\dots t\dots}.\]
+<p>The coefficients have not changed. Only the holder of the index has changed: it was \(x\) and is now \(y\). A wire is a channel along which an index can be moved without loss. The cost of moving an index of dimension \(q\) from \(x\) to \(y\) is therefore at most one wire \(E_{xy}(q)\). This simple fact becomes an inequality between prices in Chapter 6: moving an index changes a tensor’s price by at most the price of the wire it used.</p>
+<figure class="book-drawing tg-figure" id="figure-moving-an-index"><div class="drawing-scroll" role="region" tabindex="0" aria-label="Moving an index along a wire, before and after; scroll horizontally on small screens"><svg class="book-figure tg-svg" viewBox="0 0 640 170" role="img" aria-labelledby="fig-1-2-title fig-1-2-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-1-2-title">Contraction with a wire moves an index from x to y</title><desc id="fig-1-2-desc">Before: a tensor T has one leg at party x, and a separate wire joins x to y. The leg and the near end of the wire are contracted. After: the same tensor T has its leg at y and no wire remains.</desc>
+<text class="tg-title" x="150" y="24" text-anchor="middle">Before</text>
+<rect class="tg-box" x="40" y="70" width="44" height="40" rx="4"/><text x="62" y="96" text-anchor="middle" data-tex="T">T</text>
+<line class="tg-leg" x1="84" y1="90" x2="120" y2="90"/>
+<line class="tg-wire" x1="130" y1="90" x2="262" y2="90"/>
+<circle class="tg-site" cx="125" cy="90" r="6"/><circle class="tg-site" cx="262" cy="90" r="6"/>
+<text x="118" y="126" data-tex="x">x</text><text x="256" y="126" data-tex="y">y</text>
+<text class="tg-small" x="196" y="80" text-anchor="middle" data-tex="E_{xy}(q)">E_xy(q)</text>
+<text class="tg-small" x="125" y="150" text-anchor="middle">contract here</text>
+<line class="tg-arrow" x1="300" y1="90" x2="342" y2="90"/><polygon class="tg-head" points="352,90 340,84 340,96"/>
+<text class="tg-small" x="325" y="76" text-anchor="middle" data-tex="\sum_s">Σ_s</text>
+<text class="tg-title" x="490" y="24" text-anchor="middle">After</text>
+<rect class="tg-box" x="380" y="70" width="44" height="40" rx="4"/><text x="402" y="96" text-anchor="middle" data-tex="T">T</text>
+<line class="tg-leg" x1="424" y1="90" x2="596" y2="90"/>
+<circle class="tg-site tg-faint" cx="465" cy="90" r="6"/><circle class="tg-site" cx="602" cy="90" r="6"/>
+<text x="458" y="126" data-tex="x">x</text><text x="596" y="126" data-tex="y">y</text>
+<text class="tg-small" x="510" y="150" text-anchor="middle" data-math="same coefficients, now held by \(y\)">same coefficients, now held by y</text>
+</svg></div><figcaption>Moving an index. Contracting the leg of \(T\) at \(x\) with one end of a wire leaves the coefficients of \(T\) unchanged and hands the index to the far end \(y\). Joining two wires \(x\)–\(y\) and \(y\)–\(z\) at \(y\) is the special case in which \(T\) is itself a wire, and the result is a wire \(x\)–\(z\).</figcaption></figure>
+<p>In quantum terms, contracting the two indices at \(x\) is a projection of the two systems there onto the maximally entangled state \(\ket{\Phi_q}\). This is the successful branch of a teleportation measurement. When the projection succeeds, which happens with probability \(1/q^2\), the state of \(T\) reappears at \(y\) without any correction. Full teleportation succeeds every time because it adds classical communication and a correction at \(y\). The algebra in this course stays with the uncorrected branch. That is why its operations are linear maps rather than quantum channels.</p>
+<div class="exercise"><p><strong>Worked check 1.2.</strong> Contract the wires \(E_{AB}(q)\) and \(E_{BC}(q)\) at \(B\). What remains, and what does this say about wire lengths?</p><details class="problem-solution"><summary>Reasoned solution</summary><p>The contraction is \(\sum_s\delta_{as}\delta_{sc}=\delta_{ac}\), the identity matrix between \(A\) and \(C\): a wire \(E_{AC}(q)\). Two wires joined end to end make one wire between their far ends. If wires are to carry prices, the price of \(E_{AC}\) can be at most the sum of the prices of \(E_{AB}\) and \(E_{BC}\). That is the triangle inequality, so wire prices behave like distances before any geometry has been imposed.</p></details></div></section>
+<section aria-labelledby="section-1-3-heading" class="book-section" id="section-1-3"><h2 id="section-1-3-heading">1.3 The triangle of wires multiplies matrices</h2><h3>1.3.1 Three wires around a triangle</h3>
+<p>Take the referee’s second preparation with \(q=n\). Party \(A\) sees the labels \(i\) and \(j\), party \(B\) sees \(j\) and \(k\), and party \(C\) sees \(k\) and \(i\). Group each party’s pair of labels into a single index, written \(e_{ij}=e_i\otimes e_j\), which runs over the \(n^2\) entries of an \(n\times n\) matrix. The tensor is</p>
+\[T_n=\sum_{i,j,k=1}^{n} e_{ij}\otimes e_{jk}\otimes e_{ki}=E_{CA}(n)\otimes E_{AB}(n)\otimes E_{BC}(n).\]
+<p>This is the <em>matrix multiplication tensor</em>. It has \(n^3\) nonzero entries, all equal to one, among \(n^6\) positions. A nonzero entry is a consistent assignment of values to the three wires. The figure below shows the case \(n=2\) as four slices, one for each index that \(C\) can hold. Select a filled cell to see which wire values it records.</p>
+<figure class="book-drawing tg-figure" id="figure-matrix-tensor-slices" data-tg="slices"><div class="drawing-scroll" role="region" tabindex="0" aria-label="The 64 positions of the matrix multiplication tensor for two-by-two matrices, in four slices; scroll horizontally on small screens"><svg class="book-figure tg-svg" viewBox="0 0 560 215" role="img" aria-labelledby="fig-1-3-title fig-1-3-desc" xmlns="http://www.w3.org/2000/svg"><title id="fig-1-3-title">The matrix multiplication tensor for 2-by-2 matrices</title><desc id="fig-1-3-desc">Four 4-by-4 grids, one for each index (k,i) held by C. Rows are A's index (i,j), columns are B's index (j,k). Exactly two cells are filled in each grid, eight in all: those where the three parties agree on i, j and k.</desc>
+<text class="tg-small" x="280" y="12" text-anchor="middle" data-math="Each grid fixes \(C\)’s index \((k,i)\); rows are \(A\)’s index \((i,j)\), columns are \(B\)’s index \((j,k)\)">Each grid fixes C’s index (k,i); rows are A’s index (i,j), columns are B’s index (j,k)</text>
+<text class="tg-small" x="114" y="28" text-anchor="middle" data-tex="(k,i)=(1,1)">(k,i)=(1,1)</text>
+<text class="tg-tiny" x="81.0" y="50" text-anchor="middle">11</text>
+<text class="tg-tiny" x="103.0" y="50" text-anchor="middle">12</text>
+<text class="tg-tiny" x="125.0" y="50" text-anchor="middle">21</text>
+<text class="tg-tiny" x="147.0" y="50" text-anchor="middle">22</text>
+<text class="tg-tiny" x="62" y="73.0" text-anchor="end">11</text>
+<rect class="tg-cell tg-on" x="70" y="58" width="22" height="22" data-ijk="111" tabindex="0" role="button" aria-label="Entry i=1, j=1, k=1"/>
+<rect class="tg-cell" x="92" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="114" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="136" y="58" width="22" height="22"/>
+<text class="tg-tiny" x="62" y="95.0" text-anchor="end">12</text>
+<rect class="tg-cell" x="70" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="92" y="80" width="22" height="22"/>
+<rect class="tg-cell tg-on" x="114" y="80" width="22" height="22" data-ijk="121" tabindex="0" role="button" aria-label="Entry i=1, j=2, k=1"/>
+<rect class="tg-cell" x="136" y="80" width="22" height="22"/>
+<text class="tg-tiny" x="62" y="117.0" text-anchor="end">21</text>
+<rect class="tg-cell" x="70" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="92" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="114" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="136" y="102" width="22" height="22"/>
+<text class="tg-tiny" x="62" y="139.0" text-anchor="end">22</text>
+<rect class="tg-cell" x="70" y="124" width="22" height="22"/>
+<rect class="tg-cell" x="92" y="124" width="22" height="22"/>
+<rect class="tg-cell" x="114" y="124" width="22" height="22"/>
+<rect class="tg-cell" x="136" y="124" width="22" height="22"/>
+<text class="tg-small" x="232" y="28" text-anchor="middle" data-tex="(k,i)=(1,2)">(k,i)=(1,2)</text>
+<text class="tg-tiny" x="199.0" y="50" text-anchor="middle">11</text>
+<text class="tg-tiny" x="221.0" y="50" text-anchor="middle">12</text>
+<text class="tg-tiny" x="243.0" y="50" text-anchor="middle">21</text>
+<text class="tg-tiny" x="265.0" y="50" text-anchor="middle">22</text>
+<rect class="tg-cell" x="188" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="210" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="232" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="254" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="188" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="210" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="232" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="254" y="80" width="22" height="22"/>
+<rect class="tg-cell tg-on" x="188" y="102" width="22" height="22" data-ijk="211" tabindex="0" role="button" aria-label="Entry i=2, j=1, k=1"/>
+<rect class="tg-cell" x="210" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="232" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="254" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="188" y="124" width="22" height="22"/>
+<rect class="tg-cell" x="210" y="124" width="22" height="22"/>
+<rect class="tg-cell tg-on" x="232" y="124" width="22" height="22" data-ijk="221" tabindex="0" role="button" aria-label="Entry i=2, j=2, k=1"/>
+<rect class="tg-cell" x="254" y="124" width="22" height="22"/>
+<text class="tg-small" x="350" y="28" text-anchor="middle" data-tex="(k,i)=(2,1)">(k,i)=(2,1)</text>
+<text class="tg-tiny" x="317.0" y="50" text-anchor="middle">11</text>
+<text class="tg-tiny" x="339.0" y="50" text-anchor="middle">12</text>
+<text class="tg-tiny" x="361.0" y="50" text-anchor="middle">21</text>
+<text class="tg-tiny" x="383.0" y="50" text-anchor="middle">22</text>
+<rect class="tg-cell" x="306" y="58" width="22" height="22"/>
+<rect class="tg-cell tg-on" x="328" y="58" width="22" height="22" data-ijk="112" tabindex="0" role="button" aria-label="Entry i=1, j=1, k=2"/>
+<rect class="tg-cell" x="350" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="372" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="306" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="328" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="350" y="80" width="22" height="22"/>
+<rect class="tg-cell tg-on" x="372" y="80" width="22" height="22" data-ijk="122" tabindex="0" role="button" aria-label="Entry i=1, j=2, k=2"/>
+<rect class="tg-cell" x="306" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="328" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="350" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="372" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="306" y="124" width="22" height="22"/>
+<rect class="tg-cell" x="328" y="124" width="22" height="22"/>
+<rect class="tg-cell" x="350" y="124" width="22" height="22"/>
+<rect class="tg-cell" x="372" y="124" width="22" height="22"/>
+<text class="tg-small" x="468" y="28" text-anchor="middle" data-tex="(k,i)=(2,2)">(k,i)=(2,2)</text>
+<text class="tg-tiny" x="435.0" y="50" text-anchor="middle">11</text>
+<text class="tg-tiny" x="457.0" y="50" text-anchor="middle">12</text>
+<text class="tg-tiny" x="479.0" y="50" text-anchor="middle">21</text>
+<text class="tg-tiny" x="501.0" y="50" text-anchor="middle">22</text>
+<rect class="tg-cell" x="424" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="446" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="468" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="490" y="58" width="22" height="22"/>
+<rect class="tg-cell" x="424" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="446" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="468" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="490" y="80" width="22" height="22"/>
+<rect class="tg-cell" x="424" y="102" width="22" height="22"/>
+<rect class="tg-cell tg-on" x="446" y="102" width="22" height="22" data-ijk="212" tabindex="0" role="button" aria-label="Entry i=2, j=1, k=2"/>
+<rect class="tg-cell" x="468" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="490" y="102" width="22" height="22"/>
+<rect class="tg-cell" x="424" y="124" width="22" height="22"/>
+<rect class="tg-cell" x="446" y="124" width="22" height="22"/>
+<rect class="tg-cell" x="468" y="124" width="22" height="22"/>
+<rect class="tg-cell tg-on" x="490" y="124" width="22" height="22" data-ijk="222" tabindex="0" role="button" aria-label="Entry i=2, j=2, k=2"/>
+<text class="tg-small tg-readout" x="280" y="196" text-anchor="middle" data-tg-readout="">Each filled cell is one consistent choice of i, j and k.</text>
+</svg></div><figcaption>The tensor \(T_2\) as an array. Rows are \(A\)’s index \((i,j)\) and columns are \(B\)’s index \((j,k)\), in the order \(11,12,21,22\). Each grid fixes \(C\)’s index \((k,i)\). A cell is filled exactly when the three parties agree on every wire, which happens for \(2^3=8\) of the \(64\) positions.</figcaption></figure>
+<h3>1.3.2 Reading the tensor as an algorithm</h3>
+<p>Why should this tensor be called matrix multiplication? Feed it three matrices: pair \(A\)’s index with the entries of \(X\), \(B\)’s with \(Y\) and \(C\)’s with \(Z\). The result is</p>
+\[\sum_{i,j,k}X_{ij}\,Y_{jk}\,Z_{ki}=\operatorname{tr}(XYZ).\]
+<p>Choosing \(Z\) to be the matrix unit with a single one in position \((k,i)\) extracts \((XY)_{ik}\). So \(T_n\) holds the complete multiplication table of \(n\times n\) matrices. This is why \(C\)’s index is written \(ki\) rather than \(ik\): \(C\) holds the transpose of the output position.</p>
+<p>Now suppose \(T_n\) can be written as a sum of \(r\) product tensors,</p>
+\[T_n=\sum_{\ell=1}^{r} a_\ell\otimes b_\ell\otimes c_\ell .\]
+<p>Then the same pairing gives \(\operatorname{tr}(XYZ)=\sum_\ell \langle a_\ell,X\rangle\langle b_\ell,Y\rangle\langle c_\ell,Z\rangle\). Read entry by entry, the product \(XY\) is a linear combination of the \(r\) numbers \(\langle a_\ell,X\rangle\langle b_\ell,Y\rangle\). Each of these is one multiplication of a linear form in \(X\) by a linear form in \(Y\). The number of terms \(r\) is the number of multiplications an algorithm needs. The schoolbook algorithm uses the \(n^3\) terms of the defining sum. In 1969 Strassen found seven terms for \(n=2\) instead of eight (Chapter 2), and every fast matrix multiplication algorithm since then is, at heart, a short decomposition of this kind.</p>
+<p>A decomposition with \(r\) terms has a second reading, and it returns us to the referee. Let the three parties share one label \(\ell\in\{1,\dots,r\}\). Party \(A\) applies the linear map that sends \(e_\ell\) to \(a_\ell\), and similarly at \(B\) and \(C\). This turns \(\Delta_{ABC}(r)\) into \(\sum_\ell a_\ell\otimes b_\ell\otimes c_\ell=T_n\). A fast algorithm is therefore a way to produce three independent wires of dimension \(n\) from one common label of size \(r\), by processing at each party separately. The question of the exponent of matrix multiplication becomes: <em>how many bits of common label does it take to make a triangle of wires?</em> In quantum language the question is how large a GHZ state three laboratories need in order to make three EPR pairs between them.</p>
+<div class="exercise"><p><strong>Worked check 1.3.</strong> Verify \(\operatorname{tr}(XYZ)\) for \(n=1\), and explain why a decomposition of \(T_n\) needs at least \(n^2\) terms.</p><details class="problem-solution"><summary>Reasoned solution</summary><p>For \(n=1\), \(T_1=e_1\otimes e_1\otimes e_1\) and the pairing gives \(xyz=\operatorname{tr}(xyz)\). For the lower bound, fix the term vectors and let \(X\) and \(Y\) vary. Every entry of \(XY\) is a combination of the \(r\) products \(\langle a_\ell,X\rangle\langle b_\ell,Y\rangle\), with coefficients from the \(c_\ell\). The \(n^2\) entries of \(XY\) are linearly independent bilinear forms, so they cannot all lie in the span of fewer than \(n^2\) forms. Hence \(r\ge n^2\). Chapter 2 turns this count into a general tool, the rank of a flattening.</p></details></div>
+<p><strong>Where the course goes.</strong> Figure 1.1 put the two preparations on the same triangle. Suppose there were a price on tensors that could not increase under local maps, that charged a wire its length times its number of bits, and that charged a shared label half the perimeter of its triangle per bit. Producing \(T_n\) from \(\Delta_{ABC}(r)\) would then force</p>
+\[\text{perimeter}\cdot\log_2 n\;\le\;\tfrac12\,\text{perimeter}\cdot\log_2 r,\qquad\text{so}\qquad r\ge n^2 .\]
+<p>That is only the bound of Worked check 1.3. But it comes from a single number attached to a geometry, and other geometries can give other ratios. According to an announced and so far unreviewed claim, a tripod geometry gives \(r\ge n^{9/4}\) asymptotically (Chapter 6). Before we can build such prices, we need to know exactly what processing at each party can and cannot do. That is the subject of Chapter 2.</p></section>

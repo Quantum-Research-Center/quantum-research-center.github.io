@@ -1,0 +1,14 @@
+{
+ "01-shared-labels": [
+  "A tensor on several parties records which labels occur together; the shared label \\(\\Delta_S(q)\\) is one \\(q\\)-valued label seen by every party in \\(S\\), and its quantum reading is a GHZ state.",
+  "Tensor products group factors at each party, so independent labels multiply their values and add their bits: \\(\\Delta_S(q)\\otimes\\Delta_S(q')=\\Delta_S(qq')\\).",
+  "A wire is a two-party shared label. Contracting with a wire moves an index without changing its coefficients, and two wires joined end to end make a wire.",
+  "The matrix multiplication tensor \\(T_n\\) is a triangle of three wires. A decomposition into \\(r\\) product terms is an algorithm with \\(r\\) multiplications, and it is the same thing as producing \\(T_n\\) from a common label of size \\(r\\)."
+ ],
+ "02-local-maps": [
+  "Restriction \\(X\\le Y\\) applies one linear map at each party; for normalized tensors it is SLOCC conversion.",
+  "Rank is the smallest shared label that restricts to a tensor. Strassen’s seven products show \\(R(T_2)\\le7\\).",
+  "Cut ranks are Schmidt ranks across bipartitions. They never increase under restriction or degeneration, so they give easy lower bounds, but they cannot tell \\(W\\) from the shared bit.",
+  "Border rank allows limits: \\(W\\) has rank \\(3\\) and border rank \\(2\\). The approximation uses large terms that cancel, and that cost will matter again in arithmetic tensor geometry."
+ ]
+}
