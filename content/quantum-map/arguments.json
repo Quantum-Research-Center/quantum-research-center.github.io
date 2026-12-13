@@ -9,6 +9,11 @@
       ["born-rule", "Probabilities are squared moduli of amplitudes.", "Probabilities must sum to one in every basis; unitaries preserve the sum of squared moduli and no other power, so only \\(q=2\\) works."],
       ["probability-amplitudes", "Every step of a quantum process is unitary.", "Total probability must stay one for every starting state, so each step must preserve the length of the amplitude vector."],
       ["inner-product", "The first slot of the inner product is conjugated.", "Every nonzero vector must have positive length; without the conjugate, \\((1,i)\\) would have length zero."]
+    ],
+    "papers": [
+      ["2611.24603", 0, "No ordered entanglement-purification protocol can raise the best input fidelity: whenever it succeeds it returns exactly that fidelity.", "Requiring that fidelity never drop for every input near the Bell state, and testing this on \\(\\Phi\\otimes\\tau\\) with \\(\\tau\\) of full rank, leaves only Kraus operators that act on the target as \\(M\\otimes M^{-T}\\)."],
+      ["2611.08233", 0, "Four copies of a three-qubit state certify its three-tangle with optimal probability \\(\\tau^2/48\\), and fewer copies give nothing.", "An effect whose probability on every \\(\\ket\\psi^{\\otimes n}\\) is proportional to \\(|D(\\psi)|^2\\) is fixed by those values, since a Hermitian operator is determined by its expectations on all tensor powers, so \\(V_nV_n^\\dagger\\) is the only candidate."],
+      ["2610.31500", 1, "In randomized benchmarking, coherent errors enter the decay only through a quadratic form that vanishes on gauge directions.", "The decay rate must be unchanged by every gauge transformation; comparing second-order terms for every gauge parameter \\(t\\) forces \\(\\mathbf Q_H\\mathbf g=0\\), so the form lives only on gauge-invariant coordinates."]
     ]
   },
   {
@@ -24,7 +29,9 @@
     ],
     "papers": [
       ["2611.03639", 1, "Errors within an isometry's image are learned at Heisenberg scaling; only the few dimensions outside it cost the slower classical rate.", "Writing the estimate as \\(zV+\\Delta\\) with \\(\\Delta\\) orthogonal to \\(V\\) makes the squared norms add, \\(1-|z|^2=\\|\\Delta\\|_F^2/d_1\\); the part of \\(\\Delta\\) outside the image is then bounded through its low rank."],
-      ["2611.16398", 1, "Under local noise, Grover search keeps its quadratic speedup only for error rates below about \\(1/(n\\sqrt N)\\).", "Outside the plane of the start and target states the Grover iteration acts as \\(-1\\), so amplitude that noise pushes out stays out and can be dropped, leaving three equations in the plane."]
+      ["2611.16398", 1, "Under local noise, Grover search keeps its quadratic speedup only for error rates below about \\(1/(n\\sqrt N)\\).", "Outside the plane of the start and target states the Grover iteration acts as \\(-1\\), so amplitude that noise pushes out stays out and can be dropped, leaving three equations in the plane."],
+      ["2610.28162", 0, "Peeling off one party's largest Schmidt component lifts known marginal inequalities to new ones and reproduces every facet of the three-party pure-state marginal polytope up to local dimension 4.", "Splitting \\(\\psi\\) into its first Schmidt term across \\(A|BC\\) and the orthogonal remainder makes the cross terms vanish in the partial trace, so \\(\\rho_B=P+\\rho_B'\\), and the remainder is treated as a smaller state."],
+      ["2610.35838", 0, "In the closed two-source network, Bell-state measurements give at least the normalized Svetlichny value, so every entangled generalized GHZ state violates the network inequality.", "An end node's two settings measure along perpendicular directions, so projections onto them add as squared lengths: orthogonal correlation vectors contribute \\(|\\tau|^2+|\\tau'|^2\\), parallel ones only the larger."]
     ]
   },
   {
@@ -57,7 +64,9 @@
     "papers": [
       ["2611.23165", 0, "A logical qubit is teleported between surface-code patches by one joint parity measurement and one single-qubit measurement.", "Following \\(\\alpha\\ket0+\\beta\\ket1\\) through the \\(XX\\) projector and the \\(Z\\) measurement is linear in \\(\\alpha\\) and \\(\\beta\\), so one Pauli correction per outcome restores every input state."],
       ["2612.13839", 0, "A phase rotation that Clifford+\\(T\\) gates cannot make directly is applied exactly with one \\(THT\\) circuit and a reusable catalyst.", "Data \\(\\ket0\\) and \\(\\ket1\\) pick up the catalyst's two eigenvalues, \\(\\lambda\\) and \\(-\\lambda'\\); by linearity every \\(\\ket\\psi\\) receives the phase gate \\(P(\\theta)\\) with \\(e^{i\\theta}=-\\lambda'/\\lambda\\), and the catalyst comes back unchanged."],
-      ["2612.17325", 1, "A coset digit is erased exactly and coherently, which brings the quantum Fourier transform over \\(S_n\\) to \\(\\widetilde O(n^{5/2})\\) gates.", "Because \\(\\bra wU^\\dagger\\Pi U\\ket v=\\sin^2\\theta_m\\braket wv\\), the same rotation by \\(2\\theta_m\\) acts in every input's plane, so the rounds that finish one input finish any superposition of inputs."]
+      ["2612.17325", 1, "A coset digit is erased exactly and coherently, which brings the quantum Fourier transform over \\(S_n\\) to \\(\\widetilde O(n^{5/2})\\) gates.", "Because \\(\\bra wU^\\dagger\\Pi U\\ket v=\\sin^2\\theta_m\\braket wv\\), the same rotation by \\(2\\theta_m\\) acts in every input's plane, so the rounds that finish one input finish any superposition of inputs."],
+      ["2612.17255", 0, "A channel can be masked with the identity only if its Kraus operators commute; beyond qubits, unitality with a pure fixed point is not enough.", "The masking conditions are linear in the input, so they hold on every operator \\(\\rho-\\Phi(\\rho)\\); in the qutrit example these span the traceless operators of a qubit subspace, so every pure state there would be masked, which the no-masking theorem forbids."],
+      ["2611.02819", 0, "unitaryQIP equals unitaryPSPACE; one direction shows that soundness forces a good prover to be accepted almost equally on every input.", "On a superposition of two eigenvectors of the acceptance operator, unequal acceptance reweights the accepted output away from \\(U\\) applied to the input, so soundness forces the extreme acceptance probabilities to nearly coincide."]
     ]
   },
   {
@@ -76,7 +85,8 @@
     ],
     "papers": [
       ["2610.36936", 1, "When the environment's state commutes with its conditional evolution, pure dephasing creates no qubit–environment entanglement: the environment acts as a classical random phase.", "In the shared eigenbasis \\(\\ket n\\) each environment component only adds a phase \\(\\phi_n\\) to the qubit's coherence, so the joint state is a mixture of products and the coherence is multiplied by \\(\\sum_np_ne^{i\\phi_n}\\)."],
-      ["2611.09540", 1, "Under detailed balance, dissipation cannot sustain an oscillation that the Hamiltonian dynamics in the same state lacks.", "Expanding observables in eigenoperators of the generator, frequency sector by sector, gives open and closed correlations with the same nonnegative weights, each open mode damped by its own \\(e^{-\\lambda t}\\)."]
+      ["2611.09540", 1, "Under detailed balance, dissipation cannot sustain an oscillation that the Hamiltonian dynamics in the same state lacks.", "Expanding observables in eigenoperators of the generator, frequency sector by sector, gives open and closed correlations with the same nonnegative weights, each open mode damped by its own \\(e^{-\\lambda t}\\)."],
+      ["2611.03908", 0, "Exchanging two emulated paraparticles on a transmon lattice gives a phase of \\(\\pi\\), measured as \\((1.00\\pm0.01)\\pi\\).", "In the eigenbasis of the three-site hopping Hamiltonian, with energies \\(0\\) and \\(\\pm\\sqrt2J\\), each mode only turns its phase; at \\(t=\\pi/(\\sqrt2J)\\) both outer modes reach \\(-1\\), which carries a particle from site 1 to site 3 exactly."]
     ]
   },
   {
@@ -108,7 +118,9 @@
     ],
     "papers": [
       ["2611.13428", 0, "A Gaussian rotation moves a fermionic Gaussian state by at most \\(\\tfrac12\\|A\\|_F\\) in trace distance, whatever the number of modes.", "The rotation is \\(e^{-iK_A}\\) with a quadratic generator \\(K_A\\), so the Mandelstam–Tamm bound limits the trace distance by \\(\\sqrt{\\mathrm{Var}(K_A)}\\), which the covariance matrix gives in closed form."],
-      ["2610.31230", 0, "Local dephasing sustains a continuous time crystal: an exact energy balance separates energy loss from a dephasing-driven source.", "\\(Q_N\\) commutes with \\(H\\), the generator of the coherent motion, so it changes only through the dissipators, and its equation closes on two operators at any \\(N\\)."]
+      ["2610.31230", 0, "Local dephasing sustains a continuous time crystal: an exact energy balance separates energy loss from a dephasing-driven source.", "\\(Q_N\\) commutes with \\(H\\), the generator of the coherent motion, so it changes only through the dissipators, and its equation closes on two operators at any \\(N\\)."],
+      ["2611.09540", 0, "A chain coupled to a zero-temperature bath by an energy-conserving interaction keeps an undamped two-time oscillation, \\(\\cos(\\Omega t)/12\\) in the thermodynamic limit.", "The collective operator \\(S^\\pm\\) has commutator \\(\\mp\\Omega S^\\pm\\) with the Hamiltonian, the generator, and the dissipator leaves it alone, so along the motion it only turns its phase, \\(S^\\pm(t)=e^{\\mp i\\Omega t}S^\\pm\\)."],
+      ["2611.09814", 0, "Checking the arrival site every \\(\\Delta t\\) delays arrival: the mean arrival time is at least \\(4/(J^2\\Delta t)\\), the Zeno regime seen on superconducting processors.", "Over one interval the detector projector moves by at most \\(\\Delta t\\,\\|[H,P]\\|\\), and only the last hopping bond fails to commute with \\(P\\), so \\(\\|[H,P]\\|=J/2\\) bounds the click probability by \\(J^2\\Delta t^2/4\\)."]
     ]
   },
   {
@@ -124,7 +136,9 @@
     "papers": [
       ["2611.05317", 0, "Local verification of \\(\\ket\\varphi\\) with a resource \\(\\tau\\) is possible only if \\(\\mathrm{Sch}(\\varphi)\\le\\mathrm{Sch}(\\tau)\\).", "The verification condition writes \\(\\ket\\varphi\\) as a sum of at most \\(\\mathrm{Sch}(\\tau)\\) product vectors, and the Schmidt rank is the least number of products that can make it."],
       ["2611.21349", 1, "Without a catalyst, the explicit family needs at least \\(d\\) unitary orbits in its decomposition; with a catalyst, one bit of communication suffices.", "\\(P_d-\\beta I\\) has rank \\(d\\), while each unitary conjugate of \\(Q_d\\) contributes a single rank-one term, so at least \\(d\\) terms are needed."],
-      ["2612.14414", 0, "Any \\(m\\) Hermitian \\(n\\times n\\) matrices with \\(n\\ge m+2\\) share a rank-two projection on which each acts as a scalar, so such noise always leaves a perfectly correctable qubit.", "The blocks span a quaternionic module of real dimension at most \\(4(m-1)\\), less than \\(4(n-2)\\) when \\(n\\ge m+2\\), so a nonzero direction remains along which every first-order change is scalar."]
+      ["2612.14414", 0, "Any \\(m\\) Hermitian \\(n\\times n\\) matrices with \\(n\\ge m+2\\) share a rank-two projection on which each acts as a scalar, so such noise always leaves a perfectly correctable qubit.", "The blocks span a quaternionic module of real dimension at most \\(4(m-1)\\), less than \\(4(n-2)\\) when \\(n\\ge m+2\\), so a nonzero direction remains along which every first-order change is scalar."],
+      ["2611.25025", 1, "The transversal gate \\(C^{k-1}Z\\) of these two-dimensional codes lies at level \\(k\\) of the Clifford hierarchy in every logical basis.", "A non-scalar gate at level \\(j\\) on \\(k\\) qubits has \\(\\operatorname{rank}(V-\\lambda)\\ge2^{k-j}\\) for every phase \\(\\lambda\\), while \\(C^{k-1}Z-1\\) has rank one, too small for level \\(k-1\\)."],
+      ["2610.36156", 1, "Partial-transpose moments \\(p_2,\\dots,p_K\\) bound the log-negativity from below, and the bound becomes exact at \\(K=4s\\), with \\(s\\) the number of distinct eigenvalue magnitudes.", "A quadrature rule with \\(\\ell\\) nodes matches the moments up to order \\(2\\ell\\), so a spectrum with at most \\(\\ell\\) distinct magnitudes is reproduced exactly, while one with more leaves a strict gap."]
     ]
   }
 ]

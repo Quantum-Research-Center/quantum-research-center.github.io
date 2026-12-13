@@ -607,3 +607,16 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the Observables card, the Tensor product page, the 2612.13839 paper page. One conclusion that repeated its paper's title was rewritten from the paper's result.
 - Report after: place pages 13; 8 moves, 15 places, 16 papers. Problems: none. / Relocations: none.
 - Next: match the remaining methods by reading, not by title; new pages bring new moves.
+
+## 2026-12-13 — Remaining paper methods matched against the moves
+- Listed all 658 methods of approved papers, today's five included. About 60 were shortlisted by what their technique does, and I read the explanation and maths of each. Kept twelve uses where the derivation itself makes the move:
+  - A requirement on every state fixes the form (its first papers): 2611.24603 (fidelity non-decrease near the Bell state pins Kraus operators to \(M\otimes M^{-T}\)), 2611.08233 method 0 (tensor powers fix the only effect proportional to \(|D|^2\); its Schur's-lemma method stays rejected), 2610.31500 (gauge invariance forces the coherent-error form onto gauge-invariant coordinates).
+  - Apply linearity to a superposition: 2612.17255 (masking conditions are linear, so they hold on \(\rho-\Phi(\rho)\)), 2611.02819 (acceptance on a superposition must be flat).
+  - Expand in the basis of what acts: 2611.03908 (path-Hamiltonian eigenmodes return a particle exactly).
+  - Read a quantity as the generator of a motion: 2611.09540 method 0 (\([H,S^\pm]=\mp\Omega S^\pm\)), 2611.09814 (Zeno bound from \(\|[H,P]\|\)).
+  - Count dimensions on both sides: 2611.25025 (rank of \(V-\lambda\) across the Clifford hierarchy), 2610.36156 (quadrature nodes against distinct eigenvalue magnitudes).
+  - Split into a parallel and an orthogonal part: 2610.28162 (peeling off one Schmidt term), 2610.35838 (perpendicular measurement directions add squared projections).
+- Rejected after reading: 2611.25074 method 1 (its sign contradiction is an editorial toy model, not the paper's proof), 2611.29626, 2611.34872 (vanishing or irrational, not a sign), 2611.16456 (a character sum, not routes), 2611.37887, 2612.00315 (algebraic cancellation, not signed routes), 2611.17216, 2610.35253, 2612.04039, 2612.04827, 2611.03639 method 0, 2612.03046, 2611.28361, 2611.19017, 2610.31632, 2610.40158.
+- Test fixture `few` in `ArgumentTests` now also clears `papers`, since the first move has papers.
+- Checked by eye: the 2611.09814 paper page and the Observables place page (no MathJax errors, no overflow at 390 px).
+- Report after: place pages 13; 8 moves, 15 places, 28 papers. Problems: none. / Relocations: none.

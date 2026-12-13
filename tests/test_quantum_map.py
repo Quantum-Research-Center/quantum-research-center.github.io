@@ -398,7 +398,7 @@ class ArgumentTests(unittest.TestCase):
         def silent(a, m): a['uses'][0][2] = ' '
         def field(a, m): a['uses'].append(['quantum-computing', 'A result.', 'A step.'])
         def kind(a, m): a['yields'] = 'insight'
-        def few(a, m): del a['uses'][2:]
+        def few(a, m): del a['uses'][2:]; a['papers'] = []
         def alone(a, m): del a['uses'][1:]; a['papers'] = [list(u) for u in m.arguments[-1]['papers']]
         for change, message in [(unknown, 'unknown place no-such-place'), (twice, 'is used twice'),
                                 (silent, 'needs the conclusion'), (field, 'not a field'), (kind, 'yields must be'),
