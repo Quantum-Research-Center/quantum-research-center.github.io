@@ -1,0 +1,45 @@
+{
+  "id": "2612.17294",
+  "topic": "computing",
+  "title": "Three conditions on a stabilizer code make its ordered phase provably survive both nonzero temperature and weak local perturbations",
+  "authors": "Chao Yin, Yaodong Li, Vedika Khemani, Tibor Rakovszky",
+  "submitted": "2026-12-10",
+  "version": "v1",
+  "kind": "Mathematical physics: stability theorem",
+  "problem": "Known proofs that topological order is stable cover ground states under weak perturbations, or classical models at low temperature, but not both at once. The four-dimensional toric code is believed to remain a self-correcting quantum memory at low temperature, while the two-dimensional toric code is not, and no proof covered a perturbed quantum Hamiltonian at nonzero temperature. Which properties of a stabilizer Hamiltonian guarantee a thermal phase that survives arbitrary weak local perturbations?",
+  "result": "The paper proves that stabilizer Hamiltonians satisfying local indistinguishability, local–global compatibility and syndrome removability have, for any weak local perturbation, a finite region around zero temperature and zero perturbation in which the partition function has a convergent low-temperature cluster expansion. Within this region the free energy is analytic, local expectation values vary smoothly, a stable energy bottleneck makes the system a passive quantum memory with exponentially long lifetime, Gibbs states are connected by local channels in both directions, and the ground-state order is stable. The 4D loop–loop toric code and certain 4D hypergraph-product codes satisfy the conditions; the 2D toric code fails syndrome removability.",
+  "significance": "This is the first proof that a quantum ordered phase is stable to temperature and perturbation together, which is what a self-correcting memory needs in a real material. It also turns the intuition that fractionalised point excitations destroy thermal order into a precise condition on the code.",
+  "limitations": "The results are existence theorems: the size of the stable region and the memory lifetime involve constants that are not computed, and the region may be very small. They cover Hamiltonians that are close to commuting stabilizer models, not general interacting systems, and the known examples live in four spatial dimensions. The paper states that ChatGPT was used to assist in developing the proofs and in writing the manuscript, and that the authors take full responsibility for correctness.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-13: Sections 1–3 and the overview of the proof in full, Theorem 6.7 and Section 7 (Theorems 7.2 and 7.3) by statement and proof outline. No numerical check was possible, since the theorems are stated with unspecified constants.",
+  "verified_on": "2026-12-13",
+  "methods_source_section": "Section 1.3 (Eq. (5), polymers from spacetime histories) and Section 3 (Theorem 3.1, the Kotecký–Preiss condition)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "A stabilizer Hamiltonian is a sum of commuting checks, and its excitations are violated checks. At low temperature a thermal state is a sea of small excitation clusters, and a weak perturbation makes them move and fluctuate. The question is whether these clusters stay small and independent, in which case the ordered phase survives, or whether long excitation histories proliferate and destroy it.",
+    "The paper writes the partition function \\(\\operatorname{tr}e^{-\\beta H}\\) as a sum over spacetime histories of excitations in imaginary time. Each history carries a weight that decays exponentially with its spacetime volume. The goal is to rewrite this sum as a polymer model, whose logarithm can then be expanded in a convergent series. That requires the weight of a history to factorise over its far-apart pieces.",
+    "In the 2D toric code factorisation fails: two anyon worldlines far apart in spacetime can still be linked, and a worldline can wrap around the time direction, because a single anyon cannot be removed locally. The paper groups components into one polymer when their distance is small compared with the smaller one's size, which prevents linking. The three conditions then rule out the remaining failures; syndrome removability, which says that every local syndrome can be cleared locally, is exactly what the 2D toric code lacks.",
+    "With factorisation in place, the classic Kotecký–Preiss criterion gives a convergent cluster expansion, and every consequence follows from the fact that large polymers are exponentially rare: analyticity, a bottleneck between logical sectors, and stability of the ground state."
+  ],
+  "methods": [
+    {
+      "technique": "Merging spacetime components into polymers by a size-relative distance",
+      "explanation": "A cluster expansion needs the weight of a configuration to factorise over its pieces, but topological constraints can couple distant pieces. Grouping pieces whose separation is small compared with their size keeps the coupled ones together, while the number of possible groups still grows only exponentially with their total volume.",
+      "math": [
+        "Two connected components \\(T^{(1)},T^{(2)}\\) of a spacetime history are put in the same polymer when \\[\\mathrm{dist}(T^{(1)},T^{(2)})<f\\min\\bigl(|T^{(1)}|,|T^{(2)}|\\bigr),\\] with \\(f\\) fixed so that two anyon worldlines that do not satisfy this cannot link. The number of polymers containing a given spacetime point grows only exponentially in their total volume, so the Boltzmann suppression \\(e^{-c\\beta|T|}\\) and the perturbation suppression can beat the counting.",
+        "Editorial derivation: if components were merged at any fixed distance instead, a long worldline could link a small loop at distance comparable to its own length, and factorisation would fail at all scales. A rule that scales with the smaller component's size handles every scale at once."
+      ],
+      "transfer": "The same scale-relative grouping applies in other cluster expansions where long-range constraints, such as linking, braiding or winding, prevent naive factorisation, for example in lattice gauge theories or loop models."
+    },
+    {
+      "technique": "Convergent cluster expansion from the Kotecký–Preiss condition",
+      "explanation": "Once a partition function is a sum over compatible sets of polymers with small weights, its logarithm is a convergent sum over connected clusters. Convergence gives analyticity directly, and the same bound shows that large polymers are exponentially rare.",
+      "math": [
+        "A polymer model has \\(\\Xi=\\sum_{\\Gamma'}\\prod_{\\gamma\\in\\Gamma'}w(\\gamma)\\) over mutually compatible sets \\(\\Gamma'\\). Theorem 3.1: if for some \\(a>0\\) \\[\\sum_{\\gamma\\not\\sim\\gamma_*}|w(\\gamma)|\\,e^{a|\\gamma|}\\le a|\\gamma_*|\\quad\\text{for all }\\gamma_*,\\] then \\(\\log\\Xi=\\sum_{\\mathcal C}\\Psi(\\mathcal C)\\) over clusters converges absolutely, with \\(\\Psi\\) analytic in the weights.",
+        "Corollary 3.2 bounds the probability of a polymer of size at least \\(m\\) through a given point by a quantity exponentially small in \\(m\\). In Section 7 this gives a stable bottleneck: a state passing between logical sectors must contain a large connected polymer, so Theorem 7.3 bounds the thermal weight of the bottleneck relative to the logical sectors by \\[\\frac{\\operatorname{tr}(\\rho B)}{\\min(\\operatorname{tr}(\\rho A_1),\\operatorname{tr}(\\rho A_2))}=N\\,e^{-\\Omega(\\mathcal D_B)},\\] where \\(\\mathcal D_B\\) grows with the logical distance; any local Gibbs sampler then has a memory time at least the inverse of this ratio."
+      ],
+      "transfer": "Writing a quantum partition function in imaginary time and checking the Kotecký–Preiss condition is a general route to proving thermal stability, and it extends to other properties that follow from the rarity of large excitations, such as mixing-time bounds and local indistinguishability of Gibbs states."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-13"
+}

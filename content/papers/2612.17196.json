@@ -1,0 +1,45 @@
+{
+  "id": "2612.17196",
+  "topic": "information",
+  "title": "Noisy measurement devices can certify genuine multipartite entanglement through steering exactly when the product of their sharpnesses exceeds \\(1/\\sqrt2\\)",
+  "authors": "Pritam Roy",
+  "submitted": "2026-12-10",
+  "version": "v1",
+  "kind": "Theory: exact criteria",
+  "problem": "Genuine multipartite entanglement can be certified when some laboratories have uncharacterised measurement devices, through genuine multipartite steering, but a failed test does not show that certification is impossible. Each untrusted device may be incompatible on its own, so that two-party steering is possible, and yet the devices together may still fail to certify anything. Exactly which collections of noisy devices can certify genuine multipartite entanglement with some shared state?",
+  "result": "For \\(k\\) untrusted laboratories using unbiased orthogonal binary measurement pairs with sharpness \\(\\eta_j\\) (the length of the measured Bloch vector), some shared state shows genuine multipartite steering if and only if \\(\\prod_j\\eta_j^{\\max}>1/\\sqrt2\\). Below the threshold every assemblage has an explicit biseparable realisation. With equal sharpness the critical value is \\(2^{-1/(2k)}\\), so devices with \\(2^{-1/4}<\\eta\\le2^{-1/(2k)}\\) can steer in every pair yet never collectively. The paper also characterises activation with one untrusted laboratory, gives stabiliser inequalities that reach the boundary on graph states (including random graph states when \\(k=o(n)\\)), and finds the exact noise threshold \\(v(4\\eta_A\\eta_B-2\\sqrt2+2)>2\\) for a depolarised five-qubit cycle state.",
+  "significance": "The result replaces device-by-device incompatibility, which is necessary but not sufficient, with one scalar budget for a whole network of noisy devices. Since \\(-\\sum_j\\ln\\eta_j<\\tfrac12\\ln2\\), each additional untrusted laboratory consumes part of a fixed noise budget, which limits how many untrusted parties a certification scheme can include.",
+  "limitations": "The exact boundary is proved only for measurement families made of orthogonal unbiased binary pairs, with equal sharpness within each qubit block; general POVMs are not covered. The boundary is state-optimised: a fixed state and measurement frame can fail even above it, as an explicit example with sharpness \\(27/32\\) shows. The random-graph result is asymptotic and the finite-size noise tolerance of large graph states is small. This is a single-author preprint; it states that ChatGPT was used for language refinement, formatting and help with code and consistency checks.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-13: Sections I–IV and VI.1–VI.2 in full, Section V and Appendices A and G by statement and proof outline. Editorial checks: the parent effects \\((I+eu(sP_0+tP_1))/4\\) have eigenvalues \\((1\\pm\\sqrt2u)/4\\), nonnegative exactly when \\(u\\le1/\\sqrt2\\); the stated example probabilities at \\(\\eta_A=\\eta_B=3/4\\) (\\(25/32\\), \\(49/50\\), \\(49/100\\)); \\(0.88^3=0.681472\\), \\((27/32)^2=729/1024\\); and solving \\(v(4u-2\\sqrt2+2)>2\\) gives \\(v_c(u)=1/(1+2(u-1/\\sqrt2))\\), with \\(v_c(1)=1/(3-\\sqrt2)\\approx0.631\\).",
+  "verified_on": "2026-12-13",
+  "methods_source_section": "Section III.2 (Theorem 2 and its proof, Eq. (13)) and Appendix A (Lemma 2 and the GHZ construction)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "In steering, trusted laboratories receive quantum states and untrusted laboratories report only outcomes of measurements nobody has characterised. The data form an assemblage: the trusted state for each choice of setting and outcome at the untrusted sites. Genuine multipartite steering means that no mixture of states separable across different bipartitions, with arbitrary untrusted measurements, reproduces the assemblage, and it certifies genuine multipartite entanglement.",
+    "Each untrusted device here measures one of two orthogonal Pauli directions with sharpness \\(\\eta\\): the ideal projectors mixed with noise. For one device, steering needs the two measurements to be incompatible, which for this family means \\(\\eta>1/\\sqrt2\\). The paper shows that with several devices the relevant quantity is the product: the joint noise can be pushed onto a single site, so if \\(\\prod\\eta_j\\le1/\\sqrt2\\) that one site is effectively compatible and the whole assemblage is biseparable.",
+    "The construction writes each noisy outcome as a sharp outcome flipped by a random sign. Only the parity of the signs matters, and the sign strings of the two parities can be paired so that each pair differs at a single site. The decomposition sends every pair's noise to that site, with sharpness \\(u=\\prod\\eta_j\\) there and deterministic relabellings elsewhere. Above the threshold, a GHZ state with equatorial measurements violates a Mermin-type inequality, so the boundary is exact.",
+    "The rest of the paper asks which states and fixed measurements reach the boundary, using stabiliser inequalities on graph states, and computes the exact interval of noise in which a five-qubit cycle state is genuinely entangled but cannot be certified by steering."
+  ],
+  "methods": [
+    {
+      "technique": "Moving the noise of all devices onto one site by a parity coupling",
+      "explanation": "When several noisy measurements act together, only the product of their sharpnesses enters the correlations. Coupling the random sign flips of the two parity classes so that each coupled pair differs at one site rewrites the joint measurement as a mixture in which a single site carries all the noise, and that site can then be replaced by a classical response.",
+      "math": [
+        "Write each effect as a sharp Pauli effect whose label is multiplied by an independent sign \\(S_j\\) with \\(\\Pr(S_j=s)=(1+s\\eta_j)/2\\). The parity \\(\\prod_jS_j\\) has mean \\(u=\\prod_j\\eta_j\\). Lemma 2 couples the conditional sign distributions of the two parities along edges of the cube \\(\\{\\pm1\\}^k\\), so each edge differs at one site \\(r\\). Combining the endpoints with weights \\((1\\pm u)/2\\) leaves deterministic relabellings at \\(j\\ne r\\) and, at \\(r\\), an unsharp Pauli effect of sharpness \\(u\\).",
+        "For \\(u\\le1/\\sqrt2\\), the two measurements at \\(r\\) have the joint parent \\[G^{(r)}_{s,t}=\\frac{I+eu(sP_0^{(r)}+tP_1^{(r)})}{4},\\qquad s,t=\\pm1,\\] which is positive because \\(P_0,P_1\\) are orthogonal Pauli directions, so the eigenvalues are \\((1\\pm\\sqrt2u)/4\\). Recording the parent outcome classically makes each edge component separable across \\(r|\\bar r\\), and the mixture is biseparable. Editorial check: at \\(\\eta_A=\\eta_B=3/4\\), the positive parity has probability \\(25/32\\), and the edge from \\((+,+)\\) to \\((+,-)\\) has weight \\((49/50)(1/2)=49/100\\), as stated."
+      ],
+      "transfer": "Reducing a product of independent noises to a single noisy site works whenever a figure of merit depends only on the parity of independent flips, for example in Bell-inequality violations with several noisy detectors or in error budgets for parity checks."
+    },
+    {
+      "technique": "A Mermin-type witness that matches the converse",
+      "explanation": "An exact boundary needs a construction on each side. The converse gives biseparable models below the threshold; above it, a single state and a linear witness whose quantum value scales as the product of sharpnesses, and whose biseparable bound sits exactly at the threshold, close the gap.",
+      "math": [
+        "For the \\(n\\)-party GHZ state with equatorial measurements, the Mermin functional takes the value \\[\\mathcal M_n=2^{n-1}\\prod_j\\eta_j,\\] while every biseparable quantum realisation satisfies \\(|\\mathcal M_n|\\le\\sqrt2\\,2^{n-2}\\). The ratio crosses one exactly at \\(\\prod_j\\eta_j=1/\\sqrt2\\), the same value at which the parent POVM above stops being positive.",
+        "Editorial derivation: with equal sharpness \\(\\eta\\) at \\(k\\) untrusted sites the condition reads \\(\\eta>2^{-1/(2k)}\\), so \\(1-\\eta_{\\rm crit}=\\tfrac{\\ln2}{2k}+O(k^{-2})\\). For \\(k=3\\) this gives \\(0.891\\), while each pair needs only \\(2^{-1/4}\\approx0.841\\): three devices at \\(\\eta=0.88\\) can each steer in pairs but not together, since \\(0.88^3\\approx0.681<0.707\\)."
+      ],
+      "transfer": "Pairing an explicit local or biseparable model below a threshold with a witness that is linear in the noise parameters above it is the standard way to obtain exact boundaries, and it applies to other noisy-device questions such as detection-efficiency thresholds in Bell tests."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-13"
+}

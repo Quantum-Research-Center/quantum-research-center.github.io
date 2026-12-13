@@ -1,0 +1,45 @@
+{
+  "id": "2612.16497",
+  "topic": "computing",
+  "title": "Controlled-Clifford gates such as controlled-SWAP need \\(\\Theta(n)\\) \\(T\\) gates even when compiled only approximately, unlike the multi-qubit Toffoli",
+  "authors": "Zhenhuan Liu, Tobias Haug, Zhenyu Cai, Leandro Aolita, Ingo Roth",
+  "submitted": "2026-12-10",
+  "version": "v1",
+  "kind": "Theory: lower bounds on gate cost",
+  "problem": "In fault-tolerant computers, \\(T\\) gates are expensive and Clifford gates are cheap, so the \\(T\\)-count of a circuit sets much of its cost. Exact lower bounds on \\(T\\)-count, such as the stabilizer nullity, can collapse once small errors are allowed: the \\(n\\)-qubit Toffoli has nullity growing with \\(n\\) but can be approximated with only \\(O(\\log1/\\epsilon)\\) \\(T\\) gates. Which gates keep a large \\(T\\)-count when approximation, measurement and adaptivity are allowed?",
+  "result": "The paper defines worst-case and average robust nullities from a fidelity–nullity tradeoff and shows that a controlled Clifford gate \\(U_C\\) needs \\(\\Theta(\\delta(C))\\) \\(T\\) gates at any fixed diamond error \\(\\epsilon<1/2\\), in both worst-case and average counts, where the Pauli displacement \\(\\delta(C)\\) counts the independent Pauli directions that \\(C\\) moves. Controlled-SWAP on \\(n\\)-qubit registers and controlled-\\(H^{\\otimes n}\\) both have \\(\\delta=n\\). The bounds are tight up to constants, since \\(2\\delta+3\\) \\(T\\) gates suffice exactly. Further results show that the per-copy cost persists under joint compilation of many copies, that transversal logical Cliffords in codes force a cost growing with the distance, and that a single trusted \\(T\\) gate suffices to verify \\(\\ket T^{\\otimes n}\\).",
+  "significance": "Controlled-SWAP and controlled-Clifford gates are building blocks for swap tests, state verification, magic-state cultivation and phase estimation. The result says their magic cost is a genuine linear resource that approximation cannot remove, in contrast to the Toffoli family, and gives a computable quantity, \\(\\delta(C)\\), that predicts the cost.",
+  "limitations": "The bounds hold for deterministic adaptive Clifford+\\(T\\) protocols with the full controlled channel as target; implementations that only need the gate on restricted inputs, or that use other non-Clifford resources, may be cheaper. Constants matter in practice and are only bounded, not optimised. The paper states that OpenAI's GPT-6.1 contributed substantially to the mathematical derivations.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-13: Sections I–IV in full, the appendices on the fidelity–nullity bound and the upper-bound construction by statement and proof outline. Editorial checks: the Bell probe \\(\\ket+_c\\ket{\\mathrm{EPR}_n}\\) gives output nullity \\(\\nu=3\\) with \\(\\mu_*=1/2\\) for controlled-SWAP and controlled-\\(H^{\\otimes2}\\), and \\(\\nu=4\\), \\(\\mu_*=1/2\\) for controlled-\\(H^{\\otimes3}\\); for the Toffoli probe \\(\\mu_*=0.5,0.75,0.875\\) at \\(n=3,4,5\\), matching \\(1-2^{2-n}\\); and the fidelity–nullity bound is attained exactly for the CCZ state, whose largest stabilizer fidelity is \\(9/16\\).",
+  "verified_on": "2026-12-13",
+  "methods_source_section": "Section II (Eqs. (2)–(6), robust nullities) and Section III (Eq. (11), Theorem 5)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "Stabilizer nullity measures magic by counting what a state lacks: an \\(n\\)-qubit state stabilised by \\(2^{n-\\nu}\\) Pauli operators has nullity \\(\\nu\\). Clifford gates preserve it and each \\(T\\) gate raises it by at most one, so the nullity a unitary can create is a lower bound on its \\(T\\)-count. The weakness is that nullity is exact: a tiny perturbation breaks Pauli symmetries, so a state with large nullity can sit close to one with small nullity.",
+    "The paper repairs this with a fidelity–nullity tradeoff. If \\(\\psi\\) has nullity \\(q\\) and \\(\\phi\\) has nullity at most \\(k\\), then \\(|\\braket{\\psi}{\\phi}|^2\\) is bounded by a quantity that decays as \\(2^{k-q}\\) towards \\(\\mu_*(\\psi)\\), the largest Pauli expectation below one. When \\(\\mu_*\\) is bounded away from one, any good approximation must keep most of the nullity, and so needs most of the \\(T\\) gates. The \\(n\\)-qubit Toffoli fails this test: its \\(\\mu_*\\) approaches one exponentially, which is why it is cheap to approximate.",
+    "For a controlled Clifford gate \\(U_C\\), the right probe is the control in \\(\\ket+\\) and each target qubit in a Bell pair with a reference. The output is an equal superposition of \\(\\ket0\\ket{\\mathrm{EPR}}\\) and \\(\\ket1(C\\otimes I)\\ket{\\mathrm{EPR}}\\), whose nullity is \\(\\delta(C)+1\\) and whose \\(\\mu_*\\) is exactly \\(1/2\\). The robustness scale therefore does not shrink with \\(n\\), and the bound loses only a constant at fixed error.",
+    "The same framework gives a per-copy bound for jointly compiling many copies, a distance-dependent cost for controlled transversal logical gates, and a protocol in which one trusted \\(T\\) gate verifies \\(\\ket T^{\\otimes n}\\) by replacing the control of a controlled Clifford with a measurement."
+  ],
+  "methods": [
+    {
+      "technique": "Robust nullity from a fidelity–nullity tradeoff",
+      "explanation": "An exact resource count becomes useful for approximate tasks once it is paired with a bound on how close a low-resource state can be to a high-resource one. Inverting that bound gives the least resource any approximation within a given error must contain.",
+      "math": [
+        "With \\(\\nu(\\psi)=n-\\log_2|\\mathrm{Stab}(\\psi)|\\) and \\(\\mu_*(\\psi)\\) the largest \\(|\\bra\\psi P\\ket\\psi|\\) below one, the tradeoff states that \\(\\nu(\\psi)=q\\) and \\(\\nu(\\phi)\\le k\\) imply \\[|\\braket{\\psi}{\\phi}|^2\\le\\mu_*(\\psi)+[1-\\mu_*(\\psi)]\\,2^{k-q}.\\] Requiring fidelity at least \\(1-\\epsilon\\) and solving for \\(k\\) gives the worst-case robust nullity \\[\\nu^{\\rm rob,wc}_{\\epsilon;r}(\\psi)=\\Bigl[\\nu(\\psi)-r+\\log_2\\Bigl(1-\\frac{\\epsilon}{1-\\mu_*(\\psi)}\\Bigr)\\Bigr]_+,\\] where \\(r\\) is the nullity of the input.",
+        "Editorial check: for the CCZ state, \\(q=3\\) and \\(\\mu_*=1/2\\), so stabilizer states (\\(k=0\\)) have fidelity at most \\(1/2+1/16=9/16\\). A search over all three-qubit stabilizer states gives exactly \\(9/16\\), so the bound is tight in this case."
+      ],
+      "transfer": "Pairing an integer-valued monotone with a fidelity bound in this way works for other exact resource counts that are discontinuous under perturbation, such as Schmidt rank or stabilizer rank, whenever the residual overlap can be controlled by a single spectral quantity like \\(\\mu_*\\)."
+    },
+    {
+      "technique": "Pauli displacement and the Bell-pair probe",
+      "explanation": "A Clifford gate permutes Pauli operators. The number of independent directions it moves measures how far it is from commuting with the Pauli group, and a control qubit turns that motion into lost stabilizers. Feeding half of a set of Bell pairs into the target turns the gate's whole action into a state, so its cost can be read off a single probe.",
+      "math": [
+        "Let \\(\\mathrm{Fix}(C)=\\{P:CPC^\\dagger=P\\}\\) and \\(\\delta(C)=2n-\\log_2|\\mathrm{Fix}(C)|\\), computable from a stabilizer tableau by Gaussian elimination. The probe output is \\[\\ket{\\psi_C}=\\tfrac{1}{\\sqrt2}\\bigl(\\ket0\\ket{\\mathrm{EPR}_n}+\\ket1(C\\otimes I)\\ket{\\mathrm{EPR}_n}\\bigr),\\] stabilised only by Paulis that fix both branches, which gives \\(\\nu=\\delta(C)+1\\). Its residual Pauli expectations are \\(\\pm1/2\\), so \\(\\mu_*=1/2\\).",
+        "Substituting into the robust nullity, Theorem 5 gives \\[T_{\\rm wc}\\ge\\bigl\\lceil[\\delta(C)+1+\\log_2(1-2\\epsilon)]_+\\bigr\\rceil,\\qquad T_{\\rm av}\\ge[\\delta(C)+1]\\Bigl[1-\\frac{2\\epsilon}{1-2^{-\\delta(C)-1}}\\Bigr]_+,\\] both linear in \\(\\delta(C)\\) at any fixed \\(\\epsilon<1/2\\). For SWAP between two \\(n\\)-qubit registers and for \\(H^{\\otimes n}\\), \\(\\delta=n\\). Editorial check: on the explicit states, \\(\\nu=3\\) for controlled-SWAP and controlled-\\(H^{\\otimes2}\\), and \\(\\nu=4\\) for controlled-\\(H^{\\otimes3}\\), each with \\(\\mu_*=1/2\\)."
+      ],
+      "transfer": "Probing a channel through its Choi state, with an added control in superposition, turns lower bounds on states into lower bounds on gates. The same probe can be used with other magic monotones, or to bound the cost of controlled versions of other free operations."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-13"
+}

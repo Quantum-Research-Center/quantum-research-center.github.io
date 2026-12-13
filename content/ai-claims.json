@@ -1,6 +1,142 @@
 {
-  "reviewed_on": "2026-12-12",
+  "reviewed_on": "2026-12-13",
   "claims": [
+    {
+      "id": "openai-extended-riemann-hypothesis",
+      "date": "2026-12-12",
+      "field": "Mathematics (number theory)",
+      "problem": "Extended Riemann hypothesis for Dedekind zeta functions, including the Riemann hypothesis and the generalized hypothesis for Dirichlet L-functions",
+      "known_since": "Riemann posed the hypothesis in 1859; the extension to Dedekind zeta functions of number fields has been standard since the early twentieth century, and the classical case was claimed with a certified Lean proof by Alpöge with Claude on 20 November.",
+      "claimant": "OpenAI",
+      "ai": "An unnamed internal OpenAI model, which according to the repository produced the manuscripts and the accompanying Lean formalization",
+      "claim": "Proof claimed: every zero of a Dedekind zeta function in \\(0<\\mathrm{Re}\\,s<1\\) has real part \\(1/2\\), for every number field; the same for Dirichlet and finite-order Hecke L-functions, and zeros and poles of Artin L-functions in the strip lie on the critical line",
+      "verification": "formal",
+      "summary": "OpenAI posted the manuscript on 12 December (dated 11 December) with a Lean library of about 1,080 modules. The same day Andrew Sutherland (MIT) and Michael Rubinstein each rebuilt it from the public repository: both report that every check passed, with only the standard axioms and the comparator accepting OpenAI's statement files, and Rubinstein read the statements by hand, noting that the Riemann hypothesis is Mathlib's own definition. Both stress that the checks confirm the formal statements, not the paper's prose argument, which no number theorist has yet reviewed; it is a different proof from Alpöge's, and OpenAI says it was made without knowledge of his.",
+      "sources": [
+        {
+          "label": "Preprint: The extended Riemann hypothesis for Dedekind zeta functions (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf"
+        },
+        {
+          "label": "OpenAI Lean scope note for family 384",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/384.md"
+        },
+        {
+          "label": "Sutherland (MIT): verification status of the ERH files",
+          "url": "https://math.mit.edu/~drew/erh/"
+        },
+        {
+          "label": "Rubinstein: independent check of the ERH Lean proof",
+          "url": "https://mrubinst.github.io/openai-erh-lean-check/"
+        },
+        {
+          "label": "OpenAI math repository: history entry for 12 December (families 382–384)",
+          "url": "https://github.com/openai/math/blob/main/history.md"
+        },
+        {
+          "label": "Scientific American: Math war erupts as OpenAI undercuts Anthropic proof claims (12 December)",
+          "url": "https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/"
+        }
+      ],
+      "register": [
+        "riemann"
+      ]
+    },
+    {
+      "id": "openai-abc-conjecture",
+      "date": "2026-12-12",
+      "field": "Mathematics (number theory, Diophantine geometry)",
+      "problem": "The abc conjecture, in an effective form and over number fields, with Vojta's truncated height conjecture, Lang's geometric conjecture, strong Bombieri–Lang and an effective Zilber–Pink statement",
+      "known_since": "Formulated by Masser and Oesterlé in 1985; Mochizuki's 2012 claimed proof is not accepted by most number theorists. Alpöge announced Claude-assisted proofs of abc over number fields and related conjectures on 7 December, releasing statements only.",
+      "claimant": "OpenAI",
+      "ai": "An unnamed internal OpenAI model, which according to the repository produced the manuscripts and the accompanying Lean formalization",
+      "claim": "Proof claimed: an explicit \\(K_\\varepsilon\\) with \\(c\\le K_\\varepsilon\\,\\mathrm{rad}(abc)^{1+\\varepsilon}\\) for every \\(\\varepsilon>0\\), computable exactly for rational \\(\\varepsilon\\), and abc over every number field; also an effective truncated Vojta inequality, Lang's geometric conjecture and strong Bombieri–Lang over finitely generated fields of characteristic zero",
+      "verification": "formal",
+      "summary": "Three manuscripts in OpenAI's 12 December release derive abc from an effective truncated Vojta inequality. Sutherland's independent rebuild reports that the classical and effective abc statements and a higher-dimensional version pass every check, while a fourth statement, on the minimal four-term exceptional locus, is rejected by the comparator because an auxiliary instance proof differs between challenge and solution, which he judges cannot change what the theorems say. Scientific American reports that mathematicians found bugs in some of the other OpenAI proofs, possibly easy to fix; no review of the papers has been published.",
+      "sources": [
+        {
+          "label": "Preprint: The abc conjecture (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+        },
+        {
+          "label": "Preprint: Vojta's conjecture and strong Bombieri–Lang (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+        },
+        {
+          "label": "OpenAI Lean scope note for family 383",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/383.md"
+        },
+        {
+          "label": "Sutherland (MIT): verification status of the abc files",
+          "url": "https://math.mit.edu/~drew/abc/"
+        },
+        {
+          "label": "OpenAI math repository: history entry for 12 December (families 382–384)",
+          "url": "https://github.com/openai/math/blob/main/history.md"
+        },
+        {
+          "label": "Scientific American: Math war erupts as OpenAI undercuts Anthropic proof claims (12 December)",
+          "url": "https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/"
+        }
+      ]
+    },
+    {
+      "id": "openai-schanuel-conjecture",
+      "date": "2026-12-12",
+      "field": "Mathematics (transcendence theory, arithmetic geometry)",
+      "problem": "Schanuel's conjecture and its \\(p\\)-adic analogue, with the four exponentials conjecture, algebraic independence of \\(\\pi,\\zeta(3),\\zeta(5),\\ldots\\), Zagier's dimension conjecture for multiple zeta values, the Mumford–Tate conjecture for abelian varieties and the conjectures of Leopoldt and Gross–Kuz'min",
+      "known_since": "Schanuel's conjecture dates from the 1960s and was considered out of reach; it implies that \\(e\\) and \\(\\pi\\) are algebraically independent, which was not even known for \\(e+\\pi\\). Leopoldt's conjecture dates from 1962 and Mumford–Tate from the 1960s.",
+      "claimant": "OpenAI",
+      "ai": "An unnamed internal OpenAI model, which according to the repository produced the manuscripts and the accompanying Lean formalization",
+      "claim": "Proofs claimed of Schanuel's conjecture over \\(\\mathbb C\\) and for every prime \\(p\\), with the consequences listed, through a new theory the manuscripts call arithmetic tensor geometry",
+      "verification": "formal",
+      "summary": "Eight manuscripts build arithmetic tensor geometry from OpenAI's November work on tensors and apply it to periods and transcendence; OpenAI's Lean scope note says the library proves Schanuel's conjecture, the four exponentials conjecture, Leopoldt and Gross–Kuz'min, and the odd-zeta and multiple-zeta statements. Sutherland's rebuild of about 1.4 million lines reports that all nine Schanuel-related statements pass every check finished by 12 December, with one whole-library kernel replay still running. Hector Pasten told Scientific American that mathematicians had no idea how to approach the conjecture and that OpenAI's proof is very short; Mumford–Tate and the paper arguments have not been checked independently.",
+      "sources": [
+        {
+          "label": "Preprint: Schanuel's conjecture (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf"
+        },
+        {
+          "label": "Preprint: Arithmetic tensor geometry (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+        },
+        {
+          "label": "OpenAI Lean scope note for family 382",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/382.md"
+        },
+        {
+          "label": "Sutherland (MIT): verification status of the Schanuel files",
+          "url": "https://math.mit.edu/~drew/schanuel/"
+        },
+        {
+          "label": "OpenAI math repository: history entry for 12 December (families 382–384)",
+          "url": "https://github.com/openai/math/blob/main/history.md"
+        },
+        {
+          "label": "Scientific American: Math war erupts as OpenAI undercuts Anthropic proof claims (12 December)",
+          "url": "https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/"
+        }
+      ]
+    },
+    {
+      "id": "controlled-clifford-robust-magic-liu-et-al",
+      "date": "2026-12-10",
+      "field": "Quantum computing (fault tolerance, gate synthesis)",
+      "problem": "Whether approximate, adaptive compilation can reduce the linear \\(T\\)-count of controlled-Clifford gates such as controlled-SWAP at a fixed error below \\(1/2\\)",
+      "known_since": "Exact nullity bounds give these gates a \\(T\\)-count linear in \\(n\\), but the same is true of the multi-qubit Toffoli, which earlier work showed can be approximated with \\(O(\\log1/\\epsilon)\\) \\(T\\) gates; whether controlled-Clifford families allow a similar saving was open.",
+      "claimant": "Zhenhuan Liu, Tobias Haug, Zhenyu Cai, Leandro Aolita and Ingo Roth",
+      "ai": "GPT-6.1 (OpenAI): the acknowledgements state that it 'contributed substantially to the mathematical derivations', and that the authors verified all proofs in detail",
+      "claim": "Proof claimed: a controlled Clifford \\(U_C\\) needs \\(\\Theta(\\delta(C))\\) \\(T\\) gates in worst-case and average counts at any fixed diamond error \\(\\epsilon<1/2\\), where \\(\\delta(C)\\) is its Pauli displacement; controlled-SWAP and controlled-\\(H^{\\otimes n}\\) have \\(\\delta=n\\)",
+      "verification": "unverified",
+      "summary": "The preprint introduces robust stabilizer nullities from a fidelity–nullity tradeoff and shows that, unlike the Toffoli family, controlled-Clifford gates keep a linear magic cost under approximation, tight up to constants. The authors credit GPT-6.1 with a substantial part of the derivations and state that they checked every proof. Our checks of the probe nullities and of the tightness of the fidelity bound for the CCZ state agree with the paper; no independent review has been reported.",
+      "sources": [
+        {
+          "label": "Liu, Haug, Cai, Aolita and Roth, Extensive robust magic cost of controlled-Clifford gates, arXiv:2612.16497 (acknowledgements)",
+          "url": "https://arxiv.org/abs/2612.16497"
+        }
+      ],
+      "paper": "2612.16497"
+    },
     {
       "id": "qaoa-depth-hierarchy-herman-et-al",
       "date": "2026-12-10",

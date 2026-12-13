@@ -1,0 +1,45 @@
+{
+  "id": "2612.16702",
+  "topic": "information",
+  "title": "Choosing the key dimension after measurement lets high-dimensional quantum key distribution trade information for noise tolerance",
+  "authors": "Anubhav Chaturvedi, Gustavo H. dos Santos, Carlos Jara, Gustavo Lima, Marcin Pawłowski",
+  "submitted": "2026-12-10",
+  "version": "v1",
+  "kind": "Protocol with security proof and simulations",
+  "problem": "Encoding each photon in \\(D\\) modes lets quantum key distribution carry up to \\(\\log_2D\\) bits per detection, but noise spread over many modes raises the error rate, and beyond some distance ordinary two-dimensional BB84 performs better. The dimension is normally fixed by the hardware before transmission. Can the effective key dimension instead be chosen after the data are recorded, according to the noise actually seen?",
+  "result": "In second sifting, Alice announces a random \\(d\\)-element subset of the \\(D\\) symbols that contains her symbol, and Bob keeps the round only if his outcome lies in it. The correct outcome is always kept and each wrong outcome is kept with probability \\((d-1)/(D-1)\\), so the error rate falls at a cost of \\(\\log_2(D/d)\\) bits revealed. With error-correction inefficiency \\(f=1.1\\), the tolerable error rate rises from 27.2% for 16-dimensional encoding to 63.1% when \\(d\\) is chosen adaptively. The paper proves composable finite-key security against coherent attacks with decoy states. In simulations at 5% optical error, four-dimensional encoding with second sifting reaches 179.8 km, 11% beyond BB84, and at \\(10^{13}\\) pulses and 150 km it gives 1.7 times BB84's finite key.",
+  "significance": "High-dimensional quantum key distribution is usually judged by its best-case rate; second sifting lets one setup fall back gracefully to lower dimensions as noise grows, so the extra modes never make the key worse than a fixed low-dimensional choice. It needs no new hardware beyond a receiver that resolves all \\(D\\) modes and extra test settings.",
+  "limitations": "The distance and finite-key figures come from a uniform-noise model and a calibrated photon-number-resolving receiver that responds identically to every mode; real multimode detectors and mode-dependent loss would need separate analysis. At zero optical error, a receiver built for \\(d\\) modes from the start does slightly better than second sifting from \\(D\\). The adaptive choice is proved secure only over a finite menu of strategies fixed before the session.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-13: main text and Methods in full, Supplementary Sections S1–S4 by statement. Editorial checks: Eq. (1) re-derived from the retention probabilities; with \\(f=1.1\\) the thresholds \\(27.16\\%\\) for \\(16\\to16\\) and \\(63.09\\%\\) for the adaptive choice agree with Supplementary Section S2; for the six-dimensional isotropic state with \\(v=4/7\\), fidelity \\(7/12\\) (the symmetric-extension boundary), \\(6\\to2\\) sifting keeps \\(5/7\\) of rounds with error rate \\(0.1\\) and rate about \\(0.0108\\).",
+  "verified_on": "2026-12-13",
+  "methods_source_section": "Main text (Eq. (1)) and Methods (retention law, phase error inside the subsets, Eq. (3))",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "In \\(D\\)-dimensional key distribution, Alice sends a symbol \\(X\\) among \\(D\\) values and Bob measures. Noise sends Bob to a wrong value with probability \\(E\\), spread over \\(D-1\\) wrong outcomes. More values mean more bits per photon but also more ways to be wrong, and each wrong round costs privacy.",
+    "Second sifting adds one public step. Alice announces a random subset \\(S\\) of \\(d\\) values containing \\(X\\), and Bob keeps the round only if his outcome is in \\(S\\). A correct outcome is always in \\(S\\), but a given wrong outcome lies in only a fraction \\((d-1)/(D-1)\\) of the subsets containing \\(X\\). Most errors are discarded, while correct rounds survive. The announcement reveals \\(\\log_2(D/d)\\) bits about \\(X\\), leaving at most \\(\\log_2d\\) bits of key per round.",
+    "Because \\(d\\) is chosen after the data are recorded, the parties can measure the noise and pick the dimension that maximises the key. A striking case: a six-dimensional isotropic state at fidelity \\(7/12\\) has a symmetric extension, so no one-way protocol can distil key from it. After \\(6\\to2\\) sifting it gives a positive key rate, because Bob's acceptance message is a step of two-way communication.",
+    "Security needs care: the subset choice and Bob's acceptance act as filters on the shared state, and the phase error must be estimated inside each subset with test bases adapted to it. The paper constructs such bases, applies decoy-state bounds, and proves composable finite-key security for the adaptive rule."
+  ],
+  "methods": [
+    {
+      "technique": "Retention law from a balanced family of subsets",
+      "explanation": "If every pair of symbols lies in the same number of announced subsets, then a wrong outcome survives sifting with one fixed probability, whichever wrong value it is. The error rate after sifting then follows from the error rate before it by simple counting, for every intensity and photon number.",
+      "math": [
+        "Of the \\(\\binom{D-1}{d-1}\\) subsets containing \\(X\\), exactly \\(\\binom{D-2}{d-2}\\) contain a given wrong value \\(y\\neq X\\), a fraction \\((d-1)/(D-1)\\). With gain \\(Q\\) and error rate \\(E\\) before sifting, \\[Q^{(d)}=Q\\Bigl[1-\\frac{(D-d)E}{D-1}\\Bigr],\\qquad E^{(d)}=\\frac{(d-1)E}{D-1-(D-d)E}.\\] For uniform \\(X\\), \\(P(x|S)=1/d\\) for every \\(x\\in S\\), so the announcement costs \\(I(X;S)=\\log_2(D/d)\\).",
+        "Editorial derivation: rounds without error survive with probability one and erroneous rounds with probability \\(c_d=(d-1)/(D-1)\\), so \\(Q^{(d)}=Q[(1-E)+c_dE]\\) and \\(E^{(d)}=c_dE/[(1-E)+c_dE]\\), which is the stated pair. The lines of an affine plane of order \\(q\\) (\\(D=q^2\\), \\(d=q\\)) are a smaller balanced family with the same law."
+      ],
+      "transfer": "Balanced incomplete block designs give the same uniform-retention property wherever post-selection should discard errors without favouring any particular wrong outcome, for instance in post-selected entanglement distillation or in error filtering for high-dimensional quantum communication."
+    },
+    {
+      "technique": "Sifting as a filter on the entangled state, with phase errors estimated inside each subset",
+      "explanation": "Announcements made after measurement can be moved before it in an equivalent entanglement-based picture, provided they commute with the key measurement. Each party's announcement then becomes a projector, and the conditional state is a filtered state whose phase error can be tested in a basis complementary to the key basis within the subset.",
+      "math": [
+        "With \\(P_S=\\sum_{x\\in S}|x\\rangle\\langle x|\\) and \\(r\\) subsets containing each symbol, Alice's choice is the operation \\(A_S=P_S/\\sqrt r\\), with \\(\\sum_SA_S^\\dagger A_S=I\\), and Bob's acceptance is \\(P_S\\). The kept, unnormalised state is \\[\\sigma^S=(A_S\\otimes P_S)\\,\\rho_{AB}\\,(A_S\\otimes P_S)^\\dagger,\\] whose trace is the probability of announcing and accepting \\(S\\).",
+        "The phase error of \\(\\sigma^S\\) is the disagreement rate in a basis unbiased with respect to \\(\\{\\ket{s_j}\\}\\) inside \\(S\\), such as \\(\\ket{\\chi_{S,k}}=d^{-1/2}\\sum_je^{2\\pi ijk/d}\\ket{s_j}\\). For even \\(D\\) and \\(d=2\\), the \\(D-1\\) perfect matchings of the symbols give \\(D-1\\) measurement settings that cover every pair. The single-photon key rate per kept round is then \\(\\log_2d-H_d(e_1^{(d)})\\) minus the error-correction cost."
+      ],
+      "transfer": "Writing public post-selection as Kraus operators on the shared state is a general way to keep security proofs valid when protocols adapt after measurement, as in advantage distillation or adaptive basis choices in continuous-variable protocols."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-13"
+}

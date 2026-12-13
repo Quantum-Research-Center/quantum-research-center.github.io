@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-08",
+  "reviewed_on": "2026-12-13",
   "problems": [
     {
       "id": "smooth-poincare-4d",
@@ -120,7 +120,7 @@
       "field": "Mathematics",
       "problem": "Riemann hypothesis",
       "question": "Do all nontrivial zeros of the Riemann zeta function lie on the critical line?",
-      "scope": "The Lean FRO and Mathlib Initiative certified on 21 November that a 17-million-line Lean library proves Mathlib’s statement of the hypothesis; independent checks also confirm the generalized hypothesis for Dirichlet L-functions, but not for other L-functions. A 76,000-line Lean proof followed on 25 November. No human-readable proof has been released.",
+      "scope": "The Lean FRO and Mathlib Initiative certified on 21 November that a 17-million-line Lean library proves Mathlib’s statement of the hypothesis; independent checks also confirm the generalized hypothesis for Dirichlet L-functions, but not for other L-functions. A 76,000-line Lean proof followed on 25 November; Alpöge has released no human-readable proof. On 12 December OpenAI posted a different proof, with a manuscript, of the extended hypothesis for every Dedekind zeta function; independent rebuilds by Sutherland and Rubinstein passed every check the same day.",
       "category": "claimed",
       "status": "Proof claimed; Lean proof certified",
       "article": "riemann-hypothesis-lean-proof",
