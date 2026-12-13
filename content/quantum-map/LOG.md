@@ -628,3 +628,8 @@ One entry per session, newest last (content/quantummap.md §B9).
 - The Layers menu lists Strategies in place of the Proof moves; moves stay on cards and pages, where they explain derivations. Strategy panel at `#strategy=ID`, with the theorems by theorem or step by step; cards and pages show **Strategies used here**.
 - Report after: 956 places (461 results); 10 strategies; 8 moves. Problems: none. / Relocations: none.
 - Next: theorems for topics added later; strategies whose instances so far lie in one field (polynomial degree) should gain a physics instance before more are added.
+
+## 2026-12-13 — Strategies and moves move into the place card
+- The site owner: the menu lists were turning the map into a jungle; strategies and moves should be part of a topic's description, and choosing one should highlight all related topics.
+- Removed both lists and the move and strategy panels. A theorem's strategies now appear on its own card and on its topic's card (**Proof strategies**: question, and per theorem a disclosure with its sentence for each step). Choosing a strategy or a move highlights its topics without leaving the card; a chip above the zoom buttons clears it. `#strategy=ID` and `#move=ID` now mean a highlight and combine with `#place=`.
+- Report after: 956 places; 10 strategies; 8 moves. Problems: none. / Relocations: none.

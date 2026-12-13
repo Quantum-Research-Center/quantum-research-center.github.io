@@ -200,6 +200,13 @@ class Map:
                 return a
         return pid
 
+    def topic(self, pid):
+        """The topic a theorem or finer place sits in (itself if it is a topic or coarser)."""
+        for a in [pid] + self.ancestors(pid):
+            if self.places[a]['kind'] in ('topic', 'subfield', 'continent'):
+                return a
+        return pid
+
     def depth(self, pid):
         return len(self.ancestors(pid))
 
@@ -1659,12 +1666,18 @@ def strategy_errors(m):
 
 
 def strategy_links(m):
-    """place id -> [[strategy id, name, steps, this place's sentence for each step, [other instances]], …]."""
+    """place id -> [[strategy id, name, steps, [[theorem here, its sentence for each step], …], [other theorems]], …].
+    A theorem's strategies are listed at the theorem and at the topic it sits in, so a topic card shows them."""
     out = defaultdict(list)
     for x in m.strategies:
         inst = [i for i in x.get('instances', []) if i[0] in m.places]
+        here = defaultdict(list)
         for i in inst:
-            out[i[0]].append([x['id'], x['name'], x['steps'], i[1:], [o[0] for o in inst if o[0] != i[0]]])
+            for target in dict.fromkeys([i[0], m.topic(i[0])]):
+                here[target].append([i[0], *i[1:]])
+        for target, rows in here.items():
+            mine = {r[0] for r in rows}
+            out[target].append([x['id'], x['name'], x['steps'], rows, [i[0] for i in inst if i[0] not in mine]])
     return out
 
 
@@ -1673,17 +1686,6 @@ def strategy_index(m):
     return [{'id': x['id'], 'name': x['name'], 'question': x['question'], 'idea': x['idea'], 'steps': x['steps'],
              'engine': x.get('engine'), 'instances': [i for i in x['instances'] if i[0] in m.places and 'pos' in m.places[i[0]]],
              'breaks': x['breaks']} for x in m.strategies]
-
-
-def strategy_list(m):
-    """The Strategies list in the Layers menu, kept apart from the Threads: a thread is an idea that recurs, a
-    strategy is a way of proving that recurs across fields. Each button opens the strategy's panel."""
-    if not m.strategies:
-        return ''
-    items = ''.join(f'<li><button type="button" class="qmap-link" data-strategy="{x["id"]}">{html.escape(x["name"])}</button></li>'
-                    for x in m.strategies)
-    return (f'<div class="qmap-strategies"><p class="qmap-layers-head">Strategies</p><ul>{items}</ul><p>A strategy is a '
-            'way of proving that theorems in different fields share. Choose one to compare them step by step.</p></div>')
 
 
 def thread_course(m, ids):
@@ -1759,7 +1761,7 @@ def build_index(m, out, pages=None, walk=None):
                 'pap': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind'], 'd': i.get('date', '')}
                         for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'papers'],
                 'src': p.get('sources', []), 'arg': args.get(pid, []),
-                'str': [[sid, name, vals, others] for sid, name, _, vals, others in strats.get(pid, [])]}
+                'str': [[sid, name, rows] for sid, name, _, rows, _ in strats.get(pid, [])]}
         for layer, key in (('site', 'res'), ('papers', 'pap')):
             if card[key]:
                 layers[layer][pid] = len(card[key])
@@ -1848,7 +1850,7 @@ def build_place_pages(m, out, items=None):
             if not uses:
                 return ''
             blocks = ''.join(
-                f'<h3><a href="../index.html#move={aid}">{html.escape(name)}</a></h3><p>{html.escape(step, quote=False)}</p>'
+                f'<h3><a href="../index.html#place={pid}&amp;move={aid}">{html.escape(name)}</a></h3><p>{html.escape(step, quote=False)}</p>'
                 '<ul class="place-list">' +
                 ''.join(f'<li><a href="{ref(o)}">{html.escape(m.places[o]["name"])}</a> '
                         f'<span>{html.escape(c, quote=False)}</span></li>' for o, c in others) +
@@ -1860,13 +1862,15 @@ def build_place_pages(m, out, items=None):
         def strategies(uses):
             if not uses:
                 return ''
-            return '<h2>Strategies used here</h2>' + ''.join(
-                f'<h3><a href="../index.html#strategy={sid}">{html.escape(name)}</a></h3><dl class="place-steps">' +
-                ''.join(f'<dt>{html.escape(t)}</dt><dd>{html.escape(v, quote=False)}</dd>' for t, v in zip(steps, vals)) +
-                '</dl><ul class="place-list">' +
+            return '<h2>Proof strategies</h2>' + ''.join(
+                f'<h3><a href="../index.html#place={pid}&amp;strategy={sid}">{html.escape(name)}</a></h3>' +
+                ''.join((f'<p>{html.escape(m.places[thm]["name"])}</p>' if thm != pid else '') + '<dl class="place-steps">' +
+                        ''.join(f'<dt>{html.escape(t)}</dt><dd>{html.escape(v, quote=False)}</dd>' for t, v in zip(steps, vals)) +
+                        '</dl>' for thm, *vals in rows) +
+                '<ul class="place-list">' +
                 ''.join(f'<li><a href="{ref(o)}">{html.escape(m.places[o]["name"])}</a>'
                         f'{"" if m.places[o].get("page") else " <span>on the map</span>"}</li>' for o in others) + '</ul>'
-                for sid, name, steps, vals, others in uses)
+                for sid, name, steps, rows, others in uses)
 
         own = items.get(pid, [])
         extra = (strategies(strats.get(pid, [])) + proved(args.get(pid, [])) +
@@ -1929,7 +1933,7 @@ def build_page(m, out, index, top, version, nav=True):
     header = site_logo('news-brand', '../index.html') + site_navigation('quantum-map/index.html') if nav else ''
     page = ((ROOT / 'quantum-map/template.html.in').read_text().replace('<!-- NAV -->', header)
             .replace('<!-- DIRECTORY -->', directory(m)).replace('<!-- THREADS -->', thread_toggles(m))
-            .replace('<!-- STRATEGIES -->', strategy_list(m))
+            
             .replace('<!-- DATA -->', f'<script id="map-data" type="application/json">{data}</script>'))
     (out / 'index.html').write_text('<!-- Generated by quantum-map/build.py; edit template.html.in, map.css and map.js. -->\n'
                                     + version_assets(page, out))

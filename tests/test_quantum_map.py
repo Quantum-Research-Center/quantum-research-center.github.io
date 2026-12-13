@@ -379,7 +379,7 @@ class ThreadTests(unittest.TestCase):
         for t in m.threads:
             self.assertIn(f'value="{t["id"]}"', menu)
 
-    def test_strategies_have_their_own_list_apart_from_the_threads(self):
+    def test_strategies_and_moves_live_in_cards_not_in_the_layers_menu(self):
         m = qmap.load()
         with tempfile.TemporaryDirectory() as tmp:
             qmap.build_index(m, Path(tmp))
@@ -388,14 +388,9 @@ class ThreadTests(unittest.TestCase):
         self.assertEqual([x['id'] for x in built], [x['id'] for x in m.strategies])
         for x, b in zip(m.strategies, built):
             self.assertEqual([i[0] for i in b['instances']], [i[0] for i in x['instances']])
-            self.assertEqual(b['steps'], x['steps'])
-        menu, threads = qmap.strategy_list(m), qmap.thread_toggles(m)
-        for x in m.strategies:
-            self.assertIn(f'data-strategy="{x["id"]}"', menu)
-            self.assertNotIn(x['id'], threads)
-        self.assertNotIn('name="thread"', menu)
-        self.assertNotIn('data-move', menu)
-        self.assertIn('Strategies', menu)
+        template = (ROOT / 'quantum-map/template.html.in').read_text()
+        self.assertNotIn('STRATEGIES', template)
+        self.assertNotIn('MOVES', template)
 
 
 class StrategyTests(unittest.TestCase):
@@ -439,8 +434,12 @@ class StrategyTests(unittest.TestCase):
         x = m.strategies[0]
         pid, says = x['instances'][0][0], x['instances'][0][1:]
         here = next(l for l in qmap.strategy_links(m)[pid] if l[0] == x['id'])
-        self.assertEqual(here[1:4], [x['name'], x['steps'], says])
+        self.assertEqual(here[1:4], [x['name'], x['steps'], [[pid, *says]]])
         self.assertEqual(here[4], [i[0] for i in x['instances'][1:]])
+        topic = m.topic(pid)
+        self.assertNotEqual(topic, pid)
+        at_topic = next(l for l in qmap.strategy_links(m)[topic] if l[0] == x['id'])
+        self.assertIn([pid, *says], at_topic[3])
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             (out / 'places').mkdir()
@@ -448,7 +447,8 @@ class StrategyTests(unittest.TestCase):
             cards = {}
             for f in (out / 'cards').glob('*.json'):
                 cards.update(json.loads(f.read_text()))
-        self.assertEqual(cards[pid]['str'][0][:3], [x['id'], x['name'], says])
+        self.assertEqual(cards[pid]['str'][0], [x['id'], x['name'], [[pid, *says]]])
+        self.assertIn(x['id'], [l[0] for l in cards[topic]['str']])
 
 
 class ArgumentTests(unittest.TestCase):
