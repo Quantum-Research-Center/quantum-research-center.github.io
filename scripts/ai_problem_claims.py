@@ -30,9 +30,18 @@ def load_claims(root, articles):
             raise ValueError('Problem claims require an HTTPS source')
         if category == 'claimed' and date.fromisoformat(item['announced']) > reviewed:
             raise ValueError('Claim announcement follows review date')
-        if item.get('article') and item['article'] not in public:
+        slugs = article_slugs(item)
+        if not all(isinstance(slug, str) for slug in slugs) or not set(slugs) <= public:
             raise ValueError('Problem claim article must be published')
     return data
+
+
+def article_slugs(item):
+    """An entry's explainers: `article` is one slug or a list of them, the first being the main one."""
+    value = item.get('article')
+    if not value:
+        return []
+    return [value] if isinstance(value, str) else list(value)
 
 
 def render_claims(root, articles, prefix='../'):
@@ -48,8 +57,8 @@ def render_claims(root, articles, prefix='../'):
         attribution = (f'{esc(item["claimant"])} · <time datetime="{item["announced"]}">{date.fromisoformat(item["announced"]).strftime("%d %b %Y")}</time>'
                        if claimed else esc(item['source_label']))
         link_label = 'The claim' if claimed else 'The problem statement'
-        explainer = (f'<a href="{prefix}news/articles/{esc(item["article"])}/index.html">Background article</a>'
-                     if item.get('article') else '')
+        explainer = ''.join(f'<a href="{prefix}news/articles/{esc(slug)}/index.html">{"Follow-up article" if i else "Background article"}</a>'
+                            for i, slug in enumerate(article_slugs(item)))
         cards[item['category']].append(f'''<li class="problem-claim" id="{esc(item['id'])}">
 <p class="problem-field">{esc(item['field'])}</p>
 <h3><a href="#{esc(item['id'])}">{esc(item['problem'])}</a></h3><p class="problem-question">{esc(item['question'])}</p>

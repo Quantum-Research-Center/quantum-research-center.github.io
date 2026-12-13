@@ -40,7 +40,8 @@
       ],
       "register": [
         "riemann"
-      ]
+      ],
+      "article": "openai-abc-schanuel-extended-riemann"
     },
     {
       "id": "openai-abc-conjecture",
@@ -78,7 +79,8 @@
           "label": "Scientific American: Math war erupts as OpenAI undercuts Anthropic proof claims (12 December)",
           "url": "https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/"
         }
-      ]
+      ],
+      "article": "openai-abc-schanuel-extended-riemann"
     },
     {
       "id": "openai-schanuel-conjecture",
@@ -116,7 +118,8 @@
           "label": "Scientific American: Math war erupts as OpenAI undercuts Anthropic proof claims (12 December)",
           "url": "https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/"
         }
-      ]
+      ],
+      "article": "openai-abc-schanuel-extended-riemann"
     },
     {
       "id": "controlled-clifford-robust-magic-liu-et-al",

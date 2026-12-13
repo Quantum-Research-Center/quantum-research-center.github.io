@@ -2,6 +2,32 @@
   "reviewed_on": "2026-12-13",
   "problems": [
     {
+      "id": "schanuel",
+      "field": "Mathematics",
+      "problem": "Schanuel's conjecture",
+      "question": "If complex numbers z1, …, zn are linearly independent over the rationals, are at least n of the numbers z1, …, zn, e^z1, …, e^zn algebraically independent?",
+      "claimant": "OpenAI",
+      "status": "Proof claimed; Lean proof posted",
+      "scope": "Claims the complex and p-adic conjectures, with consequences including the algebraic independence of e and π, the four exponentials conjecture, Leopoldt's conjecture and the algebraic independence of π, ζ(3), ζ(5), …, through a new theory called arithmetic tensor geometry. Sutherland's independent rebuild passed every finished check on the nine Schanuel-related Lean statements on 12 December, with one whole-library replay still running; the p-adic, Leopoldt and zeta-value statements have not been rerun, the Mumford–Tate claim is not formalized, and no expert assessment of the manuscripts has been published.",
+      "source": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+      "announced": "2026-12-12",
+      "article": "openai-abc-schanuel-extended-riemann",
+      "category": "claimed"
+    },
+    {
+      "id": "abc",
+      "field": "Mathematics",
+      "problem": "abc conjecture",
+      "question": "For coprime positive integers with a + b = c and every ε > 0, is c at most a constant times rad(abc)^(1+ε)?",
+      "claimant": "Levent Alpöge and a colleague with Claude (statements only, 7 Dec); OpenAI (12 Dec)",
+      "status": "Proofs claimed; Lean proof posted",
+      "scope": "Alpöge claims abc over number fields and related conjectures but has released only Lean statements, with every proof missing. OpenAI claims abc with an explicit constant, abc over every number field and an effective Vojta inequality, with manuscripts and a Lean library; Sutherland's independent rebuild passed every check on the classical, effective and higher abc statements, while a fourth file failed one comparison over an auxiliary proof. Mochizuki's 2012 claimed proof is not accepted by most number theorists, and no expert assessment of the new manuscripts has been published.",
+      "source": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "announced": "2026-12-07",
+      "article": "openai-abc-schanuel-extended-riemann",
+      "category": "claimed"
+    },
+    {
       "id": "smooth-poincare-4d",
       "field": "Mathematics",
       "problem": "Smooth Poincaré conjecture in dimension four",
@@ -123,7 +149,10 @@
       "scope": "The Lean FRO and Mathlib Initiative certified on 21 November that a 17-million-line Lean library proves Mathlib’s statement of the hypothesis; independent checks also confirm the generalized hypothesis for Dirichlet L-functions, but not for other L-functions. A 76,000-line Lean proof followed on 25 November; Alpöge has released no human-readable proof. On 12 December OpenAI posted a different proof, with a manuscript, of the extended hypothesis for every Dedekind zeta function; independent rebuilds by Sutherland and Rubinstein passed every check the same day.",
       "category": "claimed",
       "status": "Proof claimed; Lean proof certified",
-      "article": "riemann-hypothesis-lean-proof",
+      "article": [
+        "riemann-hypothesis-lean-proof",
+        "openai-abc-schanuel-extended-riemann"
+      ],
       "source": "https://alpo.ge/remark.pdf",
       "claimant": "Levent Alpöge (Anthropic), with Claude",
       "announced": "2026-11-20"

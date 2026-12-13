@@ -39,7 +39,7 @@ class ProblemClaimsTests(unittest.TestCase):
 
     def test_rejects_draft_explainer(self):
         articles = copy.deepcopy(self.articles)
-        target = next(p['article'] for p in self.data['problems'] if p.get('article'))
+        target = next(claims.article_slugs(p)[-1] for p in self.data['problems'] if p.get('article'))
         next(a for a in articles if a['slug'] == target)['status'] = 'draft'
         with self.assertRaisesRegex(ValueError, 'must be published'):
             claims.load_claims(ROOT, articles)
@@ -56,8 +56,8 @@ class ProblemClaimsTests(unittest.TestCase):
         self.assertEqual(len(page.select('h1')), 1)
         for item in self.data['problems']:
             self.assertIsNotNone(page.find(id=item['id']))
-            if item.get('article'):
-                self.assertIsNotNone(page.find('a', href='../news/articles/' + item['article'] + '/index.html'))
+            for slug in claims.article_slugs(item):
+                self.assertIsNotNone(page.find('a', href='../news/articles/' + slug + '/index.html'))
 
     def test_rejects_duplicate_ids_and_unsafe_source(self):
         for mutate in (lambda d: d['problems'].append(d['problems'][0]),

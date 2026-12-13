@@ -132,7 +132,8 @@ the full list lives on the dedicated page. Each problem has a stable anchor
 based on its `id`, so links to individual problems survive future additions.
 Each entry records the problem, field, claimant, announcement date, primary-source
 URL, claim status, and scope. An optional `article` slug links to a published local
-explainer. Keep partial results and consequences explicit; do not label a claim
+explainer; give a list of slugs when a later article follows up the same problem,
+main explainer first (shown as “Background article”, the rest as “Follow-up article”). Keep partial results and consequences explicit; do not label a claim
 an accepted solution solely because its authors report a formal proof. Update
 `reviewed_on` when checking the sources. The renderer validates dates, unique IDs,
 source URLs, and published explainer links.
