@@ -1,9 +1,13 @@
-/* Map and slides for Tensor Geometry and Entanglement (explore.html).
+/* Map and slides (explore.html) for Tensor Geometry and Entanglement and for Quantum Computing.
    Slides are laid out on a fixed 1280×720 canvas and scaled to fit, so the panel, full screen and video frames match. */
 body[data-chapter="explore"] #main{padding-left:34px;padding-right:34px;max-width:1400px}
 .tg-explore-header h1{margin-bottom:.2em}
-.tg-explore{--tg-accent:#225c66;--tg-warm:#b0683a;--tg-hull:rgba(34,92,102,.16);--tg-paper:var(--bg,#fff);--tg-muted:var(--muted,#6b7175);font-family:var(--sans,system-ui)}
+.tg-explore{--tg-accent:#225c66;--tg-warm:#b0683a;--tg-hull:rgba(34,92,102,.16);--tg-paper:var(--paper,var(--bg,#fff));--tg-muted:var(--muted,#6b7175);font-family:var(--sans,system-ui)}
 html[data-theme="dark"] .tg-explore{--tg-accent:#63c7c4;--tg-warm:#e39a68;--tg-hull:rgba(99,199,196,.2)}
+/* Chapter colours in fixed order, validated in both themes for colour-blind and normal-vision separation between
+   neighbouring chapters (chapter 10 sits next to chapter 1 on the ring). Every node also carries its number as a label. */
+.tg-explore{--tg-ch-1:#257de0;--tg-ch-2:#f47230;--tg-ch-3:#00b894;--tg-ch-4:#f2a600;--tg-ch-5:#ee7fac;--tg-ch-6:#008a17;--tg-ch-7:#6a4ce2;--tg-ch-8:#ec4647;--tg-ch-9:#a43fb8;--tg-ch-10:#9a6324;}
+html[data-theme="dark"] .tg-explore{--tg-ch-1:#338ced;--tg-ch-2:#e76624;--tg-ch-3:#00a888;--tg-ch-4:#d28e05;--tg-ch-5:#e24d8b;--tg-ch-6:#0aac23;--tg-ch-7:#9887ef;--tg-ch-8:#eb6263;--tg-ch-9:#c06ad3;--tg-ch-10:#b5813f;}
 
 /* ---------- graph ---------- */
 .tg-graph{position:relative;border-top:1px solid var(--line,#d5ddd9);border-bottom:1px solid var(--line,#d5ddd9);margin:0 0 22px}
@@ -11,7 +15,7 @@ html[data-theme="dark"] .tg-explore{--tg-accent:#63c7c4;--tg-warm:#e39a68;--tg-h
 .tg-graph-svg{display:block;width:100%;height:500px;touch-action:none;cursor:grab;user-select:none}
 .tg-graph-svg.tg-dragging{cursor:grabbing}
 .tg-graph-tools{position:absolute;top:8px;left:0;display:flex;gap:6px;align-items:center;font-size:13px;z-index:1}
-.tg-graph-tools button,.tg-deck-buttons button{border:1px solid var(--line,#c9d3cf);background:var(--bg,#fff);color:var(--ink,#272c30);border-radius:4px;padding:3px 10px;font:inherit;cursor:pointer}
+.tg-graph-tools button,.tg-deck-buttons button{border:1px solid var(--line,#c9d3cf);background:var(--tg-paper);color:var(--ink,#272c30);border-radius:4px;padding:3px 10px;font:inherit;cursor:pointer}
 .tg-graph-tools button:hover,.tg-deck-buttons button:hover{border-color:var(--tg-accent)}
 .tg-graph-key{margin-left:12px;color:var(--tg-muted);display:inline-flex;gap:6px;align-items:center}
 .tg-graph-key span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:8px}
@@ -30,11 +34,17 @@ html[data-theme="dark"] .tg-explore{--tg-accent:#63c7c4;--tg-warm:#e39a68;--tg-h
 .tg-node.chapter text{font-weight:600;font-size:13.5px}
 .tg-node.course text{font-weight:600;font-size:15px}
 .tg-node.planned text{fill:var(--tg-muted)}
-.tg-node.tg-current circle{stroke:var(--tg-warm);stroke-width:3.5;stroke-dasharray:none}
-.tg-node:focus-visible circle{stroke:var(--tg-warm);stroke-width:4}
+.tg-node.tg-current circle{stroke:var(--ink,#272c30);stroke-width:3.5;stroke-dasharray:none}
+.tg-node:focus-visible circle{stroke:var(--ink,#272c30);stroke-width:4}
+/* chapter colours: a chapter's node is filled with its colour, its sections are ringed in it, and its tree links carry it */
+.tg-node.chapter.tg-hued circle{fill:var(--tg-hue)}
+.tg-node.section.tg-hued circle{stroke:var(--tg-hue);stroke-width:2.5}
+.tg-node.tg-hued.tg-current circle{stroke:var(--ink,#272c30);stroke-width:3.5}
+.tg-link.tree.tg-hued{stroke:var(--tg-hue);opacity:.55}
 .tg-graph-svg.tg-hovering .tg-node:not(.tg-near),.tg-graph-svg.tg-hovering .tg-link:not(.tg-near){opacity:.18}
 .tg-graph-svg.tg-hovering .tg-link:not(.tg-near){opacity:.08}
 .tg-graph-svg.tg-hovering .tg-link.tg-near{stroke:var(--tg-accent);opacity:1;stroke-width:2}
+.tg-graph-svg.tg-hovering .tg-link.tg-hued.tg-near{stroke:var(--tg-hue)}
 .tg-graph-fallback{columns:2;font-size:15px}
 
 /* ---------- deck bar ---------- */
@@ -60,7 +70,7 @@ html[data-theme="dark"] .tg-explore{--tg-accent:#63c7c4;--tg-warm:#e39a68;--tg-h
 .tg-live .tg-slide.tg-shown{visibility:visible;opacity:1}
 .tg-live .tg-narration{display:none}
 .tg-slide-kicker{margin:0 0 6px;font:600 17px var(--sans,system-ui);letter-spacing:.02em;color:var(--tg-accent);text-transform:uppercase}
-.tg-slide h3{margin:0 0 10px;font:400 44px/1.15 var(--reading-font,Georgia,serif);color:var(--ink,#272c30)}
+.tg-explore .tg-slide h3{margin:0 0 10px;font:400 44px/1.15 var(--reading-font,Georgia,serif);color:var(--ink,#272c30)}
 .tg-live .tg-slide>svg,.tg-live .tg-slide>figure,.tg-live .tg-slide>table{flex:1 1 auto;min-height:0}
 .tg-live .tg-slide>svg.tg-svg{max-width:none;width:100%;height:100%}
 .tg-live .tg-slide>figure{display:flex;flex-direction:column;justify-content:center;margin:0;padding:0;background:none;border:0}
@@ -77,7 +87,7 @@ html[data-theme="dark"] .tg-explore{--tg-accent:#63c7c4;--tg-warm:#e39a68;--tg-h
 .tg-slide-line{margin:8px 0 0;font:24px/1.4 var(--reading-font,Georgia,serif);color:var(--ink,#272c30);text-align:center}
 .tg-slide-foot{margin:10px 0 0;display:flex;justify-content:space-between;gap:20px;font:15px var(--sans,system-ui);color:var(--tg-muted)}
 .tg-flag{color:var(--tg-warm);font-weight:600}
-.tg-slide-overview h3,.tg-slide-planned h3{font-size:46px;margin-top:40px;max-width:1000px}
+.tg-explore .tg-slide-overview h3,.tg-explore .tg-slide-planned h3{font-size:46px;margin-top:40px;max-width:1000px}
 .tg-slide-sections{list-style:none;padding:0;margin:34px 0 0;font:28px/1.5 var(--reading-font,Georgia,serif)}
 .tg-slide-sections li{padding:8px 0;border-bottom:1px solid var(--line,#d5ddd9)}
 .tg-slide-sections span{display:inline-block;width:2.6em;color:var(--tg-accent);font-family:var(--sans,system-ui);font-size:.8em}
@@ -103,6 +113,19 @@ html[data-theme="dark"] .tg-explore{--tg-accent:#63c7c4;--tg-warm:#e39a68;--tg-h
 .tg-region{fill:var(--tg-hull);stroke:var(--tg-accent);stroke-width:1.5}
 .tg-limit{fill:var(--tg-paper);stroke:var(--tg-warm);stroke-width:3}
 .tg-small-site{stroke-width:1.5}
+
+/* slide drawing marks for Quantum Computing (cx-) */
+.cx-svg text{fill:var(--ink,#272c30)}
+.cx-svg .cx-wire{stroke:var(--ink,#272c30);stroke-width:2.5;fill:none}
+.cx-svg .cx-gate{fill:var(--tg-paper);stroke:var(--tg-accent);stroke-width:2.5}
+.cx-svg .cx-oracle{fill:var(--tg-hull);stroke:var(--tg-warm);stroke-width:2.5}
+.cx-svg .cx-dot{fill:var(--ink,#272c30)}
+.cx-svg .cx-bar{fill:var(--tg-accent)}
+.cx-svg .cx-bar-best{fill:var(--tg-warm)}
+.cx-svg .cx-axis{stroke:var(--tg-muted);stroke-width:1.5}
+.cx-svg .cx-muted{fill:var(--tg-muted)}
+.cx-svg .cx-accent{fill:var(--tg-accent)}
+.cx-svg .cx-warm{fill:var(--tg-warm)}
 
 /* ---------- presentation and frame modes ---------- */
 .tg-stage-frame:fullscreen{border:0;background:var(--tg-paper);aspect-ratio:auto}

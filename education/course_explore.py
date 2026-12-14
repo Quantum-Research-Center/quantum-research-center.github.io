@@ -1,6 +1,11 @@
-"""Build explore.html: the course as a graph of chapters and sections, with a slide deck for each node.
+"""Build explore.html: a course as a graph of chapters and sections, with a slide deck for each node.
 
-Slides are authored in content/slides.html, one <section data-node="..."> per node:
+Used by Tensor Geometry and Entanglement and by Quantum Computing. The page's script and
+styles are computing/assets/explore.js and explore.css; their class names keep the tg- prefix
+of the course that introduced them.
+
+Slides are authored in content/slides.html (or another file the course names), one
+<section data-node="..."> per node:
 
     <section data-node="section-1-2" data-links="section-1-1">     # links: other nodes this one builds on
       <article class="tg-slide" id="slide-1-2-identity" data-flag="unreviewed" data-source="...">
@@ -11,19 +16,17 @@ Slides are authored in content/slides.html, one <section data-node="..."> per no
       </article>
     </section>
 
-Chapter overview slides are generated from chapters.json, and the slides of planned chapters, if any, from the plan passed to build_explore.
-A chapter's own links go on an empty <section data-node="chapter-NN" data-links="..."></section>.
+A chapter is a dict with stem, title, question and sections (each with id, number, title).
+Chapter overview slides are generated from these, and the slides of planned chapters, if any,
+from the plan passed to build_explore. A chapter's own links go on an empty
+<section data-node="chapter-NN" data-links="..."></section>.
 Every slide has a stable id and its own narration, so a video can be made from the deck later.
 """
 from copy import copy
-from dataclasses import replace
 from html import escape as esc
 import json
 
 from bs4 import BeautifulSoup
-
-from asset_versions import version_pages
-from course_builder import shell
 
 FLAGS = {'unreviewed': 'Announced claim, not yet peer reviewed'}
 
@@ -58,11 +61,16 @@ def reuse_figures(root, chapters, soup):
         slot.replace_with(fig)
 
 
-def build_explore(course, plan):
-    root = course.root
-    chapters = json.loads((root / 'chapters.json').read_text())
-    soup = BeautifulSoup((root / 'content' / 'slides.html').read_text(), 'html.parser')
+def build_explore(root, title, chapters, plan, write_page, slides_file='slides.html', prepare=None):
+    """Build the body of explore.html and hand it to write_page(body), which writes the page.
+
+    prepare(soup), if given, runs on the authored slides after figures are reused, for
+    course-specific figure handling.
+    """
+    soup = BeautifulSoup((root / 'content' / slides_file).read_text(), 'html.parser')
     reuse_figures(root, chapters, soup)
+    if prepare:
+        prepare(soup)
     authored = {sec['data-node']: sec for sec in soup.select('section[data-node]')}
 
     nodes, links, decks = [], [], []
@@ -70,8 +78,8 @@ def build_explore(course, plan):
     def node(id, label, kind, href, number='', status='drafted'):
         nodes.append(dict(id=id, label=label, kind=kind, href=href, number=number, status=status))
 
-    node('course', course.title, 'course', 'index.html')
-    decks.append(('course', course.title, None))
+    node('course', title, 'course', 'index.html')
+    decks.append(('course', title, None))
     for i, c in enumerate(chapters, 1):
         cid = f'chapter-{i:02}'
         node(cid, c['title'], 'chapter', f'{c["stem"]}.html', str(i))
@@ -154,11 +162,12 @@ def build_explore(course, plan):
         art = BeautifulSoup(html, 'html.parser').article
         first.setdefault(art['data-deck'], art['id'])
     fallback = ''.join(f'<li><a href="#{first[n["id"]]}">{esc(titles[n["id"]])}</a></li>' for n in nodes)
-    body = f'''<header class="chapter-header tg-explore-header" id="chapter-top"><p class="book-kicker">{esc(course.title)} · Map and slides</p><h1>The course as a map</h1>
+    planned_key = '<span class="tg-key-planned"></span>planned ' if plan else ''
+    body = f'''<header class="chapter-header tg-explore-header" id="chapter-top"><p class="book-kicker">{esc(title)} · Map and slides</p><h1>The course as a map</h1>
 <p class="chapter-subtitle">Select a chapter or section to see its slides below. Arrows and the space bar move through the course in reading order; <em>Present</em> shows the slides full screen.</p></header>
 <div class="tg-explore" id="tg-explore">
 <div class="tg-graph" aria-label="Course map">
-<div class="tg-graph-tools"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit">Fit</button><span class="tg-graph-key"><span class="tg-key-drafted"></span>written '+('<span class="tg-key-planned"></span>planned ' if plan else '')+'<span class="tg-key-uses"></span>builds on (shown for the selected node)</span></div>
+<div class="tg-graph-tools"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit">Fit</button><span class="tg-graph-key"><span class="tg-key-drafted"></span>written {planned_key}<span class="tg-key-uses"></span>builds on (shown for the selected node)</span></div>
 <svg class="tg-graph-svg" role="group" aria-label="Chapters and sections; select one to show its slides"></svg>
 <noscript><ul class="tg-graph-fallback">{fallback}</ul></noscript>
 </div>
@@ -169,8 +178,5 @@ def build_explore(course, plan):
 <details class="tg-narration-panel"><summary>Narration</summary><div class="tg-narration-text"></div></details>
 </section>
 </div>'''
-    page = replace(course, styles=course.styles + ('assets/explore.css',), scripts=course.scripts + ('assets/explore.js',))
-    page.chapters = chapters  # navigation() reads the manifest that build() attached
-    (root / 'explore.html').write_text(shell(page, 'explore', 'Map and slides', body))
-    version_pages(root)
+    write_page(body)
     print(f'Built the map and slides: {len(nodes)} nodes, {len(slides)} slides.')

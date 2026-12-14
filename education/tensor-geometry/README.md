@@ -19,8 +19,10 @@ inside an SVG that need mathematics carry `data-tex` or `data-math`.
 `explore.html` shows the course as a graph: the course, its chapters and their
 sections. Selecting a node opens its slide deck
 below the graph. The arrow keys move through the whole course in reading order,
-and *Present* shows the slides full screen. `explore.py` builds the page from
-`content/slides.html` and `chapters.json`. Each drafted section needs at least
+and *Present* shows the slides full screen. `education/course_explore.py`, shared
+with Quantum Computing, builds the page from `content/slides.html` and
+`chapters.json`; its script and styles are `../computing/assets/explore.js` and
+`explore.css`. Each drafted section needs at least
 one slide. Chapter overview slides are generated; a chapter's own `data-links`
 go on an empty `<section data-node="chapter-NN">`. `build_explore` also takes a
 list of planned chapters, shown hollow, for a course that is not finished.

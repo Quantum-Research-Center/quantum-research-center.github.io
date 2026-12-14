@@ -1,0 +1,696 @@
+<!-- Slides for explore.html, the map of Quantum Computing. One <section data-node> per node; see education/course_explore.py for the format.
+     Each slide: a heading, one visual, at most one line of text, and the narration a presenter would speak.
+     A visual is a new SVG (classes tg-svg cx-svg), a table (tg-slide-table), <figure data-figure="name.svg"> for a figure file
+     the chapters use (relative to assets/figures/), or <figure data-reuse="figure-id"> for a chapter figure with an id. -->
+
+<section data-node="course">
+<article class="tg-slide" id="slide-course-question">
+<h3>What changes when computation follows quantum rules?</h3>
+<figure data-figure="generic-transitions-quantum.svg"></figure>
+<p class="tg-slide-line">Paths to the same configuration can cancel as well as add.</p>
+<div class="tg-narration"><p>An ordinary computer moves from one configuration to the next by fixed rules. A randomized computer chooses among several next configurations with probabilities, and the probabilities of the paths that reach a configuration add up. A quantum computer also follows many paths at once, but each path carries an amplitude, a number that can be negative or complex. Where paths meet again, their amplitudes can reinforce or cancel. This book asks what that one change makes possible, what it costs, and what it does not make possible.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-course-route">
+<h3>The route through the book</h3>
+<table class="tg-slide-table">
+<thead><tr><th>Chapters</th><th>Question</th></tr></thead>
+<tbody>
+<tr><td>1–2</td><td>What is a computation, and what must it remember to be undone?</td></tr>
+<tr><td>3–5</td><td>How do amplitudes combine, and how do they become states, gates and measurements?</td></tr>
+<tr><td>6–8</td><td>What do registers, queries and circuits of many qubits add?</td></tr>
+<tr><td>9–10</td><td>How fast can a quantum computer search, and what would prove an advantage?</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">Each chapter answers a difficulty the previous one leaves open.</p>
+<div class="tg-narration"><p>The book begins before quantum mechanics, with the question of what it means for a machine to compute, and why a computation that forgets its past cannot be run backward. Chapters three to five replace probabilities by amplitudes and turn the path calculations into vectors, matrices and the postulates of quantum mechanics. Chapters six to eight move to registers of many qubits, to functions available only as black boxes, and to the gates from which every circuit can be built. The last two chapters use these tools for search, and then ask what evidence would justify saying that one model of computation is more powerful than another.</p></div>
+</article>
+</section>
+
+<!-- Chapter 1 -->
+<section data-node="section-1-1">
+<article class="tg-slide" id="slide-1-1-proof">
+<h3>A proof is a finite object a machine can check</h3>
+<figure data-figure="logic-proof-network.svg"></figure>
+<p class="tg-slide-line">Each line is an axiom or follows from earlier lines by a rule.</p>
+<div class="tg-narration"><p>Fix the axioms and the rules of inference, and a proof becomes a finite string of symbols. Checking it needs no insight: each line must be an axiom, or follow from earlier lines by a permitted rule such as modus ponens. Hilbert hoped to use this to prove, by safe finite reasoning about such strings, that mathematics is consistent, that no proof ever ends in a contradiction. Note what checking establishes: that the conclusion follows from the axioms, not that the axioms say what we meant.</p></div>
+</article>
+<article class="tg-slide" id="slide-1-1-tasks">
+<h3>Checking, searching and deciding</h3>
+<table class="tg-slide-table">
+<thead><tr><th>Task</th><th>What it does</th><th>Always stops?</th></tr></thead>
+<tbody>
+<tr><td>Check a proof</td><td>inspect each line against the rules</td><td>yes</td></tr>
+<tr><td>Search for a proof</td><td>try every candidate in turn</td><td>only if a proof exists</td></tr>
+<tr><td>Decide a statement</td><td>answer yes or no correctly</td><td>required</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">Can deciding provability be left to a machine?</p>
+<div class="tg-narration"><p>If checking is mechanical, a machine can also search: list every candidate proof in order of length and check each one. If a proof exists, the search finds it. If none exists, the search may run forever, and at no point does it learn that it should stop. A decision procedure must do more: always stop, and always answer correctly. Whether such a procedure exists for mathematics is the question that forced a precise definition of computation.</p></div>
+</article>
+</section>
+
+<section data-node="section-1-2">
+<article class="tg-slide" id="slide-1-2-run">
+<h3>A computation is a run of configurations</h3>
+<figure data-figure="logic-euclid-run.svg"></figure>
+<p class="tg-slide-line">A configuration is exactly the information needed to resume.</p>
+<div class="tg-narration"><p>Euclid’s algorithm replaces a pair of numbers by the second number and the remainder of dividing the first by it. Each row of the run is one configuration: everything we would need to write down to stop and resume later. Two separate arguments make the algorithm correct. The greatest common divisor is the same in every row, which gives the right answer, and the second entry strictly decreases through nonnegative integers, which guarantees that the run ends.</p></div>
+</article>
+<article class="tg-slide" id="slide-1-2-turing">
+<h3>One machine can simulate every machine</h3>
+<figure data-figure="logic-turing-machine.svg"></figure>
+<p class="tg-slide-line">The rule table is finite data, so another machine can read it.</p>
+<div class="tg-narration"><p>A Turing machine fixes the elementary steps: read the symbol under the head, write a symbol, move one cell, and change control state, all according to a finite table of rules. Its configuration is the tape, the head position and the control state. Because the table is finite, it can itself be written on a tape. A universal machine reads such a description together with an input and imitates the described machine step by step, and it runs forever exactly when the simulated machine does.</p></div>
+</article>
+</section>
+
+<section data-node="section-1-3" data-links="section-1-1">
+<article class="tg-slide" id="slide-1-3-halting">
+<h3>No program decides halting</h3>
+<figure data-figure="logic-halting-contradiction.svg"></figure>
+<p class="tg-slide-line">Give the contrary program its own description, and either answer is wrong.</p>
+<div class="tg-narration"><p>Suppose a program \(H\) always stops and correctly predicts whether a program halts on a given input. Build a program \(D\) that asks \(H\) about a program run on its own description, and then does the opposite: it loops if \(H\) says halt, and halts if \(H\) says loop. Now run \(D\) on its own description. Whatever \(H\) predicts about this run, \(D\) does the other thing, so \(H\) cannot exist. Particular programs can still be analysed; what fails is one procedure that is right about all of them.</p></div>
+</article>
+<article class="tg-slide" id="slide-1-3-limits">
+<h3>Two different limits</h3>
+<table class="tg-slide-table">
+<thead><tr><th></th><th>Says</th></tr></thead>
+<tbody>
+<tr><td>Church–Turing thesis</td><td>effective methods are what Turing machines compute</td></tr>
+<tr><td>Undecidability</td><td>no always-stopping, always-correct procedure exists</td></tr>
+<tr><td>Incompleteness</td><td>some statement is neither provable nor refutable</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">The thesis concerns what can be computed, not how fast.</p>
+<div class="tg-narration"><p>The Church–Turing thesis links an informal idea, a method that can be followed mechanically, to a precise one, a Turing machine. It is about which functions can be computed, not how many steps it takes, and quantum computers in the standard model compute no new functions. Undecidability and incompleteness are different statements. The first says no procedure decides a question correctly in every case. The second says that a consistent theory, with effectively listed axioms and enough arithmetic, leaves some statement that it can neither prove nor refute.</p></div>
+</article>
+</section>
+
+<section data-node="section-1-4" data-links="section-1-2">
+<article class="tg-slide" id="slide-1-4-loss">
+<h3>Deterministic is not reversible</h3>
+<figure data-figure="logic-information-loss.svg"></figure>
+<p class="tg-slide-line">When two arrows reach the same output, the output cannot tell us the input.</p>
+<div class="tg-narration"><p>A deterministic step fixes the next configuration, but it may send two different configurations to the same one. Then the run cannot be traced backward: the output does not record which input occurred. Only a one-to-one step can be undone. Keeping the input next to the output, replacing \(f(x)\) by the pair \(x\) and \(f(x)\), never merges two inputs. This matters later, because quantum evolution between measurements must be reversible, so a useful quantum computation has to preserve information.</p></div>
+</article>
+</section>
+
+<!-- Chapter 2 -->
+<section data-node="chapter-02" data-links="chapter-01"></section>
+
+<section data-node="section-2-1">
+<article class="tg-slide" id="slide-2-1-polynomial">
+<h3>Every Boolean function is a polynomial</h3>
+<figure data-figure="subsections/topic-2-1-3.svg"></figure>
+<p class="tg-slide-line">With XOR as addition and AND as multiplication, OR is \(x+y+xy\).</p>
+<div class="tg-narration"><p>An encoding turns any task into a function from bit strings to bit strings, and a truth table specifies such a function completely, though it has \(2^n\) rows for \(n\) input bits. Arithmetic modulo two gives a second description. Addition is XOR and multiplication is AND, and every function is the sum of detectors for the rows where it equals one. For OR, the polynomial \(x+y+xy\) is zero only when both inputs are zero. So every function has a circuit, though not necessarily a small one.</p></div>
+</article>
+</section>
+
+<section data-node="section-2-2">
+<article class="tg-slide" id="slide-2-2-nand">
+<h3>NAND alone builds every circuit</h3>
+<figure data-figure="nand-xor.svg"></figure>
+<p class="tg-slide-line">Four NAND gates compute XOR.</p>
+<div class="tg-narration"><p>NOT, AND and XOR can all be built from NAND gates, so a single kind of gate suffices for every Boolean function. Notice the branch points in the drawing: a classical circuit may copy a bit and feed it to several gates at no cost. That free copying, called fan-out, will not survive the move to quantum circuits.</p></div>
+</article>
+<article class="tg-slide" id="slide-2-2-merge">
+<h3>Ordinary gates merge their inputs</h3>
+<figure data-figure="subsections/topic-2-2-3.svg"></figure>
+<p class="tg-slide-line">An output of zero from AND cannot say which of three inputs occurred.</p>
+<div class="tg-narration"><p>AND sends \(00\), \(01\) and \(10\) to the same output. Once the gate has acted, nothing in its output distinguishes these three inputs, so the gate cannot be run backward. Most familiar gates discard information in this way. The next question is whether discarding information has a price.</p></div>
+</article>
+</section>
+
+<section data-node="section-2-3" data-links="section-1-4">
+<article class="tg-slide" id="slide-2-3-landauer">
+<h3>Erasing a bit has a minimum cost</h3>
+<figure data-figure="subsections/topic-2-3-1.svg"></figure>
+<p class="tg-slide-line">Resetting an unknown bit releases at least \(k_{\mathrm B}T\ln 2\) of heat.</p>
+<div class="tg-narration"><p>Resetting a bit sends both of its values to zero. Landauer’s principle says that, in the standard setting of a device in contact with surroundings at temperature \(T\), erasing an unknown, equally likely bit delivers at least \(k_{\mathrm B}T\ln 2\) of heat to the surroundings. A logically reversible operation is not forced to pay this cost, though a real device may dissipate energy for other reasons. Running an irreversible gate slowly does not make it reversible.</p></div>
+</article>
+<article class="tg-slide" id="slide-2-3-embedding">
+<h3>Keep the input, and any function becomes reversible</h3>
+<figure data-figure="subsections/topic-2-3-3.svg"></figure>
+<p class="tg-slide-line">\(U_f(x,t)=(x,\,t\oplus f(x))\) is its own inverse.</p>
+<div class="tg-narration"><p>Add a target bit \(t\), keep the input \(x\), and flip the target exactly when \(f(x)=1\). Applying this map twice flips the target twice and returns every configuration, so the map is its own inverse, even when \(f\) itself merges inputs. The retained input is what makes the larger map one-to-one. This construction, the reversible embedding of \(f\), is how functions will be given to a quantum computer.</p></div>
+</article>
+</section>
+
+<section data-node="section-2-4" data-links="section-2-3">
+<article class="tg-slide" id="slide-2-4-gates">
+<h3>Controlled gates compute reversibly</h3>
+<figure data-figure="reversible-gates.svg"></figure>
+<p class="tg-slide-line">CNOT computes XOR, Toffoli computes AND, and both keep their inputs.</p>
+<div class="tg-narration"><p>A controlled gate keeps its control bits and uses them to decide whether to apply a reversible update to the target. CNOT flips the target when its control is one, which writes the XOR of the two bits. Toffoli flips the target when both controls are one, which writes their AND. Fredkin swaps two bits when its control is one. With clean workspace bits, Toffoli gates alone, or Fredkin gates alone, implement any Boolean circuit.</p></div>
+</article>
+<article class="tg-slide" id="slide-2-4-uncompute">
+<h3>Workspace is uncomputed, not erased</h3>
+<figure data-figure="uncomputation.svg"></figure>
+<p class="tg-slide-line">Compute, copy the answer, then run the computation backward.</p>
+<div class="tg-narration"><p>A reversible circuit leaves intermediate results in its workspace. Erasing them would cost what reversibility saved. Instead, copy the answer into a fresh register with CNOT gates, and then apply the inverse of the computation, which returns the workspace to its initial state. Only the input and the answer remain. In a quantum computation, leftover intermediate results do worse than waste space: they would destroy the interference that the computation relies on.</p></div>
+</article>
+</section>
+
+<!-- Chapter 3 -->
+<section data-node="chapter-03" data-links="chapter-02"></section>
+
+<section data-node="section-3-1" data-links="section-1-2">
+<article class="tg-slide" id="slide-3-1-state">
+<h3>A state assigns a weight to each configuration</h3>
+<figure data-figure="subsections/topic-3-1-1.svg"></figure>
+<p class="tg-slide-line">One bit has two configurations, so its state is a pair of weights.</p>
+<div class="tg-narration"><p>To compare kinds of computation, describe all of them in the same way. A bit has two configurations, zero and one. A state gives each configuration a weight, written \(v_0\ket0+v_1\ket1\), and a transition rule gives a weight to each arrow from one configuration to the next. Deterministic, nondeterministic and probabilistic rules differ only in how many arrows leave each configuration and in what the weights mean.</p></div>
+</article>
+<article class="tg-slide" id="slide-3-1-coin">
+<h3>A random step, drawn through time</h3>
+<figure data-figure="transitions-probabilistic.svg"></figure>
+<p class="tg-slide-line">Two coin steps from \(0\): four paths, each with probability \(1/4\).</p>
+<div class="tg-narration"><p>The COIN step replaces a bit by a fair coin flip. On the left is its state diagram; on the right, the same rule unrolled through time, starting from zero. After two steps there are four paths, each with probability one quarter, and two of them end at each configuration. So the bit is equally likely to be zero or one, and repeating the randomizing step changes nothing. Keep this picture in mind: the next sections ask whether two steps that each look random can combine into a certain result.</p></div>
+</article>
+</section>
+
+<section data-node="section-3-2">
+<article class="tg-slide" id="slide-3-2-rules">
+<h3>Multiply along a path, add across paths</h3>
+<figure data-figure="subsections/topic-3-2-2.svg"></figure>
+<p class="tg-slide-line">\(v'_j=\sum_i\bra jS\ket i\,v_i\)</p>
+<div class="tg-narration"><p>Two rules compute where a run ends. The weight of a path is the product of the weights of its arrows. The weight of an endpoint is the sum over all paths that reach it. Applied to a whole state, each initial weight \(v_i\) contributes \(\bra jS\ket i\,v_i\) to the new weight at \(j\), and the new state collects one such sum for every configuration \(j\). These two rules are all the arithmetic that the rest of the book needs; what changes is which numbers are allowed as weights.</p></div>
+</article>
+</section>
+
+<section data-node="section-3-3">
+<article class="tg-slide" id="slide-3-3-cancel">
+<h3>Signed weights can cancel</h3>
+<figure data-figure="subsections/topic-3-3-2.svg"></figure>
+<p class="tg-slide-line">Both paths are present, yet their contributions sum to zero.</p>
+<div class="tg-narration"><p>With probabilities, adding a path can never lower a total. Allow a negative weight and that changes. Here two paths reach the same configuration, one contributing \(ca\) and the other \(db\). With \(a=b=c=1/2\) and \(d=-1/2\), the contributions are one quarter and minus one quarter, and the endpoint receives nothing, although both paths are open.</p></div>
+</article>
+<article class="tg-slide" id="slide-3-3-hadamard">
+<h3>The Hadamard step undoes itself</h3>
+<figure data-figure="transitions-quantum.svg"></figure>
+<p class="tg-slide-line">Paths to \(0\) add to one; paths to \(1\) cancel: \(H^2=I\).</p>
+<div class="tg-narration"><p>The Hadamard step \(H\) sends zero to both configurations with weight \(1/\sqrt2\), and sends one to both configurations with weights \(1/\sqrt2\) and \(-1/\sqrt2\). One step from zero looks as random as a coin. Take a second step. The two paths back to zero add to one, and the two paths to one cancel. Two steps that each look random combine into a certain result, which is exactly what no probabilistic rule can do.</p></div>
+</article>
+</section>
+
+<section data-node="section-3-4" data-links="section-2-4">
+<article class="tg-slide" id="slide-3-4-sqrt-not">
+<h3>A square root of NOT needs complex weights</h3>
+<figure data-figure="transitions-sqrt-not-ab.svg"></figure>
+<p class="tg-slide-line">Two steps must give \(a^2+b^2=0\) and \(2ab=1\).</p>
+<div class="tg-narration"><p>Is there a step that, applied twice, gives NOT? Give the step a stay-weight \(a\) and a switch-weight \(b\). In two steps from zero, the paths back to zero contribute \(a^2+b^2\), which must vanish, and the paths to one contribute \(2ab\), which must equal one. No real numbers do this, but complex ones do: \(a=(1+i)/2\) and \(b=(1-i)/2\). The probability of a configuration is then the squared magnitude of its amplitude. That is a postulate the examples motivate, not something derived from them.</p></div>
+</article>
+<article class="tg-slide" id="slide-3-4-phase">
+<h3>Relative phase decides what a later step does</h3>
+<figure data-figure="subsections/topic-3-4-3.svg"></figure>
+<p class="tg-slide-line">Add amplitudes first, then square.</p>
+<div class="tg-narration"><p>Prepare two amplitudes of equal size that differ by a phase \(\phi\), and apply \(H\). The contributions arriving at zero are arrows in the complex plane; the final amplitude is their sum, and the probability is its squared length. Before the step, the phase changes no probability at all. After the step, it decides whether the arrows reinforce or cancel. A phase shared by every amplitude, a global phase, never matters; a relative phase does.</p></div>
+</article>
+<article class="tg-slide" id="slide-3-4-record">
+<h3>A record of the path blocks interference</h3>
+<figure data-figure="path-record-retained.svg"></figure>
+<p class="tg-slide-line">Paths that leave different records end at different configurations.</p>
+<div class="tg-narration"><p>Suppose an intermediate step also writes which path was taken onto another bit. Then the two paths end at different complete configurations, system and record together, and contributions at different configurations never add. The expected cancellation disappears, whether or not anyone ever reads the record. Undo the record by uncomputation before the paths meet, and the interference returns. This is the reversible bookkeeping of Chapter 2, now with a quantum reason.</p></div>
+</article>
+</section>
+
+<!-- Chapter 4 -->
+<section data-node="chapter-04" data-links="chapter-03"></section>
+
+<section data-node="section-4-1" data-links="section-3-2">
+<article class="tg-slide" id="slide-4-1-vector">
+<h3>A state is a vector</h3>
+<figure data-figure="ket-standard-basis.svg"></figure>
+<p class="tg-slide-line">\(\ket\psi=\tfrac35\ket0+\tfrac45\ket1\) is an arrow of length one.</p>
+<div class="tg-narration"><p>The weighted sum \(v_0\ket0+v_1\ket1\) is a column of two amplitudes, and the bookkeeping rules for states are vector addition and multiplication by a number. With real amplitudes we can draw the state as an arrow, with coordinates along the perpendicular directions \(\ket0\) and \(\ket1\), the computational basis. The coordinates belong to basis vectors; they are not two outcomes happening at once.</p></div>
+</article>
+<article class="tg-slide" id="slide-4-1-overlap">
+<h3>Overlap is a transition amplitude</h3>
+<figure data-figure="component-split.svg"></figure>
+<p class="tg-slide-line">\(\braket\phi\psi=\sum_j\phi_j^*\psi_j\)</p>
+<div class="tg-narration"><p>The amplitude for finding a state \(\ket\phi\), given \(\ket\psi\), is a path sum: leave \(\ket\psi\) through each configuration \(j\), enter \(\ket\phi\) from it, and add. The result is the inner product \(\braket\phi\psi\), whose squared magnitude is a probability. Geometrically it is the length of the projection of \(\ket\psi\) onto \(\ket\phi\). Normalization reads \(\braket\psi\psi=1\), and perpendicular states have zero overlap.</p></div>
+</article>
+<article class="tg-slide" id="slide-4-1-matrix">
+<h3>A step is a matrix</h3>
+<figure data-figure="transitions-to-matrix.svg"></figure>
+<p class="tg-slide-line">The arrows leaving configuration \(i\) form column \(i\).</p>
+<div class="tg-narration"><p>Write the weight of the arrow from \(i\) to \(j\) in row \(j\) and column \(i\). Then multiplying the matrix by the column of amplitudes performs exactly the path sums of Chapter 3, and multiplying two matrices is the two-step sum rule. In a product \(VU\) the rightmost matrix acts first. Path diagrams and matrices are the same calculation, written in two ways.</p></div>
+</article>
+<article class="tg-slide" id="slide-4-1-unitary">
+<h3>Steps that conserve probability are unitary</h3>
+<figure data-figure="transitions-unitarity.svg"></figure>
+<p class="tg-slide-line">Return paths add to one; cross paths cancel: \(U^\dagger U=I\).</p>
+<div class="tg-narration"><p>Reverse every arrow of \(U\) and conjugate its amplitude: this is the adjoint \(U^\dagger\). Apply \(U\) and then \(U^\dagger\). Conservation of probability requires the paths that return to their start to add to one, and the paths that cross to a different configuration to cancel. That says the columns of \(U\) are orthonormal, and then \(U^\dagger\) undoes \(U\). For a general matrix, the adjoint is not an inverse.</p></div>
+</article>
+</section>
+
+<section data-node="section-4-2" data-links="section-3-4">
+<article class="tg-slide" id="slide-4-2-measure">
+<h3>Measurement keeps one component</h3>
+<figure data-figure="subsections/topic-4-2-2.svg"></figure>
+<p class="tg-slide-line">Outcome \(j\) with probability \(|\braket{b_j}\psi|^2\); the state becomes \(\ket{b_j}\).</p>
+<div class="tg-narration"><p>The postulates collect what the path calculations suggested and add what they cannot supply. A pure state is a unit vector, up to a global phase, and a closed system evolves by unitary steps. A measurement in an orthonormal basis gives outcome \(j\) with probability \(|\braket{b_j}\psi|^2\), and leaves the state \(\ket{b_j}\). Measuring this state gives zero with probability three quarters, and an immediate repeat gives the same outcome again. These are physical assumptions, not consequences of the arithmetic.</p></div>
+</article>
+<article class="tg-slide" id="slide-4-2-history">
+<h3>Evolve, then observe</h3>
+<figure data-figure="evolution-measurement-history.svg"></figure>
+<p class="tg-slide-line">Measurement is not a unitary step.</p>
+<div class="tg-narration"><p>A run alternates smooth, reversible evolution with abrupt updates at measurements. A measurement keeps one projected component and discards the rest, so it cannot be undone. That is why a measurement between two Hadamard steps spoils their return to zero: the paths that were meant to cancel no longer meet. Choosing a different measurement basis asks a different question of the same prepared state.</p></div>
+</article>
+<article class="tg-slide" id="slide-4-2-composite">
+<h3>Two systems: one amplitude for each pair</h3>
+<figure data-figure="composite-bipartite.svg"></figure>
+<p class="tg-slide-line">Dimensions multiply: two qubits have four joint configurations.</p>
+<div class="tg-narration"><p>The joint configurations of two qubits are the pairs \(ij\), and a joint state gives each pair an amplitude \(c_{ij}\). This is the tensor product: dimensions multiply. Independent preparations give a product state, whose amplitudes factor into one list for each qubit. A state such as \((\ket{00}+\ket{11})/\sqrt2\), whose amplitudes do not factor, is entangled.</p></div>
+</article>
+</section>
+
+<!-- Chapter 5 -->
+<section data-node="chapter-05" data-links="chapter-04"></section>
+
+<section data-node="section-5-1" data-links="section-4-2">
+<article class="tg-slide" id="slide-5-1-stages">
+<h3>Prepare, evolve, measure</h3>
+<figure data-figure="model-quantum-stages.svg"></figure>
+<p class="tg-slide-line">The program is a product of gates, \(U=U_T\cdots U_1\), with the first gate rightmost.</p>
+<div class="tg-narration"><p>A quantum computation encodes its input as a basis state, applies a prescribed unitary, and measures. The unitary is built from a sequence of gates, and the whole program is their product, written with the first gate on the right. Naming the product \(U_f\) does not make it free: qubits, gates, depth, repetitions, preparation and readout all count as cost.</p></div>
+</article>
+<article class="tg-slide" id="slide-5-1-sample">
+<h3>One run gives one result</h3>
+<figure data-figure="subsections/topic-5-1-3.svg"></figure>
+<p class="tg-slide-line">The output state fixes probabilities, not what we get to read.</p>
+<div class="tg-narration"><p>The final state contains a list of amplitudes, but a run does not return that list. It returns one measured outcome, sampled with the probabilities the amplitudes determine. To estimate a probability we must prepare and run the circuit again, many times. A quantum algorithm is useful only if the outcome we sample is itself the answer, or leads to it.</p></div>
+</article>
+</section>
+
+<section data-node="section-5-2" data-links="section-3-3">
+<article class="tg-slide" id="slide-5-2-hzh">
+<h3>Interference does the computing</h3>
+<figure data-figure="model-interference-circuit.svg"></figure>
+<p class="tg-slide-line">\(HZH=X\): a sign change becomes a certain outcome.</p>
+<div class="tg-narration"><p>Start in zero, apply \(H\), then \(Z\), then \(H\) again, and measure. The first \(H\) spreads the amplitude over both configurations. \(Z\) changes only the sign of the amplitude on one, which by itself changes no probability. The second \(H\) recombines the paths, and because of that sign they now cancel at zero and reinforce at one. Leave out \(Z\), or measure in the middle, and the effect is gone.</p></div>
+</article>
+<article class="tg-slide" id="slide-5-2-phase">
+<h3>Phase becomes probability</h3>
+<figure data-figure="model-phase-interferometer.svg"></figure>
+<p class="tg-slide-line">\(p(0)=(1+\cos\phi)/2\)</p>
+<div class="tg-narration"><p>Replace \(Z\) by a phase gate \(R_\phi\), which multiplies the amplitude of one by \(e^{i\phi}\). Just before the last Hadamard, both outcomes still have probability one half, whatever \(\phi\) is. The last Hadamard turns the relative phase into a difference in outcomes: zero now has probability \((1+\cos\phi)/2\). At \(\phi=\pi\), this is the \(HZH\) circuit, which returns one with certainty.</p></div>
+</article>
+</section>
+
+<section data-node="section-5-3">
+<article class="tg-slide" id="slide-5-3-pauli">
+<h3>The Pauli operators</h3>
+<figure data-figure="model-pauli-transitions.svg"></figure>
+<p class="tg-slide-line">Every single-qubit operator is a combination of \(I\), \(X\), \(Y\), \(Z\).</p>
+<div class="tg-narration"><p>\(X\) flips the bit, \(Z\) flips the sign of the amplitude on one, and \(Y\) does both with factors of \(i\). Each squares to the identity, and any two of them anticommute. Together with \(I\), they form a basis: every single-qubit operator is a unique linear combination of the four. For example, \(H\) is \((X+Z)/\sqrt2\).</p></div>
+</article>
+<article class="tg-slide" id="slide-5-3-sum">
+<h3>A matrix sum is not a gate sequence</h3>
+<figure data-figure="subsections/topic-5-3-2.svg"></figure>
+<p class="tg-slide-line">Completeness is not universality.</p>
+<div class="tg-narration"><p>Writing \(H\) as \((X+Z)/\sqrt2\) does not tell us how to build \(H\) from \(X\) and \(Z\) gates. Applying \(X\) and then \(Z\) gives their product, a different operator. In fact, Pauli gates in sequence only ever send basis states to basis states, up to a phase, so continuous rotations are an extra capability that a gate set must supply. Which gates suffice to build everything is the subject of Chapter 8.</p></div>
+</article>
+</section>
+
+<!-- Chapter 6 -->
+<section data-node="chapter-06" data-links="chapter-05"></section>
+
+<section data-node="section-6-1" data-links="section-4-2">
+<article class="tg-slide" id="slide-6-1-product">
+<h3>Independent preparations multiply</h3>
+<figure data-figure="subsections/topic-6-1-1.svg"></figure>
+<p class="tg-slide-line">\((a\ket0+b\ket1)\otimes(c\ket0+d\ket1)\) has amplitudes \(ac,ad,bc,bd\).</p>
+<div class="tg-narration"><p>An \(n\)-qubit register has \(2^n\) basis strings, and its state has one amplitude for each. When two qubits are prepared separately, each joint amplitude is the product of one amplitude from each qubit. This is the tensor product of the two states. Most states of a register are not of this form, and counting amplitudes already shows why a register can hold far more structure than its qubits taken one at a time.</p></div>
+</article>
+<article class="tg-slide" id="slide-6-1-gates">
+<h3>Local gates and controlled gates</h3>
+<figure data-figure="multi-qubit-computation.svg"></figure>
+<p class="tg-slide-line">A local gate acts as \(U\otimes I\); CNOT acts on two wires jointly.</p>
+<div class="tg-narration"><p>Read the circuit from left to right. In the first layer, \(H\) and \(X\) act on separate wires at the same time; each is a local gate, written \(U\otimes I\) or \(I\otimes U\). In the second layer, CNOT couples the two wires: it flips the target exactly when the control is one. Only gates like this can create correlations between qubits.</p></div>
+</article>
+</section>
+
+<section data-node="section-6-2">
+<article class="tg-slide" id="slide-6-2-bell">
+<h3>Preparing a Bell pair</h3>
+<figure data-figure="bell.svg"></figure>
+<p class="tg-slide-line">\(H\) then CNOT turns \(\ket{00}\) into \((\ket{00}+\ket{11})/\sqrt2\).</p>
+<div class="tg-narration"><p>After \(H\) on the first qubit, the register is in an even superposition of \(00\) and \(10\), and this is still a product state. CNOT then flips the second qubit on the branch where the first is one. The result has amplitude \(1/\sqrt2\) on \(00\) and on \(11\), and zero on \(01\) and \(10\). No product of two one-qubit states has these amplitudes, so the state is entangled.</p></div>
+</article>
+<article class="tg-slide" id="slide-6-2-mixture">
+<h3>Correlation is not yet entanglement</h3>
+<figure data-figure="subsections/topic-6-2-3.svg"></figure>
+<p class="tg-slide-line">Measure after \(H\otimes H\) to tell the Bell pair from a coin flip.</p>
+<div class="tg-narration"><p>Measured directly, the Bell pair gives \(00\) or \(11\), each half the time. A classical machine that flips one coin and writes the result twice gives the same counts. Apply \(H\) to both qubits first. The Bell pair still gives matching bits, because its amplitudes interfere, while the coin-flip mixture now gives all four pairs equally often. Joint, marginal and conditional probabilities all come from the squared joint amplitudes.</p></div>
+</article>
+</section>
+
+<section data-node="section-6-3">
+<article class="tg-slide" id="slide-6-3-cloning">
+<h3>No unitary copies every state</h3>
+<figure data-figure="subsections/topic-6-3-2.svg"></figure>
+<p class="tg-slide-line">Unitaries preserve overlaps; copying would square them.</p>
+<div class="tg-narration"><p>CNOT copies a basis label into a blank target, so why not a superposition? Suppose a single unitary copied two states \(\ket\psi\) and \(\ket\phi\). The overlap of the inputs is \(\braket\phi\psi\); the overlap of the outputs would be its square. Unitaries preserve overlaps, so the overlap must equal its own square, which means it is zero or one: the states are orthogonal or the same. An unknown state cannot be copied. A known state can simply be prepared again.</p></div>
+</article>
+<article class="tg-slide" id="slide-6-3-signalling">
+<h3>Local actions send no signal</h3>
+<figure data-figure="subsections/topic-6-3-3.svg"></figure>
+<p class="tg-slide-line">Bob’s outcome probabilities do not depend on what Alice does.</p>
+<div class="tg-narration"><p>Alice and Bob share a Bell pair. Whatever gate Alice applies to her qubit, and even if she measures it, the probabilities of Bob’s outcomes stay the same. The joint state changes, and the correlations change, but Bob sees them only when the two compare results, which takes ordinary communication. Entanglement gives correlation, not a channel.</p></div>
+</article>
+</section>
+
+<section data-node="section-6-4">
+<article class="tg-slide" id="slide-6-4-setup">
+<h3>Teleportation: the starting point</h3>
+<figure data-figure="teleportation-setup.svg"></figure>
+<p class="tg-slide-line">An unknown state, a shared Bell pair, and no quantum channel.</p>
+<div class="tg-narration"><p>Alice holds a qubit in an unknown state \(\alpha\ket0+\beta\ket1\). She cannot measure it to learn \(\alpha\) and \(\beta\), and she cannot copy it. What she has is half of a Bell pair whose other half is with Bob, and an ordinary channel for sending bits. Can she move the state to Bob?</p></div>
+</article>
+<article class="tg-slide" id="slide-6-4-circuit">
+<h3>Two classical bits and a correction</h3>
+<figure data-figure="teleportation.svg"></figure>
+<p class="tg-slide-line">Bob applies \(X^n\) and then \(Z^m\), and holds \(\alpha\ket0+\beta\ket1\).</p>
+<div class="tg-narration"><p>Alice applies CNOT and \(H\) to her two qubits, which spreads \(\alpha\) and \(\beta\) over four branches, one for each pair of bits \(m\) and \(n\). She measures and sends the two bits. In every branch, Bob’s qubit differs from the original state by a known Pauli operator, so applying \(X^n\) and then \(Z^m\) restores it exactly. All four outcomes work. Nothing travels faster than the two bits, and Alice’s original is destroyed, so no copy is made.</p></div>
+</article>
+</section>
+
+<section data-node="section-6-5" data-links="section-5-1">
+<article class="tg-slide" id="slide-6-5-parallel">
+<h3>One query evaluates every input</h3>
+<figure data-figure="subsections/topic-6-5-1.svg"></figure>
+<p class="tg-slide-line">\(U_f\) turns \(\tfrac12\sum_x\ket x\ket0\) into \(\tfrac12\sum_x\ket x\ket{f(x)}\).</p>
+<div class="tg-narration"><p>Hadamards put two input qubits in an even superposition of all four strings. One application of the reversible embedding \(U_f\) then places every input beside its own value, because \(U_f\) acts linearly on each term. One step, four evaluations: this is quantum parallelism. The question is what we can get out of it.</p></div>
+</article>
+<article class="tg-slide" id="slide-6-5-readout">
+<h3>Parallel evaluation is not parallel readout</h3>
+<figure data-figure="subsections/topic-6-5-2.svg"></figure>
+<p class="tg-slide-line">A measurement returns one random input with its value.</p>
+<div class="tg-narration"><p>Measure the register, and we get one input chosen at random, together with its value. The other three pairs are gone. We could have done as well by picking a random input and evaluating \(f\) classically. Parallelism helps only when later interference turns many values into one useful bit, and, as Chapter 3 warned, that requires a target that keeps no record of which branch it came from.</p></div>
+</article>
+</section>
+
+<!-- Chapter 7 -->
+<section data-node="chapter-07" data-links="chapter-06"></section>
+
+<section data-node="section-7-1" data-links="section-2-3 section-6-5">
+<article class="tg-slide" id="slide-7-1-kickback">
+<h3>Phase kickback</h3>
+<svg class="tg-svg cx-svg" viewBox="0 0 900 360" role="img" aria-label="The oracle U_f acts on an input qubit x and a target in the minus state. The target comes out unchanged and the input comes out multiplied by minus one to the power f of x.">
+<line class="cx-wire" x1="180" y1="110" x2="360" y2="110"/><line class="cx-wire" x1="540" y1="110" x2="720" y2="110"/>
+<line class="cx-wire" x1="180" y1="230" x2="360" y2="230"/><line class="cx-wire" x1="540" y1="230" x2="720" y2="230"/>
+<rect class="cx-oracle" x="360" y="70" width="180" height="200" rx="8"/>
+<text x="450" y="180" text-anchor="middle" data-tex="U_f">U_f</text>
+<text x="165" y="118" text-anchor="end" data-tex="\ket{x}">|x⟩</text>
+<text x="165" y="238" text-anchor="end" data-tex="\ket{-}">|−⟩</text>
+<text class="cx-warm" x="735" y="118" data-tex="(-1)^{f(x)}\ket{x}">(−1)^f(x)|x⟩</text>
+<text x="735" y="238" data-tex="\ket{-}">|−⟩</text>
+<text class="tg-small cx-muted" x="450" y="330" text-anchor="middle" data-tex="\ket{-}=(\ket0-\ket1)/\sqrt2,\qquad U_f\ket{x}\ket{y}=\ket{x}\ket{y\oplus f(x)}">|−⟩ = (|0⟩ − |1⟩)/√2</text>
+</svg>
+<p class="tg-slide-line">The target keeps no record; the value becomes a sign on the input.</p>
+<div class="tg-narration"><p>A quantum oracle is the reversible embedding \(U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}\), and each use of it counts as one query. Put the target in \(\ket-\), the difference of \(\ket0\) and \(\ket1\). Flipping the target swaps the two terms, which only changes the sign of \(\ket-\). So when \(f(x)=1\) the whole state gains a minus sign, and when \(f(x)=0\) nothing happens. The target is left exactly as it was, and the function value has moved onto the input as a phase.</p></div>
+</article>
+<article class="tg-slide" id="slide-7-1-uncompute">
+<h3>Compute, phase, uncompute</h3>
+<figure data-figure="subsections/topic-7-1-4.svg"></figure>
+<p class="tg-slide-line">A circuit for \(f\) gives the same phase, at the cost of running it twice.</p>
+<div class="tg-narration"><p>If \(f\) is computed by a circuit rather than given as an oracle, compute the answer and workspace, apply \(Z\) to the answer bit, which multiplies the branches where the answer is one by minus one, and then run the circuit backward. The answer and workspace return to zero, and only the sign on the input is left. The price is the circuit and its inverse, and the reason for uncomputing is the one from Chapter 3: leftover records would block interference.</p></div>
+</article>
+</section>
+
+<section data-node="section-7-2">
+<article class="tg-slide" id="slide-7-2-classical">
+<h3>Constant or balanced?</h3>
+<table class="tg-slide-table">
+<thead><tr><th>\(f\)</th><th>\(f(0)\)</th><th>\(f(1)\)</th><th>Type</th></tr></thead>
+<tbody>
+<tr><td>always \(0\)</td><td>\(0\)</td><td>\(0\)</td><td>constant</td></tr>
+<tr><td>always \(1\)</td><td>\(1\)</td><td>\(1\)</td><td>constant</td></tr>
+<tr><td>identity</td><td>\(0\)</td><td>\(1\)</td><td>balanced</td></tr>
+<tr><td>negation</td><td>\(1\)</td><td>\(0\)</td><td>balanced</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">One classical query leaves both answers possible.</p>
+<div class="tg-narration"><p>When a function is available only through a black box, a fair comparison counts how many times the box is used. Is a one-bit function constant or balanced? Learning \(f(0)=0\) leaves the constant zero function and the identity both possible, and so does any other single value. A classical algorithm needs two queries. The question asks only for a relation between the two values, not for the values themselves.</p></div>
+</article>
+<article class="tg-slide" id="slide-7-2-record">
+<h3>A stored value blocks interference</h3>
+<figure data-figure="subsections/topic-7-2-3.svg"></figure>
+<p class="tg-slide-line">For AND, the target’s record keeps the branches apart.</p>
+<div class="tg-narration"><p>Query a superposition of inputs with a blank target, then apply \(H\) to each input. For a constant function, the target holds the same value on every branch, the branches meet, and the readout \(00\) is certain. For AND, the target holds one on a single branch, which is a record of that branch. The branches no longer meet at the same complete configuration, and \(00\) appears with probability five eighths. Holding every value is not the same as knowing them.</p></div>
+</article>
+</section>
+
+<section data-node="section-7-3" data-links="section-5-2">
+<article class="tg-slide" id="slide-7-3-deutsch">
+<h3>Deutsch’s algorithm</h3>
+<svg class="tg-svg cx-svg" viewBox="0 0 900 360" role="img" aria-label="Deutsch's circuit: the input qubit starts in 0 and the target in 1. Hadamards on both, one query U_f, a Hadamard on the input, and a measurement of the input: 0 means constant, 1 means balanced.">
+<line class="cx-wire" x1="120" y1="110" x2="700" y2="110"/>
+<line class="cx-wire" x1="120" y1="230" x2="700" y2="230"/>
+<rect class="cx-gate" x="160" y="84" width="56" height="52" rx="5"/><text x="188" y="119" text-anchor="middle" data-tex="H">H</text>
+<rect class="cx-gate" x="160" y="204" width="56" height="52" rx="5"/><text x="188" y="239" text-anchor="middle" data-tex="H">H</text>
+<rect class="cx-oracle" x="300" y="70" width="150" height="200" rx="8"/><text x="375" y="180" text-anchor="middle" data-tex="U_f">U_f</text>
+<rect class="cx-gate" x="520" y="84" width="56" height="52" rx="5"/><text x="548" y="119" text-anchor="middle" data-tex="H">H</text>
+<rect class="cx-gate" x="630" y="84" width="56" height="52" rx="5"/><text x="658" y="119" text-anchor="middle" data-tex="M">M</text>
+<text x="105" y="118" text-anchor="end" data-tex="\ket0">|0⟩</text>
+<text x="105" y="238" text-anchor="end" data-tex="\ket1">|1⟩</text>
+<text class="tg-small cx-muted" x="258" y="60" text-anchor="middle" data-tex="\ket{+}\ket{-}">|+⟩|−⟩</text>
+<text class="tg-small cx-warm" x="485" y="60" text-anchor="middle" data-tex="\pm\bigl((-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1\bigr)/\sqrt2">signs</text>
+<text x="720" y="102" data-tex="0">0</text><text class="tg-small" x="748" y="102">constant</text>
+<text x="720" y="140" data-tex="1">1</text><text class="tg-small" x="748" y="140">balanced</text>
+<text class="tg-small cx-muted" x="450" y="320" text-anchor="middle">one query, and the answer is certain</text>
+</svg>
+<p class="tg-slide-line">The outcome depends only on whether the two signs agree.</p>
+<div class="tg-narration"><p>Prepare the input in \(\ket+\) and the target in \(\ket-\), and query once. Phase kickback leaves the input in an even superposition whose two signs are \((-1)^{f(0)}\) and \((-1)^{f(1)}\). If the signs agree, a final \(H\) sends the input to zero with certainty; if they differ, to one. One query decides what took two classically. The algorithm never learns either value, only whether they are equal. This is a statement about a stated access model, not about hardware speed, and the Deutsch–Jozsa algorithm extends it to functions of \(n\) bits.</p></div>
+</article>
+</section>
+
+<!-- Chapter 8 -->
+<section data-node="chapter-08" data-links="chapter-07"></section>
+
+<section data-node="section-8-1">
+<article class="tg-slide" id="slide-8-1-identities">
+<h3>Rewriting circuits</h3>
+<table class="tg-slide-table">
+<thead><tr><th>Identity</th><th>Why it holds</th></tr></thead>
+<tbody>
+<tr><td>\(HH=I\), \(XX=I\)</td><td>self-inverse gates cancel</td></tr>
+<tr><td>gates on different wires commute</td><td>they change different factors</td></tr>
+<tr><td>\(X\) on the control of CNOT → \(X\) on both wires</td><td>check the four basis states</td></tr>
+<tr><td>\((I\otimes H)\,\mathrm{CNOT}\,(I\otimes H)=\mathrm{CZ}\)</td><td>\(HXH=Z\) on the target</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">Two circuits are equal when they agree on every basis state, up to one global phase.</p>
+<div class="tg-narration"><p>Before asking which gates are needed, we need a way to tell when two circuits do the same thing. They are equal when they agree on every basis state, up to a single global phase. A few identities then do most of the work. Equal self-inverse gates cancel, gates on different wires commute, and an \(X\) on the control of a CNOT passes through onto both wires. Hadamards on the target turn CNOT into controlled-\(Z\), which is symmetric in its two qubits. That last identity is an example of conjugation: \(VUV^\dagger\) is \(U\) acting in a different basis.</p></div>
+</article>
+<article class="tg-slide" id="slide-8-1-reflection">
+<h3>A reflection from sign gates</h3>
+<figure data-figure="subsections/topic-8-1-2.svg"></figure>
+<p class="tg-slide-line">Conjugating the sign on \(\ket{00}\) by Hadamards gives \(D=2\ket s\bra s-I\).</p>
+<div class="tg-narration"><p>The middle three gates negate the string \(00\) and nothing else. Surround them with Hadamard layers and the same sign change now acts on the uniform superposition \(\ket s\) instead of on \(\ket{00}\). The result is, up to an overall sign, the reflection \(D\) about \(\ket s\). It changes every amplitude of the register, yet it uses a number of gates proportional to the number of qubits. Chapter 9 uses this reflection for search.</p></div>
+</article>
+</section>
+
+<section data-node="section-8-2" data-links="section-2-4">
+<article class="tg-slide" id="slide-8-2-controlled">
+<h3>Any controlled gate from CNOTs</h3>
+<figure data-reuse="figure-controlled-u"></figure>
+<p class="tg-slide-line">Rotate \(U\)’s eigenvectors to \(\ket0,\ket1\); there it is a controlled phase.</p>
+<div class="tg-narration"><p>A controlled phase can be built from two CNOTs and single-qubit phase gates, using the identity \(ab=\tfrac12(a+b-(a\oplus b))\) for bits \(a\) and \(b\). Any other one-qubit gate \(U\) is a phase gate in the basis of its eigenvectors. So conjugate: rotate the eigenvectors of \(U\) to \(\ket0\) and \(\ket1\) with \(W^\dagger\), apply a controlled phase, rotate back with \(W\), and supply the remaining phase on the control.</p></div>
+</article>
+<article class="tg-slide" id="slide-8-2-two-controls">
+<h3>Two controls from one</h3>
+<figure data-reuse="figure-two-controls"></figure>
+<p class="tg-slide-line">With \(V^2=U\), the target receives \(U\) exactly when both controls are one.</p>
+<div class="tg-narration"><p>Choose a square root \(V\) of \(U\). Apply controlled-\(V\) from each control, and a controlled-\(V^\dagger\) while the middle wire holds \(a\oplus b\). The powers of \(V\) reaching the target add to \(a+b-(a\oplus b)\), which is \(2ab\). So the target receives \(V^2=U\) when both controls are one, and nothing otherwise. Applied to NOT, this builds the Toffoli gate from CNOT, \(H\) and \(T\) gates alone.</p></div>
+</article>
+</section>
+
+<section data-node="section-8-3">
+<article class="tg-slide" id="slide-8-3-two-level">
+<h3>Every unitary is a product of two-level pieces</h3>
+<figure data-reuse="figure-two-level"></figure>
+<p class="tg-slide-line">CNOT and all one-qubit gates build every unitary exactly.</p>
+<div class="tg-narration"><p>A two-level unitary mixes two basis strings and leaves every other string alone. Any unitary is a product of such pieces, and each piece is a multi-controlled one-qubit gate, once Gray-code swaps make its two strings differ in a single bit. By the previous section, those reduce to CNOT and one-qubit gates. Exactness has a price: counting parameters shows that almost every \(n\)-qubit unitary needs at least \((4^n-1)/3\) gates.</p></div>
+</article>
+<article class="tg-slide" id="slide-8-3-approximate">
+<h3>Finite gate sets approximate</h3>
+<figure data-reuse="figure-error-budget"></figure>
+<p class="tg-slide-line">Gate errors add at most linearly along a circuit.</p>
+<div class="tg-narration"><p>Hardware offers finitely many gates, so most rotations can only be approximated. If each of \(L\) gates is within \(\delta\) of its target, the whole circuit is within \(L\delta\), and every output probability changes by at most twice that. Clifford gates alone reach only finitely many operations; adding the \(T\) gate fills in every one-qubit gate to any accuracy, with sequences whose length grows like a power of \(\log(1/\delta)\).</p></div>
+</article>
+</section>
+
+<section data-node="section-8-4">
+<article class="tg-slide" id="slide-8-4-swap">
+<h3>SWAP from three CNOTs</h3>
+<figure data-figure="subsections/topic-8-4-1.svg"></figure>
+<p class="tg-slide-line">States can be moved across limited connectivity.</p>
+<div class="tg-narration"><p>On real hardware, two-qubit gates act only between certain pairs of qubits. Three CNOTs in alternating directions exchange two qubits. Check it on each basis state, and linearity does the rest. Moving states around costs gates, and that cost belongs in any honest count.</p></div>
+</article>
+<article class="tg-slide" id="slide-8-4-bit-flip">
+<h3>Locating a bit flip without looking</h3>
+<figure data-reuse="figure-bit-flip-code"></figure>
+<p class="tg-slide-line">Measure only parities, and the encoded amplitudes survive.</p>
+<div class="tg-narration"><p>Two CNOTs spread \(a\ket0+b\ket1\) into \(a\ket{000}+b\ket{111}\). If one qubit is flipped, both branches change in the same place. Four more CNOTs write two parities onto fresh qubits, and only those are measured. Every branch has the same parities, so the measurement locates the flip without revealing \(a\) or \(b\). It also turns a small unwanted rotation into either no error or a definite flip, which can then be corrected.</p></div>
+</article>
+</section>
+
+<section data-node="section-8-5">
+<article class="tg-slide" id="slide-8-5-csd">
+<h3>Extra reading: one recursion for every unitary</h3>
+<figure data-reuse="figure-csd"></figure>
+<p class="tg-slide-line">Split on the first qubit, and recurse on the rest.</p>
+<div class="tg-narration"><p>An optional route to universality. The cosine–sine decomposition splits any \(n\)-qubit unitary into four blocks on \(n-1\) qubits, controlled by the first qubit, with a rotation of the first qubit, controlled by the others, in between. Applying it again to each block ends in singly controlled one-qubit gates. For two qubits, six such gates suffice.</p></div>
+</article>
+</section>
+
+<!-- Chapter 9 -->
+<section data-node="chapter-09" data-links="chapter-08"></section>
+
+<section data-node="section-9-1" data-links="section-7-1 section-8-1">
+<article class="tg-slide" id="slide-9-1-mean">
+<h3>Mark by phase, then reflect about the mean</h3>
+<table class="tg-slide-table">
+<thead><tr><th></th><th>\(00\)</th><th>\(01\)</th><th>\(10\)</th><th>\(11\)</th></tr></thead>
+<tbody>
+<tr><td>prepare \(\ket s\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td></tr>
+<tr><td>mark with \(O_f\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(-\tfrac12\)</td></tr>
+<tr class="tg-row-warn"><td>reflect with \(D\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">\(D\) sends each amplitude \(a_x\) to \(2\mu-a_x\); here the mean \(\mu\) is \(\tfrac14\).</p>
+<div class="tg-narration"><p>One of four labels is marked, and we can recognize it but do not know it. Classically, finding it may take three queries. Start from the uniform state \(\ket s\). The oracle marks by phase, flipping the sign of the marked amplitude, which by itself changes no probability. Now reflect every amplitude about the mean, \(a_x\mapsto2\mu-a_x\). The mean is one quarter, so the unmarked amplitudes go to zero and the marked one to one. One query, and the answer is certain.</p></div>
+</article>
+<article class="tg-slide" id="slide-9-1-circuit">
+<h3>The whole two-qubit search</h3>
+<figure data-reuse="figure-grover-four"></figure>
+<p class="tg-slide-line">Hadamards prepare, CZ marks \(\ket{11}\), and the Chapter 8 circuit reflects.</p>
+<div class="tg-narration"><p>Here is the same computation as a circuit, for the marked label \(11\). Hadamards prepare \(\ket s\). A controlled-\(Z\) is the oracle: it changes the sign of \(\ket{11}\) alone. The reflection about the mean is the circuit from Chapter 8, Hadamards around a sign change on \(\ket{00}\). Both measured bits come out one.</p></div>
+</article>
+</section>
+
+<section data-node="section-9-2">
+<article class="tg-slide" id="slide-9-2-plane">
+<h3>The search happens in a plane</h3>
+<figure data-reuse="figure-search-plane"></figure>
+<p class="tg-slide-line">\(\ket s=\cos\theta\,\ket B+\sin\theta\,\ket G\), with \(\sin\theta=\sqrt{M/N}\).</p>
+<div class="tg-narration"><p>With \(N\) labels of which \(M\) are marked, group the marked labels into one unit vector \(\ket G\) and the unmarked into \(\ket B\). The uniform state lies in the plane they span, at an angle \(\theta\) above \(\ket B\), and measuring it right away succeeds with probability \(\sin^2\theta=M/N\). Both the oracle and the reflection \(D\) keep this plane, so however large \(N\) is, the whole computation is a motion in two dimensions.</p></div>
+</article>
+<article class="tg-slide" id="slide-9-2-rotation">
+<h3>Two reflections make a rotation</h3>
+<figure data-figure="subsections/topic-9-2-3.svg"></figure>
+<p class="tg-slide-line">Each Grover iteration \(DO_f\) turns the state by \(2\theta\) toward \(\ket G\).</p>
+<div class="tg-narration"><p>In the plane, the oracle is a mirror across \(\ket B\), since it negates only the marked direction, and \(D\) is a mirror across \(\ket s\). Two reflections in succession make a rotation by twice the angle between the mirrors. So each iteration of oracle and reflection rotates the state by \(2\theta\) toward the marked direction.</p></div>
+</article>
+</section>
+
+<section data-node="section-9-3">
+<article class="tg-slide" id="slide-9-3-curve">
+<h3>When to stop</h3>
+<svg class="tg-svg cx-svg" viewBox="0 0 900 400" role="img" aria-label="Success probability after k iterations for 64 items with one marked: 0.016, 0.135, 0.344, 0.591, 0.816, 0.964, 0.997 at k equal to 6, then falling to 0.907, 0.718, 0.475, 0.238, 0.066 and 0.000 at k equal to 12.">
+<line class="cx-axis" x1="100" y1="320" x2="860" y2="320"/><line class="cx-axis" x1="100" y1="320" x2="100" y2="50"/>
+<text class="tg-tiny cx-muted" x="90" y="326" text-anchor="end">0</text><text class="tg-tiny cx-muted" x="90" y="66" text-anchor="end">1</text>
+<line class="cx-axis" x1="96" y1="60" x2="104" y2="60"/>
+<g>
+<rect class="cx-bar" x="118" y="315.84" width="36" height="4.16"/>
+<rect class="cx-bar" x="176" y="284.9" width="36" height="35.1"/>
+<rect class="cx-bar" x="234" y="230.56" width="36" height="89.44"/>
+<rect class="cx-bar" x="292" y="166.34" width="36" height="153.66"/>
+<rect class="cx-bar" x="350" y="107.84" width="36" height="212.16"/>
+<rect class="cx-bar" x="408" y="69.36" width="36" height="250.64"/>
+<rect class="cx-bar-best" x="466" y="60.78" width="36" height="259.22"/>
+<rect class="cx-bar" x="524" y="84.18" width="36" height="235.82"/>
+<rect class="cx-bar" x="582" y="133.32" width="36" height="186.68"/>
+<rect class="cx-bar" x="640" y="196.5" width="36" height="123.5"/>
+<rect class="cx-bar" x="698" y="258.12" width="36" height="61.88"/>
+<rect class="cx-bar" x="756" y="302.84" width="36" height="17.16"/>
+<rect class="cx-bar" x="814" y="320" width="36" height="0.5"/>
+</g>
+<g class="tg-tiny cx-muted" text-anchor="middle">
+<text x="136" y="346">0</text><text x="194" y="346">1</text><text x="252" y="346">2</text><text x="310" y="346">3</text><text x="368" y="346">4</text><text x="426" y="346">5</text><text class="cx-warm" x="484" y="346">6</text><text x="542" y="346">7</text><text x="600" y="346">8</text><text x="658" y="346">9</text><text x="716" y="346">10</text><text x="774" y="346">11</text><text x="832" y="346">12</text>
+</g>
+<text class="tg-small cx-muted" x="480" y="384" text-anchor="middle" data-math="iterations \(k\), for \(N=64\) and \(M=1\)">iterations k, for N = 64 and M = 1</text>
+<text class="tg-small cx-warm" x="484" y="44" text-anchor="middle" data-tex="p_6\approx0.997">p_6 ≈ 0.997</text>
+<text class="tg-small" x="680" y="80" text-anchor="middle" data-tex="p_k=\sin^2\bigl((2k+1)\theta\bigr)">p_k = sin²((2k+1)θ)</text>
+</svg>
+<p class="tg-slide-line">Stop near \(k\approx\pi/(4\theta)\), about \(\tfrac\pi4\sqrt{N/M}\) iterations.</p>
+<div class="tg-narration"><p>After \(k\) iterations the angle from \(\ket B\) is \((2k+1)\theta\), so the success probability is \(\sin^2((2k+1)\theta)\). With sixty-four labels and one marked, \(\sin\theta\) is one eighth. The probability climbs to about 0.997 at six iterations, and then falls again, almost to zero at twelve. Iterating past the peak rotates the state beyond the marked direction, so stopping at the right moment is part of the algorithm. The number of iterations is of order \(\sqrt{N/M}\), against order \(N/M\) classical queries.</p></div>
+</article>
+<article class="tg-slide" id="slide-9-3-circuit">
+<h3>Unknown number of solutions</h3>
+<figure data-reuse="figure-grover-circuit"></figure>
+<p class="tg-slide-line">Random iteration counts and a verifying query keep the cost of order \(\sqrt{N/M}\).</p>
+<div class="tg-narration"><p>The general circuit prepares \(\ket s\), repeats the oracle and reflection \(k\) times, and measures. Choosing \(k\) needs \(\theta\), which depends on the number of marked items. When that number is unknown, choose the iteration count at random from a growing range, and check each candidate with one classical query. The expected cost stays of order \(\sqrt{N/M}\). What this cannot do is prove that nothing is marked.</p></div>
+</article>
+</section>
+
+<section data-node="section-9-4" data-links="section-8-1">
+<article class="tg-slide" id="slide-9-4-round">
+<h3>Amplitude amplification</h3>
+<figure data-reuse="figure-amplification-round"></figure>
+<p class="tg-slide-line">Order \(1/\sqrt p\) rounds instead of \(1/p\) repetitions.</p>
+<div class="tg-narration"><p>Nothing in the argument needed the uniform state. Any preparation \(A\) that succeeds with probability \(p\) can be amplified. Replace the oracle by a test that marks good outcomes, and replace \(D\) by a reflection about \(A\ket{0^n}\), built as \(A\), a reflection about \(\ket{0^n}\), and \(A^\dagger\). Each round rotates by the same kind of angle, so order \(1/\sqrt p\) rounds suffice, where repeating \(A\) and checking would take order \(1/p\). The price is coherent access to \(A\), to its inverse, and to the test, at a cost of about \(2C_A+C_G\) per round.</p></div>
+</article>
+</section>
+
+<!-- Chapter 10 -->
+<section data-node="chapter-10" data-links="chapter-09"></section>
+
+<section data-node="section-10-1">
+<article class="tg-slide" id="slide-10-1-resources">
+<h3>Compare like with like</h3>
+<table class="tg-slide-table">
+<thead><tr><th>Resource</th><th>Counts</th></tr></thead>
+<tbody>
+<tr><td>Queries</td><td>uses of a black box</td></tr>
+<tr><td>Gates</td><td>elementary operations in the circuit</td></tr>
+<tr><td>Space</td><td>bits or qubits of memory</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">Same task, same encoding, same access model, same success criterion.</p>
+<div class="tg-narration"><p>A claim that one method is faster needs both sides to solve the same task, with the same input encoding, the same measure of input size, the same access to the input, and the same criterion for success. Size is measured in bits: a number \(N\) has about \(\log_2N\) bits, so \(N\) steps is exponential in the input length. Notation such as \(O\), \(\Omega\) and \(\Theta\) describes growth up to constant factors, and hides both constants and the size where one method overtakes another. And the resource matters: a saving in queries may or may not survive once each query is built from gates.</p></div>
+</article>
+</section>
+
+<section data-node="section-10-2" data-links="section-1-3">
+<article class="tg-slide" id="slide-10-2-classes">
+<h3>Complexity classes</h3>
+<figure data-reuse="figure-complexity-classes"></figure>
+<p class="tg-slide-line">\(\mathrm{BPP}\subseteq\mathrm{BQP}\) is proved; whether the inclusion is strict is open.</p>
+<div class="tg-narration"><p>P, NP, BPP and BQP sort decision problems by the resources needed to solve them: deterministic polynomial time, polynomial-time checkable certificates, randomized polynomial time with bounded error, and quantum polynomial time with bounded error. It is proved that BPP is contained in BQP, and BQP in PSPACE. Whether BQP is larger than BPP, and whether it contains NP, are open questions. Fast quantum factoring is an advantage over the best known classical methods, not a proven separation.</p></div>
+</article>
+</section>
+
+<section data-node="section-10-3" data-links="section-9-3">
+<article class="tg-slide" id="slide-10-3-model">
+<h3>A lower bound covers every algorithm</h3>
+<figure data-reuse="figure-query-circuit"></figure>
+<p class="tg-slide-line">Between queries, any unitary at all; only the number of queries counts.</p>
+<div class="tg-narration"><p>An upper bound exhibits one algorithm. A lower bound must hold for every algorithm in the model. Any \(T\)-query algorithm has this form: arbitrary unitaries \(U_0\) to \(U_T\), however complex, alternating with \(T\) uses of the oracle. A bound on \(T\) can therefore depend only on how quickly the oracle calls can make the states for different functions distinguishable.</p></div>
+</article>
+<article class="tg-slide" id="slide-10-3-search">
+<h3>Grover search is optimal</h3>
+<table class="tg-slide-table">
+<thead><tr><th>Unstructured search, one marked item</th><th>Queries</th></tr></thead>
+<tbody>
+<tr><td>Classical, deterministic or randomized</td><td>\(\Theta(N)\)</td></tr>
+<tr class="tg-row-warn"><td>Quantum</td><td>\(\Theta(\sqrt N)\)</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">After \(T\) queries, acceptance probabilities are polynomials of degree at most \(2T\).</p>
+<div class="tg-narration"><p>Unstructured search needs of order \(\sqrt N\) quantum queries, so Grover’s algorithm cannot be beaten by more than a constant factor. One proof tracks how far a single query can move the state for different marked items. The polynomial method gives a second: after \(T\) queries, the probability of accepting is a polynomial in the hidden input bits of degree at most \(2T\), and a polynomial that solves search must have high degree. The quadratic speedup is real, and it is the most this black-box model allows.</p></div>
+</article>
+</section>
+
+<section data-node="section-10-4" data-links="section-1-3 section-6-5">
+<article class="tg-slide" id="slide-10-4-scope">
+<h3>The scope of quantum advantage</h3>
+<figure data-reuse="figure-mechanisms"></figure>
+<p class="tg-slide-line">State the task, the access model, the readable answer and the full cost.</p>
+<div class="tg-narration"><p>Quantum algorithms do not try every input and read out the results. They encode information in phases and steer amplitude toward an answer by interference. Quantum computers compute no function that a Turing machine cannot, and they face limits of their own: no copying of unknown states, one sampled outcome per run, and the costs of preparation, oracles and noise. A convincing claim of advantage states the task, the access model, an answer that can actually be read out with a success guarantee, and the full cost. Period finding and error correction, the subjects that come next, are where these questions are tested.</p></div>
+</article>
+</section>

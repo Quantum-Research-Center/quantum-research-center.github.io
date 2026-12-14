@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parent
 import sys
 sys.path.insert(0,str(ROOT.parent))
 from course_map import render_course_map, render_chapter_map
+from course_explore import build_explore
 import chapter_summary
 from asset_versions import version_pages
 from site_logo import COURSE_LOGO
@@ -42,7 +43,7 @@ def navigation(current,data):
    target = sec.get('url') or f'{stem}.html#{sec["id"]}'
    pieces.append(f'<a href="{target}" data-topic="{sec["id"]}"><span>{sec["number"]}</span> {esc(sec["title"])}</a>')
   pieces.append('</details>')
- pieces.append('<nav class="book-resources" aria-label="Learning resources"><a href="study-guide.html">Study guide</a><a href="glossary.html">Glossary</a><a href="notation.html">Notation</a><a href="revisions.html">Revisions and corrections</a><a href="downloads/quantum-computing.zip" download>Download offline book</a></nav>')
+ pieces.append('<nav class="book-resources" aria-label="Learning resources"><a href="explore.html">Map and slides</a><a href="study-guide.html">Study guide</a><a href="glossary.html">Glossary</a><a href="notation.html">Notation</a><a href="revisions.html">Revisions and corrections</a><a href="downloads/quantum-computing.zip" download>Download offline book</a></nav>')
  return ''.join(pieces)
 def chapter_banner(stem):
  import chapter_banners
@@ -74,6 +75,29 @@ def shell(stem,title,body,data,styles=(),scripts=(),classes=()):
 <main id="main" tabindex="-1">{body}<footer class="book-footer">Mithilesh Kumar · Quantum Computing <a href="#chapter-top">Back to top ↑</a></footer></main>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search this book</h2><button id="search-close" aria-label="Close search">Close ×</button></div><label for="book-search">Find a concept, equation, or section</label><input id="book-search" type="search" autocomplete="off" placeholder="Try interference, NAND, or measurement"><p id="search-status" role="status">Search all chapters and appendices.</p><ol id="search-results"></ol></dialog>
 </body></html>'''
+def slide_figures(soup):
+ """Map-and-slides figures: <figure data-figure="name.svg"> shows a figure the chapters use, without its caption.
+
+ Names are relative to assets/figures/. Reused chapter figures that hold inline SVG get the
+ book-figure class so the slide canvas sizes them; then every SVG file is inlined for MathJax.
+ """
+ used={img['src'].removeprefix('assets/figures/') for m in META for img in BeautifulSoup((ROOT/'content'/f'{m[0]}.html').read_text(),'html.parser').select('img[src^="assets/figures/"]')}
+ used|={f'subsections/{k}.svg' for k in illustrations.SPECS if k.startswith('topic-')}
+ for slot in soup.select('figure[data-figure]'):
+  name=slot['data-figure']
+  if name not in used:raise ValueError('Slide figure is not used in a chapter: '+name)
+  slot.replace_with(BeautifulSoup(f'<figure class="book-drawing tg-slide-figure"><div class="drawing-scroll"><img src="assets/figures/{esc(name)}" alt=""></div></figure>','html.parser'))
+ for svg in soup.select('figure.tg-slide-figure svg'):
+  svg['class']=svg.get('class',[])+['book-figure']
+ for lab in soup.select('figure.tg-slide-figure[data-lab]'):
+  del lab['data-lab']
+ inline_figures(soup)
+def explore(data):
+ """The course as a map of chapters and sections, with slides for each (explore.html, from content/map-slides.html)."""
+ chapters=[dict(stem=meta[0],title=meta[1],question=meta[2],sections=[dict(id=p['id'],number=p['number'],title=p['title']) for p in m['parts']]) for meta,m in zip(META,data) if m.get('parts')]
+ def write(body):
+  (ROOT/'explore.html').write_text(shell('explore','Map and slides',body,data,styles=['assets/explore.css'],scripts=['assets/explore.js'],classes=['revised-book']))
+ build_explore(ROOT,'Quantum Computing',chapters,[],write,slides_file='map-slides.html',prepare=slide_figures)
 def course_map(data):
  chapters=[dict(manifest,stem=meta[0],title=meta[1]) for meta,manifest in zip(META,data)]
  return render_course_map('Quantum Computing',chapters)
@@ -150,7 +174,7 @@ def main():
   (ROOT/f'{exam_stem}.html').write_text(shell(exam_stem,exam_manifest['title'],exam_body,data,exam_manifest.get('styles',[]),exam_manifest.get('scripts',[]),exam_manifest.get('classes',['revised-book'])))
  intro='''<header class="chapter-header book-cover" id="chapter-top"><p class="book-kicker">Quantum Computing · Mithilesh Kumar</p><h1>Quantum Computing</h1><p class="chapter-subtitle">From classical to quantum</p><p class="chapter-intro">What changes when computation follows the rules of quantum mechanics? This book builds the answer from the ground up: from mechanical reasoning and classical machines to quantum states, circuits, and algorithms.</p><a class="start-reading" href="01-logic-computability.html">Begin reading <span aria-hidden="true">→</span></a><a id="resume-reading" hidden>Continue where you left off →</a></header>
 <section class="book-about"><h2>Prerequisites and approach</h2><p>You do not need a previous course in quantum mechanics, computer science, or linear algebra. The mathematics is introduced as it is used, with examples you can work through by hand.</p><p>We begin with ordinary computation: how a machine follows rules, and what it means to reverse a calculation. From there, we study quantum states and the operations that change them. Small examples carry much of the explanation. Follow each calculation, try the problems, and use the interactive figures to check your predictions.</p></section>
-'''+course_map(data)+'''<section class="book-about"><h2>How to use this book</h2><p>Read the chapters in order for a continuous path through the subject, or use the expandable contents to revisit a topic. Search works throughout the book. The text-size controls adjust the reading view, and each section has a permanent link.</p><p>Diagrams, equations, and interactive experiments are included with the book. Use Print chapter for a reading copy, or download the complete offline edition. The <a href="study-guide.html">study guide</a> explains the exercises, reader controls, and sources; the <a href="glossary.html">glossary</a> collects key definitions. Interactive figures print their current state.</p></section>'''
+'''+course_map(data)+'''<section class="book-about"><h2>How to use this book</h2><p>Read the chapters in order for a continuous path through the subject, or use the expandable contents to revisit a topic. Search works throughout the book. The text-size controls adjust the reading view, and each section has a permanent link.</p><p>Diagrams, equations, and interactive experiments are included with the book. Use Print chapter for a reading copy, or download the complete offline edition. The <a href="study-guide.html">study guide</a> explains the exercises, reader controls, and sources; the <a href="glossary.html">glossary</a> collects key definitions. Interactive figures print their current state.</p><p>The <a href="explore.html">map and slides</a> show the whole book as a graph of chapters and sections, with a short slide deck for each that you can step through or present full screen.</p></section>'''
  (ROOT/'index.html').write_text(shell('index','Introduction',intro,data,styles=['assets/topic-map.css']))
  legacy={'00-landscape':'index','01-classical-computation':'01-logic-computability','02-quantum-mechanics':'04-states-measurement','03-quantum-computation':'07-queries-phase-kickback','04-quantum-circuits':'08-circuits-universality','05-amplitude-amplification':'09-amplitude-amplification','06-black-box-model':'07-queries-phase-kickback','07-amplitude-amplification':'09-amplitude-amplification','08-circuits-universality':'08-circuits-universality'}
  legacy.update({'05-composite-systems': '06-composite-systems', '06-queries-phase-kickback': '07-queries-phase-kickback', '07-circuits-universality': '08-circuits-universality', '08-amplitude-amplification': '09-amplitude-amplification', '09-complexity-advantage': '10-complexity-advantage'})
@@ -159,6 +183,7 @@ def main():
   (ROOT/f'{previous}.html').write_text(chapter_redirect(previous,target))
  for stem,title,body in learning.resources(META,index):
   (ROOT/f'{stem}.html').write_text(shell(stem,title,body,data))
+ explore(data)
  (ROOT/'assets/search-index.js').write_text('window.BOOK_SEARCH = '+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+';\n')
  version_pages(ROOT)
  learning.package()

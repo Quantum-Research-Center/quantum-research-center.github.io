@@ -87,6 +87,9 @@
   svg.append(view);
   const R = { course: 15, chapter: 10, section: 6 };
   const nodes = data.nodes.map(n => ({ ...n, x: 0, y: 0, vx: 0, vy: 0, r: R[n.kind] }));
+  // A larger course spreads out further, and its panel grows, so labels keep their room.
+  const S = Math.max(1, Math.sqrt(nodes.length / 38));
+  if (S > 1 && innerWidth > 800) svg.style.height = `${Math.round(Math.min(500 * S ** 2, 720))}px`;
   const N = new Map(nodes.map(n => [n.id, n]));
   const links = data.links.map(l => ({ ...l, s: N.get(l.source), t: N.get(l.target) }));
   const neighbours = new Map(nodes.map(n => [n.id, new Set([n.id])]));
@@ -96,7 +99,7 @@
   const chapters = nodes.filter(n => n.kind === 'chapter');
   chapters.forEach((c, i) => {
     const a = -Math.PI / 2 + (2 * Math.PI * i) / chapters.length;
-    c.x = 380 * Math.cos(a); c.y = 190 * Math.sin(a);
+    c.x = 380 * S * Math.cos(a); c.y = 190 * S ** 3 * Math.sin(a);
     const kids = links.filter(l => l.kind === 'tree' && l.s === c).map(l => l.t);
     kids.forEach((k, j) => {
       const b = a + (j - (kids.length - 1) / 2) * 0.6;
@@ -110,7 +113,7 @@
       const a = nodes[i], b = nodes[j];
       let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy || 1;
       const d = Math.sqrt(d2);
-      const f = (4200 * alpha) / d2;
+      const f = (4200 * S * S * alpha) / d2;
       a.vx -= (dx / d) * f; a.vy -= (dy / d) * f; b.vx += (dx / d) * f; b.vy += (dy / d) * f;
       // Labels are wide and short: keep nodes apart inside an ellipse 150 wide and 56 high.
       const e = Math.hypot(dx / 150, dy / 56);
@@ -122,14 +125,14 @@
     }
     for (const l of links) {
       if (l.kind === 'uses') continue; // drawn, but the hierarchy alone decides the layout
-      const len = l.s.kind === 'course' ? 270 : 90;
+      const len = l.s.kind === 'course' ? 270 * S : 90 * S;
       const k = l.s.kind === 'course' ? 0.06 : 0.3;
       const dx = l.t.x - l.s.x, dy = l.t.y - l.s.y, d = Math.hypot(dx, dy) || 1;
       const f = (d - len) * k * alpha;
       l.s.vx += (dx / d) * f; l.s.vy += (dy / d) * f; l.t.vx -= (dx / d) * f; l.t.vy -= (dy / d) * f;
     }
     for (const n of nodes) {
-      n.vx -= n.x * 0.003 * alpha; n.vy -= n.y * 0.02 * alpha; // a wide ellipse suits the panel
+      n.vx -= n.x * 0.003 * alpha; n.vy -= n.y * 0.02 / S ** 4 * alpha; // a wide ellipse suits the panel
       if (n.fixed) { n.vx = n.vy = 0; continue; }
       n.vx *= 0.6; n.vy *= 0.6;
       n.x += n.vx; n.y += n.vy;
@@ -138,14 +141,23 @@
   }
   for (let i = 0; i < 400; i++) tick();
 
+  // Each chapter has its own colour (--tg-ch-1 … --tg-ch-10, repeating past ten); its sections
+  // and the links of its subtree wear it. Labels stay in the text colour.
+  const chapterOf = new Map();
+  for (const n of nodes) if (n.kind === 'chapter') chapterOf.set(n.id, n);
+  for (const l of links) if (l.kind === 'tree' && l.s.kind === 'chapter') chapterOf.set(l.t.id, l.s);
+  const hue = n => { const c = chapterOf.get(n.id); return c && c.status !== 'planned' ? `var(--tg-ch-${((+c.number - 1) % 10) + 1})` : null; };
   const linkEls = links.map(l => {
     const line = el('line', { class: `tg-link ${l.kind}` });
+    const c = l.kind === 'tree' ? hue(l.t) : null;
+    if (c) { line.classList.add('tg-hued'); line.style.setProperty('--tg-hue', c); }
     linkLayer.append(line);
     return line;
   });
   const nodeEls = nodes.map(n => {
     const g = el('g', { class: `tg-node ${n.kind} ${n.status}`, tabindex: '0', role: 'button', 'data-id': n.id,
       'aria-label': `${n.kind === 'section' ? 'Section ' + n.number : n.kind === 'chapter' ? 'Chapter ' + n.number : 'Course'}: ${n.label}${n.status === 'planned' ? ' (planned)' : ''}` });
+    if (hue(n)) { g.classList.add('tg-hued'); g.style.setProperty('--tg-hue', hue(n)); }
     g.append(el('circle', { r: n.r }));
     const t = el('text', { 'text-anchor': 'middle', y: n.r + 15 });
     const label = n.kind === 'section' ? `${n.number} ${n.label}` : n.kind === 'chapter' ? `${n.number} · ${n.label}` : n.label;

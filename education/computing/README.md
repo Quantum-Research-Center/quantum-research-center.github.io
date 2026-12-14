@@ -379,6 +379,12 @@ All mathematics is typeset by MathJax, including figure labels. Write math in th
 
 The notation index (`notation.html`) is generated from `content/notation.json`. Each entry gives a symbol's TeX, how to read it aloud, its meaning, and the section that explains it (`section`). It may also give an earlier informal introduction (`intro`). When an entry has a `pattern`, `build.py` finds the symbol's first use in the chapter prose and prints a `Notation check` line if that comes before its explanation. Entries marked `prerequisite` are exempt.
 
+## Map and slides
+
+`explore.html` shows the book as a graph: the book, its chapters and their sections (the parts numbered 1.1, 1.2, …). Selecting a node opens its slide deck below the graph; the arrow keys move through the whole book in reading order, and *Present* shows the slides full screen. Each slide has a heading, one visual, at most one line of text, and a `.tg-narration` with what a presenter would say, so the decks can later become videos (`explore.html?frame#/slide-<id>` shows only the 1280×720 canvas).
+
+Edit the slides in `content/map-slides.html`, one `<section data-node>` per section, each with at least one slide; chapter overview slides are generated from `chapters.json`. A visual is a new SVG (classes `tg-svg cx-svg`), a `tg-slide-table`, `<figure data-figure="name.svg">` for a figure file a chapter already uses (relative to `assets/figures/`), or `<figure data-reuse="figure-id">` for an inline chapter figure that has an id. `data-links` on a section lists the nodes it builds on. The builder is shared with Tensor Geometry and Entanglement: `education/course_explore.py`, with `assets/explore.js` and `assets/explore.css`. The older per-chapter lecture decks (`*-slides.html`, from `content/slides/`) are separate.
+
 ## Design references
 
 The reading typography is inspired by the [Feynman Lectures online edition](https://www.feynmanlectures.caltech.edu/III_01.html): serif prose, comfortable line spacing, and restrained presentation. The expandable contents and chapter navigation are inspired by [qubit.guide](https://qubit.guide/index). This book uses original styles and the user's own course content, not copied chapter text or assets from either reference.

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Build the Tensor Geometry and Entanglement course."""
+from dataclasses import replace
 from pathlib import Path
+import json
 import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
-from course_builder import METHOD_GUIDE, Course, build
-from explore import build_explore
+from asset_versions import version_pages
+from course_builder import METHOD_GUIDE, Course, build, shell
+from course_explore import build_explore
 
 COURSE_TITLE = 'Tensor Geometry and Entanglement'
 COURSE_SUBTITLE = 'Euclidean and arithmetic geometry of tensors, from shared labels to matrix multiplication and multipartite entanglement'
@@ -43,6 +46,17 @@ COURSE = Course(
     scripts=('assets/tensors.js',),
 )
 
+
+
+def write_explore(body):
+    page = replace(COURSE, styles=COURSE.styles + ('../computing/assets/explore.css',), scripts=COURSE.scripts + ('../computing/assets/explore.js',))
+    page.chapters = CHAPTERS  # navigation() reads the manifest that build() attaches
+    (ROOT / 'explore.html').write_text(shell(page, 'explore', 'Map and slides', body))
+    version_pages(ROOT)
+
+
+CHAPTERS = json.loads((ROOT / 'chapters.json').read_text())
+
 if __name__ == '__main__':
     build(COURSE)
-    build_explore(COURSE, [])
+    build_explore(ROOT, COURSE_TITLE, CHAPTERS, [], write_explore)
