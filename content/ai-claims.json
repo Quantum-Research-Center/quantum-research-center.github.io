@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-13",
+  "reviewed_on": "2026-12-14",
   "claims": [
     {
       "id": "openai-extended-riemann-hypothesis",
@@ -120,6 +120,25 @@
         }
       ],
       "article": "openai-abc-schanuel-extended-riemann"
+    },
+    {
+      "id": "su2-quantum-fourier-transform-prakash-et-al",
+      "date": "2026-12-10",
+      "field": "Quantum computing (algorithms)",
+      "problem": "A quantum Fourier transform over SU(2) whose gate count is polylogarithmic in the degree cutoff and the inverse error, and quantum Jacobi and Hahn transforms at the same cost",
+      "known_since": "Richard Low proposed adapting classical SU(2) fast Fourier transforms to a quantum circuit in a 2007 Perimeter Institute seminar, but computing the degree label coherently remained the obstacle; the 2026 work of Prakash, Sureshbabu, Herman and Chakrabarti on quantum orthogonal polynomial transforms left the Jacobi and Hahn transforms open.",
+      "claimant": "Anupam Prakash, Shreehari Sureshbabu, Alexander Buts and Shouvanik Chakrabarti (JPMorgan Chase)",
+      "ai": "GPT-6.1 Sol (OpenAI): the authors state that it 'was used interactively throughout the project, and we developed many of the results presented here in collaboration with the model'; Claude Opus 5.5 (Anthropic) assembled the paper and wrote the supplementary note. The authors state that they verified all technical claims by hand",
+      "claim": "Algorithm claimed: a circuit with \\(\\mathrm{poly}(\\log(D+1),\\log(1/\\epsilon))\\) Clifford and \\(T\\) gates for the SU(2) Fourier transform on sampled functions of degree at most \\(D\\), built from the Fock and Kustaanheimo–Stiefel maps and quantum Hermite transforms, with Jacobi and Hahn transforms for integer parameters, a Clebsch–Gordan transform of two large spins and a polylogarithmic-depth qubit Schur transform as consequences",
+      "verification": "unverified",
+      "summary": "The preprint computes the SU(2) degree label by mapping harmonics on the 3-sphere to rescaled hydrogen states and then, through the Kustaanheimo–Stiefel map, to four-mode oscillator states whose quanta Hermite transforms count, and corrects the degree-dependent norm with an energy identity. The authors credit GPT-6.1 Sol with developing many of the results with them, without separating contributions. Our checks of the kernel eigenvalues, the Kustaanheimo–Stiefel identities and the ground-state case agree with the paper; the circuit itself has not been simulated, and no independent review has been reported.",
+      "sources": [
+        {
+          "label": "Prakash, Sureshbabu, Buts and Chakrabarti, An efficient quantum Fourier transform over SU(2), arXiv:2612.17727 (AI usage disclosure)",
+          "url": "https://arxiv.org/abs/2612.17727"
+        }
+      ],
+      "paper": "2612.17727"
     },
     {
       "id": "controlled-clifford-robust-magic-liu-et-al",

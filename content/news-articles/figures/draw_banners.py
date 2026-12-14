@@ -1124,6 +1124,39 @@ def openai_number_theory():
     return svg(''.join(out))
 
 
+def coherent_core():
+    """A grid of processor qubits in which a scattered subset, the coherent core, is drawn filled and joined, the other qubits hollow with short dashed field ticks into the core; on the right, a scatter of predicted against measured values hugging a diagonal."""
+    import random
+    rng = random.Random(7)
+    out = [grid(0, 0, W, H, 40)]
+    out.append(rect(60, 50, 520, 300, 'fig-wash-1', 12))
+    pts = [(100 + 55 * i, 80 + 48 * j) for i in range(9) for j in range(6)]
+    core = {3, 4, 9, 10, 11, 16, 17, 22, 23, 24, 29, 30, 35, 41, 42, 47}
+    for k in core:
+        for m in core:
+            if m > k and abs(pts[k][0] - pts[m][0]) + abs(pts[k][1] - pts[m][1]) <= 60:
+                out.append(line(*pts[k], *pts[m], 'fig-line-2'))
+    for k, (x, y) in enumerate(pts):
+        if k in core:
+            out.append(circle(x, y, 9, 'fig-fill-2'))
+        else:
+            near = [m for m in core if abs(pts[m][0] - x) + abs(pts[m][1] - y) <= 60]
+            for m in near[:1]:
+                mx, my = pts[m]
+                out.append(line(x + (mx - x) * 0.25, y + (my - y) * 0.25, x + (mx - x) * 0.6, y + (my - y) * 0.6, 'fig-ref'))
+            out.append(circle(x, y, 7, 'fig-hollow'))
+    out.append(arrow(610, 200, 690, 200, 'fig-ref'))
+    out.append(line(740, 340, 1140, 340, 'fig-axis'))
+    out.append(line(740, 340, 740, 60, 'fig-axis'))
+    out.append(line(760, 330, 1120, 80, 'fig-link'))
+    for _ in range(50):
+        t = rng.random()
+        x = 770 + 340 * t
+        y = 322 - 236 * t + rng.gauss(0, 16)
+        out.append(circle(x, y, 5, 'fig-fill-1'))
+    return svg(''.join(out))
+
+
 BANNERS = {
     'openai-abc-schanuel-extended-riemann': openai_number_theory,
     'google-quantum-computer-mit-on-premises': on_premises_lab,
@@ -1164,6 +1197,7 @@ BANNERS = {
     'pentagon-quantum-350-million': pentagon,
     'quantinuum-color-code-error-record': color_code,
     'quantum-safe-security': quantum_safe,
+    'google-quantum-echoes-classical-simulation': coherent_core,
 }
 
 if __name__ == '__main__':

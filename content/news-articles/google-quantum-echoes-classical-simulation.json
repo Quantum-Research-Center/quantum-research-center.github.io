@@ -1,0 +1,106 @@
+{
+  "slug": "google-quantum-echoes-classical-simulation",
+  "title": "A laptop-scale method reproduces the data behind Google's Quantum Echoes advantage claim",
+  "summary": "Two researchers report a classical method that reproduces the out-of-time-order correlators Google measured on its Willow processor, including the 65-qubit second-order data that Google's October 2025 Nature paper presented as beyond practical classical reach, in minutes per circuit on four CPU threads. The preprints, posted on 10 December 2026, are not yet peer-reviewed, and Google has not responded publicly.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a grid of qubits in which a scattered group is filled in and joined as one core, while the remaining hollow qubits send short dashed signals into it; beside it, a cloud of points lies close to a diagonal line."
+  },
+  "key_points": [
+    "On 10 December 2026 Pablo Bermejo (Donostia International Physics Center) and Marco Cerezo (Los Alamos National Laboratory) posted two preprints, arXiv:2612.17309 and arXiv:2612.17283, introducing coherent-core simulation and applying it to Google's Quantum Echoes data.",
+    "For the 65-qubit second-order correlators, the method matches the Willow measurements with a signal-to-noise ratio of 1.96 to 2.24, about a 0.88 to 0.90 correlation, in under ten minutes per circuit; Google had estimated 3.2 years on the Frontier supercomputer for an exact calculation.",
+    "On the 40-qubit benchmarks with exact references, it beats both Willow and earlier classical simulations, and runs about 3,000 times faster than the previous first-order method.",
+    "Google's own threshold for resolving the signal was an SNR above 2, and its estimate for Willow against the ideal values was between 2 and 3, so the classical match is comparable to the quantum one, not better.",
+    "The authors flag a verification problem: the 65-qubit correlators have no exact classical reference, and Google's released reference values for the 40-qubit second-order benchmark rest on only 20 undisclosed Pauli pairs."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-14",
+  "status": "published",
+  "topic": "discoveries",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was reported",
+      "paragraphs": [
+        "On 10 December 2026 Pablo Bermejo, of the Donostia International Physics Center and the University of the Basque Country, and Marco Cerezo, of Los Alamos National Laboratory, posted two preprints on arXiv. The first, “Coherent-core simulation”, describes a general way to simulate quantum dynamics classically. The second applies it to the out-of-time-order correlators (OTOCs) that Google Quantum AI measured on its Willow processor and published in Nature in October 2025 under the name Quantum Echoes.",
+        "Google presented the 65-qubit second-order measurements in that paper as a regime where a practical quantum advantage holds: it estimated that an exact classical calculation would take about 3.2 years on the Frontier supercomputer, against 2.1 hours of data taking on Willow. Bermejo and Cerezo report reproducing the fluctuations of those measurements in less than ten minutes per circuit on four CPU threads. Quantum Computing Report covered the preprints on 12 December. Neither paper has been peer-reviewed, and we found no public response from Google."
+      ],
+      "source_refs": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "heading": "What an OTOC measures",
+      "paragraphs": [
+        "An out-of-time-order correlator asks how a small disturbance spreads through a many-qubit system. The experiment runs a random circuit forward, applies a disturbance called the butterfly, runs the circuit backward, and measures a probe qubit; a second-order correlator repeats the echo twice. Google's point was that the second-order version contains interference between different paths of operator spreading, which made it much harder for the classical methods it tried, from tensor networks to Monte Carlo sampling.",
+        "The quantity compared in these benchmarks is not a single number but how well predictions track the circuit-to-circuit fluctuations across 50 random circuits. Google scores this with a signal-to-noise ratio (SNR) that depends only on the correlation \\(\\rho\\) between two lists: \\(\\mathrm{SNR}=1/\\sqrt{2(1-\\rho)}\\). An SNR of 2 means a correlation of about 0.88; an SNR of 3, about 0.94."
+      ],
+      "source_refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "How the classical method works",
+      "paragraphs": [
+        "Coherent-core simulation starts from the observation that computing one quantity does not require the whole wavefunction. The method keeps exact quantum dynamics only on a chosen subset of qubits, the coherent core, and replaces the rest by a cheaper description. For the Willow circuits, it first rewrites each two-qubit gate as a SWAP followed by a diagonal interaction and tracks the SWAPs as a relabelling of qubits, which changes nothing in the result but changes which qubits actually interact.",
+        "In this relabelled picture it scores each qubit by how strongly information can flow through it from the probe to the butterfly, and puts the highest scorers into a core of 24 to 34 qubits, not necessarily neighbours on the chip. The other qubits are simulated in small clusters, and wherever they touch the core their effect is sampled as a random but time-correlated field, reused consistently in the forward and backward parts of each echo. What is neglected is interference between different histories of those fields. Removing the bath fields altogether drops the 40-qubit first-order SNR from 17.84 to 3.28, so the environment model, not only the core, carries the accuracy."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "The numbers",
+      "paragraphs": [
+        "For the 40-qubit circuits, where exact classical references exist, the method reaches an SNR of 13.93 for first-order OTOCs in 166.6 seconds per circuit, using four CPU threads and 1.33 GiB of memory, and 17.84 with a larger configuration. Google reported 5.4 for Willow and 5.3 for its best classical method, which took about six days per circuit on an NVIDIA H100 GPU; the new runtime is about 3,000 times shorter. For the off-diagonal second-order OTOCs, it reaches 8.20, against 3.9 for Willow and 1.1 for the earlier classical method.",
+        "For the 65-qubit second-order OTOCs there is no exact reference, so the comparison is directly with Willow's data. A 28-qubit core gives an SNR of 1.96 in 467.7 seconds per circuit, a 30-qubit core 2.03, and a refined 24-qubit calculation with control variates 2.24, about a 0.90 correlation. Google's paper estimated Willow's own agreement with the ideal values at an SNR between 2 and 3, and used an SNR above 2 as its criterion for resolving the signal; by that criterion, the classical calculation resolves it too. For the 95-qubit first-order data, the best classical agreement with experiment rises from the previously reported 0.75 to 1.23, still a weak match."
+      ],
+      "source_refs": [
+        2,
+        4
+      ]
+    },
+    {
+      "heading": "What the result does and does not show",
+      "paragraphs": [
+        "The result undercuts the specific estimate behind the advantage claim: a classical method that keeps coherence on fewer than half the qubits matches the measured 65-qubit fluctuations about as well as the processor matches the ideal values, at a tiny fraction of the cost Google projected for exact contraction. It does not show that the full 65-qubit dynamics can be simulated, or that every OTOC is easy: the method is tailored to the quantity, its errors are not bounded by a theorem, and the authors could not tell how much of the remaining discrepancy at 65 and 95 qubits comes from their approximations and how much from the experiment.",
+        "The authors also raise a problem with the benchmark itself. Google's released reference values for the 40-qubit second-order OTOCs were computed with only 20 Pauli pairs, whose identities were not published, so the references carry their own sampling error, and the SNR of any method against them is capped. For the 95-qubit Pauli-averaged data, the same predictions score 11.16 or 20.62 depending on which Monte Carlo reference is used. Google's experimental post-processing included a rescaling that assumes simple global depolarising noise, which can bias the comparison either way.",
+        "Similar episodes followed earlier advantage claims, including Google's 2019 random-circuit sampling experiment, where improved classical algorithms later closed much of the claimed gap. As those cases showed, a classical reproduction of one benchmark does not settle whether the underlying task can serve as a test of quantum advantage at larger sizes; it does mean that this particular data set no longer supports the claim as stated. Recent classical algorithms for OTOCs in chaotic and in one-dimensional circuits, covered in the papers linked below, had already narrowed the range in which these correlators are hard to compute."
+      ],
+      "source_refs": [
+        2,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "P. Bermejo and M. Cerezo, Coherent-core simulation, arXiv:2612.17309v1, 10 December 2026",
+      "url": "https://arxiv.org/abs/2612.17309"
+    },
+    {
+      "title": "P. Bermejo and M. Cerezo, Coherent-core simulation of out-of-time-order correlators, arXiv:2612.17283v1, 10 December 2026",
+      "url": "https://arxiv.org/abs/2612.17283"
+    },
+    {
+      "title": "Google Quantum AI and collaborators, Observation of constructive interference at the edge of quantum ergodicity, Nature 646, 825 (2025)",
+      "url": "https://www.nature.com/articles/s41586-025-09526-6"
+    },
+    {
+      "title": "Quantum Computing Report, Researchers Reproduce Google's 65-Qubit Quantum Echoes Benchmark on a Standard CPU Using Coherent-Core Simulation, 12 December 2026",
+      "url": "https://quantumcomputingreport.com/researchers-reproduce-googles-65-qubit-quantum-echoes-benchmark-on-a-standard-cpu-using-coherent-core-simulation/"
+    }
+  ],
+  "related_papers": [
+    "2611.12773",
+    "2611.24640"
+  ],
+  "related_articles": [
+    "google-contextuality-willow-science"
+  ]
+}
