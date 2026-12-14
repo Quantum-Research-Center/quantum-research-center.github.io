@@ -1,0 +1,385 @@
+<!-- Slides for explore.html. One <section data-node> per node of the course map; see explore.py for the format.
+     Each slide: a heading, one visual, at most one line of text, and the narration a presenter would speak. -->
+
+<section data-node="course">
+<article class="tg-slide" id="slide-course-question">
+<h3>One label for all, or one label for each pair?</h3>
+<figure data-reuse="figure-two-preparations"></figure>
+<p class="tg-slide-line">Which preparation gives three parties more to work with, if each may only process its own notebook?</p>
+<div class="tg-narration"><p>Three parties each keep a notebook. A referee either writes one number in all three notebooks, or writes a separate number for each pair of parties. Which preparation gives the parties more to work with? Can either be turned into the other if each party may only process its own notebook? This course builds one answer, and the answer is geometric.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-course-readings">
+<h3>One question in three languages</h3>
+<svg class="tg-svg" viewBox="0 0 900 410" role="img" aria-label="A label shared by three parties becomes a triangle of pairwise labels by local maps. In algebra this is the matrix multiplication tensor made from a shared label of size r; in quantum information it is three EPR pairs made from a GHZ state.">
+<text class="tg-title" x="470" y="28" text-anchor="middle">Algebra</text>
+<text class="tg-title" x="760" y="28" text-anchor="middle">Quantum information</text>
+<polygon class="tg-hull" points="95,135 205,135 150,50"/>
+<circle class="tg-site" cx="95" cy="135" r="7"/><circle class="tg-site" cx="205" cy="135" r="7"/><circle class="tg-site" cx="150" cy="50" r="7"/>
+<text x="470" y="100" text-anchor="middle" data-tex="\Delta_{ABC}(r)">Δ_ABC(r)</text>
+<text class="tg-small" x="470" y="130" text-anchor="middle" data-math="one label with \(r\) values">one label with r values</text>
+<text x="760" y="100" text-anchor="middle" data-tex="\ket{\mathrm{GHZ}_r}">|GHZ_r⟩</text>
+<line class="tg-arrow" x1="150" y1="165" x2="150" y2="238"/><polygon class="tg-head" points="150,250 144,236 156,236"/>
+<text class="tg-small" x="470" y="212" text-anchor="middle">one linear map at each party</text>
+<text class="tg-small" x="760" y="212" text-anchor="middle">SLOCC</text>
+<line class="tg-wire" x1="95" y1="350" x2="205" y2="350"/><line class="tg-wire" x1="205" y1="350" x2="150" y2="265"/><line class="tg-wire" x1="150" y1="265" x2="95" y2="350"/>
+<circle class="tg-site" cx="95" cy="350" r="7"/><circle class="tg-site" cx="205" cy="350" r="7"/><circle class="tg-site" cx="150" cy="265" r="7"/>
+<text x="470" y="315" text-anchor="middle" data-tex="T_n=E_{CA}(n)\otimes E_{AB}(n)\otimes E_{BC}(n)">T_n</text>
+<text class="tg-small" x="470" y="343" text-anchor="middle">the matrix multiplication tensor</text>
+<text x="760" y="315" text-anchor="middle" data-tex="\ket{\Phi_n}^{\otimes 3}">|Φ_n⟩^⊗3</text>
+<text class="tg-small" x="760" y="343" text-anchor="middle">three EPR pairs</text>
+<text class="tg-small" x="470" y="395" text-anchor="middle" data-math="least \(r\) = multiplications needed">least r = multiplications needed</text>
+<text class="tg-small" x="760" y="395" text-anchor="middle">least GHZ size</text>
+</svg>
+<p class="tg-slide-line">How small can the shared label be?</p>
+<div class="tg-narration"><p>The question has an algebraic version and a quantum version. In algebra, turning one label of size \(r\) into a triangle of pairwise labels is exactly an algorithm that multiplies \(n\times n\) matrices with \(r\) multiplications. In quantum information, it asks how large a GHZ state three laboratories need in order to make three EPR pairs. In both, the parties may only act locally.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-course-prices" data-flag="unreviewed">
+<h3>Prices from geometry</h3>
+<svg class="tg-svg" viewBox="0 0 900 380" role="img" aria-label="Three parties at the corners of a triangle with sides of length one. One wire costs 1 per bit, three wires cost 3 per bit, and one label shared by all three costs half the perimeter, 3/2 per bit.">
+<line class="tg-wire" x1="70" y1="260" x2="230" y2="260"/>
+<line class="tg-grid" x1="230" y1="260" x2="150" y2="121"/><line class="tg-grid" x1="150" y1="121" x2="70" y2="260"/>
+<circle class="tg-site" cx="70" cy="260" r="7"/><circle class="tg-site" cx="230" cy="260" r="7"/><circle class="tg-site" cx="150" cy="121" r="7"/>
+<text class="tg-label" x="150" y="290" text-anchor="middle" data-tex="1">1</text>
+<text class="tg-title" x="150" y="60" text-anchor="middle">one wire</text>
+<text x="150" y="340" text-anchor="middle" data-tex="1\ \text{per bit}">1 per bit</text>
+<line class="tg-wire" x1="370" y1="260" x2="530" y2="260"/><line class="tg-wire" x1="530" y1="260" x2="450" y2="121"/><line class="tg-wire" x1="450" y1="121" x2="370" y2="260"/>
+<circle class="tg-site" cx="370" cy="260" r="7"/><circle class="tg-site" cx="530" cy="260" r="7"/><circle class="tg-site" cx="450" cy="121" r="7"/>
+<text class="tg-title" x="450" y="60" text-anchor="middle">three wires</text>
+<text x="450" y="340" text-anchor="middle" data-tex="3\ \text{per bit}">3 per bit</text>
+<polygon class="tg-hull" points="670,260 830,260 750,121"/>
+<circle class="tg-site" cx="670" cy="260" r="7"/><circle class="tg-site" cx="830" cy="260" r="7"/><circle class="tg-site" cx="750" cy="121" r="7"/>
+<text class="tg-title" x="750" y="60" text-anchor="middle">one label seen by all three</text>
+<text x="750" y="340" text-anchor="middle" data-tex="\tfrac12\,\text{perimeter}=\tfrac32\ \text{per bit}">3/2 per bit</text>
+</svg>
+<p class="tg-slide-line">A wire costs its length; a label shared by three costs half the perimeter of their triangle.</p>
+<div class="tg-narration"><p>Place the parties at points of a plane. The announced result is that there are prices on tensors that never increase under local processing, that charge a wire its length for each bit it carries, and that charge a label shared by three parties half the perimeter of their triangle. On a triangle with sides of length one, three wires cost three per bit, while one common label costs only three halves. The course builds up to these prices, and keeps track of which parts are proved and which are announced claims that are still under review.</p></div>
+</article>
+</section>
+
+<section data-node="section-1-1">
+<article class="tg-slide" id="slide-1-1-support">
+<h3>A tensor records which outcomes occur</h3>
+<svg class="tg-svg" viewBox="0 0 900 410" role="img" aria-label="The two possible notebook entries 1,1,1 and 2,2,2 become the two filled corners of a two by two by two array; the other six positions are empty.">
+<text class="tg-title" x="190" y="80" text-anchor="middle">possible notebooks</text>
+<text x="130" y="128" text-anchor="middle" data-tex="A">A</text><text x="190" y="128" text-anchor="middle" data-tex="B">B</text><text x="250" y="128" text-anchor="middle" data-tex="C">C</text>
+<line class="tg-axis" x1="105" y1="142" x2="275" y2="142"/>
+<text x="130" y="180" text-anchor="middle">1</text><text x="190" y="180" text-anchor="middle">1</text><text x="250" y="180" text-anchor="middle">1</text>
+<text x="130" y="220" text-anchor="middle">2</text><text x="190" y="220" text-anchor="middle">2</text><text x="250" y="220" text-anchor="middle">2</text>
+<line class="tg-arrow" x1="320" y1="200" x2="430" y2="200"/><polygon class="tg-head" points="442,200 428,194 428,206"/>
+<g class="tg-grid-solid">
+<line x1="520" y1="300" x2="670" y2="300"/><line x1="600" y1="245" x2="750" y2="245"/><line x1="520" y1="150" x2="670" y2="150"/><line x1="600" y1="95" x2="750" y2="95"/>
+<line x1="520" y1="300" x2="600" y2="245"/><line x1="670" y1="300" x2="750" y2="245"/><line x1="520" y1="150" x2="600" y2="95"/><line x1="670" y1="150" x2="750" y2="95"/>
+<line x1="520" y1="300" x2="520" y2="150"/><line x1="670" y1="300" x2="670" y2="150"/><line x1="600" y1="245" x2="600" y2="95"/><line x1="750" y1="245" x2="750" y2="95"/>
+</g>
+<line class="tg-cut" x1="520" y1="300" x2="750" y2="95"/>
+<circle class="tg-site" cx="670" cy="300" r="7"/><circle class="tg-site" cx="600" cy="245" r="7"/><circle class="tg-site" cx="750" cy="245" r="7"/>
+<circle class="tg-site" cx="520" cy="150" r="7"/><circle class="tg-site" cx="670" cy="150" r="7"/><circle class="tg-site" cx="600" cy="95" r="7"/>
+<circle class="tg-dot" cx="520" cy="300" r="10"/><circle class="tg-dot" cx="750" cy="95" r="10"/>
+<text x="508" y="322" text-anchor="end" data-tex="(1,1,1)">(1,1,1)</text><text x="768" y="88" data-tex="(2,2,2)">(2,2,2)</text>
+<text class="tg-label" x="595" y="328" text-anchor="middle" data-tex="a">a</text><text class="tg-label" x="722" y="288" data-tex="b">b</text><text class="tg-label" x="500" y="230" text-anchor="end" data-tex="c">c</text>
+<text x="450" y="390" text-anchor="middle" data-tex="\Delta_{ABC}(2)=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_2">Δ_ABC(2)</text>
+</svg>
+<p class="tg-slide-line">One basis vector per possible entry; one product vector per possible outcome.</p>
+<div class="tg-narration"><p>Write the referee’s first preparation as the list of outcomes that can occur. With two values, the notebooks read one, one, one or two, two, two. Give each party one basis vector per possible entry. The preparation is the sum of one product vector for each possible outcome. A tensor on three parties is a three-dimensional array, and its support is the set of positions that are not zero: here, two corners of a cube.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-1-1-multiply">
+<h3>Independent labels multiply</h3>
+<svg class="tg-svg" viewBox="0 0 900 380" role="img" aria-label="A shared label with values s and a shared label with values t together form one shared label with the four values (s,t).">
+<polygon class="tg-hull" points="80,250 220,250 150,129"/>
+<circle class="tg-site" cx="80" cy="250" r="7"/><circle class="tg-site" cx="220" cy="250" r="7"/><circle class="tg-site" cx="150" cy="129" r="7"/>
+<text class="tg-label" x="150" y="220" text-anchor="middle" data-tex="s">s</text>
+<text x="150" y="300" text-anchor="middle" data-tex="\Delta_{ABC}(2)">Δ(2)</text>
+<text x="285" y="205" text-anchor="middle" data-tex="\otimes">⊗</text>
+<polygon class="tg-hull" points="350,250 490,250 420,129"/>
+<circle class="tg-site" cx="350" cy="250" r="7"/><circle class="tg-site" cx="490" cy="250" r="7"/><circle class="tg-site" cx="420" cy="129" r="7"/>
+<text class="tg-label" x="420" y="220" text-anchor="middle" data-tex="t">t</text>
+<text x="420" y="300" text-anchor="middle" data-tex="\Delta_{ABC}(2)">Δ(2)</text>
+<text x="575" y="205" text-anchor="middle" data-tex="=">=</text>
+<polygon class="tg-hull tg-hull-strong" points="660,250 800,250 730,129"/>
+<circle class="tg-site" cx="660" cy="250" r="9"/><circle class="tg-site" cx="800" cy="250" r="9"/><circle class="tg-site" cx="730" cy="129" r="9"/>
+<text class="tg-label" x="730" y="220" text-anchor="middle" data-tex="(s,t)">(s,t)</text>
+<text x="730" y="300" text-anchor="middle" data-tex="\Delta_{ABC}(4)">Δ(4)</text>
+<text x="450" y="360" text-anchor="middle" data-tex="\Delta_S(q)\otimes\Delta_S(q')=\Delta_S(qq')">Δ_S(q)⊗Δ_S(q')=Δ_S(qq')</text>
+</svg>
+<p class="tg-slide-line">Values multiply and bits add, so a shared label is measured by \(\log_2 q\) bits.</p>
+<div class="tg-narration"><p>Run the first preparation twice, independently. Each party now holds a pair of entries, and the tensor of the two runs is the tensor product, with each party’s two factors grouped together. Rename each pair as a single value: two shared bits are one shared label with four values. Numbers of values multiply while bits add, which is why we measure a shared label by its number of bits. The tensor product creates no new parties; it enlarges what each party holds.</p></div>
+</article>
+</section>
+
+<section data-node="section-1-2" data-links="section-1-1">
+<article class="tg-slide" id="slide-1-2-identity">
+<h3>A wire is an identity matrix</h3>
+<svg class="tg-svg" viewBox="0 0 900 400" role="img" aria-label="Two parties x and y joined by a wire. Its array of coefficients is the identity matrix: rows are x's values, columns are y's values, and only the diagonal is filled.">
+<line class="tg-wire" x1="110" y1="190" x2="370" y2="190"/>
+<circle class="tg-site" cx="110" cy="190" r="8"/><circle class="tg-site" cx="370" cy="190" r="8"/>
+<text x="102" y="232" data-tex="x">x</text><text x="362" y="232" data-tex="y">y</text>
+<text x="240" y="168" text-anchor="middle" data-tex="E_{xy}(q)">E_xy(q)</text>
+<g transform="translate(560 70)">
+<rect class="tg-cell tg-on" x="0" y="0" width="50" height="50"/><rect class="tg-cell" x="50" y="0" width="50" height="50"/><rect class="tg-cell" x="100" y="0" width="50" height="50"/><rect class="tg-cell" x="150" y="0" width="50" height="50"/>
+<rect class="tg-cell" x="0" y="50" width="50" height="50"/><rect class="tg-cell tg-on" x="50" y="50" width="50" height="50"/><rect class="tg-cell" x="100" y="50" width="50" height="50"/><rect class="tg-cell" x="150" y="50" width="50" height="50"/>
+<rect class="tg-cell" x="0" y="100" width="50" height="50"/><rect class="tg-cell" x="50" y="100" width="50" height="50"/><rect class="tg-cell tg-on" x="100" y="100" width="50" height="50"/><rect class="tg-cell" x="150" y="100" width="50" height="50"/>
+<rect class="tg-cell" x="0" y="150" width="50" height="50"/><rect class="tg-cell" x="50" y="150" width="50" height="50"/><rect class="tg-cell" x="100" y="150" width="50" height="50"/><rect class="tg-cell tg-on" x="150" y="150" width="50" height="50"/>
+<rect class="tg-frame" x="0" y="0" width="200" height="200"/>
+</g>
+<text class="tg-small" x="545" y="175" text-anchor="end" data-math="rows: \(x\)">rows: x</text>
+<text class="tg-small" x="660" y="55" text-anchor="middle" data-math="columns: \(y\)">columns: y</text>
+<text x="450" y="370" text-anchor="middle" data-math="\(E_{xy}(q)/\sqrt q=\ket{\Phi_q}\), an EPR pair when \(q=2\)">E_xy(q)/√q = |Φ_q⟩</text>
+</svg>
+<p class="tg-slide-line">A label shared by exactly two parties: both always hold the same value.</p>
+<div class="tg-narration"><p>The second preparation is built from labels shared by only two parties. Such a label is called a wire. Its array of coefficients is the identity matrix, with rows for one party’s value and columns for the other’s. Divided by its length, a wire is the maximally entangled state of two systems, an EPR pair when there are two values.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-1-2-move">
+<h3>Contracting with a wire moves an index</h3>
+<figure data-reuse="figure-moving-an-index"></figure>
+<p class="tg-slide-line">The coefficients stay the same; only the party holding the index changes.</p>
+<div class="tg-narration"><p>Contraction joins two tensors: set an index of each equal and sum over the common value. Contract an index of a tensor at party \(x\) with one end of a wire. The coefficients do not change, and the index is now held by the far end \(y\). So a wire is a channel along which an index moves without loss. In quantum terms this is the successful branch of a teleportation measurement, which happens with probability one over \(q\) squared and needs no correction.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-1-2-triangle">
+<h3>Two wires joined end to end make one wire</h3>
+<svg class="tg-svg" viewBox="0 0 900 400" role="img" aria-label="Before: wires from A to B and from B to C. Contracting at B leaves a single wire from A to C. So the price of the wire A to C is at most the sum of the other two prices: a triangle inequality.">
+<text class="tg-title" x="200" y="40" text-anchor="middle">Before</text>
+<line class="tg-wire" x1="80" y1="290" x2="200" y2="110"/><line class="tg-wire" x1="200" y1="110" x2="320" y2="290"/>
+<circle class="tg-site" cx="80" cy="290" r="8"/><circle class="tg-site tg-isolated" cx="200" cy="110" r="8"/><circle class="tg-site" cx="320" cy="290" r="8"/>
+<text x="62" y="322" data-tex="A">A</text><text x="194" y="92" data-tex="B">B</text><text x="318" y="322" data-tex="C">C</text>
+<line class="tg-arrow" x1="380" y1="210" x2="488" y2="210"/><polygon class="tg-head" points="500,210 486,204 486,216"/>
+<text class="tg-small" x="440" y="192" text-anchor="middle" data-math="contract at \(B\)">contract at B</text>
+<text class="tg-title" x="680" y="40" text-anchor="middle">After</text>
+<line class="tg-wire" x1="560" y1="290" x2="800" y2="290"/>
+<circle class="tg-site" cx="560" cy="290" r="8"/><circle class="tg-site tg-faint" cx="680" cy="110" r="8"/><circle class="tg-site" cx="800" cy="290" r="8"/>
+<text x="542" y="322" data-tex="A">A</text><text x="674" y="92" data-tex="B">B</text><text x="798" y="322" data-tex="C">C</text>
+<text x="450" y="380" text-anchor="middle" data-tex="\text{price}(E_{AC})\le\text{price}(E_{AB})+\text{price}(E_{BC})">price(E_AC) ≤ price(E_AB)+price(E_BC)</text>
+</svg>
+<p class="tg-slide-line">Wire prices obey the triangle inequality before any geometry is imposed.</p>
+<div class="tg-narration"><p>Contract a wire from \(A\) to \(B\) with a wire from \(B\) to \(C\), at \(B\). What remains is the identity matrix between \(A\) and \(C\): one wire between the far ends. So if wires carry prices that cannot increase under local processing, the price of the wire from \(A\) to \(C\) is at most the sum of the other two. That is the triangle inequality. Wire prices already behave like distances.</p></div>
+</article>
+</section>
+
+<section data-node="section-1-3" data-links="section-1-2">
+<article class="tg-slide" id="slide-1-3-triangle">
+<h3>Three wires around a triangle</h3>
+<svg class="tg-svg" viewBox="0 0 900 420" role="img" aria-label="Parties A, B, C at the corners of a triangle. The wire j joins A and B, the wire k joins B and C, and the wire i joins C and A. A holds (i,j), B holds (j,k), C holds (k,i).">
+<line class="tg-wire" x1="250" y1="300" x2="650" y2="300"/><line class="tg-wire" x1="650" y1="300" x2="450" y2="70"/><line class="tg-wire" x1="450" y1="70" x2="250" y2="300"/>
+<circle class="tg-site" cx="250" cy="300" r="9"/><circle class="tg-site" cx="650" cy="300" r="9"/><circle class="tg-site" cx="450" cy="70" r="9"/>
+<text class="tg-label tg-big" x="450" y="335" text-anchor="middle" data-tex="j">j</text>
+<text class="tg-label tg-big" x="572" y="180" data-tex="k">k</text>
+<text class="tg-label tg-big" x="330" y="180" text-anchor="end" data-tex="i">i</text>
+<text x="232" y="338" text-anchor="end" data-math="\(A\) holds \((i,j)\)">A holds (i,j)</text>
+<text x="668" y="338" data-math="\(B\) holds \((j,k)\)">B holds (j,k)</text>
+<text x="472" y="64" data-math="\(C\) holds \((k,i)\)">C holds (k,i)</text>
+<text x="450" y="400" text-anchor="middle" data-tex="T_n=\sum_{i,j,k=1}^{n} e_{ij}\otimes e_{jk}\otimes e_{ki}">T_n</text>
+</svg>
+<p class="tg-slide-line">\(n^3\) entries equal to one among \(n^6\) positions: one for each consistent choice of the three wires.</p>
+<div class="tg-narration"><p>Take the second preparation with \(n\) values on each side. Party \(A\) sees the labels \(i\) and \(j\), party \(B\) sees \(j\) and \(k\), and party \(C\) sees \(k\) and \(i\). Group each party’s two labels into one index, which runs over the entries of an \(n\times n\) matrix. The result is the matrix multiplication tensor. A nonzero entry is a consistent assignment of values to the three wires.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-1-3-slices">
+<h3>The array of \(T_2\)</h3>
+<figure data-reuse="figure-matrix-tensor-slices"></figure>
+<p class="tg-slide-line">Select a filled cell: it is one consistent choice of \(i\), \(j\) and \(k\).</p>
+<div class="tg-narration"><p>Here is the tensor for two by two matrices, cut into four slices, one for each index that \(C\) can hold. Rows are \(A\)’s index and columns are \(B\)’s. A cell is filled exactly when the three parties agree on every wire, which happens for eight of the sixty-four positions. Feeding the tensor three matrices \(X\), \(Y\), \(Z\) gives the trace of \(XYZ\), so the tensor holds the whole multiplication table.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-1-3-algorithm">
+<h3>A decomposition is an algorithm</h3>
+<svg class="tg-svg" viewBox="0 0 900 410" role="img" aria-label="A label shared by three parties with r values. Each party applies its own linear map, sending e_l to a_l, b_l and c_l. The result is the triangle of wires T_n.">
+<polygon class="tg-hull" points="70,270 230,270 150,132"/>
+<circle class="tg-site" cx="70" cy="270" r="8"/><circle class="tg-site" cx="230" cy="270" r="8"/><circle class="tg-site" cx="150" cy="132" r="8"/>
+<text class="tg-label tg-big" x="150" y="238" text-anchor="middle" data-tex="\ell">ℓ</text>
+<text x="150" y="312" text-anchor="middle" data-tex="\Delta_{ABC}(r)">Δ_ABC(r)</text>
+<line class="tg-arrow" x1="262" y1="205" x2="318" y2="205"/><polygon class="tg-head" points="330,205 316,199 316,211"/>
+<text class="tg-small" x="450" y="110" text-anchor="middle">one linear map per party</text>
+<text x="450" y="160" text-anchor="middle" data-tex="A:\ e_\ell\mapsto a_\ell">A: e_ℓ ↦ a_ℓ</text>
+<text x="450" y="210" text-anchor="middle" data-tex="B:\ e_\ell\mapsto b_\ell">B: e_ℓ ↦ b_ℓ</text>
+<text x="450" y="260" text-anchor="middle" data-tex="C:\ e_\ell\mapsto c_\ell">C: e_ℓ ↦ c_ℓ</text>
+<line class="tg-arrow" x1="570" y1="205" x2="626" y2="205"/><polygon class="tg-head" points="638,205 624,199 624,211"/>
+<line class="tg-wire" x1="670" y1="270" x2="830" y2="270"/><line class="tg-wire" x1="830" y1="270" x2="750" y2="132"/><line class="tg-wire" x1="750" y1="132" x2="670" y2="270"/>
+<circle class="tg-site" cx="670" cy="270" r="8"/><circle class="tg-site" cx="830" cy="270" r="8"/><circle class="tg-site" cx="750" cy="132" r="8"/>
+<text x="750" y="312" text-anchor="middle" data-tex="T_n">T_n</text>
+<text x="450" y="385" text-anchor="middle" data-tex="T_n=\sum_{\ell=1}^{r} a_\ell\otimes b_\ell\otimes c_\ell">T_n = Σ a_ℓ⊗b_ℓ⊗c_ℓ</text>
+</svg>
+<p class="tg-slide-line">\(r\) terms means \(r\) multiplications: \(n^3\) for the schoolbook method, \(7\) for \(n=2\) by Strassen.</p>
+<div class="tg-narration"><p>Suppose the matrix tensor is a sum of \(r\) product tensors. Then each entry of the product \(XY\) is a combination of \(r\) numbers, each one a linear form in \(X\) times a linear form in \(Y\). The number of terms is the number of multiplications. Read the same decomposition another way: three parties share one label with \(r\) values, and each applies the map that sends value \(\ell\) to its vector of term \(\ell\). A fast algorithm turns one common label into a triangle of wires.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-1-3-price" data-flag="unreviewed">
+<h3>A price would force \(r\ge n^2\)</h3>
+<svg class="tg-svg" viewBox="0 0 900 400" role="img" aria-label="The price of the shared label, half the perimeter times log r, must be at least the price of the triangle of wires, the perimeter times log n. Hence r is at least n squared.">
+<polygon class="tg-hull" points="110,260 290,260 200,104"/>
+<circle class="tg-site" cx="110" cy="260" r="8"/><circle class="tg-site" cx="290" cy="260" r="8"/><circle class="tg-site" cx="200" cy="104" r="8"/>
+<text x="200" y="310" text-anchor="middle" data-tex="\tfrac12\,\text{perimeter}\cdot\log r">½ perimeter · log r</text>
+<text class="tg-big" x="450" y="200" text-anchor="middle" data-tex="\ge">≥</text>
+<line class="tg-wire" x1="610" y1="260" x2="790" y2="260"/><line class="tg-wire" x1="790" y1="260" x2="700" y2="104"/><line class="tg-wire" x1="700" y1="104" x2="610" y2="260"/>
+<circle class="tg-site" cx="610" cy="260" r="8"/><circle class="tg-site" cx="790" cy="260" r="8"/><circle class="tg-site" cx="700" cy="104" r="8"/>
+<text x="700" y="310" text-anchor="middle" data-tex="\text{perimeter}\cdot\log n">perimeter · log n</text>
+<text x="450" y="375" text-anchor="middle" data-tex="\Longrightarrow\quad r\ge n^2">r ≥ n²</text>
+</svg>
+<p class="tg-slide-line">Other geometries give other ratios: a tripod is claimed to give \(r\ge n^{9/4}\) (Chapter 6).</p>
+<div class="tg-narration"><p>Suppose a price never increases under local maps, charges a wire its length per bit, and charges a shared label half the perimeter per bit. Making the triangle of wires from a shared label of size \(r\) then forces the perimeter times \(\log n\) to be at most half the perimeter times \(\log r\). So \(r\) is at least \(n^2\). That bound is elementary, but it comes from a single number attached to a geometry, and other geometries can give other ratios. According to an announced and still unreviewed claim, a tripod geometry gives the exponent nine fourths.</p></div>
+</article>
+</section>
+
+<section data-node="section-2-1" data-links="section-1-1 section-1-2">
+<article class="tg-slide" id="slide-2-1-restriction" data-source="Dür, Vidal and Cirac, Phys. Rev. A 62, 062314 (2000)">
+<h3>Restriction: one linear map at each party</h3>
+<svg class="tg-svg" viewBox="0 0 900 410" role="img" aria-label="A tensor Y with legs to A, B and C. On each leg a party applies its own linear map M_A, M_B, M_C. The result is the tensor X.">
+<line class="tg-leg" x1="180" y1="225" x2="80" y2="320"/><line class="tg-leg" x1="240" y1="225" x2="340" y2="320"/><line class="tg-leg" x1="210" y1="170" x2="210" y2="60"/>
+<rect class="tg-box" x="170" y="165" width="80" height="60" rx="5"/><text x="210" y="203" text-anchor="middle" data-tex="Y">Y</text>
+<rect class="tg-box tg-map" x="105" y="254" width="48" height="36" rx="4"/><text x="129" y="278" text-anchor="middle" data-tex="M_A">M_A</text>
+<rect class="tg-box tg-map" x="267" y="254" width="48" height="36" rx="4"/><text x="291" y="278" text-anchor="middle" data-tex="M_B">M_B</text>
+<rect class="tg-box tg-map" x="186" y="92" width="48" height="36" rx="4"/><text x="210" y="116" text-anchor="middle" data-tex="M_C">M_C</text>
+<circle class="tg-site" cx="80" cy="320" r="8"/><circle class="tg-site" cx="340" cy="320" r="8"/><circle class="tg-site" cx="210" cy="60" r="8"/>
+<text x="60" y="350" data-tex="A">A</text><text x="340" y="350" data-tex="B">B</text><text x="226" y="56" data-tex="C">C</text>
+<line class="tg-arrow" x1="420" y1="210" x2="508" y2="210"/><polygon class="tg-head" points="520,210 506,204 506,216"/>
+<line class="tg-leg" x1="660" y1="225" x2="560" y2="320"/><line class="tg-leg" x1="720" y1="225" x2="820" y2="320"/><line class="tg-leg" x1="690" y1="170" x2="690" y2="60"/>
+<rect class="tg-box" x="650" y="165" width="80" height="60" rx="5"/><text x="690" y="203" text-anchor="middle" data-tex="X">X</text>
+<circle class="tg-site" cx="560" cy="320" r="8"/><circle class="tg-site" cx="820" cy="320" r="8"/><circle class="tg-site" cx="690" cy="60" r="8"/>
+<text x="540" y="350" data-tex="A">A</text><text x="820" y="350" data-tex="B">B</text><text x="706" y="56" data-tex="C">C</text>
+<text x="450" y="395" text-anchor="middle" data-tex="X\le Y\iff X=(M_A\otimes M_B\otimes M_C)\,Y">X ≤ Y</text>
+</svg>
+<p class="tg-slide-line">Rename, merge, discard or enlarge, but never communicate. Quantum reading: SLOCC conversion.</p>
+<div class="tg-narration"><p>\(X\) is a restriction of \(Y\) when each party can apply its own linear map to \(Y\) and obtain \(X\). The maps need not be invertible or preserve length: a party may rename its values, merge them, discard them or enlarge its space. Restriction composes, and it respects tensor products and direct sums. For quantum states, Dür, Vidal and Cirac showed that this is exactly conversion with nonzero probability by local operations and classical communication, called SLOCC.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-2-1-forget">
+<h3>Forgetting turns a shared label into a wire</h3>
+<figure data-reuse="figure-label-to-wire"></figure>
+<p class="tg-slide-line">\(C\) sends every value to the same vector; \(A\) and \(B\) still agree. The reverse step is impossible.</p>
+<div class="tg-narration"><p>Start from a shared bit. Let \(C\) map both of its basis vectors to one vector, and let \(A\) and \(B\) do nothing. What remains is a wire between \(A\) and \(B\): \(C\) has forgotten the label, and the others still agree on it. Quantum mechanically, \(C\) measures in the plus-minus basis and obtains plus. A common label restricts to any smaller set of parties and any smaller size; it is the most flexible thing three parties can share.</p></div>
+</article>
+</section>
+
+<section data-node="section-2-2" data-links="section-1-3 section-2-1">
+<article class="tg-slide" id="slide-2-2-rank" data-source="Chitambar, Duan and Shi, Phys. Rev. Lett. 101, 140502 (2008)">
+<h3>Rank is the size of the smallest shared label</h3>
+<svg class="tg-svg" viewBox="0 0 900 420" role="img" aria-label="A shared label with r values is a direct sum of r single shared values. Local maps send the l-th value to the product term a_l ⊗ b_l ⊗ c_l, and the terms add up to T.">
+<g>
+<polygon class="tg-hull" points="135,145 205,145 170,85"/><circle class="tg-site tg-small-site" cx="135" cy="145" r="5"/><circle class="tg-site tg-small-site" cx="205" cy="145" r="5"/><circle class="tg-site tg-small-site" cx="170" cy="85" r="5"/>
+<polygon class="tg-hull" points="295,145 365,145 330,85"/><circle class="tg-site tg-small-site" cx="295" cy="145" r="5"/><circle class="tg-site tg-small-site" cx="365" cy="145" r="5"/><circle class="tg-site tg-small-site" cx="330" cy="85" r="5"/>
+<polygon class="tg-hull" points="615,145 685,145 650,85"/><circle class="tg-site tg-small-site" cx="615" cy="145" r="5"/><circle class="tg-site tg-small-site" cx="685" cy="145" r="5"/><circle class="tg-site tg-small-site" cx="650" cy="85" r="5"/>
+</g>
+<text x="250" y="125" text-anchor="middle" data-tex="\oplus">⊕</text><text x="410" y="125" text-anchor="middle" data-tex="\oplus">⊕</text><text x="490" y="125" text-anchor="middle" data-tex="\cdots">⋯</text><text x="570" y="125" text-anchor="middle" data-tex="\oplus">⊕</text>
+<text class="tg-small" x="170" y="62" text-anchor="middle" data-tex="\ell=1">ℓ=1</text><text class="tg-small" x="330" y="62" text-anchor="middle" data-tex="\ell=2">ℓ=2</text><text class="tg-small" x="650" y="62" text-anchor="middle" data-tex="\ell=r">ℓ=r</text>
+<text x="740" y="125" data-tex="=\ \Delta_{ABC}(r)">= Δ_ABC(r)</text>
+<line class="tg-arrow" x1="170" y1="165" x2="170" y2="225"/><polygon class="tg-head" points="170,237 164,223 176,223"/>
+<line class="tg-arrow" x1="330" y1="165" x2="330" y2="225"/><polygon class="tg-head" points="330,237 324,223 336,223"/>
+<line class="tg-arrow" x1="650" y1="165" x2="650" y2="225"/><polygon class="tg-head" points="650,237 644,223 656,223"/>
+<text class="tg-small" x="490" y="205" text-anchor="middle">local maps</text>
+<circle class="tg-site tg-small-site" cx="135" cy="315" r="5"/><circle class="tg-site tg-small-site" cx="205" cy="315" r="5"/><circle class="tg-site tg-small-site" cx="170" cy="255" r="5"/>
+<circle class="tg-site tg-small-site" cx="295" cy="315" r="5"/><circle class="tg-site tg-small-site" cx="365" cy="315" r="5"/><circle class="tg-site tg-small-site" cx="330" cy="255" r="5"/>
+<circle class="tg-site tg-small-site" cx="615" cy="315" r="5"/><circle class="tg-site tg-small-site" cx="685" cy="315" r="5"/><circle class="tg-site tg-small-site" cx="650" cy="255" r="5"/>
+<text x="250" y="295" text-anchor="middle" data-tex="+">+</text><text x="410" y="295" text-anchor="middle" data-tex="+">+</text><text x="490" y="295" text-anchor="middle" data-tex="\cdots">⋯</text><text x="570" y="295" text-anchor="middle" data-tex="+">+</text>
+<text class="tg-small" x="170" y="345" text-anchor="middle" data-tex="a_1\otimes b_1\otimes c_1">a₁⊗b₁⊗c₁</text><text class="tg-small" x="330" y="345" text-anchor="middle" data-tex="a_2\otimes b_2\otimes c_2">a₂⊗b₂⊗c₂</text><text class="tg-small" x="650" y="345" text-anchor="middle" data-tex="a_r\otimes b_r\otimes c_r">a_r⊗b_r⊗c_r</text>
+<text x="740" y="295" data-tex="=\ T">= T</text>
+<text x="450" y="400" text-anchor="middle" data-tex="R(T)=\min\{\,r : T\le\Delta_{ABC}(r)\,\}">R(T)=min{r : T ≤ Δ(r)}</text>
+</svg>
+<p class="tg-slide-line">A sum of \(r\) product terms and a restriction of a shared label of size \(r\) are the same thing.</p>
+<div class="tg-narration"><p>A shared label with \(r\) values is a direct sum of \(r\) copies of a single shared value. Local maps send copy \(\ell\) to a product term, and the terms add up to the tensor. Conversely, any decomposition into \(r\) product terms is such a restriction. So the rank of a tensor, the least number of product terms, is the size of the smallest shared label that produces it. Rank never increases under restriction. In quantum language it is the smallest GHZ state from which the state can be reached by SLOCC.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-2-2-strassen" data-source="Strassen (1969); optimality: Winograd (1971)">
+<h3>Seven products instead of eight</h3>
+<svg class="tg-svg" viewBox="0 0 900 400" role="img" aria-label="Strassen's seven products m1 to m7 and the four entries of XY they feed. (XY)11 = m1 + m4 − m5 + m7, (XY)12 = m3 + m5, (XY)21 = m2 + m4, (XY)22 = m1 − m2 + m3 + m6.">
+<text class="tg-title" x="215" y="40" text-anchor="middle">seven products</text>
+<text class="tg-title" x="690" y="70" text-anchor="middle" data-math="four entries of \(XY\)">four entries of XY</text>
+<g class="tg-strassen">
+<line class="tg-plus" x1="238" y1="75" x2="645" y2="155"/><line class="tg-plus" x1="238" y1="210" x2="645" y2="155"/><line class="tg-minus" x1="238" y1="255" x2="645" y2="155"/><line class="tg-plus" x1="238" y1="345" x2="645" y2="155"/>
+<line class="tg-plus" x1="238" y1="165" x2="735" y2="155"/><line class="tg-plus" x1="238" y1="255" x2="735" y2="155"/>
+<line class="tg-plus" x1="238" y1="120" x2="645" y2="245"/><line class="tg-plus" x1="238" y1="210" x2="645" y2="245"/>
+<line class="tg-plus" x1="238" y1="75" x2="735" y2="245"/><line class="tg-minus" x1="238" y1="120" x2="735" y2="245"/><line class="tg-plus" x1="238" y1="165" x2="735" y2="245"/><line class="tg-plus" x1="238" y1="300" x2="735" y2="245"/>
+</g>
+<circle class="tg-dot" cx="238" cy="75" r="7"/><circle class="tg-dot" cx="238" cy="120" r="7"/><circle class="tg-dot" cx="238" cy="165" r="7"/><circle class="tg-dot" cx="238" cy="210" r="7"/><circle class="tg-dot" cx="238" cy="255" r="7"/><circle class="tg-dot" cx="238" cy="300" r="7"/><circle class="tg-dot" cx="238" cy="345" r="7"/>
+<text x="215" y="81" text-anchor="end" data-tex="m_1">m1</text><text x="215" y="126" text-anchor="end" data-tex="m_2">m2</text><text x="215" y="171" text-anchor="end" data-tex="m_3">m3</text><text x="215" y="216" text-anchor="end" data-tex="m_4">m4</text><text x="215" y="261" text-anchor="end" data-tex="m_5">m5</text><text x="215" y="306" text-anchor="end" data-tex="m_6">m6</text><text x="215" y="351" text-anchor="end" data-tex="m_7">m7</text>
+<rect class="tg-box" x="600" y="110" width="90" height="90"/><rect class="tg-box" x="690" y="110" width="90" height="90"/><rect class="tg-box" x="600" y="200" width="90" height="90"/><rect class="tg-box" x="690" y="200" width="90" height="90"/>
+<text x="645" y="161" text-anchor="middle" data-tex="(XY)_{11}">(XY)11</text><text x="735" y="161" text-anchor="middle" data-tex="(XY)_{12}">(XY)12</text><text x="645" y="251" text-anchor="middle" data-tex="(XY)_{21}">(XY)21</text><text x="735" y="251" text-anchor="middle" data-tex="(XY)_{22}">(XY)22</text>
+<line class="tg-plus" x1="600" y1="335" x2="640" y2="335"/><text class="tg-small" x="650" y="340">adds</text>
+<line class="tg-minus" x1="710" y1="335" x2="750" y2="335"/><text class="tg-small" x="760" y="340">subtracts</text>
+</svg>
+<p class="tg-slide-line">So \(R(T_2)\le 7\), and in fact \(R(T_2)=7\).</p>
+<div class="tg-narration"><p>The schoolbook method for two by two matrices uses eight products. Strassen found seven. Each product \(m_\ell\) multiplies a linear form in \(X\) by a linear form in \(Y\), and each entry of \(XY\) adds or subtracts a few of them: the top-left entry uses four, the off-diagonal entries two each, and the bottom-right entry four. Each product is one term of a decomposition, so the rank of the two by two matrix tensor is at most seven. Winograd proved it is exactly seven.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-2-2-recursion">
+<h3>One saved product compounds</h3>
+<svg class="tg-svg" viewBox="0 0 900 400" role="img" aria-label="Bar chart: the fraction of schoolbook multiplications that Strassen's recursion needs for n = 2^m, (7/8)^m, for m = 1 to 10. It falls from 0.875 at m = 1 to 0.263 at m = 10, that is n = 1024.">
+<text class="tg-title" x="110" y="36" data-math="Multiplications used, as a fraction of the schoolbook \(n^3\), for \(n=2^m\)">fraction of schoolbook</text>
+<line class="tg-grid" x1="110" y1="80" x2="840" y2="80"/><line class="tg-grid" x1="110" y1="180" x2="840" y2="180"/>
+<text class="tg-tiny" x="100" y="84" text-anchor="end">1</text><text class="tg-tiny" x="100" y="184" text-anchor="end">0.5</text><text class="tg-tiny" x="100" y="284" text-anchor="end">0</text>
+<g class="tg-bars"><path class="tg-bar" d="M128.5,280 V109.0 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 2: 0.875 of the schoolbook count</title></path><text class="tg-tiny" x="146.5" y="302" text-anchor="middle">1</text><text class="tg-tiny" x="146.5" y="97.0" text-anchor="middle">0.875</text><path class="tg-bar" d="M201.5,280 V130.9 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 4: 0.766 of the schoolbook count</title></path><text class="tg-tiny" x="219.5" y="302" text-anchor="middle">2</text><path class="tg-bar" d="M274.5,280 V150.0 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 8: 0.670 of the schoolbook count</title></path><text class="tg-tiny" x="292.5" y="302" text-anchor="middle">3</text><path class="tg-bar" d="M347.5,280 V166.8 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 16: 0.586 of the schoolbook count</title></path><text class="tg-tiny" x="365.5" y="302" text-anchor="middle">4</text><path class="tg-bar" d="M420.5,280 V181.4 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 32: 0.513 of the schoolbook count</title></path><text class="tg-tiny" x="438.5" y="302" text-anchor="middle">5</text><path class="tg-bar" d="M493.5,280 V194.2 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 64: 0.449 of the schoolbook count</title></path><text class="tg-tiny" x="511.5" y="302" text-anchor="middle">6</text><path class="tg-bar" d="M566.5,280 V205.5 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 128: 0.393 of the schoolbook count</title></path><text class="tg-tiny" x="584.5" y="302" text-anchor="middle">7</text><path class="tg-bar" d="M639.5,280 V215.3 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 256: 0.344 of the schoolbook count</title></path><text class="tg-tiny" x="657.5" y="302" text-anchor="middle">8</text><path class="tg-bar" d="M712.5,280 V223.9 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 512: 0.301 of the schoolbook count</title></path><text class="tg-tiny" x="730.5" y="302" text-anchor="middle">9</text><path class="tg-bar" d="M785.5,280 V231.4 q0,-4 4,-4 h28 q4,0 4,4 V280 Z"><title>n = 1024: 0.263 of the schoolbook count</title></path><text class="tg-tiny" x="803.5" y="302" text-anchor="middle">10</text><text class="tg-tiny" x="803.5" y="219.4" text-anchor="middle">0.263</text></g>
+<line class="tg-axis" x1="110" y1="280" x2="840" y2="280"/>
+<text class="tg-small" x="475" y="340" text-anchor="middle" data-math="recursion depth \(m\)">recursion depth m</text>
+</svg>
+<p class="tg-slide-line">Applied recursively, \(7^m=(2^m)^{\log_2 7}\): the exponent drops from \(3\) to \(\log_2 7\approx 2.807\).</p>
+<div class="tg-narration"><p>One saved product looks small, but the matrix tensor composes with itself. A matrix of size two to the \(m\) is a two by two matrix of blocks, so Strassen’s formulas apply recursively, and \(7^m\) multiplications replace \(8^m\). At a thousand and twenty-four, about a quarter of the schoolbook multiplications are left, and the exponent of matrix multiplication drops from three to the logarithm of seven, about two point eight. Chapter 3 makes this precise.</p></div>
+</article>
+</section>
+
+<section data-node="section-2-3" data-links="section-2-1 section-2-2">
+<article class="tg-slide" id="slide-2-3-explorer">
+<h3>Flattening across a cut</h3>
+<figure data-reuse="figure-cut-explorer"></figure>
+<p class="tg-slide-line">A local map multiplies the flattening on both sides, so a cut rank never goes up. Quantum reading: Schmidt rank.</p>
+<div class="tg-narration"><p>To prove that a conversion is impossible, divide the parties into two groups and treat each group as one party. The tensor becomes a matrix, its flattening across the cut, and the rank of that matrix is the cut rank. A restriction multiplies the flattening by matrices on both sides, so a cut rank can never increase. Try the tensors in the explorer: the wire has rank one across the cut that isolates \(C\), while the shared bit has rank two. So once \(C\) has forgotten the label, it cannot get it back.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-2-3-table">
+<h3>Cuts cannot tell \(W\) from the shared bit</h3>
+<table class="tg-slide-table">
+<thead><tr><th>Tensor</th><th>\(A\,|\,BC\)</th><th>\(B\,|\,CA\)</th><th>\(C\,|\,AB\)</th><th>Rank</th></tr></thead>
+<tbody>
+<tr><td>Shared bit \(\Delta_{ABC}(2)\)</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>Wire \(E_{AB}(2)\)</td><td>2</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>Matrix tensor \(T_2\)</td><td>4</td><td>4</td><td>4</td><td>7</td></tr>
+<tr class="tg-row-warn"><td>\(W\)</td><td>2</td><td>2</td><td>2</td><td>3</td></tr>
+</tbody></table>
+<p class="tg-slide-line">Same cut ranks as the shared bit, but a different rank: cut ranks are lower bounds that can miss things.</p>
+<div class="tg-narration"><p>Here are the cut ranks of the tensors we have met. The matrix tensor has every cut rank equal to four, which recovers the bound that its rank is at least \(n^2\), without any reference to algorithms. The last row is the warning. The W tensor, in which exactly one party holds the value two, has the same cut ranks as the shared bit, yet its rank is three. For quantum states this is the statement that the GHZ and W states of three qubits cannot be converted into each other by SLOCC.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-2-3-w">
+<h3>Why \(W\) has rank three</h3>
+<svg class="tg-svg" viewBox="0 0 900 410" role="img" aria-label="The two slices of W: M1 has ones off the diagonal, M2 has a single one in the corner. In the plane of combinations sM1 + tM2, the determinant is minus s squared, so only the line s = 0 consists of rank-one matrices.">
+<text x="135" y="95" text-anchor="middle" data-tex="M_1\ (A=1)">M1</text>
+<g transform="translate(85 110)"><rect class="tg-cell" x="0" y="0" width="50" height="50"/><rect class="tg-cell tg-on" x="50" y="0" width="50" height="50"/><rect class="tg-cell tg-on" x="0" y="50" width="50" height="50"/><rect class="tg-cell" x="50" y="50" width="50" height="50"/><rect class="tg-frame" x="0" y="0" width="100" height="100"/></g>
+<text x="305" y="95" text-anchor="middle" data-tex="M_2\ (A=2)">M2</text>
+<g transform="translate(255 110)"><rect class="tg-cell tg-on" x="0" y="0" width="50" height="50"/><rect class="tg-cell" x="50" y="0" width="50" height="50"/><rect class="tg-cell" x="0" y="50" width="50" height="50"/><rect class="tg-cell" x="50" y="50" width="50" height="50"/><rect class="tg-frame" x="0" y="0" width="100" height="100"/></g>
+<text x="220" y="290" text-anchor="middle" data-tex="\det(sM_1+tM_2)=-s^2">det(sM1+tM2) = −s²</text>
+<line class="tg-axis" x1="480" y1="220" x2="820" y2="220"/>
+<line class="tg-rankone" x1="650" y1="60" x2="650" y2="380"/>
+<text x="832" y="226" data-tex="s">s</text><text x="662" y="62" data-tex="t">t</text>
+<text class="tg-warm-text" x="662" y="110">rank one only here</text>
+<text class="tg-small" x="672" y="330">rank two everywhere else</text>
+</svg>
+<p class="tg-slide-line">Two terms would need two independent rank-one matrices in this plane, but they all lie on one line.</p>
+<div class="tg-narration"><p>Split \(W\) by \(A\)’s value into two slices. If \(W\) were a sum of two product terms, its slices would span a plane containing two rank-one matrices that are not multiples of each other. But every combination \(s\) times the first slice plus \(t\) times the second has determinant minus \(s\) squared. It has rank one only when \(s\) is zero, which is a single line. So two terms are impossible, and the rank of \(W\) is three.</p></div>
+</article>
+</section>
+
+<section data-node="section-2-4" data-links="section-2-2 section-2-3">
+<article class="tg-slide" id="slide-2-4-limit">
+<h3>\(W\) is a limit of rank-two tensors</h3>
+<figure data-reuse="figure-border-rank"></figure>
+<p class="tg-slide-line">\(W_\varepsilon=\tfrac1\varepsilon\bigl(f^{\otimes3}-e_1^{\otimes3}\bigr)\to W\) with \(f=e_1+\varepsilon e_2\), so the border rank of \(W\) is \(2\).</p>
+<div class="tg-narration"><p>Although the shared bit cannot make \(W\), it comes arbitrarily close. Take \(f\) equal to \(e_1\) plus epsilon \(e_2\), and subtract the product of three \(e_1\)’s from the product of three \(f\)’s, divided by epsilon. The result is a sum of two product terms, and it converges to \(W\). Move the slider and watch the error vanish. Watch the size of the two terms as well: each is one over epsilon, and they cancel almost exactly.</p></div>
+</article>
+
+<article class="tg-slide" id="slide-2-4-closure" data-source="Bini (1980)">
+<h3>\(W\) sits on the edge of what a shared bit can make</h3>
+<svg class="tg-svg" viewBox="0 0 900 400" role="img" aria-label="Schematic. A region stands for the restrictions of the shared bit. A sequence of points W_epsilon inside the region approaches the point W on its edge, which is not itself in the region.">
+<path class="tg-region" d="M140,250 C120,130 260,60 420,80 C560,95 650,160 640,230 C630,300 520,345 380,335 C250,325 155,320 140,250 Z"/>
+<text class="tg-small" x="300" y="180" text-anchor="middle" data-math="restrictions of \(\Delta_{ABC}(2)\)">restrictions of Δ(2)</text>
+<circle class="tg-dot" cx="470" cy="250" r="6"/><circle class="tg-dot" cx="540" cy="250" r="6"/><circle class="tg-dot" cx="590" cy="250" r="6"/><circle class="tg-dot" cx="618" cy="250" r="6"/>
+<text class="tg-small" x="470" y="282" text-anchor="middle" data-tex="W_{0.5}">W0.5</text><text class="tg-small" x="540" y="282" text-anchor="middle" data-tex="W_{0.2}">W0.2</text>
+<circle class="tg-limit" cx="636" cy="250" r="9"/>
+<text x="660" y="256" data-tex="W">W</text>
+<text class="tg-small" x="710" y="210">reached only in the limit:</text>
+<text class="tg-small" x="710" y="236" data-math="the terms grow like \(1/\varepsilon\)">the terms grow like 1/ε</text>
+</svg>
+<p class="tg-slide-line">Quantum reading: states arbitrarily close to \(W\) are reachable from GHZ, with vanishing probability.</p>
+<div class="tg-narration"><p>The border rank of a tensor is the least \(r\) such that it is a limit of tensors of rank at most \(r\). \(W\) has border rank two and rank three: it lies on the edge of what a shared bit can make. Cut ranks survive limits, which is why they could not tell \(W\) from the shared bit. The approximation is not free, since its terms grow like one over epsilon. Bini showed in 1980 that for matrix multiplication such approximations can be turned back into exact algorithms with a modest loss, so border rank gives the same exponent. The large cancelling terms return in the arithmetic chapter.</p></div>
+</article>
+</section>

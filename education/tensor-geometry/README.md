@@ -13,6 +13,28 @@ figures are inline SVG in the manuscripts. `assets/tensors.js` makes the figures
 marked `data-tg` interactive, and `assets/tensors.css` styles them. Labels
 inside an SVG that need mathematics carry `data-tex` or `data-math`.
 
+## Map and slides
+
+`explore.html` shows the course as a graph: the course, its chapters (planned
+ones hollow) and the drafted sections. Selecting a node opens its slide deck
+below the graph. The arrow keys move through the whole course in reading order,
+and *Present* shows the slides full screen. `explore.py` builds the page from
+`content/slides.html`, `chapters.json` and `PLAN` in `build.py`. Each drafted
+section needs at least one slide. Chapter overview slides and the slides for
+planned chapters are generated.
+
+A slide has a heading, one visual, at most one line of text, and a
+`.tg-narration` with what a presenter would say. A visual is either a new SVG
+or `<figure data-reuse="figure-id">`, which copies a chapter figure (and its
+interactivity) without the caption. `data-links` on a section lists the nodes it
+builds on. These links appear in the graph for the selected node. Mark announced
+claims with `data-flag="unreviewed"`, and give sources with `data-source`.
+
+Slides are laid out on a fixed 1280×720 canvas, so the panel, full screen and
+video frames look the same. `explore.html?frame#/slide-<id>` shows only the
+canvas at full window size. A video script can capture these frames at
+1920×1080 and speak each slide's narration over them.
+
 ```sh
 python3 education/tensor-geometry/build.py
 python3 education/checks/check_courses.py --course tensor-geometry

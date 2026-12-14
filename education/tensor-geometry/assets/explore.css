@@ -1,0 +1,117 @@
+/* Map and slides for Tensor Geometry and Entanglement (explore.html).
+   Slides are laid out on a fixed 1280×720 canvas and scaled to fit, so the panel, full screen and video frames match. */
+body[data-chapter="explore"] #main{padding-left:34px;padding-right:34px;max-width:1400px}
+.tg-explore-header h1{margin-bottom:.2em}
+.tg-explore{--tg-accent:#225c66;--tg-warm:#b0683a;--tg-hull:rgba(34,92,102,.16);--tg-paper:var(--bg,#fff);--tg-muted:var(--muted,#6b7175);font-family:var(--sans,system-ui)}
+html[data-theme="dark"] .tg-explore{--tg-accent:#63c7c4;--tg-warm:#e39a68;--tg-hull:rgba(99,199,196,.2)}
+
+/* ---------- graph ---------- */
+.tg-graph{position:relative;border-top:1px solid var(--line,#d5ddd9);border-bottom:1px solid var(--line,#d5ddd9);margin:0 0 22px}
+.tg-explore-header{margin-bottom:12px!important;padding-bottom:0!important}
+.tg-graph-svg{display:block;width:100%;height:500px;touch-action:none;cursor:grab;user-select:none}
+.tg-graph-svg.tg-dragging{cursor:grabbing}
+.tg-graph-tools{position:absolute;top:8px;left:0;display:flex;gap:6px;align-items:center;font-size:13px;z-index:1}
+.tg-graph-tools button,.tg-deck-buttons button{border:1px solid var(--line,#c9d3cf);background:var(--bg,#fff);color:var(--ink,#272c30);border-radius:4px;padding:3px 10px;font:inherit;cursor:pointer}
+.tg-graph-tools button:hover,.tg-deck-buttons button:hover{border-color:var(--tg-accent)}
+.tg-graph-key{margin-left:12px;color:var(--tg-muted);display:inline-flex;gap:6px;align-items:center}
+.tg-graph-key span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:8px}
+.tg-key-drafted{background:var(--tg-accent)}
+.tg-key-planned{border:1.5px dashed var(--tg-muted)}
+.tg-key-uses{width:18px!important;height:0!important;border-radius:0!important;border-top:1.5px dashed var(--tg-muted)}
+.tg-link{stroke:var(--line,#c9d3cf);stroke-width:1.4}
+.tg-link.uses{stroke-dasharray:4 4;stroke:var(--tg-muted);opacity:0;transition:opacity .2s}
+.tg-link.uses.tg-current{opacity:.75}
+.tg-node{cursor:pointer;outline:none}
+.tg-node circle{fill:var(--tg-accent);stroke:var(--tg-paper);stroke-width:2}
+.tg-node.section circle{fill:var(--tg-paper);stroke:var(--tg-accent);stroke-width:2}
+.tg-node.course circle{fill:var(--ink,#272c30)}
+.tg-node.planned circle{fill:var(--tg-paper);stroke:var(--tg-muted);stroke-dasharray:3 3}
+.tg-node text{font:12.5px var(--sans,system-ui);fill:var(--ink,#272c30);paint-order:stroke;stroke:var(--tg-paper);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.tg-node.chapter text{font-weight:600;font-size:13.5px}
+.tg-node.course text{font-weight:600;font-size:15px}
+.tg-node.planned text{fill:var(--tg-muted)}
+.tg-node.tg-current circle{stroke:var(--tg-warm);stroke-width:3.5;stroke-dasharray:none}
+.tg-node:focus-visible circle{stroke:var(--tg-warm);stroke-width:4}
+.tg-graph-svg.tg-hovering .tg-node:not(.tg-near),.tg-graph-svg.tg-hovering .tg-link:not(.tg-near){opacity:.18}
+.tg-graph-svg.tg-hovering .tg-link:not(.tg-near){opacity:.08}
+.tg-graph-svg.tg-hovering .tg-link.tg-near{stroke:var(--tg-accent);opacity:1;stroke-width:2}
+.tg-graph-fallback{columns:2;font-size:15px}
+
+/* ---------- deck bar ---------- */
+.tg-deck-bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.tg-deck-title{margin:0;font-weight:600;font-size:15px}
+.tg-deck-buttons{display:flex;gap:8px;align-items:center;font-size:14px}
+.tg-deck-count{min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums;color:var(--tg-muted)}
+.tg-deck-buttons button:disabled{opacity:.4;cursor:default}
+.tg-deck-read{margin-left:6px}
+.tg-narration-panel{margin:14px 0 0}
+.tg-narration-text{max-width:760px;font:17px/1.6 var(--reading-font,Georgia,serif)}
+
+/* ---------- slides: static fallback without scripts ---------- */
+.tg-slide{border-top:1px solid var(--line,#d5ddd9);padding:18px 0}
+.tg-slide .tg-svg{min-width:0;width:100%;max-width:900px;display:block;margin:0 auto}
+.tg-slide-figure .drawing-scroll{overflow:visible}
+.tg-slide-figure svg.book-figure{min-width:0!important}
+
+/* ---------- slides: the 1280×720 canvas ---------- */
+.tg-live .tg-stage-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--tg-paper);border:1px solid var(--line,#d5ddd9)}
+.tg-live .tg-stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.tg-live .tg-slide{position:absolute;inset:0;box-sizing:border-box;padding:40px 64px 34px;border:0;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .25s}
+.tg-live .tg-slide.tg-shown{visibility:visible;opacity:1}
+.tg-live .tg-narration{display:none}
+.tg-slide-kicker{margin:0 0 6px;font:600 17px var(--sans,system-ui);letter-spacing:.02em;color:var(--tg-accent);text-transform:uppercase}
+.tg-slide h3{margin:0 0 10px;font:400 44px/1.15 var(--reading-font,Georgia,serif);color:var(--ink,#272c30)}
+.tg-live .tg-slide>svg,.tg-live .tg-slide>figure,.tg-live .tg-slide>table{flex:1 1 auto;min-height:0}
+.tg-live .tg-slide>svg.tg-svg{max-width:none;width:100%;height:100%}
+.tg-live .tg-slide>figure{display:flex;flex-direction:column;justify-content:center;margin:0;padding:0;background:none;border:0}
+.tg-live .tg-slide>figure .drawing-scroll{flex:1 1 auto;min-height:0;display:flex}
+.tg-live .tg-slide>figure svg.book-figure{width:100%;height:100%;max-height:none;max-width:none}
+.tg-live .tg-slide>figure .tg-controls{justify-content:center;font-size:19px}
+.tg-live .tg-slide>figure .tg-readout-line{text-align:center;font-size:17px}
+.tg-slide>svg.tg-svg text{font-size:24px}
+.tg-slide>svg.tg-svg .tg-title{font-size:21px}
+.tg-slide>svg.tg-svg .tg-small{font-size:19px}
+.tg-slide>svg.tg-svg .tg-tiny{font-size:16px}
+.tg-slide>svg.tg-svg .tg-big{font-size:32px}
+.tg-live .tg-slide>figure :is(select,input,button){font:inherit}
+.tg-slide-line{margin:8px 0 0;font:24px/1.4 var(--reading-font,Georgia,serif);color:var(--ink,#272c30);text-align:center}
+.tg-slide-foot{margin:10px 0 0;display:flex;justify-content:space-between;gap:20px;font:15px var(--sans,system-ui);color:var(--tg-muted)}
+.tg-flag{color:var(--tg-warm);font-weight:600}
+.tg-slide-overview h3,.tg-slide-planned h3{font-size:46px;margin-top:40px;max-width:1000px}
+.tg-slide-sections{list-style:none;padding:0;margin:34px 0 0;font:28px/1.5 var(--reading-font,Georgia,serif)}
+.tg-slide-sections li{padding:8px 0;border-bottom:1px solid var(--line,#d5ddd9)}
+.tg-slide-sections span{display:inline-block;width:2.6em;color:var(--tg-accent);font-family:var(--sans,system-ui);font-size:.8em}
+.tg-slide-planned .tg-slide-line{text-align:left;max-width:1040px;margin-top:20px}
+.tg-slide-uses{margin:28px 0 0;font:600 17px var(--sans,system-ui);color:var(--tg-muted);text-transform:uppercase;letter-spacing:.02em}
+.tg-slide-planned .tg-slide-sections{margin-top:6px;font-size:24px}
+.tg-slide-table{margin:30px auto 0;border-collapse:collapse;font:26px/1.4 var(--reading-font,Georgia,serif);align-self:center}
+.tg-slide-table th,.tg-slide-table td{padding:12px 26px;border-bottom:1px solid var(--line,#d5ddd9);text-align:center}
+.tg-slide-table td:first-child,.tg-slide-table th:first-child{text-align:left}
+.tg-slide-table th{font:600 20px var(--sans,system-ui);color:var(--tg-muted)}
+.tg-row-warn td{color:var(--tg-warm);font-weight:600}
+
+/* slide drawing marks beyond tensors.css */
+.tg-dot{fill:var(--tg-accent)}
+.tg-grid-solid line{stroke:var(--line,#c9d3cf);stroke-width:1.5}
+.tg-hull-strong{fill:var(--tg-hull);stroke-width:2.5}
+.tg-frame{fill:none;stroke:var(--ink,#272c30);stroke-width:1.5}
+.tg-map{stroke:var(--tg-warm)}
+.tg-plus{stroke:var(--tg-accent);stroke-width:2;fill:none}
+.tg-minus{stroke:var(--tg-warm);stroke-width:2;stroke-dasharray:7 5;fill:none}
+.tg-rankone{stroke:var(--tg-warm);stroke-width:5}
+.tg-warm-text{fill:var(--tg-warm)!important;font-weight:600}
+.tg-region{fill:var(--tg-hull);stroke:var(--tg-accent);stroke-width:1.5}
+.tg-limit{fill:var(--tg-paper);stroke:var(--tg-warm);stroke-width:3}
+.tg-small-site{stroke-width:1.5}
+
+/* ---------- presentation and frame modes ---------- */
+.tg-stage-frame:fullscreen{border:0;background:var(--tg-paper);aspect-ratio:auto}
+.tg-progress{position:absolute;left:0;right:0;bottom:0;height:3px;display:none}
+.tg-progress span{display:block;height:100%;background:var(--tg-accent);width:0;transition:width .25s}
+.tg-stage-frame:fullscreen .tg-progress{display:block}
+html.tg-frame-mode body>*:not(main),html.tg-frame-mode #main>*:not(.tg-explore),html.tg-frame-mode .tg-explore>*:not(.tg-deck),html.tg-frame-mode .tg-deck>*:not(.tg-stage-frame){display:none!important}
+html.tg-frame-mode,html.tg-frame-mode body{overflow:hidden}
+html.tg-frame-mode #main{margin:0!important;padding:0!important;max-width:none}
+html.tg-frame-mode .tg-stage-frame{border:0;width:100vw;height:100vh;aspect-ratio:auto}
+@media(max-width:800px){.tg-graph-svg{height:380px}.tg-graph-key{display:none}body[data-chapter="explore"] #main{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.tg-live .tg-slide,.tg-progress span{transition:none}}
