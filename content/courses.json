@@ -74,7 +74,7 @@
     "path": "education/tensor-geometry/index.html",
     "format": "Self-paced course · Draft textbook",
     "description": "Shared labels, tensor rank and restriction, Strassen’s asymptotic spectrum, and the Euclidean and arithmetic geometry of tensors, read both as the theory of matrix multiplication and as the theory of multipartite entanglement.",
-    "details": "2 of 9 planned chapters drafted · Interactive figures · Exercises with hints and worked solutions",
+    "details": "9 chapters drafted · Interactive figures · Map with slide decks · Exercises with hints and worked solutions",
     "prerequisite": "Linear algebra: bases, linear maps, matrix rank, and determinants. Tensors and their quantum reading are developed from the beginning; familiarity with qubits helps but is not required.",
     "summary": "Price shared labels geometrically and connect matrix multiplication with multipartite entanglement.",
     "level": "advanced"

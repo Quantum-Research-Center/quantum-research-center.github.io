@@ -189,5 +189,658 @@
    "answer": "Let \\(Y=\\lim Y_\\varepsilon\\) with \\(R(Y_\\varepsilon)\\le\\underline R(Y)\\), and \\(X=(M_A\\otimes M_B\\otimes M_C)Y\\). Linear maps are continuous, so \\(X=\\lim(M_A\\otimes M_B\\otimes M_C)Y_\\varepsilon\\), and each approximant has rank at most \\(R(Y_\\varepsilon)\\) by monotonicity of rank. Hence \\(\\underline R(X)\\le\\underline R(Y)\\).",
    "review": "section-2-4"
   }
+ ],
+ "03-many-copies": [
+  {
+   "kind": "Quick check",
+   "question": "What is \\(T_3\\otimes T_2\\), and what does it say about \\(R(T_6)\\)?",
+   "hints": [
+    "Multiply the wires side by side."
+   ],
+   "answer": "Each side carries a wire of dimension \\(3\\) and one of dimension \\(2\\), which together form a wire of dimension \\(6\\). So \\(T_3\\otimes T_2=T_6\\) after regrouping, and \\(R(T_6)\\le R(T_3)\\,R(T_2)\\le7R(T_3)\\).",
+   "review": "section-3-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Laderman found a decomposition of \\(T_3\\) with \\(23\\) terms. What bound on \\(\\omega\\) does it give, and is it better than Strassen’s?",
+   "hints": [
+    "Use \\(\\omega\\le\\log_nR(T_n)\\)."
+   ],
+   "answer": "\\(\\omega\\le\\log_323\\approx2.854\\). Strassen’s \\(\\log_27\\approx2.807\\) is smaller, so it is the better bound. To beat Strassen with \\(3\\times3\\) matrices one would need at most \\(21\\) terms, since \\(\\log_321\\approx2.771\\) while \\(\\log_322\\approx2.814\\).",
+   "review": "section-3-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Compute the asymptotic rank of the shared label \\(\\Delta_{ABC}(r)\\).",
+   "hints": [
+    "What are \\(\\Delta(r)^{\\otimes m}\\) and its cut ranks?"
+   ],
+   "answer": "\\(\\Delta_{ABC}(r)^{\\otimes m}=\\Delta_{ABC}(r^m)\\), whose rank is at most \\(r^m\\) by definition and at least \\(r^m\\) because every cut rank is \\(r^m\\). So \\(R(\\Delta(r)^{\\otimes m})=r^m\\) and \\(\\widetilde R(\\Delta_{ABC}(r))=r\\). Shared labels are the tensors whose rank does not improve with copies.",
+   "review": "section-3-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Let \\(a_1,a_2,\\dots\\ge1\\) satisfy \\(a_{m+k}\\le a_ma_k\\). Show that \\(a_m^{1/m}\\) converges to \\(\\inf_ka_k^{1/k}\\).",
+   "hints": [
+    "Fix \\(k\\) and write \\(m=qk+j\\) with \\(0\\le j&lt;k\\).",
+    "Bound \\(a_m\\) by \\(a_k^q\\) times the largest of \\(a_0=1,a_1,\\dots,a_{k-1}\\)."
+   ],
+   "answer": "Fix \\(k\\) and let \\(C=\\max(1,a_1,\\dots,a_{k-1})\\). For \\(m=qk+j\\), submultiplicativity gives \\(a_m\\le a_k^q\\,C\\). Then \\(a_m^{1/m}\\le a_k^{q/m}C^{1/m}\\), and as \\(m\\to\\infty\\) with \\(k\\) fixed, \\(q/m\\to1/k\\) and \\(C^{1/m}\\to1\\). So \\(\\limsup_m a_m^{1/m}\\le a_k^{1/k}\\) for every \\(k\\), hence \\(\\limsup\\le\\inf_ka_k^{1/k}\\le\\liminf\\), and the limit exists and equals the infimum.",
+   "review": "section-3-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Carry out the interpolation of Section 3.2.2 for \\(m=1\\) with the points \\(\\varepsilon=1,-1,2\\). Write \\(W\\) as a combination of \\(P(1)\\), \\(P(-1)\\) and \\(P(2)\\). What bound on \\(R(W)\\) does this give?",
+   "hints": [
+    "Interpolate \\(Q(\\varepsilon)=P(\\varepsilon)/\\varepsilon\\), a polynomial of degree two with \\(Q(0)=W\\).",
+    "The Lagrange weights at \\(0\\) are \\(1\\), \\(\\tfrac13\\) and \\(-\\tfrac13\\)."
+   ],
+   "answer": "With \\(Q(\\varepsilon)=P(\\varepsilon)/\\varepsilon=W+\\varepsilon X+\\varepsilon^2e_2^{\\otimes3}\\), Lagrange interpolation at \\(1,-1,2\\) gives \\(Q(0)=Q(1)+\\tfrac13Q(-1)-\\tfrac13Q(2)\\). Hence \\(W=P(1)-\\tfrac13P(-1)-\\tfrac16P(2)\\). Each \\(P\\) has two terms, so \\(R(W)\\le6\\), worse than the three terms of the definition. Interpolation wastes a factor \\(2m+1\\), which matters for one copy and vanishes per copy for many. The verifier checks this identity.",
+   "review": "section-3-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that asymptotic restriction is transitive: if \\(X\\lesssim Y\\) and \\(Y\\lesssim Z\\), then \\(X\\lesssim Z\\).",
+   "hints": [
+    "Write \\(X^{\\otimes m}\\le Y^{\\otimes(m+f(m))}\\) and \\(Y^{\\otimes k}\\le Z^{\\otimes(k+g(k))}\\) with \\(f,g\\) sublinear; you may assume \\(g\\) is increasing."
+   ],
+   "answer": "Apply the second restriction with \\(k=m+f(m)\\): \\(X^{\\otimes m}\\le Y^{\\otimes(m+f(m))}\\le Z^{\\otimes(m+f(m)+g(m+f(m)))}\\). Since \\(f(m)\\le m\\) for large \\(m\\) and \\(g\\) is increasing and sublinear, \\(g(m+f(m))\\le g(2m)=o(m)\\). So the extra number of copies is \\(f(m)+g(m+f(m))=o(m)\\), and \\(X\\lesssim Z\\). Composition of restrictions is a restriction, so no other step is needed.",
+   "review": "section-3-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“Since \\(R(W)=3\\), making many copies of \\(W\\) from shared bits needs \\(\\log_23\\approx1.58\\) shared bits per copy.” What is wrong?",
+   "hints": [
+    "Compare rank with asymptotic rank."
+   ],
+   "answer": "Rank prices one copy at a time. Interpolation gives \\(R(W^{\\otimes m})\\le(2m+1)2^m\\), so one shared bit per copy suffices when there are many copies. The cost per copy is \\(\\log_2\\widetilde R(W)=1\\), not \\(\\log_2R(W)\\).",
+   "review": "section-3-2"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“Strassen’s algorithm shows that \\(\\omega=\\log_27\\).” What does it actually show?",
+   "hints": [
+    "Is \\(n^\\omega\\le R(T_n)\\) an equality?"
+   ],
+   "answer": "A decomposition of \\(T_2\\) with seven terms proves only the upper bound \\(\\omega\\le\\log_27\\). Equality would need a matching lower bound for all large \\(n\\), not just \\(R(T_2)=7\\). Later decompositions of larger matrix tensors, and of other tensors whose powers contain matrix tensors, lowered the bound below \\(2.372\\), and to \\(9/4\\) in 2026.",
+   "review": "section-3-1"
+  },
+  {
+   "kind": "Extension",
+   "question": "Let \\(T_{a,b,c}\\) be the tensor of the product of an \\(a\\times b\\) and a \\(b\\times c\\) matrix. Show that \\(T_{a,b,c}\\otimes T_{b,c,a}\\otimes T_{c,a,b}=T_{abc}\\), and deduce \\(\\omega\\le3\\log R(T_{a,b,c})/\\log(abc)\\).",
+   "hints": [
+    "\\(T_{a,b,c}=E_{CA}(a)\\otimes E_{AB}(b)\\otimes E_{BC}(c)\\).",
+    "Cycling the parties does not change rank."
+   ],
+   "answer": "Write \\(T_{a,b,c}=E_{CA}(a)\\otimes E_{AB}(b)\\otimes E_{BC}(c)\\). The other two factors carry the dimensions cyclically shifted, so each side of the product carries wires of dimensions \\(a\\), \\(b\\) and \\(c\\), which form one wire of dimension \\(abc\\). The product is \\(T_{abc}\\). Cycling the parties turns \\(T_{a,b,c}\\) into \\(T_{b,c,a}\\), so all three have the same rank \\(R\\), and \\(R(T_{abc})\\le R^3\\). By Section 3.1.2, \\(\\omega\\le\\log_{abc}R^3=3\\log R/\\log(abc)\\).",
+   "review": "section-3-1"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that the border rank of \\(W^{\\otimes m}\\) is exactly \\(2^m\\), and compare it with the bound \\(R(W^{\\otimes m})\\le(2m+1)2^m\\).",
+   "hints": [
+    "\\(\\bigl(P(\\varepsilon)/\\varepsilon\\bigr)^{\\otimes m}\\to W^{\\otimes m}\\).",
+    "Cut ranks bound border rank."
+   ],
+   "answer": "\\((P(\\varepsilon)/\\varepsilon)^{\\otimes m}\\) has rank at most \\(2^m\\) and converges to \\(W^{\\otimes m}\\), so \\(\\underline R(W^{\\otimes m})\\le2^m\\). Every cut rank of \\(W^{\\otimes m}\\) is \\(2^m\\), and cut ranks bound border rank (Section 2.4.2), so equality holds. The exact bound pays an extra factor \\(2m+1\\) for removing the limit. That factor is polynomial in \\(m\\), so it does not change the cost per copy.",
+   "review": "section-3-2"
+  }
+ ],
+ "04-asymptotic-spectrum": [
+  {
+   "kind": "Quick check",
+   "question": "Use the four rules to compute \\(F(\\Delta_{ABC}(r))\\) for a spectral point \\(F\\).",
+   "hints": [
+    "\\(\\Delta_{ABC}(r)\\) is a direct sum."
+   ],
+   "answer": "\\(\\Delta_{ABC}(r)\\) is the direct sum of \\(r\\) copies of \\(\\Delta_{ABC}(1)\\). Additivity and normalization give \\(F(\\Delta_{ABC}(r))=r\\cdot1=r\\).",
+   "review": "section-4-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Compute the three gauge points of the rectangular matrix tensor \\(T_{a,b,c}=E_{CA}(a)\\otimes E_{AB}(b)\\otimes E_{BC}(c)\\).",
+   "hints": [
+    "Which wires does each cut separate?"
+   ],
+   "answer": "The cut that isolates \\(A\\) separates the wires \\(C\\)–\\(A\\) and \\(A\\)–\\(B\\), so \\(F_A=ab\\). Similarly \\(F_B=bc\\) and \\(F_C=ca\\).",
+   "review": "section-4-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "For a spectral point \\(F\\), show that \\(F(E_{AB}(2^k))=F(E_{AB}(2))^k\\).",
+   "hints": [
+    "Wires of the same pair multiply."
+   ],
+   "answer": "\\(E_{AB}(2^k)=E_{AB}(2)^{\\otimes k}\\) after regrouping, and \\(F\\) is multiplicative, so \\(F(E_{AB}(2^k))=F(E_{AB}(2))^k\\). In logarithms, a wire of \\(k\\) bits costs \\(k\\) times the binary wire, which is why \\(d_F\\) is measured per bit.",
+   "review": "section-4-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that every spectral point has \\(F(0)=0\\) and \\(F(T)\\ge1\\) for every nonzero \\(T\\).",
+   "hints": [
+    "\\(0\\oplus0\\) is equivalent to \\(0\\).",
+    "A nonzero tensor restricts to \\(\\Delta_{ABC}(1)\\)."
+   ],
+   "answer": "The direct sum of two zero tensors is a zero tensor, which is equivalent to \\(0\\), so \\(F(0)=2F(0)\\) and \\(F(0)=0\\). If \\(T\\ne0\\), pick a nonzero entry \\(T_{abc}\\). The maps that project each party onto its basis vector \\(e_a\\), \\(e_b\\), \\(e_c\\) and rescale by \\(1/T_{abc}\\) at one party send \\(T\\) to \\(\\Delta_{ABC}(1)\\). Monotonicity gives \\(F(T)\\ge1\\).",
+   "review": "section-4-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Compute the wire triangle \\((d_F(A,B),d_F(B,C),d_F(C,A))\\) of each gauge point, and the bound on \\(\\omega\\) that each gives. What would a spectral point with triangle \\((1,1,1)\\) imply?",
+   "hints": [
+    "\\(F_A(E_{BC}(2))=1\\)."
+   ],
+   "answer": "For \\(F_A\\): \\(d(A,B)=d(C,A)=1\\) and \\(d(B,C)=0\\), perimeter \\(2\\). The same holds, rotated, for \\(F_B\\) and \\(F_C\\). Each proves \\(\\omega\\ge2\\). A spectral point with triangle \\((1,1,1)\\) would give \\(F(T_n)=n^3\\) and hence \\(\\omega=3\\), contradicting Strassen’s \\(\\omega\\le\\log_27\\). So no spectral point charges all three binary wires as much as the shared bit.",
+   "review": "section-4-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Evaluate the standard-basis bound on \\(\\zeta^\\theta(W)\\) for \\(\\theta=(\\tfrac12,\\tfrac12,0)\\).",
+   "hints": [
+    "Only \\(h(p_A)\\) and \\(h(p_B)\\) count, and \\(p_A+p_B\\le1\\)."
+   ],
+   "answer": "The exponent is \\(\\tfrac12(h(p_A)+h(p_B))\\) with \\(p_A+p_B+p_C=1\\). Taking \\(p_A=p_B=\\tfrac12\\) and \\(p_C=0\\) gives \\(1\\), the largest possible value of a binary entropy. The bound is \\(2\\), the value of the shared bit, so these weights do not separate \\(W\\) from GHZ. The distribution concentrates on the two support points that form a wire between \\(A\\) and \\(B\\).",
+   "review": "section-4-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“Every spectral point satisfies \\(F(T)\\le R(T)\\), so the largest spectral value of a tensor is its rank.” What is the correct statement?",
+   "hints": [
+    "Look at \\(W\\)."
+   ],
+   "answer": "The largest spectral value is the asymptotic rank \\(\\widetilde R(T)\\), by Strassen’s duality, and it can be smaller than the rank. For \\(W\\), every spectral value is at most \\(\\widetilde R(W)=2\\), while \\(R(W)=3\\).",
+   "review": "section-4-2"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“The support functional is a maximum over distributions, so a distribution in the standard basis gives a lower bound on \\(\\zeta^\\theta(W)\\), and that is what proves the bound on the rate from \\(W\\) to GHZ.” What is the right direction?",
+   "hints": [
+    "The support functional is a minimum over bases of a maximum over distributions."
+   ],
+   "answer": "The maximum over distributions is computed in each basis, and then minimized over bases. The maximum in the standard basis is therefore an <em>upper</em> bound on \\(\\zeta^\\theta(W)\\). The obstruction needs exactly that: \\(2^\\rho\\le\\zeta^\\theta(W)\\le2^{h(1/3)}\\). A lower bound on \\(\\zeta^\\theta(W)\\) would not limit the rate.",
+   "review": "section-4-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that \\(\\widetilde R\\bigl(E_{AB}(2)\\oplus E_{BC}(2)\\oplus E_{CA}(2)\\bigr)&lt;6\\), although each summand has asymptotic rank \\(2\\).",
+   "hints": [
+    "Evaluate a spectral point on the sum through the wire triangle.",
+    "The maximum in Strassen’s duality is attained."
+   ],
+   "answer": "For a spectral point \\(F\\), additivity gives \\(F(\\text{sum})=2^{d(A,B)}+2^{d(B,C)}+2^{d(C,A)}\\). Each term is at most \\(2\\), with equality only if the corresponding side is \\(1\\). All three sides equal to \\(1\\) would give perimeter \\(3\\) and \\(\\omega=3\\), which Strassen’s algorithm excludes. So every spectral value of the sum is below \\(6\\). The duality theorem says that \\(\\widetilde R\\) is the maximum, which is attained, so \\(\\widetilde R&lt;6\\). Asymptotic rank is not additive.",
+   "review": "section-4-2"
+  },
+  {
+   "kind": "Extension",
+   "question": "Find the rate at which \\(W\\) converts to EPR pairs between \\(A\\) and \\(B\\).",
+   "hints": [
+    "One projection gives a lower bound.",
+    "A gauge point gives an upper bound."
+   ],
+   "answer": "Party \\(C\\) projects \\(W\\) onto \\(e_1\\), leaving \\(e_2\\otimes e_1+e_1\\otimes e_2\\), a binary wire between \\(A\\) and \\(B\\) in another basis. So the rate is at least one. The gauge point \\(F_A\\) gives \\(F_A(W)=2=F_A(E_{AB}(2))\\), so \\(E_{AB}(2)^{\\otimes\\lfloor\\rho m\\rfloor}\\le W^{\\otimes(m+o(m))}\\) forces \\(2^\\rho\\le2\\). The rate is exactly one. Converting \\(W\\) to a wire loses nothing; converting it to a shared bit does.",
+   "review": "section-4-3"
+  }
+ ],
+ "05-cuts-widths": [
+  {
+   "kind": "Quick check",
+   "question": "What is the cut average of a wire of dimension \\(8\\) whose ends are \\(2.5\\) apart?",
+   "hints": [
+    "A wire of dimension \\(q\\) costs its length times \\(\\log_2q\\)."
+   ],
+   "answer": "\\(2.5\\cdot\\log_28=7.5\\).",
+   "review": "section-5-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Four sites lie on a line at \\(0\\), \\(1\\), \\(3\\) and \\(7\\). What is the width of the four sites, and what does a label of \\(q\\) values shared by all four cost?",
+   "hints": [
+    "The convex hull is a segment."
+   ],
+   "answer": "The hull is the segment from \\(0\\) to \\(7\\), and the width of a segment is its length, \\(7\\). The label costs \\(7\\log_2q\\). The interior sites at \\(1\\) and \\(3\\) add nothing: every line that splits the four sites also splits the two outer ones.",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "For the \\(3\\)-\\(4\\)-\\(5\\) triangle \\(A=(0,0)\\), \\(B=(4,0)\\), \\(C=(0,3)\\), project onto the vertical direction. Check that the range is half the sum of the projected sides.",
+   "hints": [
+    "The projections are the \\(y\\)-coordinates."
+   ],
+   "answer": "The projections are \\(0\\), \\(0\\) and \\(3\\). The projected sides are \\(|AB|\\to0\\), \\(|BC|\\to3\\) and \\(|CA|\\to3\\), with sum \\(6\\). The range is \\(3\\), half of \\(6\\).",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Prove that for a convex polygon, the range of the projection onto any direction is half the sum of the absolute projected lengths of its sides.",
+   "hints": [
+    "Walk around the boundary starting at a vertex where the projection is smallest."
+   ],
+   "answer": "Start at a vertex where the projection \\(u\\cdot x\\) is smallest and walk around the boundary. Because the polygon is convex, the projection never decreases until it reaches a vertex where it is largest, and then it never increases until the walk returns. On the first arc the projected sides add up to the range, and on the second arc their absolute values add up to the range again. The absolute projected sides therefore add up to twice the range. Averaging over directions gives the width as half the perimeter.",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Put the parties on a line, \\(A\\) at \\(0\\), \\(B\\) at \\(1\\), \\(C\\) at \\(2\\). Compute the cut averages of \\(T_n\\) and of \\(\\Delta_{ABC}(r)\\), and the bound on \\(r\\) that monotonicity gives.",
+   "hints": [
+    "The width of three collinear sites is their diameter."
+   ],
+   "answer": "The wires have lengths \\(1\\), \\(1\\) and \\(2\\), so \\(G(T_n)=4\\log_2n\\). The width is the diameter \\(2\\), so \\(G(\\Delta_{ABC}(r))=2\\log_2r\\). Monotonicity gives \\(4\\log_2n\\le2\\log_2r\\), so \\(r\\ge n^2\\) again. A flat triangle has perimeter twice its diameter, so even the degenerate case gives the ratio two.",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Compute the cut average of \\(E_{AB}(2)\\oplus E_{AB}(2)\\) on two sites at distance \\(L\\), and check the rule \\(2^{H(X\\oplus Y)/W}=2^{H(X)/W}+2^{H(Y)/W}\\) for it.",
+   "hints": [
+    "Across a separating cut, a block-diagonal matrix has rank \\(2+2\\)."
+   ],
+   "answer": "Every line that separates the two sites gives rank \\(4\\), and every other line rank \\(1\\), so \\(G=L\\log_24=2L\\). With \\(W=L\\), \\(2^{G/W}=4=2+2\\). Additivity holds here, because both summands are large on the same cuts. It fails only when different summands dominate on different cuts, as for three sites on a line.",
+   "review": "section-5-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“Since the cut average is not additive, it is not monotone under restriction either, and the bound \\(r\\ge n^2\\) obtained from it is invalid.” What is wrong?",
+   "hints": [
+    "Which property of each cut rank gives monotonicity?"
+   ],
+   "answer": "Monotonicity and additivity are separate properties. Each cut rank is monotone, so their average is monotone, and the bound \\(r\\ge n^2\\) is valid. What fails is only the rule for direct sums, which is what a price needs to bound sums and to take part in Strassen’s duality.",
+   "review": "section-5-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“An average over infinitely many cuts must see more than any single cut, so the cut average should prove a better bound on \\(\\omega\\) than the gauge points.” Why does it not?",
+   "hints": [
+    "What ratio does each single cut give for \\(T_n\\) against \\(\\Delta(r)\\)?"
+   ],
+   "answer": "Each straight cut either separates one party from the other two, in which case it sees two of the three wires and gives \\(r\\ge n^2\\), or separates nothing. An average of inequalities that each give exponent two cannot give more than two. The cut average is a weighted combination of gauge points, and the weights change the geometry but not the ratio.",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Extension",
+   "question": "Check the Gaussian formula \\(W(S)=\\sqrt{2\\pi}\\,\\mathbb E\\max_{s\\in S}g\\cdot s\\) for two sites at \\(0\\) and \\(Le_1\\).",
+   "hints": [
+    "\\(\\max(0,Lg_1)\\) has expectation \\(L\\,\\mathbb E\\max(0,g_1)\\).",
+    "\\(\\mathbb E\\max(0,g_1)=1/\\sqrt{2\\pi}\\)."
+   ],
+   "answer": "\\(\\max(0,Lg_1)\\) equals \\(Lg_1\\) when \\(g_1&gt;0\\) and \\(0\\) otherwise. For a standard Gaussian, \\(\\mathbb E\\max(0,g_1)=\\int_0^\\infty x\\,e^{-x^2/2}\\,dx/\\sqrt{2\\pi}=1/\\sqrt{2\\pi}\\). So \\(\\sqrt{2\\pi}\\,\\mathbb E\\max=L\\), the length of the segment, as the width must be.",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that the cut average satisfies the weaker rule \\(G(X\\oplus Y)\\le G(X)+G(Y)+W(S)\\), where \\(S\\) is the set of sites.",
+   "hints": [
+    "For integers \\(a,b\\ge1\\), \\(a+b\\le2ab\\)."
+   ],
+   "answer": "Across each line that splits \\(S\\), the rank of \\(X\\oplus Y\\) is \\(a+b\\), where \\(a\\) and \\(b\\) are the ranks of \\(X\\) and \\(Y\\). Since \\(a,b\\ge1\\), \\(a+b\\le2ab\\), so \\(\\log_2(a+b)\\le\\log_2a+\\log_2b+1\\). Lines that do not split \\(S\\) give rank one for all three tensors. Integrating with the factor \\(\\tfrac12\\) gives the bound, because the measure of lines that split \\(S\\) is \\(W(S)\\). A price would have the maximum of \\(G(X)\\) and \\(G(Y)\\) in place of their sum, and that is the difference that matters for traces in Chapter 8.",
+   "review": "section-5-3"
+  }
+ ],
+ "06-euclidean-prices": [
+  {
+   "kind": "Quick check",
+   "question": "Under Euclidean prices, what does \\(\\Delta_S(8)\\) cost when \\(S\\) is the set of corners of the triangle with sides \\(3\\), \\(4\\) and \\(5\\)?",
+   "hints": [
+    "Width times number of bits."
+   ],
+   "answer": "The width is half the perimeter, \\(6\\), and the label carries \\(3\\) bits, so it costs \\(18\\).",
+   "review": "section-6-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "For the corners of an equilateral triangle with side \\(2\\), compare the diameter, the width and the length of the shortest connecting tree.",
+   "hints": [
+    "The shortest tree joins the corners to the centre, at distance \\(2/\\sqrt3\\) from each."
+   ],
+   "answer": "The diameter is \\(2\\), the width is half the perimeter, \\(3\\), and the shortest connecting tree has three branches of length \\(2/\\sqrt3\\), total \\(2\\sqrt3\\approx3.46\\). The shared bit costs \\(3\\), strictly between the two general bounds.",
+   "review": "section-6-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Place \\(A\\), \\(B\\), \\(C\\) at the corners of the \\(3\\)-\\(4\\)-\\(5\\) triangle. What do Euclidean prices give for \\(T_n\\) and for \\(\\Delta_{ABC}(r)\\), and what bound on \\(r\\) follows?",
+   "hints": [
+    "Perimeter and half perimeter."
+   ],
+   "answer": "\\(T_n\\) costs \\(12\\log_2n\\) and \\(\\Delta_{ABC}(r)\\) costs \\(6\\log_2r\\). Monotonicity gives \\(r\\ge n^2\\), the same as for every triangle.",
+   "review": "section-6-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "A tensor \\(T\\) has one index of dimension \\(4\\) at \\(x\\) and one of dimension \\(4\\) at \\(y\\), with \\(|x-y|=1\\). Use the moving bound to bound its Euclidean price.",
+   "hints": [
+    "Move the index at \\(y\\) to \\(x\\)."
+   ],
+   "answer": "Moving the index at \\(y\\) to \\(x\\) changes the price by at most \\(1\\cdot\\log_24=2\\). After the move both indices sit at one site, where every nonzero tensor has price zero. So \\(H(T)\\le2\\), the price of a wire \\(E_{xy}(4)\\). The bound is attained by the wire itself.",
+   "review": "section-6-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "A label is shared by the two sites \\((0,0)\\) and \\((2,0)\\). Use the copying bound to estimate the cost of adding a copy at \\((1,1)\\).",
+   "hints": [
+    "Compute the width before and after."
+   ],
+   "answer": "Before, the width is the distance \\(2\\). After, the hull is a triangle with sides \\(2\\), \\(\\sqrt2\\) and \\(\\sqrt2\\), with width \\(1+\\sqrt2\\approx2.414\\). The copy costs at most \\(0.414\\) per bit, much less than the distance \\(1\\) from the segment to the new site.",
+   "review": "section-6-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "A tripod has arms \\(1\\), \\(1\\) and \\(2\\). Find the distances between its tips, the width of a Euclidean triangle with those sides, and the ratio of perimeter to width. What ratio would a shared bit price of \\(3.6\\) give?",
+   "hints": [
+    "Distances are sums of two arms."
+   ],
+   "answer": "The distances are \\(2\\), \\(3\\) and \\(3\\), so the perimeter is \\(8\\). The Euclidean width is half the perimeter, \\(4\\), which is the total length of the arms, and the ratio is \\(2\\). A shared bit of price \\(3.6\\) would give \\(8/3.6\\approx2.22\\), a bound \\(\\omega\\ge2.22\\), if a spectral point with those values existed.",
+   "review": "section-6-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“A very flat or very lopsided Euclidean triangle might give a better bound on \\(\\omega\\) than an equilateral one.” Why not?",
+   "hints": [
+    "Compare the perimeter with the width."
+   ],
+   "answer": "For every Euclidean triangle the shared bit costs exactly half the perimeter, so the ratio of perimeter to shared bit is always \\(2\\). The shape of the triangle changes the prices of individual wires, but not the ratio that bounds the exponent.",
+   "review": "section-6-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“The upper bound \\(\\omega\\le9/4\\) and the lower bound \\(\\omega\\ge9/4\\) have the same standing, since both come from OpenAI preprints.” What is the difference?",
+   "hints": [
+    "Who has checked each one?"
+   ],
+   "answer": "The upper bound, from a preprint of October 2026, has been reproved by four independent groups, including a version over every field. The lower bound, from the preprint of 24 November 2026, has not been independently reviewed, and only a version for circuits without division has a machine-checked proof. The course treats the upper bound as cited and the lower bound as announced.",
+   "review": "section-6-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that any three distances \\(d(A,B)\\), \\(d(B,C)\\), \\(d(C,A)\\) satisfying the triangle inequality are the distances between the tips of a tripod, and that the total length of the tripod is half the perimeter.",
+   "hints": [
+    "Try \\(a_A=\\tfrac12\\bigl(d(A,B)+d(C,A)-d(B,C)\\bigr)\\)."
+   ],
+   "answer": "Set \\(a_A=\\tfrac12(d(A,B)+d(C,A)-d(B,C))\\) and similarly for \\(a_B\\) and \\(a_C\\). The triangle inequality makes each arm nonnegative, and \\(a_A+a_B=d(A,B)\\) by direct computation, and likewise for the other pairs. Adding the three arms gives \\(\\tfrac12(d(A,B)+d(B,C)+d(C,A))\\), half the perimeter. For a Euclidean triangle this is the width, which is why Euclidean shared labels cost exactly the tripod.",
+   "review": "section-6-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Use the copying bound to show that adding a copy of a label at the midpoint of the segment between two existing copies is free, and explain why this is consistent with the moving bound.",
+   "hints": [
+    "The midpoint lies in the convex hull."
+   ],
+   "answer": "The midpoint is in the convex hull of the existing sites, so the width does not change, and the copying bound allows an increase of zero. The moving bound would only give an increase of at most the distance to the nearest copy times the number of bits. It is weaker because it treats the new copy as an independent index that must be carried, while the copying bound uses the fact that the label is already shared on both sides.",
+   "review": "section-6-2"
+  }
+ ],
+ "07-quantum-functionals": [
+  {
+   "kind": "Quick check",
+   "question": "What are the reduced spectra of the GHZ state on \\(q\\) levels, and their entropies?",
+   "hints": [
+    "Trace out two of the three parties."
+   ],
+   "answer": "Tracing out any two parties leaves \\(\\tfrac1q\\) times the identity on \\(q\\) levels. Each spectrum is uniform, with entropy \\(\\log_2q\\), the largest possible.",
+   "review": "section-7-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Where does the W state itself lie in the three-qubit picture, and is it inside or on the boundary of the W polytope?",
+   "hints": [
+    "\\(\\rho_A=\\operatorname{diag}(\\tfrac23,\\tfrac13)\\)."
+   ],
+   "answer": "Each largest eigenvalue is \\(\\tfrac23\\), so the W state is the point \\((\\tfrac23,\\tfrac23,\\tfrac23)\\), with sum \\(2\\). It lies on the bottom face of the W polytope, the plane \\(\\sum\\lambda^{\\max}=2\\), at the centre of the triangle of EPR corners.",
+   "review": "section-7-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Compute \\(F^\\theta(E_{BC}(4))\\) for \\(\\theta=(\\tfrac12,\\tfrac14,\\tfrac14)\\).",
+   "hints": [
+    "\\(F^\\theta(E_{xy}(q))=q^{\\theta_x+\\theta_y}\\)."
+   ],
+   "answer": "\\(4^{1/4+1/4}=4^{1/2}=2\\). In tripod terms the wire between \\(B\\) and \\(C\\) has length \\(\\tfrac12\\) per bit, and it carries two bits.",
+   "review": "section-7-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that \\(F^\\theta(T)=1\\) for every nonzero product tensor \\(T=a\\otimes b\\otimes c\\).",
+   "hints": [
+    "What spectra can a product state reach?"
+   ],
+   "answer": "Invertible local maps send a product tensor to product tensors, and so do their limits, so every reachable normalized state is a product state. Its reduced states are pure, with entropy zero. So \\(E^\\theta(T)=0\\) and \\(F^\\theta(T)=1\\), which agrees with normalization, since a nonzero product tensor is equivalent to \\(\\Delta_{ABC}(1)\\).",
+   "review": "section-7-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Compute \\(F^\\theta(W)\\) for \\(\\theta=(1,0,0)\\), and explain the answer with a gauge point.",
+   "hints": [
+    "Which point of the W polytope has \\(\\lambda_A^{\\max}=\\tfrac12\\)?"
+   ],
+   "answer": "Only \\(H(\\lambda_A)\\) counts. The EPR corners \\((\\tfrac12,\\tfrac12,1)\\) and \\((\\tfrac12,1,\\tfrac12)\\) lie in the W polytope and give \\(H(\\lambda_A)=1\\), the largest possible. So \\(F^\\theta(W)=2\\). This is the gauge point \\(F_A(W)=2\\): with all weight on one party, a quantum functional is that party’s cut rank.",
+   "review": "section-7-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "For \\(\\theta=(0.5,0.3,0.2)\\), find the wire distances of \\(F^\\theta\\), its perimeter, and the price of the shared bit.",
+   "hints": [
+    "\\(d(x,y)=\\theta_x+\\theta_y\\)."
+   ],
+   "answer": "\\(d(A,B)=0.8\\), \\(d(B,C)=0.5\\), \\(d(C,A)=0.7\\). The perimeter is \\(2\\), and the shared bit costs \\(1\\), the total length of a tripod with arms \\(0.5\\), \\(0.3\\) and \\(0.2\\). The ratio is \\(2\\), as for every \\(\\theta\\).",
+   "review": "section-7-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“W and GHZ have the same cut ranks, so some invertible local maps should bring their reduced spectra to the same point.” Why is this false?",
+   "hints": [
+    "Look at the GHZ point in the figure."
+   ],
+   "answer": "Equal ranks of the reduced states do not mean equal reachable spectra. GHZ reaches \\((\\tfrac12,\\tfrac12,\\tfrac12)\\), where every party is maximally mixed. Every state reachable from W satisfies \\(\\sum\\lambda^{\\max}\\ge2\\), and that point has sum \\(\\tfrac32\\). No invertible maps, and no limits of them, take W there.",
+   "review": "section-7-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“Choosing the weights \\(\\theta\\) cleverly, a quantum functional might show \\(\\omega&gt;2\\).” Why can it not?",
+   "hints": [
+    "Compute \\(F^\\theta(T_n)\\)."
+   ],
+   "answer": "For every \\(\\theta\\), \\(F^\\theta(T_n)=n^{2(\\theta_A+\\theta_B+\\theta_C)}=n^2\\). The weights choose the arms of the tripod, but the shared bit always costs the total length of the arms, so the perimeter is always twice the shared bit.",
+   "review": "section-7-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that W cannot be converted to GHZ by SLOCC even approximately, using the polytopes.",
+   "hints": [
+    "If GHZ were a degeneration of W, how would their polytopes compare?"
+   ],
+   "answer": "If GHZ were a degeneration of W, the polytope of GHZ would lie inside that of W. But the GHZ point \\((\\tfrac12,\\tfrac12,\\tfrac12)\\) has \\(\\sum\\lambda^{\\max}=\\tfrac32&lt;2\\), so it is not in the W polytope. Hence GHZ is not a limit of restrictions of W, and no sequence of SLOCC operations on single copies of W approaches GHZ.",
+   "review": "section-7-1"
+  },
+  {
+   "kind": "Extension",
+   "question": "Use additivity to compute \\(F^\\theta(\\Delta_{ABC}(2)\\oplus W)\\) for uniform weights.",
+   "hints": [
+    "A spectral point is additive on direct sums."
+   ],
+   "answer": "\\(F^\\theta(\\Delta_{ABC}(2)\\oplus W)=2+2^{h(1/3)}\\approx3.89\\). The direct sum is a single tensor of local dimension four, so this value is not obvious from its own polytope. Additivity is the part of the theorem of Christandl, Vrana and Zuiddam that makes the computation this simple.",
+   "review": "section-7-2"
+  }
+ ],
+ "08-arithmetic": [
+  {
+   "kind": "Quick check",
+   "question": "Why is \\(|a+b\\sqrt2|\\cdot|a-b\\sqrt2|\\ge1\\) whenever \\(a,b\\) are integers and \\(a+b\\sqrt2\\ne0\\)?",
+   "hints": [
+    "The product is an integer."
+   ],
+   "answer": "The product is \\(|a^2-2b^2|\\), an integer. It is zero only if \\(a^2=2b^2\\), which for integers forces \\(a=b=0\\) because \\(\\sqrt2\\) is irrational. So a nonzero \\(a+b\\sqrt2\\) gives a nonzero integer, of absolute value at least one.",
+   "review": "section-8-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "What does the rank bound of Section 8.1.2 say when \\(\\varepsilon=0\\) and \\(b=0\\)?",
+   "hints": [
+    "Then \\(Z\\) has integer entries and \\(Z\\equiv Y\\) modulo \\(2^q\\)."
+   ],
+   "answer": "The bound becomes \\(R\\ge r\\cdot q/q=r\\). An integer tensor that agrees with \\(Y\\) modulo \\(2^q\\) keeps every cut rank. Indeed, a minor of order \\(r\\) of the identity block is odd, so the same minor of \\(Z\\) is odd and nonzero.",
+   "review": "section-8-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Compute the cut ranks of the little Coppersmith–Winograd tensor \\(U\\) for \\(d=3\\).",
+   "hints": [
+    "List the rows across \\(A\\,|\\,BC\\)."
+   ],
+   "answer": "Across \\(A\\,|\\,BC\\), the row for \\(e_1\\) is \\(e_2\\otimes e_2+e_3\\otimes e_3\\), and the rows for \\(e_2\\) and \\(e_3\\) are \\(e_1\\otimes e_2+e_2\\otimes e_1\\) and \\(e_1\\otimes e_3+e_3\\otimes e_1\\). These three rows have disjoint supports, so the rank is \\(3\\). By symmetry every cut rank is \\(3\\), the same as for \\(\\Delta_{ABC}(3)\\).",
+   "review": "section-8-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "In the proof of Section 8.1.2, explain why a term of the determinant expansion with \\(j\\) rows from \\(Z_0\\) is an integer multiple of \\(2^{q(s-j)-bj}\\).",
+   "hints": [
+    "Factor \\(2^{-b}\\) out of each row of \\(Z_0\\) and \\(2^q\\) out of each row of \\(G_0\\)."
+   ],
+   "answer": "Each row taken from \\(Z_0\\) is \\(2^{-b}\\) times an integer row, and each row from \\(G_0\\) is \\(2^q\\) times an integer row. The determinant is multilinear in the rows, so the term equals \\(2^{-bj}\\cdot2^{q(s-j)}\\) times the determinant of an integer matrix, which is an integer.",
+   "review": "section-8-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "For \\(d=64\\), compare the upper bound on the Euclidean price of \\(U\\) with the price of \\(\\Delta_{ABC}(64)\\) on the unit equilateral triangle.",
+   "hints": [
+    "\\(\\log_263\\approx5.977\\) and \\(\\tfrac32\\log_23\\approx2.377\\)."
+   ],
+   "answer": "The bound for \\(U\\) is \\(\\log_263+\\tfrac32\\log_23\\approx5.977+2.377\\approx8.355\\). The shared label costs \\(\\tfrac32\\log_264=9\\). So \\(U\\) is cheaper by at least \\(0.645\\), although every cut rank of both tensors is \\(64\\).",
+   "review": "section-8-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Let \\(Y=I_2\\) and \\(G=2^q\\begin{pmatrix}1&amp;1\\\\1&amp;1\\end{pmatrix}\\), and put \\(Z=Y-G\\). Show that \\(Z\\) has rank two however large \\(q\\) is, and explain how this fits the theorem.",
+   "hints": [
+    "Compute \\(\\det Z\\)."
+   ],
+   "answer": "\\(Z=\\begin{pmatrix}1-2^q&amp;-2^q\\\\-2^q&amp;1-2^q\\end{pmatrix}\\), with determinant \\((1-2^q)^2-2^{2q}=1-2^{q+1}\\), which is odd and so nonzero. The rank is two. Here \\(L=0\\) and \\(b=0\\), and the theorem gives \\(R\\ge2\\). The divisible error is enormous in size, but it cannot change a determinant modulo two.",
+   "review": "section-8-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“If \\(Z\\) is close to \\(Y\\) in Frobenius norm, its flattening has at least the rank of \\(Y\\)’s.” Give a counterexample and say what remains true.",
+   "hints": [
+    "Delete one diagonal entry of an identity matrix."
+   ],
+   "answer": "Take \\(Y=I_r\\) and \\(Z\\) equal to \\(I_r\\) with \\(k\\) diagonal entries set to zero. Then \\(\\lVert Y-Z\\rVert_F^2=k\\), so the relative error is \\(\\varepsilon=\\sqrt{k/r}\\), and the rank drops to \\(r-k=(1-\\varepsilon^2)r\\). This is the most a relative error \\(\\varepsilon\\) can remove, which is the first step of the proof. The divisibility error is what prevents any further loss.",
+   "review": "section-8-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“Since \\(U\\) and \\(\\Delta_{ABC}(d)\\) have the same cut ranks, every spectral point gives them the same value.” Why is this false?",
+   "hints": [
+    "Gauge points are only three of the spectral points."
+   ],
+   "answer": "Equal cut ranks mean only that the three gauge points agree. Other spectral points can differ. Under Euclidean prices, \\(U\\) is a sum of three cheap wire terms and its price is at most \\(\\log_2(d-1)+\\tfrac32\\log_23\\), while \\(\\Delta_{ABC}(d)\\) costs \\(\\tfrac32\\log_2d\\), which is larger for \\(d\\ge25\\).",
+   "review": "section-8-2"
+  },
+  {
+   "kind": "Extension",
+   "question": "For \\(d=2\\), \\(U\\) is the tensor \\(W\\). Compare the bound \\(\\log_2(d-1)+\\tfrac32\\log_23\\) on its Euclidean price with the bound that \\(W\\lesssim\\Delta_{ABC}(2)\\) gives.",
+   "hints": [
+    "Asymptotic restriction is monotone for prices."
+   ],
+   "answer": "For \\(d=2\\) the sum bound gives \\(0+\\tfrac32\\log_23\\approx2.38\\). From Chapter 3, \\(W\\lesssim\\Delta_{ABC}(2)\\), and prices are monotone under asymptotic restriction, so the price of \\(W\\) is at most that of the shared bit, \\(\\tfrac32\\). The sum bound is weak for small \\(d\\), because the premium \\(\\tfrac32\\log_23\\) for adding three terms is larger than the label itself. It wins only when the labels are large.",
+   "review": "section-8-2"
+  },
+  {
+   "kind": "Extension",
+   "question": "Let \\(u=1+\\sqrt2\\) and \\(u'=1-\\sqrt2\\). Show that \\(u^ku'^k=(-1)^k\\), and deduce that the conjugate of \\(u^k\\) is \\(\\pm u^{-k}\\).",
+   "hints": [
+    "\\(uu'=1-2\\)."
+   ],
+   "answer": "\\(uu'=1-2=-1\\), so \\(u^ku'^k=(-1)^k\\). The conjugate of \\(u^k=a_k+b_k\\sqrt2\\) is \\(u'^k=a_k-b_k\\sqrt2\\), and the identity gives \\(u'^k=(-1)^ku^{-k}\\). As \\(u^k\\) grows, its conjugate shrinks at exactly the reciprocal rate: the numbers \\(a_k-b_k\\sqrt2\\) are as small as \\(a_k+b_k\\sqrt2\\) is large. This is the scalar version of paying at one place for accuracy at another.",
+   "review": "section-8-1"
+  }
+ ],
+ "09-entanglement-transformations": [
+  {
+   "kind": "Quick check",
+   "question": "What is the rate of converting GHZ states into EPR pairs between \\(A\\) and \\(B\\), and why can it not exceed one?",
+   "hints": [
+    "Use the gauge point that isolates \\(A\\)."
+   ],
+   "answer": "One party forgets the label, so the rate is at least one. The gauge point \\(F_A\\) gives the value \\(2\\) to both the GHZ state and the EPR pair, so \\(2^\\rho\\le2\\) and the rate is at most one.",
+   "review": "section-9-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Check that \\(x_{AB}=x_{BC}=x_{CA}=\\tfrac12\\) satisfies the three cut conditions for making GHZ states from EPR pairs.",
+   "hints": [
+    "Each cut is crossed by two of the three pairs."
+   ],
+   "answer": "Each cut that isolates one party is crossed by the two pairs at that party, carrying \\(\\tfrac12+\\tfrac12=1\\) bit per GHZ state. All three conditions hold with equality, and the total is \\(\\tfrac32\\), the minimum allowed.",
+   "review": "section-9-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Before 2026 the best bound was \\(\\omega\\le2.371\\). What efficiency did it guarantee for the round trip of Section 9.1.2?",
+   "hints": [
+    "The efficiency is \\(2/\\omega\\)."
+   ],
+   "answer": "\\(2/2.371\\approx0.84\\). The bound \\(\\omega\\le9/4\\) raised the guaranteed efficiency to \\(8/9\\approx0.89\\).",
+   "review": "section-9-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Four parties stand at the corners \\(A,B,C,D\\) of a unit square, in order. Show that EPR pairs \\(A\\)–\\(B\\), \\(B\\)–\\(C\\) and \\(C\\)–\\(D\\) make one GHZ bit on all four.",
+   "hints": [
+    "Let \\(B\\) and \\(C\\) keep only agreeing bits."
+   ],
+   "answer": "Party \\(B\\) holds one bit of each of its two pairs and projects onto the states in which they agree, keeping the common value. Party \\(C\\) does the same. The only surviving assignments give all four parties the same bit, which is \\(\\Delta_{ABCD}(2)\\). The network has total length \\(3\\), against the cut bound of \\(2\\).",
+   "review": "section-9-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "For the unit square, compare the cut bound \\(2\\) with the length of the shortest tree that connects the four corners, possibly through extra points.",
+   "hints": [
+    "The shortest tree has two branch points inside the square, with \\(120^\\circ\\) angles."
+   ],
+   "answer": "The shortest connecting tree of the unit square has length \\(1+\\sqrt3\\approx2.732\\), shorter than the path of length \\(3\\). Even this tree is longer than the width \\(2\\). Any network built from a single tree spends at least \\(2.73\\) per GHZ bit, so reaching the cut bound would need many copies processed together, as for the triangle.",
+   "review": "section-9-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Using the asymptotic subrank of \\(T_4\\), how many GHZ bits per copy can many copies of \\(T_4\\) yield, and how many EPR bits does each copy hold?",
+   "hints": [
+    "The asymptotic subrank of \\(T_n\\) is \\(n^2\\)."
+   ],
+   "answer": "Each copy of \\(T_4\\) holds three EPR pairs of four levels, \\(3\\log_24=6\\) EPR bits. Its asymptotic subrank is \\(16\\), so each copy yields \\(\\log_216=4\\) GHZ bits. The ratio is \\(\\tfrac32\\) EPR bits per GHZ bit, matching the cut bound.",
+   "review": "section-9-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“The cut bound is reached for converting EPR pairs into GHZ states, so it must also be reached for converting GHZ states into triangles of EPR pairs.” What is wrong?",
+   "hints": [
+    "What does the cut bound say about \\(\\omega\\)?"
+   ],
+   "answer": "For the second conversion the cut bound says that \\(\\omega\\log_2n\\ge2\\log_2n\\), that is \\(\\omega\\ge2\\). Reaching it would mean \\(\\omega=2\\). No one has proved that, and the announced lower bound says that \\(\\omega=9/4\\), in which case the cut bound is not reached. A bound can be tight in one direction of a conversion and loose in the other.",
+   "review": "section-9-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "“The announced results in the ledger are probably wrong, since they have not been reviewed.” How should the ledger be read?",
+   "hints": [
+    "What happened to the upper bound?"
+   ],
+   "answer": "Unreviewed means unchecked, not false. The ledger records how much trust each statement has earned so far. The upper bound \\(\\omega\\le9/4\\) was also announced first and has since been reproved by four groups. The announced statements may be confirmed, corrected or refuted, and the course marks them so that a reader knows which conclusions depend on them.",
+   "review": "section-9-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that every tree that connects a finite set \\(S\\) of points in the plane has length at least the width \\(W(S)\\).",
+   "hints": [
+    "Project the tree onto a direction: its image is an interval containing the projections of \\(S\\).",
+    "Use Crofton’s formula for the length of each segment of the tree."
+   ],
+   "answer": "Project the tree onto a direction \\(u\\). The tree is connected, so its image is an interval that contains every \\(u\\cdot s\\), and the sum of the absolute projected lengths of its segments is at least the range of \\(S\\). Averaging over directions with the factor \\(\\tfrac12\\), each segment contributes its length, and the range contributes the width. So the length of the tree is at least \\(W(S)\\). This explains why a network of wires can never beat the cut bound, even through extra points.",
+   "review": "section-9-2"
+  },
+  {
+   "kind": "Extension",
+   "question": "Classify the statement “no quantum functional can prove \\(\\omega&gt;2\\)” by the ledger.",
+   "hints": [
+    "What does the argument of Section 7.3.1 use?"
+   ],
+   "answer": "The computation \\(F^\\theta(T_n)=n^2\\) is proved in the course, from the definition of \\(F^\\theta\\). That the \\(F^\\theta\\) are spectral points, which is what makes them relevant to \\(\\omega\\), is cited from Christandl, Vrana and Zuiddam. The statement therefore rests on proved computations and a cited theorem, and on no announced claim.",
+   "review": "section-9-3"
+  }
  ]
 }

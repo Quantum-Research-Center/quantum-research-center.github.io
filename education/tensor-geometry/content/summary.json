@@ -10,5 +10,47 @@
   "Rank is the smallest shared label that restricts to a tensor. Strassen’s seven products show \\(R(T_2)\\le7\\).",
   "Cut ranks are Schmidt ranks across bipartitions. They never increase under restriction or degeneration, so they give easy lower bounds, but they cannot tell \\(W\\) from the shared bit.",
   "Border rank allows limits: \\(W\\) has rank \\(3\\) and border rank \\(2\\). The approximation uses large terms that cancel, and that cost will matter again in arithmetic tensor geometry."
+ ],
+ "03-many-copies": [
+  "Copies of a triangle of wires form one triangle: \\(T_n\\otimes T_m=T_{nm}\\), so decompositions multiply and \\(n^\\omega\\le R(T_n)\\) for every \\(n\\).",
+  "Asymptotic rank is rank per copy, \\(\\widetilde R(T)=\\lim_m R(T^{\\otimes m})^{1/m}\\), and \\(\\widetilde R(T_n)=n^\\omega\\): the exponent is a property of one tensor.",
+  "Interpolation turns an approximation into an exact decomposition of a power: \\(R(W^{\\otimes m})\\le(2m+1)2^m\\), so \\(\\widetilde R(W)=2\\) although \\(R(W)=3\\), and border rank bounds asymptotic rank.",
+  "Asymptotic restriction \\(X\\lesssim Y\\) allows \\(o(m)\\) extra copies; in quantum terms it is asymptotic SLOCC, and a triangle \\(T_n\\) costs \\(\\omega\\log_2n\\) GHZ bits per copy."
+ ],
+ "04-asymptotic-spectrum": [
+  "A spectral point is monotone, multiplicative, additive and normalized; it satisfies \\(F(\\Delta(r))=r\\), \\(F(T)\\le\\widetilde R(T)\\), and it never increases under asymptotic restriction.",
+  "The three cut ranks are spectral points, the gauge points. Rank is not, because it does not multiply over copies.",
+  "Strassen’s duality: \\(X\\lesssim Y\\) exactly when every spectral point agrees, and \\(\\widetilde R(T)\\) is the largest spectral value. Hence \\(\\omega\\) is the largest perimeter of a spectral point’s wire triangle when the shared bit costs one.",
+  "Support functionals weigh the entropies of the marginals on the support. They give \\(W\\) at most \\(2^{h(1/3)}\\), so \\(W\\) converts to shared bits at rate at most \\(0.918\\), while shared bits make \\(W\\) at rate one."
+ ],
+ "05-cuts-widths": [
+  "Averaging \\(\\log_2\\) of the cut rank over all straight lines, with the factor \\(\\tfrac12\\), charges a binary wire its length (Crofton’s formula).",
+  "A shared label costs its width, half the perimeter of the convex hull of its sites, because the range of a projected triangle is half the sum of its projected sides.",
+  "On products of shared labels the cut average is \\(\\sum_\\nu W(I_\\nu)\\log_2d_\\nu\\); it is monotone and proves \\(r\\ge n^2\\) on every triangle, but no more.",
+  "The cut average is not additive: three sites on a line give \\(G(X\\oplus Y)=2\\log_2(d+1)&gt;\\log_2d+2\\). Without additivity there is no bound on sums of alternatives."
+ ],
+ "06-euclidean-prices": [
+  "Announced: for every field and every Euclidean space there are compatible spectral prices in which a binary wire costs its length and \\(\\Delta_S(q)\\) costs \\(W(S)\\log_2q\\).",
+  "Proved for any such prices: moving an index of dimension \\(q\\) by distance \\(L\\) changes a price by at most \\(L\\log_2q\\), and a shared bit costs between the diameter and the length of any connecting tree.",
+  "Every Euclidean triangle has perimeter twice the price of its shared bit, so Euclidean prices prove exactly \\(\\omega\\ge2\\): a Euclidean shared label costs the full length of the tripod that carries its distances.",
+  "The established upper bound \\(\\omega\\le9/4\\) forces every shared label to cost at least \\(8/9\\) of its tripod; the announced lower bound says the extreme point has wire lengths \\(3/4\\) and arms \\(3/8\\)."
+ ],
+ "07-quantum-functionals": [
+  "The spectra of reduced states refine cut ranks; the entanglement polytope collects all spectra a tensor can reach by invertible local maps and their limits.",
+  "For three qubits the GHZ polytope is a double pyramid and the W polytope its upper half, cut off by \\(\\sum\\lambda^{\\max}\\ge2\\).",
+  "Quantum functionals \\(F^\\theta=2^{E^\\theta}\\) maximize weighted entropies over the polytope; Christandl, Vrana and Zuiddam proved they are spectral points, and \\(F^{\\theta}(W)=2^{h(1/3)}\\) at uniform weights.",
+  "Their wires have the distances of a tripod with arms \\(\\theta_x\\), and their shared bit costs its whole length, so \\(F^\\theta(T_n)=n^2\\) for every \\(\\theta\\)."
+ ],
+ "08-arithmetic": [
+  "Number theory bounds approximations by a squeeze: a nonzero integer divisible by \\(2^q\\) is large, while a trace of small conjugates is small.",
+  "Proved: a flattening of a product of shared labels keeps almost all of its rank under a small error and an error divisible by \\(2^q\\) together, when the dyadic approximation has far fewer bits than \\(q\\).",
+  "The little Coppersmith–Winograd tensor has the cut ranks of a shared label but, as a sum of three wires, costs only \\(\\log_2(d-1)+\\tfrac32\\log_23\\) under Euclidean prices, against \\(\\tfrac32\\log_2d\\).",
+  "Announced: products of shared labels keep their weighted wire length under both errors with many copies, which limits how well an algebraic tensor can approximate them at one place while being simple at others."
+ ],
+ "09-entanglement-transformations": [
+  "GHZ states and EPR pairs convert at the rates the cuts allow: one EPR bit per GHZ bit, and three halves of an EPR pair per GHZ bit by way of triangles of pairs.",
+  "The round trip from GHZ states to triangles of EPR pairs and back has efficiency \\(2/\\omega\\): at least \\(8/9\\) by the established upper bound, and exactly \\(8/9\\) if the announced lower bound holds.",
+  "For parties in the plane, any network of EPR pairs that makes GHZ states on \\(S\\) needs total weighted length at least the width of \\(S\\) per GHZ bit.",
+  "The course separates what it proves, what it cites and what is announced; open questions include the review of \\(\\omega\\ge9/4\\), the exact rate from \\(W\\) to GHZ, and the full description of the spectrum."
  ]
 }

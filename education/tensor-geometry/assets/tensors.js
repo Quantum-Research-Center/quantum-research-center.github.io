@@ -146,7 +146,76 @@
     draw();
   }
 
-  const KINDS = { slices, cuts, border };
+  /* ---------- Figure 5.1: the width of a triangle ---------- */
+  function widths(fig) {
+    const g = fig.querySelector('[data-tg-canvas]');
+    const status = fig.querySelector('[data-tg-status]');
+    const slider = fig.querySelector('[data-tg-angle]');
+    const out = fig.querySelector('[data-tg-angle-out]');
+    const pts = [[0, 0], [4, 0], [0, 3]];            // A, B, C in units; sides 4, 5, 3
+    const S = 30, cx = 180, cy = 130, gx = 4 / 3, gy = 1;
+    const screen = ([x, y]) => [cx + S * (x - gx), cy - S * (y - gy)];
+    const f = v => v.toFixed(2);
+    function draw() {
+      const deg = Number(slider.value), phi = deg * Math.PI / 180;
+      out.textContent = `${deg}°`;
+      const u = [Math.cos(phi), Math.sin(phi)];
+      const proj = pts.map(([x, y]) => x * u[0] + y * u[1]);
+      const lo = Math.min(...proj), hi = Math.max(...proj), range = hi - lo;
+      const sides = [[0, 1], [1, 2], [2, 0]].map(([i, j]) => Math.abs(proj[i] - proj[j]));
+      g.replaceChildren();
+      // Projection axis: direction u, offset 95 px from the centroid along the normal.
+      const us = [u[0], -u[1]], ms = [u[1], u[0]];
+      const qx = cx + 95 * ms[0], qy = cy + 95 * ms[1];
+      const at = t => [qx + S * (t - (gx * u[0] + gy * u[1])) * us[0], qy + S * (t - (gx * u[0] + gy * u[1])) * us[1]];
+      const [x1, y1] = at(lo - 1.2), [x2, y2] = at(hi + 1.2);
+      g.append(el('line', { class: 'tg-axis', x1, y1, x2, y2 }));
+      const [r1x, r1y] = at(lo), [r2x, r2y] = at(hi);
+      g.append(el('line', { class: 'tg-range', x1: r1x, y1: r1y, x2: r2x, y2: r2y }));
+      pts.forEach((p, i) => {
+        const [sx, sy] = screen(p), [fx, fy] = at(proj[i]);
+        g.append(el('line', { class: 'tg-grid', x1: sx, y1: sy, x2: fx, y2: fy }));
+        g.append(el('circle', { class: 'tg-dot', cx: fx, cy: fy, r: 4 }));
+      });
+      // Right panel: projected sides end to end, and the range twice.
+      const B = 20, x0 = 400;
+      let x = x0;
+      sides.forEach((len, i) => {
+        g.append(el('rect', { class: i % 2 ? 'tg-bar tg-bar-alt' : 'tg-bar', x, y: 96, width: Math.max(B * len, 0.5), height: 18 }));
+        x += B * len;
+      });
+      g.append(el('rect', { class: 'tg-range-bar', x: x0, y: 176, width: B * range, height: 18 }));
+      g.append(el('rect', { class: 'tg-range-bar tg-bar-alt', x: x0 + B * range, y: 176, width: B * range, height: 18 }));
+      status.textContent = `${deg}°: projected sides ${f(sides[0])} + ${f(sides[1])} + ${f(sides[2])} = ${f(2 * range)} = 2 × range ${f(range)}. Averaged over all directions, the width is 6 = half the perimeter.`;
+    }
+    slider.addEventListener('input', draw);
+    draw();
+  }
+
+  /* ---------- Figure 6.1: the ratio that bounds omega ---------- */
+  function ratio(fig) {
+    const g = fig.querySelector('[data-tg-canvas]');
+    const status = fig.querySelector('[data-tg-status]');
+    const slider = fig.querySelector('[data-tg-delta]');
+    const out = fig.querySelector('[data-tg-delta-out]');
+    function draw() {
+      const delta = Number(slider.value) / 300, r = 6 / delta, x = 330 + (delta - 2) * 280;
+      out.textContent = delta.toFixed(2);
+      g.replaceChildren();
+      g.append(el('line', { class: 'tg-range', x1: x, y1: 112, x2: x, y2: 160 }));
+      g.append(el('circle', { class: 'tg-limit', cx: x, cy: 160, r: 7 }));
+      g.append(el('text', { class: 'tg-tiny', x, y: 104, 'text-anchor': x > 560 ? 'end' : 'middle' }, `ratio ${r.toFixed(3)}`));
+      const note = delta < 8 / 3 - 1e-9 ? 'excluded: it would prove ω > 9/4, against the established upper bound'
+        : delta > 3 - 1e-9 ? 'the Euclidean and quantum value: the shared bit costs the whole tripod'
+        : Math.abs(delta - 8 / 3) < 1e-9 ? 'the announced extreme point: 8/9 of the tripod'
+        : 'allowed by the upper bound';
+      status.textContent = `shared bit ${delta.toFixed(3)}: perimeter 6 / ${delta.toFixed(3)} = ${r.toFixed(3)}, a lower bound on ω (${note}).`;
+    }
+    slider.addEventListener('input', draw);
+    draw();
+  }
+
+  const KINDS = { slices, cuts, border, widths, ratio };
   const start = () => {
     for (const fig of document.querySelectorAll('figure[data-tg]')) {
       const run = KINDS[fig.dataset.tg];

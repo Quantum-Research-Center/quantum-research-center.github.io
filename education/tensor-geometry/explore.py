@@ -11,7 +11,8 @@ Slides are authored in content/slides.html, one <section data-node="..."> per no
       </article>
     </section>
 
-Chapter overview slides and the slides of planned chapters are generated from chapters.json and PLAN.
+Chapter overview slides are generated from chapters.json, and the slides of planned chapters, if any, from the plan passed to build_explore.
+A chapter's own links go on an empty <section data-node="chapter-NN" data-links="..."></section>.
 Every slide has a stable id and its own narration, so a video can be made from the deck later.
 """
 from copy import copy
@@ -34,6 +35,7 @@ def reuse_figures(root, chapters, soup):
         chapter = BeautifulSoup((root / 'content' / f'{c["stem"]}.html').read_text(), 'html.parser')
         for fig in chapter.select('figure[id]'):
             figures[fig['id']] = fig
+    uses = {}
     for slot in soup.select('figure[data-reuse]'):
         source = figures.get(slot['data-reuse'])
         if source is None:
@@ -41,9 +43,18 @@ def reuse_figures(root, chapters, soup):
         fig = copy(source)
         for caption in fig.select('figcaption'):
             caption.decompose()
-        fig['id'] = 'slide-' + fig['id']
         fig['class'] = fig.get('class', []) + ['tg-slide-figure']
-        # Keep SVG title/desc ids unique if a figure is ever reused twice.
+        # A figure reused on several slides gets a numbered suffix on every id
+        # inside it, and the aria references follow, so ids stay unique.
+        n = uses[source['id']] = uses.get(source['id'], 0) + 1
+        suffix = '' if n == 1 else f'-{n}'
+        fig['id'] = 'slide-' + fig['id'] + suffix
+        if suffix:
+            for el in fig.find_all(id=True):
+                el['id'] += suffix
+            for attr in ('aria-labelledby', 'aria-describedby'):
+                for el in fig.find_all(attrs={attr: True}):
+                    el[attr] = ' '.join(ref + suffix for ref in el[attr].split())
         slot.replace_with(fig)
 
 
@@ -147,7 +158,7 @@ def build_explore(course, plan):
 <p class="chapter-subtitle">Select a chapter or section to see its slides below. Arrows and the space bar move through the course in reading order; <em>Present</em> shows the slides full screen.</p></header>
 <div class="tg-explore" id="tg-explore">
 <div class="tg-graph" aria-label="Course map">
-<div class="tg-graph-tools"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit">Fit</button><span class="tg-graph-key"><span class="tg-key-drafted"></span>written <span class="tg-key-planned"></span>planned <span class="tg-key-uses"></span>builds on (shown for the selected node)</span></div>
+<div class="tg-graph-tools"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit">Fit</button><span class="tg-graph-key"><span class="tg-key-drafted"></span>written '+('<span class="tg-key-planned"></span>planned ' if plan else '')+'<span class="tg-key-uses"></span>builds on (shown for the selected node)</span></div>
 <svg class="tg-graph-svg" role="group" aria-label="Chapters and sections; select one to show its slides"></svg>
 <noscript><ul class="tg-graph-fallback">{fallback}</ul></noscript>
 </div>

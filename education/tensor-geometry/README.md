@@ -4,8 +4,9 @@ An advanced, self-contained course on the geometry of tensors. It starts from
 shared labels and wires and builds up to Strassen's asymptotic spectrum, the
 Euclidean prices of OpenAI's November 2026 manuscripts, and the arithmetic
 version from December 2026. Throughout, every tensor statement is also read as
-a statement about multipartite entanglement and SLOCC conversion. Chapters 1–2
-are drafted. The course page lists the planned sequence of nine chapters.
+a statement about multipartite entanglement and SLOCC conversion. All nine
+chapters are drafted. Each chapter separates what it proves, what it cites, and
+what is announced in unreviewed preprints.
 
 Edit `content/*.html`, `chapters.json`, `content/exercises.json`, and
 `content/summary.json`. Root HTML and the search index are generated. The
@@ -15,13 +16,14 @@ inside an SVG that need mathematics carry `data-tex` or `data-math`.
 
 ## Map and slides
 
-`explore.html` shows the course as a graph: the course, its chapters (planned
-ones hollow) and the drafted sections. Selecting a node opens its slide deck
+`explore.html` shows the course as a graph: the course, its chapters and their
+sections. Selecting a node opens its slide deck
 below the graph. The arrow keys move through the whole course in reading order,
 and *Present* shows the slides full screen. `explore.py` builds the page from
-`content/slides.html`, `chapters.json` and `PLAN` in `build.py`. Each drafted
-section needs at least one slide. Chapter overview slides and the slides for
-planned chapters are generated.
+`content/slides.html` and `chapters.json`. Each drafted section needs at least
+one slide. Chapter overview slides are generated; a chapter's own `data-links`
+go on an empty `<section data-node="chapter-NN">`. `build_explore` also takes a
+list of planned chapters, shown hollow, for a course that is not finished.
 
 A slide has a heading, one visual, at most one line of text, and a
 `.tg-narration` with what a presenter would say. A visual is either a new SVG

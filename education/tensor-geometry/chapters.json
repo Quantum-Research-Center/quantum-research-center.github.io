@@ -85,5 +85,278 @@
       }
     ],
     "status": "draft"
+  },
+  {
+    "stem": "03-many-copies",
+    "title": "Many Copies",
+    "question": "How many shared bits does each copy of a triangle of wires need?",
+    "prerequisites": "Chapters 1 and 2.",
+    "example": "Matrix tensors composing into larger ones, and many copies of the tensor W.",
+    "method": "Measure a tensor by its cost per copy, and turn approximations into exact decompositions of powers by interpolation.",
+    "pitfall": "A tensor can need fewer shared bits per copy than its rank suggests: W has rank three but costs one shared bit per copy.",
+    "sections": [
+      {
+        "id": "section-3-1",
+        "number": "3.1",
+        "title": "Matrix tensors compose",
+        "subsections": [
+          "Copies of a triangle are a triangle",
+          "The exponent of matrix multiplication"
+        ]
+      },
+      {
+        "id": "section-3-2",
+        "number": "3.2",
+        "title": "Rank per copy",
+        "subsections": [
+          "Asymptotic rank",
+          "Approximations are enough"
+        ]
+      },
+      {
+        "id": "section-3-3",
+        "number": "3.3",
+        "title": "Asymptotic restriction",
+        "subsections": [
+          "Conversion with many copies",
+          "Shared bits per triangle"
+        ]
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "stem": "04-asymptotic-spectrum",
+    "title": "The Asymptotic Spectrum",
+    "question": "Which numbers can never increase under local maps?",
+    "prerequisites": "Chapter 3; Shannon entropy of a probability distribution.",
+    "example": "Cut ranks, the support functionals, and the conversion between W and the shared bit.",
+    "method": "Rule out an asymptotic conversion with a number that is monotone, multiplicative, additive and normalized.",
+    "pitfall": "Monotone numbers are not enough: rank is monotone but charges each copy of W for a term that many copies share.",
+    "sections": [
+      {
+        "id": "section-4-1",
+        "number": "4.1",
+        "title": "Spectral points",
+        "subsections": [
+          "Four rules",
+          "Cut ranks are spectral points"
+        ]
+      },
+      {
+        "id": "section-4-2",
+        "number": "4.2",
+        "title": "Strassen’s duality",
+        "subsections": [
+          "The theorem",
+          "The exponent as a perimeter"
+        ]
+      },
+      {
+        "id": "section-4-3",
+        "number": "4.3",
+        "title": "Support functionals",
+        "subsections": [
+          "Entropy on the support",
+          "An irreversible exchange"
+        ]
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "stem": "05-cuts-widths",
+    "title": "Cuts and Widths",
+    "question": "What does an average over all straight cuts measure?",
+    "prerequisites": "Chapter 4; integrals over angles.",
+    "example": "Three parties at the corners of a 3-4-5 triangle, and three parties on a line.",
+    "method": "Place the parties in the plane, average the logarithm of the cut rank over all lines, and test the result against the rules of a spectral point.",
+    "pitfall": "The cut average gives the right values on wires and shared labels but is not additive, so it is not a price.",
+    "sections": [
+      {
+        "id": "section-5-1",
+        "number": "5.1",
+        "title": "Straight cuts",
+        "subsections": [
+          "A line cuts the parties in two",
+          "Averaging over lines gives length"
+        ]
+      },
+      {
+        "id": "section-5-2",
+        "number": "5.2",
+        "title": "The width of a shared label",
+        "subsections": [
+          "The range of a projection",
+          "Products of shared labels"
+        ]
+      },
+      {
+        "id": "section-5-3",
+        "number": "5.3",
+        "title": "Why the average is not a price",
+        "subsections": [
+          "Direct sums break the average",
+          "What additivity buys"
+        ]
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "stem": "06-euclidean-prices",
+    "title": "Euclidean Prices",
+    "question": "Can a wire cost exactly its length?",
+    "prerequisites": "Chapters 4 and 5.",
+    "example": "The equilateral triangle, and a tripod with three equal arms.",
+    "method": "Compare the perimeter of the triangle of wires with the price of the shared label; their ratio bounds the exponent.",
+    "pitfall": "No Euclidean triangle proves more than ω ≥ 2: a Euclidean shared label costs as much as the tripod that carries its distances.",
+    "sections": [
+      {
+        "id": "section-6-1",
+        "number": "6.1",
+        "title": "Prices on placed tensors",
+        "subsections": [
+          "What is claimed",
+          "Moving an index costs its distance"
+        ]
+      },
+      {
+        "id": "section-6-2",
+        "number": "6.2",
+        "title": "The width is forced",
+        "subsections": [
+          "Bounds that hold for any prices",
+          "Copying a label"
+        ]
+      },
+      {
+        "id": "section-6-3",
+        "number": "6.3",
+        "title": "Every triangle gives two, and the tripod",
+        "subsections": [
+          "Euclidean triangles",
+          "What is claimed about nine fourths"
+        ]
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "stem": "07-quantum-functionals",
+    "title": "Quantum Functionals",
+    "question": "Do the entropies of quantum states give prices too?",
+    "prerequisites": "Chapter 4; density matrices and partial traces.",
+    "example": "The entanglement polytopes of the GHZ and W states of three qubits.",
+    "method": "Maximize a weighted sum of the entropies of reduced states over all states a tensor can reach.",
+    "pitfall": "Weights change the shape of the tripod but never the ratio: every quantum functional gives the matrix tensor the value n squared.",
+    "sections": [
+      {
+        "id": "section-7-1",
+        "number": "7.1",
+        "title": "Marginal spectra",
+        "subsections": [
+          "Reduced states",
+          "Entanglement polytopes"
+        ]
+      },
+      {
+        "id": "section-7-2",
+        "number": "7.2",
+        "title": "Quantum functionals",
+        "subsections": [
+          "The definition",
+          "Values on the tensors of the course"
+        ]
+      },
+      {
+        "id": "section-7-3",
+        "number": "7.3",
+        "title": "The geometry of quantum functionals",
+        "subsections": [
+          "Wires on a tripod",
+          "What they see and what they miss"
+        ]
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "stem": "08-arithmetic",
+    "title": "Arithmetic Tensor Geometry",
+    "question": "Which rank bounds survive two kinds of error at once?",
+    "prerequisites": "Chapters 5 and 6; integers, determinants, and the numbers a + b√2.",
+    "example": "A flattening approximated up to a small error and an error divisible by a power of two; the little Coppersmith–Winograd tensor.",
+    "method": "Bound one minor from below by divisibility and from above by its size, and play the two bounds against each other.",
+    "pitfall": "Cut ranks are robust under both errors but cannot see that a sum of three wires is cheaper than a label shared by three.",
+    "sections": [
+      {
+        "id": "section-8-1",
+        "number": "8.1",
+        "title": "Two kinds of error",
+        "subsections": [
+          "Small at one place, large at another",
+          "A rank bound that survives both errors"
+        ]
+      },
+      {
+        "id": "section-8-2",
+        "number": "8.2",
+        "title": "What cut ranks miss",
+        "subsections": [
+          "The little Coppersmith–Winograd tensor",
+          "Why a trace needs prices"
+        ]
+      },
+      {
+        "id": "section-8-3",
+        "number": "8.3",
+        "title": "The two-error bound",
+        "subsections": [
+          "What is claimed",
+          "Field traces"
+        ]
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "stem": "09-entanglement-transformations",
+    "title": "Entanglement Transformations",
+    "question": "What does the geometry say about converting entangled states?",
+    "prerequisites": "Chapters 3 to 7.",
+    "example": "GHZ states, EPR pairs and triangles of EPR pairs, and GHZ states on the corners of a polygon.",
+    "method": "Turn every price into a bound on a conversion rate, and every construction into an achievable rate.",
+    "pitfall": "A bound from cuts can be tight, as for EPR pairs into GHZ states, while the reverse conversion is decided by a point the cuts cannot see.",
+    "sections": [
+      {
+        "id": "section-9-1",
+        "number": "9.1",
+        "title": "Rates on the triangle",
+        "subsections": [
+          "GHZ states and EPR pairs",
+          "The round trip"
+        ]
+      },
+      {
+        "id": "section-9-2",
+        "number": "9.2",
+        "title": "Many parties",
+        "subsections": [
+          "Network states and their prices",
+          "What prices add beyond cuts"
+        ]
+      },
+      {
+        "id": "section-9-3",
+        "number": "9.3",
+        "title": "What is proved and what is open",
+        "subsections": [
+          "A ledger",
+          "Open questions"
+        ]
+      }
+    ],
+    "status": "draft"
   }
 ]

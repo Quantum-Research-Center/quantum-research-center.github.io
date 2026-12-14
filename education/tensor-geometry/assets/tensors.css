@@ -32,3 +32,12 @@ html[data-theme="dark"] .tg-figure{--tg-accent:#63c7c4;--tg-warm:#e39a68;--tg-hu
 .tg-figure:not(.tg-live) .tg-controls,.tg-figure:not(.tg-live) .tg-readout-line{display:none}
 details.tg-proof{margin:1em 0}
 .tg-head{fill:var(--muted,#6b7175)}
+.tg-dot{fill:var(--tg-accent)}
+.tg-limit{fill:var(--tg-paper);stroke:var(--tg-warm);stroke-width:2.5}
+.tg-range{stroke:var(--tg-warm);stroke-width:4;stroke-linecap:round}
+.tg-range-bar{fill:var(--tg-warm)}
+.tg-bar-alt{opacity:.6}
+.tg-excluded{fill:var(--tg-warm);opacity:.14}
+.tg-curve{fill:none;stroke:var(--tg-accent);stroke-width:3;stroke-linejoin:round}
+.tg-curve-warm{stroke:var(--tg-warm)}
+.tg-area{fill:var(--tg-hull)}
