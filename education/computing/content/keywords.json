@@ -247,32 +247,24 @@
     "predicate"
   ],
   "topic-9-1-2": [
-    "uniform superposition"
-  ],
-  "topic-9-1-3": [
-    "reflection about the mean"
-  ],
-  "topic-9-2-1": [
-    "good and bad subspaces"
-  ],
-  "topic-9-2-2": [
+    "uniform superposition",
     "success probability"
   ],
+  "topic-9-2-1": [
+    "search angle"
+  ],
+  "topic-9-2-2": [
+    "Grover iteration",
+    "reflection about the mean"
+  ],
   "topic-9-2-3": [
-    "Grover iteration"
-  ],
-  "topic-9-3-2": [
     "overshooting",
-    "stopping rule"
-  ],
-  "topic-9-3-3": [
+    "stopping rule",
     "verification"
   ],
-  "topic-9-4-2": [
+  "topic-9-3-1": [
+    "amplitude amplification",
     "coherent access"
-  ],
-  "topic-9-4-3": [
-    "amplitude amplification"
   ],
   "topic-8-1-1": [
     "circuit identity",

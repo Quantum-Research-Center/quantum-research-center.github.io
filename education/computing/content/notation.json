@@ -276,7 +276,7 @@
         "tex": "\\sin^2\\theta=M/N",
         "read": "sine squared theta equals M over N",
         "meaning": "Defines the search angle \\(\\theta\\) for \\(M\\) marked items among \\(N\\).",
-        "section": "topic-9-2-2"
+        "section": "topic-9-2-1"
       },
       {
         "tex": "O(g(n))",

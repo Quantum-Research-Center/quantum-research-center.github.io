@@ -552,8 +552,37 @@
 <section data-node="chapter-09" data-links="chapter-08"></section>
 
 <section data-node="section-9-1" data-links="section-7-1 section-8-1">
-<article class="tg-slide" id="slide-9-1-mean">
-<h3>Mark by phase, then reflect about the mean</h3>
+<article class="tg-slide" id="slide-9-1-task">
+<h3>Search as a quantum task</h3>
+<table class="tg-slide-table">
+<thead><tr><th></th><th>\(00\)</th><th>\(01\)</th><th>\(10\)</th><th>\(11\)</th></tr></thead>
+<tbody>
+<tr><td>prepare \(\ket s\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td></tr>
+<tr><td>mark with \(O_f\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(-\tfrac12\)</td></tr>
+<tr class="tg-row-warn"><td>probability</td><td>\(\tfrac14\)</td><td>\(\tfrac14\)</td><td>\(\tfrac14\)</td><td>\(\tfrac14\)</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">The oracle writes the answer as a sign, which no measurement sees.</p>
+<div class="tg-narration"><p>A test \(f\) marks some of \(N\) strings, and we can only run it on inputs of our choice. Classically each query checks one string, so finding a marked one takes order \(N\) queries. Quantumly, a query with its target in the minus state is the phase oracle, which negates the marked strings. We know nothing about where they are, so we start from the uniform state, and success means measuring a marked string, with probability \(M/N\) at the start. The oracle alone does not help: a sign changes no probability. The second tool is the reflection about the uniform state, built from Hadamards around a reflection about all zeros; it needs no query. Alternating the two does the search.</p></div>
+</article>
+</section>
+
+<section data-node="section-9-2">
+<article class="tg-slide" id="slide-9-2-plane">
+<h3>The search happens in a plane</h3>
+<figure data-reuse="figure-search-plane"></figure>
+<p class="tg-slide-line">\(\ket s=\cos\theta\,\ket B+\sin\theta\,\ket G\), with \(\sin\theta=\sqrt{M/N}\).</p>
+<div class="tg-narration"><p>With \(N\) labels of which \(M\) are marked, the marked labels share one amplitude and the unmarked another, so group them into unit vectors \(\ket G\) and \(\ket B\). The uniform state lies in the plane they span, at an angle \(\theta\) above \(\ket B\), and measuring it right away succeeds with probability \(\sin^2\theta=M/N\). The goal is now an angle: turn the state from \(\theta\) up to \(\ket G\), at ninety degrees.</p></div>
+</article>
+<article class="tg-slide" id="slide-9-2-rotation">
+<h3>Two reflections make a rotation</h3>
+<p class="tg-slide-eq">\[O_f=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\qquad D=\begin{pmatrix}\cos2\theta&amp;\sin2\theta\\\sin2\theta&amp;-\cos2\theta\end{pmatrix}\]</p>
+<p class="tg-slide-eq">\[G=DO_f=\begin{pmatrix}\cos2\theta&amp;-\sin2\theta\\\sin2\theta&amp;\cos2\theta\end{pmatrix}\]</p>
+<p class="tg-slide-line">Each Grover iteration turns the state by \(2\theta\) toward \(\ket G\).</p>
+<div class="tg-narration"><p>In the basis of \(\ket B\) and \(\ket G\), the oracle keeps \(\ket B\) and negates \(\ket G\): a reflection across \(\ket B\). Writing \(D=2\ket s\bra s-I\) with \(\ket s=\cos\theta\ket B+\sin\theta\ket G\) gives the reflection across \(\ket s\). Their product is the rotation by \(2\theta\), so after \(k\) iterations the state sits at angle \((2k+1)\theta\) and succeeds with probability \(\sin^2((2k+1)\theta)\).</p></div>
+</article>
+<article class="tg-slide" id="slide-9-2-mean">
+<h3>Four items: reflection about the mean</h3>
 <table class="tg-slide-table">
 <thead><tr><th></th><th>\(00\)</th><th>\(01\)</th><th>\(10\)</th><th>\(11\)</th></tr></thead>
 <tbody>
@@ -563,33 +592,15 @@
 </tbody>
 </table>
 <p class="tg-slide-line">\(D\) sends each amplitude \(a_x\) to \(2\mu-a_x\); here the mean \(\mu\) is \(\tfrac14\).</p>
-<div class="tg-narration"><p>One of four labels is marked, and we can recognize it but do not know it. Classically, finding it may take three queries. Start from the uniform state \(\ket s\). The oracle marks by phase, flipping the sign of the marked amplitude, which by itself changes no probability. Now reflect every amplitude about the mean, \(a_x\mapsto2\mu-a_x\). The mean is one quarter, so the unmarked amplitudes go to zero and the marked one to one. One query, and the answer is certain.</p></div>
+<div class="tg-narration"><p>For four items with one marked, \(\theta\) is thirty degrees, so one iteration reaches ninety. In amplitudes it looks like this. On a list of amplitudes, \(D\) reflects each one about the mean, \(a_x\mapsto2\mu-a_x\). For four items, after the oracle the mean is one quarter, so the unmarked amplitudes go to zero and the marked one to one. One query, and the answer is certain.</p></div>
 </article>
-<article class="tg-slide" id="slide-9-1-circuit">
+<article class="tg-slide" id="slide-9-2-circuit">
 <h3>The whole two-qubit search</h3>
 <figure data-reuse="figure-grover-four"></figure>
-<p class="tg-slide-line">Hadamards prepare, CZ marks \(\ket{11}\), and the Chapter 8 circuit reflects.</p>
-<div class="tg-narration"><p>Here is the same computation as a circuit, for the marked label \(11\). Hadamards prepare \(\ket s\). A controlled-\(Z\) is the oracle: it changes the sign of \(\ket{11}\) alone. The reflection about the mean is the circuit from Chapter 8, Hadamards around a sign change on \(\ket{00}\). Both measured bits come out one.</p></div>
+<p class="tg-slide-line">Hadamards prepare, CZ marks \(\ket{11}\), and the conjugated circuit reflects about \(\ket s\).</p>
+<div class="tg-narration"><p>Here is the same computation as a circuit, for the marked label \(11\). Hadamards prepare \(\ket s\). A controlled-\(Z\) is the oracle: it changes the sign of \(\ket{11}\) alone. The reflection about the mean is the conjugated circuit, Hadamards around a sign change on \(\ket{00}\). Both measured bits come out one.</p></div>
 </article>
-</section>
-
-<section data-node="section-9-2">
-<article class="tg-slide" id="slide-9-2-plane">
-<h3>The search happens in a plane</h3>
-<figure data-reuse="figure-search-plane"></figure>
-<p class="tg-slide-line">\(\ket s=\cos\theta\,\ket B+\sin\theta\,\ket G\), with \(\sin\theta=\sqrt{M/N}\).</p>
-<div class="tg-narration"><p>With \(N\) labels of which \(M\) are marked, group the marked labels into one unit vector \(\ket G\) and the unmarked into \(\ket B\). The uniform state lies in the plane they span, at an angle \(\theta\) above \(\ket B\), and measuring it right away succeeds with probability \(\sin^2\theta=M/N\). Both the oracle and the reflection \(D\) keep this plane, so however large \(N\) is, the whole computation is a motion in two dimensions.</p></div>
-</article>
-<article class="tg-slide" id="slide-9-2-rotation">
-<h3>Two reflections make a rotation</h3>
-<figure data-figure="subsections/topic-9-2-3.svg"></figure>
-<p class="tg-slide-line">Each Grover iteration \(DO_f\) turns the state by \(2\theta\) toward \(\ket G\).</p>
-<div class="tg-narration"><p>In the plane, the oracle is a mirror across \(\ket B\), since it negates only the marked direction, and \(D\) is a mirror across \(\ket s\). Two reflections in succession make a rotation by twice the angle between the mirrors. So each iteration of oracle and reflection rotates the state by \(2\theta\) toward the marked direction.</p></div>
-</article>
-</section>
-
-<section data-node="section-9-3">
-<article class="tg-slide" id="slide-9-3-curve">
+<article class="tg-slide" id="slide-9-2-curve">
 <h3>When to stop</h3>
 <svg class="tg-svg cx-svg" viewBox="0 0 900 400" role="img" aria-label="Success probability after k iterations for 64 items with one marked: 0.016, 0.135, 0.344, 0.591, 0.816, 0.964, 0.997 at k equal to 6, then falling to 0.907, 0.718, 0.475, 0.238, 0.066 and 0.000 at k equal to 12.">
 <line class="cx-axis" x1="100" y1="320" x2="860" y2="320"/><line class="cx-axis" x1="100" y1="320" x2="100" y2="50"/>
@@ -620,7 +631,7 @@
 <p class="tg-slide-line">Stop near \(k\approx\pi/(4\theta)\), about \(\tfrac\pi4\sqrt{N/M}\) iterations.</p>
 <div class="tg-narration"><p>After \(k\) iterations the angle from \(\ket B\) is \((2k+1)\theta\), so the success probability is \(\sin^2((2k+1)\theta)\). With sixty-four labels and one marked, \(\sin\theta\) is one eighth. The probability climbs to about 0.997 at six iterations, and then falls again, almost to zero at twelve. Iterating past the peak rotates the state beyond the marked direction, so stopping at the right moment is part of the algorithm. The number of iterations is of order \(\sqrt{N/M}\), against order \(N/M\) classical queries.</p></div>
 </article>
-<article class="tg-slide" id="slide-9-3-circuit">
+<article class="tg-slide" id="slide-9-2-unknown">
 <h3>Unknown number of solutions</h3>
 <figure data-reuse="figure-grover-circuit"></figure>
 <p class="tg-slide-line">Random iteration counts and a verifying query keep the cost of order \(\sqrt{N/M}\).</p>
@@ -628,8 +639,8 @@
 </article>
 </section>
 
-<section data-node="section-9-4" data-links="section-8-1">
-<article class="tg-slide" id="slide-9-4-round">
+<section data-node="section-9-3" data-links="section-8-1">
+<article class="tg-slide" id="slide-9-3-round">
 <h3>Amplitude amplification</h3>
 <figure data-reuse="figure-amplification-round"></figure>
 <p class="tg-slide-line">Order \(1/\sqrt p\) rounds instead of \(1/p\) repetitions.</p>
@@ -665,7 +676,7 @@
 </article>
 </section>
 
-<section data-node="section-10-3" data-links="section-9-3">
+<section data-node="section-10-3" data-links="section-9-2">
 <article class="tg-slide" id="slide-10-3-model">
 <h3>A lower bound covers every algorithm</h3>
 <figure data-reuse="figure-query-circuit"></figure>

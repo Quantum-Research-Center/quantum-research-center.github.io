@@ -331,58 +331,28 @@
   },
   "topic-9-1-2": {
     "foundation": "For \\(N=4\\) with the label \\(01\\) marked, write the amplitudes after preparing the uniform superposition and applying the phase oracle.",
-    "application": "For \\(N=8\\) with one marked label, what are the amplitudes after preparation and marking, and what is the probability of measuring the marked label?",
+    "application": "For \\(N=4\\), write \\(D=2\\ket s\\bra s-I\\) as a \\(4\\times4\\) matrix, and apply it to \\(\\ket{00}\\).",
     "challenge": "Show that applying the phase oracle any number of times, with nothing in between, never changes any measurement probability."
-  },
-  "topic-9-1-3": {
-    "foundation": "Reflect the amplitudes \\(\\tfrac12(1,-1,1,1)\\) about their mean.",
-    "application": "For \\(N=8\\) with one marked label, compute the amplitudes after one marking and one reflection about the mean, and the success probability.",
-    "challenge": "Show directly from \\(a_x\\mapsto2\\mu-a_x\\) that reflection about the mean preserves the sum of squared amplitudes, for real amplitudes."
   },
   "topic-9-2-1": {
     "foundation": "For \\(N=8\\) with the marked labels \\(011\\) and \\(101\\), write \\(\\ket G\\) and \\(\\ket B\\).",
     "application": "For \\(N=8\\) and \\(M=2\\), write \\(\\ket s\\) as a combination of \\(\\ket G\\) and \\(\\ket B\\).",
-    "challenge": "Show that the oracle \\(O_f\\) and the reflection \\(D=2\\ket s\\bra s-I\\) both map the plane of \\(\\ket G\\) and \\(\\ket B\\) into itself, by computing their action on \\(\\ket G\\) and \\(\\ket B\\)."
+    "challenge": "For a state \\(\\beta\\ket B+\\gamma\\ket G\\), show that a measurement that finds a marked label is equally likely to have found each of the \\(M\\) marked labels, and that a measurement that fails is equally likely to give each unmarked label."
   },
   "topic-9-2-2": {
-    "foundation": "Find the angle \\(\\theta\\) for \\(N=16\\) with \\(M=1\\), and for \\(N=8\\) with \\(M=2\\).",
-    "application": "For \\(N=8\\) and \\(M=2\\), how many iterations give success with certainty?",
+    "foundation": "For \\(N=4\\) with the marked label \\(01\\), trace the four amplitudes through one Grover iteration.",
+    "application": "For \\(N=8\\) with one marked label, compute the amplitudes after one marking and one reflection about the mean, and the success probability.",
     "challenge": "Show that, for \\(0\\lt M\\lt N\\), exactly one Grover iteration gives certain success precisely when \\(M/N=1/4\\)."
   },
   "topic-9-2-3": {
-    "foundation": "For \\(N=16\\) and \\(M=1\\), by how many degrees does each Grover iteration rotate the state?",
-    "application": "For \\(N=16\\) and \\(M=1\\), give the angle of the state and the success probability after \\(1\\), \\(2\\), \\(3\\), and \\(4\\) iterations.",
-    "challenge": "In the plane with the bad direction as the first axis and the good direction as the second, reflection across the line at angle \\(\\alpha\\) is \\(\\begin{pmatrix}\\cos2\\alpha&\\sin2\\alpha\\\\\\sin2\\alpha&-\\cos2\\alpha\\end{pmatrix}\\). Verify that reflecting across the bad axis and then across \\(\\ket s\\) is a rotation by \\(2\\theta\\)."
-  },
-  "topic-9-3-1": {
     "foundation": "For \\(N=16\\) and \\(M=1\\), compute \\(p_k=\\sin^2\\bigl((2k+1)\\theta\\bigr)\\) for \\(k=0\\) and \\(k=3\\).",
-    "application": "For \\(N=64\\) and \\(M=1\\), which number of iterations maximizes the success probability, and what is that probability?",
-    "challenge": "Show that, given success, the measured label is uniformly distributed over the \\(M\\) marked labels, and that, given failure, it is uniform over the unmarked labels."
-  },
-  "topic-9-3-2": {
-    "foundation": "For \\(N=4\\) and \\(M=1\\), compute the success probability after three iterations.",
     "application": "A search has \\(N=16\\) items. You plan three Grover iterations assuming one marked item, but there are actually four. What success probability do three iterations give? How many iterations would work if you knew there were four?",
     "challenge": "Show that the sequence of success probabilities \\(p_0,p_1,p_2,\\dots\\) is periodic when \\(\\theta\\) is a rational multiple of \\(\\pi\\), and find the period for \\(N=4\\), \\(M=1\\)."
   },
-  "topic-9-3-3": {
-    "foundation": "An algorithm succeeds with probability \\(p\\) per attempt and checks its candidate with one query. How many attempts does it need on average to find a marked label?",
-    "application": "For \\(N=1024\\), the iteration count tuned for \\(M=1\\) is \\(k=25\\). What is the success probability if in fact \\(M=4\\)?",
-    "challenge": "Each verified attempt succeeds with probability at least \\(1/4\\), independently. Show that \\(t\\) attempts all fail with probability at most \\((3/4)^t\\), and find the smallest \\(t\\) for which this is below \\(10^{-6}\\)."
-  },
-  "topic-9-4-1": {
-    "foundation": "A preparation succeeds with probability \\(p=1/9\\). Find \\(\\theta\\) and the amplitudes of \\(\\ket G\\) and \\(\\ket B\\).",
-    "application": "For \\(p=1/9\\), how many amplification iterations maximize success, and what is the success probability?",
-    "challenge": "A one-qubit preparation \\(A\\) gives \\(A\\ket0=\\tfrac{\\sqrt3}2\\ket0+\\tfrac12\\ket1\\), and success means outcome \\(1\\). Show that one amplification iteration succeeds with certainty, even though this preparation is not uniform."
-  },
-  "topic-9-4-2": {
-    "foundation": "For \\(A=H\\) on one qubit, write \\(R_\\psi=A(2\\ket0\\bra0-I)A^\\dagger\\) as a matrix.",
-    "application": "Show that \\(A(2\\ket0\\bra0-I)A^\\dagger=2\\ket\\psi\\bra\\psi-I\\) when \\(A\\ket0=\\ket\\psi\\), and that it is unitary.",
-    "challenge": "Why can the reflection \\(R_\\psi\\) not be replaced by measuring whether the prepared state succeeded? Show that measuring after each oracle step makes the success probability stay at \\(p\\)."
-  },
-  "topic-9-4-3": {
-    "foundation": "For \\(p=0.01\\), compare the number of independent trials needed for a reasonable chance of success with the number of amplification iterations.",
+  "topic-9-3-1": {
+    "foundation": "A one-qubit preparation \\(A\\) gives \\(A\\ket0=\\tfrac{\\sqrt3}2\\ket0+\\tfrac12\\ket1\\), and success means outcome \\(1\\). Show that one amplification iteration succeeds with certainty, even though this preparation is not uniform.",
     "application": "Preparing \\(A\\) costs \\(100\\) gates and the success test \\(20\\) gates. For \\(p=10^{-4}\\), compare the total cost of about \\(1/p\\) independent trials, each a preparation and a test, with about \\(\\tfrac\\pi4/\\sqrt p\\) amplification iterations, each using \\(A\\), \\(A^\\dagger\\), and the test.",
-    "challenge": "Preparing an arbitrary list of \\(N\\) amplitudes costs about \\(N\\) gates. For a search among \\(N\\) items with one marked item, so that \\(p=1/N\\), compare the cost of amplitude amplification with a classical scan of the list."
+    "challenge": "Why can the reflection \\(R_\\psi\\) not be replaced by measuring whether the prepared state succeeded? Show that measuring after each oracle step makes the success probability stay at \\(p\\)."
   },
   "topic-8-1-1": {
     "foundation": "Show that \\(HXH=Z\\) by applying \\(H\\), then \\(X\\), then \\(H\\) to \\(\\ket0\\) and to \\(\\ket1\\).",
@@ -425,8 +395,8 @@
     "challenge": "Explain why the universality argument fails if the only gates are CNOT, \\(H\\), and \\(X\\)."
   },
   "topic-8-5-1": {
-    "foundation": "In the Cosine–Sine Decomposition of a two-qubit unitary \\(U\\), how many singly controlled single-qubit gates appear, and which wire is the target of each?",
-    "application": "Compute the Cosine–Sine Decomposition of the two-qubit \\(\\mathrm{SWAP}\\) gate (identify \\(L_0,L_1,R_0,R_1\\) and the angles \\(\\theta_0,\\theta_1\\)).",
+    "foundation": "In the Cosine\u2013Sine Decomposition of a two-qubit unitary \\(U\\), how many singly controlled single-qubit gates appear, and which wire is the target of each?",
+    "application": "Compute the Cosine\u2013Sine Decomposition of the two-qubit \\(\\mathrm{SWAP}\\) gate (identify \\(L_0,L_1,R_0,R_1\\) and the angles \\(\\theta_0,\\theta_1\\)).",
     "challenge": "Verify by induction that the recurrence \\(T(1)=1\\), \\(T(n)=4T(n-1)+2^{n-1}\\) has the closed-form solution \\(T(n)=2\\cdot 4^{n-1}-2^{n-1}=N(N-1)/2\\) for \\(N=2^n\\)."
   },
   "topic-8-3-3": {

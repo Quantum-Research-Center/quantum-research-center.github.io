@@ -84,6 +84,7 @@ html[data-theme="dark"] .tg-explore{--tg-ch-1:#338ced;--tg-ch-2:#e76624;--tg-ch-
 .tg-slide>svg.tg-svg .tg-tiny{font-size:16px}
 .tg-slide>svg.tg-svg .tg-big{font-size:32px}
 .tg-live .tg-slide>figure :is(select,input,button){font:inherit}
+.tg-slide>p.tg-slide-eq{margin:18px 0 0;font-size:30px;text-align:center}
 .tg-slide-line{margin:8px 0 0;font:24px/1.4 var(--reading-font,Georgia,serif);color:var(--ink,#272c30);text-align:center}
 .tg-slide-foot{margin:10px 0 0;display:flex;justify-content:space-between;gap:20px;font:15px var(--sans,system-ui);color:var(--tg-muted)}
 .tg-flag{color:var(--tg-warm);font-weight:600}

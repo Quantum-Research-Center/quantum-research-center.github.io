@@ -331,58 +331,28 @@
   },
   "topic-9-1-2": {
     "foundation": "\\(\\tfrac12(1,-1,1,1)\\), in the order \\(00,01,10,11\\).",
-    "application": "Every amplitude is \\(1/\\sqrt8\\), except the marked one, which is \\(-1/\\sqrt8\\). The marked label is measured with probability \\(1/8\\), the same as before marking.",
+    "application": "Every entry of \\(\\ket s\\bra s\\) is \\(\\tfrac14\\), so \\(D\\) has \\(-\\tfrac12\\) on the diagonal and \\(\\tfrac12\\) everywhere else. Its first column gives \\(D\\ket{00}=\\tfrac12(-1,1,1,1)\\). Equivalently, the amplitudes \\((1,0,0,0)\\) have mean \\(\\tfrac14\\), and \\(2\\mu-a_x\\) gives the same list.",
     "challenge": "\\(O_f\\) multiplies each amplitude by \\(\\pm1\\), so it leaves every magnitude unchanged. Moreover \\(O_f^2=I\\), so any number of applications equals \\(I\\) or \\(O_f\\). The probabilities never change; an operation that mixes amplitudes is needed."
-  },
-  "topic-9-1-3": {
-    "foundation": "The mean is \\(\\tfrac14\\). The entries \\(\\tfrac12\\) become \\(2\\cdot\\tfrac14-\\tfrac12=0\\), and \\(-\\tfrac12\\) becomes \\(\\tfrac12+\\tfrac12=1\\). The result is \\((0,1,0,0)\\): the marked label \\(01\\) with certainty.",
-    "application": "Write \\(a=1/\\sqrt8\\). After marking, seven amplitudes are \\(a\\) and one is \\(-a\\), so the mean is \\(6a/8=3a/4\\). The unmarked amplitudes become \\(3a/2-a=a/2\\), and the marked one becomes \\(3a/2+a=5a/2\\). The success probability is \\((5a/2)^2=25/32\\approx0.78\\), up from \\(1/8\\). The seven unmarked probabilities, \\(1/32\\) each, account for the remaining \\(7/32\\).",
-    "challenge": "\\(\\sum_x(2\\mu-a_x)^2=\\sum_x\\bigl(4\\mu^2-4\\mu a_x+a_x^2\\bigr)=4N\\mu^2-4\\mu\\cdot N\\mu+\\sum_xa_x^2=\\sum_xa_x^2\\), using \\(\\sum_xa_x=N\\mu\\)."
   },
   "topic-9-2-1": {
     "foundation": "\\(\\ket G=(\\ket{011}+\\ket{101})/\\sqrt2\\), and \\(\\ket B\\) is the equal superposition of the other six labels, each with amplitude \\(1/\\sqrt6\\).",
     "application": "\\(\\ket s=\\sqrt{2/8}\\,\\ket G+\\sqrt{6/8}\\,\\ket B=\\tfrac12\\ket G+\\tfrac{\\sqrt3}2\\ket B\\).",
-    "challenge": "\\(O_f\\ket G=-\\ket G\\) and \\(O_f\\ket B=\\ket B\\). With \\(\\ket s=\\sin\\theta\\ket G+\\cos\\theta\\ket B\\), we have \\(\\braket sG=\\sin\\theta\\) and \\(\\braket sB=\\cos\\theta\\), so \\(D\\ket G=2\\sin\\theta\\ket s-\\ket G\\) and \\(D\\ket B=2\\cos\\theta\\ket s-\\ket B\\). Both are combinations of \\(\\ket G\\) and \\(\\ket B\\), so the state never leaves their plane."
+    "challenge": "\\(\\ket G\\) gives every marked label the amplitude \\(1/\\sqrt M\\), so in \\(\\beta\\ket B+\\gamma\\ket G\\) each marked label has amplitude \\(\\gamma/\\sqrt M\\) and probability \\(\\gamma^2/M\\). Success has probability \\(\\gamma^2\\), so given success each marked label has probability \\((\\gamma^2/M)/\\gamma^2=1/M\\). The same argument with \\(\\ket B\\) gives probability \\(1/(N-M)\\) for each unmarked label, given failure."
   },
   "topic-9-2-2": {
-    "foundation": "For \\(N=16\\), \\(M=1\\): \\(\\sin\\theta=1/4\\), so \\(\\theta\\approx14.5^\\circ\\). For \\(N=8\\), \\(M=2\\): \\(\\sin\\theta=1/2\\), so \\(\\theta=30^\\circ\\).",
-    "application": "\\(\\theta=30^\\circ\\), as for \\(N=4\\), \\(M=1\\). One iteration turns the state to \\(3\\theta=90^\\circ\\), the good direction, so one iteration succeeds with certainty.",
+    "foundation": "After the oracle the amplitudes are \\(\\tfrac12(1,-1,1,1)\\), with mean \\(\\tfrac14\\). Reflecting about the mean sends each \\(\\tfrac12\\) to \\(2\\cdot\\tfrac14-\\tfrac12=0\\) and \\(-\\tfrac12\\) to \\(\\tfrac12+\\tfrac12=1\\). The result is \\((0,1,0,0)\\): the marked label \\(01\\) with certainty.",
+    "application": "Write \\(a=1/\\sqrt8\\). After marking, seven amplitudes are \\(a\\) and one is \\(-a\\), so the mean is \\(6a/8=3a/4\\). The unmarked amplitudes become \\(3a/2-a=a/2\\), and the marked one becomes \\(3a/2+a=5a/2\\). The success probability is \\((5a/2)^2=25/32\\approx0.78\\), up from \\(1/8\\). The seven unmarked probabilities, \\(1/32\\) each, account for the remaining \\(7/32\\).",
     "challenge": "After one iteration the success probability is \\(\\sin^2(3\\theta)\\), which equals \\(1\\) when \\(3\\theta=\\pi/2+j\\pi\\). For \\(0\\lt\\theta\\lt\\pi/2\\) this gives \\(\\theta=\\pi/6\\) only, since the next solution, \\(\\theta=\\pi/2\\), would mean \\(M=N\\). And \\(\\sin^2(\\pi/6)=1/4=M/N\\)."
   },
   "topic-9-2-3": {
-    "foundation": "By \\(2\\theta\\approx29^\\circ\\), where \\(\\sin\\theta=1/4\\).",
-    "application": "The angle after \\(k\\) iterations is \\((2k+1)\\theta\\), with \\(\\theta\\approx14.48^\\circ\\): about \\(43.4^\\circ\\), \\(72.4^\\circ\\), \\(101.3^\\circ\\), and \\(130.3^\\circ\\). The success probabilities \\(\\sin^2\\) of these angles are about \\(0.47\\), \\(0.91\\), \\(0.96\\), and \\(0.58\\). The best is three iterations; the fourth overshoots.",
-    "challenge": "The first reflection, across \\(\\alpha=0\\), is \\(\\operatorname{diag}(1,-1)\\). The second, across \\(\\alpha=\\theta\\), multiplies it on the left: \\(\\begin{pmatrix}\\cos2\\theta&\\sin2\\theta\\\\\\sin2\\theta&-\\cos2\\theta\\end{pmatrix}\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}=\\begin{pmatrix}\\cos2\\theta&-\\sin2\\theta\\\\\\sin2\\theta&\\cos2\\theta\\end{pmatrix}\\), the rotation by \\(2\\theta\\)."
-  },
-  "topic-9-3-1": {
     "foundation": "With \\(\\sin\\theta=1/4\\): \\(p_0=1/16\\), and \\(p_3=\\sin^2(7\\theta)\\approx\\sin^2(101.3^\\circ)\\approx0.96\\).",
-    "application": "\\(\\sin\\theta=1/8\\), so \\(\\theta\\approx7.18^\\circ\\), and \\(\\pi/(4\\theta)-1/2\\approx5.8\\). Comparing neighbours: \\(k=5\\) gives \\(\\sin^2(79^\\circ)\\approx0.96\\), and \\(k=6\\) gives \\(\\sin^2(93.4^\\circ)\\approx0.997\\). The best is \\(k=6\\), with success probability about \\(0.997\\).",
-    "challenge": "The state is always \\(\\sin\\bigl((2k+1)\\theta\\bigr)\\ket G+\\cos\\bigl((2k+1)\\theta\\bigr)\\ket B\\), and \\(\\ket G\\) gives every marked label the same amplitude \\(1/\\sqrt M\\). So all marked labels have equal probability \\(\\sin^2\\bigl((2k+1)\\theta\\bigr)/M\\), and given success each has probability \\(1/M\\). The same argument with \\(\\ket B\\) applies to failure."
-  },
-  "topic-9-3-2": {
-    "foundation": "\\(\\theta=30^\\circ\\), so the angle is \\(7\\theta=210^\\circ\\), and \\(\\sin^2210^\\circ=1/4\\): no better than guessing.",
     "application": "With \\(M=4\\), \\(\\sin\\theta=\\sqrt{4/16}=1/2\\), so \\(\\theta=\\pi/6\\). Three iterations give \\(\\sin^2(7\\pi/6)=1/4\\). One iteration gives \\(\\sin^2(3\\pi/6)=1\\). More marked items do not guarantee better performance with a fixed iteration count: they change the rotation angle, so the stopping time must change too.",
     "challenge": "\\(p_k=\\sin^2\\bigl((2k+1)\\theta\\bigr)\\), and \\(\\sin^2\\) repeats when its argument changes by \\(\\pi\\). Each iteration adds \\(2\\theta\\), so \\(p_{k+j}=p_k\\) whenever \\(2j\\theta\\) is a multiple of \\(\\pi\\). For \\(\\theta=\\pi/6\\), \\(2j\\theta=j\\pi/3\\), first a multiple of \\(\\pi\\) at \\(j=3\\). The sequence is \\(\\tfrac14,1,\\tfrac14,\\tfrac14,1,\\tfrac14,\\dots\\), with period \\(3\\)."
   },
-  "topic-9-3-3": {
-    "foundation": "The attempts are independent, so the number needed is geometric with mean \\(1/p\\). Because each candidate is checked, the algorithm never reports a wrong label.",
-    "application": "For \\(M=4\\), \\(\\sin\\theta=\\sqrt{4/1024}=1/16\\), and \\(51\\theta\\approx51\\times3.58^\\circ\\approx182.7^\\circ\\), so the success probability is \\(\\sin^2(182.7^\\circ)\\approx0.002\\). Tuned for \\(M=1\\) it would be about \\(0.999\\). Guessing \\(M\\) wrong can make the search almost certain to fail.",
-    "challenge": "Each attempt fails with probability at most \\(3/4\\), and independent failures multiply, so all \\(t\\) fail with probability at most \\((3/4)^t\\). We need \\(t\\ln(3/4)\\lt\\ln10^{-6}\\), that is, \\(t\\gt\\ln10^{-6}/\\ln(3/4)\\approx48.0\\), so \\(t=49\\)."
-  },
-  "topic-9-4-1": {
-    "foundation": "\\(\\sin\\theta=\\sqrt p=1/3\\), so \\(\\theta\\approx19.5^\\circ\\). The amplitudes are \\(\\sqrt p=1/3\\) and \\(\\sqrt{1-p}=2\\sqrt2/3\\).",
-    "application": "The angle after \\(k\\) iterations is \\((2k+1)\\theta\\): about \\(58.4^\\circ\\) for \\(k=1\\) and \\(97.4^\\circ\\) for \\(k=2\\). The success probabilities are about \\(0.73\\) and \\(0.98\\), so \\(k=2\\) is best.",
-    "challenge": "\\(p=1/4\\), so \\(\\theta=30^\\circ\\), and one iteration turns the state to \\(90^\\circ\\), the good direction. Directly: \\(I-2P_G=Z\\) gives \\(\\ket v=\\tfrac{\\sqrt3}2\\ket0-\\tfrac12\\ket1\\). Then \\(R_\\psi\\ket v=2\\ket\\psi\\braket\\psi v-\\ket v\\) with \\(\\braket\\psi v=\\tfrac34-\\tfrac14=\\tfrac12\\), giving \\(\\ket\\psi-\\ket v=\\ket1\\)."
-  },
-  "topic-9-4-2": {
-    "foundation": "Here \\(\\ket\\psi=\\ket+\\), and \\(R_\\psi=2\\ket+\\bra+-I=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}-I=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}=X\\).",
-    "application": "\\(A\\ket0\\bra0A^\\dagger=(A\\ket0)(A\\ket0)^\\dagger=\\ket\\psi\\bra\\psi\\), and \\(AIA^\\dagger=AA^\\dagger=I\\), so the product is \\(2\\ket\\psi\\bra\\psi-I\\). It is a product of three unitaries, since \\(2\\ket0\\bra0-I=\\operatorname{diag}(1,-1,\\dots,-1)\\) is unitary, and so it is unitary.",
-    "challenge": "Measuring the prepared state \\(\\sqrt p\\ket G+\\sqrt{1-p}\\ket B\\) gives success with probability \\(p\\) and leaves a single outcome. Repeating preparation and measurement just gives independent trials, each with success \\(p\\). The reflection instead rotates the whole state toward \\(\\ket G\\); measurement destroys the superposition that the rotation acts on."
-  },
-  "topic-9-4-3": {
-    "foundation": "Trials: about \\(1/p=100\\). Amplification: about \\(\\tfrac\\pi4/\\sqrt p\\approx8\\) iterations, each using \\(A\\), \\(A^\\dagger\\), and the success test.",
+  "topic-9-3-1": {
+    "foundation": "\\(p=1/4\\), so \\(\\theta=30^\\circ\\), and one iteration turns the state to \\(90^\\circ\\), the good direction. Directly: \\(I-2P_G=Z\\) gives \\(\\ket v=\\tfrac{\\sqrt3}2\\ket0-\\tfrac12\\ket1\\). Then \\(R_\\psi\\ket v=2\\ket\\psi\\braket\\psi v-\\ket v\\) with \\(\\braket\\psi v=\\tfrac34-\\tfrac14=\\tfrac12\\), giving \\(\\ket\\psi-\\ket v=\\ket1\\).",
     "application": "Trials: \\(10^4\\times120=1.2\\times10^6\\) gates. Amplification: \\(\\tfrac\\pi4\\times100\\approx79\\) iterations of \\(100+100+20=220\\) gates, about \\(1.7\\times10^4\\) gates, roughly \\(70\\) times fewer.",
-    "challenge": "Amplification needs about \\(\\sqrt N\\) iterations, and each uses the preparation, costing about \\(N\\), so the total is about \\(N\\sqrt N\\). A classical scan of the list costs about \\(N\\). If the data must be loaded this way, amplification is slower: the advantage depends on the preparation being cheap."
+    "challenge": "Measuring the prepared state \\(\\sqrt p\\ket G+\\sqrt{1-p}\\ket B\\) gives success with probability \\(p\\) and leaves a single outcome. Repeating preparation and measurement just gives independent trials, each with success \\(p\\). The reflection instead rotates the whole state toward \\(\\ket G\\); measurement destroys the superposition that the rotation acts on."
   },
   "topic-8-1-1": {
     "foundation": "\\(\\ket0\\to\\ket+\\to\\ket+\\to\\ket0\\) and \\(\\ket1\\to\\ket-\\to-\\ket-\\to-\\ket1\\). The result keeps \\(\\ket0\\) and negates \\(\\ket1\\), which is what \\(Z\\) does.",

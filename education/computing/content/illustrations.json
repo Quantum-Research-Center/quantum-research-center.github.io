@@ -23,7 +23,7 @@
   },
   "topic-2-1-2": {
     "kind": "table",
-    "title": "AND as a complete input–output specification",
+    "title": "AND as a complete input\u2013output specification",
     "caption": "The truth table lists four possible inputs. Only the input \\(11\\) produces one; a circuit must implement all four rows.",
     "headers": [
       "\\(x\\)",
@@ -665,7 +665,7 @@
   "topic-6-3-3": {
     "kind": "circuit",
     "title": "Local operations and remote readout",
-    "caption": "H and CNOT prepare the shared Bell pair. Alice’s local gate UA cannot affect Bob’s outcome probabilities, even when Bob chooses a different readout gate V.",
+    "caption": "H and CNOT prepare the shared Bell pair. Alice\u2019s local gate UA cannot affect Bob\u2019s outcome probabilities, even when Bob chooses a different readout gate V.",
     "circuits": [
       {
         "inputs": [
@@ -720,7 +720,7 @@
           ]
         ],
         "notes": [
-          "Alice’s result is not sent to Bob.",
+          "Alice\u2019s result is not sent to Bob.",
           "\\(p(b=0)=p(b=1)=1/2\\)"
         ],
         "outputs": [
@@ -735,7 +735,7 @@
   "topic-7-2-3": {
     "kind": "circuit",
     "title": "Interfere the input branches",
-    "caption": "After \\(U_f\\), H on each input combines contributions from all four inputs. A constant \\(f\\) returns the readout 00 with certainty; for AND the target’s record keeps the branches apart, and 00 has probability \\(5/8\\).",
+    "caption": "After \\(U_f\\), H on each input combines contributions from all four inputs. A constant \\(f\\) returns the readout 00 with certainty; for AND the target\u2019s record keeps the branches apart, and 00 has probability \\(5/8\\).",
     "circuits": [
       {
         "inputs": [
@@ -862,134 +862,6 @@
         "label": "",
         "bundles": [
           2
-        ]
-      }
-    ]
-  },
-  "topic-9-2-2": {
-    "kind": "circuit",
-    "title": "Readout before amplification",
-    "caption": "Measuring the uniform preparation succeeds with probability M/N. The angle in the text describes this circuit’s initial amplitudes, not a second register.",
-    "circuits": [
-      {
-        "inputs": [
-          "\\(\\ket{0^n}\\)"
-        ],
-        "steps": [
-          [
-            {
-              "label": "\\(H^{\\otimes n}\\)",
-              "wires": [
-                0
-              ]
-            }
-          ],
-          [
-            {
-              "kind": "measure",
-              "wires": [
-                0
-              ]
-            }
-          ]
-        ],
-        "notes": [
-          "\\(\\ket s=\\sin\\theta\\ket G+\\cos\\theta\\ket B,\\quad \\sin^2\\theta=M/N\\)"
-        ],
-        "outputs": [
-          "x"
-        ],
-        "label": "",
-        "bundles": [
-          0
-        ]
-      }
-    ]
-  },
-  "topic-9-2-3": {
-    "kind": "circuit",
-    "title": "One pair of reflections",
-    "caption": "On a bundled register the oracle acts first and D second. Their product rotates the two-component state by 2 theta; D is the reflection about the prepared uniform state.",
-    "circuits": [
-      {
-        "inputs": [
-          "\\(\\ket s\\)"
-        ],
-        "steps": [
-          [
-            {
-              "label": "\\(O_f\\)",
-              "wires": [
-                0
-              ]
-            }
-          ],
-          [
-            {
-              "label": "D",
-              "wires": [
-                0
-              ]
-            }
-          ]
-        ],
-        "notes": [
-          "\\(\\sin\\theta\\ket G+\\cos\\theta\\ket B\\longmapsto\\sin(3\\theta)\\ket G+\\cos(3\\theta)\\ket B\\)"
-        ],
-        "outputs": [
-          ""
-        ],
-        "label": "",
-        "bundles": [
-          0
-        ]
-      }
-    ]
-  },
-  "topic-9-3-1": {
-    "kind": "circuit",
-    "title": "Repeated Grover iterations",
-    "caption": "The repeated gate denotes k uses of the oracle-and-reflection pair, not one elementary gate. Measure only after these coherent iterations.",
-    "circuits": [
-      {
-        "inputs": [
-          "\\(\\ket{0^n}\\)"
-        ],
-        "steps": [
-          [
-            {
-              "label": "\\(H^{\\otimes n}\\)",
-              "wires": [
-                0
-              ]
-            }
-          ],
-          [
-            {
-              "label": "\\((DO_f)^{k}\\)",
-              "wires": [
-                0
-              ]
-            }
-          ],
-          [
-            {
-              "kind": "measure",
-              "wires": [
-                0
-              ]
-            }
-          ]
-        ],
-        "notes": [
-          "\\(p_k=\\sin^2((2k+1)\\theta),\\quad \\sin^2\\theta=M/N\\)"
-        ],
-        "outputs": [
-          "x"
-        ],
-        "label": "",
-        "bundles": [
-          0
         ]
       }
     ]
@@ -1496,7 +1368,7 @@
     "title": "A derivation generates a string",
     "caption": "Apply \\(S\\to aSb\\) twice, then \\(S\\to\\) empty string. This demonstrates generation of \\(aabb\\); it does not yet give a procedure for rejecting arbitrary strings.",
     "height": 440,
-    "summary": "Parse tree. The start symbol S expands by S → aSb into a, S, b; the inner S expands the same way; the innermost S becomes the empty string. Reading the leaves from left to right gives aabb.",
+    "summary": "Parse tree. The start symbol S expands by S \u2192 aSb into a, S, b; the inner S expands the same way; the innermost S becomes the empty string. Reading the leaves from left to right gives aabb.",
     "nodes": [
       {
         "id": "s25085",
@@ -1769,7 +1641,7 @@
     "title": "Use conjugation when normalizing",
     "caption": "For the complex vector \\((3,4i)\\), the squared norm is \\(9+16=25\\). Dividing by five gives a unit vector; the imaginary coordinate contributes positively to its norm.",
     "height": 360,
-    "summary": "Two ways to square the length of v = (3, 4i). Transpose only: 3·3 + (4i)(4i) = 9 − 16 = −7, which cannot be a squared length. Conjugate transpose: 9 + 16 = 25, so the norm is 5 and v/5 = (3/5, 4i/5) is a unit vector.",
+    "summary": "Two ways to square the length of v = (3, 4i). Transpose only: 3\u00b73 + (4i)(4i) = 9 \u2212 16 = \u22127, which cannot be a squared length. Conjugate transpose: 9 + 16 = 25, so the norm is 5 and v/5 = (3/5, 4i/5) is a unit vector.",
     "shapes": [
       {
         "type": "line",
@@ -2014,7 +1886,7 @@
     "title": "Queries can increase polynomial degree",
     "caption": "Starting from amplitudes independent of hidden input bits, each Boolean query raises their degree by at most one. Squaring magnitudes gives the factor of two for acceptance probabilities.",
     "height": 330,
-    "summary": "A query algorithm alternates input-independent unitaries U0, U1, …, UT with T queries O_x, then measures. Below each stage is the largest possible degree of the amplitudes as polynomials in the input bits: 0 at the start, rising by at most one at each query and unchanged by each U. The acceptance probability, a sum of squared magnitudes, has degree at most 2T.",
+    "summary": "A query algorithm alternates input-independent unitaries U0, U1, \u2026, UT with T queries O_x, then measures. Below each stage is the largest possible degree of the amplitudes as polynomials in the input bits: 0 at the start, rising by at most one at each query and unchanged by each U. The acceptance probability, a sum of squared magnitudes, has degree at most 2T.",
     "shapes": [
       {
         "type": "line",
@@ -2325,7 +2197,7 @@
       {
         "x": 380,
         "y": 195,
-        "text": "⋮"
+        "text": "\u22ee"
       },
       {
         "x": 380,
@@ -2384,7 +2256,7 @@
       {
         "x": 170,
         "y": 195,
-        "text": "⋮"
+        "text": "\u22ee"
       },
       {
         "x": 170,
@@ -2874,7 +2746,7 @@
   "topic-5-1-3": {
     "kind": "circuit",
     "title": "One run gives one result",
-    "caption": "Each fresh run prepares its input and repeats the circuit. The double line carries the sampled classical result, not the state’s amplitude list.",
+    "caption": "Each fresh run prepares its input and repeats the circuit. The double line carries the sampled classical result, not the state\u2019s amplitude list.",
     "circuits": [
       {
         "inputs": [
@@ -3152,54 +3024,6 @@
         ],
         "label": "",
         "bundles": []
-      }
-    ]
-  },
-  "topic-9-3-2": {
-    "kind": "circuit",
-    "title": "Choose how many iterations to apply",
-    "caption": "The circuit repeats the oracle-and-reflection pair k times before measurement. More iterations can decrease success; the interactive readout below tracks this same circuit.",
-    "circuits": [
-      {
-        "inputs": [
-          "\\(\\ket{0^n}\\)"
-        ],
-        "steps": [
-          [
-            {
-              "label": "\\(H^{\\otimes n}\\)",
-              "wires": [
-                0
-              ]
-            }
-          ],
-          [
-            {
-              "label": "\\((DO_f)^{k}\\)",
-              "wires": [
-                0
-              ]
-            }
-          ],
-          [
-            {
-              "kind": "measure",
-              "wires": [
-                0
-              ]
-            }
-          ]
-        ],
-        "notes": [
-          "For \\(N=4,M=1\\): \\(p_0=1/4,\\ p_1=1,\\ p_2=1/4\\)"
-        ],
-        "outputs": [
-          "x"
-        ],
-        "label": "",
-        "bundles": [
-          0
-        ]
       }
     ]
   },

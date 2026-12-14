@@ -183,13 +183,13 @@
     "term": "Amplitude amplification",
     "slug": "amplitude-amplification",
     "definition": "A sequence of reflections that increases the amplitude in a designated successful subspace, given suitable preparation and inverse operations.",
-    "url": "09-amplitude-amplification.html#topic-9-4-1"
+    "url": "09-amplitude-amplification.html#topic-9-3-1"
   },
   {
     "term": "Grover iteration",
     "slug": "grover-iteration",
     "definition": "A phase reversal on marked items followed by a reflection about the prepared uniform state in the standard search algorithm.",
-    "url": "09-amplitude-amplification.html#topic-9-2-3"
+    "url": "09-amplitude-amplification.html#topic-9-2-2"
   },
   {
     "term": "Quantum circuit",

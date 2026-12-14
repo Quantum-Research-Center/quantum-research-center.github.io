@@ -692,14 +692,15 @@
   },
   "09-amplitude-amplification": {
     "purpose": "Turn a phase mark into increased success probability and determine when to stop iterating.",
-    "before": "Use phase oracles, reflections, and normalized state vectors.",
+    "before": "Use phase kickback, reflections built by conjugation, and \\(2\\times2\\) matrices.",
     "outcomes": [
-      "Calculate the four-item search.",
-      "Interpret two reflections as a rotation.",
-      "Include preparation and oracle costs in amplification."
+      "State the search problem and the two operations that solve it: the phase oracle and the reflection about the uniform state.",
+      "Write both operations as \\(2\\times2\\) reflections and their product as a rotation by \\(2\\theta\\).",
+      "Run the four-item search and choose the number of iterations.",
+      "Amplify any preparation and count its cost."
     ],
     "limits": "The standard iteration formula assumes ideal reflections and a fixed marked subspace. The best iteration count depends on the initial success probability.",
-    "example": "Start with four equal amplitudes; carry the same reflection picture into the good/bad two-dimensional plane.",
+    "example": "Four items with one marked: one oracle query and one reflection about the uniform state find it with certainty.",
     "next": "Chapter 10 compares query savings with gate costs and lower bounds.",
     "exercises": [
       {
@@ -710,7 +711,7 @@
           "Compare with \\(N=16\\), \\(M=1\\)."
         ],
         "answer": "\\(\\sin\\theta=\\sqrt{2/32}=1/4\\), and the initial success probability is \\(1/16\\), the same as for one marked item among sixteen.",
-        "review": "topic-9-2-2"
+        "review": "topic-9-2-1"
       },
       {
         "kind": "Quick check",
@@ -720,7 +721,7 @@
           "\\(p_k=\\sin^2((2k+1)\\theta)\\)."
         ],
         "answer": "\\(\\theta=\\arcsin(1/\\sqrt8)\\approx0.361\\) rad (about \\(20.7^\\circ\\)), and \\(\\frac{\\pi}{4\\theta}-\\frac12\\approx1.67\\), so \\(k=2\\). The success probabilities for \\(k=0,1,2,3\\) are about \\(0.125,\\ 0.781,\\ 0.945,\\ 0.330\\). The best choice gives \\(0.945\\) with two oracle queries, against a classical guess-and-check that needs about four queries for even a \\(50\\%\\) chance. At \\(k=3\\) the state has rotated past the good direction, and the success probability falls to \\(0.33\\).",
-        "review": "topic-9-3-2"
+        "review": "topic-9-2-3"
       },
       {
         "kind": "Quick check",
@@ -729,8 +730,8 @@
           "\\(\\sin\\theta=\\sqrt{3/4}\\), so \\(\\theta=\\pi/3\\).",
           "After one iteration the angle is \\(3\\theta\\)."
         ],
-        "answer": "\\(\\sin\\theta=\\sqrt3/2\\) gives \\(\\theta=\\pi/3\\), and the initial success probability is \\(\\frac34\\). One iteration turns the state to \\(3\\theta=\\pi\\), so \\(p_1=\\sin^2\\pi=0\\): every outcome is unmarked. The state started closer to the good direction than one rotation step, and the rotation overshot completely. When the marked fraction is large, a random guess already succeeds with high probability, so the algorithm should simply sample and check. The randomized schedules of Section 9.3.3 include zero iterations among their choices, which covers this case.",
-        "review": "topic-9-3-2"
+        "answer": "\\(\\sin\\theta=\\sqrt3/2\\) gives \\(\\theta=\\pi/3\\), and the initial success probability is \\(\\frac34\\). One iteration turns the state to \\(3\\theta=\\pi\\), so \\(p_1=\\sin^2\\pi=0\\): every outcome is unmarked. The state started closer to the good direction than one rotation step, and the rotation overshot completely. When the marked fraction is large, a random guess already succeeds with high probability, so the algorithm should simply sample and check. The randomized schedules of Section 9.2.3 include zero iterations among their choices, which covers this case.",
+        "review": "topic-9-2-3"
       },
       {
         "kind": "Worked problem",
@@ -740,7 +741,7 @@
           "Compute \\(\\sin^2((2k+1)\\theta)\\) for \\(k=2,3,4\\)."
         ],
         "answer": "With \\(\\theta\\approx14.48^\\circ\\), the success probabilities for \\(k=2,3,4\\) are about \\(0.91\\), \\(0.96\\), and \\(0.58\\). The best is \\(k=3\\), with success about \\(0.96\\). Only the marked fraction matters, not \\(N\\) or \\(M\\) separately.",
-        "review": "topic-9-3-2"
+        "review": "topic-9-2-3"
       },
       {
         "kind": "Worked problem",
@@ -750,7 +751,7 @@
           "Require \\((2k+1)\\theta=\\pi/2\\). Each iteration uses \\(A\\) and \\(A^\\dagger\\) once."
         ],
         "answer": "(a) \\(p=\\sin^2(\\pi/10)\\approx0.0955\\) and \\(\\theta=\\pi/10\\). (b) \\((2k+1)\\frac{\\pi}{10}=\\frac\\pi2\\) gives \\(k=2\\), so two iterations succeed with certainty. (c) Independent trials fail with probability \\((1-p)^t\\le e^{-pt}\\). Requiring \\(e^{-pt}\\le0.01\\) gives \\(t\\ge\\ln100/0.0955\\approx48\\) trials. The amplified version uses one initial \\(A\\) plus, per iteration, one \\(A^\\dagger\\) and one \\(A\\): five calls in all, together with two success reflections. A non-uniform preparation is amplified exactly like search, because only the angle \\(\\theta\\) matters.",
-        "review": "topic-9-4-1"
+        "review": "topic-9-3-1"
       },
       {
         "kind": "Worked problem",
@@ -760,7 +761,7 @@
           "Average \\(\\sin^2((2k+1)\\theta)\\) over the four values of \\(k\\)."
         ],
         "answer": "For \\(M=1\\), the probabilities for \\(k=0,\\dots,3\\) are about \\(0.063,\\ 0.473,\\ 0.908,\\ 0.961\\), averaging \\(0.60\\). For \\(M=4\\), they are \\(0.25,\\ 1,\\ 0.25,\\ 0.25\\), averaging \\(0.44\\). A fixed choice tuned for \\(M=1\\), namely \\(k=3\\), would give only \\(0.25\\) when \\(M=4\\), and the choice tuned for \\(M=4\\), \\(k=1\\), gives \\(0.47\\) when \\(M=1\\). Averaged over a range of \\(k\\), \\(\\sin^2\\) of a steadily advancing angle is close to \\(\\frac12\\) once the range covers about a quarter turn. So each random attempt succeeds with constant probability for every \\(M\\) in the range, and checking the candidate with one query confirms success. Growing the range gradually keeps the total query count of order \\(\\sqrt{N/M}\\).",
-        "review": "topic-9-3-3"
+        "review": "topic-9-2-3"
       },
       {
         "kind": "Worked problem",
@@ -770,7 +771,7 @@
           "Compute four numbers and compare within each strategy."
         ],
         "answer": "Classical repetition: \\(A_1\\) costs \\(30\\times10^6=3\\times10^7\\) gates; \\(A_2\\) costs \\(1020\\times10^3\\approx1.0\\times10^6\\). The expensive but better preparation wins by a factor of about \\(30\\). Amplification: \\(A_1\\) costs \\(40\\times1000=4\\times10^4\\); \\(A_2\\) costs \\(2020\\times31.6\\approx6.4\\times10^4\\). Now the cheap preparation wins. Amplification takes a square root of \\(1/p\\) but pays the preparation cost in full each round, so improvements in \\(p\\) are worth less than they are classically. The best design depends on the whole cost formula, not on the success probability alone.",
-        "review": "topic-9-4-3"
+        "review": "topic-9-3-1"
       },
       {
         "kind": "Misconception",
@@ -780,7 +781,7 @@
           "For \\(N=16\\), the best success probability is at \\(k=3\\)."
         ],
         "answer": "For \\(N=16\\), the success probabilities are about \\(0.063,0.473,0.908,0.961,0.582,\\dots\\), so the best is \\(0.961\\) at \\(k=3\\), not \\(1\\). Certainty needs \\((2k+1)\\theta=\\pi/2\\) exactly, that is \\(\\sin^2\\big(\\pi/(4k+2)\\big)=M/N\\). With \\(M=1\\) the right side is \\(1/N\\), a rational number. By a theorem of Niven, the only rational values of \\(\\sin^2\\) at rational multiples of \\(\\pi\\) are \\(0,\\frac14,\\frac12,\\frac34,1\\), so among \\(N\\ge2\\) only \\(N=4\\) gives certainty with standard iterations. Grover\u2019s algorithm guarantees success probability at least \\(1-M/N\\) at the best \\(k\\). Exact success is possible, but it needs modified phases in the final iteration, a technique developed in Quantum Algorithms.",
-        "review": "topic-9-3-2"
+        "review": "topic-9-2-3"
       },
       {
         "kind": "Extension",
@@ -790,7 +791,7 @@
           "Compute \\(\\sin^2((2k+1)\\theta)\\)."
         ],
         "answer": "\\(\\theta=45^\\circ\\), so the angles \\((2k+1)45^\\circ\\) are odd multiples of \\(45^\\circ\\), and \\(\\sin^2\\) of every one is \\(1/2\\). Iterating never helps: when half the items are marked, a random guess is already as good as the algorithm can do.",
-        "review": "topic-9-3-1"
+        "review": "topic-9-2-3"
       },
       {
         "kind": "Extension",
@@ -800,7 +801,7 @@
           "If an angle \\(\\varphi\\) satisfies \\(|\\varphi-\\pi/2|\\le\\theta\\), then \\(\\sin^2\\varphi\\ge\\cos^2\\theta\\)."
         ],
         "answer": "(a) Let \\(k^*=\\frac{\\pi}{4\\theta}-\\frac12\\), so \\((2k^*+1)\\theta=\\frac\\pi2\\) exactly. The nearest integer satisfies \\(|k-k^*|\\le\\frac12\\), so \\(|(2k+1)\\theta-\\frac\\pi2|=2\\theta|k-k^*|\\le\\theta\\). (b) Writing \\(\\varphi=(2k+1)\\theta=\\frac\\pi2+\\delta\\) with \\(|\\delta|\\le\\theta\\), we get \\(\\sin^2\\varphi=\\cos^2\\delta\\ge\\cos^2\\theta=1-\\sin^2\\theta=1-M/N\\), since \\(\\theta<\\pi/2\\). (c) \\(k\\le k^*+\\frac12=\\frac{\\pi}{4\\theta}\\le\\frac{\\pi}{4\\sin\\theta}=\\frac\\pi4\\sqrt{N/M}\\). So at most \\(\\frac\\pi4\\sqrt{N/M}\\) queries achieve success probability at least \\(1-M/N\\), which is the quantitative form of the quadratic speedup for search.",
-        "review": "topic-9-3-2"
+        "review": "topic-9-2-3"
       }
     ]
   },
