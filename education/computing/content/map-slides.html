@@ -565,6 +565,25 @@
 <p class="tg-slide-line">The oracle writes the answer as a sign, which no measurement sees.</p>
 <div class="tg-narration"><p>A test \(f\) marks some of \(N\) strings, and we can only run it on inputs of our choice. Classically each query checks one string, so finding a marked one takes order \(N\) queries. Quantumly, a query with its target in the minus state is the phase oracle, which negates the marked strings. We know nothing about where they are, so we start from the uniform state, and success means measuring a marked string, with probability \(M/N\) at the start. The oracle alone does not help: a sign changes no probability. The second tool is the reflection about the uniform state, built from Hadamards around a reflection about all zeros; it needs no query. Alternating the two does the search.</p></div>
 </article>
+<article class="tg-slide" id="slide-9-1-mean">
+<h3>Reflection about the mean</h3>
+<table class="tg-slide-table">
+<thead><tr><th></th><th>\(00\)</th><th>\(01\)</th><th>\(10\)</th><th>\(11\)</th></tr></thead>
+<tbody>
+<tr><td>prepare \(\ket s\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td></tr>
+<tr><td>mark with \(O_f\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(-\tfrac12\)</td></tr>
+<tr class="tg-row-warn"><td>reflect with \(D\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">\(D\) sends each amplitude \(a_x\) to \(2\mu-a_x\); here the mean \(\mu\) is \(\tfrac14\).</p>
+<div class="tg-narration"><p>What does the reflection about the uniform state do to a list of amplitudes? It sends each amplitude \(a_x\) to \(2\mu-a_x\), where \(\mu\) is the mean: a reflection about the mean. The oracle first makes the marked amplitude negative, which pulls the mean down a little; reflecting about that mean then lifts the marked amplitude far above the rest. For four items, after the oracle the mean is one quarter, so the unmarked amplitudes go to zero and the marked one to one. One query, and the answer is certain. For eight items one round reaches only twenty-five thirty-seconds, which raises the question of how much each further round gains.</p></div>
+</article>
+<article class="tg-slide" id="slide-9-1-circuit">
+<h3>The whole two-qubit search</h3>
+<figure data-reuse="figure-grover-four"></figure>
+<p class="tg-slide-line">Hadamards prepare, CZ marks \(\ket{11}\), and the conjugated circuit reflects about \(\ket s\).</p>
+<div class="tg-narration"><p>Here is the same computation as a circuit, for the marked label \(11\). Hadamards prepare \(\ket s\). A controlled-\(Z\) is the oracle: it changes the sign of \(\ket{11}\) alone. The reflection is the conjugated circuit, Hadamards around a sign change on \(\ket{00}\). Both measured bits come out one.</p></div>
+</article>
 </section>
 
 <section data-node="section-9-2">
@@ -579,26 +598,7 @@
 <p class="tg-slide-eq">\[O_f=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\qquad D=\begin{pmatrix}\cos2\theta&amp;\sin2\theta\\\sin2\theta&amp;-\cos2\theta\end{pmatrix}\]</p>
 <p class="tg-slide-eq">\[G=DO_f=\begin{pmatrix}\cos2\theta&amp;-\sin2\theta\\\sin2\theta&amp;\cos2\theta\end{pmatrix}\]</p>
 <p class="tg-slide-line">Each Grover iteration turns the state by \(2\theta\) toward \(\ket G\).</p>
-<div class="tg-narration"><p>In the basis of \(\ket B\) and \(\ket G\), the oracle keeps \(\ket B\) and negates \(\ket G\): a reflection across \(\ket B\). Writing \(D=2\ket s\bra s-I\) with \(\ket s=\cos\theta\ket B+\sin\theta\ket G\) gives the reflection across \(\ket s\). Their product is the rotation by \(2\theta\), so after \(k\) iterations the state sits at angle \((2k+1)\theta\) and succeeds with probability \(\sin^2((2k+1)\theta)\).</p></div>
-</article>
-<article class="tg-slide" id="slide-9-2-mean">
-<h3>Four items: reflection about the mean</h3>
-<table class="tg-slide-table">
-<thead><tr><th></th><th>\(00\)</th><th>\(01\)</th><th>\(10\)</th><th>\(11\)</th></tr></thead>
-<tbody>
-<tr><td>prepare \(\ket s\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td></tr>
-<tr><td>mark with \(O_f\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(-\tfrac12\)</td></tr>
-<tr class="tg-row-warn"><td>reflect with \(D\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td></tr>
-</tbody>
-</table>
-<p class="tg-slide-line">\(D\) sends each amplitude \(a_x\) to \(2\mu-a_x\); here the mean \(\mu\) is \(\tfrac14\).</p>
-<div class="tg-narration"><p>For four items with one marked, \(\theta\) is thirty degrees, so one iteration reaches ninety. In amplitudes it looks like this. On a list of amplitudes, \(D\) reflects each one about the mean, \(a_x\mapsto2\mu-a_x\). For four items, after the oracle the mean is one quarter, so the unmarked amplitudes go to zero and the marked one to one. One query, and the answer is certain.</p></div>
-</article>
-<article class="tg-slide" id="slide-9-2-circuit">
-<h3>The whole two-qubit search</h3>
-<figure data-reuse="figure-grover-four"></figure>
-<p class="tg-slide-line">Hadamards prepare, CZ marks \(\ket{11}\), and the conjugated circuit reflects about \(\ket s\).</p>
-<div class="tg-narration"><p>Here is the same computation as a circuit, for the marked label \(11\). Hadamards prepare \(\ket s\). A controlled-\(Z\) is the oracle: it changes the sign of \(\ket{11}\) alone. The reflection about the mean is the conjugated circuit, Hadamards around a sign change on \(\ket{00}\). Both measured bits come out one.</p></div>
+<div class="tg-narration"><p>In the basis of \(\ket B\) and \(\ket G\), the oracle keeps \(\ket B\) and negates \(\ket G\): a reflection across \(\ket B\). Writing \(D=2\ket s\bra s-I\) with \(\ket s=\cos\theta\ket B+\sin\theta\ket G\) gives the reflection across \(\ket s\). Their product is the rotation by \(2\theta\), so after \(k\) iterations the state sits at angle \((2k+1)\theta\) and succeeds with probability \(\sin^2((2k+1)\theta)\). For four items \(\theta\) is thirty degrees, so one rotation lands exactly on \(\ket G\), which is why one round sufficed.</p></div>
 </article>
 <article class="tg-slide" id="slide-9-2-curve">
 <h3>When to stop</h3>

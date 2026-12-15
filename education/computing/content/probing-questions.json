@@ -330,8 +330,8 @@
     "challenge": "One label among \\(N\\) is marked, in a uniformly random position. Show that any classical algorithm making \\(k\\) queries finds it with probability at most \\(k/N\\)."
   },
   "topic-9-1-2": {
-    "foundation": "For \\(N=4\\) with the label \\(01\\) marked, write the amplitudes after preparing the uniform superposition and applying the phase oracle.",
-    "application": "For \\(N=4\\), write \\(D=2\\ket s\\bra s-I\\) as a \\(4\\times4\\) matrix, and apply it to \\(\\ket{00}\\).",
+    "foundation": "For \\(N=4\\) with the marked label \\(01\\), trace the four amplitudes through one Grover iteration.",
+    "application": "For \\(N=8\\) with one marked label, compute the amplitudes after one marking and one reflection about the mean, and the success probability.",
     "challenge": "Show that applying the phase oracle any number of times, with nothing in between, never changes any measurement probability."
   },
   "topic-9-2-1": {
@@ -340,8 +340,8 @@
     "challenge": "For a state \\(\\beta\\ket B+\\gamma\\ket G\\), show that a measurement that finds a marked label is equally likely to have found each of the \\(M\\) marked labels, and that a measurement that fails is equally likely to give each unmarked label."
   },
   "topic-9-2-2": {
-    "foundation": "For \\(N=4\\) with the marked label \\(01\\), trace the four amplitudes through one Grover iteration.",
-    "application": "For \\(N=8\\) with one marked label, compute the amplitudes after one marking and one reflection about the mean, and the success probability.",
+    "foundation": "For \\(N=16\\) with one marked label, find \\(\\theta\\), the angle of the state after one, two and three Grover iterations, and the success probability after each.",
+    "application": "For \\(N=8\\) with one marked label, use the rotation to compute the marked and the unmarked amplitudes after one iteration, and compare them with the amplitudes found by reflecting about the mean in Section 9.1.2.",
     "challenge": "Show that, for \\(0\\lt M\\lt N\\), exactly one Grover iteration gives certain success precisely when \\(M/N=1/4\\)."
   },
   "topic-9-2-3": {

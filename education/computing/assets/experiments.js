@@ -2199,28 +2199,221 @@
  });
 
  document.querySelectorAll('[data-lab="reflect"]').forEach(lab=>{
-  const size=lab.querySelector('[data-size]'),svg=stage(lab,520,330,'A Grover iteration as two reflections in the plane of the bad and good directions');
-  let theta,state,shown,trail,ops,mirror,cancel=()=>{};
-  const angleOf=v=>Math.atan2(v[1],v[0])/DEG;
-  function draw(){
-   const cx=260,cy=170,R=128,pt=(x,y)=>[cx+R*x,cy-R*y],[x,y]=shown,s=[Math.cos(theta),Math.sin(theta)];svg.replaceChildren();
-   node(svg,'circle',{cx,cy,r:R,class:'lf-ring'});
-   node(svg,'path',{d:`M${pt(-1.2,0)}L${pt(1.2,0)}`,class:'lf-thin '+(mirror===0?'lf-mirror c-neg':'c-axis')});node(svg,'path',{d:`M${pt(0,-1.2)}L${pt(0,1.2)}`,class:'lf-thin c-axis'});
-   node(svg,'path',{d:`M${pt(-1.2*s[0],-1.2*s[1])}L${pt(1.2*s[0],1.2*s[1])}`,class:'lf-thin lf-dash '+(mirror===theta?'lf-mirror c-neg':'c-teal')});
-   label(svg,...pt(1.3,-.03),'|B⟩');label(svg,...pt(0,1.26),'|G⟩');label(svg,...pt(1.3*s[0],1.3*s[1]-.03),'|s⟩',{class:'tint c-teal'});
-   trail.forEach(v=>arrow(svg,cx,cy,...pt(...v),'c-faint',2));
-   arrow(svg,cx,cy,...pt(x,y),'c-state',3.5);
-   const a=angleOf(state),p=state[1]**2;
-   math(lab.querySelector('[data-state]'),`Angle from \\(\\ket B\\): \\(${a.toFixed(1)}^\\circ\\). Success probability \\(\\sin^2=${fmt(p)}\\).`);
-   lab.dataset.angle=String(a);
+  // Grover plane: O_f mirrors across |B> (phi -> -phi), D mirrors across |s> (phi -> 2theta - phi).
+  const size=lab.querySelector('[data-size]'),svg=stage(lab,560,380,'The state in the plane of the bad and good directions, with its angle from the bad axis');
+  const cx=280,cy=190,R=140,P=(a,r=R)=>[cx+r*Math.cos(a*DEG),cy-r*Math.sin(a*DEG)];
+  const norm=a=>{a=((a+180)%360+360)%360-180;return Math.abs(a+180)<1e-9?180:a};
+  const deg=a=>`${Math.abs(a)<.05?'0.0':a.toFixed(1)}°`;
+  let theta,phi,shown,prev,mirror,ops,cancel=()=>{},fixed,live,prog=1;
+  function arc(g,r,a1,a2,cls,width=2){const d=norm(a2-a1);if(Math.abs(d)<.3)return;const [x1,y1]=P(a1,r),[x2,y2]=P(a1+d,r);node(g,'path',{d:`M${x1} ${y1}A${r} ${r} 0 0 ${d>0?0:1} ${x2} ${y2}`,class:'lf-line '+cls,style:`stroke-width:${width}`})}
+  function arcLabel(g,r,a1,a2,text,cls){const m=a1+norm(a2-a1)/2,[x,y]=P(m,r);label(g,x,y+5,text,{class:'tint '+cls,style:'font:600 13px ui-monospace,monospace;paint-order:stroke;stroke:var(--sidebar,#f6f8f9);stroke-width:5px;stroke-linejoin:round'})}
+  function build(){
+   svg.replaceChildren();fixed=node(svg,'g');live=node(svg,'g');
+   node(fixed,'circle',{cx,cy,r:R,class:'lf-ring'});
+   const ax=node(fixed,'path',{d:`M${P(180,R+28)}L${P(0,R+28)}`,class:'lf-thin c-axis'});ax.dataset.mirror='O';
+   node(fixed,'path',{d:`M${P(-90,R+20)}L${P(90,R+20)}`,class:'lf-thin c-axis'});
+   const sl=node(fixed,'path',{d:`M${P(theta+180,R+28)}L${P(theta,R+28)}`,class:'lf-thin lf-dash c-teal'});sl.dataset.mirror='D';
+   label(fixed,...P(0,R+50).map((v,k)=>v+(k?5:0)),'|B⟩',{'data-tex':'\\ket{B}'});
+   label(fixed,P(90,R+36)[0],P(90,R+36)[1],'|G⟩',{'data-tex':'\\ket{G}'});
+   const [sx,sy]=P(theta,R+46);label(fixed,sx,sy+5,'|s⟩',{'data-tex':'\\ket{s}',class:'tint c-teal'});
+   label(fixed,P(180,R+28)[0]+4,P(180,R+28)[1]-10,'mirror of O_f',{'data-tex':'\\text{mirror of }O_f','text-anchor':'start',class:'tint c-neg',style:'font-size:13px'});
+   const [dx,dy]=P(theta+180,R+28);label(fixed,dx+4,dy+20,'mirror of D',{'data-tex':'\\text{mirror of }D','text-anchor':'start',class:'tint c-teal',style:'font-size:13px'});
+   arc(fixed,R+12,0,theta,'c-teal',1.6);const [tx,ty]=P(theta/2,R+24);label(fixed,tx+4,ty+5,'θ',{'data-tex':'\\theta','text-anchor':'start',class:'tint c-teal'});
+   typesetSvg(svg);
   }
-  function status(){const n=ops.length,last=ops.slice(-2).join(' ');math(lab.querySelector('[data-status]'),!n?`The state starts at \\(\\theta=${(theta/DEG).toFixed(1)}^\\circ\\) from the bad axis.`:(n>1&&ops[n-1]===ops[n-2]?'Reflecting twice across the same mirror undoes the first reflection. ':last==='O_f D'?`The pair \\(O_f\\) then \\(D\\) has turned the state by \\(2\\theta=${(2*theta/DEG).toFixed(1)}^\\circ\\) toward \\(\\ket G\\). `:'')+'Applied: \\('+ops.join('\\to ')+'\\).')}
-  function reflect(axis,name,done){cancel();const c=Math.cos(2*axis),s=Math.sin(2*axis),from=[...shown],to=[c*state[0]+s*state[1],s*state[0]-c*state[1]];trail.push([...state]);if(trail.length>6)trail.shift();state=to;ops.push(name);mirror=axis;status();lab.dataset.angle=String(angleOf(to));cancel=tween(650,t=>{shown=from.map((v,i)=>v+(to[i]-v)*t);draw()},()=>{shown=to;draw();done?.()})}
-  function reset(){cancel();theta=Math.asin(1/Math.sqrt(Number(size.value)));state=[Math.cos(theta),Math.sin(theta)];shown=[...state];trail=[];ops=[];mirror=null;status();draw()}
-  lab.querySelector('[data-oracle]').onclick=()=>reflect(0,'O_f');lab.querySelector('[data-diffuse]').onclick=()=>reflect(theta,'D');
-  lab.querySelector('[data-iterate]').onclick=()=>reflect(0,'O_f',()=>reflect(theta,'D'));
+  function draw(){
+   live.replaceChildren();
+   fixed.querySelectorAll('[data-mirror]').forEach(m=>{const on=m.dataset.mirror===mirror;m.classList.toggle('lf-mirror',on);m.classList.toggle('c-neg',on&&mirror==='O');m.classList.toggle('c-teal',m.dataset.mirror==='D');m.classList.toggle('c-axis',m.dataset.mirror==='O'&&!on)});
+   // angle of the state from |B>
+   arc(live,34,0,shown,'c-state',2);if(Math.abs(shown)>3)arcLabel(live,58,0,shown,deg(shown),'c-state');
+   if(prev!=null&&mirror){
+    // the state sweeps from prev to the mirror line, then out the other side: grow one arc for each half
+    const m=mirror==='O'?0:theta,d=norm(2*m-2*prev),c=prev+d/2,r=R-46,sw=d*prog,half=Math.abs(d/2);
+    const [px,py]=P(prev);node(live,'path',{d:`M${cx} ${cy}L${px} ${py}`,class:'lf-thin lf-dash c-faint'});node(live,'circle',{cx:px,cy:py,r:4,class:'c-faint',fill:'currentColor'});
+    const tick=a=>{const [x1,y1]=P(a,r-6),[x2,y2]=P(a,r+6);node(live,'path',{d:`M${x1} ${y1}L${x2} ${y2}`,class:'lf-line c-orange',style:'stroke-width:1.6'})};
+    const s1=Math.abs(sw)<half?sw:d/2,s2=Math.abs(sw)>half?sw-d/2:0;
+    tick(prev);
+    if(Math.abs(s1)>.2)arc(live,r,prev,prev+s1,'c-orange',2.2);
+    if(Math.abs(s1)>2)arcLabel(live,R-22,prev,prev+s1,deg(Math.abs(s1)),'c-orange');
+    if(Math.abs(sw)>=half-1e-9){tick(c);if(Math.abs(s2)>.2)arc(live,r,c,c+s2,'c-orange',2.2);if(Math.abs(s2)>2)arcLabel(live,R-22,c,c+s2,deg(Math.abs(s2)),'c-orange');tick(c+s2)}
+   }
+   const [x,y]=P(shown);arrow(live,cx,cy,x,y,'c-state',3.5);
+  }
+  function readout(rule){
+   const p=Math.sin(phi*DEG)**2,n=ops.length;
+   math(lab.querySelector('[data-state]'),`\\(\\theta=${(theta).toFixed(1)}^\\circ\\), \\(\\varphi=${phi.toFixed(1)}^\\circ\\), success probability \\(\\sin^2\\varphi=${fmt(p)}\\).`);
+   math(lab.querySelector('[data-status]'),(rule||`The state \\(\\ket{s}\\) starts at \\(\\varphi=\\theta\\). Apply \\(O_f\\) and then \\(D\\).`)+(n>1&&ops[n-1]===ops[n-2]?' The same mirror twice undoes the first reflection.':''));
+   lab.dataset.angle=String(phi);
+  }
+  function reflect(which,done){
+   cancel();const m=which==='O'?0:theta,from=phi,to=norm(2*m-from),name=which==='O'?'O_f':'D';
+   prev=from;mirror=which;phi=to;ops.push(name);
+   readout(which==='O'?`\\(O_f\\) reflects across \\(\\ket{B}\\): \\(\\varphi\\mapsto-\\varphi\\), so \\(${from.toFixed(1)}^\\circ\\mapsto${to.toFixed(1)}^\\circ\\). The angles to the mirror on either side are equal.`:`\\(D\\) reflects across \\(\\ket{s}\\): \\(\\varphi\\mapsto2\\theta-\\varphi\\), so \\(${from.toFixed(1)}^\\circ\\mapsto${to.toFixed(1)}^\\circ\\). The angles to the mirror on either side are equal.`);
+   const d=norm(2*m-2*from);// path stays on the circle: rotate through the reflection's short way
+   cancel=tween(1100,t=>{prog=t;shown=from+d*t;draw()},()=>{prog=1;shown=to;draw();done?.()});
+  }
+  function reset(){cancel();theta=Math.asin(1/Math.sqrt(Number(size.value)))/DEG;phi=shown=theta;prev=null;mirror=null;ops=[];build();draw();readout()}
+  lab.querySelector('[data-oracle]').onclick=()=>reflect('O');lab.querySelector('[data-diffuse]').onclick=()=>reflect('D');
+  const it=lab.querySelector('[data-iterate]');if(it)it.onclick=()=>reflect('O',()=>setTimeout(()=>reflect('D'),still()?0:250));
   size.onchange=lab.querySelector('[data-reset]').onclick=reset;reset();
  });
+
+ document.querySelectorAll('[data-lab="amp-reflect"]').forEach(lab=>{
+  // Amplitudes in the computational basis: O_f negates marked amplitudes (mirror at 0),
+  // D = 2|s><s| - I sends each a_x to 2*mu - a_x (mirror at the mean mu).
+  const size=lab.querySelector('[data-size]'),W=600,H=300,x0=70,x1=560,zy=140,sc=105;
+  const svg=stage(lab,W,H,'Amplitude bars for every basis state, with the mean amplitude as a dashed line');
+  let N,n,marked,a,shown,ghost,mirror,cancel=()=>{},bars,hits,muG,muLine,zeroLine,ghosts,live;
+  const mean=v=>v.reduce((t,x)=>t+x,0)/v.length;
+  const bits=x=>x.toString(2).padStart(n,'0');
+  function build(){
+   svg.replaceChildren();
+   const bw=(x1-x0)/N;
+   [1,-1].forEach(v=>node(svg,'path',{d:`M${x0} ${zy-v*sc}H${x1}`,class:'lf-thin c-faint'}));
+   label(svg,x0-10,zy-sc+5,'1',{'data-tex':'1','text-anchor':'end',style:'font-size:15px'});
+   label(svg,x0-10,zy+5,'0',{'data-tex':'0','text-anchor':'end',style:'font-size:15px'});
+   label(svg,x0-10,zy+sc+5,'−1',{'data-tex':'-1','text-anchor':'end',style:'font-size:15px'});
+   ghosts=node(svg,'g');bars=[];hits=[];
+   for(let x=0;x<N;x++){
+    const cx=x0+bw*(x+.5);
+    bars.push(node(svg,'rect',{x:cx-bw*.32,width:bw*.64,rx:3,fill:'currentColor'}));
+    label(svg,cx,H-14,`|${bits(x)}⟩`,{'data-tex':`\\ket{${bits(x)}}`,'data-max-width':String(bw-4),style:'font-size:14px'});
+    const h=node(svg,'rect',{x:cx-bw/2,y:zy-sc-14,width:bw,height:2*sc+28,fill:'transparent',tabindex:'0',role:'button',style:'cursor:pointer','aria-label':`Mark or unmark ${bits(x)}`});
+    const toggle=()=>{if(marked.has(x)){if(marked.size>1)marked.delete(x)}else if(marked.size<N-1)marked.add(x);reset(true)};
+    h.addEventListener('click',toggle);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+    hits.push(h);
+   }
+   zeroLine=node(svg,'path',{d:`M${x0} ${zy}H${x1}`,class:'lf-thin c-axis'});
+   muLine=node(svg,'path',{d:`M${x0} ${zy}H${x1}`,class:'lf-thin lf-dash c-teal',style:'stroke-width:2'});
+   muG=node(svg,'g',{class:'c-teal'});label(muG,0,5,'μ',{'data-tex':'\\mu','text-anchor':'start',class:'tint'});
+   live=node(svg,'g');
+   hits.forEach(h=>svg.append(h));
+   typesetSvg(svg);
+  }
+  function draw(){
+   const bw=(x1-x0)/N,mu=mean(shown),my=zy-mu*sc;
+   shown.forEach((v,x)=>{const h=Math.max(1.5,Math.abs(v)*sc);bars[x].setAttribute('y',v>=0?zy-h:zy);bars[x].setAttribute('height',h);bars[x].setAttribute('class',marked.has(x)?(v<0?'c-neg':'c-green'):'c-state')});
+   muLine.setAttribute('d',`M${x0} ${my}H${x1}`);muG.setAttribute('transform',`translate(${x1+8} ${my})`);
+   muLine.classList.toggle('lf-mirror',mirror==='D');muLine.classList.toggle('c-neg',mirror==='D');muLine.classList.toggle('c-teal',mirror!=='D');
+   zeroLine.classList.toggle('lf-mirror',mirror==='O');zeroLine.classList.toggle('c-neg',mirror==='O');zeroLine.classList.toggle('c-axis',mirror!=='O');
+   ghosts.replaceChildren();live.replaceChildren();
+   if(ghost){ghost.forEach((v,x)=>{if(Math.abs(v-a[x])<1e-9)return;const cx=x0+bw*(x+.5),h=Math.abs(v)*sc;node(ghosts,'rect',{x:cx-bw*.32,width:bw*.64,y:v>=0?zy-h:zy,height:Math.max(1.5,h),rx:3,class:'c-faint',fill:'none',stroke:'currentColor','stroke-dasharray':'4 3','stroke-width':1.5});
+    if(N<=8)arrow(live,cx+bw*.4,zy-v*sc,cx+bw*.4,zy-shown[x]*sc,'c-orange',1.6)})}
+  }
+  function readout(rule){
+   const w=[...marked][0],u=[...Array(N).keys()].find(x=>!marked.has(x)),mu=mean(a),p=[...marked].reduce((t,x)=>t+a[x]**2,0),f=v=>fmt(v).replace(/^-/,'-');
+   math(lab.querySelector('[data-state]'),`Marked amplitude \\(${f(a[w])}\\), unmarked \\(${f(a[u])}\\), mean \\(\\mu=${f(mu)}\\). Success probability \\(${fmt(p)}\\).`);
+   math(lab.querySelector('[data-status]'),rule||`\\(N=${N}\\) with \\(M=${marked.size}\\) marked. Every amplitude starts at \\(1/\\sqrt N=${fmt(1/Math.sqrt(N))}\\). Click a bar to mark or unmark it.`);
+   lab.dataset.amplitudes=JSON.stringify(a.map(v=>+v.toFixed(6)));
+  }
+  function apply(which){
+   cancel();const from=[...a],mu=mean(a);
+   a=which==='O'?a.map((v,x)=>marked.has(x)?-v:v):a.map(v=>2*mu-v);
+   ghost=from;mirror=which;
+   const w=[...marked][0];
+   readout(which==='O'?`\\(O_f\\) mirrors each marked amplitude in the zero line: \\(a_x\\mapsto-a_x\\). Every probability is unchanged, but the mean falls from \\(${fmt(mu)}\\) to \\(${fmt(mean(a))}\\).`:`\\(D\\) mirrors every amplitude in the mean line: \\(a_x\\mapsto2\\mu-a_x\\) with \\(\\mu=${fmt(mu)}\\). The marked amplitude goes from \\(${fmt(from[w])}\\) to \\(${fmt(a[w])}\\).`);
+   const to=[...a];cancel=tween(800,t=>{shown=from.map((v,i)=>v+(to[i]-v)*t);draw()},()=>{shown=to;draw()});
+  }
+  function reset(keep){cancel();const newN=Number(size.value);if(!keep||newN!==N){N=newN;n=Math.log2(N);marked=new Set([N-1]);build()}a=Array(N).fill(1/Math.sqrt(N));shown=[...a];ghost=null;mirror=null;draw();readout()}
+  lab.querySelector('[data-oracle]').onclick=()=>apply('O');lab.querySelector('[data-diffuse]').onclick=()=>apply('D');
+  size.onchange=()=>reset(false);lab.querySelector('[data-reset]').onclick=()=>reset(true);reset(false);
+ });
+
+ document.querySelectorAll('[data-lab="grover-rotate"]').forEach(lab=>{
+  // Repeated Grover iterations: the state turns by 2*theta each time, to angle (2k+1)*theta.
+  const size=lab.querySelector('[data-size]'),step=lab.querySelector('[data-step]');
+  const svg=stage(lab,560,270,'The state after each Grover iteration, turning by two theta each time');
+  const cx=280,cy=232,R=180,P=(a,r=R)=>[cx+r*Math.cos(a*DEG),cy-r*Math.sin(a*DEG)];
+  let theta,k,shown,cancel=()=>{},arcs,live,growing=null;
+  const rad=i=>R-30-(theta<10?(i%2)*14:0);
+  const tick=(g,a,r)=>{const [x1,y1]=P(a,r-6),[x2,y2]=P(a,r+6);node(g,'path',{d:`M${x1} ${y1}L${x2} ${y2}`,class:'lf-line c-orange',style:'stroke-width:1.6'})};
+  function arc(g,r,a1,a2,cls,width=2){const [x1,y1]=P(a1,r),[x2,y2]=P(a2,r);node(g,'path',{d:`M${x1} ${y1}A${r} ${r} 0 0 0 ${x2} ${y2}`,class:'lf-line '+cls,style:`stroke-width:${width}`})}
+  function build(){
+   svg.replaceChildren();const f=node(svg,'g');
+   node(f,'path',{d:`M${P(180,R)}A${R} ${R} 0 0 1 ${P(0,R)}`,class:'lf-ring',fill:'none'});
+   node(f,'path',{d:`M${P(180,R+20)}L${P(0,R+20)}`,class:'lf-thin c-axis'});node(f,'path',{d:`M${cx} ${cy+12}L${P(90,R+20)}`,class:'lf-thin c-green',style:'stroke-width:2'});
+   label(f,P(0,R+44)[0],cy+5,'|B⟩',{'data-tex':'\\ket{B}'});label(f,cx,P(90,R+32)[1],'|G⟩',{'data-tex':'\\ket{G}',class:'tint c-green'});
+   const [sx,sy]=P(theta,R+40);label(f,sx,sy+5,'|s⟩',{'data-tex':'\\ket{s}',class:'tint c-teal'});
+   arc(f,R+10,0,theta,'c-teal',1.6);const [tx,ty]=P(theta/2,R+24);label(f,tx+2,ty+5,'θ',{'data-tex':'\\theta','text-anchor':'start',class:'tint c-teal'});
+   arcs=node(svg,'g');live=node(svg,'g');typesetSvg(svg);
+  }
+  function addArc(i){
+   const a1=(2*i-1)*theta,a2=(2*i+1)*theta,r=rad(i);
+   arc(arcs,r,a1,a2,'c-orange',2.2);
+   [a1,a2].forEach(a=>tick(arcs,a,r));
+   if(2*theta>=16||i===k){const [x,y]=P(2*i*theta,r-22);label(arcs,x,y+5,'2θ',{'data-tex':'2\\theta',class:'tint c-orange',style:'font-size:14px'});typesetSvg(svg)}
+  }
+  function draw(){
+   live.replaceChildren();
+   for(let i=0;i<k;i++){const [x,y]=P((2*i+1)*theta);node(live,'path',{d:`M${cx} ${cy}L${x} ${y}`,class:'lf-thin lf-dash c-faint'})}
+   if(growing){const r=rad(growing.i);tick(live,growing.from,r);if(shown-growing.from>.2)arc(live,r,growing.from,shown,'c-orange',2.2);tick(live,shown,r)}
+   const [x,y]=P(shown);arrow(live,cx,cy,x,y,'c-state',3.5);
+  }
+  function readout(){
+   const a=(2*k+1)*theta,p=Math.sin(a*DEG)**2;
+   math(lab.querySelector('[data-state]'),`After \\(k=${k}\\) iterations the angle is \\((2k+1)\\theta=${a.toFixed(1)}^\\circ\\), and the success probability is \\(\\sin^2\\bigl((2k+1)\\theta\\bigr)=${fmt(p)}\\).`);
+   math(lab.querySelector('[data-status]'),k===0?`\\(N=${size.value}\\), so \\(\\theta=${theta.toFixed(1)}^\\circ\\). Apply \\(G\\) to turn the state toward \\(\\ket{G}\\).`:a>90+theta?`The state has passed \\(\\ket{G}\\): each further iteration lowers the success probability.`:`Each iteration added another \\(2\\theta=${(2*theta).toFixed(1)}^\\circ\\).`);
+   step.disabled=(2*k+3)*theta>180;lab.dataset.angle=String(a);
+  }
+  function go(){cancel();if(growing){shown=(2*k+1)*theta;addArc(growing.i);growing=null;draw()}if((2*k+3)*theta>180)return;const from=(2*k+1)*theta;k++;const to=(2*k+1)*theta;readout();
+   growing={i:k,from};cancel=tween(1100,t=>{shown=from+(to-from)*t;draw()},()=>{shown=to;growing=null;addArc(k);draw()})}
+  function reset(){cancel();growing=null;theta=Math.asin(1/Math.sqrt(Number(size.value)))/DEG;k=0;shown=theta;build();draw();readout()}
+  step.onclick=go;size.onchange=lab.querySelector('[data-reset]').onclick=reset;reset();
+ });
+
+ document.querySelectorAll('[data-lab="search-formulate"]').forEach(lab=>{
+  // Find a string x with f(x)=1 for a random Boolean formula f; every evaluation is one query.
+  const pick=a=>a[Math.floor(Math.random()*a.length)],T=t=>`\\(${t}\\)`;
+  const OPS={and:['\\land ',(a,b)=>a&b],or:['\\lor ',(a,b)=>a|b],xor:['\\oplus ',(a,b)=>a^b]};
+  function tree(n,d){
+   if(d===0||(d<3&&Math.random()<.3))return{v:Math.floor(Math.random()*n),neg:Math.random()<.4};
+   return{op:pick(['and','and','or','or','xor']),l:tree(n,d-1),r:tree(n,d-1),neg:Math.random()<.15};
+  }
+  const ev=(t,x)=>{const v=t.op?OPS[t.op][1](ev(t.l,x),ev(t.r,x)):x[t.v];return t.neg?1-v:v};
+  const vars=(t,s=new Set())=>{if(t.op){vars(t.l,s);vars(t.r,s)}else s.add(t.v);return s};
+  const trivial=t=>t.op?((!t.l.op&&!t.r.op&&t.l.v===t.r.v)||trivial(t.l)||trivial(t.r)):false;
+  // TeX of the formula; with x given, substitute the bits
+  function tex(t,x,parent=null){
+   // brackets only where needed: a repeated associative operation needs none
+   let s;
+   if(!t.op)s=x?`${x[t.v]}`:`x_{${t.v+1}}`;
+   else{s=`${tex(t.l,x,t.neg?null:t.op)}${OPS[t.op][0]}${tex(t.r,x,t.neg?null:t.op)}`;if(t.neg||(parent&&parent!==t.op))s=`(${s})`}
+   return t.neg?`\\lnot ${s}`:s;
+  }
+  const q=k=>lab.querySelector(`[data-${k}]`),bitsBox=q('bits'),hist=q('history'),st=q('status'),sol=q('solution'),box=q('blackbox');
+  let n,N,f,A,x,queries,found,solved=0;
+  const say=(t,cls='')=>{st.className='quiz-feedback'+(cls?' '+cls:'');math(st,t)};
+  const str=v=>v.join('');
+  function showFormula(){math(q('prompt'),box.checked?`${T('f')} is hidden: you can only query it on a string ${T('x=x_1\\cdots x_{'+n+'}')}.`:T(`f(x_1,\\dots,x_{${n}})=${tex(f)}`))}
+  function load(){
+   n=pick([3,4]);N=2**n;
+   do{f=tree(n,3);A=[...Array(N).keys()].filter(i=>ev(f,[...i.toString(2).padStart(n,'0')].map(Number)))}while(vars(f).size<n||trivial(f)||A.length<1||A.length>N/4);
+   x=Array(n).fill(0);queries=[];found=false;hist.replaceChildren();sol.hidden=true;q('eval').disabled=false;
+   showFormula();drawBits();q('count').textContent='Queries: 0';
+   say(`Set the bits of ${T('x')} and evaluate ${T('f(x)')}. Each evaluation is one query.`);
+  }
+  function drawBits(){
+   bitsBox.replaceChildren();
+   x.forEach((b,i)=>{const lbl=document.createElement('span');lbl.className='bf-bit';const name=document.createElement('span');math(name,T(`x_{${i+1}}`));
+    const btn=document.createElement('button');btn.type='button';btn.textContent=b;btn.setAttribute('aria-label',`x${i+1} is ${b}; press to flip`);
+    btn.onclick=()=>{x[i]=1-x[i];drawBits()};lbl.append(name,btn);bitsBox.append(lbl)});
+  }
+  function evaluate(){
+   const v=ev(f,x),s=str(x),again=queries.includes(s);
+   if(!again){queries.push(s);const chip=document.createElement('span');chip.className='bf-chip'+(v?' bf-hit':'');chip.textContent=`${s} → ${v}`;hist.append(chip)}
+   q('count').textContent=`Queries: ${queries.length}`;
+   const trace=box.checked?'':` ${T(`f(${s})=${tex(f,x)}=${v}`)}.`;
+   if(!v){say(`${T(`f(${s})=0`)}: not marked.${trace}${again?' You have already queried this string.':''}`,'err');return}
+   found=true;solved++;q('score').textContent=`Solved: ${solved}`;q('eval').disabled=true;
+   say(`${T(`f(${s})=1`)}: found a marked string after ${T(queries.length)} quer${queries.length>1?'ies':'y'}.${trace}`,'ok');
+   const M=A.length,list=A.map(i=>i.toString(2).padStart(n,'0')).join(',');
+   math(sol,`${box.checked?`<p>The hidden function was ${T(`f(x_1,\\dots,x_{${n}})=${tex(f)}`)}.</p>`:''}<p>This ${T('f')} marks ${T(`M=${M}`)} of the ${T(`N=2^{${n}}=${N}`)} strings: ${T(`A_1=\\{${list}\\}`)}. Guessing strings at random takes about ${T(`N/M=${+(N/M).toFixed(1)}`)} queries on average.</p><p>${box.checked?'With the formula hidden, no query tells you where else to look: a 0 only rules out the string you asked about. That is unstructured search.':'With the formula visible you can reason about it, for instance by first satisfying the outermost operation, and often need fewer queries. Tick “Black box” to search as an algorithm that may only query \\(f\\) must.'}</p>`);
+   sol.hidden=false;
+  }
+  q('eval').onclick=evaluate;q('random').onclick=load;box.onchange=()=>{showFormula()};
+  load();
+ });
+
  document.querySelectorAll('[data-lab="proofs"]').forEach(lab=>{
   const svg=stage(lab,720,320,'A proof drawn as a network of justified steps'),list=lab.querySelector('[data-steps]'),check=lab.querySelector('[data-check]');
   // A formula is a letter or an implication {a, b}, read "a implies b".
