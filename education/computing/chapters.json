@@ -59,7 +59,7 @@
     "09-amplitude-amplification",
     "Quantum Search and Amplitude Amplification",
     "How can a quantum computation concentrate probability on a solution that it can recognize but does not yet know?",
-    "Suppose we are given a black-box test \\(f(x)\\) that outputs \\(1\\) for a single marked item among \\(N\\) candidates and \\(0\\) for all the others. Classically, finding the marked item in the worst case requires testing candidates one by one.",
+    "A searcher who can only test candidates one at a time needs about \\(N/2\\) tests on average to find a single marked item among \\(N\\). Quantum search needs about \\(\\tfrac{\\pi}{4}\\sqrt N\\) queries: for a million candidates, about 785 instead of half a million.",
     ""
   ],
   [
