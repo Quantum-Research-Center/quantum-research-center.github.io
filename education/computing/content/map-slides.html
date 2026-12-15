@@ -646,6 +646,20 @@
 <p class="tg-slide-line">Order \(1/\sqrt p\) rounds instead of \(1/p\) repetitions.</p>
 <div class="tg-narration"><p>Nothing in the argument needed the uniform state. Any preparation \(A\) that succeeds with probability \(p\) can be amplified. Replace the oracle by a test that marks good outcomes, and replace \(D\) by a reflection about \(A\ket{0^n}\), built as \(A\), a reflection about \(\ket{0^n}\), and \(A^\dagger\). Each round rotates by the same kind of angle, so order \(1/\sqrt p\) rounds suffice, where repeating \(A\) and checking would take order \(1/p\). The price is coherent access to \(A\), to its inverse, and to the test, at a cost of about \(2C_A+C_G\) per round.</p></div>
 </article>
+<article class="tg-slide" id="slide-9-3-uses">
+<h3>Where amplification is used</h3>
+<table class="tg-slide-table">
+<thead><tr><th>task</th><th>classical</th><th>amplified</th></tr></thead>
+<tbody>
+<tr><td>3-SAT by Schöning's walk</td><td>\((4/3)^n\approx1.333^n\)</td><td>\((4/3)^{n/2}\approx1.155^n\)</td></tr>
+<tr><td>minimum of \(N\) values</td><td>\(N\)</td><td>\(\sqrt N\)</td></tr>
+<tr><td>collision of a two-to-one function</td><td>\(\sqrt N\)</td><td>\(N^{1/3}\)</td></tr>
+<tr><td>estimate \(p\) to accuracy \(\varepsilon\)</td><td>\(1/\varepsilon^2\)</td><td>\(1/\varepsilon\)</td></tr>
+</tbody>
+</table>
+<p class="tg-slide-line">Always the same quadratic gain: \(1/p\) trials become \(1/\sqrt p\) rounds.</p>
+<div class="tg-narration"><p>Where do a reversible preparation and a test for success turn up? Wherever a randomized method succeeds with small probability and its answers can be checked. Schöning's random walk for satisfiability succeeds once in about four-thirds to the n trials; run reversibly and amplified, it needs about the square root of that. Amplification also works as a step inside other searches: finding the minimum of N values takes order square root of N queries, and finding a collision of a two-to-one function takes order N to the one-third, using a table of stored values. And when we want the success probability itself, measuring the rotation angle estimates it to accuracy epsilon in about one over epsilon rounds, where sampling needs one over epsilon squared. In every case the gain is the same quadratic one. It never turns an exponential search into a polynomial one.</p></div>
+</article>
 </section>
 
 <!-- Chapter 10 -->

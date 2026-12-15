@@ -578,5 +578,10 @@
     "foundation": "Construct the row circuit that flips the target only on input \\(10\\). Which input wire receives the two \\(X\\) gates?",
     "application": "Construct an oracle for \\(f(x_1,x_2)=x_1\\lor x_2\\) from its marked rows. What happens when the target starts in \\(\\ket{1}\\)?",
     "challenge": "Explain why a truth-table oracle construction does not turn the one-query Deutsch\u2013Jozsa result into a guarantee of an efficient total computation."
+  },
+  "topic-9-3-2": {
+    "foundation": "A randomized algorithm succeeds with probability \\(p=10^{-6}\\) per run, and its output can be checked. About how many runs does classical repetition need, and about how many amplification rounds?",
+    "application": "For a satisfiable formula with \\(n=60\\) variables and three literals per clause, compare the roughly \\((4/3)^n\\) trials of Sch\u00f6ning's algorithm with the roughly \\((4/3)^{n/2}\\) rounds of its amplified version.",
+    "challenge": "Why not find a collision of a two-to-one function by amplifying over pairs \\((x,y)\\) directly? Estimate the query count of that approach and compare it with the table method of Brassard, H\u00f8yer and Tapp."
   }
 }

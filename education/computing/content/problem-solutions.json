@@ -578,5 +578,10 @@
     "foundation": "Apply \\(X\\) to the second input, apply a Toffoli controlled by both inputs onto the target, then apply \\(X\\) to the second input again. Only original input \\(10\\) becomes \\(11\\) at the Toffoli, and both inputs are restored.",
     "application": "The marked rows are \\(01,10,11\\). Use the three matching circuits in succession: mask the first input for \\(01\\), the second for \\(10\\), and neither for \\(11\\), undoing each mask immediately after its Toffoli. Starting with target \\(1\\), input \\(00\\) leaves it at \\(1\\); each other input flips it to \\(0\\), since the output is \\(1\\oplus f(x)\\).",
     "challenge": "A query counts one use of an already supplied oracle. Reading a truth table requires examining \\(2^n\\) entries, and the row construction may use exponentially many gates. Those costs belong to constructing and executing the oracle, even though the surrounding Deutsch\u2013Jozsa circuit calls it only once."
+  },
+  "topic-9-3-2": {
+    "foundation": "Classical repetition needs about \\(1/p=10^6\\) runs on average. Amplification needs about \\(\\tfrac{\\pi}{4}/\\sqrt p=\\tfrac{\\pi}{4}\\cdot1000\\approx785\\) rounds, each running \\(A\\), \\(A^\\dagger\\) and the check once.",
+    "application": "\\((4/3)^{60}\\approx3.1\\times10^7\\) trials against \\((4/3)^{30}\\approx5.6\\times10^3\\) rounds, ignoring factors polynomial in \\(n\\). The amplified count is roughly the square root of the classical one.",
+    "challenge": "Among the \\(N^2\\) ordered pairs, about \\(N\\) are collisions, so the marked fraction is about \\(1/N\\), and amplification over pairs needs about \\(\\sqrt N\\) rounds, each costing two queries: order \\(\\sqrt N\\), no better than the classical birthday method. The table method spends \\(k\\) queries on a table first. An input is then marked if its value is in the table, a fraction of about \\(k/N\\), and checking it costs one query, so the total is about \\(k+\\sqrt{N/k}\\), which is smallest, of order \\(N^{1/3}\\), when \\(k\\approx N^{1/3}\\)."
   }
 }
