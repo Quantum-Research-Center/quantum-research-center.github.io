@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-14",
+  "reviewed_on": "2026-12-15",
   "claims": [
     {
       "id": "openai-extended-riemann-hypothesis",
@@ -1076,7 +1076,7 @@
       "ai": "An internal research Claude model, credited as sole author",
       "claim": "Proof claimed: superpolynomial circuit lower bounds for the permanent and Hamiltonian cycle polynomial over every field",
       "verification": "formal",
-      "summary": "A 70-page paper credited to Claude claims that circuits for the Hamiltonian cycle polynomial, and for the permanent outside characteristic 2, need more than \\(m^{c(\\log m)^{1/3}}\\) gates, also for approximating circuits, so \\(\\mathsf{VP}\\ne\\mathsf{VNP}\\) over every field. Every numbered statement but one remark is formalized in Lean; the repository checks it with Lean's kernel and the independent nanoda kernel, and a community fork adds two more kernels. Anthropic says no human mathematician has checked the proof, and no machine checks that the statement file says what is claimed.",
+      "summary": "A 70-page paper credited to Claude claims that circuits for the Hamiltonian cycle polynomial, and for the permanent outside characteristic 2, need more than \\(m^{c(\\log m)^{1/3}}\\) gates, also for approximating circuits, so \\(\\mathsf{VP}\\ne\\mathsf{VNP}\\) over every field. Every numbered statement but one remark is formalized in Lean; the repository checks it with Lean's kernel and the independent nanoda kernel, and a community fork adds two more kernels. The proof splits into a flat and a contracting case and leaves open which one holds; an OpenAI preprint of 24 November claims the flat case over every field. Anthropic says no human mathematician has checked the proof, and no machine checks that the statement file says what is claimed.",
       "sources": [
         {
           "label": "Anthropic repository and README",
@@ -1106,7 +1106,7 @@
       "ai": "An unnamed internal OpenAI model",
       "claim": "Proof claimed, with separations of Valiant's whole hierarchy",
       "verification": "partly-formal",
-      "summary": "A 30-page preprint of 23 November claims a border-circuit lower bound of \\(\\exp(\\Omega((\\log n)^{5/4}))\\) for an explicit VNP family. Two preprints of 24 November supersede it: a grid state sum separates VP from VNP, paths and trees separate formulas, branching programs and circuits, and Hamiltonian cycle and the permanent need \\(\\exp(c(\\log N)^2/(\\log\\log N)^2)\\) gates. The Lean development proves the exact separations; the quantitative bounds are not formalized. No independent review has been reported.",
+      "summary": "A 30-page preprint of 23 November claims a border-circuit lower bound of \\(\\exp(\\Omega((\\log n)^{5/4}))\\) for an explicit VNP family. Two preprints of 24 November supersede it: a grid state sum separates VP from VNP, paths and trees separate formulas, branching programs and circuits, and Hamiltonian cycle and the permanent need \\(\\exp(c(\\log N)^2/(\\log\\log N)^2)\\) gates. A companion preprint, also of 24 November, constructs Euclidean prices for tensors over every field, the geometric input that Anthropic's flat case assumes, so that the grid separation needs no diagonal argument. The Lean development proves the exact separations and the Euclidean prices in finite dimensions; the quantitative bounds are not formalized. No independent review has been reported.",
       "sources": [
         {
           "label": "VP and VNP are different (23 Nov)",
@@ -1115,6 +1115,10 @@
         {
           "label": "Paths, trees and grids (24 Nov)",
           "url": "https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf"
+        },
+        {
+          "label": "Euclidean geometry in the asymptotic spectrum of tensors (24 Nov)",
+          "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
         },
         {
           "label": "Lean scope",

@@ -1,7 +1,7 @@
 {
   "slug": "vp-vnp-valiant-conjecture",
   "title": "Two AI-written proofs claim VP ≠ VNP, the algebraic P versus NP",
-  "summary": "On 23 November Anthropic and OpenAI each posted a proof, written by AI and formalized in Lean, that the permanent has no polynomial-size arithmetic circuit. If either is right, Valiant's 1979 conjecture is settled. What VP and VNP are, why the permanent is the test case, how the proofs work, and what remains unchecked.",
+  "summary": "On 23 November Anthropic and OpenAI each posted a proof, written by AI and formalized in Lean, that the permanent has no polynomial-size arithmetic circuit. If either is right, Valiant's 1979 conjecture is settled. What VP and VNP are, why the permanent is the test case, the strategy both proofs share, and what remains unchecked.",
   "banner": {
     "file": "banner.svg",
     "alt": "Illustration: a layered network of nodes narrowing to a single filled output node, beside a wide fan of dashed lines spreading out to a long band."
@@ -9,8 +9,8 @@
   "key_points": [
     "Valiant's conjecture says the permanent, unlike the determinant, cannot be computed by polynomial-size arithmetic circuits. This is \\(\\mathsf{VP}\\ne\\mathsf{VNP}\\), the algebraic analogue of P versus NP.",
     "On 23 November Anthropic posted a 70-page paper credited to Claude that claims a superpolynomial lower bound over every field. OpenAI posted its own proof the same day and stronger versions on 24 November.",
-    "Both come with Lean proofs. Anthropic's repository checks its proof with Lean's kernel and an independently written one, and a community fork adds two more. OpenAI formalized the separations but not its quantitative bounds.",
-    "No human has checked either proof. The key open check is whether the Lean statement files define circuits, VP and VNP correctly.",
+    "Both proofs price tensors with Strassen's asymptotic spectrum, which turns shared indices into wires with lengths, and split on what shape those lengths can take. If Euclidean shapes are available, comparing lengths bounds the circuit directly; if not, the same geometry compresses computations and a diagonal argument rules out a small circuit.",
+    "Both come with Lean proofs, and Anthropic's is checked by several independent kernels. No human has checked either proof; the key open check is whether the Lean statement files define circuits, VP and VNP correctly.",
     "The result would not settle P versus NP, because Boolean circuits only need to be correct on the inputs 0 and 1."
   ],
   "author": "Quantum Research Center",
@@ -105,11 +105,136 @@
     },
     {
       "card": true,
+      "kicker": "The proof strategy",
       "heading": "How do the proofs work?",
       "paragraphs": [
-        "Both start where OpenAI's matrix multiplication lower bound also starts: Strassen's asymptotic spectrum, the functions on tensors that add over direct sums, multiply over tensor products and never increase under linear maps. Read logarithmically, such a function assigns each “wire”, an index shared by two parties of a tensor, a price that behaves like a distance. Lower bounds then come from comparing what a circuit could build cheaply with the geometry those distances must satisfy.",
-        "Anthropic's paper proves that these prices have nonpositive curvature, then splits into two cases. Either Euclidean configurations can occur as prices (the flat case), or prices on a certain space of matrices over \\(\\mathbb{F}_2\\) fall short of Euclidean rectangles by a fixed factor (the contracting case). It proves that one of the two holds over every field, adding: “We do not know which of the two hypotheses holds, even over R.” In the flat case a polynomial that the permanent can express has a tensor that is too expensive for a small circuit. In the contracting case a small circuit would yield an “accelerator” for short nondeterministic programs, which a diagonal argument rules out.",
-        "The paper says where the determinant and Boolean circuits escape. Only two steps use the permanent, by substituting into it, and the determinant has no such reduction. Only two steps look inside the circuit, and both need the circuit's output to be the polynomial itself, which a Boolean circuit does not provide. The paper is also candid about its own completeness: four statements about machines and programs are checked only in Lean, so “the contracting case, and with it every main result, rests on Lean at these points.” OpenAI describes its proof in similar terms, trading “the rigidity of tensor networks priced in Euclidean space” against the ability to diagonalize against circuits. Neither company says whether the two arguments were found independently."
+        "Neither proof attacks the permanent head-on. Both follow one plan in four moves. First, a small circuit is turned into a statement about tensors: its output splits into a few pieces, each simple across some division of the variables. Second, the tensors are priced with Strassen's asymptotic spectrum, a tool from the 1980s theory of matrix multiplication, which turns that simplicity into geometry: every index shared between two parts becomes a wire with a length. Third, the proof splits on a question about which geometries such prices can have, and each answer gives a lower bound, by a different route, for a polynomial that the permanent can express. Fourth, Valiant's completeness theorem carries the bound to the permanent and to \\(\\mathrm{HC}_m\\).",
+        "Anthropic calls the two answers the flat case and the contracting case; OpenAI's first preprint speaks of the absence or presence of a “strict shortening”. In the flat case Euclidean geometry is available, and a direct comparison of lengths does the work. In the contracting case it is not, and the same geometry is used to compress computations instead, which powers a diagonal argument. The next cards follow Anthropic's paper, which lays the argument out step by step, and note where OpenAI differs."
+      ],
+      "figure": {
+        "file": "strategy.svg",
+        "caption": "The plan both proofs share. The circuit is used in Step 1 and, in the contracting case, once more when the small circuit is turned into a fast program. The permanent is used only in Step 4, by substitution.",
+        "alt": "A flow chart. Step 1, assume a small circuit, leads to Step 2, price the tensors, then to the question of which geometries prices can have. It branches into a flat case, ending in the bound log L at least l k to the three halves over 16, and a contracting case, ending in a diagonal program with value V equal to 1 plus V. Both branches lead to Step 4, transfer the bound to the permanent."
+      },
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "card": true,
+      "heading": "Step 1: a small circuit is a sum of low-rank pieces",
+      "paragraphs": [
+        "Take a polynomial \\(f\\) whose every term uses exactly one variable from each of \\(k\\) blocks. Its coefficients form a tensor with one index per block. Divide the blocks into two groups and read the tensor as a matrix, with rows indexed by one group and columns by the other. Its rank measures how much the two groups must communicate. Call a set of blocks balanced if it holds between a third and two thirds of them. A circuit with \\(L\\) gates writes \\(f\\) as a sum of at most \\(2^k\\) pieces, one for each balanced set \\(S\\), where the piece for \\(S\\) has rank at most \\(L\\) across \\(S\\). The decomposition is the one behind classical depth reduction: follow the circuit down from its output to the first gate whose polynomial involves a balanced set of blocks.",
+        "One rank bound cannot finish the job, because the division changes from piece to piece. OpenAI's Hamiltonian-cycle paper gives the smallest example. On four blocks, take a wire joining blocks 1 and 2 times a wire joining 3 and 4, plus a wire joining 1 and 3 times one joining 2 and 4. Each product has rank one across its own division, yet every balanced division cuts both wires of one of them, so the sum has large rank across every division. The proofs therefore need a single measure that bounds every piece at once and behaves well under sums."
+      ],
+      "source_refs": [
+        1,
+        5
+      ]
+    },
+    {
+      "card": true,
+      "heading": "Step 2: prices turn rank into length",
+      "paragraphs": [
+        "That measure comes from Strassen's asymptotic spectrum. A spectral point assigns a number to every tensor; it multiplies under tensor products, adds under direct sums and never increases when local linear maps are applied. Matrix rank across a fixed division is the simplest example. Its logarithm is what the papers call a price. A wire is a tensor that shares one index of dimension \\(q\\) between two places \\(u\\) and \\(v\\); every price charges it \\(d(u,v)\\log q\\) for some distance \\(d\\). A network of wires therefore costs its total length, each wire weighted by its size.",
+        "A piece of rank at most \\(L\\) across \\(S\\) can be built from wires. Run every index on one side to a hub, every index on the other side to a second hub, and join the two hubs by one wire of dimension \\(L\\). Its price is at most the length of the wires to the hubs plus \\(d\\log L\\), where \\(d\\) is the distance between the hubs. If \\(f\\) is itself a network of wires, its price is known exactly, and comparing the two gives, for some balanced set \\(S\\), \\[\\text{length of } f\\;\\le\\; k+\\text{length of the wires to the hubs of } S+d\\log L.\\] The \\(k\\) pays for naming one of the \\(2^k\\) balanced sets. A proof succeeds if a single price makes the wires to the hubs much shorter than \\(f\\) for every balanced set while keeping the hubs close: then \\(\\log L\\) must be large.",
+        "Which distances can prices have? Two wires that cross, between \\(a\\) and \\(c\\) and between \\(b\\) and \\(d\\), satisfy an identity between integer tensors that bounds their price across both divisions at once. From it Anthropic derives that prices have nonpositive curvature, as in a CAT(0) space: midpoints lie at least as close as they would in Euclidean space. Within that constraint it proves that over every field one of two hypotheses holds, without knowing which."
+      ],
+      "figure": {
+        "file": "hubs.svg",
+        "caption": "The idea of the flat case, drawn in the plane. The filled ends belong to a balanced set \\(S\\), the open ends to the rest, and the small squares are the two hubs. With both hubs at the centre, the wires to the hubs cost as much as the network itself. Moving each hub toward its own ends shortens those wires, but the bridge between the hubs costs \\(d\\log L\\). If the saving exceeds the cost of the bridge for every balanced set, a circuit with \\(L\\) gates is impossible.",
+        "alt": "Two panels, each with ten points on a dashed circle: five filled on the left half and five open on the right half. In the left panel all points connect to the two hubs, both at the centre, drawn as small squares. In the right panel the filled points connect to a hub moved left and the open points to a hub moved right, and a thick bridge labelled d times log L joins the two hubs."
+      },
+      "source_refs": [
+        1,
+        5,
+        14
+      ]
+    },
+    {
+      "card": true,
+      "heading": "Step 3a: the flat case, a direct comparison",
+      "paragraphs": [
+        "The flat hypothesis says that every finite set of points in Euclidean space, with its usual distances, is realized by a price up to scale. The test polynomial is the complete network \\(f_{k,\\ell}\\). Its \\(k\\) nodes are joined in pairs by edges that each carry a string of \\(\\ell\\) bits. There is one variable for each node and each choice of strings on its edges. A term picks one variable per node, and neighbouring choices must agree on their shared string, so the tensor of \\(f_{k,\\ell}\\) is exactly a product of wires, one of size \\(\\ell\\) per edge. Every balanced set of nodes is crossed by at least \\(2k^2/9\\) of the \\(k(k-1)/2\\) edges.",
+        "Place the network in \\(\\mathbb{R}^k\\), with the two ends of the edge between nodes \\(a<b\\) at \\(\\pm\\tfrac12 e_a\\), so that every wire has length 1. For a balanced set \\(S\\), the ends inside \\(S\\) add up to a vector of length at least about \\(k^{3/2}/9\\), because so many edges cross. Moving the hub of \\(S\\) a short distance, of order \\(k^{-1/2}\\), in that direction, and the other hub the opposite way, shortens the wires to the hubs by a fixed fraction of \\(k\\) for every bit of every string. A sharpened form of this comparison gives \\(\\log L\\ge\\ell k^{3/2}/16\\). With \\(k=r^2\\) and \\(\\ell=100r\\), \\(\\log m\\) is of order \\(r^3\\) and \\(\\log L\\) of order \\(r^4=(\\log m)^{4/3}\\), which is the bound of the main theorem.",
+        "The permanent enters through one substitution. Because \\(f_{k,\\ell}\\) is a sum over bit strings of products of local weights, Valiant's completeness theorem turns a circuit with \\(L'\\) gates for the \\(m\\times m\\) permanent, with \\(\\log m\\) about \\(k\\ell\\), into one with \\(5L'\\) gates for \\(f_{k,\\ell}\\). The choice of the complete graph matters. A path, the network of an iterated matrix product, has balanced sets that a single wire crosses, so no saving is possible there, as it must be: iterated matrix products have small circuits. OpenAI's grid paper runs the same comparison on a square grid, whose balanced divisions are crossed by many edges."
+      ],
+      "source_refs": [
+        1,
+        4
+      ]
+    },
+    {
+      "card": true,
+      "heading": "Step 3b: the contracting case, a diagonal argument",
+      "paragraphs": [
+        "If the flat hypothesis fails, prices on one particular finite set, the \\(\\mu\\times\\mu\\) matrices over the two-element field for some \\(\\mu\\), fall short of Euclidean rectangles by a fixed factor. Lengths can then no longer be traded for rank directly. Anthropic turns the shortfall into algebra instead. It derives a Poincaré inequality, a bound on how far apart two random points can be in terms of the distances moved by single steps, and uses a form of Strassen's duality to convert inequalities between lengths into identities between tensors. The resulting rerouting laws rewrite any network of tensors as a sum of tree-shaped networks, which can be cut into small pieces.",
+        "Applied to computations, these laws give a cutting theorem. The weighted count of accepting runs of a nondeterministic program equals what a faster program computes by listing short pieces and multiplying their counts. Only then is a small circuit assumed. A small permanent circuit would give a small circuit for a polynomial \\(\\Phi\\) whose values are exactly such counts for short programs. Evaluating the low-degree part of that circuit, one parse tree per run, gives an accelerator: a program that sums the runs of \\(v^H\\) steps in \\(v^{H-16}\\) steps. Alternating cutting and accelerating extends this to every larger scale. The last step is a diagonal argument. A program that on input \\(x\\) either accepts with weight 1 or runs the accelerator on \\(x\\) applied to itself has, applied to itself, a value \\(V\\) with \\(V=1+V\\), which is impossible. So the small circuit cannot exist. This branch even gives the stronger bound \\(2^{c(\\log m)^2/\\log\\log m}\\).",
+        "OpenAI's first preprint follows the same plan in its own language. With a strict shortening, wire can be saved inside computations. A coefficient of its hard polynomial counts accepting paths of a universal machine, and that count is made to replay a hypothetical small circuit for itself and add one. To cover border circuits, which reach the polynomial only in a limit, it recovers a coefficient as an eigenvalue of an explicit matrix, using residues on a curve and the Cartier operator of positive characteristic."
+      ],
+      "source_refs": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "card": true,
+      "heading": "Has one of the two cases been settled?",
+      "paragraphs": [
+        "Anthropic writes that it does not know which of its two hypotheses holds, even over the real numbers. On 24 November OpenAI posted a further preprint, “Euclidean geometry in the asymptotic spectrum of tensors”. It claims that over every field there are prices on Euclidean space of any finite dimension in which a wire costs exactly its length, and its Lean scope document says that this construction is formalized for finite dimensions. That is what Anthropic's flat hypothesis asks for. If the two papers' notions agree, the flat case holds over every field, and the direct comparison of lengths proves the separation without any diagonal argument. OpenAI's grid paper is built this way.",
+        "As far as we can see the notions agree: a spectral point in Strassen's sense, which adds over direct sums, satisfies the inequality that Anthropic's definition requires for sums of restrictions. We have not checked the rest of the correspondence, and no specialist has yet published an assessment of either paper. The table sets the two routes side by side."
+      ],
+      "table": {
+        "columns": [
+          "Point of comparison",
+          "Anthropic",
+          "OpenAI"
+        ],
+        "rows": [
+          [
+            "Name of the Euclidean branch",
+            "Flat case",
+            "No strict shortening; spectral flats"
+          ],
+          [
+            "Its test polynomial",
+            "Network of wires on the complete graph",
+            "Wires on an expander graph (23 November); state sum on a grid (24 November)"
+          ],
+          [
+            "Name of the other branch",
+            "Contracting case",
+            "Strict shortening; ports and expansion"
+          ],
+          [
+            "How a small circuit is refuted there",
+            "An accelerator and a self-applied program with \\(V=1+V\\)",
+            "A path count that replays the circuit for itself and adds one"
+          ],
+          [
+            "Is the Euclidean branch proved outright?",
+            "Left open",
+            "Claimed over every field, with a Lean construction (24 November)"
+          ]
+        ],
+        "caption": "The two proof routes as described in each paper. OpenAI's Hamiltonian-cycle paper splits on a related property, whether a Poincaré inequality holds on expander graphs."
+      },
+      "source_refs": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        13
+      ]
+    },
+    {
+      "card": true,
+      "heading": "Where would the argument break?",
+      "paragraphs": [
+        "Any proof of this kind must fail for the determinant, which has small circuits, and for Boolean circuits, or it would prove too much. Anthropic's paper says where each escapes. Only two steps use the permanent, by substituting into it, and the determinant has no such reduction. Only two steps look inside the circuit, and both need the circuit's output to be the polynomial itself, which a Boolean circuit does not provide. The paper is also candid about its own completeness: four statements about machines and programs are checked only in Lean, so “the contracting case, and with it every main result, rests on Lean at these points.” OpenAI describes its proof in similar terms, trading “the rigidity of tensor networks priced in Euclidean space” against the ability to diagonalize against circuits. Neither company says whether the two arguments were found independently."
       ],
       "source_refs": [
         1,
@@ -157,7 +282,7 @@
       },
       "asks": [
         "Do the Lean statement files define circuits, VP and VNP exactly as the literature does?",
-        "Which of Anthropic's two cases actually holds, and over which fields?",
+        "Does OpenAI's construction of Euclidean prices settle Anthropic's flat case over every field?",
         "Were the two proofs found independently, and why do they rest on the same geometry?",
         "What do the new bounds give for derandomizing polynomial identity testing?"
       ],
@@ -221,6 +346,14 @@
     {
       "title": "OpenAI: math repository README (how the manuscripts were produced)",
       "url": "https://github.com/openai/math"
+    },
+    {
+      "title": "OpenAI: Euclidean geometry in the asymptotic spectrum of tensors (24 November 2026)",
+      "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+    },
+    {
+      "title": "Volker Strassen: The asymptotic spectrum of tensors (1988)",
+      "url": "https://doi.org/10.1515/crll.1988.384.102"
     }
   ],
   "related_articles": [
@@ -228,5 +361,6 @@
     "riemann-hypothesis-lean-proof",
     "openai-exponential-time-hypothesis",
     "psi-aaronson-ambainis-conjecture"
-  ]
+  ],
+  "updated": "2026-12-15"
 }

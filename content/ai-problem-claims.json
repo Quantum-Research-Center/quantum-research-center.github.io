@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-13",
+  "reviewed_on": "2026-12-15",
   "problems": [
     {
       "id": "schanuel",
@@ -164,7 +164,7 @@
       "question": "Does the permanent need arithmetic circuits of superpolynomial size?",
       "claimant": "Anthropic (Claude); OpenAI",
       "status": "Proofs claimed; Lean proofs published",
-      "scope": "Two AI-written proofs with Lean formalizations, posted the same day. No human check of either has been reported, and the Lean statement files still need expert reading. This would not settle P versus NP.",
+      "scope": "Two AI-written proofs with Lean formalizations, posted the same day. Both rest on the geometry of tensor prices. Anthropic's proof leaves open which of its two cases holds; an OpenAI preprint of 24 November claims, with Lean, the Euclidean case over every field. No human check of either has been reported, and the Lean statement files still need expert reading. This would not settle P versus NP.",
       "source": "https://github.com/anthropics/formal-math/tree/main/vp-vnp",
       "announced": "2026-11-23",
       "article": "vp-vnp-valiant-conjecture",
