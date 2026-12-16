@@ -1,0 +1,45 @@
+{
+  "id": "2612.21033",
+  "topic": "information",
+  "title": "An explicit channel on five qubits in and out whose Holevo information is nonadditive, with a certified gap of 0.00596 bits",
+  "authors": "Kun Fang",
+  "submitted": "2026-12-13",
+  "version": "v1",
+  "kind": "Theory: explicit counterexample with computer-assisted proof",
+  "problem": "Hastings showed in 2009 that the Holevo information, minimum output entropy and entanglement of formation are not additive, using random channels of enormous dimension. Later constructions made the output small or the channel explicit, but never both registers small: the smallest explicit examples still needed tens to millions of qubits on one side. Is there a small, explicit channel whose Holevo information is provably nonadditive?",
+  "result": "A channel \\(\\Phi\\) from \\(\\mathbb C^{25}\\) to \\(\\mathbb C^{30}\\), five qubits each way, satisfies \\(\\chi(\\Phi^{\\otimes2})-2\\chi(\\Phi)>0.00595714\\) bits, a bound that equals \\(\\tfrac5{22}\\log_2e-\\log_2\\tfrac54\\) rounded down. The same gap holds for its minimum output entropy and for the entanglement of formation of an associated state on \\(\\mathbb C^{30}\\otimes\\mathbb C^{30}\\). An explicit ensemble of 625 maximally entangled inputs achieves \\(\\log_25\\) bits over two uses.",
+  "significance": "This is a needle in the haystack of Holevo nonadditivity: a channel small enough to write down, simulate and in principle test, where entangled inputs strictly increase the rate of classical communication. Every earlier explicit example needed at least tens of qubits in one register, and most needed far more.",
+  "limitations": "The one-use bound rests on a computer-verified sum-of-squares certificate checked in exact integer arithmetic, not a human-readable inequality. The gap is small, about 0.006 bits over two uses, and concerns the one-shot Holevo quantity, not a gap in classical capacity across many uses. The author states that ChatGPT-6.3 Astra explored the constructions, developed proof strategies and wrote the verification programs.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-16: Sections 1–5 in full, Sections 6–7 and the appendices by statement. Editorial checks: building the six branch unitaries from Eq. (3b), the two-use input of Eq. (15) gives conditional output entropy exactly \\(\\log_25\\) for all 36 flag pairs, to \\(10^{-15}\\). A numerical search over 60 random starts found no single-use input with mean branch entropy below 1.2024 bits, consistent with the certified bound \\(1+15/(132\\ln2)=1.1639\\), which exceeds the required \\(\\tfrac12\\log_25=1.1610\\). Lemma 5.1 held on 200,000 random spectra, with \\(P(\\tfrac12,\\tfrac12,0,0,0)=571/2\\) and \\(P(1,0,0,0,0)=377\\).",
+  "verified_on": "2026-12-16",
+  "methods_source_section": "Section 2 (the conic construction), Section 3 (Weyl covariance), Section 4 (Proposition 4.1) and Sections 5–7 (Lemmas 5.1–5.2, the five-copy sum of squares)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "The Holevo information \\(\\chi\\) of a channel is the best rate of classical communication with product inputs. Nonadditivity, \\(\\chi(\\Phi^{\\otimes2})>2\\chi(\\Phi)\\), means entangled inputs help. Shor showed that it is equivalent to nonadditivity of minimum output entropy and of entanglement of formation, and Hastings disproved additivity with random channels. Certifying a gap for a specific small channel requires bounding a one-use minimum, which is NP-hard in general.",
+    "The channel picks one of six flags on the conic \\(a^2-2b^2=2\\) over \\(\\mathbb F_5\\), applies a quadratic-phase Fourier unitary that splits the 25-dimensional input into two five-dimensional registers, and returns one register together with the flag. Weyl covariance makes all three nonadditivity gaps equal to \\(2S_{\\min}(\\Phi)-S_{\\min}(\\Phi^{\\otimes2})\\).",
+    "For two uses, a single maximally entangled input gives each of the 36 flag pairs a conditional output with five equal eigenvalues, because the conic makes a \\(2\\times2\\) matrix over \\(\\mathbb F_5\\) singular. Hence \\(S_{\\min}(\\Phi^{\\otimes2})\\le\\log_2180\\). For one use, the mean of the six branch entropies must exceed \\(\\tfrac12\\log_25\\) for every input; each branch alone can be pure, so the bound must use that all six come from one input.",
+    "The one-use bound combines a degree-five polynomial lower bound on entropy with a sum-of-squares certificate on five copies of the input, reduced by symmetry from a matrix of order 118,755 to 25 blocks and verified exactly. Whether smaller channels, or larger gaps at this size, exist is open."
+  ],
+  "methods": [
+    {
+      "technique": "A conic over \\(\\mathbb F_5\\) makes one entangled input equally good for every pair of branches",
+      "explanation": "For a two-use gain, a single input must give low entropy on all \\(6\\times6\\) branch pairs at once, while for one use no input should be good on all six branches. Choosing the six branch labels on one level set of a quadratic form makes the relevant \\(2\\times2\\) matrices singular for every pair, which gives the two-use input its uniform behaviour.",
+      "math": [
+        "Branch \\(t=(a,b)\\) applies \\[U_t\\ket{x,y}=\\frac1{\\sqrt5}\\sum_j\\omega^{ay^2+byj+2aj^2}\\ket{2x-j}_B\\ket{2(j-x)}_E.\\] For the input \\(\\ket\\Psi=\\tfrac15\\sum_{x,y}\\ket{y,2x}\\otimes\\ket{x,y}\\), after removing local phases the output's coefficient matrix across \\(B_1B_2:E_1E_2\\) is \\(C_{v,w}=\\tfrac1{25}\\omega^{v^{\\mathsf T}Mw}\\) with \\[M=\\begin{pmatrix}a'-a&b+b'\\\\2(b-b')&-a-a'\\end{pmatrix},\\qquad\\det M=Q(t)-Q(u)=0.\\] Since \\(b,b'\\ne0\\), \\(M\\) has rank one, and character orthogonality makes \\(CC^\\dagger\\) five blocks of rank one: five eigenvalues \\(1/5\\).",
+        "With the flags included, the two-use output has 180 equal eigenvalues, so \\(S_{\\min}(\\Phi^{\\otimes2})\\le\\log_2180\\), and the Weyl orbit of \\(\\ket\\Psi\\) is a 625-message ensemble with \\(\\log_2900-\\log_2180=\\log_25\\) bits of Holevo information. Editorial check: constructing \\(U_t\\) numerically, every one of the 36 conditional outputs has entropy \\(\\log_25\\) to machine precision."
+      ],
+      "transfer": "Placing the labels of a family of operations on a level set of a quadratic form, so that pairwise differences become degenerate, is a finite-field way to make one entangled input simultaneously good for all pairs. It may help build small examples of other superadditivity effects."
+    },
+    {
+      "technique": "A polynomial lower bound on entropy plus an exact sum-of-squares certificate",
+      "explanation": "Minimum output entropy over one use is a nonconvex optimisation that numerics cannot certify. The paper replaces entropy by a polynomial in power sums of the spectrum that lies below it, so the averaged bound becomes a polynomial inequality in the input vector, and proves that inequality with a sum-of-squares certificate checked in exact arithmetic.",
+      "math": [
+        "With \\(p_j(x)=\\sum_ix_i^j\\) and \\[P(x)=1014p_2-1712p_3+1067p_4+742p_2^2+330p_5-1064p_2p_3,\\] Lemma 5.1 gives, for every five-component spectrum, \\[S(x)\\ \\ge\\ 1+\\frac{571/2-P(x)}{132\\ln2},\\] with equality at permutations of \\((\\tfrac12,\\tfrac12,0,0,0)\\). Because \\(p_j(\\operatorname{spec}\\Phi_t(\\psi))=\\operatorname{Tr}\\Phi_t(\\psi)^j\\), the average of \\(P\\) over the six branches is a polynomial of degree five in \\(\\psi\\) and \\(\\bar\\psi\\), and it suffices to show \\(\\bar P(\\psi)<541/2\\) for every unit \\(\\psi\\).",
+        "That inequality is written as an expectation on \\(\\psi^{\\otimes5}\\) and split into a matrix inequality and a partial-transpose term, both certified positive by factored Gram matrices. Fifth tensor powers of Weyl operators commute, which reduces the matrix of order 118,755 to 25 blocks of order at most 195. Then \\(S_{\\min}(\\Phi)-\\log_26>1+15/(132\\ln2)\\) and the gap is \\(2(S_{\\min}-\\log_26)-\\log_25>\\tfrac5{22}\\log_2e-\\log_2\\tfrac54\\). Editorial check: Lemma 5.1 holds on 200,000 random spectra, and numerical minimisation of the mean branch entropy stays above 1.2024 bits."
+      ],
+      "transfer": "Lower-bounding entropy by a polynomial in spectral moments turns entropy minimisation into polynomial positivity, which sum-of-squares certificates can decide exactly. Symmetry reduction through commuting tensor powers keeps the certificate small enough to verify with integers."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-16"
+}

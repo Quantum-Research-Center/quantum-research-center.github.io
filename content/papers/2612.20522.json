@@ -1,0 +1,45 @@
+{
+  "id": "2612.20522",
+  "topic": "information",
+  "title": "The depolarizing channel's quantum capacity equals the hashing rate up to total error 0.0529 for qubits, with an explicit low-noise interval in every dimension",
+  "authors": "Hongyu Mao, Kun Fang",
+  "submitted": "2026-12-13",
+  "version": "v1",
+  "kind": "Theory: exact capacity formula",
+  "problem": "The quantum capacity of the depolarizing channel is not known at any noise level except zero, because coherent information is superadditive: degenerate codes beat the hashing rate \\(h_d(p)=\\log_2d-h_{\\rm bin}(p)-p\\log_2(d^2-1)\\) at some noise levels. Leditzky, Leung and Smith showed that for qubits the capacity is \\(h_2(p)+O(p^2\\log(1/p))\\) as \\(p\\to0\\), which leaves open whether hashing is exactly optimal on a whole interval, uniformly in the blocklength.",
+  "result": "For every dimension \\(d\\ge2\\) there is an explicit \\(p_{\\rm cert}(d)>0\\) such that for \\(0\\le p\\le p_{\\rm cert}(d)\\) the capacity equals the hashing rate, \\(Q(\\mathcal D_{p,d})=h_d(p)\\), and the maximally mixed input maximises coherent information at every blocklength, uniquely below the endpoint. For qubits \\(p_{\\rm cert}(2)=0.05290318\\ldots\\); for \\(d\\ge3\\) the endpoint solves an explicit equation, with values 0.04949935 (\\(d=3\\)) to 0.00771899 (\\(d=100\\)) and \\(d\\,p_{\\rm cert}(d)\\to1\\). The gain over hashing is nondecreasing in \\(p\\), so its zero set is an interval.",
+  "significance": "This is the first exact formula for the quantum capacity of the depolarizing channel at positive noise, the standard noise model, and it holds for every dimension. For qubits it covers total error up to 5.3%, where the capacity is 0.6175 qubits per use. A concurrent paper (arXiv:2612.22841) proves single-letter collapse for qubit depolarizing noise up to 0.0444, a smaller interval.",
+  "limitations": "The endpoint is a certified sufficient value, not the true transition: the paper's own upper bounds and earlier degenerate codes leave a gap before hashing is known to fail. The test-transfer inequalities are specific to Weyl-covariant channels, and the improved qubit endpoint uses a separate Pauli construction. The proofs are long and recent; the authors state that GPT-6.3 Astra played the primary role in developing them.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-16: Sections 1–3 in full, Appendices A–E by statement. Editorial checks: solving Eq. (32) numerically gives \\(p_H(d)\\) = 0.04317166 (\\(d=2\\), the Haar value stated in the text), 0.04949936, 0.04941848, 0.04768133, 0.04123830, 0.03750534 and 0.00771899 for \\(d=3,4,5,8,10,100\\), matching Table 1 to rounding; the fraction \\(p_*\\) of Eq. (4) evaluates to 0.0529031836; and the qubit hashing rate at this endpoint is 0.6175 qubits per use.",
+  "verified_on": "2026-12-16",
+  "methods_source_section": "Proposition 2.1 (monotonicity), Lemma 2.2 (test transfer), Lemma 3.1 (single-use moments) and Lemma 3.2 (Haar comparison), Section 3.4",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "The quantum capacity is a regularised maximum of coherent information, \\(Q=\\sup_n\\frac1nQ^{(1)}(\\mathcal N^{\\otimes n})\\), so computing it requires controlling inputs on arbitrarily many channel uses. For the depolarizing channel, which replaces the input by the maximally mixed state with some probability, the maximally mixed input gives the hashing rate, but entangled inputs over many uses can do better at higher noise.",
+    "The paper writes the gain of any \\(n\\)-use input \\(\\rho\\) over hashing as a difference of two relative entropies, \\(D_E(p)-D_B(p)\\): how far the environment's output and the receiver's output move from their values at the maximally mixed input. Hashing is optimal at noise \\(p\\) exactly when the environment never distinguishes better than the receiver. Because adding noise degrades the receiver and helps the environment, the set of noise levels where hashing is optimal is an interval starting at zero, and it suffices to prove optimality at one endpoint.",
+    "The comparison is made by hypothesis tests. Any environment test, however entangled across the \\(n\\) outputs, is transferred to a receiver test with the same error exponent, which gives \\(D_E\\le D_B\\). Single-use operator inequalities between second moments, built from a Haar-random rank-one measurement in every dimension and from a sharper Pauli construction for qubits, are shown to suffice for joint tests at every blocklength.",
+    "The endpoints are certified with rational arithmetic, and \\(d\\,p_{\\rm cert}(d)\\to1\\). The appendices give explicit upper bounds for qubits above the endpoint. Where hashing first stops being optimal is still unknown."
+  ],
+  "methods": [
+    {
+      "technique": "Writing the gain over hashing as a difference of relative entropies makes the optimal region an interval",
+      "explanation": "Optimality at each blocklength separately would allow thresholds that shrink as the blocklength grows. Expressing the gain over hashing as environment-minus-receiver relative entropy, and comparing two noise levels by data processing, shows that once hashing is optimal at some noise level it is optimal for all smaller ones, uniformly in \\(n\\).",
+      "math": [
+        "With Stinespring isometry \\(V_p=\\sum_i\\sqrt{q_i}\\,W_i\\otimes\\ket i\\), the outputs at the maximally mixed input \\(\\pi\\) are \\(\\pi\\) and \\(\\Sigma_p=\\operatorname{diag}(q)\\), and for any joint input \\[I_c(\\rho,\\mathcal D_p^{\\otimes n})-n\\,h_d(p)\\ln2=D\\big(\\mathcal E_p^{\\otimes n}(\\rho)\\,\\|\\,\\Sigma_p^{\\otimes n}\\big)-D\\big(\\mathcal D_p^{\\otimes n}(\\rho)\\,\\|\\,\\pi^{\\otimes n}\\big),\\] because the environment's diagonal is \\(q^{\\otimes n}\\) for every input. Raising the noise from \\(p\\) to \\(p'\\) replaces each receiver output by \\(\\pi\\) with probability \\(1-\\lambda\\), \\(\\lambda=\\eta(p')/\\eta(p)\\), which can only increase \\(D_E\\) and decrease \\(D_B\\).",
+        "A telescoping chain-rule argument gives \\(D(\\xi'\\|\\tau)\\le\\lambda D(\\xi\\|\\tau)\\) for the randomly erased state, so if hashing is optimal at \\(p'\\), then for \\(p<p'\\) every input satisfies \\(I_c-nh_d(p)\\ln2\\le-(1-\\lambda)D_B(p)\\), with equality only at \\(\\pi^{\\otimes n}\\). Editorial check: the qubit endpoint \\(p_*\\), a ratio of two eleven- and thirteen-digit integers, equals 0.05290318 and the hashing rate there, 0.6175 qubits per use."
+      ],
+      "transfer": "For any channel family ordered by degradation, writing the gain over a candidate input as a difference of two relative entropies turns optimality into a monotone, interval-valued property, so one certificate at the endpoint covers all lower noise and all blocklengths."
+    },
+    {
+      "technique": "Transferring environment tests to the receiver with single-use second-moment inequalities",
+      "explanation": "To show \\(D_E\\le D_B\\), it is enough that every environment test can be matched by a receiver test at the same exponent. Tests on \\(n\\) outputs can be fully entangled, so the paper reduces their transfer to operator inequalities on a single use, which tensorise. A random rank-one measurement supplies the needed moments in every dimension.",
+      "math": [
+        "Lemma 2.2: if for each environment test \\(0\\le H\\le I\\) there are a contraction \\(C\\) and \\(Y\\ge0\\) with \\(V_n^\\dagger C=\\mathcal E_n^*(H)\\), \\(CC^\\dagger\\le Y\\otimes I\\) and \\(\\operatorname{Tr}\\Theta_nY\\le\\operatorname{Tr}\\Sigma_nH\\), then \\(D(\\mathcal E_n(\\rho)\\|\\Sigma_n)\\le D(\\mathcal B_n(\\rho)\\|\\Theta_n)\\). Lemma 3.1 reduces these conditions to single-use moment inequalities \\(VA(F)V^\\dagger\\le U_B(F)\\otimes I\\) and \\(\\operatorname{Tr}\\Theta U_B(F)\\le\\|F\\|_2^2\\), which extend to entangled \\(F\\) by replacing one site at a time.",
+        "For a Haar-random rank-one projection \\(P\\), the functional \\(g_P(c,T)=c+(d+1)\\operatorname{Tr}(PT)\\) has first moment \\(cI+T\\) and second moment \\(|c|^2I+\\bar cT+cT^\\dagger+\\gamma(sI+T^\\dagger T+TT^\\dagger)\\), with \\(\\gamma=(d+1)/(d+2)\\). The receiver pays for the input's contraction by \\(\\eta\\) with a correction \\(LsI\\), and the inequalities hold when \\[\\beta(d+1+dL_*)\\le\\eta^2,\\qquad\\beta=2\\sqrt{ab}+(d^2-2)b,\\] which defines \\(p_H(d)\\). Editorial check: solving this equation reproduces Table 1."
+      ],
+      "transfer": "Reducing a statement about all joint tests to completely positive single-use inequalities is a way to prove additivity-type results uniformly in blocklength. The same strategy could certify single-letter capacities for other covariant channels near the noiseless point."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-16"
+}

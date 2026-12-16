@@ -1157,7 +1157,44 @@ def coherent_core():
     return svg(''.join(out))
 
 
+def software_hardware_tender():
+    """A software layer feeding three interchangeable hardware modules (ion chain, atom array, chip), one slot still open, with a mesa skyline."""
+    out = [grid(0, 0, W, H, 40)]
+    # mesa skyline along the bottom
+    out.append(path([(0, 360), (120, 360), (160, 320), (330, 320), (370, 360), (760, 360), (800, 330), (980, 330), (1010, 360), (W, 360)], 'fig-axis'))
+    # software layer: a long band of stacked blocks
+    sx, sy, sw = 170, 60, 860
+    out.append(rect(sx, sy, sw, 70, 'fig-wash-2', 8))
+    for k in range(8):
+        out.append(rect(sx + 20 + k * 104, sy + 18, 84, 34, 'fig-fill-1' if k % 3 == 0 else 'fig-wash-1', 4))
+    centres = [300, 600, 900]
+    for cx in centres:
+        out.append(arrow(cx, sy + 70, cx, 196, 'fig-link', 12))
+    # module 1: ion chain in a trap
+    cx, cy = centres[0], 250
+    out.append(rect(cx - 110, cy - 45, 220, 90, 'fig-box', 8))
+    out.append(line(cx - 90, cy - 22, cx + 90, cy - 22, 'fig-axis'))
+    out.append(line(cx - 90, cy + 22, cx + 90, cy + 22, 'fig-axis'))
+    for k in range(7):
+        out.append(circle(cx - 72 + k * 24, cy, 7, 'fig-node'))
+    # module 2: neutral-atom array
+    cx = centres[1]
+    out.append(rect(cx - 110, cy - 45, 220, 90, 'fig-box', 8))
+    for i in range(7):
+        for j in range(3):
+            out.append(circle(cx - 78 + i * 26, cy - 26 + j * 26, 5, 'fig-fill-2' if (i + j) % 4 == 0 else 'fig-node'))
+    # module 3: open slot, dashed via the 'claimed' box style, with a chip outline inside
+    cx = centres[2]
+    out.append(rect(cx - 110, cy - 45, 220, 90, 'fig-box-open', 8))
+    out.append(rect(cx - 40, cy - 30, 80, 60, 'fig-hollow', 6))
+    for k in range(4):
+        out.append(line(cx - 40 - 14, cy - 21 + k * 14, cx - 40, cy - 21 + k * 14, 'fig-link'))
+        out.append(line(cx + 40, cy - 21 + k * 14, cx + 40 + 14, cy - 21 + k * 14, 'fig-link'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'new-mexico-microsoft-quantum-applications-center': software_hardware_tender,
     'openai-abc-schanuel-extended-riemann': openai_number_theory,
     'google-quantum-computer-mit-on-premises': on_premises_lab,
     'ibm-quantum-investor-day-30-billion-projection': ibm_investor_day,

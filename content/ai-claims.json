@@ -1,6 +1,145 @@
 {
-  "reviewed_on": "2026-12-15",
+  "reviewed_on": "2026-12-16",
   "claims": [
+    {
+      "id": "openai-beal-conjecture",
+      "date": "2026-12-14",
+      "field": "Mathematics (number theory)",
+      "problem": "Beal's conjecture: if x^i + y^j = z^k in positive integers with i, j, k ≥ 3, then x, y, z share a prime factor",
+      "known_since": "Posed by Andrew Beal in 1993 and backed by a $1 million AMS-held prize; it contains Fermat's Last Theorem as the case of equal exponents.",
+      "claimant": "OpenAI",
+      "ai": "An unnamed internal OpenAI model, which according to the repository produced the manuscripts and the accompanying Lean formalization",
+      "claim": "Proof claimed, with a Lean proof: Beal's conjecture, and Fermat's Last Theorem as a corollary; also the positive Nagell–Ljunggren equation and the signed Catalan equation over the rationals",
+      "verification": "formal",
+      "summary": "OpenAI's 14 December release (family 385) contains a 45-page manuscript proving Beal's conjecture with arithmetic tensor geometry and height bounds, and a Lean proof of the conjecture in gcd form from which Fermat's Last Theorem follows. Sutherland's independent rebuild reports that both Lean statements pass every check, the Beal statement matching the Formal Conjectures version. OpenAI's scope note says the Lean proof differs from the paper's argument, so the 45-page manuscript itself has not been checked; no expert review has been published.",
+      "sources": [
+        {
+          "label": "Preprint: Beal's conjecture and primes of order three (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+        },
+        {
+          "label": "OpenAI Lean scope note for family 385",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/385.md"
+        },
+        {
+          "label": "Sutherland (MIT): verification status of the Beal and Fermat files",
+          "url": "https://math.mit.edu/~drew/beal/"
+        },
+        {
+          "label": "OpenAI math repository: history entry for 14 December (family 385)",
+          "url": "https://github.com/openai/math/blob/main/history.md"
+        },
+        {
+          "label": "Unite.AI: OpenAI releases model-generated proof of Beal's conjecture",
+          "url": "https://www.unite.ai/openai-releases-model-generated-proof-of-beals-conjecture/"
+        }
+      ],
+      "register": [
+        "beal"
+      ]
+    },
+    {
+      "id": "openai-erdos-mollin-walsh",
+      "date": "2026-12-14",
+      "field": "Mathematics (number theory)",
+      "problem": "The Erdős–Mollin–Walsh conjecture: there are no three consecutive powerful integers",
+      "known_since": "Conjectured by Erdős (1975) and by Mollin and Walsh (1986); a number is powerful if every prime dividing it divides it at least twice.",
+      "claimant": "OpenAI",
+      "ai": "An unnamed internal OpenAI model, which according to the repository produced the manuscripts",
+      "claim": "Proof claimed: no three consecutive positive integers are powerful, and no powerful progressions of step two; with a lower bound on the common difference of powerful progressions",
+      "verification": "unverified",
+      "summary": "A manuscript in OpenAI's 14 December release proves the conjecture through a product formula for measurements on frequency intervals, built on simultaneous adelic comparison for tensors, together with lattice searches whose data and prime certificates are published. OpenAI's Lean scope note says the formalization does not cover this paper's main results, and no expert review has been published.",
+      "sources": [
+        {
+          "label": "Preprint: The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf"
+        },
+        {
+          "label": "OpenAI Lean scope note for family 385",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/385.md"
+        },
+        {
+          "label": "OpenAI math repository: history entry for 14 December (family 385)",
+          "url": "https://github.com/openai/math/blob/main/history.md"
+        }
+      ]
+    },
+    {
+      "id": "retrodiction-reconstruction-ono-umekawa",
+      "date": "2026-12-14",
+      "field": "Quantum foundations",
+      "problem": "Which operational theories admit a consistent retrodiction (Bayes-type) rule, and does such a rule single out quantum theory with all its channels?",
+      "known_since": "Reconstructions of quantum theory have sought operational principles for the symmetry of state spaces since Hardy (2001); Surace, Li and Buscemi characterised the Petz map within quantum theory, and Parzygnat asked whether Bayes' rule is the unique classical retrodiction rule.",
+      "claimant": "Koki Ono and Shun Umekawa (University of Tokyo)",
+      "ai": "GPT-6.2 Astra produced notes containing proofs; Claude Opus 5.5 organised and verified the proofs, surveyed prior work and prepared the manuscript",
+      "claim": "Proof claimed: among locally tomographic theories with classical systems, exactly quantum theories with superselection rules admit such a rule, which is then the Petz map",
+      "verification": "unverified",
+      "summary": "The authors prove that a retrodiction rule satisfying prior recovery, involution, composition and inversion of reversible processes forces density-matrix state spaces, all completely positive trace-preserving maps as processes, and the Petz map, and that between classical systems it is Bayes' rule. They state that GPT-6.2 Astra produced notes containing the proofs, which Claude Opus 5.5 organised and checked and the authors revised.",
+      "sources": [
+        {
+          "label": "arXiv:2612.22818",
+          "url": "https://arxiv.org/abs/2612.22818"
+        }
+      ],
+      "paper": "2612.22818"
+    },
+    {
+      "id": "approximate-stabilizer-rank-labib-russo",
+      "date": "2026-12-14",
+      "field": "Quantum computing",
+      "problem": "Exponential lower bound on the approximate stabilizer rank of T-state and CCZ-state powers at fixed error",
+      "known_since": "Approximate stabilizer rank sets the cost of stabilizer-rank simulators (Bravyi, Smith and Smolin 2016; Bravyi et al. 2019); fixed-error lower bounds were nearly quadratic (Mehraban and Tahmasbi 2024; Sinha and Lovitz 2026).",
+      "claimant": "Farrokh Labib (Unitary Foundation) and Vincent Russo (IonQ)",
+      "ai": "Codex (GPT-6) developed the reduction to crossing identity wires, the paired-product test and the projection argument, adapted Clifford averaging, checked the constants and drafted the manuscript; the authors proposed applying the tensor-geometry results",
+      "claim": "Proof claimed, conditional on an unrefereed OpenAI theorem: χ_δ ≥ (1−δ²)·2^{cm} with c = 0.003403 for T states and 0.013612 for CCZ states",
+      "verification": "partly-formal",
+      "summary": "The paper proves that any vector of stabilizer rank R has squared fidelity at most R·2^{−cm} with m copies of a T or CCZ state, using the modular approximation theorem of OpenAI's preprint Arithmetic tensor geometry. The authors state that Codex developed the main reduction, test and projection argument. The bounds are formalised in Lean 4 with the geometric estimates as hypotheses.",
+      "sources": [
+        {
+          "label": "arXiv:2612.22763",
+          "url": "https://arxiv.org/abs/2612.22763"
+        }
+      ],
+      "paper": "2612.22763"
+    },
+    {
+      "id": "depolarizing-capacity-low-noise-mao-fang",
+      "date": "2026-12-13",
+      "field": "Quantum information",
+      "problem": "Exact quantum capacity of the depolarizing channel at positive noise",
+      "known_since": "Open since the hashing bound (Bennett, DiVincenzo, Smolin and Wootters 1996) was shown not to be optimal by DiVincenzo, Shor and Smolin (1998); Leditzky, Leung and Smith (2018) showed the capacity is hashing plus O(p² log(1/p)) at low noise.",
+      "claimant": "Hongyu Mao and Kun Fang (CUHK-Shenzhen)",
+      "ai": "OpenAI GPT-6.3 Astra played the primary role in developing the proofs of the main results and assisted in drafting the manuscript",
+      "claim": "Proof claimed: the capacity equals the hashing rate for total error up to 0.05290318 for qubits and up to an explicit endpoint in every dimension",
+      "verification": "unverified",
+      "summary": "The paper proves that the maximally mixed input maximises coherent information at every blocklength on an explicit low-noise interval, so the depolarizing channel's quantum capacity equals the hashing rate there, by transferring environment hypothesis tests to the receiver. The authors state that GPT-6.3 Astra played the primary role in developing the proofs. A concurrent paper (arXiv:2612.22841) reports single-letter collapse up to 0.0444 for qubits.",
+      "sources": [
+        {
+          "label": "arXiv:2612.20522",
+          "url": "https://arxiv.org/abs/2612.20522"
+        }
+      ],
+      "paper": "2612.20522"
+    },
+    {
+      "id": "holevo-nonadditivity-five-qubits-fang",
+      "date": "2026-12-13",
+      "field": "Quantum information",
+      "problem": "A small explicit channel with nonadditive Holevo information",
+      "known_since": "Additivity was disproved non-constructively by Hastings (2009); finding a small explicit counterexample has been an open problem, recently posed again by Wu (2026) after explicit examples with 50-qubit registers.",
+      "claimant": "Kun Fang (CUHK-Shenzhen)",
+      "ai": "ChatGPT-6.3 Astra explored channel constructions, developed proof strategies, wrote the verification programs and helped prepare the manuscript",
+      "claim": "Counterexample claimed with a computer-assisted proof: a channel from 25 to 30 dimensions with a two-use Holevo gain above 0.00595714 bits",
+      "verification": "unverified",
+      "summary": "The paper constructs a six-branch channel labelled by a conic over F_5 and certifies a two-use gain in Holevo information, minimum output entropy and entanglement of formation, using a maximally entangled two-use input and an exactly verified sum-of-squares certificate for one use. The author states that ChatGPT-6.3 Astra explored the constructions and developed proof strategies.",
+      "sources": [
+        {
+          "label": "arXiv:2612.21033",
+          "url": "https://arxiv.org/abs/2612.21033"
+        }
+      ],
+      "paper": "2612.21033"
+    },
     {
       "id": "openai-extended-riemann-hypothesis",
       "date": "2026-12-12",
@@ -1296,11 +1435,15 @@
       "ai": "Gemini 4 Argon (\"most of the detailed mathematical reasoning and proof construction\")",
       "claim": "Partial result: thermal and perturbative stability shown separately",
       "verification": "partly-formal",
-      "summary": "A 3D code family is shown to be self-correcting below a positive temperature and stable under small perturbations at zero temperature, but not under both at once, and with constants far from physical. Standalone existence theorems are verified in Lean.",
+      "summary": "A 3D code family is shown to be self-correcting below a positive temperature and stable under small perturbations at zero temperature, but not under both at once, and with constants far from physical. Standalone existence theorems are verified in Lean. Google's 15 December post presents the work as showing for the first time that passive 3D quantum memory is possible, with the proof formally verified in Lean; the arXiv paper (v1) covers the two boundary axes and defers the positive-temperature perturbed interior to a companion paper that has not been posted.",
       "sources": [
         {
           "label": "arXiv:2611.21749",
           "url": "https://arxiv.org/abs/2611.21749"
+        },
+        {
+          "label": "Google blog: How Gemini 4 is helping scientists accelerate their research (15 December)",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/"
         }
       ],
       "paper": "2611.21749"

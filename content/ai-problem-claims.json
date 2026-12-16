@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-15",
+  "reviewed_on": "2026-12-16",
   "problems": [
     {
       "id": "schanuel",
@@ -12,6 +12,18 @@
       "source": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
       "announced": "2026-12-12",
       "article": "openai-abc-schanuel-extended-riemann",
+      "category": "claimed"
+    },
+    {
+      "id": "beal",
+      "field": "Mathematics",
+      "problem": "Beal's conjecture",
+      "question": "If x^i + y^j = z^k in positive integers with all exponents at least 3, must x, y and z share a prime factor?",
+      "claimant": "OpenAI (14 Dec)",
+      "status": "Proof claimed; Lean proof independently rebuilt",
+      "scope": "OpenAI claims Beal's conjecture, and hence Fermat's Last Theorem, in a 45-page manuscript and a Lean library. Sutherland's independent rebuild passes every check on the Beal and Fermat statements, but OpenAI says the Lean proof differs from the manuscript's argument, so the manuscript is unchecked. The AMS-held prize requires a refereed publication and a waiting period; no expert assessment has been published.",
+      "source": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+      "announced": "2026-12-14",
       "category": "claimed"
     },
     {

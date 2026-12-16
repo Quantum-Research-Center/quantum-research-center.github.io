@@ -1,0 +1,96 @@
+{
+  "slug": "new-mexico-microsoft-quantum-applications-center",
+  "title": "New Mexico picks Microsoft as software provider for a state quantum computing centre and opens a hardware tender",
+  "summary": "New Mexico will spend $42.5 million on a Quantum Applications Center in Albuquerque, due to open by May 2027, with Microsoft as its software provider. A UNM-affiliated nonprofit will run a competition for a hardware partner to supply access to a 50-logical-qubit system and to deliver, by 2028, a machine that scales beyond 100 logical qubits. No hardware vendor, machine or price has been chosen.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a long band of software blocks above three hardware modules, an ion chain in a trap, an array of atoms and an empty slot with a chip outline, over a mesa skyline."
+  },
+  "key_points": [
+    "On 14 December 2026 Governor Michelle Lujan Grisham, the University of New Mexico and Microsoft announced the New Mexico Quantum Applications Center in Albuquerque, scheduled to open by May 2027.",
+    "The state is funding the centre with $42.5 million through Economic Development New Mexico, UNM and the UNM-affiliated nonprofit Lobo Catalyst, including a $38 million appropriation by the Legislature.",
+    "Microsoft is the centre's software provider; the hardware will be chosen in an open competition run by Lobo Catalyst.",
+    "The tender seeks access to a 50-logical-qubit system and a machine, to be delivered by 2028, that scales beyond 100 logical qubits. These are procurement goals, not existing hardware.",
+    "No vendor, system specification, error rate or price has been announced, and the $42.5 million covers the centre as a whole, not a computer of that size."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-16",
+  "status": "published",
+  "topic": "government",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "On Monday 14 December 2026, at a news conference at the State Capitol in Santa Fe, Governor Michelle Lujan Grisham announced that Microsoft had been selected as the foundational software provider for a new state quantum computing facility in Albuquerque, the New Mexico Quantum Applications Center. The centre is scheduled to open by May 2027, when, according to the University of New Mexico, it will announce its first flagship user project, hold training workshops and name its hardware provider.",
+        "The centre will be run through Lobo Catalyst, Inc., a newly formed nonprofit affiliated with UNM, which UNM says will oversee infrastructure for the state's quantum industry, including the acquisition of a fault-tolerant quantum computer. The Quantum New Mexico Institute, a joint institute of UNM, Sandia National Laboratories and Los Alamos National Laboratory, is to provide its research base, and UNM's Center for Advanced Research Computing will help operate the facility."
+      ],
+      "stats": [
+        {
+          "value": "$42.5M",
+          "label": "state funding for the centre"
+        },
+        {
+          "value": "May 2027",
+          "label": "scheduled opening and choice of hardware provider"
+        }
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "The money and the hardware competition",
+      "paragraphs": [
+        "The centre is funded with $42.5 million of state money from Economic Development New Mexico, distributed through UNM and Lobo Catalyst. The Quantum Insider, reporting the joint announcement, says this includes a $38 million appropriation by the New Mexico Legislature to establish a quantum user facility. The state says the project builds on more than $450 million it has invested in its quantum industry.",
+        "Microsoft supplies software; the hardware will be chosen separately. Lobo Catalyst will launch a competitive request for proposals for a hardware partner to provide access to a 50-logical-qubit system, with the intent of designing and delivering, by 2028, a system that scales beyond 100 logical qubits. Microsoft's Jason Zander said its software platform works across hardware types, so Lobo Catalyst can choose the hardware on its merits. Lobo Catalyst's interim chief executive, Allen Walker, described the next step as an open, merit-based competition. Early reports differed on the target: some summarised it as a 100-logical-qubit system, but the UNM release states both figures, 50 logical qubits for access and more than 100 for the machine to be delivered."
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "Who is already there",
+      "paragraphs": [
+        "The announcement adds a software partner and a planned computer to an existing cluster. UNM lists Quantinuum, QuEra, IonQ and Diraq as quantum computing companies with operations in New Mexico, the Roadrunner Quantum Lab in Albuquerque with its DARPA benchmarking partnership, and Qunnect's ABQ-Net network. In October the governor announced a cooperation agreement with Fujitsu, which the Santa Fe New Mexican notes committed no particular amount of investment. Microsoft was founded in Albuquerque in 1975; the state says the centre will bring Microsoft staff back to the city for the first time in nearly 50 years."
+      ],
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "This is a state procurement plan with a software partner, not a quantum computer. Logical qubits are qubits protected by error correction, each built from many physical qubits, and no company has yet demonstrated a machine with 50 logical qubits running deep computations at useful error rates. The 50- and 100-logical-qubit figures are therefore targets for whichever vendor wins the tender, and the announcements give no definition of the error rates a logical qubit must reach to count.",
+        "The $42.5 million also funds a facility, staff and programmes rather than a machine priced at that amount; the cost and terms of the hardware will be known only when the competition concludes. What the announcement does establish is a funded state centre, a named software partner and a public timetable: a hardware choice by May 2027 and delivery by 2028."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "University of New Mexico: State announces UNM, Microsoft collaboration to advance quantum computing in New Mexico, 14 December 2026",
+      "url": "https://news.unm.edu/news/state-announces-unm-microsoft-collaboration-to-advance-quantum-computing-in-new-mexico"
+    },
+    {
+      "title": "The Quantum Insider: New Mexico, Microsoft announce strategic quantum collaboration, 15 December 2026",
+      "url": "https://thequantuminsider.com/2026/12/15/new-mexico-microsoft-announce-strategic-quantum-collaboration/"
+    },
+    {
+      "title": "Santa Fe New Mexican: Gov. Lujan Grisham announces quantum computing facility in Albuquerque, 14 December 2026",
+      "url": "https://www.santafenewmexican.com/news/local_news/gov-lujan-grisham-announces-quantum-computing-facility-in-albuquerque/article_4829c3e8-b627-463e-adbc-b63b5fab0ac5.html"
+    }
+  ],
+  "related_articles": [
+    "google-quantum-computer-mit-on-premises",
+    "uk-proqure-phase-one-testbeds"
+  ]
+}
