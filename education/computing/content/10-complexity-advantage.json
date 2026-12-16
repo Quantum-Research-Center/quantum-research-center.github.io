@@ -70,23 +70,23 @@
     },
     {
       "id": "topic-10-4-1",
-      "title": "Algorithmic mechanisms and assumptions",
+      "title": "Separations in the query model",
       "number": "10.4.1",
-      "group": "10.4 · Scope of Quantum Advantage",
+      "group": "10.4 · Quantum Advantage",
       "part_id": "section-10-4"
     },
     {
       "id": "topic-10-4-2",
-      "title": "Computability and readout limitations",
+      "title": "From queries to running time",
       "number": "10.4.2",
-      "group": "10.4 · Scope of Quantum Advantage",
+      "group": "10.4 · Quantum Advantage",
       "part_id": "section-10-4"
     },
     {
       "id": "topic-10-4-3",
-      "title": "Period finding and error correction: further topics",
+      "title": "How much speedup survives",
       "number": "10.4.3",
-      "group": "10.4 · Scope of Quantum Advantage",
+      "group": "10.4 · Quantum Advantage",
       "part_id": "section-10-4"
     }
   ],
@@ -108,7 +108,7 @@
     },
     {
       "id": "section-10-4",
-      "title": "Scope of Quantum Advantage",
+      "title": "Quantum Advantage",
       "number": "10.4"
     }
   ],

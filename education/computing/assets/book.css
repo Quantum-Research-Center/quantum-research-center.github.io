@@ -205,7 +205,7 @@ html[data-theme=dark] .chapter-banner{--cb-1:#63c7c4;--cb-2:#e39a68}
 .ptree-svg-node.is-on .ptree-box{stroke:#246593;stroke-width:1.8}.ptree-svg-node.is-on .ptree-dot{stroke:#246593;fill:#e3eff8}.ptree-edge.is-on{stroke:#246593}
 .ptree-svg-node.is-sel .ptree-box{fill:#e7eef5}
 .ptree-tag{font:600 12px/1 var(--sans);color:var(--muted);letter-spacing:.04em}
-.ptree-rule{pointer-events:none}.ptree-figure.has-sel .ptree-rule:not(.is-on){opacity:.25}.ptree-rule.is-on{fill:#246593}
+.ptree-rule{pointer-events:none}.ptree-figure.has-sel [data-for]:not(.is-on){opacity:.25}
 .ptree-figure .lab-controls{align-items:center}.ptree-figure button{border:1px solid var(--field-border,#7d8894);padding:7px 12px;border-radius:4px;background:white;color:#20515a;font:13px var(--sans);cursor:pointer}.ptree-figure button[aria-pressed=true]{background:#e7eef5;border-color:#246593}.ptree-figure button:disabled{opacity:.45;cursor:default}
 .ptree-figure .ptree-count{font:12px var(--sans);color:var(--muted)}.ptree-figure .ptree-narration{font:15px/1.6 var(--reading-font);color:var(--ink)}
 .ptree-pic .drawing-scroll svg{display:block;width:100%;height:auto;margin:0 auto}.ptree-pic-wide .drawing-scroll svg{max-width:480px}.ptree-pic-half .drawing-scroll svg{max-width:300px}.ptree-pic figcaption{font:12.5px/1.5 var(--sans);color:var(--muted);margin-top:6px}

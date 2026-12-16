@@ -1537,7 +1537,7 @@
  });
  // Proof tree: a node's subtree is its proof. Selecting a node highlights that subtree and shows the node's statement, idea, derivation and picture in the caption panel. Two walks narrate the statements in order: top-down (strategy) and bottom-up (verification).
  document.querySelectorAll('[data-proof-tree]').forEach(fig=>{
-  const gs=[...fig.querySelectorAll('.ptree-svg-node')],edges=[...fig.querySelectorAll('.ptree-edge')],rules=[...fig.querySelectorAll('.ptree-rule')],cards=[...fig.querySelectorAll('[data-card]')];
+  const gs=[...fig.querySelectorAll('.ptree-svg-node')],edges=[...fig.querySelectorAll('.ptree-edge')],cards=[...fig.querySelectorAll('[data-card]')];
   const say=fig.querySelector('[data-narration]'),count=fig.querySelector('[data-count]');
   const walkBtns=[...fig.querySelectorAll('[data-walk]')],prev=fig.querySelector('[data-step="-1"]'),next=fig.querySelector('[data-step="1"]');
   const orders={td:fig.dataset.tdOrder.split(' '),bu:fig.dataset.buOrder.split(' ')};
@@ -1547,7 +1547,7 @@
    fig.classList.toggle('has-sel',!!id);
    gs.forEach(x=>{x.classList.toggle('is-on',on.has(x.dataset.node));x.classList.toggle('is-sel',x.dataset.node===id)});
    edges.forEach(e=>e.classList.toggle('is-on',on.has(e.dataset.child)&&e.dataset.child!==id));
-   rules.forEach(r=>r.classList.toggle('is-on',on.has(r.dataset.for)));
+   fig.querySelectorAll('[data-for]').forEach(r=>r.classList.toggle('is-on',on.has(r.dataset.for)));
    cards.forEach(c=>c.hidden=c.dataset.card!==(id||''));
    const used=new Set((cards.find(c=>!c.hidden)?.querySelector('.ptree-uses')?.dataset.syms||'').split(' '));
    fig.querySelectorAll('.ptree-key [data-sym]').forEach(k=>k.classList.toggle('is-hl',used.has(k.dataset.sym)));

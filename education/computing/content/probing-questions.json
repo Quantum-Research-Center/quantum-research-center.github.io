@@ -465,19 +465,19 @@
     "challenge": "Show that the exact degree of OR on \\(N\\) bits is \\(N\\), by writing \\(\\mathrm{OR}(z)=1-\\prod_i(1-z_i)\\). What does this imply for algorithms that must be correct with certainty?"
   },
   "topic-10-4-1": {
-    "foundation": "For Deutsch\u2019s algorithm and for Grover search, name the property that is encoded in phases, and the operation that turns it into probability.",
-    "application": "For each of the two algorithms, list costs that its query count does not include.",
-    "challenge": "An algorithm prepares the uniform superposition of \\(n\\) qubits, applies an oracle once, and measures immediately. Show that it does no better than one classical query, whether the oracle is a phase oracle or the reversible \\(U_f\\)."
+    "foundation": "A randomized classical algorithm for Deutsch\u2013Jozsa queries \\(k\\) uniformly random inputs and answers \u201cconstant\u201d if all outputs agree. What is its error probability on a balanced function, and how many queries bring it below \\(10^{-6}\\)?",
+    "application": "For Bernstein\u2013Vazirani with \\(n=3\\), give three classical queries that determine \\(s\\) exactly. Why can no two queries do so, even with randomness?",
+    "challenge": "Simon's problem shows an exponential quantum\u2013classical gap, yet \\(D(f)=O(Q(f)^4)\\) for every total Boolean function. Explain why these statements do not contradict each other, and what the promise contributes."
   },
   "topic-10-4-2": {
     "foundation": "Can a quantum computer decide the halting problem? Why not?",
-    "application": "A classical simulation of an \\(n\\)-qubit circuit stores all \\(2^n\\) amplitudes. How does its memory grow, and why does the simulation nevertheless show that quantum computers compute nothing beyond Turing machines?",
-    "challenge": "A source promises to prepare either \\(\\ket0\\) on every run or \\(\\ket+\\) on every run. After obtaining \\(k\\) copies, the alternatives are \\(\\ket0^{\\otimes k}\\) and \\(\\ket+^{\\otimes k}\\). Compute their overlap. Can any finite number of copies guarantee perfect discrimination? How does that differ from making the error very small?"
+    "application": "Grover's algorithm searches with about \\(\\sqrt N\\) queries. Why does it not search an unsorted list of \\(N\\) records held in ordinary memory in time of order \\(\\sqrt N\\)?",
+    "challenge": "Show that if \\(\\mathrm{P}=\\mathrm{PSPACE}\\), then \\(\\mathrm{BPP}=\\mathrm{BQP}\\). What does this imply for attempts to prove a quantum advantage without assumptions?"
   },
   "topic-10-4-3": {
-    "foundation": "What is the period of \\(f(x)=2^x\\bmod15\\)?",
-    "application": "Use the period \\(r=4\\) of \\(2^x\\bmod15\\) to factor \\(15\\), by computing \\(\\gcd(2^{r/2}-1,15)\\) and \\(\\gcd(2^{r/2}+1,15)\\).",
-    "challenge": "Let \\(a^x\\bmod N\\) have even period \\(r\\), with \\(a^{r/2}\\not\\equiv-1\\pmod N\\). Show that \\(\\gcd(a^{r/2}-1,N)\\) is a factor of \\(N\\) other than \\(1\\) and \\(N\\)."
+    "foundation": "With \\(r_c=10^9\\) classical checks and \\(r_q=10^4\\) Grover iterations per second, beyond what \\(N\\) is Grover's algorithm faster?",
+    "application": "By what factor does the crossover \\(N^*\\) move if the quantum iteration rate improves tenfold? And if the classical computer gains a hundred cores?",
+    "challenge": "Split a search over \\(N\\) candidates among \\(p\\) quantum computers, each running Grover's algorithm on \\(N/p\\) of them. How long does it take, and how does the crossover against \\(p\\) classical processors depend on \\(p\\)?"
   },
   "appendix-a": {
     "foundation": "Design a two-state finite automaton that accepts the binary strings with an even number of \\(1\\)s, and trace it on \\(1011\\).",

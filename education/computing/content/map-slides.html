@@ -713,9 +713,9 @@
 
 <section data-node="section-10-4" data-links="section-1-3 section-6-5">
 <article class="tg-slide" id="slide-10-4-scope">
-<h3>The scope of quantum advantage</h3>
-<figure data-reuse="figure-mechanisms"></figure>
-<p class="tg-slide-line">State the task, the access model, the readable answer and the full cost.</p>
-<div class="tg-narration"><p>Quantum algorithms do not try every input and read out the results. They encode information in phases and steer amplitude toward an answer by interference. Quantum computers compute no function that a Turing machine cannot, and they face limits of their own: no copying of unknown states, one sampled outcome per run, and the costs of preparation, oracles and noise. A convincing claim of advantage states the task, the access model, an answer that can actually be read out with a success guarantee, and the full cost. Period finding and error correction, the subjects that come next, are where these questions are tested.</p></div>
+<h3>How much speedup survives</h3>
+<figure data-reuse="figure-grover-crossover"></figure>
+<p class="tg-slide-line">Grover wins only beyond \(N^*=\big(\tfrac{\pi}{4}\,r_c/r_q\big)^2\).</p>
+<div class="tg-narration"><p>In the black-box model the gaps are theorems: one query against n for Bernstein–Vazirani, a square root for search, an exponential gap only when the input carries a promised structure, as in Simon's problem, and never more than a fourth power for problems without a promise. Outside the box, a claim of advantage rests on an assumption, such as the hardness of factoring, because proving that BQP is larger than BPP would prove that P differs from PSPACE. And a speedup must also pay for slow, error-corrected operations: with a billion classical checks per second against ten thousand Grover iterations per second, the quantum computer wins only beyond about six billion candidates, and a thousand classical cores push that a million times further. Exponential speedups survive such constants; quadratic ones may not.</p></div>
 </article>
 </section>
