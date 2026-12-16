@@ -1,0 +1,81 @@
+{
+  "slug": "d-wave-first-gate-model-sale-quantumct",
+  "title": "D-Wave sells its first gate-model quantum computer, a 17-qubit system for Connecticut",
+  "summary": "D-Wave, known for annealing machines that solve optimisation problems, has signed its first sale of a gate-model quantum computer: a 17-qubit superconducting system with dual-rail qubits, bought for US$15 million by QuantumCT, Connecticut's quantum partnership, and to be installed in New Haven. D-Wave says the first such system is now operational; it has published no performance figures for it.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: seventeen pairs of rounded resonators, each pair holding one dot in one of its two halves, one pair empty and outlined with a dashed box, beside an arrow to a building outline."
+  },
+  "key_points": [
+    "On 16 December 2026 D-Wave and QuantumCT announced a US$15 million agreement under which QuantumCT buys a D-Wave 17-qubit gate-model quantum computer, which D-Wave will deploy and maintain in New Haven, Connecticut.",
+    "It is D-Wave's first gate-model customer. Until now the company has sold annealing systems, which are built for optimisation and sampling rather than general quantum algorithms.",
+    "The machine uses superconducting dual-rail qubits, a design from Quantum Circuits, Inc., which D-Wave acquired in January 2026, with hardware-level detection of the most common error.",
+    "D-Wave says its first 17-qubit system is complete and operational, but the announcement gives no gate fidelities, delivery date or payment terms.",
+    "Seventeen physical qubits with error detection is a research and training machine, not one that can run error-corrected algorithms."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-17",
+  "status": "published",
+  "topic": "companies",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "D-Wave Quantum and QuantumCT announced on 16 December 2026 that QuantumCT has agreed to buy a D-Wave 17-qubit gate-model quantum computer for US$15 million. D-Wave will deploy and maintain the system in New Haven, Connecticut. QuantumCT is a public-private partnership supported by the University of Connecticut, Yale University and the state's Department of Economic and Community Development; besides the gate-model machine, it will get access to D-Wave's annealing systems and may share both with its members, including universities, companies and start-ups.",
+        "D-Wave filed the announcement with the US Securities and Exchange Commission. It does not give a delivery date or payment terms, and its forward-looking-statement notice covers the timing of the company's gate-model roadmap and the completion of both parties' obligations under the agreement."
+      ],
+      "stats": [
+        {
+          "value": "$15M",
+          "label": "price of the 17-qubit system"
+        },
+        {
+          "value": "17",
+          "label": "superconducting dual-rail qubits"
+        }
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "A different kind of machine for D-Wave",
+      "paragraphs": [
+        "D-Wave built its business on quantum annealers, machines that relax a large network of qubits towards low-energy states of an optimisation problem. They are not universal: they cannot run the circuits of algorithms such as Grover's search or Shor's factoring. A gate-model computer applies a sequence of controlled operations to its qubits and can, in principle, run any quantum algorithm, given enough qubits and low enough error rates.",
+        "D-Wave entered gate-model hardware by acquiring Quantum Circuits, Inc., a company founded by Yale researchers, in January 2026. Its machines store each qubit in two superconducting resonators, a dual-rail qubit: the qubit's value is which of the two holds a microwave photon. The most common error, losing the photon, leaves both resonators empty, which the hardware can detect without disturbing the stored value. D-Wave describes this as error detection that reduces the resources fault-tolerant systems will need. Detecting an error is not correcting it: that still requires encoding logical qubits in many physical ones."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "This is a sale of a small research machine, not a demonstration of computing power. D-Wave says its first 17-qubit system is complete and operational, as scheduled on its roadmap, but the announcement reports no gate or readout error rates, no erasure-detection rates and no benchmark, so it cannot be compared with other 17-qubit processors. Seventeen physical qubits cannot host the error-corrected logical qubits that useful algorithms need; the stated value of the purchase is research access, education and training in Connecticut.",
+        "The deal fits a pattern of states and universities buying or hosting quantum computers locally rather than renting time in the cloud, as with Google's planned machine at MIT and New Mexico's planned applications centre. What it establishes is that D-Wave's gate-model line has moved from roadmap to a first paying customer; how well the machine performs will be known only when measurements on it are published."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "D-Wave Quantum: QuantumCT enters into $15M purchase agreement for a D-Wave gate-model quantum computer (press release filed with the SEC), 16 December 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000196/quantumctentersinto15mpurc.htm"
+    },
+    {
+      "title": "Westfair Communications: QuantumCT enters into $15M purchase pact for a D-Wave gate-model quantum computer",
+      "url": "https://westfaironline.com/fairfield/quantumct-enters-into-15m-purchase-pact-for-a-d-wave-gate-model-quantum-computer/"
+    }
+  ],
+  "related_articles": [
+    "new-mexico-microsoft-quantum-applications-center",
+    "google-quantum-computer-mit-on-premises",
+    "atom-computing-355-million-series-d"
+  ]
+}

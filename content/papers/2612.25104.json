@@ -1,0 +1,45 @@
+{
+  "id": "2612.25104",
+  "topic": "information",
+  "title": "The entanglement cost of a state equals the smallest local entropy of correlated copies with the right single-copy marginals",
+  "authors": "Giulia Mazzola, Renato Renner, David Sutter",
+  "submitted": "2026-12-15",
+  "version": "v1",
+  "kind": "Theory: entanglement measure",
+  "problem": "Many statements about \\(n\\) copies of a state assume both that each copy is in state \\(\\rho\\) and that the copies are independent. What happens if only the first holds, so the copies may be arbitrarily correlated? For a bipartite state, how small can Alice's entropy per copy be over all such correlated replicas, and what does that number mean?",
+  "result": "The replica entanglement, the limit of \\(\\frac1nH(A^n)\\) minimised over all states on \\(A^nB^n\\) whose every single-copy marginal is \\(\\rho_{AB}\\), equals the entanglement cost of \\(\\rho_{AB}\\). Restricting to permutation-invariant replicas instead gives the entanglement of formation. The proof rests on a new superadditivity property: for entanglement cost, \\(E_C(\\rho_{A_1A_2B_1B_2})\\ge E_C(\\rho_{A_1B_1}\\otimes\\rho_{A_2B_2})\\).",
+  "significance": "Entanglement cost, an operational quantity defined by LOCC conversions, acquires a single-letter-like characterisation by an entropy minimisation over correlated copies. The paper connects this to the gravitational replica trick for the entropy of Hawking radiation, where the copies of spacetime need not be independent, and gives a lower bound on that entropy.",
+  "limitations": "The minimisation is over replicas of growing size, so the formula does not make entanglement cost computable; other work shows it is not. The decorrelation step converges very slowly, at rate \\((\\ln\\ln n)^{-1/2}\\). The authors state that GPT-6 Astra provided the construction of the decorrelation channel, which was essential for the superadditivity theorem.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-17: Sections 1 and 3 and the statements of Section 2 in full, the construction of the decorrelation channel by outline. Editorial checks: the GHZ state on four qubits is a replica of the maximally mixed qubit, with every single-qubit marginal \\(\\mathbb 1/2\\) and total entropy \\(0\\), as in the paper's example.",
+  "verified_on": "2026-12-17",
+  "methods_source_section": "Section 2 (Theorem 2.2 and the decorrelation Lemma 2.3) and Section 3 (Theorem 3.1, Proposition 3.2)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "A replica of \\(\\rho\\) on \\(n\\) systems is any joint state whose single-system marginals all equal \\(\\rho\\). The tensor power \\(\\rho^{\\otimes n}\\) is one replica; correlated ones can have much less total entropy, as the GHZ state shows for the maximally mixed qubit. For a bipartite \\(\\rho_{AB}\\), the paper minimises only Alice's entropy, over replicas of the pairs.",
+    "For a pure state no correlation between replicas is possible, so the value is the entanglement entropy; for a separable state, correlated mixtures make it zero. In general, the limit equals the entanglement cost, the rate of Bell pairs needed to prepare many copies by local operations and classical communication.",
+    "The hard direction needs entanglement cost to be superadditive across correlated pairs. The paper builds a channel that, on many copies, removes correlations with any reference system while adding only sublinear entanglement. Either property alone is easy; achieving both at once is the core of the proof.",
+    "Imposing permutation invariance on the replica instead gives the entanglement of formation, which differs from entanglement cost for some states. The gap between the two kinds of replica is exactly the known non-additivity of entanglement of formation."
+  ],
+  "methods": [
+    {
+      "technique": "Correlated replicas reduce an entropy only through shared classical randomness",
+      "explanation": "The easy direction shows how correlations help: a pure-state decomposition of \\(\\rho\\) can be shared across all copies, so Alice's systems are a mixture of product states, and her entropy per copy is the average entanglement of the decomposition plus a vanishing term.",
+      "math": [
+        "For \\(\\rho_{AB}=\\sum_ip_i\\ketbra{\\psi_i}{\\psi_i}\\), the state \\(\\omega=\\sum_ip_i\\ketbra{\\psi_i}{\\psi_i}^{\\otimes n}\\) is a permutation-invariant replica, and \\[\\frac1nH(A^n)_\\omega\\le\\sum_ip_iH(\\tau_A^{(i)})+\\frac{H(p)}n,\\qquad\\tau^{(i)}_A=\\operatorname{tr}_B\\ketbra{\\psi_i}{\\psi_i},\\] by almost-convexity of entropy, so the symmetric replica value is at most \\(E_F(\\rho)\\). Editorial: applying the same construction to blocks of \\(k\\) copies, with replicas symmetric only under permutations of blocks, reaches \\(\\frac1kE_F(\\rho^{\\otimes k})\\), whose limit is the entanglement cost; the paper proves that the unsymmetrised minimum equals this limit.",
+        "The converse for symmetric replicas uses the exponential de Finetti theorem: a permutation-invariant replica is close to a mixture of almost-product states, whose local entropy per copy is at least the mixture's entanglement of formation. Editorial check: the GHZ replica of the maximally mixed qubit has zero total entropy with the right marginals."
+      ],
+      "transfer": "Relaxing independence while keeping marginals turns many asymptotic quantities into optimisations over correlated states. The value then often equals a regularised measure, and the symmetric version an unregularised one."
+    },
+    {
+      "technique": "A decorrelation channel with sublinear entanglement cost gives superadditivity",
+      "explanation": "To compare \\(E^\\infty(\\rho_{12})\\) with \\(E^\\infty(\\rho_1\\otimes\\rho_2)\\), one wants a local channel that maps \\(\\rho_{12}^{\\otimes n}\\) close to \\(\\rho_1^{\\otimes n}\\otimes\\rho_2^{\\otimes n}\\) without creating much entanglement. A channel acting on the first pair's copies that decouples them from everything else, while increasing entanglement by \\(o(n)\\), does exactly this.",
+      "math": [
+        "Lemma 2.3: for \\(\\sigma\\) of full rank with simple spectrum there are channels \\(\\mathcal D_n^\\sigma\\) with \\[\\sup_{\\zeta:\\,\\zeta_{A^nB^n}=\\sigma^{\\otimes n}}\\Delta\\big((\\mathcal D_n^\\sigma\\otimes\\mathcal I_R)(\\zeta),\\,\\sigma^{\\otimes n}\\otimes\\zeta_R\\big)=O\\big((\\ln\\ln n)^{-1/2}\\big),\\] and \\(E(\\mathcal D_n^\\sigma(\\eta))\\le E(\\eta)+O(\\sqrt n\\log^2(n+1))\\) for every input. The construction appends \\(k\\approx\\sqrt n\\ln n\\) fresh copies, symmetrises, and applies a thermal channel.",
+        "Then \\[E(\\rho_1^{\\otimes n}\\otimes\\rho_2^{\\otimes n})\\le E(\\mathcal D_n(\\rho^{\\otimes n}))+o(n)\\le E(\\rho^{\\otimes n})+o(n);\\] dividing by \\(n\\) gives \\(E^\\infty(\\rho_{12})\\ge E^\\infty(\\rho_1\\otimes\\rho_2)\\) for any measure that is convex, LOCC-monotone, subadditive and locally continuous, including entanglement of formation."
+      ],
+      "transfer": "Symmetrising with a sublinear number of fresh copies, then smoothing, is a general way to forget correlations with a reference at sublinear cost. It may give superadditivity for other regularised resource measures."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-17"
+}

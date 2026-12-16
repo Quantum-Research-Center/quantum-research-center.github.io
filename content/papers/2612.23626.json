@@ -1,0 +1,45 @@
+{
+  "id": "2612.23626",
+  "topic": "foundations",
+  "title": "In dimension seven there is only one complete set of mutually unbiased bases, up to equivalence, with a proof formalised in Lean",
+  "authors": "Jinze Yang, Yile Liu, Yangyang Li, Xiu-Hao Deng",
+  "submitted": "2026-12-15",
+  "version": "v1",
+  "kind": "Theory: classification with formal proof",
+  "problem": "Two orthonormal bases are mutually unbiased if every vector of one has squared overlap \\(1/d\\) with every vector of the other. At most \\(d+1\\) such bases fit in dimension \\(d\\), and complete sets exist in prime-power dimensions. Are complete sets unique up to equivalence? Uniqueness was known only for \\(d\\le5\\), where it rests on classifying complex Hadamard matrices; in dimension \\(7\\) no such classification exists, and Petrescu's family already gives inequivalent pairs of bases.",
+  "result": "Every complete set of eight mutually unbiased bases in \\(\\mathbb C^7\\) is equivalent to the standard set: the computational basis together with the seven quadratic-phase bases \\(\\{7^{-1/2}(\\zeta^{ax^2+jx})_x\\}_j\\), \\(\\zeta=e^{2\\pi i/7}\\). Along the way, the paper gives a short proof, by linear algebra and Chebotarev's theorem, that there are at most \\(\\binom{2p-2}{p-1}\\) cyclic \\(p\\)-roots for every prime \\(p\\). The main theorem is formalised in Lean 4 with Mathlib.",
+  "significance": "Mutually unbiased bases underlie optimal state tomography and some quantum key distribution protocols. Uniqueness in dimension \\(7\\) is the first case where it could not be read off a classification of Hadamard matrices, and the arithmetic method, valuations at the prime \\(7\\), may extend to other primes.",
+  "limitations": "The proof is specific to dimension \\(7\\) in its case analyses; Section 8 discusses which steps depend on the dimension, and uniqueness for other primes is open. Dimension \\(6\\), where not even four mutually unbiased bases are known, is untouched. The authors used ChatGPT for computer-assisted exploration and several AI systems to write the Lean formalisation, which a coauthor checked.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-17: the introduction, Sections 2–3 and the statements and proof structure of Sections 4–7, by statement. Editorial checks: the standard set of eight bases in \\(\\mathbb C^7\\) is unitary and pairwise unbiased, \\(|B_k^*B_l|^2=1/7\\) entrywise for all \\(k\\ne l\\); and \\(\\binom{12}{6}=924\\), the number of cyclic \\(7\\)-roots used in Section 5.",
+  "verified_on": "2026-12-17",
+  "methods_source_section": "Section 2 (the \\(7\\)-adic valuation and dephased Hadamard matrices), Section 3 (edge labels, Theorem 3.3 and Lemmas 3.4–3.5) and Theorem P",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "Two bases are related by a transition matrix \\(B_k^*B_l\\), which for unbiased bases is \\(1/\\sqrt7\\) times a complex Hadamard matrix: all entries of modulus one and orthogonal rows. Dephasing its first row and column leaves entries that are cross-ratios of the two bases. In the standard set every transition matrix is a permuted Fourier matrix.",
+    "The paper reads these cross-ratios through a valuation at the prime \\(7\\), obtained from a field isomorphism of \\(\\mathbb C\\) with the \\(7\\)-adic complex numbers. Unimodularity enters only through \\(\\bar z=1/z\\), so the orthogonality relations become polynomial identities that can be reduced modulo \\(7\\) and analysed layer by layer.",
+    "Each of the \\(28\\) pairs of bases gets a label: \\(P\\) if some cross-ratio is not a unit, \\(D\\) if all are units reducing to \\(1\\), and \\(U\\) otherwise. A \\(P\\)-label forces the transition to be a Petrescu matrix. A series of theorems rules out certain triangles of labels, and a short graph argument then shows that a non-standard set would contain four bases pairwise related by Petrescu matrices with an orientation that the paper also rules out.",
+    "The question for other primes remains; the authors identify which steps used \\(d=7\\)."
+  ],
+  "methods": [
+    {
+      "technique": "A \\(p\\)-adic valuation on unimodular numbers turns orthogonality into arithmetic",
+      "explanation": "Complex Hadamard matrices in dimension \\(7\\) form continuous families, so analysis alone cannot pin them down. Mapping \\(\\mathbb C\\) to the \\(7\\)-adic field keeps the algebraic relations but adds a valuation, under which the Fourier matrix's entries are units congruent to \\(1\\). Any deviation from the standard picture then shows up as a non-unit or a non-trivial residue, which the orthogonality identities constrain.",
+      "math": [
+        "For unbiased bases, \\(H=\\sqrt7\\,B_k^*B_l\\), dephased, satisfies \\(|H_{ij}|=1\\), \\(H_{0j}=H_{i0}=1\\) and \\(\\sum_jH_{ij}/H_{i'j}=7\\delta_{ii'}\\). These identities use only \\(\\bar z=1/z\\), so they survive a field isomorphism \\(\\mathbb C\\cong\\mathbb C_7\\) that preserves neither conjugation nor topology. In the standard set, a Gauss-sum computation shows each \\(H\\) is a permuted Fourier matrix, with \\(v(H_{jk}-1)\\in\\{1,\\infty\\}\\).",
+        "Labelling a pair \\(P\\), \\(D\\) or \\(U\\) by the valuations and residues of its entries is independent of the order of the bases and of rephasing. The paper proves that \\(P\\)-edges are exactly Petrescu transitions with \\(v(u)>0\\), that in a non-standard set every \\(D\\)-edge is deep, \\(H\\equiv J\\) modulo \\(\\sqrt{-7}\\), and that deep edges form cliques of at most three. Editorial check: the standard set is pairwise unbiased."
+      ],
+      "transfer": "Problems about unimodular matrices with algebraic constraints, such as Hadamard matrices and equiangular frames, can be moved to a \\(p\\)-adic field where a valuation stratifies the entries. Reducing modulo the maximal ideal turns continuous families into finite cases."
+    },
+    {
+      "technique": "A graph-labelling argument finishes the classification",
+      "explanation": "Once local rules forbid certain triangles of labels among the eight bases, a purely combinatorial argument shows that the forbidden configurations are unavoidable in a non-standard set. This separates the hard algebra, proving each local rule, from a short global step.",
+      "math": [
+        "The rules: no triangle of \\(U\\)-edges; \\(D\\)-edges are transitive and form no \\(K_4\\); two \\(P\\)-edges at a vertex force the third edge to be \\(P\\); a \\(D\\)- and a \\(P\\)-edge at a vertex forbid \\(U\\) on the third. With eight vertices, these force four vertices pairwise joined by \\(P\\)-edges: otherwise every vertex has at most two \\(P\\)- or \\(D\\)-neighbours, so at least four \\(U\\)-neighbours, and two of those would form a \\(U\\)-triangle.",
+        "Finally, \\(P\\)-edges carry an orientation such that no triangle is transitive. Among four pairwise \\(P\\)-joined vertices, two of the three edges at one vertex point the same way, and whichever way the edge between their endpoints points, a transitive triangle appears. So no non-standard set exists."
+      ],
+      "transfer": "Classifying configurations of many objects can often be reduced to forbidden small subconfigurations plus a Ramsey-type count. Proving the local rules separately also keeps a formal verification manageable."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-17"
+}

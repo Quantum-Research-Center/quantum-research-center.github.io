@@ -1,6 +1,63 @@
 {
-  "reviewed_on": "2026-12-16",
+  "reviewed_on": "2026-12-17",
   "claims": [
+    {
+      "id": "distillable-multicopy-nonlocal-barizien-et-al",
+      "date": "2026-12-15",
+      "field": "Quantum foundations",
+      "problem": "Can every entangled state violate a Bell inequality when many copies are measured jointly?",
+      "known_since": "Open since local hidden-variable models for entangled states (Werner 1989, Barrett 2002); multi-copy activation was known only for states useful for teleportation (Palazuelos 2012; Cavalcanti et al. 2013).",
+      "claimant": "Victor Barizien, Nicolas Brunner, Eliot Donnadieu and Pavel Sekatski (University of Geneva)",
+      "ai": "GPT Astra 6.2: the main results were obtained through interactive discussions with it; the authors verified, simplified and wrote them up",
+      "claim": "Proof claimed: every distillable entangled state, including every two-qubit and qubit–qutrit entangled state, is multi-copy Bell nonlocal",
+      "verification": "unverified",
+      "summary": "The paper turns Razborov's set-disjointness bound into a Bell test with a loss-robust exponential quantum advantage and uses local filtering only in the analysis, so many copies of any distillable state violate it without communication. The authors state that the main results came from interactive discussions with GPT Astra 6.2. Bound entangled states remain open.",
+      "sources": [
+        {
+          "label": "arXiv:2612.24527",
+          "url": "https://arxiv.org/abs/2612.24527"
+        }
+      ],
+      "paper": "2612.24527"
+    },
+    {
+      "id": "classical-verification-random-oracle-mantri",
+      "date": "2026-12-15",
+      "field": "Quantum computing",
+      "problem": "Classical verification of quantum computation without structured cryptographic assumptions",
+      "known_since": "Gottesman's question (2004) was answered by Mahadev (2018) under learning with errors; whether unstructured randomness suffices for a single classical message has been open.",
+      "claimant": "Atul Mantri (Virginia Tech)",
+      "ai": "GPT Astra 6 and 6.2 for the main result, GPT Astra 6.3 and Opus 5.5 for later improvements: the author developed the constructions and proofs in interaction with these systems",
+      "claim": "Protocol and proof claimed: one-message publicly verifiable classical arguments for BQP and SampBQP, and NIZK arguments of quantum knowledge for QMA, in the quantum random oracle model",
+      "verification": "unverified",
+      "summary": "The prover encodes copies of a history state and runs Yamakawa–Zhandry preimage sampling coherently, so the oracle values of its classical proof follow a measurement of the encoded state; a trine encoding estimates both X and Z, and soundness tracks the oracle's Fourier weight. The author states that the constructions and proofs were developed in interaction with GPT Astra models and Opus 5.5.",
+      "sources": [
+        {
+          "label": "arXiv:2612.25138",
+          "url": "https://arxiv.org/abs/2612.25138"
+        }
+      ],
+      "paper": "2612.25138"
+    },
+    {
+      "id": "replica-entanglement-cost-mazzola-renner-sutter",
+      "date": "2026-12-15",
+      "field": "Quantum information",
+      "problem": "Superadditivity of entanglement cost across correlated pairs, and an entropic characterisation of entanglement cost",
+      "known_since": "Entanglement cost has been studied since Bennett et al. (1996) and Hayden, Horodecki and Terhal (2001); its relation to correlated (broadcast) copies was raised by Barnum et al. and others.",
+      "claimant": "Giulia Mazzola, Renato Renner and David Sutter (ETH Zurich, IBM Research Zurich)",
+      "ai": "GPT-6 Astra provided the construction of the decorrelation channel, which the authors call essential for the proof of their superadditivity theorem; Claude Fable 5.2 helped with the introduction and literature checks",
+      "claim": "Proof claimed: entanglement cost equals replica entanglement, via a new superadditivity property of entanglement cost",
+      "verification": "unverified",
+      "summary": "The paper proves that the minimal local entropy per copy over correlated copies with fixed marginals equals the entanglement cost, using a channel that decorrelates tensor powers from a reference at sublinear entanglement cost. The authors state that GPT-6 Astra provided this channel's construction. A concurrent paper proves the superadditivity by another method.",
+      "sources": [
+        {
+          "label": "arXiv:2612.25104",
+          "url": "https://arxiv.org/abs/2612.25104"
+        }
+      ],
+      "paper": "2612.25104"
+    },
     {
       "id": "openai-beal-conjecture",
       "date": "2026-12-14",

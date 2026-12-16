@@ -1193,7 +1193,44 @@ def software_hardware_tender():
     return svg(''.join(out))
 
 
+def dual_rail_sale():
+    """Seventeen dual-rail qubits drawn as pairs of resonators, each holding one photon in one rail; one pair empty and flagged; a building outline at right."""
+    out = [grid(0, 0, W, H, 40)]
+    x0, y0, dx, dy = 110, 95, 118, 95
+    k = 0
+    for row in range(3):
+        for col in range(6):
+            if k >= 17:
+                break
+            x, y = x0 + col * dx, y0 + row * dy
+            out.append(rect(x - 42, y - 26, 38, 52, 'fig-box', 10))
+            out.append(rect(x + 4, y - 26, 38, 52, 'fig-box', 10))
+            if k == 9:
+                out.append(rect(x - 48, y - 32, 96, 64, 'fig-box-open', 14))
+            else:
+                cx = x - 23 if (k * 7) % 3 else x + 23
+                out.append(circle(cx, y, 9, 'fig-fill-1' if k % 4 else 'fig-fill-2'))
+            k += 1
+    # coupling lines between neighbouring pairs
+    for row in range(3):
+        for col in range(5):
+            if row * 6 + col + 1 < 17:
+                x, y = x0 + col * dx, y0 + row * dy
+                out.append(line(x + 42, y, x + dx - 42, y, 'fig-link'))
+    # building at right
+    bx, by = 900, 120
+    out.append(rect(bx, by, 220, 210, 'fig-wash-2', 6))
+    out.append(path([(bx - 16, by + 10), (bx + 110, by - 46), (bx + 236, by + 10)], 'fig-axis'))
+    out.append(line(bx, by + 210, bx + 220, by + 210, 'fig-axis'))
+    for i in range(3):
+        out.append(rect(bx + 30 + i * 62, by + 40, 36, 44, 'fig-wash-1', 3))
+    out.append(rect(bx + 86, by + 130, 48, 80, 'fig-fill-1', 3))
+    out.append(arrow(800, 220, 880, 220, 'fig-link', 14))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'd-wave-first-gate-model-sale-quantumct': dual_rail_sale,
     'new-mexico-microsoft-quantum-applications-center': software_hardware_tender,
     'openai-abc-schanuel-extended-riemann': openai_number_theory,
     'google-quantum-computer-mit-on-premises': on_premises_lab,

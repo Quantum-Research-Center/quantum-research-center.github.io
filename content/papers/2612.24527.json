@@ -1,0 +1,45 @@
+{
+  "id": "2612.24527",
+  "topic": "foundations",
+  "title": "Every distillable entangled state violates a Bell inequality when enough copies are measured together, without communication or filtering",
+  "authors": "Victor Barizien, Nicolas Brunner, Eliot Donnadieu, Pavel Sekatski",
+  "submitted": "2026-12-15",
+  "version": "v1",
+  "kind": "Theory: entanglement and nonlocality",
+  "problem": "Some entangled states admit local hidden-variable models: no local measurements on one copy ever violate a Bell inequality. Measuring many copies jointly can activate nonlocality, and this was known for every state whose fully entangled fraction exceeds \\(1/d\\), the states useful for teleportation. Can every entangled state be made nonlocal this way?",
+  "result": "Every distillable entangled state is multi-copy nonlocal: for some finite \\(N\\), local measurements on \\(\\rho^{\\otimes N}\\) violate a Bell inequality, with no classical communication and no local filtering. Since all entangled states of a qubit pair, or of a qubit and a qutrit, are distillable, all of them are multi-copy nonlocal. The tool is a Bell test built from Razborov's set-disjointness bound, with binary outputs, for which a maximally entangled state of dimension \\(D\\) beats every local model by a factor exponential in \\(D\\), robust to any amount of loss.",
+  "significance": "The result reaches states known to admit local models for single copies, and shows that the filtering used by Masanes to link distillability with nonlocality is not needed. Its Bell test is unusual: its quantum-to-classical ratio grows exponentially while outputs stay binary, which also lowers the detection efficiency needed to close the detection loophole.",
+  "limitations": "Bound entangled states, which are entangled but not distillable, are not covered: some violate Bell inequalities and some admit local models, and whether all are multi-copy nonlocal is open. The number of copies and of measurement settings needed is enormous, growing like \\(2^{\\Theta(N^2)}\\) inputs per party, so this is a statement in principle, not an experimental proposal. The authors state that the main results came out of interactive discussions with GPT Astra 6.2.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, a short paper, read 2026-12-17 in full, including the appendices on detection efficiency and channels. Editorial checks: for \\((m,D)=(2,8)\\) and \\((3,12)\\), the strategy of Eq. (14) on a maximally entangled state gives \\(p_0=1/(D(m+1)^2)\\) and \\(p_1=0\\), as in the text, and on isotropic states with fidelity \\(f=0.6\\) and \\(0.5\\) the computed \\(p_0,p_1\\) match Eq. (23) exactly.",
+  "verified_on": "2026-12-17",
+  "methods_source_section": "Section III (the Razborov Bell test and its quantum strategy) and Section IV (Lemma 3 and the proof of Theorem 1)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "A Bell test asks whether the statistics of local measurements on a shared state can be reproduced by a local hidden-variable model. All pure entangled states violate some Bell inequality, but some mixed entangled states never do on a single copy. Measuring several copies jointly can reveal nonlocality that a single copy hides; this superactivation was known for states whose overlap with a maximally entangled state exceeds \\(1/d\\).",
+    "The paper extends it to every distillable state: one from which local operations and classical communication can extract near-perfect Bell pairs from many copies. The Bell test does not use that communication. Distillability is used only to show that, on some branch of a local filter, many copies look like a weakly entangled state of large dimension, with a probability of success that may be tiny.",
+    "A tiny success probability acts like loss, and most Bell inequalities cannot tolerate much loss. The authors use a test whose quantum advantage grows faster than the loss: Razborov's lower bound for deciding whether two sets intersect becomes a Bell inequality whose local bound falls like \\(2^{-\\Omega(m)}\\), while a simple quantum strategy keeps a score that falls only polynomially in the set size \\(m\\) and exponentially in the number of copies. Choosing \\(m=n^\\alpha\\) with \\(\\alpha>1\\) makes the ratio grow without bound for any fixed loss per copy.",
+    "Whether bound entangled states, which cannot be distilled, are also multi-copy nonlocal is the main open question; it will need a different test."
+  ],
+  "methods": [
+    {
+      "technique": "A Bell test from a communication lower bound, with a loss-robust exponential gap",
+      "explanation": "To survive loss, a Bell test needs a quantum score that beats the local bound by a huge factor. Razborov's corruption bound for set disjointness gives exactly such a bound: any local strategy that often answers \"both 1\" on disjoint sets must also do so on sets that meet once. A quantum strategy on a maximally entangled state answers \"both 1\" on disjoint sets and never on sets that meet once.",
+      "math": [
+        "Inputs are \\(m\\)-element subsets \\(x,y\\) of \\(\\{1,\\dots,4m-1\\}\\); outputs are bits. With \\(p_j\\) the average probability of \\(a=b=1\\) over pairs with \\(|x\\cap y|=j\\), Razborov's lemma gives, for every local model, \\[\\mathcal R=\\tfrac12p_0-p_1\\ \\le\\ \\mathcal L=2^{-\\gamma(m)},\\qquad\\gamma(m)=\\Omega(m).\\] Alice and Bob share \\(\\ket{\\Phi^+_D}\\), \\(D\\ge4m\\), and test the vectors \\(\\ket{u_x}=(\\ket0+\\sum_{i\\in x}\\ket i)/\\sqrt{m+1}\\) and \\(\\ket{v_y}=(\\ket0-\\sum_{j\\in y}\\ket j)/\\sqrt{m+1}\\), whose overlap is \\((1-|x\\cap y|)/(m+1)\\).",
+        "Then \\(P(1,1|x,y)=|\\langle v_y|u_x\\rangle|^2/D\\), which is \\(1/(D(m+1)^2)\\) for disjoint sets and \\(0\\) for sets meeting once. The quantum score is \\(\\mathcal R=1/(2D(m+1)^2)\\), only polynomially small, against a local bound exponentially small in \\(m\\), so the ratio is \\(2^{\\Omega(D)}\\). Editorial check: computing the probabilities directly for \\((m,D)=(2,8)\\) and \\((3,12)\\) reproduces these values."
+      ],
+      "transfer": "Lower bounds in communication complexity that hold for every classical protocol translate into Bell inequalities. Corruption bounds are especially useful because they bound a linear combination of probabilities, which gives a linear Bell inequality with a very small local value."
+    },
+    {
+      "technique": "Filter, twirl and take many copies: trading loss for dimension",
+      "explanation": "A distillable state has, on some branch of local filters, a fully entangled fraction above \\(1/d\\), but the branch may succeed rarely. Completing the filters with a failure flag turns this into loss. Many copies raise the dimension, \\(D=d^n\\), and a global twirl, which local operations and shared randomness can implement, brings the state to isotropic form, where the score can be computed.",
+      "math": [
+        "After filtering, \\(\\varrho=\\eta\\,\\tau+(1-\\eta)\\sigma_\\varnothing\\) with \\(\\langle\\Phi_d^+|\\tau|\\Phi_d^+\\rangle=f>1/d\\). For \\(n\\) copies, the successful part \\(\\eta^n\\tau^{\\otimes n}\\) has fidelity \\(f^n\\) with \\(\\Phi^+_{d^n}\\), and twirling it gives the isotropic state \\(f^n\\Phi^+_D+(1-f^n)(\\mathbb 1-\\Phi^+_D)/(D^2-1)\\). With outputs set to \\(0\\) on a failure flag, the score is \\[\\mathcal R=\\frac{\\eta^n}{2n^{2\\alpha}}\\Big(\\frac fd\\Big)^n[1+o(1)]\\quad\\text{for }m=n^\\alpha.\\]",
+        "The score shrinks like \\((\\eta f/d)^n\\), but the local bound shrinks like \\(2^{-\\Omega(n^\\alpha)}\\); for \\(\\alpha>1\\) the ratio is \\(2^{\\Omega(n^\\alpha)}\\to\\infty\\), for every \\(\\eta>0\\). Distillability guarantees a branch with \\(f>1/2\\) in dimension \\(2\\) on \\(k\\) copies, so \\(nk\\) copies suffice. Editorial check: on isotropic states the measured \\(p_0\\) and \\(p_1\\) match the paper's Eq. (23) exactly."
+      ],
+      "transfer": "When a resource appears only after a lossy local filter, look for a figure of merit whose advantage grows faster than the loss compounds. Twirling to an isotropic form is a standard way to make the multi-copy calculation exact."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-17"
+}

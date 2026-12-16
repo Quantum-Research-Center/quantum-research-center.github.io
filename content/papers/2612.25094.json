@@ -1,0 +1,45 @@
+{
+  "id": "2612.25094",
+  "topic": "information",
+  "title": "Thermal loss, noisy amplification and additive Gaussian noise channels have exactly computable quantum capacities in explicit low-noise regions, at every photon budget",
+  "authors": "Stefano Pirandola",
+  "submitted": "2026-12-15",
+  "version": "v1",
+  "kind": "Theory: exact capacity formulas",
+  "problem": "The quantum capacity of a bosonic channel with excess noise, the realistic model of optical fibre and free-space links, is unknown: thermal inputs give an achievable rate, upper bounds leave a gap, and for some thermal attenuators correlated inputs beat product thermal ones. When is the thermal input rate exactly the capacity, under a mean photon budget per use?",
+  "result": "For thermal attenuators, noisy amplifiers and additive Gaussian noise channels with parameters in explicit low-noise regions, product thermal states maximise coherent information at every block length, so the energy-constrained capacity equals the thermal rate \\(J(N)=g(y)-g(u)-g(w)\\). Without an energy constraint the capacities are \\(\\log_2\\frac{\\eta}{1-\\eta}-g(\\nu)\\) for thermal loss, \\(-\\log_2(1-1/\\kappa)-g(\\nu)\\) for noisy amplification and \\(-\\log_2(e\\,\\xi)\\) for additive noise with \\(\\xi\\le(\\sqrt7-1)/12\\). The paper also identifies regimes where one-way hashing is optimal for entanglement distillation in both directions.",
+  "significance": "These are the first exact quantum capacities of noisy bosonic Gaussian channels, the models of real optical links, and they hold at every block length. For thermal loss, the bath costs exactly its entropy \\(g(\\nu)\\) relative to pure loss, and reverse distillation, with classical messages from Bob to Alice, exceeds the unassisted capacity by \\(g(N)-g(y)\\).",
+  "limitations": "The results hold only in the shaded low-noise regions of the paper's Fig. 1 and above an energy threshold \\(N_*\\); at very small photon budgets the thermal input is not optimal, and only bounds are given there. The two-way capacity with thermal noise remains open. The author states that ChatGPT and Claude were used in developing the proofs; a concurrent paper (arXiv:2612.20522) proves the analogous result for depolarizing channels.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-17: Sections I–VII in full, the appendices by statement. Editorial checks: for thermal loss with \\(\\eta=0.9\\), \\(\\nu=0.1\\), \\(B_N\\) decreases with \\(N\\) and crosses \\(1\\) at \\(N_*\\approx0.338\\); \\(J(10^7)=2.68648\\) equals \\(\\log_2 9-g(0.1)\\); condition (10) holds, with threshold \\(\\eta_0=0.8002\\); and for additive noise \\(\\xi=0.05\\) and \\(0.13\\), \\(J(10^7)\\) equals \\(-\\log_2(e\\xi)\\) to five decimals, both below \\((\\sqrt7-1)/12=0.13715\\).",
+  "verified_on": "2026-12-17",
+  "methods_source_section": "Section II (Theorem 1 and the proof outline in Appendix A) and Sections III–V (Corollaries 2–4)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "A gauge-covariant Gaussian channel maps a thermal state of mean photon number \\(N\\) to one of mean \\(y=\\tau N+v\\), with power gain \\(\\tau\\) and vacuum output \\(v\\). Thermal loss, noisy amplification and additive noise are the three cases. The capacity under a photon budget \\(N\\) per use is a regularised maximum of coherent information over inputs on many modes with that total energy.",
+    "Theorem 1 gives an explicit test, \\(B_N(\\tau,v)\\le1\\), under which the thermal product \\(\\theta_N^{\\otimes n}\\) is optimal for every \\(n\\). The proof compares relative entropies: the receiver's output for any input, relative to the thermal output, is at least as far as the environment's, including the bath's purification. This bounds coherent information by an affine function of total energy, which the thermal product attains.",
+    "Letting \\(N\\to\\infty\\) gives the unconstrained capacities. The same thermal input distributes a state whose forward and reverse hashing rates are then provably optimal for one-way distillation, and the difference between them bounds the gain from two-way classical communication.",
+    "Below the threshold, time sharing and the tangent to \\(J\\) at \\(N_*\\) give bounds. How far thermal optimality extends beyond the low-noise regions is open."
+  ],
+  "methods": [
+    {
+      "technique": "An energy-affine bound from comparing receiver and environment relative entropies",
+      "explanation": "Coherent information is the difference of receiver and environment entropies. Measuring both relative to the outputs of a thermal input of the same total energy turns it into a difference of relative entropies plus terms that depend only on energy. If the receiver's relative entropy dominates the environment's, coherent information is at most an affine function of energy, which the thermal product attains.",
+      "math": [
+        "For an \\(n\\)-mode input \\(\\rho\\) of total mean photon number \\(T_\\rho\\), with thermal reference outputs at the same energy, the paper shows that coherent information is bounded by an affine function of the total energy, \\[I_c(\\rho,\\mathcal E^{\\otimes n})\\le\\alpha\\,n+\\beta\\,T_\\rho,\\qquad\\beta\\ge0,\\] with equality for \\(\\theta_N^{\\otimes n}\\). The energy constraint \\(T_\\rho\\le nN\\) then gives \\(I_c\\le nJ(N)\\), where \\(J(N)=g(y)-g(u)-g(w)\\), \\(g(t)=(t+1)\\log_2(t+1)-t\\log_2t\\), and \\(u,w\\) are the symplectic data of the complementary output (editorial: the natural candidate for the affine bound is the tangent to \\(nJ\\) at \\(T_\\rho=nN\\)).",
+        "The comparison holds when \\(B_N(\\tau,v)\\le1\\), a condition that is monotone in \\(N\\), so it defines a threshold \\(N_*\\). Editorial check: for thermal loss with \\(\\eta=0.9\\), \\(\\nu=0.1\\), \\(N_*\\approx0.338\\), and as \\(N\\to\\infty\\), \\(J(N)\\to\\log_2\\frac{\\eta}{1-\\eta}-g(\\nu)\\approx2.6865\\)."
+      ],
+      "transfer": "The same receiver-versus-environment comparison proves hashing optimal for low-noise depolarizing channels (2612.20522). It applies whenever a reference input makes both outputs easy to describe and the channel is covariant under the operations that average inputs."
+    },
+    {
+      "technique": "Reverse hashing and channel reciprocity bound the two-way capacity",
+      "explanation": "Exchanging the roles of the kept and the sent mode of a two-mode squeezed state gives the same state as sending a probe through a different Gaussian channel. If that channel also satisfies the low-noise test, reverse one-way distillation is optimal too, and the gap between reverse and forward rates is a lower bound on what two-way communication adds.",
+      "math": [
+        "For the state \\(\\Omega_N\\) obtained by sending one arm of a two-mode squeezed vacuum through \\(\\mathcal E\\), forward and reverse hashing give \\(J(N)=S(B)-S(RB)\\) and \\(J_{\\rm rev}(N)=S(R)-S(RB)=g(N)-g(u)-g(w)\\). For thermal loss with \\(N>\\nu\\), \\[Q_2(\\mathcal E,N)-Q(\\mathcal E,N)\\ \\ge\\ J_{\\rm rev}(N)-J(N)=g(N)-g(y)>0,\\] since \\(y=\\eta N+(1-\\eta)\\nu<N\\).",
+        "As \\(N\\to\\infty\\) the exchanged channel becomes the reciprocal amplifier \\(\\mathcal A_{1/\\eta,\\nu}\\), and teleportation lets each channel simulate the other with two-way communication, so the two have the same two-way capacity. Editorial check: for additive noise the high-energy limit of \\(J\\) matches \\(-\\log_2(e\\xi)\\) at \\(\\xi=0.05\\) and \\(0.13\\)."
+      ],
+      "transfer": "Reading a distributed state as the output of a reversed channel converts statements about reverse distillation into capacity statements for a reciprocal channel. Simulation by teleportation then links capacities across a channel and its reciprocal."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-17"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "2612.25043",
+  "topic": "computing",
+  "title": "Under a symmetry, the largest quantum speedup in queries is an even power set by a permutation-inversion game, and one quantum query is worth \\(\\Theta(\\sqrt{N/\\log N})\\) classical ones",
+  "authors": "Erfan Amidi",
+  "submitted": "2026-12-15",
+  "version": "v1",
+  "kind": "Theory: query complexity",
+  "problem": "For problems invariant under all permutations of the input, randomized query complexity is at most the square of the quantum one; for graph properties, at most the fourth power. Which feature of a symmetry group sets the largest possible polynomial speedup? And without any symmetry, how many classical queries can one quantum query be worth?",
+  "result": "For every family of group actions on input positions, the optimal uniform exponent relating randomized to quantum query complexity of invariant promise problems is an even integer \\(2K\\), and \\(K\\) is determined by a classical experiment: how fast an observer can invert a random group element by asking where entries went. The same \\(K\\) is the optimal exponent for removing adaptivity. Without symmetry, among Boolean promise problems on \\(N\\) bits solvable with one quantum query, the largest randomized cost is \\(\\Theta(\\sqrt{N/\\log N})\\) with adaptive queries and \\(\\Theta(\\sqrt N)\\) with queries fixed in advance; two classical batches suffice.",
+  "significance": "The theorem recovers the known exponents \\(2\\) for symmetric strings, \\(4\\) for graph properties and \\(2k\\) for \\(k\\)-uniform hypergraphs as cases of one rule. The single-query result settles a question of Aaronson and Ambainis about Forrelation, placing the adaptive classical cost at the geometric mean of the two earlier bounds.",
+  "limitations": "The bounds concern query counts only and say nothing about running time. Two group actions with identical inversion curves can behave differently at one quantum query, so the inversion experiment does not determine the cost at a fixed quantum budget, which remains open. The paper is single-authored and recent.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-17: Sections I–V in full, the appendices by statement. Editorial checks: for the length-\\(8\\) Walsh–Hadamard matrix and random sign tables \\(x,y\\), the one-query circuit preparing \\((\\ket0\\ket x+\\ket1W\\ket y)/\\sqrt2\\) accepts with probability exactly \\(\\tfrac12(1+F_T(x,y))\\), \\(F_T=x^{\\mathsf T}Wy/D\\), on three random instances.",
+  "verified_on": "2026-12-17",
+  "methods_source_section": "Section II (Theorems 1 and 2, the inversion experiment), Section III (Theorem 3, Lemmas B.1–B.2) and Section IV",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "A query problem is invariant under a group \\(G\\) of position permutations if relabelling the positions by any \\(g\\in G\\) preserves the domain and the answer. Symmetric functions of bits are invariant under all permutations; graph properties under relabellings of vertices, which permute the edge positions. Known results bound the randomized cost by the square or the fourth power of the quantum cost in these two cases.",
+    "The paper explains the exponents through a classical game. A random \\(g\\in G\\) permutes a table; given a random position \\(y\\), an observer may ask for images \\(g(a)\\) and must return \\(g^{-1}(y)\\). The best success, rescaled, grows like \\(t^K\\) with the number of questions \\(t\\), and the uniform exponent between randomized and quantum query complexity is exactly \\(2K\\). For graph edges, two edge images that share a vertex reveal that vertex, which is why \\(K=2\\).",
+    "Without symmetry, one quantum query can be simulated classically by estimating a bilinear form \\(z^{\\mathsf T}Uz/n\\) in the input signs. A two-batch sampling scheme estimates it with \\(O(\\sqrt{N/\\log N})\\) adaptive queries, and a Forrelation-type promise shows that this is tight.",
+    "Two transitive actions with the same inversion curve, one where one-query problems are classically cheap and one attaining the extremal costs, show what the inversion game misses."
+  ],
+  "methods": [
+    {
+      "technique": "Simulating one quantum query as a bilinear form in the input signs",
+      "explanation": "A single query applied to a fixed state, followed by a fixed measurement, gives an acceptance probability quadratic in the input signs \\(x_i=(-1)^{b_i}\\). Writing it as a bilinear form with a known contraction reduces the classical task to estimating that form by sampling.",
+      "math": [
+        "Lemma B.1 writes the acceptance probability as an affine function of \\(F_U(z,z)=z^{\\mathsf T}Uz/n\\) for a known real contraction \\(U\\) and a vector \\(z\\) of repeated signs and constants. For the Forrelation family, with \\(T\\) orthogonal and entries \\(O(D^{-1/2})\\), \\[\\Pr(+)=\\tfrac12\\big(1+F_T(x,y)\\big),\\qquad F_T(x,y)=\\frac{x^{\\mathsf T}Ty}{D},\\] so deciding the sign of \\(F_T\\) under \\(|F_T|\\ge\\tfrac12\\) takes one quantum query.",
+        "Classically, sample rows to screen columns, assign signed weights from a second, independent row sample, then sample columns in proportion to the weights; sharing the row answers controls the variance. This gives \\(O(\\sqrt{N/\\log N})\\) adaptive queries, against \\(\\Theta(\\sqrt N)\\) for a fixed list. Editorial check: for \\(D=8\\) with the Walsh matrix, \\((\\ket0\\ket x+\\ket1W\\ket y)/\\sqrt2\\) measured in the \\(\\ket\\pm\\) basis of the first qubit accepts with probability exactly \\(\\tfrac12(1+F_T)\\)."
+      ],
+      "transfer": "Any algorithm with few queries has acceptance probability given by a low-degree polynomial in the input; for one query, a bilinear form. Sampling estimators for bilinear forms then give classical simulations, and the variance analysis decides the exact exponent."
+    },
+    {
+      "technique": "Bounding speedups through a permutation-inversion game",
+      "explanation": "How much a quantum algorithm can gain on an invariant problem depends on how much a classical algorithm learns about the hidden symmetry from a few probes. The inversion game measures exactly that, and its growth rate turns into the exponent of the speedup.",
+      "math": [
+        "Draw \\(g\\in G\\) uniformly and \\(y\\) uniformly; an observer reads at most \\(t\\) values \\(g(a)\\) adaptively and must output \\(g^{-1}y\\). The score \\[I_X(t)=n\\max_{\\mathcal A}\\Pr\\{\\mathcal A^g(y)=g^{-1}y\\}\\] is \\(1\\) for blind guessing and \\(n\\) for certainty. If \\(\\sup_XI_X(t)=\\Theta((1+t)^K)\\), Theorem 1 gives \\(R=O(Q^{2K})\\) uniformly, and the exponent cannot be lowered.",
+        "For the symmetric group on \\(a\\)-subsets, \\(K=a\\): \\(t\\) probes name at most \\(at\\) letters, and the rest can be freely permuted. For edges of a graph, \\(K=2\\): two edge images sharing a vertex reveal it, and each further edge then reveals its other endpoint, giving the exponent \\(4\\) of graph properties."
+      ],
+      "transfer": "When a problem is invariant under a group, ask how quickly queries reveal the group element; that rate often controls both quantum speedups and the value of adaptivity."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-17"
+}

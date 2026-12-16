@@ -1,0 +1,45 @@
+{
+  "id": "2612.25138",
+  "topic": "computing",
+  "title": "A quantum computation can be certified by one classical message that anyone can check, using only a public random oracle",
+  "authors": "Atul Mantri",
+  "submitted": "2026-12-15",
+  "version": "v1",
+  "kind": "Theory: verification protocol",
+  "problem": "Can a classical computer check the answer of an untrusted quantum computer? Mahadev showed it can, assuming the hardness of learning with errors, but her protocol is interactive and needs the verifier's secret. Later protocols needed homomorphic encryption or obfuscation. Is unstructured randomness enough?",
+  "result": "In the quantum random oracle model, every problem in BQP has a one-message, publicly verifiable classical argument: an honest quantum prover sends a classical string, and a deterministic classical verifier accepts or rejects. Soundness holds against unbounded quantum provers making up to \\(2^\\lambda\\) oracle queries, with error \\(2^{-\\Omega(\\lambda^2)}\\). The same approach verifies quantum sampling and gives a non-interactive zero-knowledge argument of quantum knowledge for QMA. The paper also proves that no classical commitment to a qubit of a standard form is binding in this model.",
+  "significance": "The protocols need no lattice assumption or obfuscation, so a quantum algorithm that broke such structured problems would not break them. They are also public: anyone can check the message. The impossibility result explains why the commit-and-open approach of earlier protocols cannot be used here.",
+  "limitations": "The random oracle is an idealisation; replacing it by a concrete hash function, and whether the protocol then stays sound, is open, and a query bound on the prover is necessary. The honest prover's cost is polynomial but large, with many encoded copies of a history state. The paper is long and recent, and the author states that the constructions and proofs were developed in interaction with GPT Astra 6, 6.2 and 6.3 and Opus 5.5.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-17: Section 1 and the technical overview, Sections 2.1–2.3, in full, and the remaining sections by statement. Editorial check of the trine encoding of Section 2.2: for four oracle bits evaluated at \\((a,a,b,a+b)\\), the Fourier-weight operator restricted to \\(R=\\{0000,1010,0101\\}\\) has off-diagonal entries \\(\\pm1/16\\), a twofold ground level \\(3/2\\) separated by a gap \\(3/16\\), and computational-basis outcomes that act on the ground space as a symmetric trine measurement: three rank-one elements of trace \\(2/3\\) with pairwise squared overlaps \\(1/4\\).",
+  "verified_on": "2026-12-17",
+  "methods_source_section": "Section 2.1 (Yamakawa–Zhandry sampling on an encoded state), Section 2.2 (one measurement for both \\(X\\) and \\(Z\\)) and Section 2.3 (soundness through the Fourier database)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "The verifier needs to estimate the energy of a Feynman–Kitaev history state, a state whose low energy certifies that a quantum circuit accepts. With quantum copies it would measure Pauli \\(X\\) and \\(Z\\) on random qubits. The challenge is to get the same statistics from one classical message, without a secret that the prover cannot see.",
+    "The prover encodes many copies of the history state and runs the Yamakawa–Zhandry preimage-sampling algorithm in superposition, controlled on the encoded state. The output is a codeword whose random-oracle values are distributed, up to tiny error, as the outcomes of one fixed measurement of the encoded state. The verifier queries the oracle at the codeword and checks that each block of bits lies in an allowed set and that the estimated energy is low.",
+    "Two difficulties remain. One measurement must estimate both \\(X\\) and \\(Z\\), which independent oracle bits cannot do; linearly dependent oracle addresses fix this through a four-qubit trine encoding. And a cheating prover can query the oracle adaptively; its progress is tracked by the Fourier weight of the oracle at the positions a proof reads, which each query changes by at most one entry.",
+    "Whether the random oracle can be replaced by a concrete function without losing soundness is the main open question."
+  ],
+  "methods": [
+    {
+      "technique": "Sampling a codeword whose oracle values follow a quantum measurement",
+      "explanation": "The prover cannot commit to a quantum state classically in this model, so it must produce a classical string whose statistics are those of measuring the state. Preparing oracle phases controlled on the state, a Fourier transform and coherent syndrome decoding produce exactly that.",
+      "math": [
+        "Write the encoded state as \\(\\ket\\psi=\\sum_s\\alpha_s\\ket s_X\\) in the Hadamard basis. Controlled on \\(s\\), prepare a uniform superposition of words \\(y\\) with phase \\((-1)^{s\\cdot z(y)}\\), where \\(z(y)_j=H_j(y_j)\\) are oracle bits. A Fourier transform maps \\(y\\) to an error vector \\(E\\) supported where \\(s_j=1\\); decoding the syndrome \\(GE\\) in superposition and inverting the Fourier transform on the message register leaves \\[\\sum_M\\sqrt{\\tfrac{2^{4n}}{|\\mathcal M|}}\\,\\langle z(M)|\\psi\\rangle\\,\\ket M.\\]",
+        "Measuring \\(M\\) is then distributed, averaged over the oracle, like sampling a uniform message, measuring \\(\\ket\\psi\\) in the computational basis and programming the oracle values at \\(y(M)\\) to the outcome. Decoding works only when \\(s\\) has low weight, so the sampled states must have low Fourier weight, a spectral constraint the soundness proof uses."
+      ],
+      "transfer": "Coherently running a classical decoder inside a quantum algorithm, then uncomputing, is a way to turn a quantum state into classical data whose statistics are certified by a public function. Decoded quantum interferometry uses the same structure."
+    },
+    {
+      "technique": "A trine encoding lets one measurement estimate both \\(X\\) and \\(Z\\)",
+      "explanation": "If each oracle bit queries an independent codeword symbol, the Fourier-weight operator restricted to the allowed outcomes is stoquastic, and Perron–Frobenius forces any degenerate ground space to split into pieces with disjoint supports, on which every classical estimator commutes. Making some oracle addresses linearly dependent creates a positive coupling that breaks this.",
+      "math": [
+        "If oracle bits \\(j\\) are evaluated at linear combinations \\(e_j\\cdot(a,b)\\), the decoding cost of a Hadamard string \\(s\\) is the rank \\(w(s)=\\dim\\operatorname{span}\\{e_j:s_j=1\\}\\). With four bits at \\((a,a,b,a+b)\\), \\[f=2I-\\Pi_1\\Pi_2-\\Pi_1\\Pi_3-\\Pi_2\\Pi_3+\\Pi_1\\Pi_2\\Pi_3,\\] where \\(\\Pi_k\\) projects class \\(k\\) onto \\(\\ket+\\). Restricted to \\(R=\\{0000,1010,0101\\}\\), \\(f\\) has off-diagonal entries of size \\(1/16\\), one of them positive.",
+        "Its ground space is two-dimensional, and the three allowed outcomes act on it as the trine measurement \\(\\{\\tfrac23\\ketbra{\\psi_z}{\\psi_z}\\}\\) in the \\(X\\)–\\(Z\\) plane, from which unbiased estimators of both \\(X\\) and \\(Z\\) follow. Editorial check: computing \\(f_R\\) gives entries \\(\\pm0.0625\\), eigenvalues \\(1.5,1.5,1.6875\\), and three rank-one outcome operators of trace \\(2/3\\) with pairwise squared overlaps \\(1/4\\)."
+      ],
+      "transfer": "When a sign structure makes an operator stoquastic and blocks a desired non-commuting effect, introducing a positive coupling by correlating the underlying variables can restore it. Here the correlation is a linear dependency among oracle addresses."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-17"
+}
