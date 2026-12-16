@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-11",
+  "checked": "2026-12-16",
   "conferences": [
     {
       "id": "qip-2027",
@@ -14,7 +14,7 @@
       "quality_reason": "A long-running international series with committee-selected contributed talks; especially relevant for theoretical quantum information.",
       "url": "https://qipconference.org/2027/",
       "source": "https://qipconference.org/2027/call/",
-      "checked": "2026-11-11",
+      "checked": "2026-12-16",
       "year": 2027
     },
     {
@@ -34,6 +34,22 @@
       "year": 2026
     },
     {
+      "id": "tqc-2027",
+      "name": "TQC 2027",
+      "full_name": "Theory of Quantum Computation, Communication and Cryptography",
+      "country": "France",
+      "city": "Grenoble",
+      "start": null,
+      "end": null,
+      "quality": "Flagship research",
+      "description": "A theory-focused meeting for quantum computing, communication, and cryptography researchers and students; the 2027 host city is announced, the dates are not.",
+      "quality_reason": "An established annual specialist series with invited and selected contributed talks and a published scientific programme.",
+      "url": "https://tqc-conference.org/",
+      "source": "https://tqc-conference.org/",
+      "checked": "2026-12-16",
+      "year": 2027
+    },
+    {
       "id": "qcrypt-2026",
       "name": "QCrypt 2026",
       "full_name": "International Conference on Quantum Cryptography",
@@ -48,6 +64,22 @@
       "source": "https://qcrypt.net/2026/attend/registration/",
       "checked": "2026-11-11",
       "year": 2026
+    },
+    {
+      "id": "qcrypt-2027",
+      "name": "QCrypt 2027",
+      "full_name": "International Conference on Quantum Cryptography",
+      "country": "Austria",
+      "city": "Vienna",
+      "start": "2027-08-23",
+      "end": "2027-08-27",
+      "quality": "Flagship research",
+      "description": "Research in quantum cryptography and secure quantum communication, hosted in Vienna; registration and venue details are still to be announced.",
+      "quality_reason": "A recurring international scientific conference dedicated to quantum cryptography; strong specialist relevance.",
+      "url": "https://qcrypt.net/2026/2027/",
+      "source": "https://qcrypt.net/2026/2027/",
+      "checked": "2026-12-16",
+      "year": 2027
     },
     {
       "id": "qce-2026",
@@ -66,6 +98,22 @@
       "year": 2026
     },
     {
+      "id": "qce-2027",
+      "name": "IEEE Quantum Week 2027",
+      "full_name": "IEEE International Conference on Quantum Computing and Engineering",
+      "country": "United States",
+      "city": "Raleigh",
+      "start": "2027-10-10",
+      "end": "2027-10-15",
+      "quality": "Established research",
+      "description": "A broad computing and engineering programme covering technical papers, workshops, tutorials, hardware, software, and applications.",
+      "quality_reason": "IEEE-organized event with a technical-paper programme alongside industry exhibits and educational sessions.",
+      "url": "https://qce.quantum.ieee.org/",
+      "source": "https://qce.quantum.ieee.org/",
+      "checked": "2026-12-16",
+      "year": 2027
+    },
+    {
       "id": "qtml-2026",
       "name": "QTML 2026",
       "full_name": "Quantum Techniques in Machine Learning",
@@ -80,6 +128,22 @@
       "source": "https://qtml2026.nithecs.ac.za/",
       "checked": "2026-11-11",
       "year": 2026
+    },
+    {
+      "id": "qtml-2027",
+      "name": "QTML 2027",
+      "full_name": "Quantum Techniques in Machine Learning",
+      "country": "Spain",
+      "city": "Barcelona",
+      "start": "2027-11-22",
+      "end": "2027-11-26",
+      "quality": "Established research",
+      "description": "Specialist research on quantum machine learning, including quantum neural networks, kernels, and variational methods.",
+      "quality_reason": "Eleventh edition of a focused academic series, with a named programme committee and abstract selection process; hosted by Universitat Pompeu Fabra.",
+      "url": "https://www.qtmlbcn.com/",
+      "source": "https://www.qtmlbcn.com/",
+      "checked": "2026-12-16",
+      "year": 2027
     },
     {
       "id": "aqis-2026",
@@ -178,6 +242,22 @@
       "year": 2026
     },
     {
+      "id": "qpl-2027",
+      "name": "QPL 2027",
+      "full_name": "Quantum Physics and Logic",
+      "country": "Denmark",
+      "city": "Odense",
+      "start": "2027-07-05",
+      "end": "2027-07-09",
+      "quality": "Established research",
+      "description": "Formal, logical, algebraic, and categorical approaches to quantum theory, computing, and communication, hosted by the Centre for Quantum Mathematics at the University of Southern Denmark.",
+      "quality_reason": "Twenty-fourth edition of a specialist research series with paper and abstract submissions (deadlines in February 2027) and a scientific programme.",
+      "url": "https://qplconference.org/",
+      "source": "https://qplconference.org/",
+      "checked": "2026-12-16",
+      "year": 2027
+    },
+    {
       "id": "qctip-2027",
       "name": "QCTiP 2027",
       "full_name": "Quantum Computing Theory in Practice",
@@ -190,7 +270,7 @@
       "quality_reason": "An established research series with published steering and programme committee governance, bringing together academics and industry.",
       "url": "https://qctipconf.github.io/",
       "source": "https://qctipconf.github.io/",
-      "checked": "2026-11-11",
+      "checked": "2026-12-16",
       "year": 2027
     },
     {
@@ -238,7 +318,7 @@
       "quality_reason": "A business and ecosystem meeting rather than a research conference. The programme page confirms 1 and 2 June 2027 at the Grand Hyatt Tokyo; it also lists a third day without a date, so the range here covers the confirmed days.",
       "url": "https://q2b.qcware.com/conference/2027-tokyo",
       "source": "https://q2b.qcware.com/conference/2027-tokyo",
-      "checked": "2026-11-11",
+      "checked": "2026-12-16",
       "year": 2027
     },
     {
@@ -254,7 +334,7 @@
       "quality_reason": "A workshop series running since 2003, with a published record of host institutions and previous editions. The thirteenth edition is announced for Singapore, 15–19 November 2027.",
       "url": "https://spw2027.org/",
       "source": "https://spw2027.org/past-editions.html",
-      "checked": "2026-11-11",
+      "checked": "2026-12-16",
       "year": 2027
     }
   ]
