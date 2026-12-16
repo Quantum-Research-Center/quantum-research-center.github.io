@@ -456,8 +456,8 @@
   },
   "topic-10-3-2": {
     "foundation": "About \\(785\\) queries against \\(500{,}000\\).",
-    "application": "\\(N^{1/3}=100\\). The lower bound of \\(\\Omega(\\sqrt N)\\) queries for unstructured search rules it out: no quantum algorithm searches an unstructured space substantially faster than Grover\u2019s.",
-    "challenge": "Any algorithm needs \\(\\Omega(\\sqrt N)=\\Omega(2^{n/2})\\) queries, which is exponential in \\(n\\). Treating an NP problem as a search over all \\(2^n\\) candidate witnesses, with a verifier as the oracle, therefore takes exponential time even on a quantum computer. An efficient quantum method would have to exploit the problem\u2019s structure."
+    "application": "The hypothesis leaf \\(q_w\\ge\\tfrac23\\). With \\(0.9\\) the per-item bound becomes \\(d_w(T)\\ge\\tfrac12(0.9-p_w)\\), the floor \\(D_T\\ge\\frac N4\\big(0.9-\\frac1N\\big)^2\\), and the root \\(T\\ge\\frac{\\sqrt N}{4}\\big(0.9-\\frac1N\\big)\\approx0.225\\sqrt N\\). Nothing in the ceiling branch changes.",
+    "challenge": "An algorithm that works for every set of \\(k\\) marked items works in particular for the \\(M\\) blocks \\(S\\). Replace \\(\\Pi_w\\) by \\(\\Pi_S=\\sum_{w\\in S}\\Pi_w\\), so \\(O_S=I-2\\Pi_S\\), and index everything by blocks. The leaf \\(O_w-I=-2\\Pi_w\\) becomes \\(O_S-I=-2\\Pi_S\\); the partition leaf becomes \\(\\sum_S\\Pi_S=I\\), because the blocks partition the items; the exclusion leaf becomes: answers in different blocks are disjoint outcomes, so \\(\\sum_S p_S\\le1\\). Every inference node goes through unchanged with \\(N\\) replaced by \\(M\\), giving \\(T\\ge\\frac{\\sqrt M}{4}\\big(\\tfrac23-\\frac1M\\big)=\\Omega(\\sqrt{N/k})\\)."
   },
   "topic-10-3-3": {
     "foundation": "An amplitude has degree at most \\(3\\), and an acceptance probability, a sum of squared magnitudes, at most \\(6\\).",

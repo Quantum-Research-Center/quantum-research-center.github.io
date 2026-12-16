@@ -1535,6 +1535,45 @@
   });
   render();
  });
+ // Proof tree: a node's subtree is its proof. Selecting a node highlights that subtree and shows the node's statement, idea, derivation and picture in the caption panel. Two walks narrate the statements in order: top-down (strategy) and bottom-up (verification).
+ document.querySelectorAll('[data-proof-tree]').forEach(fig=>{
+  const gs=[...fig.querySelectorAll('.ptree-svg-node')],edges=[...fig.querySelectorAll('.ptree-edge')],rules=[...fig.querySelectorAll('.ptree-rule')],cards=[...fig.querySelectorAll('[data-card]')];
+  const say=fig.querySelector('[data-narration]'),count=fig.querySelector('[data-count]');
+  const walkBtns=[...fig.querySelectorAll('[data-walk]')],prev=fig.querySelector('[data-step="-1"]'),next=fig.querySelector('[data-step="1"]');
+  const orders={td:fig.dataset.tdOrder.split(' '),bu:fig.dataset.buOrder.split(' ')};
+  let sel=null,mode=null,pos=0;
+  function mark(id){
+   sel=id;const g=gs.find(x=>x.dataset.node===id),on=new Set(g?g.dataset.sub.split(' '):[]);
+   fig.classList.toggle('has-sel',!!id);
+   gs.forEach(x=>{x.classList.toggle('is-on',on.has(x.dataset.node));x.classList.toggle('is-sel',x.dataset.node===id)});
+   edges.forEach(e=>e.classList.toggle('is-on',on.has(e.dataset.child)&&e.dataset.child!==id));
+   rules.forEach(r=>r.classList.toggle('is-on',on.has(r.dataset.for)));
+   cards.forEach(c=>c.hidden=c.dataset.card!==(id||''));
+   const used=new Set((cards.find(c=>!c.hidden)?.querySelector('.ptree-uses')?.dataset.syms||'').split(' '));
+   fig.querySelectorAll('.ptree-key [data-sym]').forEach(k=>k.classList.toggle('is-hl',used.has(k.dataset.sym)));
+  }
+  function show(){
+   const order=orders[mode],id=order[pos],g=gs.find(x=>x.dataset.node===id);
+   mark(id);say.hidden=false;math(say,g.dataset[mode]);
+   count.textContent=`Step ${pos+1} of ${order.length}`;
+   prev.disabled=pos===0;next.disabled=pos===order.length-1;
+  }
+  function stop(){mode=null;walkBtns.forEach(b=>b.setAttribute('aria-pressed','false'));prev.disabled=next.disabled=true;count.textContent='';say.hidden=true}
+  function select(id,toggle){
+   if(mode&&orders[mode].includes(id)){pos=orders[mode].indexOf(id);show();return}
+   if(mode)stop();
+   mark(toggle&&sel===id?null:id);
+  }
+  walkBtns.forEach(b=>b.onclick=()=>{if(mode===b.dataset.walk){stop();mark(null);return}mode=b.dataset.walk;pos=0;walkBtns.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));show()});
+  prev.onclick=()=>{if(mode&&pos>0){pos--;show()}};
+  next.onclick=()=>{if(mode&&pos<orders[mode].length-1){pos++;show()}};
+  gs.forEach(g=>{
+   const go=()=>select(g.dataset.node,true);
+   g.addEventListener('click',go);
+   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+  fig.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.go,false)));
+ });
  document.querySelectorAll('[data-lab="asymp-quiz"]').forEach(lab=>{
   const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
   const shuffle=arr=>{const c=[...arr];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};

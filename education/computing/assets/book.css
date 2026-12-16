@@ -199,3 +199,22 @@ html[data-theme=dark] .chapter-banner{--cb-1:#63c7c4;--cb-2:#e39a68}
 .math-quiz[data-lab="swap-toff-quiz"] .quiz-options button{align-items:center}.math-quiz[data-lab="swap-toff-quiz"] .swap-opt-svg{display:block;max-width:100%;height:auto}
 .anim-svg .anim-bar,.anim-svg .anim-mean,.anim-svg .anim-lbl{transition:all .42s ease}
 .search-formulate .bf-bits{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0}.search-formulate .bf-bit{display:flex;align-items:center;gap:6px}.book-lab.search-formulate .bf-bit button{font:600 16px var(--mono,ui-monospace,monospace);width:42px;padding:6px 0;cursor:pointer}.search-formulate .bf-history{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.search-formulate .bf-chip{font:13px var(--mono,ui-monospace,monospace);padding:3px 8px;border:1px solid #c3d0d6;border-radius:4px;background:#fff;color:#56676a}.search-formulate .bf-chip.bf-hit{border-color:#347449;color:#347449;font-weight:600}.search-formulate .sf-solution{margin:12px 0 0;padding:10px 14px;background:#fff;border:1px solid #d5e0da;border-radius:6px}.search-formulate .sf-solution p{margin:6px 0}.search-formulate .bf-count{font:600 12px var(--sans);color:#56676a;align-self:center}
+/* Proof tree (10.3.3): selecting a node highlights its subtree and opens it in the outline. */
+.ptree-svg-node{cursor:pointer}.ptree-svg-node:focus{outline:none}.ptree-svg-node:focus-visible :is(.ptree-box,.ptree-dot){stroke:#1b5884;stroke-width:2.4}
+.ptree-figure.has-sel :is(.ptree-svg-node,.ptree-edge):not(.is-on){opacity:.25}
+.ptree-svg-node.is-on .ptree-box{stroke:#246593;stroke-width:1.8}.ptree-svg-node.is-on .ptree-dot{stroke:#246593;fill:#e3eff8}.ptree-edge.is-on{stroke:#246593}
+.ptree-svg-node.is-sel .ptree-box{fill:#e7eef5}
+.ptree-tag{font:600 12px/1 var(--sans);color:var(--muted);letter-spacing:.04em}
+.ptree-rule{pointer-events:none}.ptree-figure.has-sel .ptree-rule:not(.is-on){opacity:.25}.ptree-rule.is-on{fill:#246593}
+.ptree-figure .lab-controls{align-items:center}.ptree-figure button{border:1px solid var(--field-border,#7d8894);padding:7px 12px;border-radius:4px;background:white;color:#20515a;font:13px var(--sans);cursor:pointer}.ptree-figure button[aria-pressed=true]{background:#e7eef5;border-color:#246593}.ptree-figure button:disabled{opacity:.45;cursor:default}
+.ptree-figure .ptree-count{font:12px var(--sans);color:var(--muted)}.ptree-figure .ptree-narration{font:15px/1.6 var(--reading-font);color:var(--ink)}
+.ptree-pic .drawing-scroll svg{display:block;width:100%;height:auto;margin:0 auto}.ptree-pic-wide .drawing-scroll svg{max-width:480px}.ptree-pic-half .drawing-scroll svg{max-width:300px}.ptree-pic figcaption{font:12.5px/1.5 var(--sans);color:var(--muted);margin-top:6px}
+.ebook .book-section .ptree-figure>figcaption{font:16px/1.65 var(--reading-font)!important;color:var(--ink)!important;margin:4px 0 0!important}.ptree-figure .ptree-narration{margin:0 0 .8em;padding:0 0 .8em;border-bottom:1px solid var(--line);font-style:italic}
+.ptree-panel .ptree-card>*{margin:.5em 0 0}.ptree-panel .ptree-card>:first-child{margin-top:0}.ptree-panel .ptree-claim{font-weight:600}.ptree-panel .ptree-claim strong{font-weight:700}
+.ptree-panel .ptree-facts{list-style:none;padding:0;margin-left:0}.ptree-panel .ptree-facts li{margin:.35em 0 0}
+.ptree-panel .ptree-go{border:0;border-bottom:1px solid var(--line-strong,#dce3ea);border-radius:0;padding:1px 2px;margin:0 .35em 0 .2em;background:none;color:#246593;font:inherit;cursor:pointer}.ptree-panel .ptree-go:hover{border-bottom-color:#246593}
+.ptree-panel .book-drawing.ptree-pic{margin:.8em 0;padding:10px;background:#fff}
+@media print{.ptree-panel .ptree-card[hidden]{display:block!important}}
+.ptree-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px 18px;margin:0 0 6px;padding:10px 0 0;border-top:1px solid var(--line);font:13px/1.45 var(--sans);color:var(--muted)}
+.ptree-key>div{display:flex;gap:8px;align-items:baseline;padding:2px 4px;border-radius:3px}.ptree-key dt{flex:0 0 4.6em;color:var(--ink);font-size:14px}.ptree-key dd{margin:0}.ptree-key>div.is-hl{background:#e7eef5;color:#1b4f78}
+.ptree-panel .ptree-uses{font:13px/1.6 var(--sans);color:var(--muted)}
