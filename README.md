@@ -1,95 +1,71 @@
-# Quantum Research
+# Quantum Research Center
 
-Educational and Research resource for Quantum computing and Quantum information
+The source of [quantumresearch.center](https://quantumresearch.center), an educational and research website on
+quantum computing and quantum information. It combines courses written as textbooks with interactive figures,
+research questions developed from first principles, a curated stream of new papers and news, and reference tools
+such as a map of the field and directories of companies and conferences.
 
-## Editorial automation
+## What is on the website
 
-The optional [daily editorial pipeline](scripts/editorial/README.md) prepares
-a sourced article, narrated slide video and X draft, with version-specific
-editor approval and resumable publication. It is separate from the daily paper
-curation routine. Credentials and a production scheduler must be configured
-before live automation can run.
+**News.** Three streams, each item sourced:
 
-## Editing and building
+- *Articles*: general-audience news and explainers on experiments, companies, government programmes and notable
+  results, with claims attributed to their sources.
+- *Research papers*: a daily selection of new arXiv papers in quantum foundations, computing and information.
+  Each has its own page with the question, the result, its limitations and the main proof techniques derived step
+  by step. Older papers are kept in monthly archives, and the list has search and an RSS feed.
+- *AI claims*: a dated feed of claims that an AI system solved or substantially solved a known problem, with
+  what each claim says, who checked it and how, and a register of such claims about major open problems.
 
-The repository holds sources only. Every public page is generated from them, is ignored by git, and has to be
-built once after cloning. Edit the sources, then rebuild and check:
+**Education.** Thirteen self-paced courses, written as textbooks with worked examples, exercises with solutions
+and interactive experiments.
 
-```sh
-python3 -m pip install -r requirements.txt
-python3 scripts/build_all.py        # build everything; discovers every <section>/build.py
-python3 scripts/check_site.py       # every local link and anchor resolves and every page is reachable
-python3 -m unittest discover -s tests
-```
+- *Basics*: Quantum Computing, Quantum Algorithms, Quantum Programming, Quantum Information and Quantum Hardware.
+- *Advanced*: Quantum Foundations, Quantum Information Theory, Quantum Error Correction, Quantum Cryptography,
+  Interpretations of Quantum Mechanics, Quantum Mechanics, Consciousness, and Intelligence, Quantum Experiments,
+  and Tensor Geometry and Entanglement.
 
-`python3 scripts/build.py` alone rebuilds the shared pages and maps, once the other builders have run.
-It refuses to overwrite generated pages that were edited by hand.
+Several courses also have slide decks and a map of their chapters.
 
-Paper entries live in `content/papers/`, one file each. The paper list shows the latest 40; every paper also
-appears in a monthly archive at `news/papers/archive/<YYYY-MM>/`, and the list's search covers all of them.
+**Research.** Research questions in four fields (foundations of quantum mechanics, quantum computation, quantum
+information and quantum technologies), each developed as a model, a worked calculation and an account of what is
+established and what is not. The section also holds a bibliography, Theorem of the Day (a theorem with a complete
+proof and a new result derived from it), people and their contributions, student projects, and the Center's
+projects.
 
-The Tools section is rendered by `scripts/tools.py` from `content/tools.json`; its interactive
-models live beside the pages in `tools/` (`single-qubit.js` and `two-qubit.js`, both styled by
-`tools.css`). Each model reuses the Bloch-sphere geometry that `tools.py` computes, so the drawing
-without JavaScript matches the one the script then maintains. Course chapters under `education/<course>/` have their own `build.py`; most of those only describe the course and call `education/course_builder.py`, while `algorithms`, `computing`, `experiments` and `information` have layouts of their own. News curation is
-described in `content/PAPERS.md`. General-audience articles and homepage selection are described in
-`content/NEWS.md`.
+**Quantum map.** A zoomable map of quantum science, from fields and subfields down to topics and well-known
+theorems. Prerequisites are drawn as roads with directions between topics, recurring ideas are drawn as threads
+across fields, and topics are linked by the proof strategies their theorems share. Papers, news and course pages
+are attached to the topics they are about.
 
-Run every check and test with `sh scripts/check_all.sh` before pushing; install it once as the pre-push hook
-(`ln -s ../../scripts/check_all.sh .git/hooks/pre-push`) so a failing push never leaves the machine. GitHub Actions
-only builds and deploys (`.github/workflows/checks.yml`): every push to `main` publishes a fresh build to GitHub
-Pages, which must have **GitHub Actions** as its
-source. Sources such as `content/` and `scripts/` are not published. It also checks external links weekly (`.github/workflows/links.yml`; run locally with `python3 scripts/check_links.py`).
+**Tools and games.** Interactive models of quantum states (one-, two- and three-qubit state visualizers and a
+Majorana constellation explorer), and puzzles whose rules come from real quantum effects.
 
-## Organization project websites
+**Directories.** Quantum companies by country and quantum conferences by date and place, each entry with its
+sources and the date it was last checked.
 
-The organization site owns `quantumresearch.center`, and every public repository of the organization appears at
-`https://quantumresearch.center/<repository-name>/`, in one of two ways:
+**Website map.** An interactive network of every public page, built with the site.
 
-- **Published by the main site (no setup).** Each deploy, and an hourly scheduled run, copies every other public
-  repository into the site under its name (`scripts/project_sites.py`): its files as they are when it has an
-  `index.html` at the top, otherwise a page made from its README with a link to the repository. Pushes to a
-  project therefore appear within the hour, or at once by running the workflow by hand from the Actions tab.
-- **Published by the project itself.** A repository with GitHub Pages enabled (for example one that needs a
-  build step, like `impossibilities`) is left alone: GitHub serves its own Pages site at the same address.
-  Select **GitHub Actions** as its Pages source, deploy its built output with a Pages workflow, and leave its
-  custom domain unset. See
-  [GitHub's custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories).
+The site works without JavaScript; scripts add interaction, search and filtering. It has light and dark themes
+and follows WCAG AA contrast.
 
-Either way, use relative asset and navigation links, or root-relative ones that include `/<repository-name>/`;
-plain root-relative paths such as `/assets/` point to the main website instead of the project. Private,
-archived and forked repositories are not published, and a repository named like a section of the main site
-(`education`, `research`, `tools`, ...) is skipped so it cannot replace that section.
+Public repositories of the organization appear under the same domain, at
+`https://quantumresearch.center/<repository-name>/`.
 
-## Styles and accessibility
+## Where the parts live
 
-`styles.css` is loaded by every page and owns the design tokens (`:root`, with dark-mode values under
-`html[data-theme=dark]`). Use `var(--ink)`, `var(--muted)`, `var(--line)`, `var(--blue)` and the other tokens
-instead of hex colours, including in course stylesheets, so both themes and the high-contrast settings keep
-working. Its last section holds the shared accessibility rules (focus ring, underlined prose links, reduced
-motion, `prefers-contrast`, Windows high-contrast mode).
+| Part | Sources | Published at |
+|---|---|---|
+| Home and news | `content/news-articles/`, `content/papers/`, `content/ai-claims.json`, `scripts/` | `/`, `/news/` |
+| Courses | `education/<course>/` | `/education/` |
+| Research | `content/research/`, `content/research.json` | `/research/` |
+| Quantum map | `content/quantum-map/`, `quantum-map/` | `/quantum-map/` |
+| Tools and games | `content/tools.json`, `content/games.json`, `tools/`, `games/` | `/tools/`, `/games/` |
+| Directories | `content/companies.json`, `content/conferences.json` | `/companies/`, `/conferences/` |
 
-`tests/test_accessibility.py` checks every page's markup (language, title, one `<h1>`, skip link, alt text,
-named links and buttons, labelled form fields, unique ids, zoom allowed), and
-`tests/test_palette_contrast.py` checks the token palette against WCAG AA contrast in both themes.
+The repository holds sources only; every page is generated from them. To build, check or publish the site, or
+to update its content, see [MAINTAINING.md](MAINTAINING.md).
 
-## Shared templates
+## License
 
-Content is separate from presentation: `scripts/build.py` renders research pages,
-`scripts/news_articles.py` renders the homepage and public articles, and the course
-builders render their reader layouts, from the templates in `scripts/templates/` and `education/templates/`. All three use `education/site_navigation.py`
-for **Home · News · Education · Research · Tools**, including relative links and the active
-section. `navigation.js` decorates utility buttons only; primary links retain their
-visible labels with or without JavaScript.
-
-After changing shared navigation or styles, rebuild everything (the Computing build also refreshes its
-offline download):
-
-```sh
-python3 scripts/build_all.py
-python3 -m unittest discover -s tests
-```
-
-## Adding pages and keeping maps current
-
-Add a page by adding its source and, for a new section, a `<section>/build.py`, which `scripts/build_all.py` discovers. A new kind of output also needs a rule in `.gitignore`; CI fails if a build leaves anything uncommitted. Both the interactive website graph (`website-map/`) and the search-engine sitemap (`sitemap.xml`) are built from one shared inventory of the public HTML pages, including new standalone sections and nested pages; redirects, noindex pages, and build inputs are excluded. Run `python3 scripts/check_site.py` before finishing, since a page that nothing links to fails it.
+[Apache License 2.0](LICENSE).
