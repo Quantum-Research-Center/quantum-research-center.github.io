@@ -1535,46 +1535,6 @@
   });
   render();
  });
- document.querySelectorAll('[data-lab="hybrid-anim"]').forEach(lab=>{
-  const NS='http://www.w3.org/2000/svg';
-  const sel=lab.querySelector('[data-size]'),playBtn=lab.querySelector('[data-play]'),stepBtn=lab.querySelector('[data-step]'),resetBtn=lab.querySelector('[data-reset]');
-  const box=lab.querySelector('[data-hyb-svg]'),badge=lab.querySelector('[data-hyb-badge]'),st=lab.querySelector('[data-status]');
-  let N=64,t=0,timer=null;
-  const stop=()=>{if(timer){clearInterval(timer);timer=null;if(playBtn)playBtn.textContent='Play';}};
-  const render=()=>{
-   const rootN=Math.sqrt(N),reqDist=(2/3-1/N)/2,avgMax=Math.min(1,2*t/rootN),needT=Math.ceil((2*N/3-1)/(4*rootN));
-   const reached=avgMax>=reqDist;
-   badge.textContent=`t = ${t} queries · Avg distance ≤ ${(avgMax).toFixed(2)} (need ≥ ${reqDist.toFixed(2)})`;
-   st.textContent=reached?`At t = ${t} queries (BBBV threshold ≥ ${needT}), the average distance budget 2t/√N = ${avgMax.toFixed(2)} finally exceeds the distinguishability threshold ${reqDist.toFixed(2)}!`:`After t = ${t} queries on N = ${N}, Cauchy–Schwarz limits average distance to 2t/√N = ${avgMax.toFixed(2)} < ${reqDist.toFixed(2)} — no algorithm can yet identify a random marked item with probability ≥ 2/3.`;
-   const svg=document.createElementNS(NS,'svg');
-   svg.setAttribute('viewBox','0 0 680 180');
-   svg.setAttribute('role','img');
-   svg.setAttribute('aria-label','Animated BBBV hybrid distance budget vs distinguishability threshold');
-   const mk=(tag,attrs,txt)=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(txt!=null)n.textContent=txt;svg.append(n);return n;};
-   const x0=60,x1=630,yBar=62,barH=34;
-   mk('text',{x:x0,y:26,'font-size':'12.5','font-weight':'700',fill:'#246593'},`Average state separation budget: (1/N) Σ g_w ≤ 2t/√N  (N = ${N}, √N = ${rootN})`);
-   mk('rect',{x:x0,y:yBar,width:x1-x0,height:barH,rx:6,fill:'#f2f6f5',stroke:'#d5e0da'});
-   const fillW=(x1-x0)*Math.min(1,avgMax/0.6);
-   mk('rect',{x:x0,y:yBar,width:Math.max(4,fillW).toFixed(1),height:barH,rx:6,fill:reached?'#377e80':'#5d94b8'});
-   const thrX=x0+(x1-x0)*(reqDist/0.6);
-   mk('line',{x1:thrX.toFixed(1),x2:thrX.toFixed(1),y1:yBar-14,y2:yBar+barH+18,stroke:'#b27142','stroke-width':'2.2','stroke-dasharray':'5 3'});
-   mk('text',{x:thrX.toFixed(1),y:yBar+barH+34,'text-anchor':'middle','font-size':'11.5','font-weight':'700',fill:'#b27142'},`Required separation ≥ ${reqDist.toFixed(2)} (for p ≥ 2/3)`);
-   mk('text',{x:(x0+Math.max(4,fillW)+8).toFixed(1),y:yBar+22,'text-anchor':'start','font-size':'12','font-weight':'700',fill:reached?'#20515a':'#246593'},avgMax.toFixed(2));
-   mk('text',{x:345,y:162,'text-anchor':'middle','font-size':'11.5',fill:'#5b707a'},`Per query: at most +2/√N = +${(2/rootN).toFixed(3)} · Minimum queries by BBBV: T ≥ ${needT}`);
-   box.replaceChildren(svg);
-  };
-  const maxT=()=>Math.ceil(Math.sqrt(N)/2)+2;
-  stepBtn?.addEventListener('click',()=>{stop();t=(t+1)%(maxT()+1);render();});
-  resetBtn?.addEventListener('click',()=>{stop();t=0;render();});
-  sel?.addEventListener('change',()=>{stop();N=Number(sel.value);t=0;render();});
-  playBtn?.addEventListener('click',()=>{
-   if(timer){stop();return;}
-   if(t>=maxT())t=0;
-   playBtn.textContent='Pause';
-   timer=setInterval(()=>{t++;render();if(t>=maxT())stop();},650);
-  });
-  render();
- });
  document.querySelectorAll('[data-lab="asymp-quiz"]').forEach(lab=>{
   const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
   const shuffle=arr=>{const c=[...arr];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
