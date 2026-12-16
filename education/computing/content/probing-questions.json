@@ -465,19 +465,19 @@
     "challenge": "Show that the exact degree of OR on \\(N\\) bits is \\(N\\), by writing \\(\\mathrm{OR}(z)=1-\\prod_i(1-z_i)\\). What does this imply for algorithms that must be correct with certainty?"
   },
   "topic-10-4-1": {
-    "foundation": "A randomized classical algorithm for Deutsch\u2013Jozsa queries \\(k\\) uniformly random inputs and answers \u201cconstant\u201d if all outputs agree. What is its error probability on a balanced function, and how many queries bring it below \\(10^{-6}\\)?",
-    "application": "For Bernstein\u2013Vazirani with \\(n=3\\), give three classical queries that determine \\(s\\) exactly. Why can no two queries do so, even with randomness?",
-    "challenge": "Simon's problem shows an exponential quantum\u2013classical gap, yet \\(D(f)=O(Q(f)^4)\\) for every total Boolean function. Explain why these statements do not contradict each other, and what the promise contributes."
+    "foundation": "A randomized classical algorithm for Deutsch\u2013Jozsa queries \\(k\\) random inputs and answers \u201cconstant\u201d if all outputs agree. What is its error probability on a balanced function, and how many queries bring it below \\(10^{-6}\\)?",
+    "application": "For Bernstein\u2013Vazirani with \\(n=3\\), which three classical queries reveal \\(s\\)? Why are two queries not enough?",
+    "challenge": "A classical query to \\(f(x)=s\\cdot x\\) returns one bit, yet one quantum query reveals all \\(n\\) bits of \\(s\\). Which step of the quantum algorithm makes this possible, and why does a measurement right after the query not reveal \\(s\\)?"
   },
   "topic-10-4-2": {
     "foundation": "Can a quantum computer decide the halting problem? Why not?",
     "application": "Grover's algorithm searches with about \\(\\sqrt N\\) queries. Why does it not search an unsorted list of \\(N\\) records held in ordinary memory in time of order \\(\\sqrt N\\)?",
-    "challenge": "Show that if \\(\\mathrm{P}=\\mathrm{PSPACE}\\), then \\(\\mathrm{BPP}=\\mathrm{BQP}\\). What does this imply for attempts to prove a quantum advantage without assumptions?"
+    "challenge": "Use \\(\\mathrm{P}\\subseteq\\mathrm{BPP}\\subseteq\\mathrm{BQP}\\subseteq\\mathrm{PSPACE}\\) to show that if \\(\\mathrm{P}=\\mathrm{PSPACE}\\), then \\(\\mathrm{BPP}=\\mathrm{BQP}\\). Why does this make a proof of quantum advantage hard?"
   },
   "topic-10-4-3": {
     "foundation": "With \\(r_c=10^9\\) classical checks and \\(r_q=10^4\\) Grover iterations per second, beyond what \\(N\\) is Grover's algorithm faster?",
-    "application": "By what factor does the crossover \\(N^*\\) move if the quantum iteration rate improves tenfold? And if the classical computer gains a hundred cores?",
-    "challenge": "Split a search over \\(N\\) candidates among \\(p\\) quantum computers, each running Grover's algorithm on \\(N/p\\) of them. How long does it take, and how does the crossover against \\(p\\) classical processors depend on \\(p\\)?"
+    "application": "By what factor does the crossover \\(N^*\\) move if the quantum computer becomes ten times faster? And if the classical computer uses a hundred processors?",
+    "challenge": "How many Grover iterations per second would a quantum computer need to beat one classical core, checking \\(10^9\\) candidates per second, already at \\(N=10^8\\)?"
   },
   "appendix-a": {
     "foundation": "Design a two-state finite automaton that accepts the binary strings with an even number of \\(1\\)s, and trace it on \\(1011\\).",

@@ -83,10 +83,10 @@
     "title": "Quantum Computing",
     "path": "education/computing/index.html",
     "format": "Self-paced course · Interactive textbook",
-    "description": "From logic and reversible computation to quantum states, interference, circuits, and algorithms. Develop the mathematical foundations and explore them through interactive experiments.",
-    "details": "9 chapters · Appendices · By Mithilesh Kumar",
+    "description": "From logic and reversible computation to quantum states, interference, circuits, and algorithms, ending with what query lower bounds prove about the limits of quantum speedups. Develop the mathematical foundations and explore them through interactive experiments.",
+    "details": "10 chapters · Appendices · Assignment and exam with solutions · By Mithilesh Kumar",
     "prerequisite": "Basic linear algebra. No prior quantum mechanics required.",
-    "summary": "Build from classical computation to quantum states, circuits, and algorithms.",
+    "summary": "Build from classical computation to quantum states, circuits, algorithms, and the proved limits of quantum speedups.",
     "level": "basics"
   },
   {

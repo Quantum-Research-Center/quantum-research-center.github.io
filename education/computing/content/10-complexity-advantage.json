@@ -70,21 +70,21 @@
     },
     {
       "id": "topic-10-4-1",
-      "title": "Separations in the query model",
+      "title": "What the query model proves",
       "number": "10.4.1",
       "group": "10.4 · Quantum Advantage",
       "part_id": "section-10-4"
     },
     {
       "id": "topic-10-4-2",
-      "title": "From queries to running time",
+      "title": "From queries to real problems",
       "number": "10.4.2",
       "group": "10.4 · Quantum Advantage",
       "part_id": "section-10-4"
     },
     {
       "id": "topic-10-4-3",
-      "title": "How much speedup survives",
+      "title": "When a speedup pays off",
       "number": "10.4.3",
       "group": "10.4 · Quantum Advantage",
       "part_id": "section-10-4"

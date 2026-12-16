@@ -713,9 +713,9 @@
 
 <section data-node="section-10-4" data-links="section-1-3 section-6-5">
 <article class="tg-slide" id="slide-10-4-scope">
-<h3>How much speedup survives</h3>
+<h3>When a speedup pays off</h3>
 <figure data-reuse="figure-grover-crossover"></figure>
 <p class="tg-slide-line">Grover wins only beyond \(N^*=\big(\tfrac{\pi}{4}\,r_c/r_q\big)^2\).</p>
-<div class="tg-narration"><p>In the black-box model the gaps are theorems: one query against n for Bernstein–Vazirani, a square root for search, an exponential gap only when the input carries a promised structure, as in Simon's problem, and never more than a fourth power for problems without a promise. Outside the box, a claim of advantage rests on an assumption, such as the hardness of factoring, because proving that BQP is larger than BPP would prove that P differs from PSPACE. And a speedup must also pay for slow, error-corrected operations: with a billion classical checks per second against ten thousand Grover iterations per second, the quantum computer wins only beyond about six billion candidates, and a thousand classical cores push that a million times further. Exponential speedups survive such constants; quadratic ones may not.</p></div>
+<div class="tg-narration"><p>In the query model the gaps are proved: one query against three for Deutsch–Jozsa once small errors are allowed, one against n for Bernstein–Vazirani, and a square root for search. For real problems they rest on evidence, because a proof would settle a famous open problem. And a speedup must pay for slow, error-protected operations: with a billion classical checks per second against ten thousand Grover iterations, the quantum computer wins only beyond about six billion candidates. Exponential speedups survive such costs; quadratic ones may not.</p></div>
 </article>
 </section>
