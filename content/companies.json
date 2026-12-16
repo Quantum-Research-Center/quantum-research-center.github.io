@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-11",
+  "checked": "2026-12-16",
   "companies": [
     {
       "id": "q-ctrl",
@@ -500,6 +500,70 @@
         "https://bluefors.com/products/"
       ],
       "checked": "2026-11-11"
+    },
+    {
+      "id": "quantinuum",
+      "name": "Quantinuum",
+      "country": "United States",
+      "city": "Broomfield, Colorado",
+      "focus": [
+        "Computing hardware",
+        "Software & applications"
+      ],
+      "description": "Trapped-ion quantum computers, including the Helios system, with software and applications groups working on chemistry, cybersecurity and error correction.",
+      "url": "https://www.quantinuum.com/",
+      "sources": [
+        "https://www.quantinuum.com/about",
+        "https://www.quantinuum.com/press-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "classiq",
+      "name": "Classiq",
+      "country": "Israel",
+      "city": "Tel Aviv",
+      "focus": [
+        "Software & applications"
+      ],
+      "description": "A hardware-agnostic platform that synthesises quantum circuits from high-level descriptions of algorithms. Intel has agreed to acquire the company, in a deal expected to close in the first half of 2027.",
+      "url": "https://www.classiq.io/",
+      "sources": [
+        "https://www.classiq.io/",
+        "https://www.intc.com/news-events/press-releases/detail/1784/intel-to-acquire-classiq-to-create-a-full-stack-quantum"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "diraq",
+      "name": "Diraq",
+      "country": "Australia",
+      "city": "Sydney",
+      "focus": [
+        "Computing hardware"
+      ],
+      "description": "Spin qubits in modified silicon transistors, made with foundry partners, aimed at large processors built with semiconductor manufacturing; head office and manufacturing in Sydney, with sites in the United States and the United Kingdom.",
+      "url": "https://diraq.com/",
+      "sources": [
+        "https://diraq.com/",
+        "https://diraq.com/about"
+      ],
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "nord-quantique",
+      "name": "Nord Quantique",
+      "country": "Canada",
+      "city": "Sherbrooke",
+      "focus": [
+        "Computing hardware"
+      ],
+      "description": "Superconducting quantum computers that encode qubits in bosonic error-correcting codes, aiming for one physical oscillator per logical qubit.",
+      "url": "https://nordquantique.ca/en",
+      "sources": [
+        "https://nordquantique.ca/en"
+      ],
+      "checked": "2026-12-16"
     }
   ]
 }
