@@ -507,7 +507,7 @@ def inject_concept_asides(soup: BeautifulSoup) -> int:
                 if el.find_parent(['aside', 'details', 'figure', 'li', 'blockquote', 'table', 'header']):
                     continue
                 parent_classes = set(el.parent.get('class') or []) if el.parent else set()
-                if parent_classes & {'exercise', 'worked-answer', 'prediction', 'chapter-opening'}:
+                if parent_classes & {'exercise', 'worked-answer', 'prediction', 'chapter-opening', 'definition-box', 'example-box'}:
                     continue
                 p_classes = set(el.get('class') or [])
                 if p_classes & SKIP_P_CLASSES:
@@ -537,8 +537,10 @@ def upgrade_predictions(soup: BeautifulSoup) -> int:
             continue
         strong = first_p.find('strong')
         nxt = pred.find_next_sibling()
-        sec = pred.find_parent('section') or soup
-        fig = nxt if (nxt and nxt.name == 'figure') else sec.find('figure')
+        sec = pred.find_parent('section')
+        # Only a figure right after the box, or one in the box's own section, makes it a figure guide;
+        # a chapter-opening box has no section, so figures elsewhere in the chapter do not count.
+        fig = nxt if (nxt and nxt.name == 'figure') else (sec.find('figure') if sec else None)
         if strong:
             old_label = strong.get_text(strip=True).lower()
             if any(k in old_label for k in ('predict', 'before calculating', 'think before')):

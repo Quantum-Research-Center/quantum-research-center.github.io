@@ -41,3 +41,5 @@ details.tg-proof{margin:1em 0}
 .tg-curve{fill:none;stroke:var(--tg-accent);stroke-width:3;stroke-linejoin:round}
 .tg-curve-warm{stroke:var(--tg-warm)}
 .tg-area{fill:var(--tg-hull)}
+html[data-theme="dark"] .definition-box{background:rgba(99,199,196,.07);border-color:#3b4a4e;border-left-color:#63c7c4}
+html[data-theme="dark"] .definition-box .definition-label{color:#8fd6d3}
