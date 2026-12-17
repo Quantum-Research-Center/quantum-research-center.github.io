@@ -8,6 +8,12 @@ a statement about multipartite entanglement and SLOCC conversion. All nine
 chapters are drafted. Each chapter separates what it proves, what it cites, and
 what is announced in unreviewed preprints.
 
+Scope: the course covers only this new geometry, the tensor theory it is built
+on, and its application to quantum mechanics and entanglement. Do not add
+material from other frameworks (for example diagrammatic or categorical quantum
+mechanics, or derivations of the quantum postulates); quantum statements enter
+only as readings of tensor results.
+
 Edit `content/*.html`, `chapters.json`, `content/exercises.json`, and
 `content/summary.json`. Root HTML and the search index are generated. The
 figures are inline SVG in the manuscripts. `assets/tensors.js` makes the figures

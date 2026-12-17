@@ -12,8 +12,8 @@ from course_builder import METHOD_GUIDE, Course, build, shell
 from course_explore import build_explore
 
 COURSE_TITLE = 'Tensor Geometry and Entanglement'
-COURSE_SUBTITLE = 'Euclidean and arithmetic geometry of tensors, from shared labels to matrix multiplication and multipartite entanglement'
-COURSE_ABOUT = 'Three parties can share one label that all of them see, or a separate label between each pair of them. Which arrangement is worth more, and how many of one does it take to make the other? The matrix multiplication exponent and the conversion of multipartite entangled states are both answers to this question. We place the parties at points of a plane and ask what price a shared label can carry. It turns out that a wire costs its length and a label shared by three parties costs half the perimeter of their triangle. This geometry, together with an arithmetic version that tolerates two kinds of error, is the subject of the course.'
+COURSE_SUBTITLE = 'The new Euclidean and arithmetic geometry of tensors, and what it says about entangled quantum states'
+COURSE_ABOUT = 'Three parties can share one label that all of them see, or a separate label between each pair of them. Which arrangement is worth more, and how many of one does it take to make the other? The matrix multiplication exponent and the conversion of multipartite entangled states are both answers to this question. We place the parties at points of a plane and ask what price a shared label can carry. It turns out that a wire costs its length and a label shared by three parties costs half the perimeter of their triangle. This new geometry, together with an arithmetic version that tolerates two kinds of error, is the subject of the course, and its application is to quantum states: a wire is an EPR pair, a shared label is a GHZ state, and every price becomes a bound on how entanglement can be converted.'
 COURSE_PREREQUISITES = 'Linear algebra: bases, linear maps, matrix rank, and determinants. Tensor products, the quantum reading of tensors as states, and every tool from the theory of tensors are developed from the beginning. Familiarity with qubits and pure states, at the level of the basic <a href="../information/index.html">Quantum Information</a> course, makes the quantum side easier but is not required. No algebraic geometry or number theory is assumed.'
 COURSE_EXTRA = (
     '<p><strong>Status of the research.</strong> The course follows manuscripts that OpenAI released in November and December 2026: '
@@ -22,10 +22,11 @@ COURSE_EXTRA = (
     '<a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a>. '
     'None of them has been peer reviewed. Each chapter separates three kinds of statement: what is proved in the chapter, established results that are cited, and announced claims that have not been checked by independent experts. '
     'See the news article <a href="../../news/articles/matrix-multiplication-exponent-nine-fourths/index.html">on the nine-fourths claim</a> for the announcement.</p>'
-    '<p><strong>Plan of the course.</strong> Chapters 1 and 2 build the objects: tensors as records of shared labels, and the conversions that local maps allow. '
-    'Chapters 3 and 4 pass to many copies, where the exponent \\(\\omega\\) becomes a rate and Strassen’s spectral points decide every conversion. '
-    'Chapters 5 and 6 place the parties in a plane and price each wire by its length, which explains why such prices prove \\(\\omega\\ge2\\) and what a tripod must do to prove more. '
-    'Chapter 7 compares those prices with the quantum functionals, Chapter 8 asks which bounds survive two kinds of error at once, and Chapter 9 reads the results as rates for converting entangled states.</p>'
+    '<p><strong>Scope.</strong> The course is about one body of new mathematics, the Euclidean and arithmetic geometry of tensors, and its application to quantum mechanics and entanglement. It develops only the tensor theory that this geometry is built on: restriction, rank, many copies and Strassen’s asymptotic spectrum. Quantum mechanics enters as a reading of the results, a tensor divided by its length being a state and a restriction being a conversion by local operations, never as a separate theory from which results are borrowed.</p>'
+    '<p><strong>Plan of the course.</strong> Chapters 1 and 2 build the objects: tensors as records of shared labels, read as multipartite states, and the conversions that local maps allow, read as SLOCC. '
+    'Chapters 3 and 4 pass to many copies, where conversions become rates, as they are for entangled states in a laboratory, and Strassen’s spectral points decide every conversion; the matrix multiplication exponent \\(\\omega\\) is one such rate: asymptotically, a triangle of EPR pairs of dimension \\(n\\) needs a GHZ state of \\(\\omega\\log_2n\\) bits. '
+    'Chapters 5 and 6 develop the new geometry: the parties are placed in a plane and each wire is priced by its length, which explains why such prices prove \\(\\omega\\ge2\\) and what a tripod must do to prove more. '
+    'Chapter 7 compares those prices with the quantum functionals, the spectral points built from reduced states. Chapter 8 develops the arithmetic geometry, which asks which bounds survive two kinds of error at once. Chapter 9 collects the applications as rates for converting GHZ states, EPR pairs and many-party entanglement.</p>'
     '<p>The <a href="explore.html">map and slides</a> show the same course as a graph, with a short slide deck for every chapter and section.</p>'
     '<p>Conventions: logarithms are base two; parties are named \\(A,B,C\\) and indices \\(i,j,k\\); a tensor is unnormalized unless it is called a state. Each chapter has worked checks, ten exercises with hints and reasoned solutions, and small calculations that the verifier in <code>tools/check_examples.py</code> repeats.</p>'
 )
@@ -33,12 +34,12 @@ COURSE_EXTRA = (
 COURSE = Course(
     root=ROOT,
     title=COURSE_TITLE,
-    tagline='Shared labels, prices, and entanglement',
+    tagline='New tensor geometry, applied to entanglement',
     subtitle=COURSE_SUBTITLE,
     about=COURSE_ABOUT,
     prerequisites=COURSE_PREREQUISITES,
     extra=COURSE_EXTRA,
-    description='Tensor rank, Strassen’s asymptotic spectrum, Euclidean and arithmetic tensor geometry, the matrix multiplication exponent, and multipartite entanglement.',
+    description='The new Euclidean and arithmetic geometry of tensors and its application to multipartite entanglement: shared labels as GHZ states, wires as EPR pairs, prices as bounds on entanglement conversion.',
     resources='<nav class="book-resources" aria-label="Related courses"><a href="explore.html">Map and slides</a><a href="../information-theory/index.html">Quantum Information Theory</a><a href="../information/index.html">Quantum Information</a></nav>',
     search_example='wire, restriction, or border rank',
     guide=METHOD_GUIDE,
