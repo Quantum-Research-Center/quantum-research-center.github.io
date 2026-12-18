@@ -1,0 +1,45 @@
+{
+  "id": "2612.27196",
+  "topic": "computing",
+  "title": "A cloning attack that ignores the key breaks the anticommuting unclonable-bit candidate: both receivers recover the bit with probability \\(17/32\\) for any number of keys",
+  "authors": "Pierre Botteron",
+  "submitted": "2026-12-16",
+  "version": "v1",
+  "kind": "Theory: quantum cryptography",
+  "problem": "In the unclonable-bit game, Alice encrypts a random bit under a key and sends the quantum ciphertext to a Pirate, who splits it between Bob and Charlie. After the key is revealed, can both decrypt? In the anticommuting candidate, key \\(i\\) of \\(K\\) names one of \\(K\\) pairwise anticommuting reflections \\(G_i\\), and the ciphertext is the maximally mixed state on the \\((-1)^x\\) eigenspace of \\(G_i\\). The best winning probability was conjectured to be \\(1/2+1/(2\\sqrt K)\\), which would make the scheme strongly secure; it was proved for \\(K\\le7\\) and supported numerically up to \\(K=40\\).",
+  "result": "The conjecture is false and the scheme is insecure. A Pirate channel that depends on neither the key nor the bit lets Bob and Charlie both decrypt with probability \\(17/32\\) for every \\(K\\), so the advantage over guessing never vanishes; this beats the conjectured value for all \\(K\\ge257\\). A refined attack refutes the conjecture for every \\(K\\ge205\\), while exact sum-of-squares certificates prove it for \\(K\\le76\\). The optimal value is nonincreasing in \\(K\\), with limit between \\(17/32\\) and \\(0.5437938734\\).",
+  "significance": "The conjecture failed only far beyond where it had been tested, which explains why semidefinite relaxations up to \\(K=40\\) looked convincing. The paper also proves strong security for three efficient Pauli encodings proposed earlier, using Ragavan's spectral bound, and shows that the attack exploits exact anticommutation: in Pauli families where many keys commute, it gives almost nothing.",
+  "limitations": "The first \\(K\\) at which the conjecture fails lies between \\(77\\) and \\(205\\), and the exact limiting value is unknown. The anticommuting candidate was already inefficient, needing at least \\(\\lfloor K/2\\rfloor\\) qubits, so the break matters more for what it says about conjectures backed by numerics than for deployed schemes. The author states that GPT 6.3 Astra and Claude Opus 5.5 were used to develop the attacks, to explore and check proofs and certificates, and to draft the paper; the winning probability of the basic attack is verified in Lean 4, with scripts and certificates in a public repository.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-18: Sections 1–3 and 5 and Appendix A in full, Sections 4, 6 and 7 by statement. Editorial checks: rebuilding the auxiliary states and reflections of Appendix A gives \\(\\langle D\\rangle=\\langle L\\rangle=3/16\\) and \\(\\langle DL\\rangle=3/4\\), so both players are correct with probability \\(17/32\\), each with \\(19/32\\), and both are wrong with \\(11/32\\), as in the paper's table; and \\(1/2+1/(2\\sqrt{256})=17/32\\) exactly, so the attack beats the conjecture from \\(K=257\\).",
+  "verified_on": "2026-12-18",
+  "methods_source_section": "Section 1.2 (the attack), Section 3 (Theorem 3.1) and Appendix A (the auxiliary state and reflections)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "A cloning attack must give both receivers what they need, without knowing which key will be announced. The natural attack measures the normalised sum of all key observables and copies the outcome, winning with probability \\(1/2+1/(2\\sqrt K)\\), which fades as keys are added. The conjecture was that nothing does better.",
+    "The new attack separates the two receivers' tasks. Controlled on label qubits prepared in \\(\\ket+\\), the Pirate applies each key observable to the ciphertext. Charlie, who gets the labels, can read the bit for any key on them through a Jordan–Wigner representation of the anticommuting family, without touching the ciphertext. Bob reads it on the ciphertext directly, up to a parity of the other labels, which he cancels with an auxiliary register.",
+    "Both readings are exact up to two auxiliary signs measured on a fixed state, one common register and one per key. The probability that both signs are \\(+1\\) is \\(17/32\\) for every key and every \\(K\\). Upper bounds come from sum-of-squares certificates dual to the semidefinite hierarchy for noncommutative polynomial optimisation, including one certificate valid for all \\(K\\).",
+    "The exact asymptotic value, and the smallest \\(K\\) at which the conjecture fails, remain open."
+  ],
+  "methods": [
+    {
+      "technique": "Jordan–Wigner labels let one receiver read every key without the ciphertext",
+      "explanation": "Bob and Charlie cannot both measure the ciphertext. If the Pirate entangles it with label qubits by controlled applications of every key observable, the labels carry a copy of the key observables' action: anticommuting operators on the labels behave on the Pirate's output as the key observables did on his input. Charlie measures those, and Bob measures the real one on the ciphertext.",
+      "math": [
+        "The label operators \\[\\tilde\\Gamma_i=X_{T_i}\\prod_{j>i}Z_{T_j}\\] pairwise anticommute, a Jordan–Wigner representation. With labels in \\(\\ket+\\) and the controlled operations \\(G_j\\otimes Z_RZ_{S_j}\\) applied for \\(j=K,\\dots,1\\), \\(\\tilde\\Gamma_i\\) acts on the output as \\(G_i\\otimes Z_RZ_{S_i}\\) acts on the input, so Charlie reads \\(s=(-1)^x\\) times an auxiliary sign. Bob measures \\(G_i\\) on the ciphertext; since \\(G_i\\) anticommutes with every other factor \\(G_j\\) of the controlled product, he picks up the parity of the other labels.",
+        "Bob cancels that parity by also measuring \\(X_RX_{S_i}M_{DF_i}\\): \\(X_RX_{S_i}\\) anticommutes with every \\(Z_RZ_{S_j}\\), \\(j\\ne i\\), and commutes with \\(Z_RZ_{S_i}\\), so it picks up the same parity. The outputs become \\(s\\,d\\) for Bob and \\(s\\,\\ell\\) for Charlie, where \\(d,\\ell\\) are outcomes of two commuting reflections \\(D=X_RX_{S_i}M\\) and \\(L=Z_RZ_{S_i}N\\) on the auxiliary state, independent of \\(i\\) and \\(x\\)."
+      ],
+      "transfer": "Controlled applications of a family of observables, with labels in a uniform superposition, give a second party a faithful representation of the family. For anticommuting families, Jordan–Wigner strings provide it; the parity bookkeeping then reduces the attack to a fixed auxiliary game."
+    },
+    {
+      "technique": "Side registers that predict parities beat the Bell-state limit",
+      "explanation": "Both players win exactly when \\(d=\\ell=+1\\). If \\(M\\) and \\(N\\) were identities, this would need \\(R\\) and \\(S_i\\) in a state with \\(XX=ZZ=+1\\), a Bell state, but the common qubit \\(R\\) cannot be maximally entangled with every \\(S_i\\). The fix is classical side information: in each branch \\(R\\) is an \\(X\\)-eigenstate whose label is copied to Charlie and sometimes to Bob, and \\(S_i\\) a \\(Z\\)-eigenstate whose label is copied to Bob and sometimes to Charlie.",
+      "math": [
+        "The winning probability is \\[P(d=\\ell=+1)=\\tfrac14\\bigl(1+\\langle D\\rangle+\\langle L\\rangle+\\langle DL\\rangle\\bigr).\\] Without side registers the best value is the overlap of a product state of \\(R,S_i\\) with a Bell state, at most \\(1/2\\). With the states \\(\\ket p_{RDE}\\) and \\(\\ket q_{S_iF_iH_i}\\) and the \\(12\\)-dimensional reflections \\(M,N\\) of Appendix A, \\(\\langle D\\rangle=\\langle L\\rangle=3/16\\) and \\(\\langle DL\\rangle=3/4\\), giving \\(17/32\\). Editorial check: building these objects reproduces the three moments and the paper's joint table exactly.",
+        "For the upper bounds, the value equals that of a monogamy-of-entanglement game and is bounded by sum-of-squares decompositions in a noncommutative polynomial algebra, verified in exact arithmetic. A single certificate valid for all \\(K\\) gives \\(p_\\infty<0.5437938734\\); certificates for each \\(K\\le76\\) prove the conjectured value there."
+      ],
+      "transfer": "When a cloning or monogamy game seems to force a maximally entangled resource that cannot exist for all keys at once, classical side information correlated with eigenstate labels can recover a constant advantage. Numerical evidence for such games should be pushed until the trivial strategy's advantage falls below any constant."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-18"
+}

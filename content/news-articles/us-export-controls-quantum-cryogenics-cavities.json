@@ -1,0 +1,94 @@
+{
+ "slug": "us-export-controls-quantum-cryogenics-cavities",
+ "title": "US adds worldwide export licences for large helium refrigerators, cryogenic chip-design software and ultra-stable optical cavities",
+ "summary": "The US Commerce Department's Bureau of Industry and Security now requires a licence to send four kinds of quantum-relevant and chip-making technology to any country outside the United States: helium refrigerators delivering at least 1,500 W of cooling at 4.5 K, software for designing chips that run at cryogenic temperatures, components of ultra-stable laser cavities, and the know-how for backside power delivery in chips. The interim rule took effect on 15 December 2026, and comments are open until 16 February 2027.",
+ "banner": {
+  "file": "banner.svg",
+  "alt": "Illustration: four items in a row, a stack of cryostat cold plates, two curved mirrors holding a standing light wave, a chip with power lines entering from below, and a sheet of code, each with an arrow crossing a dashed gate."
+ },
+ "key_points": [
+  "An interim final rule of the Bureau of Industry and Security (BIS), published and effective on 15 December 2026, adds four new export control classifications and revises four existing ones, with a licence requirement for every destination.",
+  "Covered are closed-loop helium refrigerators with at least 1,500 W of cooling power at 4.5 K; design software for CMOS chips meant to operate at 4.5 K or below; very low-loss cavity mirrors, narrow-linewidth stabilised lasers and ultra-smooth mirror substrates; and software and technology for chips with backside power delivery.",
+  "BIS states that the refrigerators, the cryogenic design software and the cavities matter for building cryptographically relevant quantum computers; the backside-power controls target an advanced chip architecture.",
+  "Licences will be reviewed case by case. Apart from US government use, the only license exception is Strategic Trade Authorization for close allies, and a general licence lets most foreign researchers in the United States keep working with the software and technology, with reporting.",
+  "The rule controls exports; it does not restrict research or use inside the United States, and BIS has invited comments on its thresholds and on whether the items are available from other countries."
+ ],
+ "author": "Quantum Research Center",
+ "published": "2026-12-18",
+ "status": "published",
+ "topic": "government",
+ "format": "News",
+ "sections": [
+  {
+   "heading": "What was announced",
+   "paragraphs": [
+    "The Bureau of Industry and Security of the US Department of Commerce published an interim final rule, “Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies”, in the Federal Register on 15 December 2026. It took effect the same day. The rule requires a licence to export, reexport or transfer four kinds of items to any destination, under a new “regional stability” reason for control, and adds them to the list of critical technologies reviewed by the Committee on Foreign Investment in the United States.",
+    "BIS gives national security as the reason, quoting the US intelligence community's 2026 threat assessment that early developers of quantum computers would gain the ability to break current encryption. Because it is an interim rule, it applies now while comments are collected until 16 February 2027. Shipments already on their way on 15 December under existing orders may be completed under the old rules until 14 January 2027."
+   ],
+   "stats": [
+    {
+     "value": "1,500 W",
+     "label": "cooling at 4.5 K that triggers the refrigerator control"
+    },
+    {
+     "value": "4",
+     "label": "technology areas, worldwide licence required"
+    }
+   ],
+   "source_refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "heading": "The four technologies",
+   "paragraphs": [
+    "Large helium refrigerators. Closed-loop helium systems that deliver at least 1,500 W of cooling at 4.5 K, and components designed for them, are now controlled. BIS argues that a quantum computer able to break military-grade encryption would need millions of qubits and correspondingly large cooling plants. It set the threshold high because similar refrigerators cool superconducting magnets in industry. For scale, the pulse-tube coolers in today's laboratory dilution refrigerators supply only a few watts at 4 K.",
+    "Cryogenic chip-design software. Electronic design software specially made for developing or producing CMOS chips that operate at 4.5 K or below is now controlled. Such chips are meant to control and read out qubits inside the cryostat. BIS controlled the chips themselves and the technology to make them in September 2024; the rule says the design software was a loophole in those controls.",
+    "Ultra-stable resonator cavities. These are two mirrors facing each other in vacuum, used to lock a laser to an extremely narrow frequency, as in atomic clocks and in lasers that drive trapped-ion and neutral-atom qubits. The rule covers mirrors with total optical loss below 30 parts per million, both dielectric and crystalline gallium arsenide types; lasers with linewidth below 10 kHz and fractional frequency stability of 1 part in \\(10^{10}\\) over one second or less; external stabilisation cavities built with such mirrors; and mirror substrate blanks of five glass and crystal materials polished to 1 angstrom or smoother.",
+    "Backside power delivery. Software and technology for designing or producing chips that feed power to transistors from the back of the wafer are now controlled. This architecture is not specific to quantum computing: BIS describes it as an advanced chip technology with defence uses. Chips already made this way are not covered by the new classifications."
+   ],
+   "source_refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "heading": "Who needs a licence",
+   "paragraphs": [
+    "Licences are required for every destination, including allies, and applications will be decided case by case. Apart from exports for the US government, the only license exception available is Strategic Trade Authorization for the closest allied destinations, Country Group A:5. BIS asks in particular whether that exception is enough to keep trade with allies flowing.",
+    "For the software and technology, a general licence covers “deemed exports”, the sharing of controlled know-how with foreign nationals inside the United States, subject to reporting. It excludes people whose most recent citizenship or permanent residence is in country groups D:1 or D:5, which include China and Russia. The same approach already applies to other quantum software and technology controlled since 2024."
+   ],
+   "source_refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "heading": "How to read it",
+   "paragraphs": [
+    "The rule targets bottlenecks for building quantum computers rather than quantum computers themselves: the cooling, control electronics and precision optics that large machines will need. A US firm selling a large helium plant, a cryogenic CMOS design tool or ultra-low-loss cavity mirrors abroad must now ask first, and laboratories abroad that buy such equipment from US suppliers can expect delays. Research and purchases inside the United States are not restricted.",
+    "Whether the controls bite depends on foreign availability, which is one of the questions BIS has opened for comment. Many cavity mirrors, narrow-linewidth lasers and cryogenic systems are made in Europe and Asia, and unilateral controls on items with other suppliers mostly shift sales. The rule is interim: the thresholds and the scope may change after the comment period."
+   ],
+   "source_refs": [
+    1,
+    2
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Bureau of Industry and Security: Implementation of Certain Controls on Critical Quantum and Semiconductor Technologies, interim final rule, Federal Register 91 FR 82664, 15 December 2026",
+   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies"
+  },
+  {
+   "title": "Quantum Computing Report: U.S. Bureau of Industry and Security implements worldwide export controls on four quantum and semiconductor technologies, 16 December 2026",
+   "url": "https://quantumcomputingreport.com/u-s-bureau-of-industry-and-security-implements-worldwide-export-controls-on-four-quantum-and-semiconductor-technologies/"
+  }
+ ],
+ "related_articles": [
+  "pentagon-quantum-350-million",
+  "government-industry-pqc-statements",
+  "eu-quantum-act-proposal"
+ ]
+}

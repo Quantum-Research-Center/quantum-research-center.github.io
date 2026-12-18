@@ -1,0 +1,45 @@
+{
+  "id": "2612.26557",
+  "topic": "information",
+  "title": "Entanglement cost equals entanglement of formation for every state of a qubit and a qudit, so preparing copies jointly saves no Bell pairs",
+  "authors": "Gerardo Adesso, Kun Fang",
+  "submitted": "2026-12-16",
+  "version": "v1",
+  "kind": "Theory: entanglement measures and capacities",
+  "problem": "The entanglement cost of a state is the rate of Bell pairs per copy needed to prepare many copies with vanishing error; the entanglement of formation is the cost of preparing each copy separately from the best pure-state decomposition. Since Hastings's counterexample to additivity, the two can differ, so joint preparation could save Bell pairs. They are known to agree for two qubits. For a qubit and a larger system, entangled states with positive partial transpose exist and decompositions can use different subspaces of the qudit. Do they still agree?",
+  "result": "Yes. Whenever one of Alice's systems is a qubit, entanglement of formation is strongly superadditive, \\(E_F(AR:BT)\\ge E_F(A:B)+E_F(R:T)\\) for any state of four systems. Hence \\(E_F\\) is additive on a qubit–qudit state tensored with anything, and \\(E_C=E_F\\) for every qubit–qudit state, of any rank and qudit dimension. Consequences: the entanglement cost of simulating a channel with a qubit input or output is its single-use value, in parallel or sequentially, and the classical capacity of a channel whose output or environment is a qubit is its single-use Holevo information.",
+  "significance": "This extends the two-qubit result to the first case where a qubit cannot be paired with a qubit by choice of basis, and includes positive-partial-transpose entangled states, whose preparation costs exactly \\(E_F>0\\) Bell pairs per copy although none can be distilled. The paper also gives closed-form costs for a family of mixed states of arbitrarily high rank, and shows that at finite \\(n\\) joint preparation of some lower-rank states saves order \\(\\sqrt n\\) Bell pairs, although not asymptotically.",
+  "limitations": "The cost is still a single-copy optimisation over decompositions, evaluated in general by a semidefinite program with an explicit error bound. Nothing is proved when both sides exceed a qubit. The authors state that ChatGPT (GPT-6.3 Astra) was used in developing and checking mathematical arguments, preparing numerical tests and drafting.",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-18: Sections I–VI and VIII in full, Section VII and the appendices by statement. Editorial checks: the two-row entropy inequality of Theorem 2 held on \\(3000\\) random complex block matrices, with equality to \\(10^{-15}\\) in degenerate cases; for ladder states with \\(a=3/4\\), \\(b=1/4\\) and \\(d=4,6,8\\), \\(\\zeta=-\\cos(2\\pi/d)\\), Eq. (39) holds, every member of the ensemble for \\(T=I\\) has concurrence \\(C_*(w)\\), and random pure states on the ladder satisfy \\(C\\ge C_*(q)\\); by Eq. (39), the cost at \\(w=1/2\\) falls from \\(0.484\\) at \\(d=4\\) to \\(0.0057\\) at \\(d=64\\).",
+  "verified_on": "2026-12-18",
+  "methods_source_section": "Section III (Theorem 2 and the two ensembles from one purification) and Section VI.1 (Theorem 6, ladder states)",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "Entanglement of formation minimises the average entanglement entropy over pure-state decompositions of one copy. Entanglement cost regularises it over many copies, allowing decompositions that correlate copies. Their equality for a class of states says that, for those states, the cheapest way to prepare many copies is to prepare each separately.",
+    "The paper proves a stronger statement, superadditivity across a correlated second pair whenever Alice's first system is a qubit. For pure states this reduces to an entropy inequality: compressing a matrix with two block rows, by replacing each block with its Hilbert–Schmidt norm, loses at least the average entropy inside the blocks. Two decompositions built from the same purification, one for each pair, then fit this inequality exactly.",
+    "The entropy inequality is proved by reducing to at most three block columns, using the geometry of the real Bloch disk, and then to two by a perturbation of the logarithm along the diagonal. The remaining two-column case needs blocks that are simultaneously almost diagonal, obtained along a sequence approaching the supremum, with estimates uniform in dimension.",
+    "Whether entanglement cost equals entanglement of formation beyond one qubit, for instance for two qutrits, remains open."
+  ],
+  "methods": [
+    {
+      "technique": "Two decompositions from one purification, and a two-row entropy compression",
+      "explanation": "Strong superadditivity requires bounding two convex roofs at once, although their optimal decompositions may be unrelated. For a pure state of four systems, the off-diagonal block of the qubit selects a basis of the second pair, which gives a decomposition for the first pair; a Schur complement gives one for the second. Arranged as a matrix with one row of blocks per level of the qubit, both average entanglements appear in one entropy inequality.",
+      "math": [
+        "For \\(Y\\) with two block rows and cells \\(Y_{ij}\\), let \\(A_{ij}=Y_{ij}Y_{ij}^*\\), \\(p_{ij}=\\operatorname{Tr}A_{ij}\\), \\(L_{ij}=\\sqrt{p_{ij}}\\) and \\(R(p)=LL^{\\mathsf T}\\). Theorem 2 states \\[S(YY^*)\\ \\ge\\ S(R(p))+\\sum_{ij}p_{ij}\\,S(A_{ij}/p_{ij}).\\] With \\(YY^*=\\xi_{AR}\\), the cells give an ensemble of \\(\\xi_{RT}\\), so the last sum bounds \\(E_F(R:T)\\), and the compressed qubit state \\(R(p)\\) has the populations of \\(\\xi_A\\) and off-diagonal entry \\(\\lVert C\\rVert_1\\), which bounds \\(E_F(A:B)\\). Editorial check: the inequality held on 3000 random block matrices.",
+        "Additivity follows by applying the bound to \\(\\rho\\otimes\\sigma\\) and using product ensembles for the reverse inequality; applying it to one copy at a time of \\(\\rho^{\\otimes n}\\) gives \\(E_C(\\rho)=E_F(\\rho)\\). The same superadditivity gives the channel results, because a reference purifying a qubit input can be taken to be a qubit, and the output–environment split of a qubit-output channel is again qubit–qudit."
+      ],
+      "transfer": "When two optimisation problems share a purification, a single matrix built from it can witness both at once; compression inequalities for block matrices are the natural way to account for both. Superadditivity across a correlated second pair is the property that turns single-copy formulas into asymptotic ones."
+    },
+    {
+      "technique": "Ladder states: aligning coherences through a singular vector",
+      "explanation": "For most mixed states \\(E_F\\) has no closed form. Ladder states, where Alice's qubit is entangled with neighbouring pairs of Bob's levels, admit one: the qubit's entanglement entropy is determined by its concurrence, the concurrence by the qubit's coherence, and the coherence is maximised by a singular vector of a matrix that records which sites share a level.",
+      "math": [
+        "Site \\(j\\) carries \\(\\sqrt{p_j}\\ket{0,j-1}+\\sqrt{1-p_j}\\ket{1,j}\\), with \\(p_j=a\\) on odd and \\(b\\) on even sites. Odd and even sites interact through \\(M\\) with entries \\(s=\\sqrt{(1-a)b}\\) and \\(t=\\sqrt{(1-b)a}\\), largest singular value \\(K\\), and \\(\\zeta=(s^2+t^2-K^2)/(2st)\\). A pure state with odd weight \\(q\\) has concurrence at least \\[C_*(q)=\\sqrt{c_a^2q^2+c_b^2(1-q)^2+2\\zeta c_ac_bq(1-q)},\\qquad c_x=2\\sqrt{x(1-x)},\\] which is convex in \\(q\\), so by Jensen \\(E_F(\\rho(w,T))\\ge\\mathcal W(C_*(w))\\), with \\(\\mathcal W\\) the entropy as a function of concurrence. For even \\(d\\), \\(\\zeta=-\\cos(2\\pi/d)\\).",
+        "Equality uses the phase representation of a Toeplitz matrix \\(T\\): \\(T_{jk}=\\sum_h\\lambda_he^{i(j-k)\\varphi_h}\\) gives an ensemble whose members all have amplitudes along the singular vectors and a constant phase step, hence concurrence exactly \\(C_*(w)\\). Theorem 1 turns \\(E_F\\) into the cost. Editorial check: for \\(T=I\\), the members with phases \\(2\\pi h/n\\) reproduce the state and all have concurrence \\(C_*(w)\\) for \\(d=4,6,8\\)."
+      ],
+      "transfer": "For states whose pure components share a common structure, the convex roof can sometimes be computed by finding the best single pure state for each value of a conserved weight and then showing that convexity is attained by a phase-randomised ensemble. Toeplitz phase representations supply such ensembles."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-18"
+}

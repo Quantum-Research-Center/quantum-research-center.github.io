@@ -1,6 +1,67 @@
 {
-  "reviewed_on": "2026-12-17",
+  "reviewed_on": "2026-12-18",
   "claims": [
+    {
+      "id": "gme-gmnl-equivalence-li-scholin-zhang",
+      "date": "2026-12-16",
+      "field": "Quantum foundations",
+      "problem": "Does every genuinely multipartite entangled pure state show genuine multipartite nonlocality on a single copy (a multipartite Gisin theorem)?",
+      "known_since": "Gisin's theorem (1991) covers two parties; for many parties the single-copy question was open in general, with \\(n-1\\) copies sufficing by Contreras-Tejada, Palazuelos and de Vicente (2021).",
+      "claimant": "Xiang Li, Oscar Scholin and Yukun Zhang (University of Oxford)",
+      "ai": "GPT-6 Astra and GPT-6.2 Astra: the authors obtained an initial existence proof through rounds of exploration with them and simplified it, with AI assistance, into the published constructive proof; Claude Opus 5.5 assisted with Lean verification and proof checking",
+      "claim": "Proof claimed: genuine multipartite entanglement and genuine multipartite nonlocality coincide for pure states in finite dimensions",
+      "verification": "unverified",
+      "summary": "The paper builds, by induction on the number of parties, a Hardy-type inequality that holds for every bipartition at once and is violated on one copy of any genuinely entangled pure state. It also shows that with Svetlichny's weaker model the equivalence fails from four parties. The authors state that the first existence proof came from exploration with GPT Astra models; the paper links no formal development.",
+      "sources": [
+        {
+          "label": "arXiv:2612.27125",
+          "url": "https://arxiv.org/abs/2612.27125"
+        }
+      ],
+      "paper": "2612.27125"
+    },
+    {
+      "id": "qma-locc-collapse-bakshi-rozos",
+      "date": "2026-12-16",
+      "field": "Quantum computing",
+      "problem": "Are several unentangled quantum provers more powerful than one when the verifier uses local operations and classical communication?",
+      "known_since": "Left open by Brandão, Christandl and Yard (2011), whose claimed extension of their one-way result to full LOCC had a gap.",
+      "claimant": "Ainesh Bakshi and Marios Rozos",
+      "ai": "ChatGPT: after the authors suggested tracking the full classical transcript, the AI derived the first version of the result, which was then strengthened with later ChatGPT versions (6.0 Astra, 6.2 Sol)",
+      "claim": "Proof claimed: \\(\\mathsf{QMA}(m)_{\\mathrm{LOCC}}=\\mathsf{QMA}\\) for every polynomial \\(m\\), via a de Finetti theorem against LOCC measurements",
+      "verification": "unverified",
+      "summary": "A transcript inequality bounds how well any multi-round LOCC protocol can tell a state from the product of its marginals; with permutation symmetry this gives a de Finetti theorem with polynomially many registers. The authors call the version preliminary and released it because of concurrent work by Jeronimo, Wu and Xu, which proves stronger bounds and extends to separable and PPT measurements.",
+      "sources": [
+        {
+          "label": "arXiv:2612.27178",
+          "url": "https://arxiv.org/abs/2612.27178"
+        }
+      ],
+      "paper": "2612.27178"
+    },
+    {
+      "id": "anticommuting-unclonable-bit-attack-botteron",
+      "date": "2026-12-16",
+      "field": "Quantum cryptography",
+      "problem": "Is the anticommuting unclonable-bit candidate secure, with optimal cloning probability \\(1/2+1/(2\\sqrt K)\\)?",
+      "known_since": "Conjectured in 2026 by Botteron, Broadbent, Culf, Nechita, Pellegrini and Rochette; proved for \\(K\\le7\\) and supported numerically up to \\(K=40\\).",
+      "claimant": "Pierre Botteron",
+      "ai": "GPT 6.3 Astra and Claude Opus 5.5: the author used them to develop the attacks, to explore and check proofs and certificates, and to draft the paper",
+      "claim": "Counterexample claimed: a key-independent attack wins with probability \\(17/32\\) for every number of keys, refuting the conjecture for all \\(K\\ge205\\); it is proved for \\(K\\le76\\)",
+      "verification": "partly-formal",
+      "summary": "The Pirate entangles the ciphertext with label qubits so that one receiver reads the bit through a Jordan–Wigner representation and the other on the ciphertext, with side registers predicting the leftover parities. The winning probability of the basic attack is verified in Lean 4 and the upper bounds by exact sum-of-squares certificates, all in a public repository; the editors rebuilt the auxiliary state and obtained \\(17/32\\).",
+      "sources": [
+        {
+          "label": "arXiv:2612.27196",
+          "url": "https://arxiv.org/abs/2612.27196"
+        },
+        {
+          "label": "Code, certificates and Lean files",
+          "url": "https://github.com/Pierre-Botteron/Insecure-Anticommuting-Unclonable-Bit"
+        }
+      ],
+      "paper": "2612.27196"
+    },
     {
       "id": "distillable-multicopy-nonlocal-barizien-et-al",
       "date": "2026-12-15",
@@ -1745,7 +1806,7 @@
       "ai": "An unnamed internal OpenAI model",
       "claim": "Counterexample claimed",
       "verification": "formal",
-      "summary": "A trace-preserving PPT channel on \\(21\\times21\\) matrices whose square is not entanglement breaking, and two PPT maps on \\(10\\times10\\) matrices whose composition is not, from the manuscript of 27 September. Both counterexamples are stated and checked in Lean. No independent review has been reported.",
+      "summary": "A trace-preserving PPT channel on \\(21\\times21\\) matrices whose square is not entanglement breaking, and two PPT maps on \\(10\\times10\\) matrices whose composition is not, from the manuscript of 27 September. Both counterexamples are stated and checked in Lean. No independent review has been reported. Correia and Faisal (arXiv:2612.27195, 16 December) extend the disproof to every number of iterations.",
       "sources": [
         {
           "label": "OpenAI manuscript",
@@ -1754,6 +1815,10 @@
         {
           "label": "OpenAI Lean scope",
           "url": "https://github.com/openai/math/blob/main/lean/docs/272.md"
+        },
+        {
+          "label": "Follow-up: arXiv:2612.27195 (Correia and Faisal: the conjecture fails for every number of iterations)",
+          "url": "https://arxiv.org/abs/2612.27195"
         }
       ]
     },

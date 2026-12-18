@@ -1229,7 +1229,49 @@ def dual_rail_sale():
     return svg(''.join(out))
 
 
+def export_controls():
+    """Four controlled items, left to right: a cryostat stack of cold plates, a mirror pair forming a resonator cavity, a chip with power lines entering from its back, and a sheet of design software; a dashed licence gate crosses each item's arrow."""
+    out = [grid(0, 0, W, H, 40)]
+    cy = 175
+    # 1. cryostat: stacked cold plates joined by rods
+    x = 150
+    for i, w in enumerate((150, 126, 102, 78)):
+        y = 70 + i * 52
+        out.append(rect(x - w / 2, y, w, 14, 'fig-fill-1' if i == 3 else 'fig-box', 4))
+        if i < 3:
+            for dx in (-w / 2 + 14, w / 2 - 14):
+                out.append(line(x + dx * 0.8, y + 14, x + dx * 0.8, y + 52, 'fig-axis'))
+    # 2. resonator cavity: two curved mirrors with a standing wave
+    x = 450
+    out.append(path([(x - 92, cy - 70), (x - 76, cy), (x - 92, cy + 70)], 'fig-axis'))
+    out.append(path([(x + 92, cy - 70), (x + 76, cy), (x + 92, cy + 70)], 'fig-axis'))
+    wave = [(x - 76 + t * 1.52, cy + 26 * math.sin(t / 100 * 3 * math.pi)) for t in range(101)]
+    out.append(path(wave, 'fig-link'))
+    out.append(rect(x - 70, cy - 4, 140, 8, 'fig-wash-1', 4))
+    # 3. chip with backside power delivery: transistor layer on top, power rails from below
+    x = 750
+    out.append(rect(x - 90, cy - 70, 180, 34, 'fig-box', 4))
+    for i in range(6):
+        out.append(rect(x - 80 + i * 28, cy - 64, 18, 22, 'fig-fill-2', 3))
+    out.append(rect(x - 90, cy - 30, 180, 60, 'fig-wash-2', 4))
+    for i in range(4):
+        out.append(line(x - 66 + i * 44, cy + 70, x - 66 + i * 44, cy - 36, 'fig-link'))
+    out.append(line(x - 100, cy + 70, x + 100, cy + 70, 'fig-axis'))
+    # 4. design software: a sheet of code lines with a cold-operation mark
+    x = 1030
+    out.append(rect(x - 70, cy - 85, 140, 170, 'fig-box', 10))
+    for i, w in enumerate((90, 60, 100, 70, 84, 50)):
+        out.append(line(x - 50, cy - 55 + i * 24, x - 50 + w, cy - 55 + i * 24, 'fig-axis'))
+    out.append(circle(x + 44, cy + 60, 14, 'fig-fill-2'))
+    # licence gates and arrows
+    for gx in (150, 450, 750, 1030):
+        out.append(arrow(gx - 60, 330, gx + 60, 330, 'fig-link', 12))
+        out.append(rect(gx - 6, 300, 12, 60, 'fig-box-open', 3))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'us-export-controls-quantum-cryogenics-cavities': export_controls,
     'd-wave-first-gate-model-sale-quantumct': dual_rail_sale,
     'new-mexico-microsoft-quantum-applications-center': software_hardware_tender,
     'openai-abc-schanuel-extended-riemann': openai_number_theory,

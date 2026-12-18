@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-17",
+ "checked_on": "2026-12-18",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -58,6 +58,7 @@
    "https://openai.com/business/customer-stories/mozilla-firefox-security",
    "https://openai.com/business/customer-stories/netomi-2026",
    "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+   "https://openai.com/business/customer-stories/perfectted",
    "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
    "https://openai.com/business/customer-stories/pillsbury",
    "https://openai.com/business/customer-stories/revolut",
@@ -574,6 +575,7 @@
    "https://openai.com/index/gilbert-tobin",
    "https://openai.com/index/gilbert-tobin-sam-nickless",
    "https://openai.com/index/global-news-partnerships-le-monde-and-prisa-media",
+   "https://openai.com/index/global-post-election-report",
    "https://openai.com/index/glow",
    "https://openai.com/index/gotta-learn-fast",
    "https://openai.com/index/governance-of-superintelligence",
@@ -2694,6 +2696,7 @@
    "https://github.com/anthropics/snix",
    "https://github.com/anthropics/terraform-provider-anthropic",
    "https://github.com/anthropics/uplifting-biomolecular-modeling",
+   "https://github.com/anthropics/via-align",
    "https://github.com/anthropics/xls"
   ]
  }

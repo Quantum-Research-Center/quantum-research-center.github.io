@@ -1,0 +1,45 @@
+{
+  "id": "2612.27195",
+  "topic": "information",
+  "title": "No fixed number of iterations makes every PPT channel entanglement breaking: for each \\(k\\) a unital PPT channel preserves entanglement through \\(k\\) uses and outputs the maximally mixed state on the next",
+  "authors": "Tomás Correia, Islam Faisal",
+  "submitted": "2026-12-16",
+  "version": "v1",
+  "kind": "Theory: entanglement and quantum channels",
+  "problem": "A channel with positive partial transpose destroys all distillable entanglement in one use, but not necessarily all entanglement. Christandl's PPT-squared conjecture, that two uses always break all entanglement, was disproved this autumn with a counterexample in dimension \\(21\\). Every PPT channel does break entanglement after finitely many uses, but the known bounds, such as \\(2d-3\\) in dimension \\(d\\), grow with the dimension. Is there a number \\(k\\) of uses that suffices for every PPT channel in every dimension?",
+  "result": "No. For every \\(k\\) there is \\(C_k\\) such that in every dimension \\(d\\ge C_k\\) some unital PPT channel \\(\\Phi\\) has \\(\\Phi^k\\) not entanglement breaking while \\(\\Phi^{k+1}\\) maps every state to the maximally mixed state. The entanglement survives noise: if each use is replaced by complete depolarisation with probability \\(1-p\\), \\(k\\) uses still preserve entanglement whenever \\(d\\,p^k\\ge C_k\\). By a result of Lami and Giovannetti, no channel can do this in dimension of smaller order.",
+  "significance": "The result disproves the PPT\\(^k\\) conjecture for every \\(k\\), not only \\(k=2\\), and shows that dimension-dependent bounds on the entanglement-breaking index cannot be replaced by a universal constant. The channel loses all information on exactly the use that breaks entanglement, so the index is exactly \\(k+1\\).",
+  "limitations": "The dimensions are large and grow quickly with \\(k\\): the first induction step already uses \\(24\\) copies of a Bell pair and an output of dimension \\(321\\). The constant \\(C_k\\) is not made explicit in closed form. The authors state that AI tools assisted at all stages of developing the ideas and writing; the paper replaces Correia's earlier preprint, which first disproved the conjecture for every \\(k\\ge3\\).",
+  "summary_basis": "Description based on the full arXiv HTML of v1, read 2026-12-18: Sections I–V in full, Section VI and the Appendix (the proof of Lemma 8) by statement and outline. Editorial check: with two random completely positive maps whose Choi matrices are invariant under partial transposition, of dimensions \\(2\\to3\\to2\\), the construction of Eq. (9) in dimension \\(21\\) gives a unital, trace-preserving map whose Choi matrix and its partial transpose are positive semidefinite, with \\(\\Phi^j=\\mathcal D+4^{-j}N^j\\) for \\(j=1,2,3\\), \\(\\Phi^3=\\mathcal D\\) and \\(\\Phi^2\\ne\\mathcal D\\).",
+  "verified_on": "2026-12-18",
+  "methods_source_section": "Section IV (Lemma 7, the entanglement test), Section V (Lemma 8 and the proof of Theorem 1) and the Appendix",
+  "methods_basis": "Based on the linked paper version. Derivations marked as editorial, and suggested uses in other problems, are editorial guidance rather than results of the paper.",
+  "description": [
+    "A channel is entanglement breaking if it leaves any input state separable from a reference, and PPT if it leaves every such state with positive partial transpose. PPT states cannot be distilled, so one use of a PPT channel already makes entanglement useless for distillation. The entanglement-breaking index of a channel is the least number of uses after which no entanglement at all survives.",
+    "The construction first builds, by induction on \\(k\\), a chain of \\(k\\) different completely positive maps whose Choi matrices are invariant under partial transposition, so each is PPT, but whose composition preserves entanglement. Entanglement is certified by a test based on product vectors in the kernel of the output state. Each induction step takes several copies of the previous chain and adds one map that keeps enough product vectors in the kernel while restoring the PPT property with carefully chosen noise.",
+    "The \\(k\\) maps are then combined into one channel: a map shifts content from one block to the next, and a small multiple of it is added to the completely depolarising channel, in a way that keeps the result trace preserving, unital and PPT. Iterating multiplies the perturbation, so the \\(k\\)-th power still carries a weak copy of the chain and the \\((k+1)\\)-th power is exactly the depolarising channel.",
+    "The minimum dimension needed for a given \\(k\\), and the growth of \\(C_k\\), remain open."
+  ],
+  "methods": [
+    {
+      "technique": "An entanglement test from excluded product vectors",
+      "explanation": "Proving entanglement of a large, structured state is hard with standard witnesses. The range criterion says a separable state is a mixture of product vectors in its range. If many product vectors lie in the kernel, each component of a separable decomposition is forced to be orthogonal to one of several subspaces at Bob's side, and the weight of Bob's reduced state outside those subspaces must be large.",
+      "math": [
+        "Say \\(\\ket x\\) is excluded for \\(\\ket v\\) if some \\(\\ket u\\) has \\(\\langle u|v\\rangle\\ne0\\) and \\(\\ket{u,x}\\) in the kernel of \\(\\rho\\). If for every \\(\\ket v\\) all vectors of some set \\(X_j\\) are excluded, and \\(Q_j\\) projects onto the span of \\(X_j\\), then a separable \\(\\rho\\) satisfies \\[\\sum_{j=1}^m\\operatorname{Tr}\\bigl[(I-Q_j)\\rho_B\\bigr]\\ \\ge\\ \\operatorname{Tr}\\rho.\\] So if the left side is smaller than \\(\\operatorname{Tr}\\rho\\), \\(\\rho\\) is entangled.",
+        "For a Bell state, the sets \\(\\{\\ket0,\\ket1\\}\\) and \\(\\{\\ket0\\pm\\ket1\\}\\) both span \\(\\mathbb C^2\\), so the left side is \\(0\\). The induction preserves this structure: product vectors in the kernel of one copy generate excluded vectors on many copies, and the new map is designed so that the projections \\(Q_j'\\) capture almost all of Bob's new reduced state."
+      ],
+      "transfer": "Kernel-based certificates are well suited to inductive constructions, because kernel conditions survive tensor products and maps that act within prescribed subspaces. The test needs only a few subspaces and a trace inequality, not an optimisation over witnesses."
+    },
+    {
+      "technique": "A nilpotent perturbation of the completely depolarising channel",
+      "explanation": "A chain of different maps is not one channel iterated. Placing the maps' spaces side by side, a block-shift map applies the \\(i\\)-th map to the \\(i\\)-th block and moves the result to the next block, so its \\(k\\)-th power is the whole chain and its \\((k+1)\\)-th power vanishes. Two extra blocks make the shift trace preserving and unital after it is added, with a small weight, to complete depolarisation.",
+      "math": [
+        "With the shift map \\(\\Theta\\) normalised so that \\(\\operatorname{Tr}J_\\Theta=1\\), and blocks of sizes \\(b,b,b'\\), \\[N(Z)=\\Theta(Y)\\oplus0\\oplus\\Bigl(-\\tfrac{\\operatorname{Tr}\\Theta(Y)}{b'}\\Bigr)I_{b'},\\quad Y=Z_1-\\tfrac{\\operatorname{Tr}Z_2}{b}I_b,\\qquad\\Phi=\\mathcal D+\\tfrac14N.\\] Then \\(N(I)=0\\) and \\(\\operatorname{Tr}N(Z)=0\\), so \\(\\mathcal D N=N\\mathcal D=0\\) and \\[\\Phi^j=\\mathcal D+4^{-j}N^j,\\qquad N^{k+1}=0.\\] The Choi matrix of \\(N\\) is at least \\(-I/b\\) and that of \\(\\mathcal D\\) is \\(I/d\\) with \\(d<4b\\), so \\(\\Phi\\) is completely positive, and invariance under partial transposition makes it PPT. Editorial check: a small numerical instance with \\(k=2\\) satisfies all of these identities.",
+        "Mixing with depolarisation only rescales the perturbation: \\(\\Phi_p^j=\\mathcal D+(p/4)^jN^j\\). The \\(k\\)-th power keeps a copy of the entangled chain with weight \\((p/4)^k\\) against a depolarised background of weight about \\(1/d\\), which is why entanglement survives when \\(d\\,p^k\\) is large."
+      ],
+      "transfer": "Adding a nilpotent, trace-annihilating and unit-annihilating perturbation to the completely depolarising channel gives channels with prescribed powers, a trick also used to construct roots of channels. Any property certified for a chain of maps can be transferred to iterates of one channel this way."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-18"
+}
