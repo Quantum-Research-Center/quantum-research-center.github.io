@@ -2871,5 +2871,49 @@
     "status": "described",
     "added": "2026-12-13",
     "updated": "2026-12-13"
+  },
+  {
+    "id": "quantum-cellular-automata",
+    "name": "Quantum cellular automata",
+    "aliases": ["QCA", "locality-preserving unitaries"],
+    "kind": "topic",
+    "parent": "many-body-physics",
+    "minzoom": 4,
+    "pos": [35111, 46035],
+    "summary": "Unitary maps on a lattice of quantum systems that are strictly local: each local operator spreads at most a fixed distance. Finite-depth circuits of local gates are quantum cellular automata, and so are lattice translations, which no circuit produces. They model discrete-time quantum simulation and Floquet systems, and the ones that are not circuits are invariants of phases of matter.",
+    "prereqs": ["quantum-circuits"],
+    "related": ["lieb-robinson-bounds", "quantum-walks"],
+    "sources": ["B. Schumacher and R. F. Werner, Reversible quantum cellular automata, arXiv:quant-ph/0405174 (2004)", "D. Gross, V. Nesme, H. Vogts and R. F. Werner, Index theory of one dimensional quantum walks and cellular automata, Commun. Math. Phys. 310, 419 (2012)", "T. Farrelly, A review of quantum cellular automata, Quantum 4, 368 (2020)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-18",
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "gnvw-index",
+    "name": "Index of one-dimensional QCA",
+    "aliases": ["GNVW index"],
+    "kind": "result",
+    "parent": "quantum-cellular-automata",
+    "minzoom": 8,
+    "pos": [35038, 46010],
+    "summary": "Every one-dimensional quantum cellular automaton is a finite-depth circuit followed by a shift. Its index, a positive rational number, measures the net flow of quantum information to the right; two automata differ by a circuit exactly when their indices agree, and an automaton is a circuit exactly when its index is 1 (Gross, Nesme, Vogts and Werner 2012).",
+    "sources": ["D. Gross, V. Nesme, H. Vogts and R. F. Werner, Index theory of one dimensional quantum walks and cellular automata, Commun. Math. Phys. 310, 419 (2012)"],
+    "status": "described",
+    "added": "2026-12-18",
+    "updated": "2026-12-18"
+  },
+  {
+    "id": "qca-classification-2d-3d",
+    "name": "Quantum cellular automata in two and three dimensions",
+    "kind": "result",
+    "parent": "quantum-cellular-automata",
+    "minzoom": 8,
+    "pos": [35161, 45940],
+    "summary": "In two dimensions every quantum cellular automaton is again a finite-depth circuit followed by shifts (Freedman and Hastings 2020). In three dimensions Clifford automata, modulo Clifford circuits and shifts, form a Witt group of quadratic forms, so some cannot be built from Clifford gates (Haah 2021).",
+    "sources": ["M. Freedman and M. B. Hastings, Classification of quantum cellular automata, Commun. Math. Phys. 376, 1171 (2020)", "J. Haah, Clifford quantum cellular automata: trivial group in 2D and Witt group in 3D, J. Math. Phys. 62, 092202 (2021)"],
+    "status": "described",
+    "added": "2026-12-18",
+    "updated": "2026-12-18"
   }
 ]

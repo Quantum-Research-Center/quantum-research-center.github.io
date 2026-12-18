@@ -646,3 +646,25 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the 2612.22763 and 2612.17690 paper pages at 390 px (Same move on the map present, no MathJax errors).
 - Report after: 956 places; site pages on no place: chapter 18, course 1, news 12, paper 6. Problems: none. / Relocations: none.
 - Next: track E for the six gaps above (Petz recovery map, quantum cellular automata, quantum marginal problem, masking, higher-order maps, tensor rank and asymptotic spectrum); give "Bound the degree of a polynomial" a physics instance; review `suggest-links` (250 title matches).
+
+## 2026-12-18 — Track E for the six gaps; track L (papers, news, tensor-geometry course)
+- Added 19 places, all described with sources: six topics and thirteen of their theorems.
+  - Quantum channels: Petz recovery map (Petz's sufficiency theorem; universal recovery maps of Junge, Renner, Sutter, Wilde and Winter) and Quantum supermaps (every supermap is a circuit with a memory; conjugating an unknown unitary from \(d-1\) uses).
+  - Information protocols: Masking of quantum information (no-masking theorem; no-hiding theorem).
+  - Entanglement: Quantum marginal problem (polygon inequalities; generalised Pauli constraints; N-representability is QMA-complete) and Asymptotic tensor rank (Strassen's spectral theorem; quantum functionals).
+  - Many-body physics: Quantum cellular automata (index of one-dimensional QCA; classification in two and three dimensions).
+- Roads: +7 prereqs, +10 related. No implied prerequisites and no new crowded labels.
+- Crosswalk: +27 pages.
+  - The six gap papers now sit on their new places (2610.40158, 2610.40235, 2611.18503, 2612.17255, 2612.18264).
+  - Ten papers approved on 17 and 18 December are attached: MUBs, Bell inequalities, entanglement distillation, query complexity, channel capacity, entanglement dilution, proofs of quantumness, multipartite entanglement, QMA and entanglement-breaking channels.
+  - The D-Wave gate-model sale is on Superconducting qubits, and the matrix-multiplication news on Asymptotic tensor rank.
+  - The tensor-geometry course and its chapters 1–8 are on Asymptotic tensor rank.
+- Still on no place:
+  - 2611.30876 (learning time-ordered correlators).
+  - 2612.27196 (unclonable encryption; the map has no unclonable-cryptography place).
+  - Policy news (including the BIS export controls) and the maths stories.
+  - Ten older course chapters (programming, experiments, consciousness, hardware 17).
+- Interface: the card's "On this site" and "Papers and news" lists are now typeset, because 14 paper titles contain TeX and showed raw `\(`.
+- Checked by eye: the new regions at z4 and z5, and the twelve new cards at 390 px (no MathJax errors and no overflow after the universal-recovery statement was split).
+- Report after: 975 places (474 results); site pages on no place: chapter 10, news 12, paper 2. Problems: none. / Relocations: none.
+- Next: match the papers of 17–18 December against the moves; a place for unclonable cryptography (2612.27196); give "Bound the degree of a polynomial" a physics instance; review `suggest-links` (259).

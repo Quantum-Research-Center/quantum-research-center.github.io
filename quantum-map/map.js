@@ -1021,9 +1021,10 @@
       const list = (title, items, first = 5) => !items || !items.length ? [] : [el('h3', {textContent: title}),
         el('ul', {}, ...items.slice(0, first).map(item)),
         ...(items.length > first ? [el('details', {}, el('summary', {textContent: `${items.length - first} more`}), el('ul', {}, ...items.slice(first).map(item)))] : [])];
-      nodes.push(...list('On this site', data.res), ...list('Papers and news', data.pap));
+      const pages = [...list('On this site', data.res), ...list('Papers and news', data.pap)];  // paper titles may hold TeX
+      nodes.push(...pages);
       if (data.src) nodes.push(el('details', {}, el('summary', {textContent: 'Sources'}), el('ul', {}, ...data.src.map(t => el('li', {textContent: t})))));
-      typeset([summary, proved, strategies].filter(Boolean));
+      typeset([summary, proved, strategies, ...pages].filter(Boolean));
     }
     card.replaceChildren(...nodes);
     card.hidden = false;
