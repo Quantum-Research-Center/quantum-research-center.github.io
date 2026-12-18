@@ -73,10 +73,10 @@
     "title": "Tensor Geometry and Entanglement",
     "path": "education/tensor-geometry/index.html",
     "format": "Self-paced course · Draft textbook",
-    "description": "The new Euclidean and arithmetic geometry of tensors, developed from shared labels, rank and Strassen’s asymptotic spectrum, and applied to quantum states: GHZ states, EPR pairs and the rates at which multipartite entanglement can be converted.",
+    "description": "The new Euclidean and arithmetic geometry of tensors, developed from tensors as functions on finite index sets, rank and Strassen’s asymptotic spectrum, and applied to quantum states: GHZ states, EPR pairs and the rates at which multipartite entanglement can be converted.",
     "details": "9 chapters drafted · Interactive figures · Map with slide decks · Exercises with hints and worked solutions",
     "prerequisite": "Linear algebra: bases, linear maps, matrix rank, and determinants. Tensors and their quantum reading are developed from the beginning; familiarity with qubits helps but is not required.",
-    "summary": "Price shared labels geometrically and apply the new tensor geometry to multipartite entanglement.",
+    "summary": "Price diagonal tensors geometrically and apply the new tensor geometry to multipartite entanglement.",
     "level": "advanced"
   },
   {

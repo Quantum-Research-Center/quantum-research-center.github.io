@@ -2,25 +2,25 @@
  "01-shared-labels": [
   {
    "kind": "Quick check",
-   "question": "How many nonzero entries does \\(\\Delta_S(q)\\) have, and what is its coefficient array when \\(S\\) has two parties?",
+   "question": "How many points does the support of \\(\\Delta_S(q)\\) have, and what is its array when \\(S\\) has two parties?",
    "hints": [
-    "Count the values of the shared label."
+    "The support is the diagonal \\(D_S(q)\\)."
    ],
-   "answer": "It has \\(q\\) nonzero entries, one for each value of the label, and each equals one. For two parties the array is the \\(q\\times q\\) identity matrix, which is a wire.",
+   "answer": "Its support is the diagonal \\(D_S(q)=\\{(s,\\dots,s):s\\in[q]\\}\\), which has \\(q\\) points, and the tensor equals one on each of them. For two parties the support is the graph of the identity of \\([q]\\) and the array is the \\(q\\times q\\) identity matrix, which is a wire.",
    "review": "section-1-1"
   },
   {
    "kind": "Quick check",
-   "question": "Write \\(\\Delta_{AB}(2)\\otimes\\Delta_{AB}(3)\\) as a single shared label.",
+   "question": "Show that \\(\\Delta_{AB}(2)\\otimes\\Delta_{AB}(3)\\) is isomorphic to a single diagonal tensor.",
    "hints": [
-    "Each party groups its two indices into one."
+    "Each party’s index set becomes \\([2]\\times[3]\\)."
    ],
-   "answer": "Each party holds a pair \\((s,t)\\) with \\(s\\in\\{1,2\\}\\) and \\(t\\in\\{1,2,3\\}\\), and the nonzero entries are those where both parties hold the same pair. Renaming the six pairs gives \\(\\Delta_{AB}(6)\\), a wire of dimension six.",
+   "answer": "Each party’s index set is \\([2]\\times[3]\\), and the support consists of the points at which both parties hold the same pair \\((s,t)\\): the diagonal of \\(([2]\\times[3])^{\\{A,B\\}}\\). A bijection \\([2]\\times[3]\\to[6]\\) at both parties maps it onto \\(D_{AB}(6)\\), so the product is isomorphic to \\(\\Delta_{AB}(6)\\), a wire of dimension six.",
    "review": "section-1-1"
   },
   {
    "kind": "Quick check",
-   "question": "In \\(T_n\\), which two parties share the index \\(j\\), and which wire is it?",
+   "question": "In \\(T_n\\), the coordinate \\(j\\) occurs in the indices of which two parties, and which wire is it?",
    "hints": [
     "Read off the factors \\(e_{ij}\\), \\(e_{jk}\\), \\(e_{ki}\\)."
    ],
@@ -41,29 +41,29 @@
    "kind": "Worked problem",
    "question": "A tensor \\(T\\) on \\(A,B,C\\) has an index of dimension \\(3\\) at \\(A\\). Describe the tensor obtained by contracting that index with one end of the wire \\(E_{AC}(3)\\).",
    "hints": [
-    "A wire is an identity matrix."
+    "The support of a wire is the graph of the identity."
    ],
-   "answer": "Its coefficients are unchanged: \\(\\sum_s T_{s\\,b\\,c}\\,\\delta_{st}=T_{t\\,b\\,c}\\). The index formerly held by \\(A\\) is now held by \\(C\\), so \\(C\\) holds two indices, its old one and the moved one, and \\(A\\) holds nothing.",
+   "answer": "Its values are unchanged: \\(\\sum_s T(s,b,c)\\,E_{AC}(s,t)=T(t,b,c)\\). The index formerly held by \\(A\\) is now held by \\(C\\), so \\(C\\) holds two indices, its old one and the moved one, and \\(A\\) holds nothing.",
    "review": "section-1-2"
   },
   {
    "kind": "Worked problem",
-   "question": "Show that \\(T_n\\otimes T_m\\) is \\(T_{nm}\\) after renaming.",
+   "question": "Show that \\(T_n\\otimes T_m\\) is isomorphic to \\(T_{nm}\\).",
    "hints": [
-    "Each party holds a pair of matrix positions.",
-    "Pair \\((i,i')\\) as one index with \\(nm\\) values."
+    "Each party’s index set is a product of two sets of pairs.",
+    "Group \\((i,i')\\) as one index running over \\([n]\\times[m]\\)."
    ],
-   "answer": "\\(T_n\\otimes T_m=\\sum e_{ij}\\otimes e_{i'j'}\\otimes e_{jk}\\otimes e_{j'k'}\\otimes e_{ki}\\otimes e_{k'i'}\\), grouped by party. Writing \\(I=(i,i')\\), \\(J=(j,j')\\) and \\(K=(k,k')\\), each with \\(nm\\) values, \\(A\\) holds \\(e_{IJ}\\), \\(B\\) holds \\(e_{JK}\\) and \\(C\\) holds \\(e_{KI}\\). This is \\(T_{nm}\\). It is the reason why a fast algorithm at one size can be reused at all larger sizes (Chapter 3).",
+   "answer": "In \\(T_n\\otimes T_m\\), \\(A\\) holds \\(((i,j),(i',j'))\\), \\(B\\) holds \\(((j,k),(j',k'))\\) and \\(C\\) holds \\(((k,i),(k',i'))\\). Write \\(I=(i,i')\\), \\(J=(j,j')\\) and \\(K=(k,k')\\), each running over \\([n]\\times[m]\\). The bijection that regroups each party’s index as \\((I,J)\\), \\((J,K)\\) or \\((K,I)\\) maps the support onto the set of triples \\(((I,J),(J,K),(K,I))\\), which is \\(M_{nm}\\) once \\([n]\\times[m]\\) is identified with \\([nm]\\). So \\(T_n\\otimes T_m\\cong T_{nm}\\). It is the reason why a fast algorithm at one size can be reused at all larger sizes (Chapter 3).",
    "review": "section-1-3"
   },
   {
    "kind": "Misconception",
-   "question": "“The shared label \\(\\Delta_{ABC}(q)\\) contains three wires, one for each pair, so it is at least as useful as \\(E_{AB}(q)\\otimes E_{BC}(q)\\otimes E_{CA}(q)\\).” What is wrong?",
+   "question": "“The diagonal tensor \\(\\Delta_{ABC}(q)\\) contains three wires, one for each pair, so it is at least as useful as \\(E_{AB}(q)\\otimes E_{BC}(q)\\otimes E_{CA}(q)\\).” What is wrong?",
    "hints": [
-    "Count the independent values.",
-    "Compare the number of nonzero entries."
+    "Compare the sizes of the supports.",
+    "Which coordinates determine a point of each support?"
    ],
-   "answer": "The pairwise agreements in \\(\\Delta_{ABC}(q)\\) are not independent: all three pairs agree on the same value. The tensor has \\(q\\) nonzero entries, while the product of three wires has \\(q^3\\). Each pair can obtain one wire from the shared label (Chapter 2), but not all three at once. Obtaining all three at once is matrix multiplication, which needs a label of size at least \\(q^2\\).",
+   "answer": "In the support of \\(\\Delta_{ABC}(q)\\) every two indices are equal, but all to the same \\(s\\): the support has \\(q\\) points, and any one coordinate determines the point. The product of three wires has \\(q^3\\) points, and no single coordinate determines one. Each pair can obtain one wire from the diagonal tensor (Chapter 2), but not all three at once. Obtaining all three at once is matrix multiplication, which needs a diagonal tensor of size at least \\(q^2\\).",
    "review": "section-1-3"
   },
   {
@@ -103,12 +103,12 @@
    "hints": [
     "Use a cut rank."
    ],
-   "answer": "No. \\(E_{AB}(2)\\le\\Delta_{ABC}(2)\\) by forgetting at \\(C\\), but \\(\\Delta_{ABC}(2)\\not\\le E_{AB}(2)\\) because the cut \\(C\\,|\\,AB\\) has rank \\(2\\) for the shared bit and \\(1\\) for the wire.",
+   "answer": "No. \\(E_{AB}(2)\\le\\Delta_{ABC}(2)\\) by collapsing the index set of \\(C\\), but \\(\\Delta_{ABC}(2)\\not\\le E_{AB}(2)\\) because the cut \\(C\\,|\\,AB\\) has rank \\(2\\) for the diagonal bit and \\(1\\) for the wire.",
    "review": "section-2-1"
   },
   {
    "kind": "Quick check",
-   "question": "What is the rank of a product tensor \\(a\\otimes b\\otimes c\\) with all three vectors nonzero, and of the shared label \\(\\Delta_{ABC}(q)\\)?",
+   "question": "What is the rank of a product tensor \\(a\\otimes b\\otimes c\\) with all three vectors nonzero, and of the diagonal tensor \\(\\Delta_{ABC}(q)\\)?",
    "hints": [
     "Use the cut ranks for the lower bound."
    ],
@@ -211,11 +211,11 @@
   },
   {
    "kind": "Quick check",
-   "question": "Compute the asymptotic rank of the shared label \\(\\Delta_{ABC}(r)\\).",
+   "question": "Compute the asymptotic rank of the diagonal tensor \\(\\Delta_{ABC}(r)\\).",
    "hints": [
     "What are \\(\\Delta(r)^{\\otimes m}\\) and its cut ranks?"
    ],
-   "answer": "\\(\\Delta_{ABC}(r)^{\\otimes m}=\\Delta_{ABC}(r^m)\\), whose rank is at most \\(r^m\\) by definition and at least \\(r^m\\) because every cut rank is \\(r^m\\). So \\(R(\\Delta(r)^{\\otimes m})=r^m\\) and \\(\\widetilde R(\\Delta_{ABC}(r))=r\\). Shared labels are the tensors whose rank does not improve with copies.",
+   "answer": "\\(\\Delta_{ABC}(r)^{\\otimes m}=\\Delta_{ABC}(r^m)\\), whose rank is at most \\(r^m\\) by definition and at least \\(r^m\\) because every cut rank is \\(r^m\\). So \\(R(\\Delta(r)^{\\otimes m})=r^m\\) and \\(\\widetilde R(\\Delta_{ABC}(r))=r\\). Diagonal tensors are the tensors whose rank does not improve with copies.",
    "review": "section-3-2"
   },
   {
@@ -249,11 +249,11 @@
   },
   {
    "kind": "Misconception",
-   "question": "“Since \\(R(W)=3\\), making many copies of \\(W\\) from shared bits needs \\(\\log_23\\approx1.58\\) shared bits per copy.” What is wrong?",
+   "question": "“Since \\(R(W)=3\\), making many copies of \\(W\\) from diagonal bits needs \\(\\log_23\\approx1.58\\) diagonal bits per copy.” What is wrong?",
    "hints": [
     "Compare rank with asymptotic rank."
    ],
-   "answer": "Rank prices one copy at a time. Interpolation gives \\(R(W^{\\otimes m})\\le(2m+1)2^m\\), so one shared bit per copy suffices when there are many copies. The cost per copy is \\(\\log_2\\widetilde R(W)=1\\), not \\(\\log_2R(W)\\).",
+   "answer": "Rank prices one copy at a time. Interpolation gives \\(R(W^{\\otimes m})\\le(2m+1)2^m\\), so one diagonal bit per copy suffices when there are many copies. The cost per copy is \\(\\log_2\\widetilde R(W)=1\\), not \\(\\log_2R(W)\\).",
    "review": "section-3-2"
   },
   {
@@ -330,7 +330,7 @@
    "hints": [
     "\\(F_A(E_{BC}(2))=1\\)."
    ],
-   "answer": "For \\(F_A\\): \\(d(A,B)=d(C,A)=1\\) and \\(d(B,C)=0\\), perimeter \\(2\\). The same holds, rotated, for \\(F_B\\) and \\(F_C\\). Each proves \\(\\omega\\ge2\\). A spectral point with triangle \\((1,1,1)\\) would give \\(F(T_n)=n^3\\) and hence \\(\\omega=3\\), contradicting Strassen’s \\(\\omega\\le\\log_27\\). So no spectral point charges all three binary wires as much as the shared bit.",
+   "answer": "For \\(F_A\\): \\(d(A,B)=d(C,A)=1\\) and \\(d(B,C)=0\\), perimeter \\(2\\). The same holds, rotated, for \\(F_B\\) and \\(F_C\\). Each proves \\(\\omega\\ge2\\). A spectral point with triangle \\((1,1,1)\\) would give \\(F(T_n)=n^3\\) and hence \\(\\omega=3\\), contradicting Strassen’s \\(\\omega\\le\\log_27\\). So no spectral point charges all three binary wires as much as the diagonal bit.",
    "review": "section-4-2"
   },
   {
@@ -339,7 +339,7 @@
    "hints": [
     "Only \\(h(p_A)\\) and \\(h(p_B)\\) count, and \\(p_A+p_B\\le1\\)."
    ],
-   "answer": "The exponent is \\(\\tfrac12(h(p_A)+h(p_B))\\) with \\(p_A+p_B+p_C=1\\). Taking \\(p_A=p_B=\\tfrac12\\) and \\(p_C=0\\) gives \\(1\\), the largest possible value of a binary entropy. The bound is \\(2\\), the value of the shared bit, so these weights do not separate \\(W\\) from GHZ. The distribution concentrates on the two support points that form a wire between \\(A\\) and \\(B\\).",
+   "answer": "The exponent is \\(\\tfrac12(h(p_A)+h(p_B))\\) with \\(p_A+p_B+p_C=1\\). Taking \\(p_A=p_B=\\tfrac12\\) and \\(p_C=0\\) gives \\(1\\), the largest possible value of a binary entropy. The bound is \\(2\\), the value of the diagonal bit, so these weights do not separate \\(W\\) from GHZ. The distribution concentrates on the two support points that form a wire between \\(A\\) and \\(B\\).",
    "review": "section-4-3"
   },
   {
@@ -377,7 +377,7 @@
     "One projection gives a lower bound.",
     "A gauge point gives an upper bound."
    ],
-   "answer": "Party \\(C\\) projects \\(W\\) onto \\(e_1\\), leaving \\(e_2\\otimes e_1+e_1\\otimes e_2\\), a binary wire between \\(A\\) and \\(B\\) in another basis. So the rate is at least one. The gauge point \\(F_A\\) gives \\(F_A(W)=2=F_A(E_{AB}(2))\\), so \\(E_{AB}(2)^{\\otimes\\lfloor\\rho m\\rfloor}\\le W^{\\otimes(m+o(m))}\\) forces \\(2^\\rho\\le2\\). The rate is exactly one. Converting \\(W\\) to a wire loses nothing; converting it to a shared bit does.",
+   "answer": "Party \\(C\\) projects \\(W\\) onto \\(e_1\\), leaving \\(e_2\\otimes e_1+e_1\\otimes e_2\\), a binary wire between \\(A\\) and \\(B\\) in another basis. So the rate is at least one. The gauge point \\(F_A\\) gives \\(F_A(W)=2=F_A(E_{AB}(2))\\), so \\(E_{AB}(2)^{\\otimes\\lfloor\\rho m\\rfloor}\\le W^{\\otimes(m+o(m))}\\) forces \\(2^\\rho\\le2\\). The rate is exactly one. Converting \\(W\\) to a wire loses nothing; converting it to a diagonal bit does.",
    "review": "section-4-3"
   }
  ],
@@ -393,11 +393,11 @@
   },
   {
    "kind": "Quick check",
-   "question": "Four sites lie on a line at \\(0\\), \\(1\\), \\(3\\) and \\(7\\). What is the width of the four sites, and what does a label of \\(q\\) values shared by all four cost?",
+   "question": "Four sites lie on a line at \\(0\\), \\(1\\), \\(3\\) and \\(7\\). What is the width of the four sites, and what does the diagonal tensor of size \\(q\\) on all four cost?",
    "hints": [
     "The convex hull is a segment."
    ],
-   "answer": "The hull is the segment from \\(0\\) to \\(7\\), and the width of a segment is its length, \\(7\\). The label costs \\(7\\log_2q\\). The interior sites at \\(1\\) and \\(3\\) add nothing: every line that splits the four sites also splits the two outer ones.",
+   "answer": "The hull is the segment from \\(0\\) to \\(7\\), and the width of a segment is its length, \\(7\\). The diagonal tensor costs \\(7\\log_2q\\). The interior sites at \\(1\\) and \\(3\\) add nothing: every line that splits the four sites also splits the two outer ones.",
    "review": "section-5-2"
   },
   {
@@ -461,7 +461,7 @@
     "\\(\\max(0,Lg_1)\\) has expectation \\(L\\,\\mathbb E\\max(0,g_1)\\).",
     "\\(\\mathbb E\\max(0,g_1)=1/\\sqrt{2\\pi}\\)."
    ],
-   "answer": "\\(\\max(0,Lg_1)\\) equals \\(Lg_1\\) when \\(g_1&gt;0\\) and \\(0\\) otherwise. For a standard Gaussian, \\(\\mathbb E\\max(0,g_1)=\\int_0^\\infty x\\,e^{-x^2/2}\\,dx/\\sqrt{2\\pi}=1/\\sqrt{2\\pi}\\). So \\(\\sqrt{2\\pi}\\,\\mathbb E\\max=L\\), the length of the segment, as the width must be.",
+   "answer": "\\(\\max(0,Lg_1)\\) equals \\(Lg_1\\) when \\(g_1>0\\) and \\(0\\) otherwise. For a standard Gaussian, \\(\\mathbb E\\max(0,g_1)=\\int_0^\\infty x\\,e^{-x^2/2}\\,dx/\\sqrt{2\\pi}=1/\\sqrt{2\\pi}\\). So \\(\\sqrt{2\\pi}\\,\\mathbb E\\max=L\\), the length of the segment, as the width must be.",
    "review": "section-5-2"
   },
   {
@@ -481,7 +481,7 @@
    "hints": [
     "Width times number of bits."
    ],
-   "answer": "The width is half the perimeter, \\(6\\), and the label carries \\(3\\) bits, so it costs \\(18\\).",
+   "answer": "The width is half the perimeter, \\(6\\), and the diagonal tensor carries \\(3\\) bits, so it costs \\(18\\).",
    "review": "section-6-1"
   },
   {
@@ -490,7 +490,7 @@
    "hints": [
     "The shortest tree joins the corners to the centre, at distance \\(2/\\sqrt3\\) from each."
    ],
-   "answer": "The diameter is \\(2\\), the width is half the perimeter, \\(3\\), and the shortest connecting tree has three branches of length \\(2/\\sqrt3\\), total \\(2\\sqrt3\\approx3.46\\). The shared bit costs \\(3\\), strictly between the two general bounds.",
+   "answer": "The diameter is \\(2\\), the width is half the perimeter, \\(3\\), and the shortest connecting tree has three branches of length \\(2/\\sqrt3\\), total \\(2\\sqrt3\\approx3.46\\). The diagonal bit costs \\(3\\), strictly between the two general bounds.",
    "review": "section-6-2"
   },
   {
@@ -513,7 +513,7 @@
   },
   {
    "kind": "Worked problem",
-   "question": "A label is shared by the two sites \\((0,0)\\) and \\((2,0)\\). Use the copying bound to estimate the cost of adding a copy at \\((1,1)\\).",
+   "question": "A diagonal tensor sits on the two sites \\((0,0)\\) and \\((2,0)\\). Use the copying bound to estimate the cost of adding a copy at \\((1,1)\\).",
    "hints": [
     "Compute the width before and after."
    ],
@@ -522,11 +522,11 @@
   },
   {
    "kind": "Worked problem",
-   "question": "A tripod has arms \\(1\\), \\(1\\) and \\(2\\). Find the distances between its tips, the width of a Euclidean triangle with those sides, and the ratio of perimeter to width. What ratio would a shared bit price of \\(3.6\\) give?",
+   "question": "A tripod has arms \\(1\\), \\(1\\) and \\(2\\). Find the distances between its tips, the width of a Euclidean triangle with those sides, and the ratio of perimeter to width. What ratio would a diagonal bit price of \\(3.6\\) give?",
    "hints": [
     "Distances are sums of two arms."
    ],
-   "answer": "The distances are \\(2\\), \\(3\\) and \\(3\\), so the perimeter is \\(8\\). The Euclidean width is half the perimeter, \\(4\\), which is the total length of the arms, and the ratio is \\(2\\). A shared bit of price \\(3.6\\) would give \\(8/3.6\\approx2.22\\), a bound \\(\\omega\\ge2.22\\), if a spectral point with those values existed.",
+   "answer": "The distances are \\(2\\), \\(3\\) and \\(3\\), so the perimeter is \\(8\\). The Euclidean width is half the perimeter, \\(4\\), which is the total length of the arms, and the ratio is \\(2\\). A diagonal bit of price \\(3.6\\) would give \\(8/3.6\\approx2.22\\), a bound \\(\\omega\\ge2.22\\), if a spectral point with those values existed.",
    "review": "section-6-3"
   },
   {
@@ -535,7 +535,7 @@
    "hints": [
     "Compare the perimeter with the width."
    ],
-   "answer": "For every Euclidean triangle the shared bit costs exactly half the perimeter, so the ratio of perimeter to shared bit is always \\(2\\). The shape of the triangle changes the prices of individual wires, but not the ratio that bounds the exponent.",
+   "answer": "For every Euclidean triangle the diagonal bit costs exactly half the perimeter, so the ratio of perimeter to diagonal bit is always \\(2\\). The shape of the triangle changes the prices of individual wires, but not the ratio that bounds the exponent.",
    "review": "section-6-3"
   },
   {
@@ -553,16 +553,16 @@
    "hints": [
     "Try \\(a_A=\\tfrac12\\bigl(d(A,B)+d(C,A)-d(B,C)\\bigr)\\)."
    ],
-   "answer": "Set \\(a_A=\\tfrac12(d(A,B)+d(C,A)-d(B,C))\\) and similarly for \\(a_B\\) and \\(a_C\\). The triangle inequality makes each arm nonnegative, and \\(a_A+a_B=d(A,B)\\) by direct computation, and likewise for the other pairs. Adding the three arms gives \\(\\tfrac12(d(A,B)+d(B,C)+d(C,A))\\), half the perimeter. For a Euclidean triangle this is the width, which is why Euclidean shared labels cost exactly the tripod.",
+   "answer": "Set \\(a_A=\\tfrac12(d(A,B)+d(C,A)-d(B,C))\\) and similarly for \\(a_B\\) and \\(a_C\\). The triangle inequality makes each arm nonnegative, and \\(a_A+a_B=d(A,B)\\) by direct computation, and likewise for the other pairs. Adding the three arms gives \\(\\tfrac12(d(A,B)+d(B,C)+d(C,A))\\), half the perimeter. For a Euclidean triangle this is the width, which is why Euclidean diagonal tensors cost exactly the tripod.",
    "review": "section-6-3"
   },
   {
    "kind": "Extension",
-   "question": "Use the copying bound to show that adding a copy of a label at the midpoint of the segment between two existing copies is free, and explain why this is consistent with the moving bound.",
+   "question": "Use the copying bound to show that extending a diagonal tensor to the midpoint of the segment between two of its sites is free, and explain why this is consistent with the moving bound.",
    "hints": [
     "The midpoint lies in the convex hull."
    ],
-   "answer": "The midpoint is in the convex hull of the existing sites, so the width does not change, and the copying bound allows an increase of zero. The moving bound would only give an increase of at most the distance to the nearest copy times the number of bits. It is weaker because it treats the new copy as an independent index that must be carried, while the copying bound uses the fact that the label is already shared on both sides.",
+   "answer": "The midpoint is in the convex hull of the existing sites, so the width does not change, and the copying bound allows an increase of zero. The moving bound would only give an increase of at most the distance to the nearest copy times the number of bits. It is weaker because it treats the new copy as an independent index that must be carried, while the copying bound uses the fact that the index is already present, and equal, on both sides.",
    "review": "section-6-2"
   }
  ],
@@ -614,11 +614,11 @@
   },
   {
    "kind": "Worked problem",
-   "question": "For \\(\\theta=(0.5,0.3,0.2)\\), find the wire distances of \\(F^\\theta\\), its perimeter, and the price of the shared bit.",
+   "question": "For \\(\\theta=(0.5,0.3,0.2)\\), find the wire distances of \\(F^\\theta\\), its perimeter, and the price of the diagonal bit.",
    "hints": [
     "\\(d(x,y)=\\theta_x+\\theta_y\\)."
    ],
-   "answer": "\\(d(A,B)=0.8\\), \\(d(B,C)=0.5\\), \\(d(C,A)=0.7\\). The perimeter is \\(2\\), and the shared bit costs \\(1\\), the total length of a tripod with arms \\(0.5\\), \\(0.3\\) and \\(0.2\\). The ratio is \\(2\\), as for every \\(\\theta\\).",
+   "answer": "\\(d(A,B)=0.8\\), \\(d(B,C)=0.5\\), \\(d(C,A)=0.7\\). The perimeter is \\(2\\), and the diagonal bit costs \\(1\\), the total length of a tripod with arms \\(0.5\\), \\(0.3\\) and \\(0.2\\). The ratio is \\(2\\), as for every \\(\\theta\\).",
    "review": "section-7-3"
   },
   {
@@ -636,7 +636,7 @@
    "hints": [
     "Compute \\(F^\\theta(T_n)\\)."
    ],
-   "answer": "For every \\(\\theta\\), \\(F^\\theta(T_n)=n^{2(\\theta_A+\\theta_B+\\theta_C)}=n^2\\). The weights choose the arms of the tripod, but the shared bit always costs the total length of the arms, so the perimeter is always twice the shared bit.",
+   "answer": "For every \\(\\theta\\), \\(F^\\theta(T_n)=n^{2(\\theta_A+\\theta_B+\\theta_C)}=n^2\\). The weights choose the arms of the tripod, but the diagonal bit always costs the total length of the arms, so the perimeter is always twice the diagonal bit.",
    "review": "section-7-3"
   },
   {
@@ -701,7 +701,7 @@
    "hints": [
     "\\(\\log_263\\approx5.977\\) and \\(\\tfrac32\\log_23\\approx2.377\\)."
    ],
-   "answer": "The bound for \\(U\\) is \\(\\log_263+\\tfrac32\\log_23\\approx5.977+2.377\\approx8.355\\). The shared label costs \\(\\tfrac32\\log_264=9\\). So \\(U\\) is cheaper by at least \\(0.645\\), although every cut rank of both tensors is \\(64\\).",
+   "answer": "The bound for \\(U\\) is \\(\\log_263+\\tfrac32\\log_23\\approx5.977+2.377\\approx8.355\\). The diagonal tensor costs \\(\\tfrac32\\log_264=9\\). So \\(U\\) is cheaper by at least \\(0.645\\), although every cut rank of both tensors is \\(64\\).",
    "review": "section-8-2"
   },
   {
@@ -737,7 +737,7 @@
    "hints": [
     "Asymptotic restriction is monotone for prices."
    ],
-   "answer": "For \\(d=2\\) the sum bound gives \\(0+\\tfrac32\\log_23\\approx2.38\\). From Chapter 3, \\(W\\lesssim\\Delta_{ABC}(2)\\), and prices are monotone under asymptotic restriction, so the price of \\(W\\) is at most that of the shared bit, \\(\\tfrac32\\). The sum bound is weak for small \\(d\\), because the premium \\(\\tfrac32\\log_23\\) for adding three terms is larger than the label itself. It wins only when the labels are large.",
+   "answer": "For \\(d=2\\) the sum bound gives \\(0+\\tfrac32\\log_23\\approx2.38\\). From Chapter 3, \\(W\\lesssim\\Delta_{ABC}(2)\\), and prices are monotone under asymptotic restriction, so the price of \\(W\\) is at most that of the diagonal bit, \\(\\tfrac32\\). The sum bound is weak for small \\(d\\), because the premium \\(\\tfrac32\\log_23\\) for adding three terms is larger than the diagonal tensor itself. It wins only when the diagonal tensors are large.",
    "review": "section-8-2"
   },
   {
@@ -757,7 +757,7 @@
    "hints": [
     "Use the gauge point that isolates \\(A\\)."
    ],
-   "answer": "One party forgets the label, so the rate is at least one. The gauge point \\(F_A\\) gives the value \\(2\\) to both the GHZ state and the EPR pair, so \\(2^\\rho\\le2\\) and the rate is at most one.",
+   "answer": "One party collapses its index set, so the rate is at least one. The gauge point \\(F_A\\) gives the value \\(2\\) to both the GHZ state and the EPR pair, so \\(2^\\rho\\le2\\) and the rate is at most one.",
    "review": "section-9-1"
   },
   {

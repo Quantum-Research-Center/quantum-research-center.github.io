@@ -22,8 +22,8 @@ def outer(*vs):
     return out
 
 
-def shared(q, parties=3):
-    """The shared label Delta(q): one q-valued label seen by every party."""
+def diagonal(q, parties=3):
+    """The diagonal tensor Delta(q): the indicator of {(s, ..., s)} in [q]^parties."""
     return sum(outer(*[e(s, q)] * parties) for s in range(q))
 
 
@@ -51,10 +51,10 @@ W = outer(e(1, 2), e(0, 2), e(0, 2)) + outer(e(0, 2), e(1, 2), e(0, 2)) + outer(
 
 
 def chapter1():
-    # Independent shared labels multiply: Delta(2) (x) Delta(2) is Delta(4) after grouping each party's pair.
-    D2 = shared(2)
+    # Products of diagonal tensors: Delta(2) (x) Delta(2) is Delta(4) after grouping each party's pair.
+    D2 = diagonal(2)
     grouped = np.einsum('abc,def->adbecf', D2, D2).reshape(4, 4, 4)
-    assert np.array_equal(grouped, shared(4))
+    assert np.array_equal(grouped, diagonal(4))
     # T_n is the product of three wires: i between A and C, j between A and B, k between B and C.
     n = 3
     support = {tuple(int(x) for x in idx) for idx in np.argwhere(matmul(n))}
@@ -68,7 +68,7 @@ def chapter1():
     q = 3
     wire = np.eye(q)
     assert np.array_equal(np.einsum('as,sc->ac', wire, wire), wire)
-    print('Chapter 1: shared labels multiply, T_3 has 27 entries and computes tr(XYZ), joined wires make a wire.')
+    print('Chapter 1: diagonal tensors multiply, T_3 has 27 entries and computes tr(XYZ), joined wires make a wire.')
 
 
 STRASSEN = [  # (coefficients on X, on Y, product's contribution to each entry of XY)
@@ -101,11 +101,11 @@ def chapter2():
         for (i, k), x in c.items(): w[2 * k + i] = x
         T += outer(u, v, w)
     assert np.array_equal(T, matmul(2))
-    # Restriction: rank-r decompositions are restrictions of Delta(r); a shared label restricts to a wire.
+    # Restriction: rank-r decompositions are restrictions of Delta(r); a diagonal tensor restricts to a wire.
     wire = np.einsum('ab,c->abc', np.eye(2), e(0, 1))
-    assert np.array_equal(restrict(shared(2), np.eye(2), np.eye(2), np.ones((1, 2))), wire)
+    assert np.array_equal(restrict(diagonal(2), np.eye(2), np.eye(2), np.ones((1, 2))), wire)
     # Cut ranks quoted in Section 2.3.
-    assert cut_ranks(shared(2)) == (2, 2, 2)
+    assert cut_ranks(diagonal(2)) == (2, 2, 2)
     assert cut_ranks(wire) == (2, 2, 1)
     assert cut_ranks(matmul(2)) == (4, 4, 4)
     assert cut_ranks(W) == (2, 2, 2)
@@ -183,13 +183,13 @@ def chapter4():
     assert cut_ranks(T) == (a * b, b * c, c * a)
     # Projecting W at C onto e_1 leaves a wire between A and B (in another basis).
     assert np.linalg.matrix_rank(W[:, :, 0]) == 2
-    # Joining E_AB(2) and E_BC(2) at B (keep agreeing bits) gives the shared bit.
+    # Joining E_AB(2) and E_BC(2) at B (keep agreeing bits) gives the diagonal bit.
     pair = np.einsum('ab,cd->abcd', np.eye(2), np.eye(2))  # indices a(A), b(B1), c(B2), d(C)
     keep = np.zeros((2, 2, 2))  # B: (b, c) -> s if b = c = s
     for s in range(2):
         keep[s, s, s] = 1
-    assert np.array_equal(np.einsum('abcd,sbc->asd', pair, keep), shared(2))
-    print('Chapter 4: h(1/3) = log2 3 - 2/3 = 0.918, gauge points of T_{2,3,4} are (6,12,8), two wires make a shared bit.')
+    assert np.array_equal(np.einsum('abcd,sbc->asd', pair, keep), diagonal(2))
+    print('Chapter 4: h(1/3) = log2 3 - 2/3 = 0.918, gauge points of T_{2,3,4} are (6,12,8), two wires make a diagonal bit.')
 
 
 def width(points, steps=20000):
@@ -216,9 +216,9 @@ def chapter5():
     rng = np.random.default_rng(5)
     g = rng.normal(size=400000)
     assert abs(np.sqrt(2 * np.pi) * np.maximum(0, 3 * g).mean() - 3) < 0.02
-    # Flattening rank of a product of shared labels is the product of crossing dimensions.
-    X = np.einsum('ab,c->abc', np.eye(3), np.ones(1))            # label on {A, B}, d = 3
-    Y = np.einsum('a,bc->abc', np.ones(1), np.eye(2))            # label on {B, C}, d = 2
+    # Flattening rank of a product of diagonal tensors is the product of crossing dimensions.
+    X = np.einsum('ab,c->abc', np.eye(3), np.ones(1))            # diagonal on {A, B}, d = 3
+    Y = np.einsum('a,bc->abc', np.ones(1), np.eye(2))            # diagonal on {B, C}, d = 2
     assert cut_ranks(kron3(X, Y)) == (3, 6, 2)
     # Three collinear sites: the direct sum has rank d+1 on both kinds of cut, and 2 log(d+1) > log d + 2.
     for d in range(2, 30):
@@ -226,7 +226,7 @@ def chapter5():
     assert np.isclose(2 * np.log2(3), 3.1699, atol=1e-4)
     # Square with two midline cuts: geometric means sqrt2, sqrt2 and 3 for U, V, U+V.
     assert np.isclose(np.sqrt(2 * 1), np.sqrt(2)) and np.sqrt(3 * 3) == 3
-    print('Chapter 5: wire = length, 3-4-5 triangle has width 6, range = half the projected sides, cut ranks of label products multiply.')
+    print('Chapter 5: wire = length, 3-4-5 triangle has width 6, range = half the projected sides, cut ranks of diagonal products multiply.')
 
 
 def chapter6():
@@ -243,9 +243,9 @@ def chapter6():
         ab, bc, ca = d
         arms = ((ab + ca - bc) / 2, (ab + bc - ca) / 2, (bc + ca - ab) / 2)
         assert min(arms) >= 0 and np.isclose(sum(arms), sum(d) / 2)
-    # Unit arms: perimeter 6, shared bit 8/3 gives 9/4; extreme point: arms 3/8, wires 3/4, perimeter 9/4.
+    # Unit arms: perimeter 6, diagonal bit 8/3 gives 9/4; extreme point: arms 3/8, wires 3/4, perimeter 9/4.
     assert np.isclose(6 / (8 / 3), 9 / 4) and np.isclose(3 * 0.75, 9 / 4) and np.isclose(1 / (9 / 8), 8 / 9)
-    print('Chapter 6: 1 <= 3/2 <= sqrt3, copying beyond C costs at most 0.93, a tripod with shared bit 8/3 gives 9/4.')
+    print('Chapter 6: 1 <= 3/2 <= sqrt3, copying beyond C costs at most 0.93, a tripod with diagonal bit 8/3 gives 9/4.')
 
 
 def reduced_spectrum(T, party):
@@ -256,7 +256,7 @@ def reduced_spectrum(T, party):
 
 def chapter7():
     assert np.allclose(reduced_spectrum(W, 0), [2 / 3, 1 / 3])
-    assert np.allclose(reduced_spectrum(shared(2), 1), [0.5, 0.5])
+    assert np.allclose(reduced_spectrum(diagonal(2), 1), [0.5, 0.5])
     epr = np.einsum('ab,c->abc', np.eye(2), e(0, 2))
     lam = [reduced_spectrum(epr, p)[0] for p in range(3)]
     assert np.allclose(lam, [0.5, 0.5, 1]) and np.isclose(sum(lam), 2)
@@ -311,7 +311,7 @@ def chapter9():
     x = {'AB': .5, 'BC': .5, 'CA': .5}
     assert x['AB'] + x['CA'] >= 1 and x['AB'] + x['BC'] >= 1 and x['BC'] + x['CA'] >= 1 and sum(x.values()) == 1.5
     assert round(2 / np.log2(7), 2) == 0.71 and round(2 / 2.371, 2) == 0.84 and round(8 / 9, 2) == 0.89
-    # A path of three EPR pairs on a square makes a four-party shared bit.
+    # A path of three EPR pairs on a square makes a four-party diagonal bit.
     path = np.einsum('ab,cd,ef->abcdef', np.eye(2), np.eye(2), np.eye(2))  # A, B1, B2, C1, C2, D
     keep = np.zeros((2, 2, 2)); keep[0, 0, 0] = keep[1, 1, 1] = 1
     ghz4 = np.einsum('abcdef,sbc,tde->astf', path, keep, keep)
@@ -321,7 +321,7 @@ def chapter9():
     pent = [(np.cos(2 * np.pi * k / 5), np.sin(2 * np.pi * k / 5)) for k in range(5)]
     side = np.hypot(pent[0][0] - pent[1][0], pent[0][1] - pent[1][1])
     assert np.isclose(width(pent) / side, 2.5, atol=1e-6)
-    print('Chapter 9: cut LP gives 3/2, round-trip efficiencies 0.71, 0.84, 0.89, three pairs make a four-party shared bit.')
+    print('Chapter 9: cut LP gives 3/2, round-trip efficiencies 0.71, 0.84, 0.89, three pairs make a four-party diagonal bit.')
 
 
 if __name__ == '__main__':

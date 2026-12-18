@@ -1,20 +1,20 @@
 [
   {
     "stem": "01-shared-labels",
-    "title": "Shared Labels",
-    "question": "What does it take to let several parties see the same label, and how does matrix multiplication fit in?",
+    "title": "Tensors on Index Sets",
+    "question": "What is a tensor as a function on a product of index sets, and how does matrix multiplication fit in?",
     "prerequisites": "Vectors, bases, and matrix multiplication.",
-    "example": "One label written in three notebooks, against three labels written in pairs around a triangle.",
-    "method": "Read a tensor as the list of label assignments that occur together, and read contraction as moving an index.",
-    "pitfall": "A label seen by three parties does not contain three independent pairwise labels.",
+    "example": "The diagonal tensor on three parties, against the triangle of three wires.",
+    "method": "Read a tensor through its support, a relation among the index sets, and read contraction as composition of relations.",
+    "pitfall": "The diagonal tensor on three parties does not contain the triangle of three wires.",
     "sections": [
       {
         "id": "section-1-1",
         "number": "1.1",
-        "title": "One label seen by several parties",
+        "title": "Tensors as functions on index sets",
         "subsections": [
-          "A tensor records which labels occur together",
-          "Independent labels multiply"
+          "A tensor is a function on a product of index sets",
+          "Tensor products multiply index sets"
         ]
       },
       {
@@ -22,8 +22,8 @@
         "number": "1.2",
         "title": "Wires",
         "subsections": [
-          "A wire is an identity matrix",
-          "Contracting with a wire moves an index"
+          "A wire is the graph of the identity",
+          "Contraction composes relations"
         ]
       },
       {
@@ -43,7 +43,7 @@
     "title": "What Local Maps Can Do",
     "question": "Which tensors can be turned into which by maps acting separately at each party?",
     "prerequisites": "Chapter 1; matrix rank and determinants.",
-    "example": "The shared bit, a wire, the W tensor, and the matrix tensor for two-by-two matrices.",
+    "example": "The diagonal bit, a wire, the W tensor, and the matrix tensor for two-by-two matrices.",
     "method": "Prove a conversion by exhibiting local maps; rule one out with a quantity that local maps cannot increase.",
     "pitfall": "Equal cut ranks do not make two tensors interconvertible.",
     "sections": [
@@ -53,7 +53,7 @@
         "title": "Restriction",
         "subsections": [
           "One linear map at each party",
-          "From a shared label to a wire"
+          "From a diagonal tensor to a wire"
         ]
       },
       {
@@ -61,7 +61,7 @@
         "number": "2.2",
         "title": "Rank",
         "subsections": [
-          "Rank is the size of the smallest shared label",
+          "Rank is the size of the smallest diagonal tensor",
           "Seven products for two-by-two matrices"
         ]
       },
@@ -89,11 +89,11 @@
   {
     "stem": "03-many-copies",
     "title": "Many Copies",
-    "question": "How many shared bits does each copy of a triangle of wires need?",
+    "question": "How many diagonal bits does each copy of a triangle of wires need?",
     "prerequisites": "Chapters 1 and 2.",
     "example": "Matrix tensors composing into larger ones, and many copies of the tensor W.",
     "method": "Measure a tensor by its cost per copy, and turn approximations into exact decompositions of powers by interpolation.",
-    "pitfall": "A tensor can need fewer shared bits per copy than its rank suggests: W has rank three but costs one shared bit per copy.",
+    "pitfall": "A tensor can need fewer diagonal bits per copy than its rank suggests: W has rank three but costs one diagonal bit per copy.",
     "sections": [
       {
         "id": "section-3-1",
@@ -119,7 +119,7 @@
         "title": "Asymptotic restriction",
         "subsections": [
           "Conversion with many copies",
-          "Shared bits per triangle"
+          "Diagonal bits per triangle"
         ]
       }
     ],
@@ -130,7 +130,7 @@
     "title": "The Asymptotic Spectrum",
     "question": "Which numbers can never increase under local maps?",
     "prerequisites": "Chapter 3; Shannon entropy of a probability distribution.",
-    "example": "Cut ranks, the support functionals, and the conversion between W and the shared bit.",
+    "example": "Cut ranks, the support functionals, and the conversion between W and the diagonal bit.",
     "method": "Rule out an asymptotic conversion with a number that is monotone, multiplicative, additive and normalized.",
     "pitfall": "Monotone numbers are not enough: rank is monotone but charges each copy of W for a term that many copies share.",
     "sections": [
@@ -171,7 +171,7 @@
     "prerequisites": "Chapter 4; integrals over angles.",
     "example": "Three parties at the corners of a 3-4-5 triangle, and three parties on a line.",
     "method": "Place the parties in the plane, average the logarithm of the cut rank over all lines, and test the result against the rules of a spectral point.",
-    "pitfall": "The cut average gives the right values on wires and shared labels but is not additive, so it is not a price.",
+    "pitfall": "The cut average gives the right values on wires and diagonal tensors but is not additive, so it is not a price.",
     "sections": [
       {
         "id": "section-5-1",
@@ -185,10 +185,10 @@
       {
         "id": "section-5-2",
         "number": "5.2",
-        "title": "The width of a shared label",
+        "title": "The width of a diagonal tensor",
         "subsections": [
           "The range of a projection",
-          "Products of shared labels"
+          "Products of diagonal tensors"
         ]
       },
       {
@@ -209,8 +209,8 @@
     "question": "Can a wire cost exactly its length?",
     "prerequisites": "Chapters 4 and 5.",
     "example": "The equilateral triangle, and a tripod with three equal arms.",
-    "method": "Compare the perimeter of the triangle of wires with the price of the shared label; their ratio bounds the exponent.",
-    "pitfall": "No Euclidean triangle proves more than ω ≥ 2: a Euclidean shared label costs as much as the tripod that carries its distances.",
+    "method": "Compare the perimeter of the triangle of wires with the price of the diagonal tensor; their ratio bounds the exponent.",
+    "pitfall": "No Euclidean triangle proves more than ω ≥ 2: a Euclidean diagonal tensor costs as much as the tripod that carries its distances.",
     "sections": [
       {
         "id": "section-6-1",
@@ -227,7 +227,7 @@
         "title": "The width is forced",
         "subsections": [
           "Bounds that hold for any prices",
-          "Copying a label"
+          "Extending a diagonal"
         ]
       },
       {
@@ -288,7 +288,7 @@
     "prerequisites": "Chapters 5 and 6; integers, determinants, and the numbers a + b√2.",
     "example": "A flattening approximated up to a small error and an error divisible by a power of two; the little Coppersmith–Winograd tensor.",
     "method": "Bound one minor from below by divisibility and from above by its size, and play the two bounds against each other.",
-    "pitfall": "Cut ranks are robust under both errors but cannot see that a sum of three wires is cheaper than a label shared by three.",
+    "pitfall": "Cut ranks are robust under both errors but cannot see that a sum of three wires is cheaper than the diagonal tensor on three parties.",
     "sections": [
       {
         "id": "section-8-1",
