@@ -315,3 +315,29 @@
   updateMeters();
   animId = requestAnimationFrame(loop);
 })();
+
+/* The map of fields: selecting a field shows its panel. Without this script every panel is shown in turn. */
+(() => {
+  'use strict';
+  const map = document.querySelector('.fields-map');
+  const panels = [...document.querySelectorAll('.field-panel')];
+  if (!map || !panels.length) return;
+  document.querySelector('.home-fields').classList.add('js-fields');
+  const regions = [...map.querySelectorAll('.fm-region')];
+  const show = (id, focus) => {
+    if (!panels.some(p => p.dataset.field === id)) return;
+    panels.forEach(p => { p.hidden = p.dataset.field !== id; });
+    regions.forEach(r => r.classList.toggle('is-selected', r.dataset.field === id));
+    if (focus) document.getElementById('h-' + id)?.focus?.();
+  };
+  regions.forEach(r => r.addEventListener('click', e => {
+    e.preventDefault();
+    show(r.dataset.field);
+    history.replaceState(null, '', '#field-' + r.dataset.field);
+    if (window.matchMedia('(max-width: 860px)').matches) document.getElementById('field-' + r.dataset.field).scrollIntoView({behavior: 'smooth', block: 'start'});
+  }));
+  const fromHash = () => show(location.hash.replace(/^#field-/, '') || regions.find(r => r.classList.contains('is-selected'))?.dataset.field);
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  if (!location.hash) show(regions.find(r => r.classList.contains('is-selected')).dataset.field);
+})();

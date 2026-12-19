@@ -119,3 +119,43 @@
   .home-interference{break-inside:avoid;background:transparent;box-shadow:none}
   .editorial .home-primary{background:transparent;color:var(--ink)}
 }
+
+/* The homepage as a map of the fields of quantum science (scripts/homepage.py, fields_home). */
+.home-fields{padding:clamp(24px,4vw,44px) 0 40px}
+.editorial .home-fields h1{font:400 clamp(28px,3.4vw,40px)/1.2 var(--reading-font);letter-spacing:-.025em;margin:0 0 12px}
+.fields-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);align-items:start}
+.fields-map{display:block;width:100%;height:auto;font-family:var(--sans)}
+.fm-region path{fill:var(--field);fill-opacity:.07;stroke:var(--field);stroke-opacity:.45;stroke-width:1.2;transition:fill-opacity .15s}
+.fm-region:hover path{fill-opacity:.13}
+.fm-region.is-selected path{fill-opacity:.17;stroke-opacity:.9;stroke-width:1.8}
+.fm-region:focus-visible{outline:none}
+.fm-region:focus-visible path{stroke:var(--ink);stroke-opacity:1;stroke-width:2.4}
+.fm-names{pointer-events:none}
+.fm-name{font:400 26px/1 var(--reading-font);fill:var(--field);letter-spacing:.01em}
+.fm-name tspan{fill-opacity:.7}
+.fm-name .fm-kicker{font:500 .5em var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.fm-narrow{display:none;font-size:44px}
+.fm-sub text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.fm-sub:hover text,.fm-sub:focus-visible text{text-decoration:underline}
+.fm-sub:focus-visible{outline:none}
+.field-panels{position:sticky;top:88px}
+.field-panel{border-top:3px solid var(--field);padding-top:16px}
+.field-panel+.field-panel{margin-top:40px}
+.js-fields .field-panel+.field-panel{margin-top:0}
+.field-panel[hidden]{display:none}
+.editorial .field-panel h2{font:400 26px/1.25 var(--reading-font);margin:0 0 10px}
+.field-panel>p{margin:0 0 14px;color:var(--ink-soft);font-size:14.5px;line-height:1.6}
+.editorial .field-panel h3{font:500 11.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.field-panel ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.45}
+.field-panel li+li{margin-top:6px}
+.field-panel a{color:var(--ink);text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.field-panel a:hover{text-decoration-color:currentColor}
+.field-open{margin:18px 0 0;font-size:14px}
+@media (max-width:860px){
+  .fields-layout{grid-template-columns:minmax(0,1fr)}
+  .field-panels{position:static}
+  .fm-sub text{display:none}
+  .fm-sub circle{r:5}
+  .fm-wide{display:none}
+  .fm-narrow{display:inline}
+}

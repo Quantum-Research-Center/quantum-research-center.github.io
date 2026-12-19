@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from homepage import opening as homepage_opening
+from homepage import fields_home
 from conferences import render_conferences
 from companies import render_companies
 from paper_news import load_papers, long_date, paper_path
@@ -237,7 +237,9 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
     for source in ('index.html', 'news/index.html'):
         home = source == 'index.html'
         if home:
-            body = homepage_opening()
+            shell(source, 'Quantum Research Center', 'The fields of quantum science, with the courses, research questions and selected papers on this site for each.',
+                  fields_home(root, approved, paper_path, relative))
+            continue
         else:
             body = ('<header class="editorial-intro"><p class="eyebrow">Quantum Research Center / News</p>'
                     '<h1>Quantum News</h1><p>Summaries of reported results in quantum science, each with the source '

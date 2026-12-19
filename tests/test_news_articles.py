@@ -42,13 +42,12 @@ class NewsPublishingTests(unittest.TestCase):
             self.assertIn('/news/papers/', link.text)
         self.assertTrue(feed.findtext('channel/link').endswith('/news/papers/'))
         self.assertIn('<h1>Research Papers</h1>', output['news/papers/index.html'])
-        self.assertIn('news/articles/index.html', output['index.html'])
+        self.assertIn('articles/index.html', output['news/index.html'])
 
     def test_home_and_news_separate_news_from_explainers(self):
         from bs4 import BeautifulSoup
         output = self.render()
-        for source, archive in [('index.html', 'news/articles/index.html'),
-                                ('news/index.html', 'articles/index.html')]:
+        for source, archive in [('news/index.html', 'articles/index.html')]:
             with self.subTest(source=source):
                 page = BeautifulSoup(output[source], 'html.parser')
                 for ident, label in [('latest-news', 'News'), ('latest-explainers', 'Explainer')]:
@@ -187,7 +186,7 @@ class NewsPublishingTests(unittest.TestCase):
             (root / 'content/games.json').write_text(json.dumps({'intro': 'Games.', 'games': []}))
             output = {}
             news_articles.render_editorial(root, output, self.book, build.site_logo, build.social_meta, build.json_ld)
-            self.assertIn('Our first stories are on the way', output['index.html'])
+            self.assertIn('Our first stories are on the way', output['news/index.html'])
             self.assertIn('education/index.html', output['index.html'])
             self.assertEqual(ET.fromstring(output['news/articles/feed.xml']).findall('channel/item'), [])
 

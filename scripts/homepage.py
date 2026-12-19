@@ -157,3 +157,205 @@ def opening():
 <a href="research/index.html"><span class="home-path-number">03</span><div><h3>Follow an open question</h3><p>Explore research through its assumptions, mathematical models, and unanswered questions.</p></div><span aria-hidden="true">↗</span></a>
 </div></section>
 <div class="section-top home-current"><div><p class="eyebrow">From the field</p><h2>Discoveries &amp; perspectives</h2></div><a href="news/index.html">Visit the news desk ↗</a></div>'''
+
+
+# ---------------------------------------------------------------------------
+# The homepage as a map of the fields of quantum science.
+#
+# The six fields are the continents of the quantum map (content/quantum-map/world.json), drawn with their
+# coastlines and their subfields at the map's own positions, so the homepage is the map's overview. Each
+# field has one panel: its description, the courses whose chapters the crosswalk places in it, its research
+# questions, and the latest selected papers placed in it. Selecting a field on the map shows its panel.
+
+import html as _html
+import json as _json
+from collections import Counter as _Counter
+
+_RESEARCH = {'foundations-of-quantum-mechanics': 'quantum-mechanics', 'quantum-computation': 'quantum-computing',
+             'quantum-information': 'quantum-information', 'quantum-technology': 'quantum-technology'}
+_UNIT = 64          # map coordinates (0..65536) per SVG unit
+_SUB_FONT = 13    # subfield label size, SVG units
+_CHAR = 0.56        # average glyph width, in ems, used to keep labels apart
+
+
+def _esc(s):
+    return _html.escape(str(s), quote=True)
+
+
+def _field_data(root, approved, paper_path):
+    qm = root / 'content/quantum-map'
+    world = _json.loads((qm / 'world.json').read_text())
+    places = {w['id']: w for w in world}
+    for f in sorted((qm / 'places').glob('*.json')):
+        for p in _json.loads(f.read_text()):
+            places[p['id']] = p
+
+    def field(i):
+        while i in places and places[i].get('parent'):
+            i = places[i]['parent']
+        return i if i in places and places[i].get('kind') == 'continent' else None
+
+    crosswalk = _json.loads((qm / 'crosswalk.json').read_text())
+    votes = {}
+    for page, ids in crosswalk.items():
+        parts = page.split('/')
+        if parts[0] == 'education' and len(parts) > 2:
+            votes.setdefault('/'.join(parts[:2]), _Counter()).update(field(i) for i in ids)
+    courses = {}
+    for c in _json.loads((root / 'content/courses.json').read_text()):
+        tally = votes.get('/'.join(c['path'].split('/')[:2]))
+        if tally:
+            courses.setdefault(tally.most_common(1)[0][0], []).append(c)
+
+    research = {}
+    for cat in _json.loads((root / 'content/research.json').read_text())['categories']:
+        fid = _RESEARCH.get(cat['id'])
+        for q in cat.get('children', []):
+            path = f"research/{cat['id']}/{q['id']}/index.html"
+            if fid and (root / path).exists():
+                research.setdefault(fid, []).append((q['title'], path))
+
+    papers = {}
+    for p in approved:
+        for fid in dict.fromkeys(field(i) for i in crosswalk.get(paper_path(p), [])):
+            if fid and len(papers.setdefault(fid, [])) < 2:
+                papers[fid].append(p)
+
+    subfields = {}
+    for p in places.values():
+        if p.get('kind') == 'subfield' and p.get('pos'):
+            subfields.setdefault(p['parent'], []).append(p)
+    return world, courses, research, papers, subfields
+
+
+def _centroid(points):
+    a = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
+        cross = x0 * y1 - x1 * y0
+        a += cross
+        cx += (x0 + x1) * cross
+        cy += (y0 + y1) * cross
+    return (cx / (3 * a), cy / (3 * a)) if a else points[0]
+
+
+def _inside(pt, poly):
+    x, y = pt
+    hit = False
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            hit = not hit
+    return hit
+
+
+def _overlaps(a, b, m=0):
+    return a[0] < b[2] + m and b[0] < a[2] + m and a[1] < b[3] + m and b[1] < a[3] + m
+
+
+def _label_boxes(subs):
+    """Place each subfield's label beside its dot, right if it fits, else left, else nudged up or down.
+
+    subs: (x, y, name) in SVG units. Returns (box, anchor, x, y) per label, box = (x0, y0, x1, y1)."""
+    h = _SUB_FONT
+    dots = [(x - 4, y - 4, x + 4, y + 4) for x, y, _ in subs]
+    placed, out = [], {}
+    for k, (x, y, name) in sorted(enumerate(subs), key=lambda e: (e[1][1], e[1][0])):
+        w = len(name) * _SUB_FONT * _CHAR
+        best = None
+        for dy in (0, -6, 6, -12, 12, -18, 18, -24, 24):
+            for side in (1, -1):
+                x0 = x + 7 if side == 1 else x - 7 - w
+                box = (x0, y - h / 2 + dy, x0 + w, y + h / 2 + dy)
+                if not any(_overlaps(box, b, 1) for b in placed + [d for j, d in enumerate(dots) if j != k]):
+                    best = (box, 'start' if side == 1 else 'end', x + 7 * side, y + h * 0.35 + dy)
+                    break
+            if best:
+                break
+        best = best or ((x + 7, y - h / 2, x + 7 + w, y + h / 2), 'start', x + 7, y + h * 0.35)
+        placed.append(best[0])
+        out[k] = best
+    return [out[k] for k in range(len(subs))]
+
+
+def _name_spot(name, poly, taken, size):
+    """A point inside the region where the field's name, centred there, crosses no subfield label."""
+    first, _, rest = name.partition(' ')
+    w = max(len(first), len(rest)) * size * 0.52
+    cx, cy = _centroid(poly)
+    xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+    best = None
+    for gx in range(int(min(xs)), int(max(xs)), 8):
+        for gy in range(int(min(ys)), int(max(ys)), 8):
+            box = (gx - w / 2, gy - size * 0.8, gx + w / 2, gy + size * 1.45)
+            corners = [(box[0], box[1]), (box[2], box[1]), (box[0], box[3]), (box[2], box[3])]
+            if not _inside((gx, gy), poly):
+                continue
+            # Crossing a label costs most, leaving the region next, distance from the centre least.
+            clash = sum(max(0, min(box[2], t[2] + 6) - max(box[0], t[0] - 6)) * max(0, min(box[3], t[3] + 6) - max(box[1], t[1] - 6))
+                        for t in taken)
+            outside = sum(not _inside(c, poly) for c in corners)
+            d = clash * 100 + outside * 1e5 + (gx - cx) ** 2 + (gy - cy) ** 2
+            if best is None or d < best[0]:
+                best = (d, gx, gy)
+    return (best[1], best[2]) if best else (cx, cy)
+
+
+def _map_svg(world, subfields, selected):
+    def u(v):
+        return v / _UNIT
+    xs = [u(p[0]) for c in world for p in c['coastline']]
+    ys = [u(p[1]) for c in world for p in c['coastline']]
+    pad = 24
+    box = (min(xs) - pad, min(ys) - pad, max(xs) - min(xs) + 2 * pad, max(ys) - min(ys) + 2 * pad)
+    subs = [(u(s['pos'][0]), u(s['pos'][1]), s, c) for c in world for s in subfields.get(c['id'], [])]
+    spots = _label_boxes([(x, y, s['name']) for x, y, s, _ in subs])
+    dot_boxes = [(x - 6, y - 6, x + 6, y + 6) for x, y, *_ in subs]
+    taken = [b for b, *_ in spots] + dot_boxes
+    regions, names, dots = '', '', ''
+    for c in world:
+        pts = [(u(x), u(y)) for x, y in c['coastline'][::3]]
+        d = 'M' + 'L'.join(f'{x:.0f} {y:.0f}' for x, y in pts) + 'Z'
+        on = ' is-selected' if c['id'] == selected else ''
+        regions += (f'<a class="fm-region{on}" href="#field-{c["id"]}" data-field="{c["id"]}" style="--field:var({c["colour"]})">'
+                    f'<title>{_esc(c["name"])}</title><path d="{d}"/></a>')
+        first, _, rest = c['name'].partition(' ')
+        for cls, size, avoid in (('fm-wide', 26, taken), ('fm-narrow', 44, dot_boxes)):
+            nx, ny = _name_spot(c['name'], pts, avoid, size)
+            if cls == 'fm-wide':
+                w = max(len(first), len(rest)) * size * 0.52
+                taken.append((nx - w / 2, ny - size * 0.8, nx + w / 2, ny + size * 1.45))
+            names += (f'<text class="fm-name {cls}" x="{nx:.0f}" y="{ny:.0f}" text-anchor="middle" style="--field:var({c["colour"]})">'
+                      f'<tspan class="fm-kicker">{_esc(first)}</tspan><tspan x="{nx:.0f}" dy="1.1em">{_esc(rest)}</tspan></text>')
+    for (x, y, s, c), (_, anchor, tx, ty) in zip(subs, spots):
+        dots += (f'<a class="fm-sub" href="quantum-map/index.html#place={_esc(s["id"])}"><circle cx="{x:.0f}" cy="{y:.0f}" r="3" '
+                 f'style="fill:var({c["colour"]})"/><text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anchor}">{_esc(s["name"])}</text></a>')
+    return (f'<svg class="fields-map" viewBox="{box[0]:.0f} {box[1]:.0f} {box[2]:.0f} {box[3]:.0f}" role="img" '
+            f'aria-labelledby="home-title">{regions}<g class="fm-names" aria-hidden="true">{names}</g><g class="fm-dots">{dots}</g></svg>')
+
+
+def fields_home(root, approved, paper_path, relative):
+    """The homepage body: the map of the six fields beside the panel of the selected field."""
+    if not (root / 'content/quantum-map/world.json').exists():   # a site without the map: plain section links
+        return ('<section class="home-fields" aria-labelledby="home-title"><h1 id="home-title">Fields of quantum science</h1><p>'
+                + ' · '.join(f'<a href="{p}">{t}</a>' for t, p in (('Courses', 'education/index.html'), ('Research', 'research/index.html'),
+                                                                   ('Map', 'quantum-map/index.html'), ('News', 'news/index.html')))
+                + '</p></section>')
+    world, courses, research, papers, subfields = _field_data(root, approved, paper_path)
+    centre = next((w for w in world if w['pos'] == [32768, 32768]), world[0])
+    panels = ''
+    for f in [centre, *(w for w in world if w is not centre)]:
+        fid = f['id']
+        rows = []
+        if courses.get(fid):
+            rows.append(('Courses', ''.join(f'<li><a href="{_esc(c["path"])}">{_esc(c["title"])}</a></li>' for c in courses[fid])))
+        if research.get(fid):
+            rows.append(('Research', ''.join(f'<li><a href="{_esc(p)}">{_esc(t)}</a></li>' for t, p in research[fid])))
+        if papers.get(fid):
+            rows.append(('Recent papers', ''.join(
+                f'<li><a href="{_esc(relative(paper_path(p), "index.html"))}">{_esc(p["title"])}</a></li>' for p in papers[fid])))
+        panels += (f'<section class="field-panel" id="field-{fid}" data-field="{fid}" style="--field:var({f["colour"]})" aria-labelledby="h-{fid}">'
+                   f'<h2 id="h-{fid}">{_esc(f["name"])}</h2><p>{_esc(f["summary"])}</p>'
+                   + ''.join(f'<h3>{k}</h3><ul>{v}</ul>' for k, v in rows)
+                   + f'<p class="field-open"><a href="quantum-map/index.html#place={fid}">Open {_esc(f["name"].lower())} on the map</a></p></section>')
+    return ('<section class="home-fields" aria-labelledby="home-title"><h1 id="home-title">Fields of quantum science</h1>'
+            '<div class="fields-layout"><div class="fields-figure">' + _map_svg(world, subfields, centre['id'])
+            + '</div><div class="field-panels">' + panels + '</div></div></section>')
