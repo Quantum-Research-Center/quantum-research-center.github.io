@@ -168,7 +168,9 @@ def opening():
 # questions, and the latest selected papers placed in it. Selecting a field on the map shows its panel.
 
 import html as _html
+import itertools as _itertools
 import json as _json
+import math as _math
 from collections import Counter as _Counter
 
 _RESEARCH = {'foundations-of-quantum-mechanics': 'quantum-mechanics', 'quantum-computation': 'quantum-computing',
@@ -225,7 +227,24 @@ def _field_data(root, approved, paper_path):
     for p in places.values():
         if p.get('kind') == 'subfield' and p.get('pos'):
             subfields.setdefault(p['parent'], []).append(p)
-    return world, courses, research, papers, subfields
+    # What the site has in each subfield: course chapters and research questions placed in it.
+    def subfield(i):
+        while i in places and places[i].get('kind') != 'subfield' and places[i].get('parent'):
+            i = places[i]['parent']
+        return i if places.get(i, {}).get('kind') == 'subfield' else None
+    material = {}
+    for page, ids in crosswalk.items():
+        kind = 0 if page.startswith('education/') else 1 if page.startswith('research/') else None
+        if kind is None or page.endswith('/index.html') and kind == 0:
+            continue
+        for sid in {subfield(i) for i in ids} - {None}:
+            material.setdefault(sid, [0, 0])[kind] += 1
+    # Threads of the map that pass through two fields join them.
+    links = _Counter()
+    for t in _json.loads((qm / 'threads.json').read_text()):
+        for pair in _itertools.combinations(sorted({field(s[0]) for s in t['stations']} - {None}), 2):
+            links[pair] += 1
+    return world, courses, research, papers, subfields, material, links
 
 
 def _centroid(points):
@@ -251,33 +270,39 @@ def _overlaps(a, b, m=0):
     return a[0] < b[2] + m and b[0] < a[2] + m and a[1] < b[3] + m and b[1] < a[3] + m
 
 
-def _label_boxes(subs):
+def _label_boxes(subs, size=None):
     """Place each subfield's label beside its dot, right if it fits, else left, else nudged up or down.
 
-    subs: (x, y, name) in SVG units. Returns (box, anchor, x, y) per label, box = (x0, y0, x1, y1)."""
-    h = _SUB_FONT
-    dots = [(x - 4, y - 4, x + 4, y + 4) for x, y, _ in subs]
+    subs: (x, y, name) or (x, y, name, dot radius) in SVG units. Returns (box, anchor, x, y) per label,
+    box = (x0, y0, x1, y1)."""
+    size = size or _SUB_FONT
+    h = size
+    radius = [t[3] if len(t) > 3 else 4 for t in subs]
+    dots = [(t[0] - r, t[1] - r, t[0] + r, t[1] + r) for t, r in zip(subs, radius)]
     placed, out = [], {}
-    for k, (x, y, name) in sorted(enumerate(subs), key=lambda e: (e[1][1], e[1][0])):
-        w = len(name) * _SUB_FONT * _CHAR
+    for k, (x, y, name, *_) in sorted(enumerate(subs), key=lambda e: (e[1][1], e[1][0])):
+        gap = radius[k] + 3
+        w = len(name) * size * _CHAR
         best = None
         for dy in (0, -6, 6, -12, 12, -18, 18, -24, 24):
             for side in (1, -1):
-                x0 = x + 7 if side == 1 else x - 7 - w
+                x0 = x + gap if side == 1 else x - gap - w
                 box = (x0, y - h / 2 + dy, x0 + w, y + h / 2 + dy)
                 if not any(_overlaps(box, b, 1) for b in placed + [d for j, d in enumerate(dots) if j != k]):
-                    best = (box, 'start' if side == 1 else 'end', x + 7 * side, y + h * 0.35 + dy)
+                    best = (box, 'start' if side == 1 else 'end', x + gap * side, y + h * 0.35 + dy)
                     break
             if best:
                 break
-        best = best or ((x + 7, y - h / 2, x + 7 + w, y + h / 2), 'start', x + 7, y + h * 0.35)
+        best = best or ((x + gap, y - h / 2, x + gap + w, y + h / 2), 'start', x + gap, y + h * 0.35)
         placed.append(best[0])
         out[k] = best
     return [out[k] for k in range(len(subs))]
 
 
-def _name_spot(name, poly, taken, size):
-    """A point inside the region where the field's name, centred there, crosses no subfield label."""
+def _name_spot(name, poly, taken, size, bounds=None):
+    """A point inside the region where the field's name, centred there, crosses no subfield label.
+
+    bounds (x0, y0, x1, y1), when given, is the figure's frame: the name never leaves it."""
     first, _, rest = name.partition(' ')
     w = max(len(first), len(rest)) * size * 0.52
     cx, cy = _centroid(poly)
@@ -293,24 +318,33 @@ def _name_spot(name, poly, taken, size):
             clash = sum(max(0, min(box[2], t[2] + 6) - max(box[0], t[0] - 6)) * max(0, min(box[3], t[3] + 6) - max(box[1], t[1] - 6))
                         for t in taken)
             outside = sum(not _inside(c, poly) for c in corners)
-            d = clash * 100 + outside * 1e5 + (gx - cx) ** 2 + (gy - cy) ** 2
+            framed = not bounds or (box[0] >= bounds[0] and box[2] <= bounds[2] and box[1] >= bounds[1] and box[3] <= bounds[3])
+            d = clash * 100 + outside * 1e5 + (0 if framed else 1e15) + (gx - cx) ** 2 + (gy - cy) ** 2
             if best is None or d < best[0]:
                 best = (d, gx, gy)
     return (best[1], best[2]) if best else (cx, cy)
 
 
-def _map_svg(world, subfields, selected):
+def _plural(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def _map_svg(world, subfields, selected, material, links):
     def u(v):
         return v / _UNIT
     xs = [u(p[0]) for c in world for p in c['coastline']]
     ys = [u(p[1]) for c in world for p in c['coastline']]
     pad = 24
     box = (min(xs) - pad, min(ys) - pad, max(xs) - min(xs) + 2 * pad, max(ys) - min(ys) + 2 * pad)
-    subs = [(u(s['pos'][0]), u(s['pos'][1]), s, c) for c in world for s in subfields.get(c['id'], [])]
-    spots = _label_boxes([(x, y, s['name']) for x, y, s, _ in subs])
-    dot_boxes = [(x - 6, y - 6, x + 6, y + 6) for x, y, *_ in subs]
+    subs = []
+    for c in world:
+        for s in subfields.get(c['id'], []):
+            n = sum(material.get(s['id'], (0, 0)))
+            subs.append((u(s['pos'][0]), u(s['pos'][1]), s, c, n, 3 + 1.3 * _math.sqrt(min(n, 30)) if n else 3.2))
+    spots = _label_boxes([(x, y, s['name'], r) for x, y, s, _, _, r in subs])
+    dot_boxes = [(x - r - 2, y - r - 2, x + r + 2, y + r + 2) for x, y, *_, r in subs]
     taken = [b for b, *_ in spots] + dot_boxes
-    regions, names, dots = '', '', ''
+    regions, names, dots, anchor = '', '', '', {}
     for c in world:
         pts = [(u(x), u(y)) for x, y in c['coastline'][::3]]
         d = 'M' + 'L'.join(f'{x:.0f} {y:.0f}' for x, y in pts) + 'Z'
@@ -319,17 +353,34 @@ def _map_svg(world, subfields, selected):
                     f'<title>{_esc(c["name"])}</title><path d="{d}"/></a>')
         first, _, rest = c['name'].partition(' ')
         for cls, size, avoid in (('fm-wide', 26, taken), ('fm-narrow', 44, dot_boxes)):
-            nx, ny = _name_spot(c['name'], pts, avoid, size)
+            nx, ny = _name_spot(c['name'], pts, avoid, size, (box[0], box[1], box[0] + box[2], box[1] + box[3]))
             if cls == 'fm-wide':
                 w = max(len(first), len(rest)) * size * 0.52
                 taken.append((nx - w / 2, ny - size * 0.8, nx + w / 2, ny + size * 1.45))
+                anchor[c['id']] = (nx, ny + size * 0.35)
             names += (f'<text class="fm-name {cls}" x="{nx:.0f}" y="{ny:.0f}" text-anchor="middle" style="--field:var({c["colour"]})">'
                       f'<tspan class="fm-kicker">{_esc(first)}</tspan><tspan x="{nx:.0f}" dy="1.1em">{_esc(rest)}</tspan></text>')
-    for (x, y, s, c), (_, anchor, tx, ty) in zip(subs, spots):
-        dots += (f'<a class="fm-sub" href="quantum-map/index.html#place={_esc(s["id"])}"><circle cx="{x:.0f}" cy="{y:.0f}" r="3" '
-                 f'style="fill:var({c["colour"]})"/><text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anchor}">{_esc(s["name"])}</text></a>')
+    # Threads between fields, drawn only for the selected field: a bowed line, thicker for more threads.
+    arcs, top = '', max(links.values(), default=1)
+    for (a, b), n in sorted(links.items()):
+        if a not in anchor or b not in anchor:
+            continue
+        (x0, y0), (x1, y1) = anchor[a], anchor[b]
+        length = _math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / length, (y1 - y0) / length
+        x0, y0, x1, y1 = x0 + ux * 46, y0 + uy * 46, x1 - ux * 46, y1 - uy * 46   # stop short of the names
+        cx, cy = (x0 + x1) / 2 - uy * length * 0.14, (y0 + y1) / 2 + ux * length * 0.14
+        arcs += (f'<path class="fm-link" data-touches="{a} {b}" d="M{x0:.0f} {y0:.0f}Q{cx:.0f} {cy:.0f} {x1:.0f} {y1:.0f}" '
+                 f'stroke-width="{0.8 + 2.4 * n / top:.1f}"><title>{_plural(n, "thread")} of the map run through both fields</title></path>')
+    for (x, y, s, c, n, r), (_, side, tx, ty) in zip(subs, spots):
+        ch, qs = material.get(s['id'], (0, 0))
+        held = ', '.join(t for t in (ch and _plural(ch, 'course chapter'), qs and _plural(qs, 'research question')) if t) or 'nothing on this site yet'
+        dots += (f'<a class="fm-sub{"" if n else " is-empty"}" href="quantum-map/index.html#place={_esc(s["id"])}">'
+                 f'<title>{_esc(s["name"])}: {held}</title><circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" '
+                 f'style="--field:var({c["colour"]})"/><text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{side}">{_esc(s["name"])}</text></a>')
     return (f'<svg class="fields-map" viewBox="{box[0]:.0f} {box[1]:.0f} {box[2]:.0f} {box[3]:.0f}" role="img" '
-            f'aria-labelledby="home-title">{regions}<g class="fm-names" aria-hidden="true">{names}</g><g class="fm-dots">{dots}</g></svg>')
+            f'aria-labelledby="home-title">{regions}<g class="fm-links">{arcs}</g>'
+            f'<g class="fm-names" aria-hidden="true">{names}</g><g class="fm-dots">{dots}</g></svg>')
 
 
 def fields_home(root, approved, paper_path, relative):
@@ -339,7 +390,8 @@ def fields_home(root, approved, paper_path, relative):
                 + ' · '.join(f'<a href="{p}">{t}</a>' for t, p in (('Courses', 'education/index.html'), ('Research', 'research/index.html'),
                                                                    ('Map', 'quantum-map/index.html'), ('News', 'news/index.html')))
                 + '</p></section>')
-    world, courses, research, papers, subfields = _field_data(root, approved, paper_path)
+    world, courses, research, papers, subfields, material, links = _field_data(root, approved, paper_path)
+    names = {w['id']: w['name'] for w in world}
     centre = next((w for w in world if w['pos'] == [32768, 32768]), world[0])
     panels = ''
     for f in [centre, *(w for w in world if w is not centre)]:
@@ -349,6 +401,11 @@ def fields_home(root, approved, paper_path, relative):
             rows.append(('Courses', ''.join(f'<li><a href="{_esc(c["path"])}">{_esc(c["title"])}</a></li>' for c in courses[fid])))
         if research.get(fid):
             rows.append(('Research', ''.join(f'<li><a href="{_esc(p)}">{_esc(t)}</a></li>' for t, p in research[fid])))
+        partners = sorted(((n, b if a == fid else a) for (a, b), n in links.items() if fid in (a, b)), reverse=True)
+        if partners:
+            rows.append(('Threads shared with', ''.join(
+                f'<li><a href="#field-{o}" data-field="{o}">{_esc(names[o])}</a> <span class="field-count">{_plural(n, "thread")}</span></li>'
+                for n, o in partners)))
         if papers.get(fid):
             rows.append(('Recent papers', ''.join(
                 f'<li><a href="{_esc(relative(paper_path(p), "index.html"))}">{_esc(p["title"])}</a></li>' for p in papers[fid])))
@@ -356,6 +413,6 @@ def fields_home(root, approved, paper_path, relative):
                    f'<h2 id="h-{fid}">{_esc(f["name"])}</h2><p>{_esc(f["summary"])}</p>'
                    + ''.join(f'<h3>{k}</h3><ul>{v}</ul>' for k, v in rows)
                    + f'<p class="field-open"><a href="quantum-map/index.html#place={fid}">Open {_esc(f["name"].lower())} on the map</a></p></section>')
-    return ('<section class="home-fields" aria-labelledby="home-title"><h1 id="home-title">Fields of quantum science</h1>'
-            '<div class="fields-layout"><div class="fields-figure">' + _map_svg(world, subfields, centre['id'])
+    return ('<section class="home-fields" aria-labelledby="home-title"><h1 id="home-title" class="visually-hidden">Fields of quantum science</h1>'
+            '<div class="fields-layout"><div class="fields-figure">' + _map_svg(world, subfields, centre['id'], material, links)
             + '</div><div class="field-panels">' + panels + '</div></div></section>')

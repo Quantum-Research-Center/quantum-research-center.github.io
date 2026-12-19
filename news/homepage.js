@@ -328,6 +328,7 @@
     if (!panels.some(p => p.dataset.field === id)) return;
     panels.forEach(p => { p.hidden = p.dataset.field !== id; });
     regions.forEach(r => r.classList.toggle('is-selected', r.dataset.field === id));
+    map.querySelectorAll('[data-touches]').forEach(m => m.classList.toggle('is-near', m.dataset.touches.split(' ').includes(id)));
     if (focus) document.getElementById('h-' + id)?.focus?.();
   };
   regions.forEach(r => r.addEventListener('click', e => {
@@ -336,6 +337,13 @@
     history.replaceState(null, '', '#field-' + r.dataset.field);
     if (window.matchMedia('(max-width: 860px)').matches) document.getElementById('field-' + r.dataset.field).scrollIntoView({behavior: 'smooth', block: 'start'});
   }));
+  document.querySelector('.field-panels').addEventListener('click', e => {
+    const link = e.target.closest('a[data-field]');
+    if (!link) return;
+    e.preventDefault();
+    show(link.dataset.field);
+    history.replaceState(null, '', '#field-' + link.dataset.field);
+  });
   const fromHash = () => show(location.hash.replace(/^#field-/, '') || regions.find(r => r.classList.contains('is-selected'))?.dataset.field);
   window.addEventListener('hashchange', fromHash);
   fromHash();

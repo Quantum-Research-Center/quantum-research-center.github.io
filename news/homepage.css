@@ -135,6 +135,11 @@
 .fm-name tspan{fill-opacity:.7}
 .fm-name .fm-kicker{font:500 .5em var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .fm-narrow{display:none;font-size:44px}
+.fm-sub circle{fill:var(--field);stroke:var(--paper);stroke-width:1.5px}
+.fm-sub.is-empty circle{fill:var(--paper);stroke:var(--field);stroke-width:1.4px}
+.fm-sub.is-empty text{fill:var(--muted)}
+.fm-link{fill:none;stroke:var(--ink);stroke-linecap:round;opacity:0;transition:opacity .2s;pointer-events:none}
+.fm-link.is-near{opacity:.22;pointer-events:stroke}
 .fm-sub text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
 .fm-sub:hover text,.fm-sub:focus-visible text{text-decoration:underline}
 .fm-sub:focus-visible{outline:none}
@@ -155,7 +160,7 @@
   .fields-layout{grid-template-columns:minmax(0,1fr)}
   .field-panels{position:static}
   .fm-sub text{display:none}
-  .fm-sub circle{r:5}
   .fm-wide{display:none}
   .fm-narrow{display:inline}
 }
+.field-count{color:var(--muted);font-size:12.5px;margin-left:4px}
