@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'education'))
 from site_navigation import site_navigation
 from news_articles import render_editorial, stream_nav
+from course_catalog import education_map
 from site_graph import render_site_graph
 from site_logo import site_logo  # noqa: E402  (shared with the course builds)
 from page_template import fill
@@ -158,18 +159,8 @@ def render(book):
          description='Research questions in four fields, each developed as a model, a worked calculation, and an account of what is established and what is not.')
     render_news(ROOT, page, outputs, book['url'])
     article_dates = render_editorial(ROOT, outputs, book, site_logo, social_meta, json_ld)
-    course_icons=['<circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="11" ry="4"/><path d="M16 16L23 7M16 3V29"/>', '<path d="M2 17C7 1 9 1 16 17S25 33 30 17M2 17H30"/>', '<path d="M2 9H30M2 23H30M16 9V23"/><circle cx="16" cy="9" r="2"/><rect x="12" y="19" width="8" height="8"/>', '<path d="M7 7L25 16L7 25Z"/><circle cx="7" cy="7" r="3"/><circle cx="25" cy="16" r="3"/><circle cx="7" cy="25" r="3"/>', '<rect x="8" y="8" width="16" height="16" rx="3"/><path d="M12 2V8M20 2V8M12 24V30M20 24V30M2 12H8M2 20H8M24 12H30M24 20H30"/>']
-    course_icons=dict(zip(('education/computing/index.html','education/algorithms/index.html','education/programming/index.html','education/information/index.html','education/hardware/index.html'),course_icons))
-    course_icons['education/foundations/index.html']='<circle cx="16" cy="16" r="3"/><ellipse cx="16" cy="16" rx="13" ry="5"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" transform="rotate(120 16 16)"/>'
-    course_list=''
-    offset=0
-    for level,label in course_levels:
-        group=[course for course in courses if course['level']==level]
-        cards=''.join(f'<li class="course-card"><a class="course-link" href="{esc(relative(course["path"], "education/index.html"))}"><span class="course-index" aria-hidden="true"><svg class="course-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">{course_icons.get(course["path"], course_icons["education/foundations/index.html"])}</svg>{i:02}</span><div class="course-copy"><h3>{esc(course["title"])}</h3><p>{esc(course.get("summary",course["description"]))}</p></div><span class="course-arrow" aria-hidden="true">↗</span></a><details class="course-requirements"><summary>Prerequisites</summary><p>{esc(course["prerequisite"])}</p></details></li>' for i,course in enumerate(group,offset+1))
-        course_list+=f'<section class="catalog-group" id="{level}" aria-labelledby="{level}-heading"><div class="catalog-separator"><h2 id="{level}-heading">{label}</h2><span>{len(group)} course{"" if len(group)==1 else "s"}</span></div><ul class="course-list">'+cards+'</ul></section>'
-        offset+=len(group)
-    education='<div class="course-catalog"><header class="title-page"><p class="kicker">Education</p><h1>Courses in quantum science</h1><p class="subtitle">Course texts with worked examples and interactive experiments, from the qubit to error correction.</p></header><section id="courses" aria-labelledby="courses-heading"><div class="catalog-heading"><h2 id="courses-heading">The courses</h2><span>'+f'{len(courses):02} courses'+'</span></div>'+course_list+'<p class="catalog-note">Self-paced textbooks by Mithilesh Kumar. Courses are being developed; each course describes its current scope.</p></section><section class="catalog-learning" id="learning"><p class="kicker">Sequence</p><h2>How the courses connect</h2><p>The Basics courses cover quantum computing, algorithms, programming, information, and hardware. The advanced sequence begins with Quantum Foundations, continues with Quantum Information Theory, and develops reliable computation in Quantum Error Correction. Interpretations of Quantum Mechanics offers a parallel advanced path from Quantum Foundations into measurement, reality, and quantum observers. Quantum Experiments is another advanced course, connecting laboratory and thought experiments through interactive models and evidence. Tensor Geometry and Entanglement is a self-contained research course on the geometry of shared labels, connecting the matrix multiplication exponent with multipartite entanglement. Open the prerequisites above to find the right fit.</p><a href="../research/index.html">Research handbook <span aria-hidden="true">↗</span></a></section></div>'
-    page('education/index.html','Education',education,[('basics','Basics'),('advanced','Advanced'),('learning','Learning approach')])
+    education=education_map(ROOT,courses)
+    page('education/index.html','Education',education,[('course-map','Course map'),('course-panels','Courses')])
     for index,item in enumerate(entries):
         source=path(item)
         is_question=bool(item.get('manuscript'))

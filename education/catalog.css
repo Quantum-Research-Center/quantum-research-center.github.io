@@ -1,0 +1,31 @@
+/* The Education page as a map of learning paths (scripts/course_catalog.py). */
+.course-map .title-page{margin-bottom:8px}
+.course-map-wrap{margin:8px 0 28px}
+.course-map-figure{display:block;width:100%;height:auto;font-family:var(--sans);overflow:visible}
+.cm-head{font-size:11px;letter-spacing:.1em;text-transform:uppercase;fill:var(--muted)}
+.cm-edge{fill:none;stroke:var(--ink);stroke-opacity:.28;stroke-width:1.3;transition:stroke-opacity .15s}
+.cm-edge.is-helpful{stroke-dasharray:4 4}
+.cm-edge.is-near{stroke:var(--ink);stroke-opacity:.8;stroke-width:1.7}
+.cm-node circle{fill:var(--field);stroke:var(--paper);stroke-width:3px}
+.cm-node text{font-size:14.5px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.cm-node:hover text,.cm-node:focus-visible text{text-decoration:underline;text-underline-offset:3px}
+.cm-node:focus-visible{outline:none}
+.cm-node:focus-visible circle{stroke:var(--ink);stroke-width:2px}
+.cm-node.is-selected circle{r:8;stroke:var(--field);stroke-opacity:.35;stroke-width:6px}
+.cm-node.is-selected text{font-weight:600}
+.course-panels{max-width:640px}
+.course-panel{border-top:3px solid var(--field);padding:16px 0 8px}
+.course-panel+.course-panel{margin-top:36px}
+.js-courses .course-panel+.course-panel{margin-top:0}
+.course-panel[hidden]{display:none}
+.course-panel-field{margin:0 0 4px;font:500 11.5px/1.4 var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.course-panel h2{margin:0 0 10px}
+.course-panel h3{font:500 11.5px/1.4 var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.course-panel ul{list-style:none;margin:0;padding:0}
+.course-panel li+li{margin-top:4px}
+.course-panel-details{color:var(--muted);font-size:.92em}
+.course-open{margin-top:20px;font-weight:600}
+@media (max-width:760px){
+  .course-map-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:-20px;padding-right:20px}
+  .course-map-figure{min-width:640px}
+}
