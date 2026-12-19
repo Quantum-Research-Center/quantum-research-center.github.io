@@ -107,13 +107,13 @@
     "minzoom": 4,
     "pos": [32931, 52621],
     "summary": "The simplest model of interacting electrons on a lattice: electrons hop between neighbouring sites with amplitude \\(t\\) and pay energy \\(U\\) when two occupy the same site (Hubbard 1963). At half filling and large \\(U\\) it gives a Mott insulator with antiferromagnetic order, although band theory predicts a metal; whether its two-dimensional doped version superconducts like the copper oxides is still debated after decades of numerical work. It is exactly solvable only in one dimension (Lieb and Wu 1968), is simulated with ultracold atoms in optical lattices, and is a leading target for quantum computers.",
-    "prereqs": ["second-quantization", "fermions"],
+    "prereqs": ["second-quantization", "band-theory"],
     "related": ["quantum-monte-carlo", "dynamical-mean-field-theory"],
     "sources": ["J. Hubbard, Electron correlations in narrow energy bands, Proceedings of the Royal Society A 276, 238 (1963)", "E. H. Lieb and F. Y. Wu, Absence of Mott transition in an exact solution of the short-range, one-band model in one dimension, Physical Review Letters 20, 1445 (1968)", "D. P. Arovas, E. Berg, S. A. Kivelson and S. Raghu, The Hubbard model, Annual Review of Condensed Matter Physics 13, 239 (2022)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-19"
   },
   {
     "id": "ising-model",
@@ -206,13 +206,12 @@
     "minzoom": 4,
     "pos": [34186, 52521],
     "summary": "The hypothesis that in a chaotic many-body system each energy eigenstate already looks thermal to local observables (Deutsch 1991; Srednicki 1994). It explains why an isolated quantum system thermalises: expectation values in eigenstates vary smoothly with energy, and off-diagonal matrix elements are small and random, so after dephasing the system shows the values a thermal ensemble would. Numerics support it in non-integrable models (Rigol, Dunjko and Olshanii 2008); integrable and many-body-localised systems are the known exceptions.",
-    "prereqs": ["thermalization"],
-    "related": ["random-matrix-theory"],
+    "prereqs": ["thermalization", "random-matrix-theory"],
     "sources": ["J. M. Deutsch, Quantum statistical mechanics in a closed system, Physical Review A 43, 2046 (1991)", "M. Srednicki, Chaos and quantum thermalization, Physical Review E 50, 888 (1994)", "M. Rigol, V. Dunjko and M. Olshanii, Thermalization and its mechanism for generic isolated quantum systems, Nature 452, 854 (2008)", "L. D'Alessio, Y. Kafri, A. Polkovnikov and M. Rigol, From quantum chaos and eigenstate thermalization to statistical mechanics and thermodynamics, Advances in Physics 65, 239 (2016)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-19"
   },
   {
     "id": "condensed-matter",
@@ -369,13 +368,13 @@
     "minzoom": 4,
     "pos": [31356, 54711],
     "summary": "A kind of order in gapped quantum phases that no local measurement detects and no symmetry breaking describes (Wen 1990). Its signatures are a ground-state degeneracy that depends on the topology of the surface, excitations with anyonic statistics, and a constant correction to the entanglement area law, the topological entanglement entropy (Kitaev and Preskill 2006; Levin and Wen 2006). The fractional quantum Hall states and the toric code have it, and because local noise cannot distinguish its ground states it underlies topological quantum memories and codes; the toric-code state has been prepared on quantum processors (Satzinger et al. 2021).",
-    "prereqs": ["quantum-hall-effect", "entanglement-entropy"],
+    "prereqs": ["quantum-hall-effect", "entanglement-entropy", "spontaneous-symmetry-breaking"],
     "related": ["toric-code", "area-law"],
     "sources": ["X.-G. Wen, Topological orders in rigid states, International Journal of Modern Physics B 4, 239 (1990)", "A. Kitaev and J. Preskill, Topological entanglement entropy, Physical Review Letters 96, 110404 (2006)", "M. Levin and X.-G. Wen, Detecting topological order in a ground state wave function, Physical Review Letters 96, 110405 (2006)", "K. J. Satzinger et al., Realizing topologically ordered states on a quantum processor, Science 374, 1237 (2021)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-19"
   },
   {
     "id": "anyons",
@@ -928,13 +927,12 @@
     "minzoom": 4,
     "pos": [36283, 42586],
     "summary": "A way of writing the state of a chain of particles as a product of small matrices, one per site, whose size (the bond dimension) bounds the entanglement across each cut. They describe one-dimensional states that obey an area law efficiently, and they are the states the density-matrix renormalization group optimizes.",
-    "prereqs": ["schmidt-decomposition"],
-    "related": ["area-law"],
+    "prereqs": ["area-law"],
     "sources": ["U. Schollwöck, The density-matrix renormalization group in the age of matrix product states, Ann. Phys. 326, 96 (2011)", "R. Orús, A practical introduction to tensor networks, Ann. Phys. 349, 117 (2014)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-19"
   },
   {
     "id": "lieb-robinson-bounds",

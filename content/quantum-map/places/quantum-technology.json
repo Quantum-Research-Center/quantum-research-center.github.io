@@ -613,12 +613,12 @@
     "minzoom": 4,
     "pos": [49822, 34075],
     "summary": "Slowing atoms with laser light: an atom moving towards a beam tuned slightly below resonance absorbs more photons from it than from the opposite beam, and each absorption slows it (Hänsch and Schawlow 1975; Wineland and Dehmelt 1975). Doppler cooling reaches temperatures near \\(\\hbar\\Gamma/2k_B\\), set by the transition's linewidth \\(\\Gamma\\), and polarisation-gradient effects go lower; with magnetic fields the same light forms a magneto-optical trap (Raab et al. 1987). Laser cooling, recognised by the 1997 Nobel Prize, is the first step for atomic clocks, Bose–Einstein condensates and trapped-ion and neutral-atom qubits.",
-    "prereqs": ["hydrogen-atom", "photons"],
+    "prereqs": ["hydrogen-atom", "laser"],
     "sources": ["T. W. Hänsch and A. L. Schawlow, Cooling of gases by laser radiation, Optics Communications 13, 68 (1975)", "D. J. Wineland and H. Dehmelt, Proposed 10^14 Δν < ν laser fluorescence spectroscopy on Tl+ mono-ion oscillator III, Bulletin of the American Physical Society 20, 637 (1975)", "E. L. Raab, M. Prentiss, A. Cable, S. Chu and D. E. Pritchard, Trapping of neutral sodium atoms with radiation pressure, Physical Review Letters 59, 2631 (1987)", "H. J. Metcalf and P. van der Straten, Laser Cooling and Trapping (Springer, 1999)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-19"
   },
   {
     "id": "sideband-cooling",
@@ -797,12 +797,11 @@
     "pos": [52637, 38993],
     "summary": "Light amplified by stimulated emission: a photon passing an excited atom triggers the emission of an identical one (Einstein 1917), and a gain medium with more atoms up than down, inside a mirrored cavity, builds this into an intense beam in one mode (Schawlow and Townes 1958; Maiman 1960). Above threshold the output is close to a coherent state of fixed amplitude whose phase slowly diffuses, which sets the fundamental Schawlow–Townes linewidth. Stabilised to reference cavities, lasers reach fractional frequency instabilities below \\(10^{-16}\\), and they are the instrument behind cooling, trapping, clocks, interferometry, photon-pair sources and most qubit control.",
     "prereqs": ["coherent-states"],
-    "related": ["laser-cooling"],
     "sources": ["A. L. Schawlow and C. H. Townes, Infrared and optical masers, Phys. Rev. 112, 1940 (1958)", "T. H. Maiman, Stimulated optical radiation in ruby, Nature 187, 493 (1960)", "R. J. Glauber, Coherent and incoherent states of the radiation field, Phys. Rev. 131, 2766 (1963)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-19"
   },
   {
     "id": "optical-tweezers",

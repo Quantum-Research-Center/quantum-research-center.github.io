@@ -876,12 +876,12 @@
     "minzoom": 4,
     "pos": [28003, 43875],
     "summary": "Combining two angular momenta \\(j_1\\) and \\(j_2\\) gives a total \\(j\\) from \\(|j_1-j_2|\\) to \\(j_1+j_2\\) in whole steps; the change of basis between product states and states of definite total \\(j\\) is given by Clebsch–Gordan coefficients. Two spin one-halves combine into a triplet (\\(j=1\\)) and a singlet (\\(j=0\\)), and the singlet is a maximally entangled Bell state. The rule organises atomic spectra through spin–orbit coupling, and the multiplets of nuclear and particle physics.",
-    "prereqs": ["angular-momentum", "tensor-product"],
+    "prereqs": ["tensor-product", "spin"],
     "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 3"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-19"
   },
   {
     "id": "identical-particles",
