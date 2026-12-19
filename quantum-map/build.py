@@ -106,6 +106,37 @@ def area(poly):
     return abs(sum(poly[i - 1][0] * poly[i][1] - poly[i][0] * poly[i - 1][1] for i in range(len(poly)))) / 2
 
 
+def union_outline(polys):
+    """The outline of a union of Voronoi cells that share whole edges: every edge two cells share cancels, the rest
+    chain into loops. Returns the largest loop (a subfield split by another's topics keeps its main piece)."""
+    key = lambda p: (round(p[0], 1), round(p[1], 1))
+    edges = Counter()
+    for poly in polys:
+        for i in range(len(poly)):
+            a, b = key(poly[i - 1]), key(poly[i])
+            if a != b:
+                edges[(a, b)] += 1
+    rest = {}
+    for (a, b), n in edges.items():
+        if (b, a) not in edges:
+            rest.setdefault(a, []).append(b)
+    loops = []
+    while rest:
+        start = next(iter(rest))
+        loop, at = [start], start
+        while True:
+            nxt = rest[at].pop()
+            if not rest[at]:
+                del rest[at]
+            if nxt == start or nxt not in rest:
+                break
+            loop.append(nxt)
+            at = nxt
+        if len(loop) >= 3:
+            loops.append(loop)
+    return max(loops, key=area) if loops else []
+
+
 def coastline(center, radius, seed, points=128):
     """An irregular, star-shaped closed coastline, reproducible from its seed."""
     rng = random.Random(seed)
@@ -218,12 +249,33 @@ class Map:
             stack.extend(self.children[child])
         return out
 
+    def trajectory(self):
+        """True when any field is laid out as learning trajectories (§A3)."""
+        return bool(self.layout) and bool(self.layout.get('trees'))
+
+    def tree_field(self, field):
+        """True when this field's topics are placed by its learning tree (§A3); the other fields keep the onion."""
+        return bool(self.layout) and field in self.layout.get('trees', [])
+
     def territory(self, pid):
-        """The polygon a place owns: its continent's coastline cut down by the Voronoi cells of each ancestry level."""
+        """The polygon a place owns: its continent's coastline cut down by the Voronoi cells of each ancestry level.
+
+        In a trajectory survey a topic's cell is taken among all the topics of its field, since subfields interleave
+        along learning paths, and a subfield owns the union of its topics' cells (its largest piece)."""
         if pid not in self._territory:
             place = self.places[pid]
-            if place.get('kind') == 'continent':
+            kind = place.get('kind')
+            if kind == 'continent':
                 poly = [tuple(p) for p in place.get('coastline', [])]
+            elif kind == 'topic' and self.placed(pid) and self.tree_field(self.continent(pid)):
+                field = self.continent(pid)
+                poly = [tuple(p) for p in self.places[field].get('coastline', [])]
+                for other in self.field_topics(field):
+                    if other != pid and self.places[other]['pos'] != place['pos']:
+                        poly = clip(poly, place['pos'], self.places[other]['pos'])
+            elif kind == 'subfield' and self.tree_field(self.continent(pid)) and any(self.placed(t) for t in self.children[pid]):
+                poly = union_outline([self.territory(t) for t in self.children[pid]
+                                      if self.places[t].get('kind') == 'topic' and self.placed(t)])
             else:
                 poly = self.territory(place['parent'])
                 for sib in self.children[place['parent']]:
@@ -231,6 +283,16 @@ class Map:
                         poly = clip(poly, place['pos'], self.places[sib]['pos'])
             self._territory[pid] = poly
         return self._territory[pid]
+
+    def field_topics(self, field):
+        """The placed topics of a field, in any of its subfields."""
+        if not hasattr(self, '_field_topics') or self._field_topics[0] is not self._territory:
+            index = defaultdict(list)
+            for x, p in self.places.items():
+                if p.get('kind') == 'topic' and 'pos' in p:
+                    index[self.continent(x)].append(x)
+            self._field_topics = (self._territory, index)
+        return self._field_topics[1][field]
 
     def breadcrumb(self, pid):
         return ' › '.join(self.places[a]['name'] for a in reversed(self.ancestors(pid)))
@@ -289,7 +351,7 @@ def save(m, data=DATA):
 # Placement ------------------------------------------------------------------------------------------------------
 
 def candidates(m, pid, rng, wanted=240, draws=2500):
-    poly = m.territory(m.places[pid]['parent'])
+    poly = m.territory(home_of(m, pid))
     if len(poly) < 3:
         return []
     xs, ys = [p[0] for p in poly], [p[1] for p in poly]
@@ -303,17 +365,28 @@ def candidates(m, pid, rng, wanted=240, draws=2500):
     return found
 
 
+def home_of(m, pid):
+    """The place whose territory a place must lie in: its parent, or for a topic in a trajectory survey its field."""
+    place = m.places[pid]
+    if place.get('kind') == 'continent':
+        return pid
+    return m.continent(pid) if place.get('kind') == 'topic' and m.tree_field(m.continent(pid)) else place['parent']
+
+
 def valid(m, grid, pid, c, zoom):
     place = m.places[pid]
     parent = place['parent']
-    border = signed_distance(m.territory(parent), c)
+    border = signed_distance(m.territory(home_of(m, pid)), c)
     if border < spacing(zoom) / 2:
         return None
     for other, pos in grid.near(c, spacing(zoom)):
         if other != pid and dist(c, pos) < spacing(max(zoom, m.places[other]['minzoom'])):
             return None
-    # A new sibling must not take ground from under places already standing in its siblings' territories.
-    for sib in m.children[parent]:
+    # A new sibling must not take ground from under places already standing in its siblings' territories (for a
+    # topic in a trajectory survey, every topic of its field is a sibling: their cells divide the field).
+    rivals = m.field_topics(m.continent(pid)) if place.get('kind') == 'topic' and m.tree_field(m.continent(pid)) \
+        else m.children[parent]
+    for sib in rivals:
         if sib == pid or not m.placed(sib):
             continue
         s = m.places[sib]['pos']
@@ -327,6 +400,8 @@ def valid(m, grid, pid, c, zoom):
 
 
 def score(m, pid, c, zoom, border):
+    if m.places[pid]['kind'] == 'topic' and m.tree_field(m.continent(pid)):
+        return tree_score(m, pid, c, zoom, border)
     if m.layout and m.places[pid]['kind'] == 'topic':
         return onion_score(m, pid, c, zoom, border)
     place = m.places[pid]
@@ -339,6 +414,28 @@ def score(m, pid, c, zoom, border):
               if x in m.places and m.placed(x) and m.continent(x) == m.continent(pid)]
     pull = sum(dist(c, q) for q in linked) / len(linked) if linked else 0
     return clearance - 0.15 * dist(c, parent['pos']) - 0.4 * pull
+
+
+def tree_score(m, pid, c, zoom, border):
+    """A new topic in a trajectory survey (§A5 Placement): one generation outward of its main prerequisite in its
+    field (the latest in learning), in that prerequisite's direction, so it extends that branch; with none, on the
+    field's first ring in the middle of its sector."""
+    place, centre = m.places[pid], m.layout['centre']
+    field = m.continent(pid)
+    s = spacing(zoom)
+    rivals = [m.places[x]['pos'] for x in m.field_topics(field) if x != pid]
+    clearance = min([dist(c, q) for q in rivals] + [1.6 * s, 2 * border])
+    mains = [q for q in place.get('prereqs', []) if q in m.places and m.placed(q) and m.continent(q) == field
+             and m.places[q]['kind'] == 'topic']
+    if mains:
+        q = m.places[max(mains, key=lambda q: (m.steps.get(q, 0), -place['prereqs'].index(q)))]['pos']
+        a = math.atan2(q[1] - centre[1], q[0] - centre[0])
+        r = dist(q, centre) + m.layout['gaps'][field]
+    else:
+        lo, hi = (math.radians(v) for v in m.layout['sectors'][field])
+        a, r = (lo + hi) / 2, m.layout['starts'][field]
+    target = (centre[0] + r * math.cos(a), centre[1] + r * math.sin(a))
+    return clearance - dist(c, target)
 
 
 def onion_score(m, pid, c, zoom, border):
@@ -442,7 +539,11 @@ def place_new(m, relocate=()):
             place['minzoom'] = zoom
         place['pos'] = list(best)
         grid.add(pid, place['pos'])
-        m._territory = {}
+        if m.trajectory() and place.get('kind') != 'topic':   # a place below a topic changes no topic's cell
+            m._territory = {k: v for k, v in m._territory.items()
+                            if m.places[k]['kind'] in ('continent', 'subfield', 'topic')}
+        else:
+            m._territory = {}
         placed.append(pid)
     return placed, raised, failed
 
@@ -471,7 +572,7 @@ def links(place):
     return place.get('prereqs', []) + place.get('related', [])
 
 
-def survey(m, root, anchor, anchor_angle, date):
+def survey(m, root, anchor, anchor_angle, date, trees=()):
     """Redraw the world as an onion (§A3): ring k holds every topic k prerequisite steps from the root, whatever its
     field. The root field fills the core (the steps that hold nothing else) and continues outward as its own
     sector; every other field is a sector of the outer rings. Fields share borders. Subfields are re-sited among
@@ -567,14 +668,16 @@ def survey(m, root, anchor, anchor_angle, date):
     world[root]['pos'] = [cx, cy]
     m._territory = {}
 
+    trees = [c for c in order if c in set(trees)]
     # Subfields: ordered across their field's sector by the roads between them and toward the fields they trade
     # with; each sited near the median ring of its topics, so a subfield is a compact cell among its topics.
     mid = {c: sum(sector[c]) / 2 for c in order}
     capitals = [centre]
+    sites_all = [centre]
     for c in order:
         lo, hi = sector[c]
         subs = sorted(s for s in m.children[c] if m.places[s]['kind'] == 'subfield')
-        if not subs:
+        if not subs or c in trees:   # a learning-tree field sites its subfields among its own topics, below
             continue
         aim = subfield_angles(m, c, subs, lo, hi, mid, field)
         coast = [tuple(p) for p in world[c]['coastline']]
@@ -588,6 +691,7 @@ def survey(m, root, anchor, anchor_angle, date):
             best = min(free, key=lambda p: (dist(p, want), p))
             m.places[s]['pos'] = [round(best[0]), round(best[1])]
             sites.append(best)
+            sites_all.append(best)
         if c != root:  # the field's name: clear of its subfields and the other fields' names, near the middle
             spots = []
             for r in linspace(r_core + 1600, reach[c] - 1200, 30):
@@ -604,6 +708,9 @@ def survey(m, root, anchor, anchor_angle, date):
     m.layout = {'surveyed': date, 'root': root, 'anchor': anchor, 'anchor_angle': anchor_angle,
                 'centre': [cx, cy], 'step': round(step, 1), 'core': core, 'order': order,
                 'sectors': {c: [round(math.degrees(a), 3), round(math.degrees(b), 3)] for c, (a, b) in sector.items()}}
+    if trees:
+        m.layout['trees'] = trees
+        place_trees(m, trees, root, order, sector, reach, r_core, field, world, sites_all, capitals)
     return place_new(m)
 
 
@@ -649,6 +756,274 @@ def subfield_angles(m, c, subs, lo, hi, mid, field):
     return slices(best)
 
 
+# Survey (learning trajectories) --------------------------------------------------------------------------------
+
+TREE_GAP = 1.08   # neighbours on one generation's ring, in spacings
+TREE_EDGE = 700   # world units kept clear of a sector's nominal edge, where its side border waves
+TREE_LANE = .27   # how far either side of its ring a topic on a crowded ring stands, in steps
+
+
+def learning_tree(m, field):
+    """A field's learning tree (§A3). Each topic hangs off its main prerequisite in the field: the one latest in
+    learning (the deepest chain of the field's prerequisites), its own subfield's on a tie, then the one listed first.
+    A topic whose route into the field runs through another field hangs off the nearest topic of the field on that
+    route; a topic with no route at all starts the field. Returns (topics, parent, ring, kids, size), where ring is
+    the generation: one more than its parent's."""
+    topics = sorted(x for s in m.children[field] if m.places[s]['kind'] == 'subfield'
+                    for x in m.children[s] if m.places[x]['kind'] == 'topic')
+    inside = set(topics)
+    needs = {x: [q for q in m.places[x].get('prereqs', []) if q in inside] for x in topics}
+    depth = {}
+
+    def deep(x):
+        if x not in depth:
+            depth[x] = 0
+            depth[x] = 1 + max((deep(q) for q in needs[x]), default=-1)
+        return depth[x]
+    for x in topics:
+        deep(x)
+
+    def via(x):
+        seen, todo, found = set(), list(m.places[x].get('prereqs', [])), []
+        while todo:
+            q = todo.pop(0)
+            if q in seen or q not in m.places:
+                continue
+            seen.add(q)
+            if q in inside:
+                found.append(q)
+            else:
+                todo.extend(m.places[q].get('prereqs', []))
+        return found
+    parent = {}
+    for x in topics:
+        if needs[x]:
+            parent[x] = max(needs[x], key=lambda q: (depth[q], m.places[q]['parent'] == m.places[x]['parent'],
+                                                     -needs[x].index(q)))
+        else:
+            found = via(x)
+            parent[x] = max(found, key=lambda q: (depth[q], q)) if found else None
+    ring = {}
+
+    def generation(x):
+        chain = []
+        while x is not None and x not in ring:
+            chain.append(x)
+            x = parent[x]
+        base = -1 if x is None else ring[x]
+        for y in reversed(chain):
+            base += 1
+            ring[y] = base
+    for x in topics:
+        generation(x)
+    kids = defaultdict(list)
+    for x in topics:
+        kids[parent[x]].append(x)
+    size = {}
+    for x in sorted(topics, key=lambda x: -ring[x]):
+        size[x] = 1 + sum(size[k] for k in kids[x])
+    return topics, parent, ring, kids, size
+
+
+def tree_positions(m, field, rank, lo, hi, radius, coast, centre, core=None, lane=None):
+    """Positions for a field's topics on its learning tree. radius(x) gives a topic's distance from the centre (its
+    generation's ring); direction comes from the tree: every branch gets an angular wedge as wide as the topics it
+    carries, the branches of one subfield side by side, so a topic stands just outward of what it builds on and
+    beside what builds on the same thing. A root field (core given) uses the whole circle inside the core and
+    narrows into its sector beyond it. lane is the ring gap; a crowded ring splits into two lanes a quarter of it
+    either side."""
+    topics, parent, ring, kids, size = learning_tree(m, field)
+    if not topics:
+        return {}
+    s4 = spacing(KINDS['topic'])
+    lane = lane or m.layout['step']
+    mid = (lo + hi) / 2
+    span = lambda r: 2 * math.pi if core and r <= core else hi - lo
+    sub = lambda x: m.places[x]['parent']
+
+    def ordered(group, home):
+        def key(x):
+            r = rank.get(sub(x), 0)
+            far = 0 if home is None else abs(r - rank.get(home, 0)) * (1 if r >= rank.get(home, 0) else -1)
+            return (r if home is None else far, -size[x], x)
+        return sorted(group, key=key)
+    t = {}
+
+    def lay(x, a0, a1):
+        t[x] = (a0 + a1) / 2
+        group = ordered(kids[x], sub(x))
+        total, at = sum(size[k] for k in group) or 1, a0
+        for k in group:
+            w = (a1 - a0) * size[k] / total
+            lay(k, at, at + w)
+            at += w
+    roots = ordered(kids[None], None)
+    total, at = sum(size[x] for x in roots), 0.0
+    for x in roots:
+        w = size[x] / total
+        lay(x, at, at + w)
+        at += w
+    pos = {}
+    for r in sorted({radius(x) for x in topics}):
+        row = sorted((x for x in topics if radius(x) == r), key=lambda x: (t[x], x))
+        width = span(r) * r
+        step_t, edge = TREE_GAP * s4 / width, (.5 * s4 + TREE_EDGE) / width   # the side borders wave
+        if span(r) < 2 * math.pi and len(row) > 1:   # a crowded ring fits its sector; the spacing check raises zooms
+            step_t = min(step_t, (1 - 2 * edge) / (len(row) - 1))
+        want = [t[x] for x in row]
+        for _ in range(400):
+            moved = False
+            for i in range(1, len(want)):
+                short = step_t - (want[i] - want[i - 1])
+                if short > 1e-12:
+                    want[i - 1] -= short / 2
+                    want[i] += short / 2
+                    moved = True
+            if span(r) < 2 * math.pi:   # a sector has edges; the full circle wraps
+                if want and want[0] < edge:
+                    want = [w + edge - want[0] for w in want]
+                if want and want[-1] > 1 - edge:
+                    want = [w - (want[-1] - 1 + edge) for w in want]
+            if not moved:
+                break
+        # A crowded ring alternates its topics between two lanes, a quarter step either side, so neighbours stand
+        # apart diagonally and still within half a step of their ring.
+        crowded = len(row) > 1 and min(b - a for a, b in zip(want, want[1:])) * width < 1.7 * s4
+        for i, x in enumerate(row):
+            rr = r + ((TREE_LANE if i % 2 else -TREE_LANE) * lane if crowded else 0)
+            a = mid + (want[i] - .5) * span(r)
+            p = (centre[0] + rr * math.cos(a), centre[1] + rr * math.sin(a))
+            while signed_distance(coast, p) < s4 / 2 + 40 and rr > r - .45 * lane:
+                rr -= 100   # keep inside the field's coast
+                p = (centre[0] + rr * math.cos(a), centre[1] + rr * math.sin(a))
+            for _ in range(9):   # still outside (a wavy border): a little further out along its own direction
+                if signed_distance(coast, p) >= s4 / 2 + 40:
+                    break
+                rr += 100
+                p = (centre[0] + rr * math.cos(a), centre[1] + rr * math.sin(a))
+            while signed_distance(coast, p) < s4 / 2 + 40 and abs(a - mid) > .002:   # then turn just enough toward the middle
+                a += .002 if a < mid else -.002
+                p = (centre[0] + rr * math.cos(a), centre[1] + rr * math.sin(a))
+            if signed_distance(coast, p) < s4 / 2 + 40:   # last resort: the nearest point safely inside the field
+                near = [(p[0] + d * math.cos(b), p[1] + d * math.sin(b)) for d in range(100, 4001, 100)
+                        for b in linspace(0, 2 * math.pi, 25)[:-1]]
+                inside = [q for q in near if signed_distance(coast, q) >= s4 / 2 + 50]
+                p = min(inside, key=lambda q: (dist(q, p), q)) if inside else p
+            pos[x] = p
+    return pos
+
+
+def separate(pos, coast, gap, avoid=(), rounds=300):
+    """Push apart topics closer than the spacing, a little at a time, never out of the field's coast. Returns the
+    new positions; whatever is still too close afterwards appears one zoom later."""
+    pos = {x: list(p) for x, p in pos.items()}
+    ids = sorted(pos)
+    for _ in range(rounds):
+        grid = Grid()
+        for x in ids:
+            grid.add(x, pos[x])
+        moved = False
+        for x in ids:
+            for y, q in grid.near(pos[x], gap):
+                if y <= x:
+                    continue
+                d = dist(pos[x], q)
+                if d >= gap:
+                    continue
+                dx, dy = (q[0] - pos[x][0], q[1] - pos[x][1]) if d > 1 else (1.0, 0.0)
+                n = math.hypot(dx, dy)
+                push = (gap - d) * .55 / 2
+                for z, sign in ((x, -1), (y, 1)):
+                    trial = [pos[z][0] + sign * push * dx / n, pos[z][1] + sign * push * dy / n]
+                    if signed_distance(coast, trial) >= gap / 2 + 40 and all(dist(trial, a) >= gap for a in avoid):
+                        pos[z] = trial
+                        moved = True
+        if not moved:
+            break
+    return {x: tuple(p) for x, p in pos.items()}
+
+
+def place_trees(m, trees, root, order, sector, reach, r_core, field, world, sites, capitals):
+    """The learning-tree fields of a survey (§A3): every such field's topics placed by its learning tree, its
+    subfields' labels among their own topics, its name clear of everything. The places below its topics are placed
+    afterwards, inside their topic's cell, with the rest of the map. A topic with no room appears one zoom later."""
+    cx = cy = WORLD // 2
+    centre = (cx, cy)
+    s4 = spacing(KINDS['topic'])
+    mids = {c: sum(sector[c]) / 2 for c in order}
+    m.layout['gaps'], m.layout['starts'] = {}, {}
+    for c in trees:
+        # Distance is learning distance in the field: generation g of its tree on the ring at start + g × gap, the
+        # gap chosen so the last generation reaches near the field's rim. A field beyond the core starts a little
+        # outside the core's edge; the root field starts by the centre.
+        gens = 1 + max(learning_tree(m, c)[2].values(), default=0)
+        coast_c = [tuple(p) for p in world[c]['coastline']]
+        far = max(dist(centre, p) for p in coast_c)
+        start = 1.2 * s4 if c == root else r_core + 1.3 * s4
+        fill = (.86 * (far if c == root else min(far, reach[c])) - start) / max(gens - .5, 1)
+        gap = max(1.05 * s4, fill)
+        generation = learning_tree(m, c)[2]
+        radius = lambda x, start=start, gap=gap, generation=generation: start + generation[x] * gap
+        m.layout['gaps'][c], m.layout['starts'][c] = round(gap, 1), round(start, 1)
+        lo, hi = sector[c]
+        subs = sorted(s for s in m.children[c] if m.places[s]['kind'] == 'subfield')
+        aims = subfield_angles(m, c, subs, lo, hi, mids, field) if subs else {}
+        rank = {s: i for i, s in enumerate(sorted(subs, key=lambda s: aims[s]))}
+        coast = [tuple(p) for p in world[c]['coastline']]
+        pos = tree_positions(m, c, rank, lo, hi, radius, coast, centre, core=r_core if c == root else None, lane=gap)
+        pos = separate(pos, coast, s4, avoid=[centre] + ([] if c == root else [tuple(world[c]['pos'])]))
+        for x, p in pos.items():
+            m.places[x]['pos'] = [round(p[0]), round(p[1])]
+            m.places[x]['minzoom'] = KINDS['topic']
+    # A topic too close to another for its zoom appears one zoom later, deepest generations first.
+    rings = {x: r for c in trees for x, r in learning_tree(m, c)[2].items()}
+    for x in sorted(rings, key=lambda x: (-rings[x], x)):
+        p = m.places[x]
+        while p['minzoom'] < MAX_ZOOM and any(
+                y != x and dist(p['pos'], m.places[y]['pos']) < spacing(max(p['minzoom'], m.places[y]['minzoom']))
+                and m.places[y]['minzoom'] <= p['minzoom'] for y in rings if y != x and 'pos' in m.places[y]):
+            p['minzoom'] += 1
+    m.refresh()
+    # Subfield labels: as near the middle of their own topics as the spacing allows.
+    for c in trees:
+        topics = [x for x in rings if m.continent(x) == c]
+        coast = [tuple(p) for p in world[c]['coastline']]
+        for s in sorted((s for s in m.children[c] if m.places[s]['kind'] == 'subfield'),
+                        key=lambda s: (-len(m.children[s]), s)):
+            own = [m.places[x]['pos'] for x in m.children[s] if x in rings]
+            if not own:
+                continue
+            home = (sum(p[0] for p in own) / len(own), sum(p[1] for p in own) / len(own))
+            spots = [(q[0] + r * math.cos(a), q[1] + r * math.sin(a)) for q in own + [home]
+                     for r in (0, .4 * s4, .7 * s4, 1.1 * s4, 1.6 * s4) for a in linspace(0, 2 * math.pi, 17)[:-1]]
+            for zoom in range(KINDS['subfield'], KINDS['topic'] + 1):
+                ok = [q for q in spots if signed_distance(coast, q) >= spacing(zoom) / 2 + 50
+                      and all(dist(q, z) >= spacing(zoom) + 50 for z in sites)
+                      and all(dist(q, m.places[x]['pos']) >= spacing(max(zoom, m.places[x]['minzoom'])) + 20
+                              for x in topics)]
+                if ok:
+                    best = min(ok, key=lambda q: (dist(q, home), q))
+                    m.places[s]['pos'] = [round(best[0]), round(best[1])]
+                    m.places[s]['minzoom'] = zoom
+                    sites.append(best)
+                    break
+        if c != root:  # the field's name: clear of its subfields, its topics and the other fields' names
+            lo, hi = sector[c]
+            spots = []
+            for r in linspace(r_core + 1600, reach[c] - 1200, 30):
+                for a in linspace(lo, hi, 61):
+                    q = (cx + r * math.cos(a), cy + r * math.sin(a))
+                    if signed_distance(coast, q) > 900 and min(dist(q, z) for z in sites[1:] or [centre]) >= \
+                            spacing(2) + 130 and min(dist(q, m.places[x]['pos']) for x in topics) >= s4 + 130 and \
+                            min(dist(q, z) for z in capitals) >= spacing(0) + 100:
+                        spots.append((abs(a - (lo + hi) / 2) * r, q))
+            if spots:
+                best = min(spots)[1]
+                world[c]['pos'] = [round(best[0]), round(best[1])]
+                capitals.append(best)
+    m.refresh()
+
+
 def layout_stats(m):
     """How well distance reads as dependency: prerequisite roads pointing outward, the mean gap between a topic's
     distance from the centre and its ring (in steps), and crossings between roads within a field."""
@@ -664,7 +1039,29 @@ def layout_stats(m):
     cross = sum(1 for (a, b), (c, d) in itertools.combinations(same, 2) if len({a, b, c, d}) == 4
                 and turn(pos(a), pos(b), pos(c)) * turn(pos(a), pos(b), pos(d)) < 0
                 and turn(pos(c), pos(d), pos(a)) * turn(pos(c), pos(d), pos(b)) < 0)
-    return {'outward': round(100 * outward / max(1, len(roads_))), 'ring_gap_steps': round(gap, 2), 'crossings': cross}
+    out = {'outward': round(100 * outward / max(1, len(roads_))), 'ring_gap_steps': round(gap, 2), 'crossings': cross}
+    if m.trajectory():
+        out.pop('ring_gap_steps')
+        out['learning'] = learning_neighbours(m)
+    return out
+
+
+def learning_neighbours(m):
+    """The share of topics (in per cent) whose nearest topic in their field is a learning neighbour: something
+    they need, something that needs them, or a topic that needs the same thing. The measure of a trajectory survey."""
+    hits = n = 0
+    for field in (c['id'] for c in m.world):
+        topics = [x for x in m.field_topics(field)]
+        needs = {x: set(q for q in m.places[x].get('prereqs', []) if q in topics) for x in topics}
+        for x in topics:
+            others = [y for y in topics if y != x]
+            if not others:
+                continue
+            friends = needs[x] | {y for y in others if x in needs[y] or needs[y] & needs[x]}
+            if friends:
+                n += 1
+                hits += min(others, key=lambda y: dist(m.places[x]['pos'], m.places[y]['pos'])) in friends
+    return round(100 * hits / max(1, n))
 
 
 # Checks ---------------------------------------------------------------------------------------------------------
@@ -844,7 +1241,7 @@ def geometry_errors(m):
         if 'pos' not in place:
             continue
         pos, zoom = place['pos'], place['minzoom']
-        home = pid if place['kind'] == 'continent' else place['parent']
+        home = home_of(m, pid)
         if place['kind'] != 'continent' and not m.placed(home):
             errors.append(f'{pid}: placed inside a parent that has no position')
             continue
@@ -1234,9 +1631,15 @@ def report(m, root=ROOT, today=None):
 
     if m.layout and all('pos' in m.places[x] for x in steps(m)):
         st = layout_stats(m)
-        out += ['', f'Onion (surveyed {m.layout["surveyed"]}): {st["outward"]} % of prerequisite roads point outward; '
-                    f'topics sit {st["ring_gap_steps"]} steps from their ring on average; {st["crossings"]} road crossings '
-                    'within fields. Re-survey once a year, or sooner if the gap passes 1 step (§B8).']
+        if m.trajectory():
+            out += ['', f'Learning trajectories (surveyed {m.layout["surveyed"]}): for {st["learning"]} % of topics the '
+                        f'nearest topic in their field is a learning neighbour; {st["outward"]} % of prerequisite roads '
+                        f'point outward; {st["crossings"]} road crossings within fields. Re-survey once a year, or sooner '
+                        'if the learning share falls by 10 points (§B8).']
+        else:
+            out += ['', f'Onion (surveyed {m.layout["surveyed"]}): {st["outward"]} % of prerequisite roads point outward; '
+                        f'topics sit {st["ring_gap_steps"]} steps from their ring on average; {st["crossings"]} road crossings '
+                        'within fields. Re-survey once a year, or sooner if the gap passes 1 step (§B8).']
 
     stale = [pid for pid, p in m.places.items() if p['status'] == 'stub' and
              date.fromisoformat(p.get('added', today.isoformat())) < today - timedelta(days=14)]
@@ -1362,6 +1765,8 @@ def ranks(m):
 
 def border_segments(m):
     """Borders between sibling territories, each shared edge once: (level, from zoom, x1, y1, x2, y2)."""
+    if m.trajectory():
+        return []   # subfields interleave along learning paths: they are named, not walled off (§A6)
     segments = {}
     for parent in m.places:
         kids = [k for k in m.children[parent] if m.placed(k)]
@@ -2050,6 +2455,8 @@ def main(argv=None):
     p.add_argument('--root', help='the field at the centre (default: as last surveyed)')
     p.add_argument('--anchor', help='a field to keep at a fixed direction (default: as last surveyed)')
     p.add_argument('--anchor-angle', type=float, help='its direction in degrees, clockwise from east')
+    p.add_argument('--trees', help='comma-separated fields laid out as learning trees, the rest as the onion '
+                                   '(default: as last surveyed; "none" for the onion everywhere)')
     sub.add_parser('check')
     sub.add_parser('report')
     p = sub.add_parser('find')
@@ -2095,10 +2502,14 @@ def main(argv=None):
         if root not in m.places or anchor not in m.places:
             raise SystemExit('name the central field with --root and a field to orient by with --anchor')
         before = layout_stats(m)
-        placed, raised, failed = survey(m, root, anchor, angle, date.today().isoformat())
+        trees = last.get('trees', []) if args.trees is None else [] if args.trees == 'none' else args.trees.split(',')
+        unknown = [t for t in trees if t not in m.places or m.places[t]['kind'] != 'continent']
+        if unknown:
+            raise SystemExit(f'not fields: {", ".join(unknown)}')
+        placed, raised, failed = survey(m, root, anchor, angle, date.today().isoformat(), trees)
         save(m)
-        print(f'Re-surveyed {len(placed)} places: step {m.layout["step"]} units, core = steps 1–{m.layout["core"]}, '
-              f'ring {" → ".join(m.layout["order"])}.')
+        print(f'Re-surveyed {len(placed)} places; fields {" → ".join(m.layout["order"])}; learning trees: '
+              f'{", ".join(m.layout.get("trees", [])) or "none (the onion everywhere)"}.')
         print(f'  before: {before or "no onion yet"}\n  after:  {layout_stats(m)}')
         for pid, old, new in raised:
             print(f'  {pid}: no room at z{old}; appears from z{new}')

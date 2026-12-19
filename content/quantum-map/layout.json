@@ -1,5 +1,5 @@
 {
-  "surveyed": "2026-12-10",
+  "surveyed": "2026-12-19",
   "root": "quantum-mechanics",
   "anchor": "quantum-computing",
   "anchor_angle": -60.0,
@@ -7,40 +7,55 @@
     32768,
     32768
   ],
-  "step": 1894.7,
+  "step": 1678.2,
   "core": 3,
   "order": [
     "quantum-mechanics",
     "quantum-information",
-    "quantum-computing",
-    "quantum-technology",
     "quantum-communication",
+    "quantum-technology",
+    "quantum-computing",
     "quantum-matter-and-fields"
   ],
   "sectors": {
     "quantum-mechanics": [
-      -250.332,
-      -173.112
+      -312.079,
+      -232.516
     ],
     "quantum-information": [
-      -173.112,
-      -103.505
-    ],
-    "quantum-computing": [
-      -103.505,
-      -16.495
-    ],
-    "quantum-technology": [
-      -16.495,
-      24.834
+      -232.516,
+      -166.346
     ],
     "quantum-communication": [
-      24.834,
-      54.199
+      -166.346,
+      -141.926
+    ],
+    "quantum-technology": [
+      -141.926,
+      -100.963
+    ],
+    "quantum-computing": [
+      -100.963,
+      -19.037
     ],
     "quantum-matter-and-fields": [
-      54.199,
-      109.668
+      -19.037,
+      47.921
     ]
+  },
+  "trees": [
+    "quantum-communication",
+    "quantum-technology",
+    "quantum-computing"
+  ],
+  "gaps": {
+    "quantum-communication": 5498.4,
+    "quantum-technology": 3063.0,
+    "quantum-computing": 1981.9
+  },
+  "starts": {
+    "quantum-communication": 6872.0,
+    "quantum-technology": 6872.0,
+    "quantum-computing": 6872.0
   }
 }

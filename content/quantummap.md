@@ -19,7 +19,7 @@ It replaced the mind-map that was at `/map/` (`map/build.py`, `map/topics.json`,
 These are what make it feel like a map rather than a diagram. Every change must preserve them.
 
 1. **Fixed geography.** A place, once placed, never moves. Adding the 10,000th place does not shift the first 9,999. Readers learn where things are, and shared links keep pointing to the same spot. The one exception is a re-survey (§B8), a deliberate, logged redraw of the whole map, at most about once a year.
-2. **Distance is dependency.** The map is an onion (§A3): the farther a topic is from the centre, the more prerequisite steps lie between it and the foundations, and roads run outward from what is needed to what needs it.
+2. **Nearness is learning order.** Distance from the centre counts how far a topic is into learning (§A3), and what stands next to a topic is what it builds on, what builds on it, or what builds on the same thing. In a learning-tree field each topic stands one ring outward of its main prerequisite; in an onion field the rings count prerequisite steps across the whole map. Roads run outward from what is needed to what needs it, except where a road crosses from a deep onion topic into a tree field.
 3. **Semantic zoom.** Each place has a minimum zoom at which it appears. Zoomed out, you see only continents. Each zoom step reveals the next level of detail, and the levels never compete for space on screen.
 4. **Breadth before depth.** As on a real map, the coarse levels are complete everywhere before fine detail is drawn anywhere. A continent with no countries next to one with street-level detail looks broken.
 5. **Honest emptiness.** Unmapped territory is shown as uncharted, never filled with invented content. A place may exist with only a name ("Not yet described") until someone writes a real description. Placeholder sentences such as "X is included under Y" are forbidden.
@@ -31,7 +31,8 @@ These are what make it feel like a map rather than a diagram. Every change must 
 ```
 content/quantum-map/           data (committed; private, not published)
   world.json                   the continents: places of kind continent, plus colour token and coastline
-  layout.json                  the onion's survey: centre, step length, core depth, ring order and sectors (§A3)
+  layout.json                  the survey: centre, step length, core depth, field order, sectors, and the learning-tree
+                               fields with their ring gaps and starts (§A3)
   places/<continent>.json      every other place in that continent; one file per continent keeps diffs small
   crosswalk.json               {"<site page path>": ["place-id", …]}: existing content → places (§A6 Layers)
   threads.json                 the deep ideas that run through many places (§A4 Threads)
@@ -80,6 +81,14 @@ Each level has room for the next. Spacing between neighbouring places halves wit
 - **Subfields** are compact cells among their topics: each is sited near the middle ring of its topics, and ordered across its field's sector so that subfields joined by many roads are neighbours and each faces the fields it trades with.
 
 So distance from the centre counts steps exactly, and distance along a ring separates subjects. Space is never the constraint: if a ring is crowded, a place appears one zoom later (§A5 Placement).
+
+**Learning trees.** The fields named in `layout.json`'s `trees` (computing, communication and technology since the 2026-12-19 survey) keep their sector but lay out their topics as the field's learning tree, so that nearness means learning order. Each topic hangs off its **main prerequisite** in the field: the one latest in learning (the deepest chain of the field's prerequisites), its own subfield's on a tie, then the one listed first. A topic whose only route into the field runs through another field hangs off the nearest topic of the field on that route; a topic with no route at all starts the field.
+
+- Generation `g` of the tree stands on the ring at `start + g × gap` (`layout.json`'s `starts` and `gaps`), the gap chosen so the last generation reaches near the field's rim; a tree field beyond the core starts a little outside the core's edge.
+- Every branch gets an angular wedge as wide as the topics it carries, with a subfield's branches side by side, so a topic stands just outward of what it builds on and beside what builds on the same thing. A crowded ring alternates its topics between two lanes a quarter gap either side; a topic still too close to another appears one zoom later.
+- Subfields interleave along learning paths, so a tree field's topic owns its cell among all the field's topics, and a subfield owns the union of its topics' cells; its label sits as near the middle of its own topics as spacing allows. Subfield borders are not drawn anywhere on the map: subfields are named, not walled off.
+
+A field becomes a tree field when its prerequisites inside the field form chains: where most topics build straight on quantum mechanics (mechanics, information, matter at the 2026-12-19 survey), a tree has little order to show and the onion serves better. `report` measures the result as the share of topics whose nearest topic in their field is a learning neighbour (it needs that topic, is needed by it, or needs the same thing).
 
 **Minimum spacing.** A place that first appears at zoom `m` must be at least `48 × 256 / 2^m` world units from every other place visible at zoom `m`. That is 48 px on screen at the moment it appears.
 
@@ -269,7 +278,8 @@ python3 quantum-map/build.py find TERM # search ids, names, aliases (use before 
 python3 quantum-map/build.py suggest-links   # site pages whose titles name a place they are not linked to (track L)
 python3 quantum-map/build.py preview OUT.svg [--zoom Z] [--center ID]   # SVG snapshot for checking by eye
 python3 quantum-map/build.py add-continent ID NAME X Y RADIUS --colour TOKEN
-python3 quantum-map/build.py resurvey  # redraw the onion: coastlines, subfields, every place below (§B8)
+python3 quantum-map/build.py resurvey  # redraw the world: coastlines, subfields, every place below (§B8);
+                                       # --trees names the learning-tree fields (default: as last surveyed)
 python3 quantum-map/build.py           # place-free build: tiles, search, routes, pages, index.html
 ```
 
@@ -286,7 +296,9 @@ A new place goes inside its parent's territory:
    - It is at least half a spacing (§A3) inside the territory's border.
    - It is at least the spacing for the deeper of the two zooms from every placed place.
    - It **takes no ground** from places already standing: every existing sibling, and everything inside a sibling's territory, stays at least half its own spacing inside that sibling's territory once the new place's cell is cut out. Without this rule, a new sibling could leave an existing place stranded outside its parent.
-3. Score each remaining point. A **topic** is scored by the onion (`onion_score`):
+3. Score each remaining point. A **topic in a learning-tree field** is sampled anywhere in its field, takes no ground from any topic of the field (their cells divide it), and is scored by `tree_score`: clearance, minus the distance to the point one ring gap outward of its main prerequisite in the field, in that prerequisite's direction (with none, the field's first ring in the middle of its sector). It so extends the branch it belongs to.
+
+   A **topic in an onion field** is scored by the onion (`onion_score`):
    - **Clearance:** the distance to existing siblings, capped at 1.6 × spacing (and at twice the distance to the border).
    - **Its ring** (weight 2): how far the point is from the ring for the topic's steps.
    - **Closeness to already-placed `prereqs` and `related` places**, in any field (weight 0.5).
@@ -301,7 +313,7 @@ A new place goes inside its parent's territory:
 
 **Capacity.** At 48 px spacing, a continent holds about 10–12 subfields at zoom 2, and a subfield about a dozen topics at zoom 4. Beyond that, new children appear one zoom later, just as small towns on a road map appear after the large ones. That is normal, not an error. If raises pile up under one parent, it is usually too broad: track C (§B4) splits it with an intermediate level.
 
-**Territories** are not stored; the builder derives them each time. A place's territory is its cell in a Voronoi diagram of its siblings, clipped to its parent's territory. A continent's territory is its coastline. Borders may shift slightly as siblings are added; positions never do.
+**Territories** are not stored; the builder derives them each time. A place's territory is its cell in a Voronoi diagram of its siblings, clipped to its parent's territory. A continent's territory is its coastline. In a learning-tree field a topic's cell is taken among all the field's topics and a subfield's territory is the union of its topics' cells (its largest piece), which is the outline a selected subfield shows. Borders may shift slightly as siblings are added; positions never do.
 
 **Label collision.** At each zoom, labels are laid out by priority: lower `minzoom` first, then more children, then id. A label that would overlap one with higher priority is hidden at that zoom; its marker stays. Continent and subfield labels show from their `minzoom` to `minzoom + 4`; deeper labels persist once shown. If a place's label is hidden at every zoom up to `minzoom + 2`, `report` flags it as crowded. Until M1, `report` and `preview` estimate label sizes from character counts; the renderer will then measure them.
 
@@ -341,7 +353,7 @@ Each session starts from this report (§B2).
 
 - **Tiles:** `tiles/{z}/{x}/{y}.json` is written for every non-empty tile, as `{"p": [...], "b": [...]}`:
   - `p`, the places visible at zoom `z` that stand in the tile: `[id, name, kind index, x, y, minzoom, label rank, continent index, depth]`
-  - `b`, the borders between subfields that cross the tile: `[segment id, level, from zoom, x1, y1, x2, y2]`. The client deduplicates them by segment id. Only subfields get borders; borders around every topic would turn the map into a Voronoi diagram.
+  - `b`, the borders between subfields that cross the tile: `[segment id, level, from zoom, x1, y1, x2, y2]`. The client deduplicates them by segment id. Since the 2026-12-19 survey none are drawn: subfields interleave along learning paths in the tree fields, and are named, not walled off, everywhere.
   - `r`, the roads that pass through the tile: `[road id, kind, from zoom, x1, y1, x2, y2, from id, to id, cross]`. Kind 0 is a prerequisite road, which runs from the prerequisite to the place that needs it; kind 1 is a related road, between two places in id order. A road appears from the zoom at which both of its ends show. `cross` is 1 when the ends lie in different continents. The road is a quadratic curve bowed sideways by 0.12 of its length (`road_control` in the builder and `control` in map.js must agree), so roads that share an end fan out rather than overlap.
 
   Tiles are generated for `z = 0…max data zoom` (the deepest `minzoom`); deeper views reuse the deepest tiles. The tile list and a content hash (used to bust caches) go into the page. Coastlines are small, so the page carries them whole rather than in tiles.
@@ -461,6 +473,7 @@ Each milestone is finished before the daily expansion begins at scale. During mi
 | M6 ✓ 2026-12-09 | Cutover | `/map/` becomes a redirect to `/quantum-map/`, and the old `map/` sources are removed. Decide whether the site navigation gets a "Map" item (the homepage already links to the new map). *`map/index.html` is now written by `quantum-map/build.py` (`build_redirect`) and forwards topic links; the 24 old ids that the import renamed are `former_ids`. Decided 2026-12-09: no navigation item yet. Add "Map" to the site navigation once all 6 continents and 36 subfields are `described` (track D), and record that in LOG.md. Done the same day: "Map" sits between Research and Tools.* |
 | M7 ✓ 2026-12-10 | The onion | Distance from the centre counts prerequisite steps (§A3). Quantum mechanics fills the core; the other fields and advanced quantum mechanics are sectors of the outer rings, sharing borders. `resurvey` redraws the world; topics added later are placed on their ring. *Decided 2026-12-10, after every field's roads were audited: the first re-survey moved every subfield and topic and replaced the coastlines and the sea. 98 % of prerequisite roads point outward (39 % before), and road crossings within fields fell from 1,301 to 709.* |
 | M8 ✓ 2026-12-10 | Threads | `threads.json`, its checks, rivers on the map, the card's **Threads through here** and the thread panel (§A4, §A6). *Decided 2026-12-10, after the site owner found the map read as scattered topics: the structure worth seeing lies across topics. The first three threads are Stabilizer structure (26 stations), Entanglement as complexity (23) and Local Hamiltonians (21); all three meet at Topological order. A prototype also tried elevation as classical simulability ("how quantum"); on the onion's geography the ratings scattered instead of forming terrain, so it was not adopted.* |
+| M9 ✓ 2026-12-19 | Learning trees | Computing, communication and technology are laid out as learning trees (§A3): each topic one ring outward of its main prerequisite, beside what builds on the same thing; the other fields keep the onion; subfield borders are no longer drawn. *Decided 2026-12-19, after the site owner found topics scattered with no learning to be drawn from nearness (controlled unitaries and controlled-Z stood 5,169 units apart). Five batches of prerequisite edits first wrote each field's learning order into its data; the re-survey raised the learning-neighbour share from about 48 % to 52 % (computing 57 → 66 of 96), at the cost of prerequisite roads pointing outward (95 % → 87 %). A tree for every field was tried and rejected: where topics mostly build straight on quantum mechanics it scored below the onion.* |
 
 ## A8. Breadth-first growth policy
 
@@ -643,7 +656,7 @@ Then set `page: true` (and `status: paged` once the place is linked), run `pytho
 | Re-parent | Allowed only if the place still lies inside the new parent's territory. Otherwise it is a relocation. |
 | Relocate (moving `pos`) | A last resort for a genuinely misplaced place. Only a place with nothing inside its territory can be relocated. Use `place --relocate <id>`, which re-runs placement for that id, then add ``Relocated `<id>` from [x, y]: reason`` to the log. The never-moves check accepts the move only alongside that line. Avoid relocations in large numbers. |
 | Delete | Only for duplicates or places that turned out not to be real places. Put the id in a related place's `former_ids`, so links still resolve. |
-| Re-survey (redrawing the onion) | Positions are frozen, but steps change as roads are added, so a topic's distance slowly stops matching its steps. `report` shows how far topics sit from their rings. About once a year, or sooner if that gap passes 1 step, run `build.py resurvey` (it remembers the root field and orientation in `layout.json`). It redraws the coastlines, re-sites every subfield and re-places every place below. Screenshot the world before and after, record it in the log as `Re-surveyed the map on DATE: reason`, with the numbers `resurvey` prints, and commit it on its own. Place ids are unchanged, so links by id keep working; only saved coordinates in URLs land elsewhere. |
+| Re-survey (redrawing the world) | Positions are frozen, but prerequisites change as roads are added, so nearness slowly stops matching learning order. `report` shows the learning-neighbour share. About once a year, or sooner if it falls 10 points below its value at the last survey, run `build.py resurvey` (it remembers the root field, orientation and learning-tree fields in `layout.json`; `--trees` changes them). It redraws the coastlines, re-sites every subfield and re-places every place below. Screenshot the world before and after, record it in the log as `Re-surveyed the map on DATE: reason`, with the numbers `resurvey` prints, and commit it on its own. Place ids are unchanged, so links by id keep working; only saved coordinates in URLs land elsewhere. |
 
 ## B9. Log entry format
 

@@ -934,6 +934,36 @@ class OnionTests(unittest.TestCase):
         self.assertLess(abs(qmap.dist(m.places['right-a-5']['pos'], m.layout['centre']) - ring), m.layout['step'])
         self.assertEqual(qmap.check(m, baseline=before), [])
 
+    def test_learning_tree_fields_pass_every_check_and_stand_by_their_learning_neighbours(self):
+        m = qmap.Map(*onion_world())
+        _, _, failed = qmap.survey(m, 'core', 'right', -30, '2026-12-19', ['left', 'right'])
+        self.assertFalse(failed)
+        self.assertEqual(qmap.check(m), [])
+        self.assertEqual(m.layout['trees'], ['left', 'right'])
+        self.assertTrue(m.tree_field('left') and not m.tree_field('core'))
+        self.assertGreaterEqual(qmap.layout_stats(m)['learning'], 80)
+        for x in ('left-a-1', 'right-b-3'):  # one ring outward of the topic it builds on, nearer than any cousin
+            parent = m.places[x]['prereqs'][0]
+            nearest = min((y for y in m.field_topics(m.continent(x)) if y != x),
+                          key=lambda y: qmap.dist(m.places[x]['pos'], m.places[y]['pos']))
+            self.assertIn(nearest, {parent, *[y for y in m.field_topics(m.continent(x)) if x in m.places[y].get('prereqs', [])]})
+        self.assertEqual(qmap.border_segments(m), [])  # subfields interleave: named, not walled off
+
+    def test_a_new_topic_in_a_learning_tree_field_extends_its_branch_and_nothing_moves(self):
+        m = qmap.Map(*onion_world())
+        qmap.survey(m, 'core', 'right', -30, '2026-12-19', ['left', 'right'])
+        before = {k: list(p['pos']) for k, p in m.places.items()}
+        m.files['right'].append({'id': 'right-a-5', 'name': 'right-a 5', 'kind': 'topic', 'parent': 'right-a',
+                                 'minzoom': 4, 'status': 'stub', 'prereqs': ['right-a-4']})
+        m = qmap.Map(m.world, m.files, m.layout)
+        _, _, failed = qmap.place_new(m)
+        self.assertFalse(failed)
+        self.assertEqual({k: m.places[k]['pos'] for k in before}, before)
+        centre, gap = m.layout['centre'], m.layout['gaps']['right']
+        out = qmap.dist(m.places['right-a-5']['pos'], centre) - qmap.dist(m.places['right-a-4']['pos'], centre)
+        self.assertLess(abs(out - gap), gap)
+        self.assertEqual(qmap.check(m, baseline=before), [])
+
     def test_a_resurvey_may_move_places_only_while_it_is_logged_and_uncommitted(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp)
