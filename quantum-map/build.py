@@ -1712,13 +1712,36 @@ def thread_index(m):
 
 
 def thread_toggles(m):
-    """The Threads checkboxes in the Layers menu."""
+    """The Threads in the Layers menu: a gallery in which each thread is drawn as its own route.
+
+    Each tile is a thumbnail of the whole map with the thread's course drawn through its stations at their map
+    positions, so a thread is chosen by the shape of the idea. The tile's checkbox is the toggle; it stays a real,
+    focusable input, so keyboards, screen readers and map.js use it exactly as before."""
     if not m.threads:
         return ''
-    boxes = ''.join(f'<label><input type="checkbox" name="thread" value="{t["id"]}"><span class="qmap-swatch qmap-thread" '
-                    f'data-colour="{t["colour"]}"></span>{html.escape(t["name"])}</label>' for t in m.threads)
-    return (f'<p class="qmap-layers-head">Threads</p>{boxes}<p>A thread is one deep idea, drawn through every place '
-            'it shapes. A place card says how each thread appears there.</p>')
+    unit = 256   # map coordinates per thumbnail unit
+    xs = [x for c in m.world for x, _ in c['coastline']]
+    ys = [y for c in m.world for _, y in c['coastline']]
+    pad = 8
+    box = (min(xs) / unit - pad, min(ys) / unit - pad, (max(xs) - min(xs)) / unit + 2 * pad, (max(ys) - min(ys)) / unit + 2 * pad)
+    view = ' '.join(f'{v:.0f}' for v in box)
+    outlines = ''.join('<path d="M' + 'L'.join(f'{x / unit:.0f} {y / unit:.0f}' for x, y in c['coastline'][::12]) + 'Z"/>'
+                       for c in m.world)
+    base = (f'<svg class="qmap-thread-defs" width="0" height="0" aria-hidden="true"><defs>'
+            f'<symbol id="qmap-thread-base" viewBox="{view}">{outlines}</symbol></defs></svg>')
+    tiles = ''
+    for t in m.threads:
+        ids = [sid for sid, _ in t['stations'] if 'pos' in m.places.get(sid, {})]
+        pos = {sid: m.places[sid]['pos'] for sid in ids}
+        course = ''.join(f'<line x1="{pos[a][0] / unit:.0f}" y1="{pos[a][1] / unit:.0f}" x2="{pos[b][0] / unit:.0f}" y2="{pos[b][1] / unit:.0f}"/>'
+                         for a, b in (thread_course(m, ids) if len(ids) > 1 else []))
+        stops = ''.join(f'<circle cx="{pos[sid][0] / unit:.0f}" cy="{pos[sid][1] / unit:.0f}" r="5"/>' for sid in ids)
+        tiles += (f'<label class="qmap-thread-tile"><input type="checkbox" name="thread" value="{t["id"]}">'
+                  f'<svg viewBox="{view}" aria-hidden="true" style="--thread:var(--qmap-thread-{t["colour"]})">'
+                  f'<use href="#qmap-thread-base" class="qmap-thread-land"/><g class="qmap-thread-route">{course}{stops}</g></svg>'
+                  f'<span>{html.escape(t["name"])}</span></label>')
+    return (f'<p class="qmap-layers-head">Threads</p>{base}<div class="qmap-thread-gallery">{tiles}</div>'
+            '<p>A thread is one deep idea, drawn through every place it shapes. A place card says how each thread appears there.</p>')
 
 
 def site_href(href):

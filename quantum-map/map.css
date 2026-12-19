@@ -181,3 +181,19 @@ html[data-theme=dark] .qmap { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7
 .qmap-controls .qmap-highlight:hover { background: var(--topic-information); text-decoration: underline; }
 .qmap-card .qmap-proved details { margin: 4px 0 0; }
 .qmap-card .qmap-link[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Threads as a gallery: each tile is the map with the thread's route drawn on it (build.py, thread_toggles). */
+.qmap-layers fieldset { width: min(372px, calc(100vw - 132px)); }
+.qmap-thread-defs { position: absolute; }
+.qmap-thread-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px 8px; margin-top: 4px; }
+.qmap-layers .qmap-thread-tile { display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 0; position: relative; }
+.qmap-thread-tile input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.qmap-thread-tile svg { display: block; width: 100%; height: auto; aspect-ratio: 1; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.qmap-thread-land { fill: var(--line); fill-opacity: .5; stroke: var(--line-strong); stroke-width: 1.2; }
+.qmap-thread-route line { stroke: var(--thread); stroke-width: 6; stroke-linecap: round; }
+.qmap-thread-route circle { fill: var(--thread); }
+.qmap-thread-tile span { font-size: 11.5px; line-height: 1.3; color: var(--ink-soft); }
+.qmap-thread-tile:hover svg { border-color: var(--line-strong); }
+.qmap-thread-tile input:checked + svg { border: 2px solid var(--thread); padding: 2px; background: color-mix(in srgb, var(--thread) 8%, var(--paper)); }
+.qmap-thread-tile input:checked ~ span { color: var(--ink); font-weight: 600; }
+.qmap-thread-tile input:focus-visible + svg { outline: 2px solid var(--focus); outline-offset: 2px; }
