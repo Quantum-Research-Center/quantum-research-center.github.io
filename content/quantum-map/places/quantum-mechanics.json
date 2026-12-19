@@ -350,12 +350,12 @@
     "minzoom": 4,
     "pos": [20626, 31656],
     "summary": "Every qubit state is a point of a unit ball: \\(\\rho=\\tfrac12(I+\\vec r\\cdot\\vec\\sigma)\\) with \\(|\\vec r|\\le1\\), pure states on the surface and the maximally mixed state at the centre. Orthogonal states are antipodal, single-qubit unitaries are rotations of the ball, and decoherence shrinks it toward the centre. The picture does not generalise: for higher dimensions the state space is not a ball.",
-    "prereqs": ["qubits"],
+    "prereqs": ["qubits", "density-operator"],
     "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "F. Bloch, Nuclear induction, Physical Review 70, 460 (1946)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-19"
   },
   {
     "id": "coherence",
@@ -1117,13 +1117,13 @@
     "minzoom": 4,
     "pos": [20170, 41658],
     "summary": "Bounds that every theory with local hidden variables must satisfy for correlations between distant measurements; in the CHSH form, \\(|E(a,b)+E(a,b')+E(a',b)-E(a',b')|\\le2\\) (Bell 1964; Clauser, Horne, Shimony and Holt 1969). Entangled states violate them, up to Tsirelson's bound \\(2\\sqrt2\\), so quantum correlations have no local explanation. Experiments from Aspect's (1982) to the loophole-free tests of 2015 (Hensen et al.; Giustina et al.; Shalm et al.) confirm the violation, recognised by the 2022 Nobel prize; violations now certify randomness and keys without trusting the devices.",
-    "prereqs": ["bipartite-entanglement", "projective-measurement"],
-    "related": ["contextuality", "epr-paradox"],
+    "prereqs": ["epr-paradox", "projective-measurement"],
+    "related": ["contextuality"],
     "sources": ["J. S. Bell, On the Einstein Podolsky Rosen paradox, Physics 1, 195 (1964)", "J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, Proposed experiment to test local hidden-variable theories, Physical Review Letters 23, 880 (1969)", "B. Hensen et al., Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres, Nature 526, 682 (2015)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-19"
   },
   {
     "id": "contextuality",
@@ -1248,13 +1248,13 @@
     "minzoom": 4,
     "pos": [19272, 41075],
     "summary": "The loss of interference between alternatives once they leave distinct records in an environment. Entanglement with surrounding photons, phonons or gas molecules turns \\(\\alpha\\ket{0}+\\beta\\ket{1}\\) into a state whose reduced density operator has vanishing off-diagonal terms, for macroscopic objects in extraordinarily short times (Zeh 1970; Zurek 1981; Joos and Zeh 1985). It explains why everyday objects show no superpositions and which states, the pointer states, survive, and it is the main enemy of quantum hardware. It does not pick one outcome, so on its own it does not solve the measurement problem.",
-    "prereqs": ["density-operator", "bipartite-entanglement"],
+    "prereqs": ["coherence", "bipartite-entanglement"],
     "related": ["dephasing"],
     "sources": ["H. D. Zeh, On the interpretation of measurement in quantum theory, Foundations of Physics 1, 69 (1970)", "W. H. Zurek, Pointer basis of quantum apparatus: into what mixture does the wave packet collapse?, Physical Review D 24, 1516 (1981)", "M. Schlosshauer, Decoherence, the measurement problem, and interpretations of quantum mechanics, Reviews of Modern Physics 76, 1267 (2005)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-19"
   },
   {
     "id": "classical-limit",
@@ -1810,13 +1810,13 @@
     "minzoom": 4,
     "pos": [16782, 39485],
     "summary": "In a Hilbert space of dimension three or more, every way of assigning probabilities to the outcomes of projective measurements, consistently across measurements that share outcomes, is given by a density operator through the Born rule (Gleason 1957). The quantum probability rule is therefore forced by the structure of measurements alone. A corollary is that no assignment can give every projector the value 0 or 1, the Kochen–Specker theorem in disguise. For generalised measurements the result holds even for a single qubit (Busch 2003).",
-    "prereqs": ["born-rule", "projectors"],
+    "prereqs": ["density-operator"],
     "related": ["kochenspecker-theorem"],
     "sources": ["A. M. Gleason, Measures on the closed subspaces of a Hilbert space, J. Math. Mech. 6, 885 (1957)", "P. Busch, Quantum states and generalized observables: a simple proof of Gleason's theorem, Phys. Rev. Lett. 91, 120403 (2003)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-19"
   },
   {
     "id": "tsirelsons-bound",

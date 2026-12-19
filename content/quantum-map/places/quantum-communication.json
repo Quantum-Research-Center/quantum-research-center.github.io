@@ -105,13 +105,12 @@
     "minzoom": 4,
     "pos": [46525, 47130],
     "summary": "A QKD scheme in which both parties send states to an untrusted relay that performs a Bell-state measurement and announces the result (Lo, Curty and Qi 2012; Braunstein and Pirandola 2012). Because the parties never trust any detector, it closes every attack on detectors, the weakest part of practical systems, while still trusting the sources. Its twin-field variant, which interferes single photons at the relay, makes the key rate scale with the square root of the transmissivity and has distributed keys over 1,000 km of fibre (Lucamarini et al. 2018; Liu et al. 2023).",
-    "prereqs": ["bb84-protocol", "entanglement-swapping"],
-    "related": ["single-photon-detectors"],
+    "prereqs": ["bb84-protocol", "entanglement-swapping", "single-photon-detectors"],
     "sources": ["H.-K. Lo, M. Curty and B. Qi, Measurement-device-independent quantum key distribution, Physical Review Letters 108, 130503 (2012)", "S. L. Braunstein and S. Pirandola, Side-channel-free quantum key distribution, Physical Review Letters 108, 130502 (2012)", "M. Lucamarini, Z. L. Yuan, J. F. Dynes and A. J. Shields, Overcoming the rate–distance limit of quantum key distribution without quantum repeaters, Nature 557, 400 (2018)", "Y. Liu et al., Experimental twin-field quantum key distribution over 1000 km fiber distance, Physical Review Letters 130, 210801 (2023)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-19"
   },
   {
     "id": "continuous-variable-qkd",
@@ -265,12 +264,12 @@
     "minzoom": 4,
     "pos": [50713, 45540],
     "summary": "Devices that store a photon's quantum state and release it on demand, needed to synchronise the probabilistic steps of quantum repeaters and networks. Their figures of merit are efficiency, fidelity, storage time, bandwidth and the number of modes stored at once; platforms include atomic gases using electromagnetically induced transparency, rare-earth-doped crystals using atomic frequency combs, and single atoms, ions or defect spins. Rare-earth nuclear spins have kept coherence for six hours (Zhong et al. 2015), but no memory yet combines high efficiency, long storage and many modes.",
-    "prereqs": ["cavity-qed", "photonic-qubits"],
+    "prereqs": ["cavity-qed", "photonic-qubits", "electromagnetically-induced-transparency"],
     "sources": ["A. I. Lvovsky, B. C. Sanders and W. Tittel, Optical quantum memory, Nature Photonics 3, 706 (2009)", "K. Heshami, D. G. England, P. C. Humphreys, P. J. Bustard, V. M. Acosta, J. Nunn and B. J. Sussman, Quantum memories: emerging applications and recent advances, Journal of Modern Optics 63, 2005 (2016)", "M. Zhong, M. P. Hedges, R. L. Ahlefeldt, J. G. Bartholomew, S. E. Beavan, S. M. Wittig, J. J. Longdell and M. J. Sellars, Optically addressable nuclear spins in a solid with a six-hour coherence time, Nature 517, 177 (2015)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-19"
   },
   {
     "id": "quantum-transduction",

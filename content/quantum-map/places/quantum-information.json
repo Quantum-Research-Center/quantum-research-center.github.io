@@ -2679,13 +2679,12 @@
     "minzoom": 4,
     "pos": [21161, 28801],
     "summary": "Which collections of reduced states can arise from a single global state. For a pure state of several qubits each qubit's smaller eigenvalue can be no larger than the sum of the others' (Higuchi, Sudbery and Szulc 2003), and Klyachko gave every pure-state condition on one-body spectra as linear inequalities (2006). For electrons the question is N-representability: quantum chemistry would like to minimise energy over two-body reduced states, but only those coming from an \\(N\\)-electron state are allowed.",
-    "prereqs": ["density-operator"],
-    "related": ["multipartite-entanglement"],
+    "prereqs": ["density-operator", "multipartite-entanglement"],
     "sources": ["A. Higuchi, A. Sudbery and J. Szulc, One-qubit reduced states of a pure many-qubit state: polygon inequalities, Phys. Rev. Lett. 90, 107902 (2003)", "A. Klyachko, Quantum marginal problem and N-representability, J. Phys. Conf. Ser. 36, 72 (2006)", "A. J. Coleman, Structure of fermion density matrices, Rev. Mod. Phys. 35, 668 (1963)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-18",
-    "updated": "2026-12-18"
+    "updated": "2026-12-19"
   },
   {
     "id": "polygon-inequalities",

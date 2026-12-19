@@ -451,12 +451,12 @@
     "minzoom": 4,
     "pos": [36994, 48004],
     "summary": "Operator-valued fields defined at every point of space, whose excitations are particles: the photon is a quantum of the electromagnetic field, the electron of the electron field. Combining quantum mechanics with special relativity forces this description, because energy can turn into new particles and causality requires that measurements at spacelike separation commute. Each mode of a free field is a harmonic oscillator, which is why field theory is built from creation and annihilation operators on Fock space.",
-    "prereqs": ["fock-space", "quantum-harmonic-oscillator"],
+    "prereqs": ["creation-and-annihilation-operators"],
     "sources": ["S. Weinberg, The Quantum Theory of Fields, vols. 1–2 (Cambridge University Press, 1995–1996)", "M. E. Peskin and D. V. Schroeder, An Introduction to Quantum Field Theory (Addison-Wesley, 1995)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-19"
   },
   {
     "id": "canonical-quantization",
@@ -1313,13 +1313,13 @@
     "minzoom": 4,
     "pos": [29747, 53621],
     "summary": "Liquid helium-4 below 2.17 K flows through narrow channels without any viscosity (Kapitza 1938; Allen and Misener 1938). Landau explained why: the liquid's excitations, phonons and rotons, cost too much energy to be created by slow flow, so there is no way to dissipate it (1941). The flow is that of a single macroscopic wavefunction, so rotation enters only as vortices with circulation quantised in units of \\(h/m\\) (Onsager 1949; Feynman 1955; Vinen 1961). Helium-3 becomes superfluid at about 2 mK by forming pairs, like electrons in a superconductor (Osheroff, Richardson and Lee 1972), and atomic condensates show vortex lattices (Abo-Shaeer et al. 2001).",
-    "prereqs": ["boseeinstein-condensation"],
+    "prereqs": ["boseeinstein-condensation", "phonons"],
     "related": ["superconductivity"],
     "sources": ["P. Kapitza, Viscosity of liquid helium below the λ-point, Nature 141, 74 (1938)", "J. F. Allen and A. D. Misener, Flow of liquid helium II, Nature 141, 75 (1938)", "D. D. Osheroff, R. C. Richardson and D. M. Lee, Evidence for a new phase of solid He3, Phys. Rev. Lett. 28, 885 (1972)", "A. J. Leggett, Quantum Liquids, Oxford University Press (2006)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-19"
   },
   {
     "id": "gravitationally-mediated-entanglement",
