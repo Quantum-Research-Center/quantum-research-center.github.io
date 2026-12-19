@@ -282,3 +282,26 @@ html[data-theme=dark] .phasor{--heat-0:rgba(240,165,138,0);--heat-1:rgba(240,165
 .majorana-table tbody tr.is-empty{display:none}
 .slider-row select{width:100%;min-width:0;padding:6px 8px;border:1px solid var(--line-strong);border-radius:3px;background:var(--paper);color:var(--ink);font:13px var(--sans);cursor:pointer}
 .slider-row select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* The Tools page as a gallery of the models' own drawings (scripts/tools.py, tool_gallery). */
+.tool-gallery{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.tool-gallery.is-planned{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.tool-tile{position:relative}
+.tool-link{display:block;color:inherit;text-decoration:none}
+.tool-scale{margin:0 0 8px;font:500 11.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tool-preview{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);pointer-events:none}
+.tool-preview>svg{width:100%;height:100%;max-width:100%}
+.tool-tile h2{font:400 21px/1.3 var(--reading-font);margin:14px 0 6px}
+.tool-link:hover h2,.tool-link:focus-visible h2{text-decoration:underline;text-underline-offset:4px}
+.tool-tile .tool-summary{margin:0;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.tool-step{position:absolute;right:-22px;top:calc(50% - 40px);color:var(--muted);font-size:18px}
+.is-planned .tool-preview{aspect-ratio:auto;height:0;border:0}
+.is-planned h2{margin-top:0;color:var(--ink-soft)}
+.tool-note{margin:40px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:900px){
+  .tool-gallery,.tool-gallery.is-planned{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tool-step{display:none}
+}
+@media (max-width:520px){
+  .tool-gallery,.tool-gallery.is-planned{grid-template-columns:minmax(0,1fr)}
+}

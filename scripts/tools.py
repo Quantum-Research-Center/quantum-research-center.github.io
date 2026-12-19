@@ -1296,23 +1296,49 @@ def validate(root, data):
         ids.add(tool['id'])
         if not re.fullmatch(r'tools/[a-z0-9]+(?:-[a-z0-9]+)*\.html', tool['href']):
             raise ValueError('Tool links must be pages inside tools/: ' + tool['href'])
-        if not all(tool[field].strip() for field in ('kind', 'title', 'summary')):
-            raise ValueError('Every tool needs a kind, title and summary')
+        if not all(tool.get(field, '').strip() for field in ('kind', 'title', 'summary', 'figure', 'scale')):
+            raise ValueError('Every tool needs a kind, title, summary, figure and scale')
 
 
 def relative(target, source):
     return os.path.relpath(target, Path(source).parent).replace(os.sep, '/')
 
 
-def tool_card(index, tool, source):
+def figure_svg(body, ident):
+    """The tool's own drawing: the <svg> with this id, nested <svg>s included, made a still preview."""
+    start = re.search(r'<svg[^>]*\bid="%s"' % re.escape(ident), body)
+    if not start:
+        raise ValueError('Tool figure not found: ' + ident)
+    depth = 0
+    for tag in re.finditer(r'<svg\b|</svg>', body[start.start():]):
+        depth += 1 if tag.group() == '<svg' else -1
+        if depth == 0:
+            svg = body[start.start():start.start() + tag.end()]
+            break
+    head, rest = svg.split('>', 1)
+    head = re.sub(r'\s(?:role|tabindex|aria-[a-z]+)="[^"]*"', '', head) + ' aria-hidden="true" focusable="false"'
+    return head + '>' + rest
+
+
+def tool_gallery(data, bodies):
+    """The Tools page: each model shown by its own drawing, in order of the number of qubits."""
     e = escape
-    features = ''.join(f'<li>{e(feature)}</li>' for feature in tool['features'])
-    return (f'<li class="tool-card"><p class="tool-index" aria-hidden="true">{index:02}</p>'
-            f'<div class="tool-body"><p class="tool-status">{e(tool["kind"])}</p>'
-            f'<h3><a href="{e(relative(tool["href"], source))}">{e(tool["title"])}</a></h3>'
-            f'<p class="tool-summary">{e(tool["summary"])}</p>'
-            f'<details class="tool-capabilities"><summary>Explore the controls</summary>'
-            f'<ul class="tool-features">{features}</ul></details></div></li>')
+    tiles = ''
+    for n, tool in enumerate(data['tools']):
+        page = relative(tool['href'], 'tools/index.html')
+        first = re.split(r'(?<=[.:])\s', tool['summary'], maxsplit=1)[0].rstrip(':.') + '.'
+        arrow = '<span class="tool-step" aria-hidden="true">→</span>' if n < len(data['tools']) - 1 else ''
+        tiles += (f'<li class="tool-tile"><a class="tool-link" href="{e(page)}"><p class="tool-scale">{e(tool["scale"])}</p>'
+                  f'<div class="tool-preview">{figure_svg(bodies[tool["href"]], tool["figure"])}</div>'
+                  f'<h2>{e(tool["title"])}</h2><p class="tool-summary">{e(first)}</p></a>{arrow}</li>')
+    planned = ''.join(f'<li class="tool-tile is-planned"><p class="tool-scale">In preparation</p>'
+                      f'<div class="tool-preview" aria-hidden="true"></div><h2>{e(item["title"])}</h2>'
+                      f'<p class="tool-summary">{e(item["summary"])}</p></li>' for item in data['planned'])
+    return ('<header class="editorial-intro compact"><p class="eyebrow">Tools</p>'
+            '<h1>Interactive models of quantum states</h1></header>'
+            f'<ol class="tool-gallery" aria-label="Models">{tiles}</ol>'
+            + (f'<ul class="tool-gallery is-planned" aria-label="In preparation">{planned}</ul>' if planned else '')
+            + '<p class="tool-note">Each model runs in the page, with no account and no tracking; every control has a keyboard path.</p>')
 
 
 def rotation_controls():
@@ -1730,36 +1756,12 @@ def render_tools(root, shell):
     validate(root, data)
     e = escape
     count = len(data['tools'])
-    index_body = ('<header class="editorial-intro"><p class="eyebrow">Tools / Interactive models</p>'
-                  '<h1>Interactive models of quantum states</h1>'
-                  f'<p>{e(data["intro"])}</p></header>'
-                  '<aside class="tool-start" aria-labelledby="tool-start-title">'
-                  '<h2 id="tool-start-title">Start with one qubit</h2>'
-                  '<p>Move a state on the Bloch sphere, apply a gate, and compare the amplitudes. '
-                  'Then explore how the picture changes for two or more qubits.</p>'
-                  '<a href="single-qubit.html">Open the single-qubit explorer ↗</a></aside>'
-                  '<section class="tool-catalog" id="tools" aria-labelledby="tools-heading"><div class="section-top"><div>'
-                  '<p class="eyebrow">Available</p><h2 id="tools-heading">The models</h2></div>'
-                  f'<span class="tool-count">{count:02} tool{"" if count == 1 else "s"}</span></div>'
-                  f'<ol class="tool-list">{"".join(tool_card(n, tool, "tools/index.html") for n, tool in enumerate(data["tools"], 1))}</ol>'
-                  '</section><section class="tool-planned" id="planned" aria-labelledby="planned-heading">'
-                  '<p class="eyebrow">Planned</p><h2 id="planned-heading">In preparation</h2>'
-                  '<p class="tool-planned-intro">Each will follow the rule used above: one idea, every parameter'
-                  ' exposed, and the mathematics beside the picture.</p><ul>'
-                  + ''.join(f'<li><h3>{e(item["title"])}</h3><p>{e(item["summary"])}</p></li>'
-                            for item in data['planned'])
-                  + '</ul></section>'
-                  '<section class="tool-reading" id="about"><h2>How these tools are built</h2>'
-                  '<p>Each model is a small programme that runs in the page: no account, no server, and no'
-                  ' tracking. Where a drawing depends on a physical parameter, the static page still shows a'
-                  ' meaningful state, and the controls always have a keyboard path — sliders for continuous'
-                  ' values, buttons for everything else.</p>'
-                  '<p>They are companions to the <a href="../education/index.html">courses</a> and the'
-                  ' <a href="../research/index.html">research handbook</a>. If a model contradicts your'
-                  ' calculation, the calculation is the arbiter.</p></section>')
-    shell('tools/index.html', 'Quantum tools',
-          'Interactive models for quantum states, starting with a draggable Bloch sphere for a single qubit.',
-          index_body, assets='<link rel="stylesheet" href="tools.css">')
+    bodies = {}
+
+    def capture(source, title, description, body, **kwargs):
+        # Each tool page's body is kept so the index can show the tool's own drawing.
+        bodies[source] = body
+        shell(source, title, description, body, **kwargs)
 
     sliders = ('<fieldset class="qubit-group"><legend>Angles</legend>'
                '<div class="slider-row"><label for="theta">θ <span class="slider-note">polar angle</span></label>'
@@ -1876,9 +1878,12 @@ def render_tools(root, shell):
                  ' where the arrow is shorter, and needs a density-matrix view that this tool does not yet'
                  ' provide. Measurements here use your browser\'s random number generator, so a short run of'
                  ' outcomes can look surprising: that is statistics, not a bias.</p></section>')
-    shell('tools/single-qubit.html', 'Single-qubit state visualizer',
+    capture('tools/single-qubit.html', 'Single-qubit state visualizer',
           'A single qubit on the Bloch sphere: drag the state, apply gates, and measure the resulting probabilities.',
           tool_body, assets='<link rel="stylesheet" href="tools.css"><script defer src="single-qubit.js"></script>')
-    render_two_qubit(root, shell)
-    render_three_qubit(root, shell)
-    render_majorana(root, shell)
+    render_two_qubit(root, capture)
+    render_three_qubit(root, capture)
+    render_majorana(root, capture)
+    shell('tools/index.html', 'Quantum tools',
+          'Interactive models of quantum states, from one qubit on the Bloch sphere to many symmetric qubits as a constellation.',
+          tool_gallery(data, bodies), assets='<link rel="stylesheet" href="tools.css">')

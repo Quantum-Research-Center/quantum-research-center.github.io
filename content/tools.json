@@ -14,7 +14,9 @@
         "Any unitary from an axis, angle and phase",
         "Measurement and collapse",
         "The two amplitudes behind the picture"
-      ]
+      ],
+      "figure": "bloch",
+      "scale": "One qubit"
     },
     {
       "id": "two-qubit",
@@ -32,7 +34,9 @@
         "Phase and length keys",
         "CNOT, CZ and SWAP",
         "Measurement of either qubit"
-      ]
+      ],
+      "figure": "phasor",
+      "scale": "Two qubits"
     },
     {
       "id": "three-qubit",
@@ -50,7 +54,9 @@
         "Lengths and phases you can drag",
         "CNOT, CZ and SWAP on any pair",
         "Measurement of any qubit"
-      ]
+      ],
+      "figure": "ph3",
+      "scale": "Three qubits"
     },
     {
       "id": "majorana",
@@ -65,7 +71,9 @@
         "Spin length and geometric measure",
         "Cat, coherent, Dicke and single-excitation presets",
         "Keyboard control of every star"
-      ]
+      ],
+      "figure": "majorana",
+      "scale": "Many symmetric qubits"
     }
   ],
   "planned": [
