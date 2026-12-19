@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT/'education'))
 from site_navigation import site_navigation
 from news_articles import render_editorial, stream_nav
 from course_catalog import education_map
+from research_index import research_index
 from site_graph import render_site_graph
 from site_logo import site_logo  # noqa: E402  (shared with the course builds)
 from page_template import fill
@@ -146,17 +147,9 @@ def render(book):
     theorem_book=json.loads((ROOT/'content/theorems.json').read_text())
     theorem_list=theorem_entries(theorem_book)
     latest=theorem_list[0]
-    theorem_teaser=('<section id="theorem-of-the-day"><h2>Theorem of the Day</h2><p>'+esc(theorem_book['summary'])+'</p>'
-        '<p class="theorem-teaser"><span class="kicker">'+esc(theorem_date(latest['date']))+' · '+esc(latest['field'])+'</span>'
-        f'<a href="{relative(latest["_path"],"research/index.html")}">{esc(latest["title"])}</a> New: {esc(latest["new_result"])}.</p>'
-        f'<a href="{relative(THEOREM_HOME,"research/index.html")}">All theorems →</a></section>')
-    intro='<header class="title-page research-opening"><p class="kicker">Research</p><h1>Research questions in quantum science</h1><p class="subtitle">Each question fixes a model, works through the mathematics, and separates what is established from what is not.</p></header><section id="introduction"><h2>How a question is developed</h2><p>Each question begins with a physical or computational problem, develops a mathematical model, and separates established results from unresolved issues. Follow a worked starting investigation before attempting the proposed extension.</p><p>Start by reproducing a small calculation. Then change an assumption, compare with the literature, and identify what a new result would establish. The proposed extensions describe starting directions for investigation.</p></section><section id="contents-overview"><h2>Fields</h2><div class="research-categories">'
-    for number,category in enumerate(children[None],1):
-        intro+='<section class="research-category"><p class="kicker">'+f'{number:02} · {len(children.get(path(category),[]))} questions'+'</p><h3>'+link(category,'research/index.html')+'</h3><p>'+esc(category['summary'])+'</p>'+keywords(children.get(path(category),[]),'research/index.html')+'</section>'
-    intro+='</div></section><section id="literature"><h2>Sources</h2><p>Known results link to papers near the claims they support. Each question also has an annotated reading list. Model assumptions and theorem scope matter as much as the equation itself.</p><a href="../references/index.html">Browse the bibliography →</a></section>'+theorem_teaser+'<section id="students"><h2>People and contributions</h2><p>Student projects and documented contributions to work at the Center.</p><a href="students/index.html">Students and contributions →</a></section>'
-    intro+='<section id="projects"><h2>Projects</h2><p>Interactive maps and guides developed at the Center, each with its own website and an open repository.</p><a href="projects/index.html">All projects →</a></section>'
-    page('research/index.html','Quantum Research',intro,[('introduction','Method'),('contents-overview','Research questions'),('literature','Sources'),('theorem-of-the-day','Theorem of the Day'),('students','People'),('projects','Projects')],
-         description='Research questions in four fields, each developed as a model, a worked calculation, and an account of what is established and what is not.')
+    research_body=research_index(ROOT,book['categories'],(latest['title'],relative(latest['_path'],'research/index.html')))
+    page('research/index.html','Quantum Research',research_body,[('research-map','Questions'),('method','Method'),('more','Also in research')],
+         description='Research questions in quantum science, each pinned to the part of the map it concerns and developed as a model, a worked calculation, and an account of what is established and what is not.')
     render_news(ROOT, page, outputs, book['url'])
     article_dates = render_editorial(ROOT, outputs, book, site_logo, social_meta, json_ld)
     education=education_map(ROOT,courses)

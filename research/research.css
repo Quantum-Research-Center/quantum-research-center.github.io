@@ -1,0 +1,41 @@
+/* The Research page as an atlas of open questions (scripts/research_index.py). */
+.research-index .title-page{margin-bottom:4px}
+.research-atlas{display:block;width:100%;height:auto;font-family:var(--sans);margin:4px 0 20px}
+.ra-region{fill:var(--field);fill-opacity:.06;stroke:var(--field);stroke-opacity:.4;stroke-width:1.2}
+.ra-name{font:400 24px/1 var(--reading-font,Georgia,serif);fill:var(--field);fill-opacity:.75}
+.ra-kicker{font:500 .5em var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.ra-pin circle{fill:var(--field);stroke:var(--paper);stroke-width:2.5px}
+.ra-pin .ra-halo{fill:var(--field);fill-opacity:0;stroke:none;transition:fill-opacity .15s}
+.ra-pin:hover .ra-halo{fill-opacity:.18}
+.ra-pin.is-selected .ra-halo{fill-opacity:.3}
+.ra-pin text{font-size:16px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.ra-pin.is-selected text{font-weight:600}
+.ra-pin:hover text,.ra-pin:focus-visible text{text-decoration:underline;text-underline-offset:3px}
+.ra-pin:focus-visible{outline:none}
+.ra-pin:focus-visible circle:not(.ra-halo){stroke:var(--ink)}
+.question-panels{max-width:640px}
+.question-panel{border-top:3px solid var(--field);padding:16px 0 4px}
+.question-panel+.question-panel{margin-top:32px}
+.panels-ready .question-panel+.question-panel{margin-top:0}
+.question-panel[hidden]{display:none}
+.question-field{margin:0 0 4px;font:500 11.5px/1.4 var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.question-panel h2{margin:0 0 10px}
+.question-links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px}
+.question-open{font-weight:600}
+.research-method-wrap{margin:44px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.research-method{display:block;width:100%;height:auto;font-family:var(--sans);margin-top:12px}
+.rm-step line{stroke:var(--ink);stroke-opacity:.5;stroke-width:2}
+.rm-name{font-size:16px;font-weight:600;fill:var(--ink)}
+.rm-gloss{font-size:13.5px;fill:var(--muted)}
+.rm-arrow{fill:none;stroke:var(--muted);stroke-width:1.4}
+.research-more{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.research-more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}
+.research-more span{display:block;font:500 11.5px/1.4 var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){
+  .ra-pin text{display:none}
+  .ra-pin circle{r:9}
+  .ra-name{font-size:40px}
+  .research-method-wrap{overflow-x:auto}
+  .research-method{min-width:640px}
+  .research-more ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
