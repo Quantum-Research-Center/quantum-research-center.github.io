@@ -19,7 +19,7 @@
     "aliases": ["QKD"],
     "kind": "topic",
     "parent": "quantum-cryptography",
-    "minzoom": 4,
+    "minzoom": 3,
     "pos": [26899, 28883],
     "summary": "A way for two parties to agree on a shared secret key whose secrecy rests on quantum mechanics rather than on an unproven computational assumption. Measuring the transmitted states disturbs them, so the parties compare a sample to bound what an eavesdropper can know, then correct errors and shorten the key by privacy amplification; Renner's composable security makes the final key usable in any later protocol. It still needs an authenticated classical channel, and without repeaters its rate over a channel of transmissivity \\(\\eta\\) cannot exceed \\(-\\log_2(1-\\eta)\\) bits per use (Pirandola, Laurenza, Ottaviani and Banchi 2017). Deployed networks so far relay keys through trusted nodes and often combine QKD with post-quantum cryptography, as in the 8,000 km demonstration reported on this site.",
     "prereqs": ["no-cloning-theorem", "projective-measurement"],

@@ -964,6 +964,21 @@ class OnionTests(unittest.TestCase):
         self.assertLess(abs(out - gap), gap)
         self.assertEqual(qmap.check(m, baseline=before), [])
 
+    def test_landmark_topics_appear_a_zoom_early_without_moving_anything(self):
+        m = surveyed()
+        before = {k: list(p['pos']) for k, p in m.places.items()}
+        chosen = qmap.landmarks(m)
+        self.assertTrue(chosen)
+        self.assertEqual(chosen, qmap.landmarks(m))  # deterministic, and rerunning changes nothing
+        self.assertEqual({k: p['pos'] for k, p in m.places.items()}, before)
+        self.assertIn('core-a-0', chosen)  # the topic most of its field builds on
+        for x in chosen:
+            self.assertEqual(m.places[x]['minzoom'], qmap.KINDS['topic'] - 1)
+        for i, a in enumerate(chosen):
+            for b in chosen[i + 1:]:
+                self.assertGreaterEqual(qmap.dist(m.places[a]['pos'], m.places[b]['pos']), qmap.spacing(3))
+        self.assertEqual(qmap.check(m, baseline=before), [])
+
     def test_a_resurvey_may_move_places_only_while_it_is_logged_and_uncommitted(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp)

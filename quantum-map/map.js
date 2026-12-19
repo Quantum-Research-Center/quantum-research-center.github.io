@@ -17,7 +17,7 @@
   const land = continents.reduce((b, c) => [Math.min(b[0], c.box[0]), Math.min(b[1], c.box[1]),
     Math.max(b[2], c.box[2]), Math.max(b[3], c.box[3])], [WORLD, WORLD, 0, 0]);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const LEVELS = [[2, 'Fields'], [4, 'Subfields'], [6, 'Topics'], [8, 'Concepts'], [10, 'Results'], [Infinity, 'Details']];
+  const LEVELS = [[2, 'Fields'], [3, 'Subfields'], [4, 'Main topics'], [6, 'Topics'], [8, 'Concepts'], [10, 'Results'], [Infinity, 'Details']];
   const STYLE = {
     subfield: {weight: 600, size: 12, caps: true, colour: 'muted', r: 0, last: 4, region: true},
     topic: {weight: 600, size: 13, colour: 'heading', r: 3},

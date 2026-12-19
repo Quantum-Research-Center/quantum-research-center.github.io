@@ -88,6 +88,8 @@ So distance from the centre counts steps exactly, and distance along a ring sepa
 - Every branch gets an angular wedge as wide as the topics it carries, with a subfield's branches side by side, so a topic stands just outward of what it builds on and beside what builds on the same thing. A crowded ring alternates its topics between two lanes a quarter gap either side; a topic still too close to another appears one zoom later.
 - Subfields interleave along learning paths, so a tree field's topic owns its cell among all the field's topics, and a subfield owns the union of its topics' cells; its label sits as near the middle of its own topics as spacing allows. Subfield borders are not drawn anywhere on the map: subfields are named, not walled off.
 
+**Landmark topics.** So that topics do not all appear at once, the topics most of their field builds on appear at zoom 3, between the subfields and the rest, as large towns show on a road map before villages (the zoom indicator calls this level *Main topics*). `landmarks` ranks a field's topics by how many topics of the same field need them, directly or not (at least 3), and takes them greedily while each stands a zoom-3 spacing from every place visible at zoom 3 and a topic's usual margin inside its territory. It never moves a place, only lowers `minzoom` from 4 to 3 (or returns it to 4 when a topic no longer qualifies); every survey ends with it, and it can be run alone after a batch of new roads. About 75 topics were landmarks after the 2026-12-19 survey.
+
 A field becomes a tree field when its prerequisites inside the field form chains: where most topics build straight on quantum mechanics (mechanics, information, matter at the 2026-12-19 survey), a tree has little order to show and the onion serves better. `report` measures the result as the share of topics whose nearest topic in their field is a learning neighbour (it needs that topic, is needed by it, or needs the same thing).
 
 **Minimum spacing.** A place that first appears at zoom `m` must be at least `48 × 256 / 2^m` world units from every other place visible at zoom `m`. That is 48 px on screen at the moment it appears.
@@ -152,7 +154,7 @@ Field rules:
   - result, algorithm, protocol, code, experiment and platform 8
   - detail 10
 - **`parent`** — the one place it is located in, like a postal address. A topic that belongs to several fields lists the others in `also_in`; those appear on its card and in search, but it has one location.
-- **`minzoom`** — normally the kind's default. The builder may raise it (never lower it) to resolve label crowding (§A5).
+- **`minzoom`** — normally the kind's default. The builder may raise it to resolve label crowding (§A5); the one lowering is a landmark topic, which `landmarks` sets one zoom early (§A3).
 - **`pos`** — assigned by the builder the first time the place appears, then frozen. Leave it out when adding a place. Never edit it except through a recorded relocation (§B8).
 - **`summary`** — one or two sentences: what it is, and why it matters or where it is used. Prose may contain `\(...\)`; the card typesets it. Write it in the site voice (§B6). Leave it out rather than write filler.
 - **`prereqs`** — what you need to understand first. These become roads and drive directions. They must form a directed acyclic graph.
@@ -278,6 +280,7 @@ python3 quantum-map/build.py find TERM # search ids, names, aliases (use before 
 python3 quantum-map/build.py suggest-links   # site pages whose titles name a place they are not linked to (track L)
 python3 quantum-map/build.py preview OUT.svg [--zoom Z] [--center ID]   # SVG snapshot for checking by eye
 python3 quantum-map/build.py add-continent ID NAME X Y RADIUS --colour TOKEN
+python3 quantum-map/build.py landmarks # choose the landmark topics shown at zoom 3; moves nothing (§A3)
 python3 quantum-map/build.py resurvey  # redraw the world: coastlines, subfields, every place below (§B8);
                                        # --trees names the learning-tree fields (default: as last surveyed)
 python3 quantum-map/build.py           # place-free build: tiles, search, routes, pages, index.html

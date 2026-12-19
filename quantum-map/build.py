@@ -711,7 +711,9 @@ def survey(m, root, anchor, anchor_angle, date, trees=()):
     if trees:
         m.layout['trees'] = trees
         place_trees(m, trees, root, order, sector, reach, r_core, field, world, sites_all, capitals)
-    return place_new(m)
+    result = place_new(m)
+    landmarks(m)
+    return result
 
 
 def subfield_angles(m, c, subs, lo, hi, mid, field):
@@ -1024,6 +1026,51 @@ def place_trees(m, trees, root, order, sector, reach, r_core, field, world, site
     m.refresh()
 
 
+LANDMARK_MIN = 3   # topics of a field that must build on a topic before it can be a landmark
+
+
+def landmarks(m):
+    """Choose the landmark topics (§A3): the topics most of their field builds on appear at zoom 3, between the
+    subfields and the rest of the topics, as large towns show on a road map before villages. Ranked by how many
+    topics of the same field need them, directly or not; taken greedily while they stand a zoom-3 spacing from every
+    place visible at zoom 3, and a topic's usual margin inside their territory. Only topics at their kind's zoom are
+    eligible; a topic that no longer qualifies returns to it. Positions never change. Returns the ids of the landmarks."""
+    memo = {}
+
+    def needs(x):
+        if x not in memo:
+            memo[x] = set()
+            for q in m.places[x].get('prereqs', []):
+                if q in m.places:
+                    memo[x] |= {q} | needs(q)
+        return memo[x]
+    topics = sorted(x for x, p in m.places.items() if p.get('kind') == 'topic' and 'pos' in p)
+    weight = Counter()
+    for x in topics:
+        for q in needs(x):
+            if m.places[q].get('kind') == 'topic' and m.continent(q) == m.continent(x):
+                weight[q] += 1
+    zoom, base = KINDS['topic'] - 1, KINDS['topic']
+    for x in topics:
+        if m.places[x]['minzoom'] == zoom:
+            m.places[x]['minzoom'] = base
+    gap = spacing(zoom)
+    standing = [m.places[x]['pos'] for x, p in m.places.items() if 'pos' in p and p['minzoom'] <= zoom]
+    chosen = []
+    for x in sorted(topics, key=lambda x: (-weight[x], x)):
+        if weight[x] < LANDMARK_MIN:
+            break
+        p = m.places[x]
+        if p['minzoom'] != base:
+            continue   # raised for crowding: it keeps its later zoom
+        if all(dist(p['pos'], q) >= gap for q in standing) and m.places[p['parent']]['minzoom'] < zoom \
+                and signed_distance(m.territory(home_of(m, x)), p['pos']) >= spacing(base) / 2 + 20:
+            p['minzoom'] = zoom
+            standing.append(p['pos'])
+            chosen.append(x)
+    return chosen
+
+
 def layout_stats(m):
     """How well distance reads as dependency: prerequisite roads pointing outward, the mean gap between a topic's
     distance from the centre and its ring (in steps), and crossings between roads within a field."""
@@ -1126,8 +1173,9 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
                                   or not 0 < place['effort'] <= 100):
             errors.append(f'{where} effort must be a number from 0 to 100 (default 1)')
         zoom = place.get('minzoom')
-        if not isinstance(zoom, int) or zoom < KINDS[kind] or zoom > MAX_ZOOM:
-            errors.append(f'{where} minzoom must be an integer from {KINDS[kind]} to {MAX_ZOOM}')
+        lowest = KINDS[kind] - (1 if kind == 'topic' else 0)   # a landmark topic appears one zoom early (§A3)
+        if not isinstance(zoom, int) or zoom < lowest or zoom > MAX_ZOOM:
+            errors.append(f'{where} minzoom must be an integer from {lowest} to {MAX_ZOOM}')
         elif kind != 'continent' and isinstance(m.places[place['parent']].get('minzoom'), int) \
                 and zoom <= m.places[place['parent']]['minzoom']:
             errors.append(f'{where} minzoom must exceed its parent\'s')
@@ -1245,7 +1293,8 @@ def geometry_errors(m):
         if place['kind'] != 'continent' and not m.placed(home):
             errors.append(f'{pid}: placed inside a parent that has no position')
             continue
-        if signed_distance(m.territory(home), pos) < (0 if place['kind'] == 'continent' else spacing(zoom) / 2):
+        margin = spacing(max(zoom, KINDS[place['kind']])) / 2   # a landmark topic keeps a topic's margin (§A3)
+        if signed_distance(m.territory(home), pos) < (0 if place['kind'] == 'continent' else margin):
             errors.append(f'{pid}: lies outside, or on the border of, {home}\'s territory')
         for other, q in grid.near(pos, spacing(zoom)):
             if other > pid and dist(pos, q) < spacing(max(zoom, m.places[other]['minzoom'])):
@@ -2457,6 +2506,7 @@ def main(argv=None):
     p.add_argument('--anchor-angle', type=float, help='its direction in degrees, clockwise from east')
     p.add_argument('--trees', help='comma-separated fields laid out as learning trees, the rest as the onion '
                                    '(default: as last surveyed; "none" for the onion everywhere)')
+    sub.add_parser('landmarks', help='choose the landmark topics shown at zoom 3 (positions never change)')
     sub.add_parser('check')
     sub.add_parser('report')
     p = sub.add_parser('find')
@@ -2519,6 +2569,14 @@ def main(argv=None):
         errors = check(m)
         print('\n'.join(errors) if errors else 'Checks pass.')
         return 1 if failed or errors else 0
+    if args.command == 'landmarks':
+        chosen = landmarks(m)
+        save(m)
+        print(f'{len(chosen)} landmark topics appear at zoom {KINDS["topic"] - 1}: ' +
+              ', '.join(m.places[x]['name'] for x in chosen[:12]) + (' …' if len(chosen) > 12 else ''))
+        errors = check(m)
+        print('\n'.join(errors) if errors else 'Checks pass.')
+        return 1 if errors else 0
     if args.command == 'check':
         baseline = {} if resurveyed() else committed_positions()
         errors = check(m, baseline, relocations(), root=ROOT)
