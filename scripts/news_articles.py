@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from homepage import fields_home
+from news_chronicle import chronicle
 from conferences import render_conferences
 from companies import render_companies
 from paper_news import load_papers, long_date, paper_path
@@ -241,9 +242,14 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
                   fields_home(root, approved, paper_path, relative))
             continue
         else:
-            body = ('<header class="editorial-intro"><p class="eyebrow">Quantum Research Center / News</p>'
-                    '<h1>Quantum News</h1><p>Summaries of reported results in quantum science, each with the source '
-                    'it rests on and the scope the source states.</p></header>')
+            body = ('<header class="editorial-intro compact"><p class="eyebrow">Quantum Research Center / News</p>'
+                    '<h1>Quantum News</h1></header>') + stream_nav(source, 'all')
+            if published:
+                body += chronicle(root, published, approved, featured, article_path, paper_path, first_figure, TOPICS)
+            else:
+                body += '<section class="empty-news"><h2>Quantum News</h2><p>Our first stories are on the way. Explore the research papers and courses below.</p></section>'
+            shell(source, 'News', 'Twelve weeks of news, explainers, selected papers and AI claims in quantum science, by field.', body)
+            continue
         if not home:
             body += stream_nav(source, 'all')
         if featured:

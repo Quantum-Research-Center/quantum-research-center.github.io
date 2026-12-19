@@ -44,21 +44,30 @@ class NewsPublishingTests(unittest.TestCase):
         self.assertIn('<h1>Research Papers</h1>', output['news/papers/index.html'])
         self.assertIn('articles/index.html', output['news/index.html'])
 
-    def test_home_and_news_separate_news_from_explainers(self):
+    def test_news_page_charts_news_and_explainers_by_kind(self):
+        import json
+        from datetime import date
         from bs4 import BeautifulSoup
         output = self.render()
-        for source, archive in [('news/index.html', 'articles/index.html')]:
-            with self.subTest(source=source):
-                page = BeautifulSoup(output[source], 'html.parser')
-                for ident, label in [('latest-news', 'News'), ('latest-explainers', 'Explainer')]:
-                    section = page.find(id=ident)
-                    self.assertIsNotNone(section)
-                    cards = section.select('[data-article]')
-                    self.assertEqual(len(cards), 3)
-                    self.assertTrue(all(c['data-format'] == label for c in cards))
-                    self.assertIsNotNone(section.find('a', href=archive + '?format=' + label))
-                    self.assertFalse(section.select('.lead-story'))
-                self.assertNotIn('News & explainers', page.get_text())
+        page = BeautifulSoup(output['news/index.html'], 'html.parser')
+        data = json.loads(page.find(id='nc-data').string)
+        marks = {m['data-select']: m for m in page.select('.nc-mark')}
+        self.assertEqual(set(marks), set(data))
+        dates = [date.fromisoformat(a['published']) for a in self.articles if a['status'] == 'published']
+        newest = max([*dates, *(date.fromisoformat(p['approved_on']) for p in self.papers if p['status'] == 'approved')])
+        for article in self.articles:
+            ident = 'a-' + article['slug']
+            if article['status'] != 'published' or (newest - date.fromisoformat(article['published'])).days >= 84:
+                continue
+            with self.subTest(article=article['slug']):
+                self.assertIn(ident, data)
+                kind = 'explainer' if article['format'] == 'Explainer' else 'news'
+                self.assertIn('nc-' + kind, marks[ident]['class'])
+                self.assertEqual(marks[ident]['href'], data[ident]['url'])
+        selected = page.select('.nc-mark.is-selected')
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(page.select_one('.nc-panel .nc-title')['href'], selected[0]['href'])
+        self.assertIsNotNone(page.find('a', href='articles/index.html'))
 
     def test_draft_never_leaks_into_public_outputs(self):
         draft = copy.deepcopy(self.articles[0])

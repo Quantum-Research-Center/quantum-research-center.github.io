@@ -1,0 +1,35 @@
+/* The News page as a chronicle (scripts/news_chronicle.py). */
+.news-chronicle-wrap{margin:8px 0 48px}
+.nc-filters{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 14px}
+.nc-filter{display:inline-flex;align-items:center;gap:7px;padding:2px 0;border:0;background:none;font:500 13px var(--sans);color:var(--ink);cursor:pointer}
+.nc-filter svg{width:12px;height:12px;overflow:visible}
+.nc-filter span{color:var(--muted);font-weight:400}
+.nc-filter[aria-pressed="false"]{color:var(--muted);text-decoration:line-through}
+.nc-filter[aria-pressed="false"] svg{opacity:.35}
+.nc-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.news-chronicle{display:block;width:100%;min-width:760px;height:auto;font-family:var(--sans)}
+.nc-tick{stroke:var(--line);stroke-width:1}
+.nc-date{font-size:11.5px;fill:var(--muted)}
+.nc-lane{stroke:var(--line-strong);stroke-width:1}
+.nc-lane-name{font-size:13.5px;fill:var(--ink)}
+.nc-hollow{fill:var(--paper);stroke-width:1.6}
+.nc-mark{cursor:pointer}
+.nc-mark>*:not(title){transition:opacity .15s}
+.nc-mark:hover>*:not(title){opacity:.6}
+.nc-mark.is-selected>*:not(title){stroke:var(--ink);stroke-width:2.2px;paint-order:stroke}
+.hide-news .nc-news,.hide-explainer .nc-explainer,.hide-paper .nc-paper,.hide-claim .nc-claim{display:none}
+.nc-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:22px;padding-top:16px;border-top:3px solid var(--field)}
+.nc-panel.has-figure{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.nc-panel:not(.has-figure) .nc-figure{display:none}
+.nc-meta{margin:0 0 6px;font:500 11.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.editorial .nc-panel h2{font:400 clamp(24px,2.4vw,32px)/1.25 var(--reading-font);margin:0 0 8px}
+.nc-panel h2 a{color:inherit;text-decoration:none}
+.nc-panel h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.nc-label{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.nc-label:empty{display:none}
+.nc-text{margin:0 0 14px;max-width:62ch}
+.nc-open{font-weight:600}
+.nc-figure .card-figure>svg{max-height:300px}
+@media (max-width:760px){
+  .nc-panel.has-figure{grid-template-columns:minmax(0,1fr)}
+}
