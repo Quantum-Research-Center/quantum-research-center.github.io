@@ -668,3 +668,6 @@ One entry per session, newest last (content/quantummap.md §B9).
 - Checked by eye: the new regions at z4 and z5, and the twelve new cards at 390 px (no MathJax errors and no overflow after the universal-recovery statement was split).
 - Report after: 975 places (474 results); site pages on no place: chapter 10, news 12, paper 2. Problems: none. / Relocations: none.
 - Next: match the papers of 17–18 December against the moves; a place for unclonable cryptography (2612.27196); give "Bound the degree of a polynomial" a physics instance; review `suggest-links` (259).
+
+## 2026-12-19 — Field summaries in one form
+- Rewrote the six continent summaries to one pattern (§A4 `summary`): what the field is, then how it relates to the others, 31–37 words each. They are also the field descriptions on the homepage. Dropped "on this map" from Quantum mechanics, so the text reads the same wherever it appears.

@@ -149,13 +149,15 @@
 .panels-ready .field-panel+.field-panel{margin-top:0}
 .field-panel[hidden]{display:none}
 .editorial .field-panel h2{font:400 26px/1.25 var(--reading-font);margin:0 0 10px}
-.field-panel>p{margin:0 0 14px;color:var(--ink-soft);font-size:14.5px;line-height:1.6}
+.field-panel>p{margin:0 0 18px;color:var(--ink);font:400 16.5px/1.6 var(--reading-font)}
 .editorial .field-panel h3{font:500 11.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
 .field-panel ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.45}
 .field-panel li+li{margin-top:6px}
-.field-panel a{color:var(--ink);text-decoration-color:var(--line-strong);text-underline-offset:3px}
-.field-panel a:hover{text-decoration-color:currentColor}
-.field-open{margin:18px 0 0;font-size:14px}
+.editorial .field-panels .field-panel a{color:var(--ink);text-decoration:none}
+.editorial .field-panels .field-panel a:hover,.editorial .field-panels .field-panel a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.field-panel ul{border-left:2px solid color-mix(in srgb,var(--field) 45%,transparent);padding-left:12px}
+.editorial .field-panel .field-open{margin:20px 0 0;font:600 14px var(--sans)}
+.editorial .field-panels .field-panel .field-open a{color:var(--blue-strong)}
 @media (max-width:860px){
   .fields-layout{grid-template-columns:minmax(0,1fr)}
   .field-panels{position:static}

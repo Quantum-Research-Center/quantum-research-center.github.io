@@ -403,8 +403,8 @@ def fields_home(root, approved, paper_path, relative):
             rows.append(('Research', ''.join(f'<li><a href="{_esc(p)}">{_esc(t)}</a></li>' for t, p in research[fid])))
         partners = sorted(((n, b if a == fid else a) for (a, b), n in links.items() if fid in (a, b)), reverse=True)
         if partners:
-            rows.append(('Threads shared with', ''.join(
-                f'<li><a href="#field-{o}" data-select="{o}">{_esc(names[o])}</a> <span class="field-count">{_plural(n, "thread")}</span></li>'
+            rows.append(('Linked fields', ''.join(
+                f'<li><a href="#field-{o}" data-select="{o}">{_esc(names[o])}</a> <span class="field-count" title="Threads of the map that run through both fields">{_plural(n, "thread")} in common</span></li>'
                 for n, o in partners)))
         if papers.get(fid):
             rows.append(('Recent papers', ''.join(
@@ -412,7 +412,7 @@ def fields_home(root, approved, paper_path, relative):
         panels += (f'<section class="field-panel" id="field-{fid}" data-panel="{fid}" style="--field:var({f["colour"]})" aria-labelledby="h-{fid}">'
                    f'<h2 id="h-{fid}">{_esc(f["name"])}</h2><p>{_esc(f["summary"])}</p>'
                    + ''.join(f'<h3>{k}</h3><ul>{v}</ul>' for k, v in rows)
-                   + f'<p class="field-open"><a href="quantum-map/index.html#place={fid}">Open {_esc(f["name"].lower())} on the map</a></p></section>')
+                   + f'<p class="field-open"><a href="quantum-map/index.html#place={fid}">{_esc(f["name"])} on the map →</a></p></section>')
     return ('<section class="home-fields" data-panels="field-" data-stack="860" aria-labelledby="home-title"><h1 id="home-title" class="visually-hidden">Fields of quantum science</h1>'
             '<div class="fields-layout"><div class="fields-figure">' + _map_svg(world, subfields, centre['id'], material, links)
             + '</div><div class="field-panels">' + panels + '</div></div></section>')
