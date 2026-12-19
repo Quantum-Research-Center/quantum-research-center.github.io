@@ -2,6 +2,7 @@
 
 Each game's logic is a hand-written script in games/; this module writes the HTML around it."""
 import json
+import math
 import os
 import re
 from html import escape
@@ -24,20 +25,52 @@ def validate(root, data):
             raise ValueError('Game links must be pages inside games/: ' + game['href'])
         if not all(game[field].strip() for field in ('kind', 'title', 'summary')):
             raise ValueError('Every game needs a kind, title and summary')
+        if game['id'] not in STILLS:
+            raise ValueError('Every game needs a still for the Games page: ' + game['id'])
         script = root / game['href'].replace('.html', '.js')
         if not script.is_file():
             raise ValueError('Missing game script: ' + script.relative_to(root).as_posix())
 
 
-def game_card(index, game, source):
+# A still of a game in play, drawn with the game's own board classes, for the Games page.
+# Quantum 2028: (row, column, sign, value, split). The split 8 is one merged tile found in two cells.
+STILL_2028 = ((0, 0, 1, 2, False), (0, 1, 1, 4, False), (1, 1, 1, 16, False), (1, 3, 1, 8, False),
+              (2, 0, 1, 8, True), (2, 3, 1, 8, True), (3, 1, 1, 2, False), (3, 2, -1, 2, False))
+
+
+def quantum_2028_still():
+    n, gap = 4, 3
+    cell = (100 - (n + 1) * gap) / n
+    step = cell + gap
+    pieces, links = '', ''
+    for r, c, sign, value, split in STILL_2028:
+        mix = min(14 + math.log2(value) * 7.5, 92) * (0.6 if split else 1)
+        cls = ' '.join(['bunch-piece'] + (['is-minus'] if sign < 0 else []) + (['is-split'] if split else []) + (['is-dark'] if mix > 52 else []))
+        pieces += (f'<div class="{cls}" style="left:{gap + c * step:.2f}%;top:{gap + r * step:.2f}%;--mix:{mix:.1f}%">'
+                   f'<span class="bunch-sign">{"+" if sign > 0 else "−"}</span><span class="bunch-value">{value}</span>'
+                   '<span class="bunch-prob">½</span></div>')
+    halves = [(r, c) for r, c, _, _, split in STILL_2028 if split]
+    for (r0, c0), (r1, c1) in zip(halves[::2], halves[1::2]):
+        mid = lambda k: gap + k * step + cell / 2
+        links += (f'<line class="bunch-link" x1="{mid(c0):.2f}" y1="{mid(r0):.2f}" x2="{mid(c1):.2f}" y2="{mid(r1):.2f}" '
+                  'vector-effect="non-scaling-stroke"/>')
+    return ('<div class="bunch-board game-still" aria-hidden="true">'
+            f'<div class="bunch-cells">{"<span></span>" * 16}</div>'
+            f'<svg class="bunch-links" viewBox="0 0 100 100" preserveAspectRatio="none">{links}</svg>'
+            f'<div class="bunch-pieces">{pieces}</div></div>')
+
+
+STILLS = {'quantum-2028': quantum_2028_still}
+
+
+def game_tile(game, source):
     e = escape
+    first = re.split(r'(?<=[.:])\s', game['summary'], maxsplit=1)[0].rstrip(':.') + '.'
     ideas = ''.join(f'<li>{e(idea)}</li>' for idea in game.get('ideas', []))
-    return (f'<li class="game-card"><p class="game-index" aria-hidden="true">{index:02}</p>'
-            f'<div><p class="game-kind">{e(game["kind"])}</p>'
-            f'<h3><a href="{e(relative(game["href"], source))}">{e(game["title"])}</a></h3>'
-            f'<p class="game-summary">{e(game["summary"])}</p>'
-            + (f'<ul class="game-ideas" aria-label="Quantum ideas in play">{ideas}</ul>' if ideas else '')
-            + '</div></li>')
+    return (f'<li class="game-tile"><a class="game-link" href="{e(relative(game["href"], source))}">'
+            f'<p class="game-kind">{e(game["kind"])}</p>{STILLS[game["id"]]()}'
+            f'<h2>{e(game["title"])}</h2><p class="game-summary">{e(first)}</p></a>'
+            + (f'<ul class="game-ideas" aria-label="Quantum ideas in play">{ideas}</ul>' if ideas else '') + '</li>')
 
 
 def render_quantum_2028(shell):
@@ -118,7 +151,7 @@ def render_quantum_2028(shell):
                '<p>The signs are the same idea. Amplitudes carry signs, and amplitudes that lead to the same'
                ' outcome add, so equal and opposite ones cancel, exactly as the one-photon-each outcomes did above.'
                ' The flip is a phase shift, such as a Z gate on a qubit or a half-wave plate on a photon.</p>'
-               '<p class="game-note">What the game changes. Values double because games need goals; photons carry'
+               '<p class="games-footnote">What the game changes. Values double because games need goals; photons carry'
                ' no score. Interference cancels amplitudes, not objects: real particles are never destroyed by'
                ' it, and the probability they lose in one place appears in another. A lone tile’s sign is'
                ' a global phase, which no experiment could detect; signs matter only between two things that'
@@ -148,15 +181,10 @@ def render_quantum_2028(shell):
 def render_games(root, shell):
     data = json.loads((root / 'content/games.json').read_text())
     validate(root, data)
-    count = len(data['games'])
-    body = ('<header class="editorial-intro"><p class="eyebrow">Games / Quantum puzzles</p>'
-            '<h1>Games that run on quantum rules</h1>'
-            f'<p>{escape(data["intro"])}</p></header>'
-            '<section class="game-catalog" aria-labelledby="games-heading"><div class="section-top"><div>'
-            '<p class="eyebrow">Play</p><h2 id="games-heading">The games</h2></div>'
-            f'<span class="game-count">{count:02} game{"" if count == 1 else "s"}</span></div>'
-            f'<ol class="game-list">{"".join(game_card(n, g, "games/index.html") for n, g in enumerate(data["games"], 1))}</ol>'
-            '</section>')
+    body = ('<header class="editorial-intro compact"><p class="eyebrow">Games</p>'
+            '<h1>Games that run on quantum rules</h1></header>'
+            f'<ol class="game-gallery" aria-label="Games">{"".join(game_tile(g, "games/index.html") for g in data["games"])}</ol>'
+            '<p class="games-footnote">Each game page says which rules follow the physics and which are conventions of the game.</p>')
     shell('games/index.html', 'Quantum games',
           'Puzzles whose rules come from real quantum effects, each with an account of the physics it borrows.',
           body, assets=ASSETS)

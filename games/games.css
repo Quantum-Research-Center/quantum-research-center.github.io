@@ -73,3 +73,15 @@
 @media(max-width:860px){.game-lab{grid-template-columns:1fr;gap:24px}}
 @media(max-width:600px){.game-card{grid-template-columns:1fr;gap:6px}.game-index{display:none}.bunch-scores dd{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.bunch-piece{transition:none;animation:none!important}}
+
+/* The Games page as a gallery of boards in play (scripts/games.py, game_tile). */
+.game-gallery{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,360px));gap:36px}
+.game-link{display:block;color:inherit;text-decoration:none}
+.game-tile .game-kind{margin:0 0 10px;font:500 11.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.game-still{pointer-events:none}
+.game-tile h2{font:400 22px/1.3 var(--reading-font);margin:16px 0 6px}
+.game-link:hover h2,.game-link:focus-visible h2{text-decoration:underline;text-underline-offset:4px}
+.game-tile .game-summary{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.game-tile .game-ideas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.game-tile .game-ideas li{margin:0;padding:0}
+.games-footnote{margin:40px 0 0;font-size:13px;color:var(--muted)}
