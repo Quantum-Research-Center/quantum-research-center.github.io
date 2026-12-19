@@ -952,6 +952,58 @@
       .then(() => MathJax.startup.promise);
     return mathjax;
   }
+  // The neighbourhood of a place, drawn: what it needs on the left, what it leads to on the right, related places
+  // below, each in its field's colour and each a way to that place. Lists longer than the drawing holds stay in the
+  // card as text, collapsed.
+  const HOOD = {each: 5, related: 3, row: 26};
+  function neighbourhood(e, data) {
+    const pick = ids => (ids || []).map(id => index.byId.get(id)).filter(Boolean);
+    const pre = pick(data.pre), lead = pick(data.lead), rel = pick(data.rel);
+    if (!pre.length && !lead.length && !rel.length) return null;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = (tag, attrs = {}, ...kids) => {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      n.append(...kids);
+      return n;
+    };
+    const short = (name, most) => name.length > most ? name.slice(0, most - 1).trimEnd() + '…' : name;
+    const colour = p => `var(${continents[p.c].colour})`;
+    const W = 320, top = 26, left = pre.slice(0, HOOD.each), right = lead.slice(0, HOOD.each);
+    const rows = Math.max(left.length, right.length, 1), mid = top + (rows - 1) * HOOD.row / 2;
+    const below = rel.slice(0, HOOD.related), H = top + rows * HOOD.row + (below.length ? 46 : 0);
+    const out = svg('svg', {viewBox: `0 0 ${W} ${H}`, class: 'qmap-hood', role: 'group', 'aria-label': `Around ${e.name}`});
+    const node = (p, x, y, anchor, most, role) => {
+      const g = svg('g', {class: 'qmap-hood-node', tabindex: '0', role: 'link', 'aria-label': `${role}: ${p.name}`},
+        svg('title', {}, p.name), svg('circle', {cx: anchor === 'end' ? x + 8 : anchor === 'start' ? x - 8 : x, cy: y - (anchor === 'middle' ? 12 : 4), r: 4, style: `fill:${colour(p)}`}),
+        svg('text', {x, y, 'text-anchor': anchor}, short(p.name, most)));
+      const go = () => select(p.id, {fly: true, focus: true});
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+      return g;
+    };
+    const cx = W / 2;
+    if (left.length) out.append(svg('text', {x: 0, y: 12, class: 'qmap-hood-head'}, 'Needs'));
+    if (right.length) out.append(svg('text', {x: W, y: 12, class: 'qmap-hood-head', 'text-anchor': 'end'}, 'Leads to'));
+    left.forEach((p, i) => {
+      const y = top + i * HOOD.row + (rows - left.length) * HOOD.row / 2;
+      out.append(svg('path', {class: 'qmap-hood-edge', d: `M128 ${y - 4}C${cx - 18} ${y - 4} ${cx - 34} ${mid} ${cx - 14} ${mid}`, 'marker-end': 'url(#qmap-hood-arrow)'}),
+        node(p, 116, y, 'end', 19, 'Needs'));
+    });
+    right.forEach((p, i) => {
+      const y = top + i * HOOD.row + (rows - right.length) * HOOD.row / 2;
+      out.append(svg('path', {class: 'qmap-hood-edge', d: `M${cx + 14} ${mid}C${cx + 34} ${mid} ${cx + 18} ${y - 4} ${W - 128} ${y - 4}`, 'marker-end': 'url(#qmap-hood-arrow)'}),
+        node(p, W - 116, y, 'start', 19, 'Leads to'));
+    });
+    below.forEach((p, i) => {
+      const x = W * (i + 0.5) / below.length, y = H - 6;
+      out.append(svg('path', {class: 'qmap-hood-edge is-related', d: `M${cx} ${mid + 10}L${x} ${y - 24}`}), node(p, x, y, 'middle', 18, 'Related'));
+    });
+    out.prepend(svg('defs', {}, svg('marker', {id: 'qmap-hood-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto'},
+      svg('path', {d: 'M0 1L9 5L0 9', class: 'qmap-hood-tip'}))));
+    out.append(svg('circle', {cx, cy: mid, r: 9, class: 'qmap-hood-here', style: `fill:${colour(e)}`}));
+    return out;
+  }
   function renderCard(e, data, focus) {
     const crumbs = chain(e);
     const title = el('h2', {id: 'qmap-card-title', textContent: e.name, tabindex: '-1'});
@@ -963,6 +1015,8 @@
     }
     const also = e.aliases.length ? ` · also called ${e.aliases.join(', ')}` : '';
     nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + also}));
+    const hood = data && neighbourhood(e, data);
+    if (hood) nodes.push(hood);
     if (e.kind) {
       const mark = el('button', {type: 'button', className: 'qmap-learned', ariaPressed: String(learned.has(e.id)),
         textContent: learned.has(e.id) ? 'Learned ✓' : 'Mark as learned'});
@@ -1013,7 +1067,10 @@
     if (data && data.pg) nodes.push(el('p', {className: 'qmap-more'}, el('a', {href: data.pg, textContent: `Read the full page on ${e.name}`})));
     if (data) {
       const kids = data.kids || [];
-      nodes.push(...section('Prerequisites', data.pre), ...section('Leads to', data.lead), ...section('Related', data.rel),
+      const over = (ids, most) => (ids || []).length > most;  // the drawing shows the first few; the full list stays as text
+      nodes.push(...(over(data.pre, HOOD.each) ? section('Prerequisites', data.pre, true) : []),
+        ...(over(data.lead, HOOD.each) ? section('Leads to', data.lead, true) : []),
+        ...(over(data.rel, HOOD.related) ? section('Related', data.rel, true) : []),
         ...section('Also in', data.also), ...section('Inside', kids, true));
       const KIND = {course: 'Course', chapter: 'Chapter', tool: 'Tool', game: 'Game', paper: 'Paper', news: 'News'};
       const item = r => el('li', {className: 'qmap-item'}, el('a', {href: r.href, textContent: r.label}),

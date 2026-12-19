@@ -197,3 +197,16 @@ html[data-theme=dark] .qmap { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7
 .qmap-thread-tile input:checked + svg { border: 2px solid var(--thread); padding: 2px; background: color-mix(in srgb, var(--thread) 8%, var(--paper)); }
 .qmap-thread-tile input:checked ~ span { color: var(--ink); font-weight: 600; }
 .qmap-thread-tile input:focus-visible + svg { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* A place's neighbourhood at the top of its card (map.js, neighbourhood). */
+.qmap-hood { display: block; width: 100%; height: auto; margin: 4px 0 12px; font: 11.5px var(--sans); overflow: visible; }
+.qmap-hood-head { font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+.qmap-hood-edge { fill: none; stroke: var(--ink-soft); stroke-opacity: .45; stroke-width: 1.2; }
+.qmap-hood-edge.is-related { stroke-dasharray: 3 3; }
+.qmap-hood-tip { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; }
+.qmap-hood-here { stroke: var(--card); stroke-width: 3; }
+.qmap-hood-node { cursor: pointer; outline: none; }
+.qmap-hood-node text { fill: var(--ink); }
+.qmap-hood-node circle { stroke: var(--card); stroke-width: 1.5; }
+.qmap-hood-node:hover text, .qmap-hood-node:focus-visible text { text-decoration: underline; }
+.qmap-hood-node:focus-visible circle { stroke: var(--focus); stroke-width: 3; }
