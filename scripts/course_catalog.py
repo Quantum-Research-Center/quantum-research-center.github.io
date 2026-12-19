@@ -124,7 +124,7 @@ def education_map(root, courses):
             else:
                 mid = (x0 + x1) / 2
                 d = f'M{x0:.0f} {sy:.0f}C{mid:.0f} {sy:.0f} {mid:.0f} {ty:.0f} {x1:.0f} {ty:.0f}'
-        lines += (f'<path class="cm-edge{"" if req else " is-helpful"}" data-from="{slug_of(s)}" data-to="{slug_of(t)}" '
+        lines += (f'<path class="cm-edge{"" if req else " is-helpful"}" data-touches="{slug_of(s)} {slug_of(t)}" '
                   f'd="{d}" marker-end="url(#cm-arrow)"/>')
     nodes = ''
     first = min(columns[0], key=lambda c: row[c['path']])
@@ -136,7 +136,7 @@ def education_map(root, courses):
         spans = ''.join(f'<tspan x="{x + 14:.0f}" dy="{0 if i == 0 else 1.2}em">{esc(l)}</tspan>' for i, l in enumerate(title))
         y_text = y + FONT * 0.35 - (len(title) - 1) * FONT * 0.6
         on = ' is-selected' if c is first else ''
-        nodes += (f'<a class="cm-node{on}" href="#course-{slug(c)}" data-course="{slug(c)}" style="--field:{colour}">'
+        nodes += (f'<a class="cm-node{on}" href="#course-{slug(c)}" data-select="{slug(c)}" style="--field:{colour}">'
                   f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6"/><text x="{x + 14:.0f}" y="{y_text:.0f}">{spans}</text></a>')
     svg = (f'<svg class="course-map-figure" viewBox="0 0 {WIDTH + 40} {height:.0f}" role="img" aria-labelledby="course-map-title course-map-desc">'
            '<defs><marker id="cm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
@@ -152,17 +152,17 @@ def education_map(root, courses):
         rel = lambda p: p.removeprefix('education/')
         nav = ''
         if needs:
-            nav += '<h3>Comes after</h3><ul>' + ''.join(f'<li><a href="#course-{slug_of(p)}" data-course="{slug_of(p)}">{esc(title_of[p])}</a></li>' for p in needs) + '</ul>'
+            nav += '<h3>Comes after</h3><ul>' + ''.join(f'<li><a href="#course-{slug_of(p)}" data-select="{slug_of(p)}">{esc(title_of[p])}</a></li>' for p in needs) + '</ul>'
         if leads:
-            nav += '<h3>Leads to</h3><ul>' + ''.join(f'<li><a href="#course-{slug_of(p)}" data-course="{slug_of(p)}">{esc(title_of[p])}</a></li>' for p in leads) + '</ul>'
-        panels += (f'<section class="course-panel" id="course-{slug(c)}" data-course="{slug(c)}" style="--field:var({f["colour"] if f else "--muted"})" aria-labelledby="ch-{slug(c)}">'
+            nav += '<h3>Leads to</h3><ul>' + ''.join(f'<li><a href="#course-{slug_of(p)}" data-select="{slug_of(p)}">{esc(title_of[p])}</a></li>' for p in leads) + '</ul>'
+        panels += (f'<section class="course-panel" id="course-{slug(c)}" data-panel="{slug(c)}" style="--field:var({f["colour"] if f else "--muted"})" aria-labelledby="ch-{slug(c)}">'
                    f'<p class="course-panel-field">{esc(f["name"]) if f else ""} · {esc(c["level"].replace("basics", "basic").capitalize())}</p>'
                    f'<h2 id="ch-{slug(c)}">{esc(c["title"])}</h2><p>{esc(c.get("summary", c["description"]))}</p>'
                    f'<p class="course-panel-details">{esc(c["details"])}</p>'
                    f'<h3>Prerequisites</h3><p>{esc(c["prerequisite"])}</p>{nav}'
                    f'<p class="course-open"><a href="{esc(rel(c["path"]))}">Open the course →</a></p></section>')
-    return ('<link rel="stylesheet" href="catalog.css"><script defer src="catalog.js"></script>'
-            '<div class="course-catalog course-map"><header class="title-page"><p class="kicker">Education</p>'
+    return ('<link rel="stylesheet" href="catalog.css"><script defer src="../figure-panels.js"></script>'
+            '<div class="course-catalog course-map" data-panels="course-"><header class="title-page"><p class="kicker">Education</p>'
             '<h1 id="course-map-title">Courses in quantum science</h1></header>'
             '<p id="course-map-desc" class="visually-hidden">Courses arranged by the order in which they can be taken: an arrow runs from a course to the courses that require it, dashed where it is only helpful. Colour shows the field of quantum science each course belongs to.</p>'
             '<section id="course-map" class="course-map-wrap" aria-label="Course map">' + svg + '</section>'

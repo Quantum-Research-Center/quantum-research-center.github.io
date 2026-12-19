@@ -16,7 +16,7 @@
 .course-panels{max-width:640px}
 .course-panel{border-top:3px solid var(--field);padding:16px 0 8px}
 .course-panel+.course-panel{margin-top:36px}
-.js-courses .course-panel+.course-panel{margin-top:0}
+.panels-ready .course-panel+.course-panel{margin-top:0}
 .course-panel[hidden]{display:none}
 .course-panel-field{margin:0 0 4px;font:500 11.5px/1.4 var(--sans,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .course-panel h2{margin:0 0 10px}

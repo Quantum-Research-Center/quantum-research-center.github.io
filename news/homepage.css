@@ -146,7 +146,7 @@
 .field-panels{position:sticky;top:88px}
 .field-panel{border-top:3px solid var(--field);padding-top:16px}
 .field-panel+.field-panel{margin-top:40px}
-.js-fields .field-panel+.field-panel{margin-top:0}
+.panels-ready .field-panel+.field-panel{margin-top:0}
 .field-panel[hidden]{display:none}
 .editorial .field-panel h2{font:400 26px/1.25 var(--reading-font);margin:0 0 10px}
 .field-panel>p{margin:0 0 14px;color:var(--ink-soft);font-size:14.5px;line-height:1.6}

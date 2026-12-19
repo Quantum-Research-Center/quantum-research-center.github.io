@@ -2,6 +2,7 @@
      <div data-panels="prefix-">  … [data-select="id"] parts (one with .is-selected) …
        … [data-panel="id"] panels …
        optional [data-touches="id1 id2"] marks, given .is-near when either end is selected
+     data-stack on the root: the width (px) below which the panel sits under the figure (default 760)
    Selecting a part shows its panel, hides the others and records #prefix-id in the address.
    Without this script every panel is shown in turn. */
 (() => {
@@ -11,6 +12,7 @@
     const panels = [...root.querySelectorAll('[data-panel]')];
     const parts = [...root.querySelectorAll('[data-select]')].filter(p => !p.matches('[data-panel]'));
     const marks = [...root.querySelectorAll('[data-touches]')];
+    const stacked = window.matchMedia(`(max-width: ${Number(root.dataset.stack) || 760}px)`);
     if (!panels.length) return;
     root.classList.add('panels-ready');
     const show = id => {
@@ -26,7 +28,7 @@
       e.preventDefault();
       history.replaceState(null, '', '#' + prefix + part.dataset.select);
       const figure = root.querySelector('figure, svg');
-      if (part.closest('[data-panel]') || window.matchMedia('(max-width: 760px)').matches)
+      if (part.closest('[data-panel]') || stacked.matches)
         (part.closest('[data-panel]') ? figure : root.querySelector('[data-panel]:not([hidden])'))
           ?.scrollIntoView({behavior: 'smooth', block: 'start'});
     });

@@ -349,7 +349,7 @@ def _map_svg(world, subfields, selected, material, links):
         pts = [(u(x), u(y)) for x, y in c['coastline'][::3]]
         d = 'M' + 'L'.join(f'{x:.0f} {y:.0f}' for x, y in pts) + 'Z'
         on = ' is-selected' if c['id'] == selected else ''
-        regions += (f'<a class="fm-region{on}" href="#field-{c["id"]}" data-field="{c["id"]}" style="--field:var({c["colour"]})">'
+        regions += (f'<a class="fm-region{on}" href="#field-{c["id"]}" data-select="{c["id"]}" style="--field:var({c["colour"]})">'
                     f'<title>{_esc(c["name"])}</title><path d="{d}"/></a>')
         first, _, rest = c['name'].partition(' ')
         for cls, size, avoid in (('fm-wide', 26, taken), ('fm-narrow', 44, dot_boxes)):
@@ -404,15 +404,15 @@ def fields_home(root, approved, paper_path, relative):
         partners = sorted(((n, b if a == fid else a) for (a, b), n in links.items() if fid in (a, b)), reverse=True)
         if partners:
             rows.append(('Threads shared with', ''.join(
-                f'<li><a href="#field-{o}" data-field="{o}">{_esc(names[o])}</a> <span class="field-count">{_plural(n, "thread")}</span></li>'
+                f'<li><a href="#field-{o}" data-select="{o}">{_esc(names[o])}</a> <span class="field-count">{_plural(n, "thread")}</span></li>'
                 for n, o in partners)))
         if papers.get(fid):
             rows.append(('Recent papers', ''.join(
                 f'<li><a href="{_esc(relative(paper_path(p), "index.html"))}">{_esc(p["title"])}</a></li>' for p in papers[fid])))
-        panels += (f'<section class="field-panel" id="field-{fid}" data-field="{fid}" style="--field:var({f["colour"]})" aria-labelledby="h-{fid}">'
+        panels += (f'<section class="field-panel" id="field-{fid}" data-panel="{fid}" style="--field:var({f["colour"]})" aria-labelledby="h-{fid}">'
                    f'<h2 id="h-{fid}">{_esc(f["name"])}</h2><p>{_esc(f["summary"])}</p>'
                    + ''.join(f'<h3>{k}</h3><ul>{v}</ul>' for k, v in rows)
                    + f'<p class="field-open"><a href="quantum-map/index.html#place={fid}">Open {_esc(f["name"].lower())} on the map</a></p></section>')
-    return ('<section class="home-fields" aria-labelledby="home-title"><h1 id="home-title" class="visually-hidden">Fields of quantum science</h1>'
+    return ('<section class="home-fields" data-panels="field-" data-stack="860" aria-labelledby="home-title"><h1 id="home-title" class="visually-hidden">Fields of quantum science</h1>'
             '<div class="fields-layout"><div class="fields-figure">' + _map_svg(world, subfields, centre['id'], material, links)
             + '</div><div class="field-panels">' + panels + '</div></div></section>')
