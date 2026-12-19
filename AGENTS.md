@@ -9,7 +9,7 @@ The following principles guide all future content creation and revision across t
 3. **Pedagogical design** – Thoughtful exercises, summaries, and “what-if” explorations encourage active learning and deeper comprehension.
 4. **Concise, precise language** – No superfluous jargon; terminology is defined the first time it appears and reused consistently.
 5. **Balanced rigor and accessibility** – Formal proofs are presented with intuition-boosting explanations, so readers can follow the logical structure without feeling lost.
-6. **Aesthetic presentation** – Clean typography, well-chosen diagrams, and consistent formatting let the reader focus on the content rather than on visual clutter.
+6. **Visual presentation** – The visual carries the argument; clean typography, consistent formatting and the absence of visual clutter let the reader focus on the content (see *Visual-first presentation* below).
 
 # Site maps
 
@@ -23,6 +23,18 @@ Inside an SVG, HTML math cannot be nested in `<text>`, so put the TeX on the lab
 
 Measured numbers and script-written readouts stay plain monospace text unless the script typesets them again with `MathJax.tex2svgPromise`; `tools/majorana.js` shows that pattern, including coalescing while a drag updates the value.
 
-# Course clarity and restraint
+# Visual-first presentation
 
-Prioritize conceptual clarity over volume. Every paragraph, worked example, and SVG schematic must earn its place by making a concept easier to grasp than prose or equations alone. Do not add boilerplate diagrams, decorative widgets, or long-winded explanations to fill a quota; place a schematic or interactive figure only at the exact point where geometry, circuit structure, or a parameter trade-off directly clarifies the argument.
+The site presents quantum science visually. Every page leads with a visual that carries its content, such as a map, a diagram, a figure that shows a process step by step, an interactive model, or a still of one. Text supports the visual as its caption, its labels, its narration, or a short panel beside it. It is not the main body. The section front pages show the pattern. The homepage is a map of the fields. Education is a map of learning paths. Research pins its questions on the field map. News is a chronicle by field. Tools and games are shown by their own drawings.
+
+- **Content, not decoration.** Every mark, line, size and colour in a visual must encode something in the data or the argument. Do not add ornamental illustrations, stock imagery, decorative widgets, or a figure added to fill a quota. Leave a figure out rather than add one that decorates.
+- **Built from the site's data.** Generate visuals in the build scripts (`scripts/*.py`, `quantum-map/build.py`) from the content files and the quantum map's places and crosswalk, so they change when the content does. Do not hand-draw a figure that copies data held elsewhere. Reuse a tool's or game's own drawing instead of a screenshot.
+- **One visual language.** Use the quantum map's six fields and their colours as the shared frame. Keep one figure style. For interaction, use one pattern: select a part of the figure and read it in one panel. `figure-panels.js` implements that pattern for any page.
+- **Text stays reachable.** Every visual has an accessible name and description, and its content can also be read as text: its panels, the archive lists, the map's browse tree. Without JavaScript, a figure still shows a meaningful state, and its marks remain links. Text moves behind the visual; it is not deleted.
+- **Checked as rendered.** Before calling a visual done, render it at desktop and phone widths and in both light and dark themes. Labels must not collide or leave the frame.
+
+In courses and articles, each section leads with the figure that carries its argument, and the prose explains what the figure shows and why it holds. Clarity still comes before volume. One figure that carries the argument is better than several that decorate it. Cut any paragraph that only repeats what the figure already shows.
+
+# Register
+
+The site is a place for the serious pursuit of quantum knowledge. Name fields, pages and sections plainly, in the discipline's own terms. Do not use marketing devices such as counts used as boasts, calls to action, urgency, slogans, or rhetorical questions as headings and navigation. Say plainly what is established and what is not yet known.
