@@ -1620,9 +1620,9 @@
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [26746, 23699],
-    "summary": "A sequence of transport measurements on a three-terminal nanowire device that screens for a topological superconducting phase: zero-bias conductance peaks must appear at both ends together with a closing and reopening of the bulk gap seen in nonlocal conductance (Pikulin et al. 2021). Microsoft reported devices that pass it (Aghaee et al. 2023); whether passing it establishes a topological phase is disputed.",
+    "summary": "A sequence of transport measurements on a three-terminal nanowire device that screens for a topological superconducting phase: zero-bias conductance peaks must appear at both ends together with a closing and reopening of the bulk gap seen in nonlocal conductance (Pikulin et al. 2021). Microsoft reported devices that pass it (Aghaee et al. 2023); a reanalysis found that the outcome depends on the field and voltage ranges and other analysis choices, and that the protocol lacks a consistent definition of a gap (Legg 2025, 2026), which Microsoft disputes.",
     "prereqs": ["majorana-nanowires"],
-    "sources": ["D. I. Pikulin et al., Protocol to identify a topological superconducting phase in a three-terminal device, arXiv:2103.12217 (2021)", "M. Aghaee et al., InAs-Al hybrid devices passing the topological gap protocol, Physical Review B 107, 245423 (2023)"],
+    "sources": ["D. I. Pikulin et al., Protocol to identify a topological superconducting phase in a three-terminal device, arXiv:2103.12217 (2021)", "M. Aghaee et al., InAs-Al hybrid devices passing the topological gap protocol, Physical Review B 107, 245423 (2023)", "H. F. Legg, Comment on \"InAs-Al hybrid devices passing the topological gap protocol\", arXiv:2502.19560 (2025)", "H. F. Legg, On the robustness of topological gap detection via transport, Nature 654, E22 (2026)"],
     "status": "described",
     "added": "2026-12-20",
     "updated": "2026-12-20"

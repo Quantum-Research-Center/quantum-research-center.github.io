@@ -3026,7 +3026,7 @@
     "parent": "condensed-matter",
     "minzoom": 4,
     "pos": [53865, 27521],
-    "summary": "Spins one-half on a honeycomb lattice in which bonds of each of the three orientations couple only the \\(x\\), \\(y\\) or \\(z\\) spin components. Kitaev solved it exactly by writing each spin with four Majorana fermions: it is a spin liquid, gapless, or gapped with non-abelian anyons once a magnetic field is added (Kitaev 2006). Materials such as \\(\\alpha\\text{-RuCl}_3\\) are studied as approximate realisations.",
+    "summary": "Spins one-half on a honeycomb lattice in which bonds of each of the three orientations couple only the \\(x\\), \\(y\\) or \\(z\\) spin components. Kitaev solved it exactly by writing each spin with four Majorana fermions: depending on the couplings it is a gapped spin liquid with abelian anyons or a gapless one, and a magnetic field turns the gapless phase into a gapped one with non-abelian anyons (Kitaev 2006). Materials such as \\(\\alpha\\text{-RuCl}_3\\) are studied as approximate realisations.",
     "prereqs": ["spin-liquids", "anyons"],
     "sources": ["A. Kitaev, Anyons in an exactly solved model and beyond, Annals of Physics 321, 2 (2006)", "H. Takagi, T. Takayama, G. Jackeli, G. Khaliullin and S. E. Nagler, Concept and realization of Kitaev quantum spin liquids, Nature Reviews Physics 1, 264 (2019)"],
     "status": "described",
