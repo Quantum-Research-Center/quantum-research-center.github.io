@@ -144,6 +144,7 @@
     "aliases": ["Majorana qubits"],
     "kind": "topic",
     "type": "area",
+    "area": "topological-quantum-computing",
     "parent": "hardware-platforms",
     "minzoom": 4,
     "pos": [30999, 26642],

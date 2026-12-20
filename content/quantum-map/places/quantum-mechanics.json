@@ -1927,6 +1927,7 @@
     "aliases": ["Tsirelson bound", "PR boxes", "Popescu–Rohrlich boxes"],
     "kind": "topic",
     "type": "principle",
+    "area": "nonlocal-games",
     "parent": "foundations-and-interpretations",
     "minzoom": 4,
     "pos": [33667, 46024],

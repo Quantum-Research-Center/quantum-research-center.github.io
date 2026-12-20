@@ -1085,7 +1085,8 @@
       nodes.push(...(over(data.pre, HOOD.each) ? section('Prerequisites', data.pre, true) : []),
         ...(over(data.lead, HOOD.each) ? section('Leads to', data.lead, true) : []),
         ...(over(data.rel, HOOD.related) ? section('Related', data.rel, true) : []),
-        ...section('Also in', data.also), ...section('Inside', kids, true));
+        ...section('Also in', data.also), ...section('Inside', kids, true),
+        ...section('Part of the area', data.ar ? [data.ar] : []), ...section('Topics in this area', data.mem, true));
       const KIND = {course: 'Course', chapter: 'Chapter', tool: 'Tool', game: 'Game', paper: 'Paper', news: 'News'};
       const item = r => el('li', {className: 'qmap-item'}, el('a', {href: r.href, textContent: r.label}),
         el('span', {className: 'meta'}, [r.d, KIND[r.k]].filter(Boolean).join(' · ') + (r.at ? ' · in ' : ''), ...(r.at ? [placeButton(r.at)] : [])));

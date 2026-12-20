@@ -1367,6 +1367,7 @@
     "aliases": ["QRACs", "Random access codes"],
     "kind": "topic",
     "type": "method",
+    "area": "quantum-communication-complexity",
     "parent": "information-protocols",
     "minzoom": 4,
     "pos": [18849, 30998],

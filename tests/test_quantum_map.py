@@ -154,6 +154,22 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(real.places['quantum-signal-processing']['type'], 'area')
         self.assertEqual(real.places['t-gate']['type'], 'object')
 
+    def test_area_must_name_an_area_topic_without_a_loop(self):
+        m = placed()
+        m.places['alpha-0']['type'] = 'area'
+        m.places['alpha-1']['area'] = 'alpha-0'
+        self.assertEqual([e for e in qmap.check(m) if 'area' in e], [])
+        m.places['alpha-0']['area'] = 'alpha-1'   # alpha-1 is not an area
+        m.places['alpha']['area'] = 'alpha-0'     # a subfield cannot belong to an area
+        errors = qmap.check(m)
+        self.assertTrue(any(e.startswith('alpha-0: area alpha-1 is not a topic of type area') for e in errors), errors)
+        self.assertTrue(any(e.startswith('alpha: only topics belong to an area') for e in errors), errors)
+        m.places['alpha-1']['type'] = 'area'
+        self.assertTrue(any(e.startswith('alpha-0: is inside its own area') for e in qmap.check(m)))
+        real = qmap.load()
+        self.assertEqual(real.places['product-formulas']['area'], 'hamiltonian-simulation')
+        self.assertEqual(real.places['topological-qubits']['area'], 'topological-quantum-computing')  # across fields
+
     def test_placeholder_summaries_and_notation_in_names_are_rejected(self):
         m = placed()
         m.places['alpha-0']['summary'] = 'Alpha 0 is included under Alpha in this topic hierarchy.'

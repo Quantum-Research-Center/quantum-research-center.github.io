@@ -193,6 +193,7 @@
     "aliases": ["delegated quantum computing", "universal blind quantum computation"],
     "kind": "topic",
     "type": "method",
+    "area": "measurement-based-computation",
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [26904, 30819],

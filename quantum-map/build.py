@@ -37,7 +37,7 @@ KINDS = {'continent': 0, 'subfield': 2, 'topic': 4, 'concept': 6, 'result': 8, '
          'code': 8, 'experiment': 8, 'platform': 8, 'detail': 10}
 STATUSES = ['stub', 'described', 'connected', 'linked', 'paged']
 TOPIC_TYPES = ['area', 'method', 'object', 'principle']   # what a topic is (§A2); drawn as the marker's colour and shape
-KEYS = ['id', 'name', 'aliases', 'kind', 'type', 'parent', 'also_in', 'minzoom', 'pos', 'colour', 'coastline', 'summary',
+KEYS = ['id', 'name', 'aliases', 'kind', 'type', 'area', 'parent', 'also_in', 'minzoom', 'pos', 'colour', 'coastline', 'summary',
         'prereqs', 'related', 'effort', 'resources', 'page', 'sources', 'notes', 'children_complete', 'status',
         'former_ids', 'added', 'updated']
 LISTS = ['aliases', 'also_in', 'prereqs', 'related', 'resources', 'sources', 'former_ids']
@@ -1142,6 +1142,19 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
             errors.append(f'{where} a topic needs a type, one of {", ".join(TOPIC_TYPES)}')
         elif kind != 'topic' and 'type' in place:
             errors.append(f'{where} only topics have a type')
+        if 'area' in place:
+            area = m.places.get(place['area'], {})
+            if kind != 'topic':
+                errors.append(f'{where} only topics belong to an area')
+            elif area.get('kind') != 'topic' or area.get('type') != 'area':
+                errors.append(f'{where} area {place["area"]} is not a topic of type area')
+            else:
+                seen, x = {pid}, place['area']
+                while x in m.places and x not in seen:
+                    seen.add(x)
+                    x = m.places[x].get('area')
+                if x == pid:
+                    errors.append(f'{where} is inside its own area')
         if not place.get('name'):
             errors.append(f'{where} missing name')
         elif re.search(r'[\\$]', place['name']):
@@ -2228,6 +2241,10 @@ def build_index(m, out, pages=None, walk=None):
         for prereq in place.get('prereqs', []):
             leads[prereq].append(pid)
     by_name = lambda ids: sorted(ids, key=lambda x: m.places[x]['name'].lower())
+    members = defaultdict(list)
+    for pid, place in m.places.items():
+        if place.get('area') and 'pos' in place:
+            members[place['area']].append(pid)
     args = argument_links(m)
     strats = strategy_links(m)
     search, cards = [], defaultdict(dict)
@@ -2239,6 +2256,7 @@ def build_index(m, out, pages=None, walk=None):
                        TOPIC_TYPES.index(p['type']) if 'type' in p else -1])
         card = {'s': p.get('summary', ''), 'st': p['status'], 'pre': p.get('prereqs', []), 'lead': by_name(leads[pid]),
                 'rel': p.get('related', []), 'also': p.get('also_in', []), 'kids': by_name(m.children[pid]),
+                'ar': p.get('area', ''), 'mem': by_name(members[pid]),
                 'res': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind']}
                         for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'site'],
                 'pap': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind'], 'd': i.get('date', '')}
