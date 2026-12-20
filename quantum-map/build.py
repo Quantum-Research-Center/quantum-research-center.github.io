@@ -36,7 +36,8 @@ SEA_CHANNEL = 1500  # least distance between a coastline and the world's edge
 KINDS = {'continent': 0, 'subfield': 2, 'topic': 4, 'concept': 6, 'result': 8, 'algorithm': 8, 'protocol': 8,
          'code': 8, 'experiment': 8, 'platform': 8, 'detail': 10}
 STATUSES = ['stub', 'described', 'connected', 'linked', 'paged']
-KEYS = ['id', 'name', 'aliases', 'kind', 'parent', 'also_in', 'minzoom', 'pos', 'colour', 'coastline', 'summary',
+TOPIC_TYPES = ['area', 'method', 'object', 'principle']   # what a topic is (§A2); drawn as the marker's colour and shape
+KEYS = ['id', 'name', 'aliases', 'kind', 'type', 'parent', 'also_in', 'minzoom', 'pos', 'colour', 'coastline', 'summary',
         'prereqs', 'related', 'effort', 'resources', 'page', 'sources', 'notes', 'children_complete', 'status',
         'former_ids', 'added', 'updated']
 LISTS = ['aliases', 'also_in', 'prereqs', 'related', 'resources', 'sources', 'former_ids']
@@ -1137,6 +1138,10 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
             continue
         if status not in STATUSES:
             errors.append(f'{where} unknown status {status}')
+        if kind == 'topic' and place.get('type') not in TOPIC_TYPES:
+            errors.append(f'{where} a topic needs a type, one of {", ".join(TOPIC_TYPES)}')
+        elif kind != 'topic' and 'type' in place:
+            errors.append(f'{where} only topics have a type')
         if not place.get('name'):
             errors.append(f'{where} missing name')
         elif re.search(r'[\\$]', place['name']):
@@ -1900,7 +1905,7 @@ def build_tiles(m, out):
         p = m.places[pid]
         x, y = p['pos']
         row = [pid, p['name'], KIND_ORDER.index(p['kind']), x, y, p['minzoom'], rank[pid],
-               continent[m.continent(pid)], m.depth(pid)]
+               continent[m.continent(pid)], m.depth(pid), TOPIC_TYPES.index(p['type']) if 'type' in p else -1]
         for z in range(p['minzoom'], top + 1):
             size = WORLD / 2 ** z
             tiles[(z, int(x // size), int(y // size))]['p'].append(row)
@@ -2230,7 +2235,8 @@ def build_index(m, out, pages=None, walk=None):
         if 'pos' not in p:
             continue
         search.append([pid, p['name'], p.get('aliases', []), KIND_ORDER.index(p['kind']), continent[m.continent(pid)],
-                       p['minzoom'], *p['pos'], p.get('parent'), p.get('former_ids', [])])
+                       p['minzoom'], *p['pos'], p.get('parent'), p.get('former_ids', []),
+                       TOPIC_TYPES.index(p['type']) if 'type' in p else -1])
         card = {'s': p.get('summary', ''), 'st': p['status'], 'pre': p.get('prereqs', []), 'lead': by_name(leads[pid]),
                 'rel': p.get('related', []), 'also': p.get('also_in', []), 'kids': by_name(m.children[pid]),
                 'res': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind']}
@@ -2403,7 +2409,7 @@ def build_page(m, out, index, top, version, nav=True):
     from asset_versions import version_assets
     from site_logo import site_logo
     from site_navigation import site_navigation
-    meta = {'version': version, 'world': WORLD, 'dataZoom': top, 'maxZoom': MAX_ZOOM, 'kinds': KIND_ORDER,
+    meta = {'version': version, 'world': WORLD, 'dataZoom': top, 'maxZoom': MAX_ZOOM, 'kinds': KIND_ORDER, 'types': TOPIC_TYPES,
             'tiles': index, 'continents': [{'id': c['id'], 'name': c['name'], 'colour': c.get('colour', '--ink'),
                                             'pos': c['pos'], 'coast': c['coastline']} for c in m.world]}
     data = json.dumps(meta, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -2427,7 +2433,7 @@ def synthetic(count, seed=1):
             sid = f'{c["id"]}-s{i}'
             files[c['id']].append({'id': sid, 'name': f'Subfield {c["name"][8:]} {i}', 'kind': 'subfield',
                                    'parent': c['id'], 'minzoom': 2, 'status': 'stub'})
-            files[c['id']] += [{'id': f'{sid}-t{j}', 'name': f'Topic {i}.{j}', 'kind': 'topic', 'parent': sid,
+            files[c['id']] += [{'id': f'{sid}-t{j}', 'name': f'Topic {i}.{j}', 'kind': 'topic', 'type': 'object', 'parent': sid,
                                 'minzoom': 4, 'status': 'stub'} for j in range(14)]
     m = Map(world, files)
     place_new(m)

@@ -24,6 +24,17 @@
     concept: {weight: 400, size: 12, colour: 'soft', r: 2.5},
   };
   const LEAF = {weight: 400, size: 11, colour: 'muted', r: 2};
+  // A topic's marker shows its type (§A2) by colour and by shape, so the type never rests on colour alone:
+  // an area (a small field of its own) is a large disc, a method a square, an object a small disc, a principle or
+  // effect a diamond. TYPE_MARK is each marker's half-width in pixels.
+  const TYPE_MARK = {area: 5, method: 3.5, object: 3, principle: 4.5};
+  const TYPE_NAME = {area: 'Area', method: 'Method', object: 'Object', principle: 'Principle or effect'};
+  function marker(x, y, type, r) {
+    const h = type ? TYPE_MARK[type] : r;
+    if (type === 'method') ctx.rect(x - h, y - h, 2 * h, 2 * h);
+    else if (type === 'principle') { ctx.moveTo(x, y - h); ctx.lineTo(x + h, y); ctx.lineTo(x, y + h); ctx.lineTo(x - h, y); ctx.closePath(); }
+    else ctx.arc(x, y, h, 0, 2 * Math.PI);
+  }
   const styleOf = kind => STYLE[KIND[kind]] || LEAF;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const fade = (from, z) => clamp((z - from + FADE) / FADE, 0, 1);
@@ -41,6 +52,7 @@
       layer: {site: v('--blue-strong'), papers: v('--warm'), progress: v('--topic-information')},
       dark: document.documentElement.dataset.theme === 'dark', land: continents.map(c => v(c.colour)),
       family: getComputedStyle(host).fontFamily || 'system-ui, sans-serif',
+      type: (meta.types || []).map(t => getComputedStyle(host).getPropertyValue(`--qmap-type-${t}`).trim() || '#888'),
       thread: Array.from({length: 14}, (_, i) => i).map(i => getComputedStyle(host).getPropertyValue(`--qmap-thread-${i}`).trim() || '#888'),
     };
     widths.clear();
@@ -204,7 +216,7 @@
   let queue = [], inflight = 0, waiters = [];
   function prepare(d) {
     return {
-      places: d.p.map(r => ({id: r[0], name: r[1], kind: r[2], x: r[3], y: r[4], minzoom: r[5], rank: r[6], c: r[7]})),
+      places: d.p.map(r => ({id: r[0], name: r[1], kind: r[2], x: r[3], y: r[4], minzoom: r[5], rank: r[6], c: r[7], t: r[9] ?? -1})),
       borders: d.b.map(r => ({id: r[0], level: r[1], from: r[2], x1: r[3], y1: r[4], x2: r[5], y2: r[6]})),
       roads: (d.r || []).map(r => ({id: r[0], kind: r[1], from: r[2], x1: r[3], y1: r[4], x2: r[5], y2: r[6], a: r[7], b: r[8], cross: r[9]})),
     };
@@ -396,11 +408,12 @@
       const st = styleOf(p.kind);
       if (st.region || routeMarks.has(p.id)) continue;  // regions are named, not marked; route steps are numbered
       ctx.globalAlpha = alpha(p);
-      ctx.fillStyle = palette.land[p.c];
+      const type = p.t >= 0 ? meta.types[p.t] : null;
+      ctx.fillStyle = type ? palette.type[p.t] : palette.land[p.c];
       ctx.beginPath();
-      ctx.arc(sx(p.x), sy(p.y), st.r, 0, 2 * Math.PI);
+      marker(sx(p.x), sy(p.y), type, st.r);
       ctx.fill();
-      const x = sx(p.x), y = sy(p.y), r = st.r + 1;
+      const x = sx(p.x), y = sy(p.y), r = (type ? TYPE_MARK[type] : st.r) + 1;
       claim([x - r, y - r, x + r, y + r]);  // no label may cover a marker
       hits.push({id: p.id, b: [x - r - 4, y - r - 4, x + r + 4, y + r + 4]});
       if (p.id === selId) {
@@ -825,7 +838,7 @@
     if (!indexing) indexing = fetch(`search.json?v=${meta.version}`).then(r => r.json()).then(rows => {
       const byId = new Map(), former = new Map();
       for (const r of rows) {
-        const e = {id: r[0], name: r[1], aliases: r[2], kind: r[3], c: r[4], minzoom: r[5], x: r[6], y: r[7], parent: r[8]};
+        const e = {id: r[0], name: r[1], aliases: r[2], kind: r[3], c: r[4], minzoom: r[5], x: r[6], y: r[7], parent: r[8], t: r[10] ?? -1};
         e.keys = [e.name, ...e.aliases].map(norm);
         byId.set(e.id, e);
         for (const f of r[9]) former.set(f, e.id);
@@ -1014,7 +1027,8 @@
       nodes.push(nav);
     }
     const also = e.aliases.length ? ` · also called ${e.aliases.join(', ')}` : '';
-    nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + also}));
+    const typed = e.t >= 0 ? ` · ${TYPE_NAME[meta.types[e.t]].toLowerCase()}` : '';
+    nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + typed + also}));
     const hood = data && neighbourhood(e, data);
     if (hood) nodes.push(hood);
     if (e.kind) {

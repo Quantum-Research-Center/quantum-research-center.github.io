@@ -141,7 +141,7 @@ A continent is a place like any other (the same fields and status ladder), with 
 }
 ```
 
-Only `id`, `name`, `kind`, `parent`, `minzoom` and `status` are required; leave the other fields out until they have content. Unknown fields fail the check, which catches typos. Files are written one key per line, so a change to a place is a one-line diff; `place` rewrites them in that format.
+Only `id`, `name`, `kind`, `parent`, `minzoom` and `status` are required, and `type` for topics; leave the other fields out until they have content. Unknown fields fail the check, which catches typos. Files are written one key per line, so a change to a place is a one-line diff; `place` rewrites them in that format.
 
 Field rules:
 
@@ -154,6 +154,7 @@ Field rules:
   - result, algorithm, protocol, code, experiment and platform 8
   - detail 10
 - **`parent`** — the one place it is located in, like a postal address. A topic that belongs to several fields lists the others in `also_in`; those appear on its card and in search, but it has one location.
+- **`type`** — topics only, and required for them: what the topic is, as a matter of scope. `area` is a small field of its own, with methods and literature of its own (quantum signal processing, Hamiltonian simulation, topological order); `method` is an algorithm, protocol, technique or approximation (Grover's algorithm, teleportation, laser cooling); `object` is a single thing one can define: a gate, state, channel, quantity, code or model (the T gate, the von Neumann entropy, the Ising model); `principle` is a theorem, law, bound, phenomenon, paradox or interpretation (no-cloning, tunnelling, superconductivity, many-worlds). When a topic could be two, choose by how the literature treats it: a whole research programme is an `area` even if it is named after an effect or a device. The type sets the topic's marker (§A6).
 - **`minzoom`** — normally the kind's default. The builder may raise it to resolve label crowding (§A5); the one lowering is a landmark topic, which `landmarks` sets one zoom early (§A3).
 - **`pos`** — assigned by the builder the first time the place appears, then frozen. Leave it out when adding a place. Never edit it except through a recorded relocation (§B8).
 - **`summary`** — one or two sentences: what it is, and why it matters or where it is used. Prose may contain `\(...\)`; the card typesets it. Write it in the site voice (§B6). Leave it out rather than write filler.
@@ -378,7 +379,7 @@ Each session starts from this report (§B2).
 - Label sizes and weights follow levels as on a real map:
   - continent names: large serif in the field's colour, fading out between zoom 3 and 4.5
   - subfields: region names, in spaced capitals with no marker, from their `minzoom` to `minzoom + 4`
-  - topics: bold, with a dot in the field's colour
+  - topics: bold, with a marker that shows the topic's `type` by colour and shape, so the type never rests on colour alone: an area is a large rose disc, a method a teal square, an object a small olive disc, a principle or effect a violet diamond. The field is shown by the land the marker stands on. The palette was checked for colour-vision separation in both themes, and the **Layers** menu carries the key (*Topics by type*). Deeper places keep a dot in the field's colour.
   - concepts regular, and anything deeper small and muted
 - Labels claim screen space in rank order: a label sits to the right of its dot, or to the left if the right is taken, or is skipped while its dot stays. No label may cover a marker.
 - Roads: prerequisite roads solid and related roads dashed, in a quiet grey, wider between larger places. A road with neither end on screen is drawn fainter. A road between two continents is drawn only when one of its ends is selected or it is on a route: foundations feed every field, and drawing all of their roads would cover the map. Roads at the selected place take its field's colour.

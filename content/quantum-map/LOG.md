@@ -700,3 +700,7 @@ One entry per session, newest last (content/quantummap.md §B9).
 ## 2026-12-19 — Landmark topics: a level between subfields and topics
 - The site owner found that every topic appears suddenly at zoom 4. Added a level: the topics most of their field builds on (at least 3 topics of the field need them) now appear at zoom 3, kept a zoom-3 spacing apart; the zoom indicator calls it *Main topics* (§A3). `build.py landmarks` chose 75: 23 in computing, 21 in mechanics, 19 in matter, 7 in information, 4 in technology, 1 in communication. No place moved; only `minzoom` changed from 4 to 3. The check now lets a topic sit one zoom below its kind's default and keeps a topic's usual territory margin for a landmark.
 
+
+## 2026-12-20 — Topic types: marker colour and shape by what a topic is
+- The site owner asked for topics to be told apart by type: quantum signal processing is a small field of its own, the T gate a single gate. Every topic now has a `type` (§A4): 80 areas, 120 methods, 145 objects and 113 principles or effects, assigned by hand from the names and summaries. The check requires it for topics and refuses it elsewhere.
+- The marker shows the type by colour and shape (§A6), with a key under *Topics by type* in the Layers menu, and the place card names it ("Topic · area"). Four types rather than five: separate colours for effects and principles could not be told apart under colour-blindness, so they share one. No place moved.

@@ -70,7 +70,7 @@ def world():
     for field in ('alpha', 'beta'):
         places.append({'id': field, 'name': field.title(), 'kind': 'subfield', 'parent': 'land', 'minzoom': 2,
                        'status': 'stub'})
-        places += [{'id': f'{field}-{i}', 'name': f'{field.title()} {i}', 'kind': 'topic', 'parent': field,
+        places += [{'id': f'{field}-{i}', 'name': f'{field.title()} {i}', 'kind': 'topic', 'type': 'object', 'parent': field,
                     'minzoom': 4, 'status': 'stub'} for i in range(8)]
     return [continent], {'land': places}
 
@@ -100,7 +100,7 @@ class PlacementTests(unittest.TestCase):
         before = {k: list(p['pos']) for k, p in m.places.items()}
         m.files['land'].append({'id': 'gamma', 'name': 'Gamma', 'kind': 'subfield', 'parent': 'land',
                                 'minzoom': 2, 'status': 'stub'})
-        m.files['land'] += [{'id': f'alpha-new-{i}', 'name': f'New {i}', 'kind': 'topic', 'parent': 'alpha',
+        m.files['land'] += [{'id': f'alpha-new-{i}', 'name': f'New {i}', 'kind': 'topic', 'type': 'object', 'parent': 'alpha',
                              'minzoom': 4, 'status': 'stub'} for i in range(4)]
         m = qmap.Map(m.world, m.files)
         qmap.place_new(m)
@@ -138,6 +138,21 @@ class ValidationTests(unittest.TestCase):
         m.places['alpha-1']['prereqs'] = ['alpha-2']
         m.places['alpha-2']['prereqs'] = ['alpha-0']
         self.assertTrue(any('prerequisite cycle' in e for e in qmap.check(m)))
+
+    def test_every_topic_has_a_type_and_only_topics_do(self):
+        m = placed()
+        del m.places['alpha-0']['type']
+        m.places['alpha-1']['type'] = 'gadget'
+        m.places['alpha']['type'] = 'area'
+        errors = qmap.check(m)
+        self.assertTrue(any(e.startswith('alpha-0: a topic needs a type') for e in errors), errors)
+        self.assertTrue(any(e.startswith('alpha-1: a topic needs a type') for e in errors), errors)
+        self.assertTrue(any(e.startswith('alpha: only topics have a type') for e in errors), errors)
+        real = qmap.load()
+        types = {p['type'] for p in real.places.values() if p['kind'] == 'topic'}
+        self.assertEqual(types, set(qmap.TOPIC_TYPES))  # the real map uses every type
+        self.assertEqual(real.places['quantum-signal-processing']['type'], 'area')
+        self.assertEqual(real.places['t-gate']['type'], 'object')
 
     def test_placeholder_summaries_and_notation_in_names_are_rejected(self):
         m = placed()
@@ -877,7 +892,7 @@ def onion_world():
             files[cid].append({'id': sid, 'name': sid, 'kind': 'subfield', 'parent': cid, 'minzoom': 2,
                                'status': 'stub'})
             for i in range(5):
-                files[cid].append({'id': f'{sid}-{i}', 'name': f'{sid} {i}', 'kind': 'topic', 'parent': sid,
+                files[cid].append({'id': f'{sid}-{i}', 'name': f'{sid} {i}', 'kind': 'topic', 'type': 'object', 'parent': sid,
                                    'minzoom': 4, 'status': 'stub'})
     chain = lambda cid, sub, i: f'{cid}-{sub}-{i}'
     for p in files['core']:
@@ -924,7 +939,7 @@ class OnionTests(unittest.TestCase):
     def test_a_new_topic_lands_on_its_ring_and_nothing_moves(self):
         m = surveyed()
         before = {k: list(p['pos']) for k, p in m.places.items()}
-        m.files['right'].append({'id': 'right-a-5', 'name': 'right-a 5', 'kind': 'topic', 'parent': 'right-a',
+        m.files['right'].append({'id': 'right-a-5', 'name': 'right-a 5', 'kind': 'topic', 'type': 'object', 'parent': 'right-a',
                                  'minzoom': 4, 'status': 'stub', 'prereqs': ['right-a-4']})
         m = qmap.Map(m.world, m.files, m.layout)
         _, _, failed = qmap.place_new(m)
@@ -953,7 +968,7 @@ class OnionTests(unittest.TestCase):
         m = qmap.Map(*onion_world())
         qmap.survey(m, 'core', 'right', -30, '2026-12-19', ['left', 'right'])
         before = {k: list(p['pos']) for k, p in m.places.items()}
-        m.files['right'].append({'id': 'right-a-5', 'name': 'right-a 5', 'kind': 'topic', 'parent': 'right-a',
+        m.files['right'].append({'id': 'right-a-5', 'name': 'right-a 5', 'kind': 'topic', 'type': 'object', 'parent': 'right-a',
                                  'minzoom': 4, 'status': 'stub', 'prereqs': ['right-a-4']})
         m = qmap.Map(m.world, m.files, m.layout)
         _, _, failed = qmap.place_new(m)
