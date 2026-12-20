@@ -1,6 +1,246 @@
 {
-  "reviewed_on": "2026-12-18",
+  "reviewed_on": "2026-12-20",
   "claims": [
+    {
+      "id": "quantum-markov-global-nishikawa-kuwahara",
+      "date": "2026-12-17",
+      "field": "Quantum many-body physics",
+      "problem": "Quantum Markov conjecture (global form): the conditional mutual information of the Gibbs state of a short-range Hamiltonian decays exponentially across any buffer, at every temperature and in every dimension",
+      "known_since": "Stated in work of Kato and Brandão (2019) and of Kuwahara, Kato and Brandão (2020); proved in one dimension, above a threshold temperature and for small regions, but open in general dimensions at low temperature.",
+      "claimant": "Hideaki Nishikawa and Tomotaka Kuwahara (RIKEN)",
+      "ai": "GPT-6.3 Astra proposed 'the key idea that made all dimensions accessible', the strong HHKL decomposition and the reduction of the conditional mutual information to it; GPT-6.2 and 6.3 Astra and Claude Opus 5.5 and Fable 5.2 helped with reasoning, derivations and drafting, and the authors reconstructed and checked the proof",
+      "claim": "Proof claimed: \\(I(A:C|B)\\le2K\\beta g\\min(|\\partial A|,|\\partial C|)e^{-R/\\xi_\\beta}\\) with Markov length linear in \\(\\beta\\), for every short-range Hamiltonian and every tripartition",
+      "verification": "unverified",
+      "summary": "The Letter proves the global Markov property of quantum Gibbs states, which rules out long-range entanglement between separated regions at any positive temperature. The authors report that I. H. Kim, by essentially the same factorization norm, and T. H. Yang independently proved the same property, in works announced for Hexagon that were not yet public on 20 December. No formal verification is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.29166",
+          "url": "https://arxiv.org/abs/2612.29166"
+        }
+      ],
+      "paper": "2612.29166"
+    },
+    {
+      "id": "random-circuit-designs-optimal-li",
+      "date": "2026-12-17",
+      "field": "Quantum computing",
+      "problem": "How many random two-qubit gates make an unstructured circuit a relative approximate unitary \\(k\\)-design (Schuster–Haferkamp–Huang question; conjectured \\(O(n\\log n)\\) gates for 2-designs)",
+      "known_since": "Brandão, Harrow and Horodecki (2016) gave depth \\(O(nk^{10.5})\\); later work reached \\(O(nk)\\) depth; whether depth \\(O(k+\\log(n/\\varepsilon))\\) is possible, and whether unstructured circuits reach relative 2-designs at the \\(n\\log n\\) scale, were open.",
+      "claimant": "Zhi Li (IBM Research)",
+      "ai": "GPT-6 Astra: 'Most of the proofs presented here were discovered by AI', with the author's role during discovery 'restricted to conceptual oversight'; GPT-6.2 Astra and Gemini 4 Neon helped the author simplify them",
+      "claim": "Proof claimed of tight bounds: \\(\\Theta(n(k+\\log(n/\\varepsilon)))\\) gates all-to-all and depth \\(\\Theta(k+\\log(n/\\varepsilon))\\) in one dimension",
+      "verification": "unverified",
+      "summary": "The paper determines the design time of all-to-all and brickwork random circuits up to constants over the whole range of \\(k\\), with matching lower bounds. A footnote reports an unverified construction from GPT-6.3 Astra that would also make gate count and depth simultaneously optimal with ancillas; the author claims no credit for it.",
+      "sources": [
+        {
+          "label": "arXiv:2612.28380",
+          "url": "https://arxiv.org/abs/2612.28380"
+        }
+      ],
+      "paper": "2612.28380"
+    },
+    {
+      "id": "google-cogentic-rigorous-factoring-l13",
+      "date": "2026-11-25",
+      "field": "Computer science (algorithmic number theory)",
+      "problem": "A rigorous factoring algorithm with the number-field-sieve exponent \\(L_N[1/3]\\), without unproven hypotheses",
+      "known_since": "The best provable expected running time had been \\(L_N[1/2,1]\\) (Lenstra and Pomerance, 1992); the number field sieve reaches \\(L_N[1/3]\\) only heuristically.",
+      "claimant": "Google Research and Google DeepMind (Cogentic team: Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas, Di Wang)",
+      "ai": "Cogentic, Google's multi-agent proof-discovery harness, running Gemini 4; the paper states it was 'entirely obtained by Cogentic' with no human interaction beyond the initial prompt",
+      "claim": "Algorithm and proof claimed: a zero-error Las Vegas algorithm factoring every \\(N\\) in expected time \\(L_N[1/3,105]\\), unconditionally",
+      "verification": "unverified",
+      "summary": "The paper was posted to google-research on 25 November and highlighted in Google's 18 December blog post. The constant 105 makes the algorithm far slower than the number field sieve in practice; the claim is a proof of the exponent. The repository says a complete Lean 4 formalization 'has also been completed and will be released in a companion submission'; it had not been released by 20 December, and no outside review has appeared.",
+      "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
+        {
+          "label": "Paper: Unconditional Integer Factorization in Time L_N[1/3, O(1)] (PDF)",
+          "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/paper.pdf"
+        }
+      ]
+    },
+    {
+      "id": "google-cogentic-deterministic-factoring-nonresidue",
+      "date": "2026-11-25",
+      "field": "Computer science (algorithmic number theory)",
+      "problem": "Deterministic subexponential factoring, and deterministic construction of a quadratic nonresidue modulo a prime below the Burgess–Vinogradov bound, unconditionally",
+      "known_since": "Deterministic factoring had no proven subexponential algorithm; finding a quadratic nonresidue deterministically without the generalized Riemann hypothesis was limited to the \\(p^{1/(4\\sqrt e)}\\) range from Burgess (1957, 1963).",
+      "claimant": "Google Research and Google DeepMind (Cogentic team: Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas, Di Wang)",
+      "ai": "Cogentic, Google's multi-agent proof-discovery harness, running Gemini 4; the paper states it was 'entirely obtained by Cogentic' with no human interaction beyond the initial prompt",
+      "claim": "Algorithms and proofs claimed: deterministic factoring in time \\(\\exp(3(\\ln N)^{3/4})\\), and a deterministic quadratic nonresidue in time \\(\\exp(O((\\ln p)^{1/2}\\ln\\ln p))\\)",
+      "verification": "unverified",
+      "summary": "Posted on 25 November and highlighted on 18 December as the first subexponential deterministic factoring algorithm. The nonresidue result, if correct, would break an exponential barrier that has stood since the 1950s without assuming GRH. The repository says a complete Lean 4 formalization 'has also been completed and will be released in a companion submission'; it had not been released by 20 December, and no outside review has appeared.",
+      "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
+        {
+          "label": "Paper: Unconditional Deterministic Subexponential Integer Factoring and Quadratic Nonresidue Construction (PDF)",
+          "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/deterministic_factoring_l34/paper.pdf"
+        }
+      ]
+    },
+    {
+      "id": "google-cogentic-discrete-log-small-characteristic",
+      "date": "2026-11-25",
+      "field": "Computer science (algorithmic number theory)",
+      "problem": "Discrete logarithms in finite fields of small characteristic faster than quasi-polynomial time, rigorously",
+      "known_since": "Barbulescu, Gaudry, Joux and Thomé (2014) gave a heuristic quasi-polynomial algorithm; Kleinjung and Wesolowski (2022) proved \\((pn)^{O(\\log n)}\\).",
+      "claimant": "Google Research and Google DeepMind (Cogentic team: Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas, Di Wang)",
+      "ai": "Cogentic, Google's multi-agent proof-discovery harness, running Gemini 4; the paper states it was 'entirely obtained by Cogentic' with no human interaction beyond the initial prompt",
+      "claim": "Algorithm and proof claimed: expected time \\((pn)^{o(\\log n)}\\) for every fixed characteristic, unconditionally",
+      "verification": "unverified",
+      "summary": "Posted on 25 November; Google's blog describes it as breaking a 12-year barrier. Small-characteristic fields are not used in standard public-key cryptography, so the practical impact is limited. The repository says a complete Lean 4 formalization 'has also been completed and will be released in a companion submission'; it had not been released by 20 December, and no outside review has appeared.",
+      "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
+        {
+          "label": "Paper: Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time (PDF)",
+          "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/discrete_logarithm/paper.pdf"
+        }
+      ]
+    },
+    {
+      "id": "google-cogentic-nash-one-fifth",
+      "date": "2026-11-25",
+      "field": "Computer science (algorithmic game theory)",
+      "problem": "Polynomial-time computation of \\(\\varepsilon\\)-approximate Nash equilibria in two-player games for small constant \\(\\varepsilon\\)",
+      "known_since": "The best polynomial-time guarantee was \\(1/3+\\delta\\) (Deligkas et al., 2023), recently about 0.3095 (Li and Li, 2026); computing exact equilibria is PPAD-hard.",
+      "claimant": "Google Research and Google DeepMind (Cogentic team: Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas, Di Wang)",
+      "ai": "Cogentic, Google's multi-agent proof-discovery harness, running Gemini 4; the paper states it was 'entirely obtained by Cogentic' with no human interaction beyond the initial prompt",
+      "claim": "Algorithm and proof claimed: an exact deterministic polynomial-time algorithm for \\(1/5\\)-approximate Nash equilibria of bimatrix games",
+      "verification": "unverified",
+      "summary": "Posted on 25 November and highlighted on 18 December as the largest improvement in nearly twenty years. The proof ends in an exact rational certification that a three-variable function is negative on a box. The repository says a complete Lean 4 formalization 'has also been completed and will be released in a companion submission'; it had not been released by 20 December, and no outside review has appeared.",
+      "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
+        {
+          "label": "Paper: An Exact Polynomial-Time Algorithm for 1/5-Approximate Nash Equilibria in Bimatrix Games (PDF)",
+          "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf"
+        }
+      ]
+    },
+    {
+      "id": "google-cogentic-log-rank",
+      "date": "2026-11-25",
+      "field": "Computer science (communication complexity)",
+      "problem": "Lovász–Saks log-rank conjecture: breaking the \\(\\sqrt r\\) barrier for the communication complexity of Boolean matrices of rank \\(r\\)",
+      "known_since": "Posed in 1988; the best bounds were \\(O(\\sqrt r\\log r)\\) (Lovett, 2014) and \\(O(\\sqrt r)\\) (Sudakov and Tomon, 2023), and existing methods could not go below \\(\\sqrt r\\).",
+      "claimant": "Google Research and Google DeepMind (Cogentic team: Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas, Di Wang)",
+      "ai": "Cogentic, Google's multi-agent proof-discovery harness, running Gemini 4; the paper states it was 'entirely obtained by Cogentic' with no human interaction beyond the initial prompt",
+      "claim": "Proof claimed: deterministic communication complexity \\(O(r^{1/2-\\varepsilon})\\) with \\(\\varepsilon=5\\times10^{-6}\\)",
+      "verification": "unverified",
+      "summary": "Posted on 25 November and highlighted on 18 December. The improvement in the exponent is tiny but would be the first below \\(1/2\\); the conjecture itself asks for polylogarithmic complexity. The repository says a complete Lean 4 formalization 'has also been completed and will be released in a companion submission'; it had not been released by 20 December, and no outside review has appeared.",
+      "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
+        {
+          "label": "Paper: Breaking the Square-Root Barrier for the Log-Rank Conjecture (PDF)",
+          "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/logrank_conjecture/paper.pdf"
+        }
+      ]
+    },
+    {
+      "id": "google-cogentic-edge-reconstruction",
+      "date": "2026-11-25",
+      "field": "Mathematics (graph theory)",
+      "problem": "Harary's edge reconstruction conjecture: a graph with at least four edges is determined by its deck of single-edge-deleted subgraphs",
+      "known_since": "Posed by Harary in 1964; Müller (1977) proved it for graphs with more than \\(n\\log_2n\\) edges, and no general density bound below that was known.",
+      "claimant": "Google Research and Google DeepMind (Cogentic team: Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas, Di Wang)",
+      "ai": "Cogentic, Google's multi-agent proof-discovery harness, running Gemini 4; the paper states it was 'entirely obtained by Cogentic' with no human interaction beyond the initial prompt",
+      "claim": "Proof claimed: every simple graph on \\(n\\ge4\\) vertices with at least \\(1000n\\) edges is edge-reconstructible",
+      "verification": "unverified",
+      "summary": "Posted on 25 November and highlighted on 18 December as breaking a 49-year density barrier; the conjecture for sparse graphs remains open. The repository says a complete Lean 4 formalization 'has also been completed and will be released in a companion submission'; it had not been released by 20 December, and no outside review has appeared.",
+      "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
+        {
+          "label": "Paper: Unconditional Edge Reconstruction of Simple Graphs of Linear Density (PDF)",
+          "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/edge_reconstruction/paper.pdf"
+        }
+      ]
+    },
+    {
+      "id": "google-cogentic-fictitious-play",
+      "date": "2026-11-23",
+      "field": "Computer science (algorithmic game theory)",
+      "problem": "Convergence rate of fictitious play in zero-sum games (Karlin's 1959 conjecture of rate \\(T^{-1/2}\\)) under fixed tie-breaking",
+      "known_since": "Daskalakis and Pan (2014) refuted the strong form with adversarial tie-breaking; Wang (2025) gave a \\(T^{-1/3}\\) lower bound for a 20-strategy game; the dependence on game size was open.",
+      "claimant": "Google Research and Google DeepMind (Cogentic team: Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas, Di Wang)",
+      "ai": "Cogentic running Gemini 4; the paper states 'the main result was entirely obtained by Cogentic'",
+      "claim": "Proof claimed: tie-free games of size \\(\\Theta(d^2)\\) on which fictitious play converges no faster than \\(T^{-1/(d+1)}\\)",
+      "verification": "unverified",
+      "summary": "Posted on 23 November; Abernethy, Lazarsfeld and Wibisono obtained a result of the same order concurrently (arXiv:2610.08768). No formal development is mentioned.",
+      "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
+        {
+          "label": "Paper: Polynomial Dimension Dependence for Fictitious Play Convergence (PDF)",
+          "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/fictitious_play_convergence/Fictitious_Play_Convergence.pdf"
+        }
+      ]
+    },
+    {
+      "id": "google-cogentic-sample-compression",
+      "date": "2026-11-18",
+      "field": "Computer science (learning theory)",
+      "problem": "Sample compression conjecture (weak form): every concept class of VC dimension \\(d\\) has a compression scheme of size polynomial in \\(d\\)",
+      "known_since": "Floyd and Warmuth (1995) conjectured size \\(O(d)\\); the first bound depending on \\(d\\) alone, by Moran and Yehudayoff (2016), was exponential in \\(d\\).",
+      "claimant": "Google Research (Cogentic team) with Shay Moran and Manfred K. Warmuth",
+      "ai": "Cogentic running Gemini 4; Google states the paper 'was generated by the Cogentic harness' and that Moran and Warmuth helped with exposition and checking",
+      "claim": "Proof claimed: compression schemes of size \\(O(d^2\\log^2d)\\) for every VC class, settling the polynomial form of the conjecture",
+      "verification": "unverified",
+      "summary": "Posted on arXiv on 18 November with Moran, a co-author of the previous record, and Warmuth, who posed the conjecture, as co-authors; Google says domain experts checked every step. The linear conjecture remains open. No independent review or formal development has appeared.",
+      "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
+        {
+          "label": "arXiv:2611.25011 (Near-Quadratic Sample Compression for All VC Classes)",
+          "url": "https://arxiv.org/abs/2611.25011"
+        }
+      ]
+    },
+    {
+      "id": "google-cogentic-erdos-hajnal-paths",
+      "date": "2026-10-18",
+      "field": "Mathematics (graph theory)",
+      "problem": "Erdős–Hajnal conjecture for graphs excluding an induced path \\(P_k\\), and for further families (spiders, brooms, birds, sawtooths, small trees)",
+      "known_since": "Conjectured by Erdős and Hajnal (1977, 1989); \\(P_5\\) was settled by Nguyen, Scott and Seymour, and longer paths were open until autumn 2026.",
+      "claimant": "Google DeepMind and Google Research (Cogentic team), with Junehyuk Jung and Joonkyung Lee",
+      "ai": "Cogentic running Gemini 4 Argon; the repository says the paper was 'entirely obtained by Cogentic' with no human interaction beyond the initial prompt; Jung and Lee proposed the problem and helped revise the manuscript and Lean code",
+      "claim": "Proof claimed: the Erdős–Hajnal property for all paths and co-paths and several infinite families of sparse graphs, with accompanying Lean code",
+      "verification": "partly-formal",
+      "summary": "Tung H. Nguyen proved the path case first, in a human proof posted on 17 October (arXiv:2610.24887); Google states that Cogentic's general proof came after its first contact with Nguyen, and that its earlier \\(P_6\\) proof was checked by Joonkyung Lee. The manuscript and Lean code were posted on 18 October and highlighted in the 18 December blog; the README does not state which theorems the Lean code covers, and it was not built here.",
+      "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
+        {
+          "label": "google-deepmind/superhuman: Erdős–Hajnal for paths and beyond (README and Lean code)",
+          "url": "https://github.com/google-deepmind/superhuman/tree/main/FutureMath/Erdos-Hajnal"
+        },
+        {
+          "label": "Tung H. Nguyen: Erdős–Hajnal for excluding paths, arXiv:2610.24887",
+          "url": "https://arxiv.org/abs/2610.24887"
+        }
+      ]
+    },
     {
       "id": "gme-gmnl-equivalence-li-scholin-zhang",
       "date": "2026-12-16",
@@ -684,9 +924,13 @@
       "claimant": "Google DeepMind (Superhuman Reasoning and Cogentic teams, with Carlo Pagano)",
       "ai": "The Cogentic multi-agent harness running an internal Gemini 4 model, which the repository says achieved 'both the initial breakthrough and the subsequent advances', steered by Pagano, who also used Aletheia 2; Cogentic is said to have produced the Lean formalizations",
       "claim": "Proof claimed that the average size of the 5-torsion subgroup of class groups of imaginary quadratic fields equals 2, as Cohen and Lenstra predicted; a second paper claims a bounded second moment of the 3-torsion of quadratic fields",
-      "verification": "unverified",
-      "summary": "Two manuscripts were posted to the google-deepmind/superhuman repository on 2 December. The first claims the first proved average for the \\(p\\)-torsion of class groups at any prime \\(p\\ge5\\); the second implies that 3 divides the class number of a positive proportion of both real and imaginary quadratic fields. The repository states that Lean 4 formalizations of the main theorems, using only the standard axioms, were obtained and 'will be added here shortly'; as of 12 December the directory holds only the two PDFs and the README. No arXiv version, lab blog post or outside expert assessment has appeared.",
+      "verification": "formal",
+      "summary": "Two manuscripts were posted to the google-deepmind/superhuman repository on 2 December. The first claims the first proved average for the \\(p\\)-torsion of class groups at any prime \\(p\\ge5\\); the second implies that 3 divides the class number of a positive proportion of both real and imaginary quadratic fields. On 12 December Google added Lean 4 packages, which it says Cogentic produced and which use only the standard axioms: one proves the main 5-torsion theorem, the other the second-moment bound for imaginary quadratic fields only (the real case is outside the Lean scope). They were not built here, and no outside expert assessment has appeared. Google's 18 December blog post presents the result as the first new exact Cohen–Lenstra case since 1971.",
       "sources": [
+        {
+          "label": "Google Research blog: Mathematical proof discovery with Gemini, 18 December 2026",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        },
         {
           "label": "google-deepmind/superhuman: Cohen–Lenstra Heuristics (README)",
           "url": "https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra"

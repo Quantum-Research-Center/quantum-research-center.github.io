@@ -1270,7 +1270,52 @@ def export_controls():
     return svg(''.join(out))
 
 
+def pqc_deadline():
+    """A timeline whose milestone marker moves two ticks earlier; above it two interlocking
+    padlock shackles, one solid (classical) and one drawn from lattice points (post-quantum),
+    for hybrid cryptography; on the right a row of switches for changing algorithms by configuration."""
+    out = [grid(0, 0, W, H, 40)]
+    # timeline
+    y = 330
+    out.append(line(80, y, 1120, y, 'fig-axis'))
+    ticks = [140 + i * 120 for i in range(9)]
+    for x in ticks:
+        out.append(line(x, y - 8, x, y + 8, 'fig-axis'))
+    old, new = ticks[6], ticks[4]
+    out.append(circle(old, y, 12, 'fig-hollow'))
+    out.append(circle(new, y, 14, 'fig-fill-1'))
+    out.append(arrow(old - 18, y - 34, new + 22, y - 34, 'fig-link', 12))
+    # hybrid lock: a body with two shackles, one solid, one of lattice points
+    cx, cy = 420, 175
+    out.append(rect(cx - 120, cy, 240, 100, 'fig-box', 14))
+    out.append(rect(cx - 120, cy, 240, 100, 'fig-wash-1', 14))
+    out.append(circle(cx, cy + 50, 12, 'fig-fill-2'))
+    out.append(line(cx, cy + 56, cx, cy + 78, 'fig-axis'))
+    sx = cx - 40
+    arc = [(sx + 55 * math.cos(t), cy - 55 * math.sin(t)) for t in [k * math.pi / 40 for k in range(41)]]
+    out.append(path(arc, 'fig-line-2'))
+    px = cx + 40
+    for k in range(0, 41, 4):
+        t = k * math.pi / 40
+        out.append(circle(px + 55 * math.cos(t), cy - 55 * math.sin(t), 5, 'fig-fill-1'))
+    for k in range(2, 39, 4):
+        t = k * math.pi / 40
+        out.append(circle(px + 55 * math.cos(t), cy - 55 * math.sin(t), 2.5, 'fig-fill-2'))
+    # configuration switches: algorithm slots that can be flipped
+    bx, by = 760, 90
+    for i in range(4):
+        yy = by + i * 52
+        out.append(rect(bx, yy, 300, 36, 'fig-box', 8))
+        on = i in (1, 3)
+        out.append(rect(bx + 220, yy + 8, 60, 20, 'fig-wash-2', 10))
+        out.append(circle(bx + (266 if on else 234), yy + 18, 9, 'fig-fill-1' if on else 'fig-fill-2'))
+        for j in range(3):
+            out.append(line(bx + 20 + j * 60, yy + 18, bx + 60 + j * 60, yy + 18, 'fig-link'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'microsoft-pqc-transition-end-2027': pqc_deadline,
     'us-export-controls-quantum-cryogenics-cavities': export_controls,
     'd-wave-first-gate-model-sale-quantumct': dual_rail_sale,
     'new-mexico-microsoft-quantum-applications-center': software_hardware_tender,

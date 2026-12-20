@@ -1,0 +1,108 @@
+{
+  "slug": "microsoft-pqc-transition-end-2027",
+  "title": "Microsoft moves its target for hybrid post-quantum cryptography from 2029 to the end of 2027, citing AI-found weaknesses",
+  "summary": "On 18 December Microsoft said it now aims to move its critical products and services to hybrid cryptography, which pairs a classical algorithm with a post-quantum one, by the end of 2027 rather than 2029. It cites recent findings by frontier AI labs that AI can discover new attacks on the mathematics behind today's cryptography. Microsoft also joined the Linux Foundation's Post-Quantum Cryptography Alliance to lead work on changing algorithms by configuration, and will publish a detailed roadmap in late January 2027.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a timeline with a milestone marker moved two steps earlier, above two interlocking padlock shackles, one solid and one built from lattice points, and a row of switches."
+  },
+  "key_points": [
+    "Microsoft's target for moving critical products and services to hybrid post-quantum cryptography is now the end of 2027; in June 2026 it was 2029.",
+    "The stated reason is not quantum computing but AI: recent discoveries by frontier AI labs show that AI can find new attacks on the mathematics of classical cryptography.",
+    "Microsoft joined the Post-Quantum Cryptography Alliance on 18 December and will help lead an effort to let organisations swap algorithms through configuration rather than by rewriting applications.",
+    "New tools flag code that uses algorithms outside the NSA's CNSA 2.0 suite; Microsoft says these findings are not vulnerability reports.",
+    "Which products are covered, and how, will be set out in a roadmap promised for late January 2027; no algorithm has been publicly named as broken."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-20",
+  "status": "published",
+  "topic": "companies",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "In a post on the Microsoft Security blog on 18 December 2026, Mark Russinovich, chief technology officer and deputy chief information security officer of Microsoft Azure, wrote that Microsoft is bringing forward its target for transitioning critical products and services to hybrid cryptography to the end of 2027. In June he had given the target as 2029. Hybrid cryptography runs a classical algorithm and a post-quantum algorithm together, so that a connection stays secure as long as either one holds.",
+        "The post gives AI, not quantum computing, as the reason for the change. \"Recent discoveries by frontier AI labs show AI can find new attacks on the mathematics behind cryptography,\" it says, which raises the risk that AI \"may find a critical weakness\" in classical algorithms. Quantum computers were the original reason for post-quantum cryptography; the post says the new AI risk makes a faster move necessary.",
+        "Microsoft says the work builds on its Quantum Safe Program, set up in 2023. Post-quantum algorithms are already in SymCrypt, the cryptographic library used in Windows, Azure Linux and .NET. The company will publish an updated plan and roadmap in late January 2027."
+      ],
+      "stats": [
+        {
+          "value": "2027",
+          "label": "new target for hybrid cryptography in critical Microsoft products and services"
+        },
+        {
+          "value": "2029",
+          "label": "previous target, stated in June 2026"
+        }
+      ],
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "What Microsoft is doing",
+      "paragraphs": [
+        "Microsoft joined the Post-Quantum Cryptography Alliance, a Linux Foundation project founded in 2024, on 18 December. There it will help start a cryptographic agility effort. Today, replacing an algorithm can mean finding, rewriting, retesting and redeploying every application that uses it. The aim is an industry standard under which an algorithm can be changed through a configuration update. Microsoft argues that if AI makes new weaknesses more frequent, such replacements will be needed more often.",
+        "For customers, Microsoft plans cryptographic-inventory features in its security products in early 2027, which collect certificates, algorithms, libraries and dependencies in one place. A second post the same day describes MDASH, a code-analysis tool. It flags uses of algorithms outside the NSA's CNSA 2.0 suite and its interim baseline: elliptic curves other than P-384 and P-521, RSA below 3072 bits, EdDSA, AES-128 and SHA-256 among them. Microsoft states that these findings are inputs to migration planning, not vulnerability reports, and that many products, its own included, still use such algorithms by default.",
+        "Microsoft also continues to back FrodoKEM, a key-exchange scheme built on unstructured lattices that it co-designed and that ISO has standardised, as a more conservative alternative alongside the NIST standards."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Where the AI concern comes from",
+      "paragraphs": [
+        "The announcement follows a sequence of statements this month. On 2 December the NSA, CISA and the US Office of the National Cyber Director said that AI companies had disclosed discoveries affecting the security of some cryptography in use, though not an immediate and widespread threat. On the same day the NSA advised owners of national security systems to accelerate their transition, and a group of technology companies, Microsoft among them, backed a faster move to NIST's post-quantum standards. On 5 December OpenAI and Anthropic said that researchers testing unreleased models had found weaknesses in the mathematics of some internet cryptography; they said the weaknesses do not affect NIST's post-quantum standards.",
+        "None of these statements names an algorithm, and Microsoft's post adds no technical detail. Its new date is close to the plans of OpenAI and Anthropic, which said they would move their own systems to post-quantum cryptography in the first half of 2027."
+      ],
+      "source_refs": [
+        1,
+        4
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "This is a target for Microsoft's own critical products and services, not a product release. The post does not say which products count as critical or which protocols will change first; those details are promised for late January. What changed is the reason: the post presents AI-driven cryptanalysis, not progress in quantum computing, as the cause of the two-year acceleration.",
+        "The choice of hybrid rather than purely post-quantum cryptography is a hedge. If a weakness is found in a classical algorithm, the post-quantum half still protects the key. If one is found in a newer post-quantum scheme, the classical half does. The cryptographic agility effort is a hedge of the same kind: it accepts that further weaknesses may be found and aims to make replacing an algorithm cheaper.",
+        "Quantum computers able to break RSA or elliptic-curve cryptography do not yet exist. Recent resource estimates, such as Alice & Bob's \"Shor Cuts\" preprint of 17 December, still call for at least about 1,200 error-corrected logical qubits to factor a 2048-bit RSA key."
+      ],
+      "source_refs": [
+        1,
+        3,
+        5
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Microsoft Security blog (Mark Russinovich): Accelerating the transition to stronger cryptography, 18 December 2026",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+    },
+    {
+      "title": "Microsoft Security blog: MDASH helps teams strengthen cryptography in source code, 18 December 2026",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/"
+    },
+    {
+      "title": "Quantum Computing Report: Microsoft accelerates post-quantum cryptography transition to end of 2027, citing AI-driven cryptographic threats, 19 December 2026",
+      "url": "https://quantumcomputingreport.com/microsoft-accelerates-post-quantum-cryptography-transition-to-end-of-2027-citing-ai-driven-cryptographic-threats/"
+    },
+    {
+      "title": "Anthropic: Joint statement on transition to post-quantum cryptography, 2 December 2026",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    },
+    {
+      "title": "Chailloux, Goudarzi, Joux, de la Vieuville and Pappalardo: Shor Cuts: Factoring RSA-2048 with Fewer Logical Qubits and Fewer Shots, arXiv:2612.28634, 17 December 2026",
+      "url": "https://arxiv.org/abs/2612.28634"
+    }
+  ],
+  "related_articles": [
+    "government-industry-pqc-statements",
+    "anthropic-lattice-quantum-algorithms",
+    "alice-bob-rsa-2048-cat-qubits"
+  ]
+}
