@@ -88,7 +88,7 @@ def blocks():
                        f'x="{x + 26*b}" y="{y + 26*a}" width="24" height="24"/>'
                        for a, b in product(range(2), repeat=2))
         tiles.append(tile)
-    return (r'<div class="tg-blocks"><a href="#block-proof"><svg viewBox="0 0 140 140" role="img" '
+    return (r'<div class="tg-blocks"><a href="#block-proof" aria-label="Proof of the rank bound"><svg viewBox="0 0 140 140" role="img" '
             r'aria-label="Four identical two by two identity tiles in two rows and two columns. '
             r'The lower rows repeat the upper rows.">' + ''.join(tiles) + r'</svg></a>'
             r'<div>\[Y_{\rm cut}=\begin{pmatrix}I_2 &amp; I_2\\ I_2 &amp; I_2\end{pmatrix}\]'
@@ -97,7 +97,7 @@ def blocks():
 
 def detour():
     y = 150 - 50 * sqrt(3)
-    return (f'<div class="tg-detour"><a href="#detour-formula"><svg viewBox="0 0 200 166" role="img" '
+    return (f'<div class="tg-detour"><a href="#detour-formula" aria-label="Derivation of the detour price"><svg viewBox="0 0 200 166" role="img" '
             f'aria-label="A unit base and the two equal sides meeting at the new site.">'
             f'<polygon class="tg-hull" points="50,150 100,{y} 150,150"/>'
             f'<path class="tg-wire" d="M50 150H150"/>'
