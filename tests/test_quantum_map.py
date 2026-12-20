@@ -302,6 +302,24 @@ class IndexTests(unittest.TestCase):
         self.assertNotIn('t', cards['alpha-0'])
         self.assertEqual(len(cards['alpha']['kids']), 8)
 
+    def test_an_area_and_its_topics_share_one_district(self):
+        m = placed()
+        m.places['alpha-0']['type'] = m.places['alpha-1']['type'] = 'area'
+        m.places['alpha-1']['area'] = 'alpha-0'   # a nested area
+        m.places['alpha-2']['area'] = 'alpha-1'
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            qmap.build_index(m, out)
+            cards = json.loads((out / 'cards/land.json').read_text())
+            districts = json.loads((out / 'districts.json').read_text())
+        self.assertEqual(cards['alpha-0']['dist'], 'alpha-0')   # an area shows its own district
+        self.assertEqual(cards['alpha-2']['dist'], 'alpha-1')   # a member shows its own area's
+        self.assertNotIn('dist', cards['alpha-3'])
+        self.assertEqual(set(districts), {'alpha-0', 'alpha-1'})
+        self.assertEqual(districts['alpha-0']['e'], [['alpha-1', 'alpha-0'], ['alpha-2', 'alpha-1']])
+        self.assertEqual([x for x, _ in districts['alpha-0']['c']], ['alpha-0', 'alpha-1', 'alpha-2'])
+        self.assertTrue(all(len(poly) >= 3 for _, poly in districts['alpha-0']['c']))
+
     def test_layers_count_site_pages_and_papers_from_resources_and_the_crosswalk(self):
         m = placed()
         m.places['alpha-1']['resources'] = [{'href': '/education/x/01.html', 'label': 'Chapter one'}]

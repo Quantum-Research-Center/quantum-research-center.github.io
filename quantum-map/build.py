@@ -2245,6 +2245,28 @@ def build_index(m, out, pages=None, walk=None):
     for pid, place in m.places.items():
         if place.get('area') and 'pos' in place:
             members[place['area']].append(pid)
+
+    districts = {}
+
+    def district(pid):
+        """The area a topic's card shows on the map (§A6): the topic itself if it is an area, else its own area. Its
+        district, every topic inside it with nested areas, their cells and the link from each to its area, is written
+        once to districts.json."""
+        p = m.places[pid]
+        root = pid if p.get('type') == 'area' else p.get('area')
+        if not root or 'pos' not in m.places[root]:
+            return None
+        inside, todo = [], [root]
+        while todo:
+            for x in members[todo.pop()]:
+                inside.append(x)
+                todo.append(x)
+        if not inside:
+            return None
+        if root not in districts:
+            districts[root] = {'e': [[x, m.places[x]['area']] for x in sorted(inside)],
+                               'c': [[x, [[round(a), round(b)] for a, b in m.territory(x)]] for x in [root] + sorted(inside)]}
+        return root
     args = argument_links(m)
     strats = strategy_links(m)
     search, cards = [], defaultdict(dict)
@@ -2257,6 +2279,7 @@ def build_index(m, out, pages=None, walk=None):
         card = {'s': p.get('summary', ''), 'st': p['status'], 'pre': p.get('prereqs', []), 'lead': by_name(leads[pid]),
                 'rel': p.get('related', []), 'also': p.get('also_in', []), 'kids': by_name(m.children[pid]),
                 'ar': p.get('area', ''), 'mem': by_name(members[pid]),
+                'dist': district(pid) if p['kind'] == 'topic' else None,   # the area whose district is drawn
                 'res': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind']}
                         for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'site'],
                 'pap': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind'], 'd': i.get('date', '')}
@@ -2276,7 +2299,7 @@ def build_index(m, out, pages=None, walk=None):
     digest = hashlib.sha256()
     for name, data in [('search.json', search), ('routes.json', routes), ('layers.json', layers),
                        ('threads.json', thread_index(m)), ('moves.json', move_index(m)),
-                       ('strategies.json', strategy_index(m))] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
+                       ('strategies.json', strategy_index(m)), ('districts.json', districts)] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
         text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
         (out / name).write_text(text)
         digest.update(name.encode() + text.encode())

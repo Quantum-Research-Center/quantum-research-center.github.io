@@ -323,9 +323,12 @@
     }
     ctx.setLineDash([]);
     const sel = selection && selection.e;
+    const district = sel && selection.district;
+    if (district) drawDistrict(district);
     drawRoads(roads, z, sel && sel.id, inView);
     const stations = drawThreads();
     const routeMarks = drawRoute();
+    const districtMarks = new Map((district ? district.c : []).map(([id]) => [id, {e: index.byId.get(id)}]).filter(([, d]) => d.e));
     if (sel && selection.shape) {
       ctx.beginPath();
       selection.shape.forEach(([x, y], j) => j ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)));
@@ -370,14 +373,14 @@
 
     const visible = [...places.values()].filter(p => p.minzoom - FADE <= z && inView(p.x, p.y, 40 / s));
     if (sel && sel.kind !== 0 && !places.has(sel.id) && inView(sel.x, sel.y, 40 / s)) visible.push({...sel, rank: -1});
-    for (const [marks, rank] of [[routeMarks, -0.5], [stations, -0.4]]) {  // route steps and thread stations are
+    for (const [marks, rank] of [[routeMarks, -0.5], [stations, -0.4], [districtMarks, -0.3]]) {  // route steps and thread stations are
       for (const [id, mark] of marks) {                                     // labelled at any zoom, when there is room
         const known = visible.find(p => p.id === id);
         if (known) known.rank = Math.min(known.rank, rank);
         else if (inView(mark.e.x, mark.e.y, 40 / s)) visible.push({...mark.e, rank});
       }
     }
-    const selId = sel && sel.id, alpha = p => p.id === selId || routeMarks.has(p.id) || stations.has(p.id) ? 1 : fade(p.minzoom, z);
+    const selId = sel && sel.id, alpha = p => p.id === selId || routeMarks.has(p.id) || stations.has(p.id) || districtMarks.has(p.id) ? 1 : fade(p.minzoom, z);
     visible.sort((p, q) => (q.id === selId) - (p.id === selId) || p.rank - q.rank);  // the selection labels first
     for (const [id, mark] of routeMarks) {
       const x = sx(mark.e.x), y = sy(mark.e.y), r = mark.r;
@@ -637,6 +640,36 @@
       });
     return threading;
   }
+  // An area's district (§A6): its topics are placed by learning order, so it is drawn on selection only, as the
+  // cells of its topics, shaded in the area colour, and a dotted link from each topic to its area.
+  function drawDistrict(d) {
+    const colour = palette.type[(meta.types || []).indexOf('area')] || palette.muted;
+    ctx.fillStyle = ctx.strokeStyle = colour;
+    for (const [, poly] of d.c) {
+      ctx.beginPath();
+      poly.forEach(([x, y], j) => j ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)));
+      ctx.closePath();
+      ctx.globalAlpha = palette.dark ? 0.2 : 0.14;
+      ctx.fill();
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 0.75;
+    ctx.lineWidth = 1.5;
+    ctx.lineCap = 'round';
+    ctx.setLineDash([2, 5]);
+    for (const [a, b] of d.e) {
+      const p = index.byId.get(a), q = index.byId.get(b);
+      if (!p || !q) continue;
+      ctx.beginPath();
+      ctx.moveTo(sx(p.x), sy(p.y));
+      ctx.lineTo(sx(q.x), sy(q.y));
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.lineCap = 'butt';
+  }
   function drawThreads() {  // the rivers; returns place id → {e, ts: threads drawn through it}
     const marks = new Map();
     if (highlight) for (const id of highlight.topics) marks.set(id, {e: index.byId.get(id), ts: [MOVE_MARK]});
@@ -736,6 +769,11 @@
     if (!moving) moving = Promise.all([loadIndex(), fetch(`moves.json?v=${meta.version}`).then(r => r.json())])
       .then(([, list]) => (moveData = {list, byId: new Map(list.map(a => [a.id, a]))}));
     return moving;
+  }
+  let districting = null;
+  function loadDistricts() {
+    if (!districting) districting = fetch(`districts.json?v=${meta.version}`).then(r => r.json());
+    return districting;
   }
   function loadStrategies() {
     if (!strategizing) strategizing = Promise.all([loadIndex(), fetch(`strategies.json?v=${meta.version}`).then(r => r.json())])
@@ -918,7 +956,7 @@
     id = resolve(id);
     const e = id && ix.byId.get(id);
     if (!e) return false;
-    selection = {id, e, shape: null};
+    selection = {id, e, shape: null, district: null};
     threadView = null;
     if (!dir.open) renderCard(e, null, focus);
     else markStep();
@@ -928,6 +966,9 @@
     const data = await cardData(e);
     if (!selection || selection.id !== id) return true;
     selection.shape = data.t || null;
+    if (data.dist) loadDistricts().then(all => {
+      if (selection && selection.id === id) { selection.district = all[data.dist] || null; request(); }
+    });
     if (!dir.open) renderCard(e, data, false);
     request();
     return true;
@@ -1087,6 +1128,16 @@
         ...(over(data.rel, HOOD.related) ? section('Related', data.rel, true) : []),
         ...section('Also in', data.also), ...section('Inside', kids, true),
         ...section('Part of the area', data.ar ? [data.ar] : []), ...section('Topics in this area', data.mem, true));
+      if (data.dist) {
+        const name = index.byId.get(data.dist).name;
+        nodes.push(el('p', {className: 'qmap-more'}, el('button', {type: 'button', className: 'qmap-link',
+          textContent: `Show all of ${name} on the map`, onclick: async () => {
+            const pts = (await loadDistricts())[data.dist].c.map(([id]) => index.byId.get(id)).filter(Boolean);
+            const box = [Math.min(...pts.map(q => q.x)), Math.min(...pts.map(q => q.y)), Math.max(...pts.map(q => q.x)), Math.max(...pts.map(q => q.y))];
+            const pad = Math.max(box[2] - box[0], box[3] - box[1], 2000) * 0.12;   // room for the labels at the edges
+            go(framing([box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad], 6));
+          }})));
+      }
       const KIND = {course: 'Course', chapter: 'Chapter', tool: 'Tool', game: 'Game', paper: 'Paper', news: 'News'};
       const item = r => el('li', {className: 'qmap-item'}, el('a', {href: r.href, textContent: r.label}),
         el('span', {className: 'meta'}, [r.d, KIND[r.k]].filter(Boolean).join(' · ') + (r.at ? ' · in ' : ''), ...(r.at ? [placeButton(r.at)] : [])));
