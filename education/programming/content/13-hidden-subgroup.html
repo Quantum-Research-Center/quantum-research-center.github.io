@@ -1,0 +1,64 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/13-hidden-subgroup.ipynb" download>13-hidden-subgroup.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p></div>
+<section class="book-section" id="section-13-1" aria-labelledby="section-13-1-heading"><h2 id="section-13-1-heading">13.1 Hidden subgroup problem</h2>
+<ul>
+<li>Domain: A group \(G\)</li>
+<li>Range: A set \(X\)</li>
+<li>Subgroup: Hidden subgroup \(K\) </li>
+<li>A function \(F: G\to X\) such that \(F\) is constant on cosets of \(K\)</li>
+</ul>
+<h3>13.1.1 Deutsch Problem</h3>
+<ul>
+<li>Input: \(f:\{0,1\}\to\{0,1\}\) which can be either constant or balanced.</li>
+<li>Task: Determine whether \(f\) is constant or balanced.</li>
+<li>\(G=\{0,1\}\) with addition modulo 2 operations</li>
+<li>\(X=\{0,1\}\)</li>
+<li>\(K = \{0,1\}\) for constant and \(K = \{0\}\) for balanced</li>
+<li>\(F\) is constant on cosets of \(K\)</li>
+</ul>
+<h3>13.1.2 Deutsch-Jozsa Problem</h3>
+<ul>
+<li>Input: \(f:\{0,1\}^n\to\{0,1\}\) which can be either constant or balanced.</li>
+<li>Task: Determine whether \(f\) is constant or balanced.</li>
+<li>\(G=\{0,1\}^n\) (with co-ordinate-wise \(\oplus_p\) on permutated set)</li>
+<li>\(X=\{0,1\}\)</li>
+<li>\(K = \{0,1\}^n\) for constant and \(K = A\subset{\{0,1\}^n}\) such that \(f(A) = 0\) for balanced</li>
+<li>\(F\) is constant on cosets of \(K\)</li>
+<li>The idea is to map \(A\to\{0\}\times \{0,1\}^{n-1}\) and \(B\to\{1\}\times\{0,1\}^{n-1}\)</li>
+<li>The above mapping \(p\) can be chosen in lexographic order in \(A\) and \(B\).
+                    \[x\oplus_p y = p^{-1}(p(x)\oplus^n p(y))\]
+                    where \(\oplus^n\) is bit-wise \(\oplus\).</li>
+</ul>
+<h3>13.1.3 Simon&#x27;s algorithm</h3>
+<ul>
+<li>Input: \(f:\{0,1\}^n\to\{0,1\}^n\)</li>
+<li>Promise: \(f\) is one-to-one or two-to-one</li>
+<li>There is \(s\) such that \(f(x \oplus s) = f(x)\)<ul>
+<li>In case of one-to-one: \(s = 0^n\)</li>
+<li>In case of two-to-one: \(s\) is unique non-zero string</li>
+</ul>
+</li>
+<li>Task: Find \(s\)</li>
+<li>\(G = \{0,1\}^n\) with bit-wise \(\oplus\) operation</li>
+<li>\(X = \{0,1\}^n\)</li>
+<li>\(F = f: f(x\oplus s) = f(x)\)</li>
+<li>\(K = \{0^n\}\) or \(K = \{0^n, s\}\)</li>
+</ul>
+<h3>13.1.4 Period-finding</h3>
+<ul>
+<li>Input: \(f: Z\to Z\) such that \(\exists r\) \(f(x + r) = f(x)\)</li>
+<li>Task: find \(r\)</li>
+<li>\(G= Z\) with operation \(+\)</li>
+<li>\(X = Z\)</li>
+<li>\(K = \{0, r, 2r, \dots\}\)</li>
+<li>\(F : f(x + r) = f(x)\)</li>
+</ul>
+<h3>13.1.5 Order-finding</h3>
+<ul>
+<li>Input: \(N\) and \(a\) such that \(1\leq a &lt; N\) is co-prime to \(N\)</li>
+<li>Task: Find smallest \(r\) such that \(a^r\equiv 1\mod N\)</li>
+<li>\(G = Z, +\)</li>
+<li>\(X = \{1, a, a^2 \dots, a^{r-1}\}\)</li>
+<li>\(K = \{0, r, 2r, \dots\}\)</li>
+<li>\(f(x) = a^x\mod N\) such that \(f(x + r) = f(x)\)</li>
+</ul>
+</section>

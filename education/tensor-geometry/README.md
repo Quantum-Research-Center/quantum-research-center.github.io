@@ -3,8 +3,8 @@
 An advanced, self-contained course on the geometry of tensors. It starts from
 diagonal tensors and wires and builds up to Strassen's asymptotic spectrum, the
 Euclidean prices of OpenAI's November 2026 manuscripts, and the arithmetic
-version from December 2026. Throughout, every tensor statement is also read as
-a statement about multipartite entanglement and SLOCC conversion. All nine
+version from December 2026. The course connects restriction to multipartite entanglement and SLOCC conversion.
+Arithmetic error terms and sums of tensor networks need separate interpretation. All nine
 chapters are drafted. Each chapter separates what it proves, what it cites, and
 what is announced in unreviewed preprints.
 
@@ -16,7 +16,10 @@ only as readings of tensor results.
 
 Edit `content/*.html`, `chapters.json`, `content/exercises.json`, and
 `content/summary.json`. Root HTML and the search index are generated. The
-figures are inline SVG in the manuscripts. `assets/tensors.js` makes the figures
+figures are inline SVG in the manuscripts or generated from their
+`data-geometry` slots in `geometry_figures.py`. The reader and the slide deck
+use the same builder. A generated figure with local links reused on a slide
+needs its chapter filename in `data-reader`. `assets/tensors.js` makes the figures
 marked `data-tg` interactive, and `assets/tensors.css` styles them. Labels
 inside an SVG that need mathematics carry `data-tex` or `data-math`.
 
@@ -54,7 +57,9 @@ python3 education/tensor-geometry/tools/check_examples.py
 `tools/check_examples.py` (numpy) recomputes every small calculation stated in
 the chapters: products of diagonal tensors, the trace pairing of the matrix tensor,
 Strassen's seven products, the cut ranks in the Chapter 2 table, the proof that
-W has rank three, and the border approximation of W.
+W has rank three, the border approximation of W, the triangle difference body, the two-site
+copying construction, repeated identity blocks and the finite two-error estimate.
+The numerical checks cover examples, not the proofs of the preprints.
 
 The research these chapters build toward has not been peer reviewed. Keep three
 kinds of statement apart: what a chapter proves, established results with

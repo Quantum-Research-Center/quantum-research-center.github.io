@@ -233,6 +233,28 @@ def chapter6():
     # Equilateral side 1: diameter 1 <= width 3/2 <= Steiner tree sqrt 3.
     tri = [(0, 0), (1, 0), (0.5, np.sqrt(3) / 2)]
     assert np.isclose(width(tri), 1.5, atol=1e-6) and 1 < 1.5 < np.sqrt(3)
+    # Price compatibility, detours and the difference hexagon.
+    assert np.isclose(1.5 * np.log2(2 ** (2 / 3)), 1)
+    for h in [0, 0.2, np.sqrt(3) / 2, 1.2]:
+        delta = width([(0, 0), (1, 0), (0.5, h)]) - 1
+        assert np.isclose(delta, h ** 2 / (np.hypot(0.5, h) + 0.5), atol=1e-6)
+    triangle = np.array([(0, 0), (4, 0), (0, 3)])
+    edges = np.roll(triangle, -1, axis=0) - triangle
+    differences = {tuple(a - b) for a, b in product(triangle, repeat=2)}
+    assert differences == {tuple(choice @ edges) for choice in product([0, 1], repeat=3)}
+    assert np.isclose(width(list(differences)), 12, atol=1e-6)
+    # Coefficient selection followed by the local exponent test recovers an independent wire.
+    for d in (2, 3, 5):
+        survivors = set()
+        for h, u, v, g in product(range(d), repeat=4):
+            degree = (d - 1 - h + u) + (d - 1 - v) + g
+            assert 0 <= degree <= 4 * (d - 1)
+            if degree == 2 * (d - 1):
+                weight = (2 * h * u - h ** 2) - 2 * h * v + g ** 2
+                assert weight == (g - h) ** 2
+                if weight == 0:
+                    survivors.add((h, u, v, g))
+        assert survivors == {(h, u, u, h) for h, u in product(range(d), repeat=2)}
     # Copying bound example: append z at distance 1 beyond C on the line from the centre.
     z = (0.5, np.sqrt(3) / 2 + 1)
     w2 = width(tri + [z])
@@ -274,6 +296,26 @@ def chapter7():
 def chapter8():
     assert 99 ** 2 - 2 * 70 ** 2 == 1 and abs(99 - 70 * np.sqrt(2) - 0.00505) < 1e-5
     assert round(abs(41 - 29 * np.sqrt(2)), 4) == 0.0122 and round(abs(17 - 12 * np.sqrt(2)), 4) == 0.0294
+    # Repeated identity tiles share rows and columns. A divisible perturbation can raise rank.
+    tiles = np.tile(np.eye(2), (2, 2))
+    assert np.linalg.matrix_rank(tiles) == 2 and np.sum(tiles ** 2) == 8
+    assert np.linalg.matrix_rank(tiles - 8 * np.eye(4)) == 4
+    # Verify the trace example and signs of the residuals at two precisions.
+    rho = 99 - 70 * np.sqrt(2)
+    for scale, expected in [(1, 0), (256, -1 / 256)]:
+        A = 199 - rho
+        Z = round(-A * scale) / scale
+        L = -A - Z - rho
+        assert np.isclose(L, expected) and np.isclose(Z + 200 + L, 1)
+    # Equation (1.1) on a unit triangle, solved for the total network cost.
+    for n, eps, b, q, m, total in [(64, .01, 2, 64, 4, None), (16, 0, 0, 1, 4, 18.623)]:
+        eta = np.log2(1 + 3 * eps) + b / (b + q)
+        price = 1.5 * n - (eta * n * np.log2(8) + 1.5 * np.log2(3)) / (1 - eta)
+        minimum = price - 1.5 * np.log2(m)
+        if total is None:
+            assert round(minimum / n, 3) == 1.177
+        else:
+            assert round(minimum, 3) == total
     # The two-error rank bound at r = 8, eps = 0.1, q = 20, b = 2 is 7.15.
     r, eps, q, b = 8, 0.1, 20, 2
     bound = (1 - eps ** 2) * r * (q - np.log2(1 + eps / np.sqrt(1 - eps ** 2))) / (q + b)

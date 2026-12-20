@@ -222,7 +222,7 @@
    "kind": "Worked problem",
    "question": "Let \\(a_1,a_2,\\dots\\ge1\\) satisfy \\(a_{m+k}\\le a_ma_k\\). Show that \\(a_m^{1/m}\\) converges to \\(\\inf_ka_k^{1/k}\\).",
    "hints": [
-    "Fix \\(k\\) and write \\(m=qk+j\\) with \\(0\\le j&lt;k\\).",
+    "Fix \\(k\\) and write \\(m=qk+j\\) with \\(0\\le j<k\\).",
     "Bound \\(a_m\\) by \\(a_k^q\\) times the largest of \\(a_0=1,a_1,\\dots,a_{k-1}\\)."
    ],
    "answer": "Fix \\(k\\) and let \\(C=\\max(1,a_1,\\dots,a_{k-1})\\). For \\(m=qk+j\\), submultiplicativity gives \\(a_m\\le a_k^q\\,C\\). Then \\(a_m^{1/m}\\le a_k^{q/m}C^{1/m}\\), and as \\(m\\to\\infty\\) with \\(k\\) fixed, \\(q/m\\to1/k\\) and \\(C^{1/m}\\to1\\). So \\(\\limsup_m a_m^{1/m}\\le a_k^{1/k}\\) for every \\(k\\), hence \\(\\limsup\\le\\inf_ka_k^{1/k}\\le\\liminf\\), and the limit exists and equals the infimum.",
@@ -362,12 +362,12 @@
   },
   {
    "kind": "Extension",
-   "question": "Show that \\(\\widetilde R\\bigl(E_{AB}(2)\\oplus E_{BC}(2)\\oplus E_{CA}(2)\\bigr)&lt;6\\), although each summand has asymptotic rank \\(2\\).",
+   "question": "Show that \\(\\widetilde R\\bigl(E_{AB}(2)\\oplus E_{BC}(2)\\oplus E_{CA}(2)\\bigr)<6\\), although each summand has asymptotic rank \\(2\\).",
    "hints": [
     "Evaluate a spectral point on the sum through the wire triangle.",
     "The maximum in Strassen’s duality is attained."
    ],
-   "answer": "For a spectral point \\(F\\), additivity gives \\(F(\\text{sum})=2^{d(A,B)}+2^{d(B,C)}+2^{d(C,A)}\\). Each term is at most \\(2\\), with equality only if the corresponding side is \\(1\\). All three sides equal to \\(1\\) would give perimeter \\(3\\) and \\(\\omega=3\\), which Strassen’s algorithm excludes. So every spectral value of the sum is below \\(6\\). The duality theorem says that \\(\\widetilde R\\) is the maximum, which is attained, so \\(\\widetilde R&lt;6\\). Asymptotic rank is not additive.",
+   "answer": "For a spectral point \\(F\\), additivity gives \\(F(\\text{sum})=2^{d(A,B)}+2^{d(B,C)}+2^{d(C,A)}\\). Each term is at most \\(2\\), with equality only if the corresponding side is \\(1\\). All three sides equal to \\(1\\) would give perimeter \\(3\\) and \\(\\omega=3\\), which Strassen’s algorithm excludes. So every spectral value of the sum is below \\(6\\). The duality theorem says that \\(\\widetilde R\\) is the maximum, which is attained, so \\(\\widetilde R<6\\). Asymptotic rank is not additive.",
    "review": "section-4-2"
   },
   {
@@ -540,12 +540,12 @@
   },
   {
    "kind": "Misconception",
-   "question": "“The upper bound \\(\\omega\\le9/4\\) and the lower bound \\(\\omega\\ge9/4\\) have the same standing, since both come from OpenAI preprints.” What is the difference?",
+   "question": "“A binary wire always has spectral value two, even if we add an idle third site.” Where does this reasoning fail on the unit equilateral triangle?",
    "hints": [
-    "Who has checked each one?"
+    "The price is \\(c_S\\log_2 F_S\\). Which quantity is preserved?"
    ],
-   "answer": "The upper bound, from a preprint of October 2026, has been reproved by four independent groups, including a version over every field. The lower bound, from the preprint of 24 November 2026, has not been independently reviewed, and only a version for circuits without division has a machine-checked proof. The course treats the upper bound as cited and the lower bound as announced.",
-   "review": "section-6-3"
+   "answer": "Compatibility preserves the price \\(1\\). The scale rises from \\(1\\) to \\(3/2\\), so \\(F_S\\) falls from \\(2\\) to \\(2^{2/3}\\). The wire is a full diagonal on two sites but has a trivial factor on the third.",
+   "review": "section-6-1"
   },
   {
    "kind": "Extension",
@@ -558,11 +558,11 @@
   },
   {
    "kind": "Extension",
-   "question": "Use the copying bound to show that extending a diagonal tensor to the midpoint of the segment between two of its sites is free, and explain why this is consistent with the moving bound.",
+   "question": "For the triangle with vertices \\((0,0),(4,0),(0,3)\\), list the nonzero vertex differences. Use the segment identity and subadditivity to bound the price from below.",
    "hints": [
-    "The midpoint lies in the convex hull."
+    "The edges in cyclic order sum to zero."
    ],
-   "answer": "The midpoint is in the convex hull of the existing sites, so the width does not change, and the copying bound allows an increase of zero. The moving bound would only give an increase of at most the distance to the nearest copy times the number of bits. It is weaker because it treats the new copy as an independent index that must be carried, while the copying bound uses the fact that the index is already present, and equal, on both sides.",
+   "answer": "The differences are \\(\\pm(4,0),\\pm(-4,3),\\pm(0,-3)\\). The hull of the differences is the sum of the three edge segments, hence costs \\(4+5+3=12\\). Subadditivity and reflection symmetry give \\(12\\le2\\delta(T)\\), so \\(\\delta(T)\\ge6\\).",
    "review": "section-6-2"
   }
  ],
@@ -632,7 +632,7 @@
   },
   {
    "kind": "Misconception",
-   "question": "“Choosing the weights \\(\\theta\\) cleverly, a quantum functional might show \\(\\omega&gt;2\\).” Why can it not?",
+   "question": "“Choosing the weights \\(\\theta\\) cleverly, a quantum functional might show \\(\\omega>2\\).” Why can it not?",
    "hints": [
     "Compute \\(F^\\theta(T_n)\\)."
    ],
@@ -645,7 +645,7 @@
    "hints": [
     "If GHZ were a degeneration of W, how would their polytopes compare?"
    ],
-   "answer": "If GHZ were a degeneration of W, the polytope of GHZ would lie inside that of W. But the GHZ point \\((\\tfrac12,\\tfrac12,\\tfrac12)\\) has \\(\\sum\\lambda^{\\max}=\\tfrac32&lt;2\\), so it is not in the W polytope. Hence GHZ is not a limit of restrictions of W, and no sequence of SLOCC operations on single copies of W approaches GHZ.",
+   "answer": "If GHZ were a degeneration of W, the polytope of GHZ would lie inside that of W. But the GHZ point \\((\\tfrac12,\\tfrac12,\\tfrac12)\\) has \\(\\sum\\lambda^{\\max}=\\tfrac32<2\\), so it is not in the W polytope. Hence GHZ is not a limit of restrictions of W, and no sequence of SLOCC operations on single copies of W approaches GHZ.",
    "review": "section-7-1"
   },
   {
@@ -706,11 +706,11 @@
   },
   {
    "kind": "Worked problem",
-   "question": "Let \\(Y=I_2\\) and \\(G=2^q\\begin{pmatrix}1&amp;1\\\\1&amp;1\\end{pmatrix}\\), and put \\(Z=Y-G\\). Show that \\(Z\\) has rank two however large \\(q\\) is, and explain how this fits the theorem.",
+   "question": "Let \\(Y=I_2\\) and \\(G=2^q\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}\\), and put \\(Z=Y-G\\). Show that \\(Z\\) has rank two however large \\(q\\) is, and explain how this fits the theorem.",
    "hints": [
     "Compute \\(\\det Z\\)."
    ],
-   "answer": "\\(Z=\\begin{pmatrix}1-2^q&amp;-2^q\\\\-2^q&amp;1-2^q\\end{pmatrix}\\), with determinant \\((1-2^q)^2-2^{2q}=1-2^{q+1}\\), which is odd and so nonzero. The rank is two. Here \\(L=0\\) and \\(b=0\\), and the theorem gives \\(R\\ge2\\). The divisible error is enormous in size, but it cannot change a determinant modulo two.",
+   "answer": "\\(Z=\\begin{pmatrix}1-2^q&-2^q\\\\-2^q&1-2^q\\end{pmatrix}\\), with determinant \\((1-2^q)^2-2^{2q}=1-2^{q+1}\\), which is odd and so nonzero. The rank is two. Here \\(L=0\\) and \\(b=0\\), and the theorem gives \\(R\\ge2\\). The divisible error is enormous in size, but it cannot change a determinant modulo two.",
    "review": "section-8-1"
   },
   {
@@ -719,7 +719,7 @@
    "hints": [
     "Delete one diagonal entry of an identity matrix."
    ],
-   "answer": "Take \\(Y=I_r\\) and \\(Z\\) equal to \\(I_r\\) with \\(k\\) diagonal entries set to zero. Then \\(\\lVert Y-Z\\rVert_F^2=k\\), so the relative error is \\(\\varepsilon=\\sqrt{k/r}\\), and the rank drops to \\(r-k=(1-\\varepsilon^2)r\\). This is the most a relative error \\(\\varepsilon\\) can remove, which is the first step of the proof. The divisibility error is what prevents any further loss.",
+   "answer": "Take \\(Y=I_r\\) and \\(Z\\) equal to \\(I_r\\) with \\(k\\) diagonal entries set to zero. Then \\(\\lVert Y-Z\\rVert_F^2=k\\), so the relative error is \\(\\varepsilon=\\sqrt{k/r}\\), and the rank drops to \\(r-k=(1-\\varepsilon^2)r\\). This is the most a relative error \\(\\varepsilon\\) can remove, which is the first step of the proof. This example has \\(G=0\\). With both errors present Section 8.1 gives a weaker bound.",
    "review": "section-8-1"
   },
   {
@@ -742,12 +742,12 @@
   },
   {
    "kind": "Extension",
-   "question": "Let \\(u=1+\\sqrt2\\) and \\(u'=1-\\sqrt2\\). Show that \\(u^ku'^k=(-1)^k\\), and deduce that the conjugate of \\(u^k\\) is \\(\\pm u^{-k}\\).",
+   "question": "On the unit triangle take \\(n=16\\), \\(m=4\\), \\(b=0\\) and \\(L=0\\). Compare the finite estimate (1.1) with the direct-sum bound when \\(G=0\\) as well.",
    "hints": [
-    "\\(uu'=1-2\\)."
+    "Put \\(\\eta=0\\). For the exact case use Section 8.2."
    ],
-   "answer": "\\(uu'=1-2=-1\\), so \\(u^ku'^k=(-1)^k\\). The conjugate of \\(u^k=a_k+b_k\\sqrt2\\) is \\(u'^k=a_k-b_k\\sqrt2\\), and the identity gives \\(u'^k=(-1)^ku^{-k}\\). As \\(u^k\\) grows, its conjugate shrinks at exactly the reciprocal rate: the numbers \\(a_k-b_k\\sqrt2\\) are as small as \\(a_k+b_k\\sqrt2\\) is large. This is the scalar version of paying at one place for accuracy at another.",
-   "review": "section-8-1"
+   "answer": "Equation (1.1) gives \\(M_n\\ge24-\\tfrac32\\log_2 3-3\\approx18.623\\). An exact sum gives \\(M_n\\ge24-3=21\\). The finite estimate pays a constant penalty even with vanishing errors. The penalty divided by \\(n\\) tends to zero.",
+   "review": "section-8-3"
   }
  ],
  "09-entanglement-transformations": [
@@ -835,7 +835,7 @@
   },
   {
    "kind": "Extension",
-   "question": "Classify the statement “no quantum functional can prove \\(\\omega&gt;2\\)” by the ledger.",
+   "question": "Classify the statement “no quantum functional can prove \\(\\omega>2\\)” by the ledger.",
    "hints": [
     "What does the argument of Section 7.3.1 use?"
    ],

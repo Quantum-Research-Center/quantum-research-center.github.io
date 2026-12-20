@@ -1,0 +1,204 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/18-end-term-projects.ipynb" download>18-end-term-projects.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p></div>
+<section class="book-section" id="section-18-1" aria-labelledby="section-18-1-heading"><h2 id="section-18-1-heading">18.1 Problem 1: Simulating Synthetic &quot;Fractional&quot; Matter</h2>
+<hr />
+<h3>18.1.1 1. Context: The Rules of the Universe</h3>
+<p>In our universe, nature follows a strict "menu" called the <strong>Periodic Table</strong>. Each element is defined by its <strong>Nuclear Charge (\(Z\))</strong>, which is always a whole number. For example, Hydrogen has a charge of <strong>+1</strong> (one proton), and Helium has a charge of <strong>+2</strong>.</p>
+<p>This charge acts like a magnet that pulls electrons toward the center. The strength of this pull determines the "glue" of our world: how big an atom is, how strongly it bonds to others, and whether a molecule is stable or falls apart. </p>
+<p>In a chemistry lab, you cannot create an atom with a charge of <strong>+0.5</strong>. However, in a <strong>Quantum Simulator</strong>, the physics of a molecule is defined by a mathematical operator called a <strong>Hamiltonian</strong>. Since you are the programmer, you can "hack" the laws of physics. You can build a synthetic universe where protons are only half as strong as ours and discover if "matter" could even exist there.</p>
+<hr />
+<h3>18.1.2 2. The Objective</h3>
+<p>Your goal is to use <strong>Qiskit</strong> to determine the <strong>Critical Stability Point</strong> of a synthetic diatomic molecule (a molecule made of two identical "custom" atoms). </p>
+<p>You will simulate a series of "Fractional Hydrogen" molecules where the nuclear charge \(Z\) is treated as a variable. You must find the <strong>minimum charge (\(Z_{crit}\))</strong> required to keep two atoms bonded together.</p>
+<hr />
+<h3>18.1.3 3. Your Tasks</h3>
+<ol>
+<li><strong>Construct the Synthetic Hamiltonian:</strong> Create a script that generates a molecular Hamiltonian where the nuclear charge \(Z\) is a floating-point variable (e.g., \(Z = 0.4, 0.7, 1.2\)).</li>
+<li><strong>Map the Energy Landscapes:</strong> For different values of \(Z\), calculate the ground state energy at various inter-atomic distances (from 0.5Å to 4.0Å) using the <strong>VQE (Variational Quantum Eigensolver)</strong> algorithm.</li>
+<li><strong>Identify the Stability Threshold:</strong><ul>
+<li>If your energy-vs-distance plot shows a "dip" (a potential well), the molecule is <strong>stable</strong>.</li>
+<li>If the plot is a flat line or always increases, the atoms refuse to bond and the molecule is <strong>impossible</strong>.</li>
+<li>Find the specific value of \(Z\) where the "dip" disappears.</li>
+</ul>
+</li>
+<li><strong>Analyze the "Bloat" Effect:</strong> Document how the equilibrium bond distance (the distance where the energy is lowest) changes as the charge \(Z\) weakens.</li>
+</ol>
+<hr />
+<h3>18.1.4 4. Technical Constraints</h3>
+<ul>
+<li><strong>Software:</strong> Use <code>qiskit-nature</code> (v0.7+) and <code>qiskit-algorithms</code>.</li>
+<li><strong>Basis Set:</strong> To keep simulation times low, use the <strong>STO-3G</strong> basis set.</li>
+<li><strong>Reference:</strong> Start by successfully simulating a standard Hydrogen molecule (\(Z=1.0\)) to verify your VQE setup before moving to fractional charges.</li>
+</ul>
+<hr />
+<h3>18.1.5 5. Deliverables</h3>
+<p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
+<ul>
+<li>A clear explanation (with code comments) of how you modified the Qiskit Hamiltonian to account for fractional nuclear charges.</li>
+<li>A single plot containing multiple <strong>Potential Energy Curves</strong> for different values of \(Z\).</li>
+<li>Your final estimate for \(Z_{crit}\) (the "Limit of Chemistry").</li>
+<li><strong>Discussion Question:</strong> If you were an inhabitant of a \(Z=0.6\) universe, would your "water" molecules be larger or smaller than ours? Explain your reasoning based on your simulation data.</li>
+</ul>
+</section>
+<section class="book-section" id="section-18-2" aria-labelledby="section-18-2-heading"><h2 id="section-18-2-heading">18.2 Problem 2: Forensic Fingerprinting of Quantum Hardware</h2>
+<hr />
+<h3>18.2.1 1. Context: The Digital Fingerprint</h3>
+<p>In the classical world, no two pieces of hardware are truly identical. Every digital camera sensor has "hot pixels," and every printer has microscopic patterns in how it sprays ink. These imperfections act as a <strong>fingerprint</strong> that can be used to identify which specific machine created a document or a photo.</p>
+<p>Quantum computers are no different. In the current <strong>NISQ (Noisy Intermediate-Scale Quantum)</strong> era, every Quantum Processing Unit (QPU) has its own "personality." This personality is defined by its unique noise profile: how often a bit flips accidentally, how quickly a qubit loses its quantum state (\(T_1\) and \(T_2\) times), and how much "crosstalk" exists between neighbors. </p>
+<p>If you run the same circuit on two different IBM quantum computers, the results will look slightly different because of these "ghosts" in the hardware.</p>
+<hr />
+<h3>18.2.2 2. The Objective</h3>
+<p>Your goal is to act as a <strong>Quantum Forensic Analyst</strong>. You will build a "Fingerprint Library" for several simulated quantum backends and then write a classification script that can identify an "Unknown" backend based solely on the noise in its output.</p>
+<hr />
+<h3>18.2.3 3. Your Tasks</h3>
+<ol>
+<li><strong>Characterize the Targets:</strong> Use <code>qiskit-aer</code> to create three distinct noisy simulators (using <code>NoiseModel.from_backend</code>) based on real IBM devices (e.g., <code>ibm_brisbane</code>, <code>ibm_kyoto</code>, and <code>ibm_osaka</code>).</li>
+<li><strong>Design "Probe" Circuits:</strong> Create a suite of 3–5 short circuits designed to "stress" the hardware and amplify its specific noise. <ul>
+<li><em>Examples:</em> Long chains of Identity gates to measure decay, or simultaneous \(X\) gates to measure readout error.</li>
+</ul>
+</li>
+<li><strong>Generate the Library:</strong> Run your probes on each noisy simulator and store the resulting probability distributions (the "fingerprints") in a dictionary or JSON file.</li>
+<li><strong>The Blind Test:</strong> * I (or a script) will provide a set of "Unknown" measurement counts. <ul>
+<li>You must write a function that compares the "Unknown" counts against your library using a statistical distance metric (like <strong>Hellinger Distance</strong> or <strong>Kullback-Leibler Divergence</strong>).</li>
+</ul>
+</li>
+<li><strong>Identify the Source:</strong> Correctively label which of your three target backends produced the unknown data.</li>
+</ol>
+<hr />
+<h3>18.2.4 4. Technical Constraints</h3>
+<ul>
+<li><strong>Software:</strong> Use <code>qiskit</code> (v1.0+) and <code>qiskit-aer</code>.</li>
+<li><strong>Metrics:</strong> You must use a formal statistical method to compare distributions; "eyeballing" the graphs is not sufficient for full credit.</li>
+<li><strong>Consistency:</strong> Ensure you use the same number of <code>shots</code> for both your library generation and your blind test to maintain statistical parity.</li>
+</ul>
+<hr />
+<h3>18.2.5 5. Deliverables</h3>
+<p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
+<ul>
+<li>Your <strong>Fingerprint Library</strong> showing the unique noise signatures of your chosen backends.</li>
+<li>The code for your <strong>Classification Engine</strong>.</li>
+<li>A <strong>Confusion Matrix</strong> or success report showing how accurately your engine can distinguish between the backends.</li>
+<li><strong>Discussion Question:</strong> Could a "hacker" intentionally add noise to their circuit to hide which quantum computer they were using? How would that affect the fidelity of their actual calculation?</li>
+</ul>
+</section>
+<section class="book-section" id="section-18-3" aria-labelledby="section-18-3-heading"><h2 id="section-18-3-heading">18.3 Problem 3: Flexible Representation of Quantum Images (FRQI)</h2>
+<hr />
+<h3>18.3.1 1. Context: Pixels vs. Amplitudes</h3>
+<p>In a classical computer, an image is stored as a massive grid of numbers (RGB values). For a high-resolution photo, this requires millions of bits. In the quantum world, we can use a property called <strong>Superposition</strong> to store information much more densely.</p>
+<p>The <strong>FRQI (Flexible Representation of Quantum Images)</strong> method is a fundamental technique for encoding grayscale images into a quantum state. Instead of using one qubit per pixel, FRQI uses the <strong>probability amplitudes</strong> of a quantum state to represent the intensity (brightness) of pixels. This means you can theoretically store a 4-pixel image using only 2 "position" qubits and 1 "color" qubit.</p>
+<hr />
+<h3>18.3.2 2. The Objective</h3>
+<p>Your goal is to build a Quantum Image Encoder and Decoder. You will take a \(2 \times 2\) grayscale image (4 pixels), "compress" it into a 3-qubit quantum circuit, and then run a simulation to "retrieve" the image by measuring the quantum state.</p>
+<hr />
+<h3>18.3.3 3. Your Tasks</h3>
+<ol>
+<li><strong>Prepare the Image Data:</strong> Define a \(2 \times 2\) matrix where each value represents a grayscale intensity between 0 (black) and 1 (white).</li>
+<li><strong>Construct the Position State:</strong> Use \(H\) gates to put your "position" qubits into a uniform superposition so that all 4 pixel locations \((|00\rangle, |01\rangle, |10\rangle, |11\rangle)\) exist simultaneously.</li>
+<li><strong>The FRQI Encoding:</strong> Implement a series of <strong>Multi-Controlled \(R_y\) rotations</strong>. <ul>
+<li>Each rotation should target the "color" qubit but be conditioned on a specific "position" qubit state.</li>
+<li>The angle of rotation \(\theta\) will represent the brightness of that specific pixel.</li>
+</ul>
+</li>
+<li><strong>The Measurement Decoder:</strong> Since you cannot "see" a quantum state directly, you must run the circuit for a high number of <code>shots</code> (e.g., 8192). <ul>
+<li>Calculate the probability of measuring a \(|1\rangle\) on the color qubit for each of the 4 position states.</li>
+<li>Map these probabilities back to grayscale values to reconstruct the image.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3>18.3.4 4. Technical Constraints</h3>
+<ul>
+<li><strong>Software:</strong> Use <code>qiskit</code> (v1.0+) and <code>matplotlib</code> for visualization.</li>
+<li><strong>Math:</strong> Remember that in FRQI, with the colour qubit in \(\cos\theta|0\rangle + \sin\theta|1\rangle\), the probability of measuring \(|1\rangle\) is \(\sin^2(\theta)\). You will need to apply the inverse math to get your original pixel values back.</li>
+<li><strong>Accuracy:</strong> Compare your <strong>Original Image</strong> to your <strong>Reconstructed Image</strong>. Calculate the "Root Mean Square Error" (RMSE) to see how much information was lost due to finite sampling (shots).</li>
+</ul>
+<hr />
+<h3>18.3.5 5. Deliverables</h3>
+<p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
+<ul>
+<li>The circuit diagram for your \(2 \times 2\) FRQI encoder.</li>
+<li>A side-by-side visualization showing the <strong>Original 4-pixel grid</strong> vs. the <strong>Reconstructed 4-pixel grid</strong>.</li>
+<li>A plot showing how the reconstruction error (RMSE) decreases as you increase the number of <code>shots</code>.</li>
+<li><strong>Discussion Question:</strong> If you wanted to encode an \(8 \times 8\) image (64 pixels), how many total qubits would you need? Why is this considered "exponentially" more efficient than classical storage?</li>
+</ul>
+</section>
+<section class="book-section" id="section-18-4" aria-labelledby="section-18-4-heading"><h2 id="section-18-4-heading">18.4 Problem 4: Portfolio Optimization with Real Market Data</h2>
+<hr />
+<h3>18.4.1 1. Context: The Risk-Reward Balance</h3>
+<p>In the financial world, an investor’s goal is to pick a "Portfolio" (a collection of stocks) that provides the highest possible return for the lowest possible risk. This is known as <strong>Mean-Variance Optimization</strong>. </p>
+<p>As the number of available stocks increases, the number of possible combinations grows exponentially. Finding the "Perfect" balance becomes a massive search problem. While classical computers use calculus to solve this, Quantum Computers use an algorithm called <strong>QAOA (Quantum Approximate Optimization Algorithm)</strong> to "shape" a quantum state until it represents the most profitable combination of assets.</p>
+<hr />
+<h3>18.4.2 2. The Objective</h3>
+<p>Your goal is to build a hybrid quantum-classical pipeline that pulls <strong>real-time stock market data</strong>, processes it into a mathematical format a quantum computer understands, and uses a quantum algorithm to suggest the best 3-stock portfolio from a list of 6 candidates.</p>
+<hr />
+<h3>18.4.3 3. Your Tasks</h3>
+<ol>
+<li><strong>Data Acquisition:</strong> Use a Python library (like <code>yfinance</code>) to download at least 6 months of historical closing prices for 6 tickers of your choice (e.g., <code>AAPL</code>, <code>TSLA</code>, <code>BTC-USD</code>, <code>GOOGL</code>, <code>AMZN</code>, <code>NFLX</code>).</li>
+<li><strong>Calculate the Statistics:</strong> Compute the <strong>Expected Returns</strong> (how much the stock goes up on average) and the <strong>Covariance Matrix</strong> (how much the stocks move together or apart).</li>
+<li><strong>Formulate the QUBO:</strong> Translate these financial statistics into a <strong>Quadratic Unconstrained Binary Optimization (QUBO)</strong> problem.<ul>
+<li><em>Constraint:</em> You must set a "Budget" of exactly 3 stocks. The algorithm should penalize any solution that picks more or fewer than 3.</li>
+</ul>
+</li>
+<li><strong>The Quantum Solver:</strong> Use <code>qiskit_optimization</code> and the <code>SamplingVQE</code> or <code>QAOA</code> algorithm to solve the problem.</li>
+<li><strong>Benchmark:</strong> Solve the exact same problem using a classical solver (like <code>NumPyMinimumEigensolver</code> or a brute-force search) and compare the results.</li>
+</ol>
+<hr />
+<h3>18.4.4 4. Technical Constraints</h3>
+<ul>
+<li><strong>Software:</strong> Use <code>qiskit-optimization</code> and <code>yfinance</code>.</li>
+<li><strong>Penalty Factor:</strong> You will need to choose a "Penalty" value (\(\rho\)) for your budget constraint. If it’s too low, the quantum computer will ignore your budget; if it’s too high, it won't find the best stocks.</li>
+<li><strong>Backend:</strong> You may use the <code>AerSimulator</code> for your quantum runs.</li>
+</ul>
+<hr />
+<h3>18.4.5 5. Deliverables</h3>
+<p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
+<ul>
+<li>A table showing the <strong>Expected Returns</strong> and <strong>Risk</strong> of the 6 stocks you chose.</li>
+<li>The <strong>Quantum Circuit</strong> generated by the QAOA algorithm for this specific optimization.</li>
+<li>A final "Investment Recommendation" showing the 3 stocks the quantum computer selected.</li>
+<li><strong>Discussion Question:</strong> Look at your Covariance Matrix. Did the quantum computer pick stocks that move together (correlated) or stocks that move differently (diversified)? Why is diversification important for reducing risk in a portfolio?</li>
+</ul>
+</section>
+<section class="book-section" id="section-18-5" aria-labelledby="section-18-5-heading"><h2 id="section-18-5-heading">18.5 Problem 5: Quantum Nim (The State-Eater Game)</h2>
+<hr />
+<h3>18.5.1 1. Context: The Game of Nim</h3>
+<p>In the classical game of <strong>Nim</strong>, players take turns removing objects (like matches or stones) from distinct heaps. The person who takes the last object wins (or loses, depending on the variation). It is a game of pure mathematical strategy, where every position can be defined as "winning" or "losing" based on binary logic.</p>
+<p>In <strong>Quantum Nim</strong>, we don't have heaps of stones. Instead, we have a <strong>shared quantum state</strong> (a multi-qubit system). The "objects" are the possible outcomes (basis states) of the system. Instead of simply picking up a stone, a player's "move" consists of applying a <strong>Unitary Transformation</strong> or a <strong>Partial Measurement</strong> to "eat" or collapse parts of the quantum state.</p>
+<hr />
+<h3>18.5.2 2. The Objective</h3>
+<p>Your goal is to build a 3-qubit Quantum Nim engine. You will start with a highly entangled state (a <strong>W-state</strong>), and two players (Alice and Bob) will take turns "consuming" the entanglement. The winner is the player who successfully forces the system into a specific "Target State" (the \(|000\rangle\) ground state) after a set number of moves.</p>
+<hr />
+<h3>18.5.3 3. Your Tasks</h3>
+<ol>
+<li><strong>Initialize the "Heap":</strong> Write a function to prepare a 3-qubit <strong>W-state</strong>: 
+    \[|W\rangle = \frac{1}{\sqrt{3}}(|001\rangle + |010\rangle + |100\rangle)\]
+    This state represents three "objects" existing in a quantum superposition.</li>
+<li><strong>Define the Move Set:</strong> Each player can choose one of two legal moves per turn:<ul>
+<li><strong>The Rotation:</strong> Apply a \(Ry(\theta)\) gate to a qubit of their choice to shift the probability toward \(|0\rangle\).</li>
+<li><strong>The Measure-and-Collapse:</strong> Perform a measurement on one qubit. If it collapses to \(|1\rangle\), that "object" is removed from the heap. If \(|0\rangle\), the game continues with the remaining superposition.</li>
+</ul>
+</li>
+<li><strong>The Engine:</strong> Create a game loop where Alice and Bob play against each other.</li>
+<li><strong>Strategic Analysis:</strong> * Find the "Optimal Rotation Angle" (\(\theta\)) that Alice should use on the first turn to maximize her probability of winning, regardless of what Bob does.<ul>
+<li>Prove whether it is statistically better to <strong>Rotate</strong> or <strong>Measure</strong> when the system is in a state of high entanglement.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3>18.5.4 4. Technical Constraints</h3>
+<ul>
+<li><strong>Software:</strong> Use <code>qiskit</code> (v1.0+) and the <code>Statevector</code> class for precise probability tracking.</li>
+<li><strong>Winning Condition:</strong> A player wins if, after their move, the probability of the system being in the \(|000\rangle\) state is \(&gt; 90\%\).</li>
+<li><strong>Simulation:</strong> Run 500 simulated games of "Random Move" vs "Strategic Move" to collect win-rate data.</li>
+</ul>
+<hr />
+<h3>18.5.5 5. Deliverables</h3>
+<p>Submit a Python Notebook (<code>.ipynb</code>) containing:</p>
+<ul>
+<li>The code for the <strong>W-state</strong> preparation and the interactive Game Loop.</li>
+<li>A <strong>Win-Rate Heatmap</strong> showing how different rotation angles \(\theta\) affect the outcome for the first player.</li>
+<li><strong>Discussion Question:</strong> In classical Nim, the game is "Solved" (the first player can always win if they know the math). Is Quantum Nim also "Solved"? Based on your entanglement simulations, does the first player still have a guaranteed advantage, or does quantum uncertainty make the game unpredictable?</li>
+</ul>
+</section>
+<section class="book-section" id="section-18-6" aria-labelledby="section-18-6-heading"><h2 id="section-18-6-heading">18.6 Problem 6: Shor&#x27;s factoring</h2>
+<p>Implement unitility scale Shor's factoring algorithm.</p>
+</section>

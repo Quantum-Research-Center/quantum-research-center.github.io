@@ -1,0 +1,89 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/06-quantum-teleportation.ipynb" download>06-quantum-teleportation.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><div class="nb-cell"><pre><code class="language-python">from IPython.display import Latex
+def showState(label, state):
+    stateSource = state.draw(&quot;latex_source&quot;)
+    display(Latex(label + &quot; $= &quot; + stateSource + &quot;$&quot;))</code></pre></div></div>
+<section class="book-section" id="section-6-1" aria-labelledby="section-6-1-heading"><h2 id="section-6-1-heading">6.1 Quantum teleportation</h2>
+<ul>
+<li><strong>Input</strong> : An unknown qubit state \(|\psi\rangle = a|0\rangle + b|1\rangle\) with Alice + Alice and Bob share entangled pair in state \(|\beta_{00}\rangle\)</li>
+<li><strong>Task</strong>  : Teleport the state \(|\psi\rangle\) to Bob</li>
+<li><strong>Pseudocode</strong>
+\[\begin{align*}
+|\psi\rangle|\beta_{0}\rangle = &amp;\frac{1}{\sqrt{2}}\left[a|0\rangle(|00\rangle + |11\rangle) + b|1\rangle(|00\rangle + |11\rangle)\right]\\
+\xrightarrow{\text{Alice }CNOT(0,1)} &amp;\frac{1}{\sqrt{2}}\left[a|0\rangle(|00\rangle + |11\rangle) + b|1\rangle(|10\rangle + |01\rangle)\right]\\
+\xrightarrow{\text{Alice }H(0)} &amp;\frac{1}{2}\left[a(|0\rangle + |1\rangle)(|00\rangle + |11\rangle) + b(|0\rangle - |1\rangle)(|10\rangle + |01\rangle)\right]\\
+= &amp;\frac{1}{2}\left[|00\rangle (a|0\rangle + b|1\rangle) + |01\rangle (a|1\rangle + b|0\rangle) + |10\rangle (a|0\rangle - b|1\rangle) + |11\rangle (a|1\rangle - b|0\rangle)\right]\\
+= &amp;\frac{1}{2}\left[|00\rangle I|\psi\rangle + |01\rangle X|\psi\rangle + |10\rangle Z|\psi\rangle + |11\rangle XZ|\psi\rangle\right]\\
+=&amp;\frac{1}{2}\sum_{i,j\in\{0,1\}}|ij\rangle X^iZ^j|\psi\rangle\\
+\xrightarrow[i,j\text{ to Bob}]{\text{Alice } measure(0,1)}&amp;|ij\rangle  X^iZ^j|\psi\rangle\\
+\xrightarrow{\text{Bob }Z^jX^i}&amp;|ij\rangle|\psi\rangle
+\end{align*}\]</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit, ClassicalRegister, QuantumRegister
+from qiskit.quantum_info import Statevector
+from qiskit.circuit.library import CXGate, CZGate
+
+# 3 qubits: 0 = state to send (Alice&#x27;s original), 1 = Alice&#x27;s half of entanglement, 2 = Bob&#x27;s qubit
+# 2 classical bits for Alice&#x27;s measurements
+q = QuantumRegister(3, &#x27;q&#x27;)
+c0 = ClassicalRegister(1, &#x27;c0&#x27;)  # For Alice&#x27;s first measurement
+c1 = ClassicalRegister(1, &#x27;c1&#x27;)  # For Alice&#x27;s second measurement
+qc = QuantumCircuit(q, c0, c1)
+
+ket_0 = Statevector(qc)
+lab_ket_0 = r&quot;$|\psi_0\rangle$&quot;
+qc.barrier(label=lab_ket_0)
+
+# Step 1: Prepare the state to teleport on qubit 0 (Alice)
+qc.ry(1.0, q[0])  # Replace 1.0 with any angle/state you want to teleport
+ket_1 = Statevector(qc)
+lab_ket_1 = r&quot;$|\psi_1\rangle$&quot;
+qc.barrier(label=lab_ket_1)
+
+# Step 2: Create Bell pair between qubit 1 (Alice) and qubit 2 (Bob)
+qc.h(q[1])
+qc.cx(q[1], q[2])
+ket_2 = Statevector(qc)
+lab_ket_2 = r&quot;$|\psi_2\rangle$&quot;
+qc.barrier(label=lab_ket_2)
+
+# Step 3: Entangle Alice&#x27;s qubit with her half of the Bell pair
+qc.cx(q[0], q[1])
+qc.h(q[0])
+ket_3 = Statevector(qc)
+lab_ket_3 = r&quot;$|\psi_3\rangle$&quot;
+qc.barrier(label=lab_ket_3)
+
+# Step 4: Measure Alice&#x27;s qubits (0 and 1) and send results to Bob (classical comm)
+qc.measure([q[0], q[1]], [c0[0], c1[0]]) # clbits are sent to Bob
+outcomes, ket_4 = ket_3.measure([0, 1]) # consider ideal measurement of statevector separately
+lab_ket_4 = r&quot;$|\psi_4\rangle$&quot;
+qc.barrier(label=lab_ket_4)
+# Step 5: Bob applies corrections based on Alice&#x27;s results
+# qc.cx(1, 2) 
+# qc.cz(0, 2)
+with qc.if_test((c1, 1)) as else_:
+    qc.x(q[2])
+with else_:
+    qc.id(q[2])
+with qc.if_test((c0, 1)) as else_:
+    qc.z(q[2])
+with else_:
+    qc.id(q[2])
+ket_5 = ket_4.evolve(CXGate(), [1, 2]).evolve(CZGate(), [0, 2]) # because statevector does not work on circuit with measure
+lab_ket_5 = r&quot;$|\psi_5\rangle$&quot;
+qc.barrier(label=lab_ket_5)
+
+
+display(qc.draw(&#x27;mpl&#x27;))
+
+print(&#x27;Circuit states:&#x27;)
+showState(lab_ket_0, ket_0)
+showState(lab_ket_1, ket_1)
+showState(lab_ket_2, ket_2)
+showState(lab_ket_3, ket_3)
+
+showState(lab_ket_4, ket_4)
+showState(lab_ket_5, ket_5)
+
+</code></pre><figure class="nb-figure"><img src="assets/notebooks/06-quantum-teleportation-003-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Circuit states:</code></pre><div class="nb-output nb-math">\(|\psi_0\rangle\) \(=  |000\rangle\)</div><div class="nb-output nb-math">\(|\psi_1\rangle\) \(= 0.8775825619 |000\rangle+0.4794255386 |001\rangle\)</div><div class="nb-output nb-math">\(|\psi_2\rangle\) \(= 0.6205445806 |000\rangle+0.3390050494 |001\rangle+0.6205445806 |110\rangle+0.3390050494 |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_3\rangle\) \(= 0.4387912809 |000\rangle+0.4387912809 |001\rangle+0.2397127693 |010\rangle-0.2397127693 |011\rangle+0.2397127693 |100\rangle-0.2397127693 |101\rangle+0.4387912809 |110\rangle+0.4387912809 |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_4\rangle\) \(= 0.8775825619 |001\rangle-0.4794255386 |101\rangle\)</div><div class="nb-output nb-math">\(|\psi_5\rangle\) \(= 0.8775825619 |001\rangle+0.4794255386 |101\rangle\)</div></div>
+</section>

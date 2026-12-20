@@ -1,0 +1,1468 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/14-transpilation.ipynb" download>14-transpilation.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><div class="nb-cell"><pre><code class="language-python">from IPython.display import Latex
+def showState(label, state):
+    stateSource = state.draw(&quot;latex_source&quot;)
+    display(Latex(label + &quot; $= &quot; + stateSource + &quot;$&quot;))</code></pre></div></div>
+<section class="book-section" id="section-14-1" aria-labelledby="section-14-1-heading"><h2 id="section-14-1-heading">14.1 Backends (Fake providers)</h2>
+<ul>
+<li>The fake provider module contains fake providers and fake backends classes. The fake backends are built to mimic the behaviors of IBM Quantum systems using system snapshots. The system snapshots contain important information about the quantum system such as coupling map, basis gates, qubit properties (T1, T2, error rate, etc.) which are useful for testing the transpiler and performing noisy simulations of the system.</li>
+<li><code>qiskit.providers.fake_provider</code></li>
+<li>List of fake providers at <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/fake-provider">Fake Providers</a><ul>
+<li><code>FakeBrisbane</code>    A fake 127 qubit backend.</li>
+<li><code>FakeBrooklynV2</code>  A fake Brooklyn V2 backend.</li>
+<li><code>FakeCambridgeV2</code> A fake Cambridge backend.</li>
+<li><code>FakeFez</code> A fake 156 qubit backend.</li>
+<li><code>FakeJohannesburgV2</code>  A fake Johannesburg V2 backend.</li>
+<li><code>FakeKawasaki</code>    A fake 127 qubit backend.</li>
+<li><code>FakeKolkataV2</code>   A fake 27 qubit backend.</li>
+<li><code>FakeManilaV2</code>    A fake 5 qubit backend.</li>
+</ul>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit import transpile
+from qiskit.visualization import plot_histogram
+from qiskit_ibm_runtime.executor_sampler import Sampler
+from qiskit_ibm_runtime.fake_provider import FakeManilaV2
+ 
+# Get a fake backend from the fake provider
+backend = FakeManilaV2()
+ 
+# Create a simple circuit
+circuit = QuantumCircuit(3)
+circuit.h(0)
+circuit.cx(0,1)
+circuit.cx(0,2)
+circuit.measure_all()
+circuit.draw(&#x27;mpl&#x27;, style=&quot;iqp&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-003-0.png" alt="Histogram produced by the code above" loading="lazy"></figure></div>
+<div class="nb-cell"><pre><code class="language-python"># Transpile the ideal circuit to a circuit that can be
+# directly executed by the backend
+transpiled_circuit = transpile(circuit, backend)
+transpiled_circuit.draw(&#x27;mpl&#x27;, style=&quot;iqp&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-004-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<div class="nb-cell"><pre><code class="language-python"># Run the transpiled circuit using the simulated fake backend
+sampler = Sampler(mode=backend)
+job = sampler.run([transpiled_circuit])
+pub_result = job.result()[0]
+counts = pub_result.data.meas.get_counts()
+plot_histogram(counts)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-005-0.png" alt="Histogram produced by the code above" loading="lazy"></figure></div>
+</section>
+<section class="book-section" id="section-14-2" aria-labelledby="section-14-2-heading"><h2 id="section-14-2-heading">14.2 Backend</h2>
+<p><img src="assets/notebooks/mapping.avif" alt="Circuit to physical qubits" width="50%"></p>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_gate_map
+
+# qubit layout on system
+plot_gate_map(backend)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-007-0.png" alt="Device map drawn by the code above" loading="lazy"></figure></div>
+<div class="nb-cell"><pre><code class="language-python">backend_name = backend.backend_name
+print(backend_name)
+description = backend.description
+print(description)
+num_qubits = backend.num_qubits
+print(num_qubits)
+operations = backend.operation_names
+print(operations)
+instructions = backend.instructions
+print(instructions)
+coupling_map = backend.coupling_map
+print(coupling_map)
+
+
+options = backend.options
+print(options)
+</code></pre><pre class="nb-output"><code>fake_manila
+5 qubit device
+5
+[&#x27;if_else&#x27;, &#x27;measure&#x27;, &#x27;sx&#x27;, &#x27;delay&#x27;, &#x27;x&#x27;, &#x27;id&#x27;, &#x27;for_loop&#x27;, &#x27;rz&#x27;, &#x27;reset&#x27;, &#x27;cx&#x27;, &#x27;switch_case&#x27;]
+[(&lt;class &#x27;qiskit.circuit.controlflow.if_else.IfElseOp&#x27;&gt;, None), (Instruction(name=&#x27;measure&#x27;, num_qubits=1, num_clbits=1, params=[]), (0,)), (Instruction(name=&#x27;measure&#x27;, num_qubits=1, num_clbits=1, params=[]), (1,)), (Instruction(name=&#x27;measure&#x27;, num_qubits=1, num_clbits=1, params=[]), (2,)), (Instruction(name=&#x27;measure&#x27;, num_qubits=1, num_clbits=1, params=[]), (3,)), (Instruction(name=&#x27;measure&#x27;, num_qubits=1, num_clbits=1, params=[]), (4,)), (Instruction(name=&#x27;sx&#x27;, num_qubits=1, num_clbits=0, params=[]), (0,)), (Instruction(name=&#x27;sx&#x27;, num_qubits=1, num_clbits=0, params=[]), (1,)), (Instruction(name=&#x27;sx&#x27;, num_qubits=1, num_clbits=0, params=[]), (2,)), (Instruction(name=&#x27;sx&#x27;, num_qubits=1, num_clbits=0, params=[]), (3,)), (Instruction(name=&#x27;sx&#x27;, num_qubits=1, num_clbits=0, params=[]), (4,)), (Delay(duration=t[unit=dt]), (0,)), (Delay(duration=t[unit=dt]), (1,)), (Delay(duration=t[unit=dt]), (2,)), (Delay(duration=t[unit=dt]), (3,)), (Delay(duration=t[unit=dt]), (4,)), (Instruction(name=&#x27;x&#x27;, num_qubits=1, num_clbits=0, params=[]), (0,)), (Instruction(name=&#x27;x&#x27;, num_qubits=1, num_clbits=0, params=[]), (1,)), (Instruction(name=&#x27;x&#x27;, num_qubits=1, num_clbits=0, params=[]), (2,)), (Instruction(name=&#x27;x&#x27;, num_qubits=1, num_clbits=0, params=[]), (3,)), (Instruction(name=&#x27;x&#x27;, num_qubits=1, num_clbits=0, params=[]), (4,)), (Instruction(name=&#x27;id&#x27;, num_qubits=1, num_clbits=0, params=[]), (0,)), (Instruction(name=&#x27;id&#x27;, num_qubits=1, num_clbits=0, params=[]), (1,)), (Instruction(name=&#x27;id&#x27;, num_qubits=1, num_clbits=0, params=[]), (2,)), (Instruction(name=&#x27;id&#x27;, num_qubits=1, num_clbits=0, params=[]), (3,)), (Instruction(name=&#x27;id&#x27;, num_qubits=1, num_clbits=0, params=[]), (4,)), (&lt;class &#x27;qiskit.circuit.controlflow.for_loop.ForLoopOp&#x27;&gt;, None), (Instruction(name=&#x27;rz&#x27;, num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (0,)), (Instruction(name=&#x27;rz&#x27;, num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (1,)), (Instruction(name=&#x27;rz&#x27;, num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (2,)), (Instruction(name=&#x27;rz&#x27;, num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (3,)), (Instruction(name=&#x27;rz&#x27;, num_qubits=1, num_clbits=0, params=[Parameter(λ)]), (4,)), (Instruction(name=&#x27;reset&#x27;, num_qubits=1, num_clbits=0, params=[]), (0,)), (Instruction(name=&#x27;reset&#x27;, num_qubits=1, num_clbits=0, params=[]), (1,)), (Instruction(name=&#x27;reset&#x27;, num_qubits=1, num_clbits=0, params=[]), (2,)), (Instruction(name=&#x27;reset&#x27;, num_qubits=1, num_clbits=0, params=[]), (3,)), (Instruction(name=&#x27;reset&#x27;, num_qubits=1, num_clbits=0, params=[]), (4,)), (Instruction(name=&#x27;cx&#x27;, num_qubits=2, num_clbits=0, params=[]), (0, 1)), (Instruction(name=&#x27;cx&#x27;, num_qubits=2, num_clbits=0, params=[]), (1, 0)), (Instruction(name=&#x27;cx&#x27;, num_qubits=2, num_clbits=0, params=[]), (1, 2)), (Instruction(name=&#x27;cx&#x27;, num_qubits=2, num_clbits=0, params=[]), (2, 1)), (Instruction(name=&#x27;cx&#x27;, num_qubits=2, num_clbits=0, params=[]), (2, 3)), (Instruction(name=&#x27;cx&#x27;, num_qubits=2, num_clbits=0, params=[]), (3, 2)), (Instruction(name=&#x27;cx&#x27;, num_qubits=2, num_clbits=0, params=[]), (3, 4)), (Instruction(name=&#x27;cx&#x27;, num_qubits=2, num_clbits=0, params=[]), (4, 3)), (&lt;class &#x27;qiskit.circuit.controlflow.switch_case.SwitchCaseOp&#x27;&gt;, None)]
+[(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3)]
+Options(shots=1024, method=&#x27;automatic&#x27;, device=&#x27;CPU&#x27;, precision=&#x27;double&#x27;, executor=None, max_job_size=None, max_shot_size=None, enable_truncation=True, zero_threshold=1e-10, validation_threshold=None, max_parallel_threads=None, max_parallel_experiments=None, max_parallel_shots=None, max_memory_mb=None, fusion_enable=True, fusion_verbose=False, fusion_max_qubit=None, fusion_threshold=None, accept_distributed_results=None, memory=None, noise_model=None, seed_simulator=None, cuStateVec_enable=False, blocking_qubits=None, blocking_enable=False, chunk_swap_buffer_qubits=None, batched_shots_gpu=False, batched_shots_gpu_max_qubits=16, num_threads_per_device=1, shot_branching_enable=False, shot_branching_sampling_enable=False, statevector_parallel_threshold=14, statevector_sample_measure_opt=10, stabilizer_max_snapshot_probabilities=32, extended_stabilizer_sampling_method=&#x27;resampled_metropolis&#x27;, extended_stabilizer_metropolis_mixing_time=5000, extended_stabilizer_approximation_error=0.05, extended_stabilizer_norm_estimation_samples=100, extended_stabilizer_norm_estimation_repetitions=3, extended_stabilizer_parallel_threshold=100, extended_stabilizer_probabilities_snapshot_samples=3000, matrix_product_state_truncation_threshold=1e-16, matrix_product_state_max_bond_dimension=None, mps_sample_measure_algorithm=&#x27;mps_heuristic&#x27;, mps_log_data=False, mps_swap_direction=&#x27;mps_swap_left&#x27;, chop_threshold=1e-08, mps_parallel_threshold=14, mps_omp_threads=1, mps_lapack=False, tensor_network_num_sampling_qubits=10, use_cuTensorNet_autotuning=False, runtime_parameter_bind_enable=False)</code></pre></div>
+</section>
+<section class="book-section" id="section-14-3" aria-labelledby="section-14-3-heading"><h2 id="section-14-3-heading">14.3 Transpilation</h2>
+<p><img src="assets/notebooks/transpiling_core_steps.avif" alt="Stages" width="50%"></p>
+<ul>
+<li>Transpilation is the process of rewriting a given input circuit to match the topology of a specific quantum device, and optimize the circuit instructions for execution on noisy quantum computers.</li>
+</ul>
+<h3>14.3.1 Default transpilation</h3>
+<ul>
+<li>For default transpilation, we use <code>qiskit.compiler.transpile</code></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">transpiled_circuit = transpile(circuit, backend)
+transpiled_circuit.draw(&#x27;mpl&#x27;, style=&quot;iqp&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-010-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<h3>14.3.2 Transpiler stages</h3>
+<p>Qiskit's prebuilt transpiler pipeline consists of six fundamental stages:</p>
+<ol>
+<li><code>init</code> - This pass runs any initial passes that are required before the circuit can be embedded. This typically involves unrolling custom instructions and converting the circuit to all single- and two-qubit gates. By default, this validates the circuit instructions and translates multi-qubit gates into single- and two-qubit gates.</li>
+<li><code>layout</code> - This pass applies a layout, mapping the virtual qubits in your circuit to the QPU's physical qubits.</li>
+<li><code>routing</code> - This pass runs after a layout has been applied and will inject gates (that is, SWAPs) in the original circuit to make it compatible with the QPU's connectivity (coupling map).</li>
+<li><code>translation</code> - This pass translates the gates in the circuit to the QPU's basis set of instructions.</li>
+<li><code>optimization</code> - This pass runs an optimization loop to find more efficient decompositions of the quantum circuit until a condition is met (such as a fixed depth).</li>
+<li><code>scheduling</code> - This stage is for any hardware-aware scheduling passes. If the user specifies a scheduling method, this stage accounts for all idle time in the circuit.</li>
+</ol>
+</section>
+<section class="book-section" id="section-14-4" aria-labelledby="section-14-4-heading"><h2 id="section-14-4-heading">14.4 Pass Managers</h2>
+<ul>
+<li>A Pass is a single, specific transformation or analysis performed on your quantum circuit. In Qiskit, each pass has one job—it either changes the circuit or gathers information about it.</li>
+<li>There are two main types of passes:<ul>
+<li>Transformation Passes: These actually modify the circuit. (e.g., swapping a \(Hadamard\) gate for \(RZ\) and \(SX\) gates).</li>
+<li>Analysis Passes: These just "look" at the circuit to collect data (e.g., counting how many \(CNOT\) gates are present) to help future passes make better decisions.</li>
+</ul>
+</li>
+<li>Common examples of passes:<ul>
+<li><code>Unroll3QOrMore</code>: Breaks down 3-qubit gates (like Toffoli) into 2-qubit gates.</li>
+<li><code>BasicSwap</code>: Inserts SWAP gates so the circuit fits the hardware's connectivity map.</li>
+<li><code>Optimize1qGates</code>: Look for adjacent single-qubit gates and merges them into one to reduce noise.</li>
+</ul>
+</li>
+<li>The Pass Manager is a container that holds a list of passes and determines the order in which they run. This is crucial because the order matters: you can't optimize a circuit for a specific hardware's basis gates until you've first "unrolled" your complex gates into those basis gates.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+
+backend = FakeKolkataV2()
+
+# Let&#x27;s look at Level 3 (the most aggressive)
+pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
+
+# To see every single pass in the pipeline:
+for i, task in enumerate(pm.to_flow_controller().tasks):
+    print(f&quot;Step {i}: {task}&quot;)</code></pre><pre class="nb-output"><code>Step 0: &lt;qiskit.transpiler.passes.utils.contains_instruction.ContainsInstruction object at 0x7d233810de00&gt;
+Step 1: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d233817ce50&gt;
+Step 2: &lt;qiskit.transpiler.passes.synthesis.unitary_synthesis.UnitarySynthesis object at 0x7d2339dcd370&gt;
+Step 3: &lt;qiskit.transpiler.passes.synthesis.high_level_synthesis.HighLevelSynthesis object at 0x7d2339dcd260&gt;
+Step 4: &lt;qiskit.transpiler.passes.basis.basis_translator.BasisTranslator object at 0x7d233818d370&gt;
+Step 5: &lt;qiskit.transpiler.passes.optimization.elide_permutations.ElidePermutations object at 0x7d23382db890&gt;
+Step 6: &lt;qiskit.transpiler.passes.optimization.remove_diagonal_gates_before_measure.RemoveDiagonalGatesBeforeMeasure object at 0x7d23382db9d0&gt;
+Step 7: &lt;qiskit.transpiler.passes.optimization.remove_identity_equiv.RemoveIdentityEquivalent object at 0x7d233810df30&gt;
+Step 8: &lt;qiskit.transpiler.passes.optimization.inverse_cancellation.InverseCancellation object at 0x7d23382dbb10&gt;
+Step 9: &lt;qiskit.transpiler.passes.optimization.contract_idle_wires_in_control_flow.ContractIdleWiresInControlFlow object at 0x7d233810e060&gt;
+Step 10: &lt;qiskit.transpiler.passes.optimization.commutative_cancellation.CommutativeCancellation object at 0x7d233810e190&gt;
+Step 11: &lt;qiskit.transpiler.passes.optimization.consolidate_blocks.ConsolidateBlocks object at 0x7d23382dbc50&gt;
+Step 12: &lt;qiskit.transpiler.passes.optimization.split_2q_unitaries.Split2QUnitaries object at 0x7d23382dbed0&gt;
+Step 13: &lt;qiskit.transpiler.passes.layout.set_layout.SetLayout object at 0x7d23381d4050&gt;
+Step 14: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23383a37e0&gt;
+Step 15: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23383a3930&gt;
+Step 16: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d8290&gt;
+Step 17: &lt;qiskit.transpiler.passes.utils.check_map.CheckMap object at 0x7d23382db250&gt;
+Step 18: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d2351e398b0&gt;
+Step 19: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d2350149a30&gt;
+Step 20: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d233817cb50&gt;
+Step 21: &lt;qiskit.transpiler.passes.utils.filter_op_nodes.FilterOpNodes object at 0x7d23382db4d0&gt;
+Step 22: &lt;qiskit.transpiler.passes.synthesis.unitary_synthesis.UnitarySynthesis object at 0x7d233818d590&gt;
+Step 23: &lt;qiskit.transpiler.passes.synthesis.high_level_synthesis.HighLevelSynthesis object at 0x7d233818d6a0&gt;
+Step 24: &lt;qiskit.transpiler.passes.basis.basis_translator.BasisTranslator object at 0x7d23382ab350&gt;
+Step 25: &lt;qiskit.transpiler.passes.analysis.size.Size object at 0x7d23381d4910&gt;
+Step 26: &lt;qiskit.transpiler.passes.analysis.depth.Depth object at 0x7d23381d4a50&gt;
+Step 27: &lt;qiskit.transpiler.passes.utils.minimum_point.MinimumPoint object at 0x7d2339c74440&gt;
+Step 28: &lt;qiskit.passmanager.flow_controllers.DoWhileController object at 0x7d23381d4cd0&gt;
+Step 29: &lt;qiskit.transpiler.passes.layout.vf2_post_layout.VF2PostLayout object at 0x7d233810e2c0&gt;
+Step 30: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d82f0&gt;
+Step 31: &lt;qiskit.transpiler.passes.utils.contains_instruction.ContainsInstruction object at 0x7d23381b8170&gt;
+Step 32: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d8470&gt;
+Step 33: &lt;qiskit.transpiler.passes.scheduling.alignments.check_durations.InstructionDurationCheck object at 0x7d23381d4f50&gt;
+Step 34: &lt;qiskit.passmanager.flow_controllers.ConditionalController object at 0x7d23381d84d0&gt;</code></pre></div>
+<ul>
+<li>After a pass manager has been created, we can transpile the circuit using the pass manager.</li>
+<li>Note that automatic transpilation can happen using <code>transpile(circuit, backend)</code>.</li>
+<li>Pass manager provides better control.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit import QuantumCircuit
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+ 
+# Get a fake backend from the fake provider
+backend = FakeKolkataV2()
+ 
+# Any abstract circuit you want:
+abstract = QuantumCircuit(2)
+abstract.h(0)
+abstract.cx(0, 1)
+ 
+# Create the pass manager for the transpilation ...
+pm = generate_preset_pass_manager(backend=backend)
+# ... and use it (as many times as you like).
+physical = pm.run(abstract)
+physical.draw(&quot;mpl&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-015-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+</section>
+<section class="book-section" id="section-14-5" aria-labelledby="section-14-5-heading"><h2 id="section-14-5-heading">14.5 Passes</h2>
+<h3>14.5.1 1. Layout Selection (Placement)</h3>
+<p><em>Determines how virtual qubits from your circuit are mapped to physical hardware qubits.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>SetLayout</code></strong></td>
+<td style="text-align: left;">Sets the <code>layout</code> property to a specific, user-defined layout.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>TrivialLayout</code></strong></td>
+<td style="text-align: left;">Maps virtual qubit \(i\) to physical qubit \(i\) (no optimization).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>DenseLayout</code></strong></td>
+<td style="text-align: left;">Finds the most connected subset of qubits to minimize gate distances.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>SabreLayout</code></strong></td>
+<td style="text-align: left;">Uses a heuristic, bidirectional search to find a high-performance layout.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CSPLayout</code></strong></td>
+<td style="text-align: left;">Solves layout as a Constraint Satisfaction Problem (backtracking).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>VF2Layout</code></strong></td>
+<td style="text-align: left;">Uses the VF2++ algorithm to find a perfect subgraph isomorphism if it exists.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ApplyLayout</code></strong></td>
+<td style="text-align: left;">Physically updates the circuit DAG based on a selected layout.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Layout2qDistance</code></strong></td>
+<td style="text-align: left;"><strong>(Analysis)</strong> Evaluates how "good" a layout is based on qubit distances.</td>
+</tr>
+</tbody>
+</table>
+<h3>14.5.2 2. Routing</h3>
+<p><em>Inserts SWAP gates to move quantum states across the chip to satisfy connectivity constraints.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>BasicSwap</code></strong></td>
+<td style="text-align: left;">Simple, greedy insertion of SWAPs to satisfy the coupling map.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>SabreSwap</code></strong></td>
+<td style="text-align: left;">A look-ahead heuristic that significantly reduces the number of SWAPs needed.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>LookaheadSwap</code></strong></td>
+<td style="text-align: left;">Uses a search algorithm to predict the cost of future gates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Commuting2qGateRouter</code></strong></td>
+<td style="text-align: left;">Specialized routing for blocks of gates that commute.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>LayoutTransformation</code></strong></td>
+<td style="text-align: left;">Applies a specific permutation to the qubits via SWAP circuits.</td>
+</tr>
+</tbody>
+</table>
+<h3>14.5.3 3. Basis Change</h3>
+<p><em>Translates abstract gates into the native gates (Basis Gates) of the target backend.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>BasisTranslator</code></strong></td>
+<td style="text-align: left;">Maps gates to the target basis using the <code>EquivalenceLibrary</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Decompose</code></strong></td>
+<td style="text-align: left;">Expands complex gates into their fundamental definitions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Unroll3qOrMore</code></strong></td>
+<td style="text-align: left;">Recursively breaks gates with \(\geq 3\) qubits into 1 and 2-qubit gates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>UnrollCustomDefinitions</code></strong></td>
+<td style="text-align: left;">Expands user-defined gate instructions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>TranslateParameterizedGates</code></strong></td>
+<td style="text-align: left;">Handles the translation of gates containing symbolic variables.</td>
+</tr>
+</tbody>
+</table>
+<h3>14.5.4 4. Optimizations</h3>
+<p><em>Reduces gate count and circuit depth to improve performance and fight noise.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>Optimize1qGatesDecomposition</code></strong></td>
+<td style="text-align: left;">Collapses sequences of single-qubit gates into a single rotation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CommutativeCancellation</code></strong></td>
+<td style="text-align: left;">Cancels redundant gates using commutation rules (e.g., \(X \cdot X = I\)).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>InverseCancellation</code></strong></td>
+<td style="text-align: left;">Deletes pairs of back-to-back gates that are mathematical inverses.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>OptimizeSwapBeforeMeasure</code></strong></td>
+<td style="text-align: left;">Re-routes the circuit to eliminate SWAPs occurring right before measurement.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>RemoveIdentityEquivalent</code></strong></td>
+<td style="text-align: left;">Removes gates that have no effect (rotation angle \(\approx 0\)).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ConsolidateBlocks</code></strong></td>
+<td style="text-align: left;">Groups multiple gates into a single Unitary for re-synthesis.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>RemoveDiagonalGatesBeforeMeasure</code></strong></td>
+<td style="text-align: left;">Deletes diagonal gates that don't change the \(Z\)-basis outcome.</td>
+</tr>
+</tbody>
+</table>
+<h3>14.5.5 5. Scheduling &amp; Noise Mitigation</h3>
+<p><em>Manages the timing of gates to minimize decoherence and errors.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>ALAPScheduleAnalysis</code></strong></td>
+<td style="text-align: left;">Schedules gates "As Late As Possible" to minimize idle time.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ASAPScheduleAnalysis</code></strong></td>
+<td style="text-align: left;">Schedules gates "As Early As Possible."</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>PadDelay</code></strong></td>
+<td style="text-align: left;">Inserts explicit <code>Delay</code> instructions into idle qubit time-slots.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>PadDynamicalDecoupling</code></strong></td>
+<td style="text-align: left;">Inserts pulse sequences (like \(X-Y-X-Y\)) to preserve qubit state.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ConstrainedReschedule</code></strong></td>
+<td style="text-align: left;">Adjusts timing to fit hardware pulse alignment constraints.</td>
+</tr>
+</tbody>
+</table>
+<h3>14.5.6 6. Circuit Analysis</h3>
+<p><em>Non-destructive passes that gather data about the circuit's complexity.</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pass</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>Depth</code></strong></td>
+<td style="text-align: left;">Calculates the maximum number of sequential gates in the circuit.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Size</code></strong></td>
+<td style="text-align: left;">Returns the total number of gates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Width</code></strong></td>
+<td style="text-align: left;">Returns the number of qubits (wires).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CountOps</code></strong></td>
+<td style="text-align: left;">Generates a dictionary of gate counts (e.g., <code>{'cx': 10, 'rz': 5}</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>DAGLongestPath</code></strong></td>
+<td style="text-align: left;">Identifies the critical path of gates through the circuit.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="book-section" id="section-14-6" aria-labelledby="section-14-6-heading"><h2 id="section-14-6-heading">14.6 generate_preset_pass_manager</h2>
+<h3>14.6.1 Parameters</h3>
+<ul>
+<li><code>optimization_level</code> (<code>int</code>) – The optimization level to generate a StagedPassManager for. By default optimization level 2 is used if this is not specified. This can be 0, 1, 2, or 3. Higher levels generate potentially more optimized circuits, at the expense of longer transpilation time:<ul>
+<li>0: no optimization</li>
+<li>1: light optimization</li>
+<li>2: heavy optimization</li>
+<li>3: even heavier optimization</li>
+</ul>
+</li>
+<li>
+<p><code>backend</code> (<code>Backend</code>) – An optional backend object which can be used as the source of the default values for the <code>basis_gates</code>, <code>coupling_map</code>, and <code>target</code>. If any of those other arguments are specified in addition to <code>backend</code> they will take precedence over the value contained in the backend.</p>
+</li>
+<li>
+<p><code>target</code> (<code>Target</code>) – The <code>Target</code> representing a backend compilation target. The following attributes will be inferred from this argument if they are not set: <code>coupling_map</code> and <code>basis_gates</code>.</p>
+</li>
+<li>
+<p><code>basis_gates</code> (<code>list</code>) – List of basis gate names to unroll to (e.g: ['u1', 'u2', 'u3', 'cx']).</p>
+</li>
+<li>
+<p><code>coupling_map</code> (<code>CouplingMap</code> or <code>list</code>) – Directed graph represents a coupling map. Multiple formats are supported:</p>
+<ul>
+<li><code>CouplingMap</code> instance</li>
+<li><code>List</code>, must be given as an adjacency matrix, where each entry specifies all directed two-qubit interactions supported by backend, e.g: [[0, 1], [0, 3], [1, 2], [1, 5], [2, 5], [4, 1], [5, 3]]</li>
+</ul>
+</li>
+<li>
+<p><code>dt</code> (<code>float</code>) – Backend sample time (resolution) in seconds. If None (default) and a backend is provided, backend.dt is used.</p>
+</li>
+<li>
+<p><code>initial_layout</code> (<code>Layout</code> | <code>List[int]</code>) – Initial position of virtual qubits on physical qubits.</p>
+</li>
+<li>
+<p><code>layout_method</code> (<code>str</code>) – The <code>Pass</code> to use for choosing initial qubit placement. Valid choices are <code>'trivial'</code>, <code>'dense'</code>, and <code>'sabre'</code>, representing <code>TrivialLayout</code>, <code>DenseLayout</code> and <code>SabreLayout</code> respectively. This can also be the external plugin name to use for the layout stage of the output <code>StagedPassManager</code>. You can see a list of installed plugins by using <code>list_stage_plugins()</code> with <code>"layout"</code> for the <code>stage_name</code> argument.</p>
+</li>
+<li>
+<p><code>routing_method</code> (<code>str</code>) – The pass to use for routing qubits on the architecture. Valid choices are <code>'basic'</code>, <code>'lookahead'</code>, <code>'sabre'</code>, and <code>'none'</code> representing <code>BasicSwap</code>, <code>LookaheadSwap</code>, <code>SabreSwap</code>, and erroring if routing is required respectively. This can also be the external plugin name to use for the routing stage of the output <code>StagedPassManager</code>. You can see a list of installed plugins by using <code>list_stage_plugins()</code> with <code>"routing"</code> for the <code>stage_name</code> argument.</p>
+</li>
+<li>
+<p><code>translation_method</code> (<code>str</code>) – The method to use for translating gates to basis gates. Valid choices <code>'translator'</code>, <code>'synthesis'</code> representing <code>BasisTranslator</code>, and <code>UnitarySynthesis</code> respectively. This can also be the external plugin name to use for the translation stage of the output <code>StagedPassManager</code>. You can see a list of installed plugins by using <code>list_stage_plugins()</code> with <code>"translation"</code> for the <code>stage_name</code> argument.</p>
+</li>
+<li>
+<p><code>scheduling_method</code> (<code>str</code>) – The pass to use for scheduling instructions. Valid choices are <code>'alap'</code> and <code>'asap'</code>. This can also be the external plugin name to use for the scheduling stage of the output <code>StagedPassManager</code>. You can see a list of installed plugins by using <code>list_stage_plugins()</code> with <code>"scheduling"</code>for the <code>stage_name</code> argument.</p>
+</li>
+<li>
+<p><code>approximation_degree</code> (<code>float</code>) – Heuristic dial used for circuit approximation (1.0=no approximation, 0.0=maximal approximation).</p>
+</li>
+<li>
+<p><code>seed_transpiler</code> (<code>int</code>) – Sets random seed for the stochastic parts of the transpiler.</p>
+</li>
+<li>
+<p><code>unitary_synthesis_method</code> (<code>str</code>) – The name of the unitary synthesis method to use. By default <code>'default'</code> is used. You can see a list of installed plugins with <code>unitary_synthesis_plugin_names()</code>.</p>
+</li>
+<li>
+<p><code>unitary_synthesis_plugin_config</code> (<code>dict</code>) – An optional configuration dictionary that will be passed directly to the unitary synthesis plugin. By default this setting will have no effect as the default unitary synthesis method does not take custom configuration. This should only be necessary when a unitary synthesis plugin is specified with the <code>unitary_synthesis_method</code> argument. </p>
+</li>
+<li>
+<p><code>hls_config</code> (<code>HLSConfig</code>) – An optional configuration class <code>HLSConfig</code> that will be passed directly to <code>HighLevelSynthesis</code> transformation pass. This configuration class allows to specify for various high-level objects the lists of synthesis algorithms and their parameters.</p>
+</li>
+<li>
+<p><code>init_method</code> (<code>str</code>) – The plugin name to use for the init stage of the output <code>StagedPassManager</code>. By default an external plugin is not used. You can see a list of installed plugins by using <code>list_stage_plugins()</code> with <code>"init"</code> for the stage name argument.</p>
+</li>
+<li>
+<p><code>optimization_method</code> (<code>str</code>) – The plugin name to use for the optimization stage of the output <code>StagedPassManager</code>. By default an external plugin is not used. You can see a list of installed plugins by using <code>list_stage_plugins()</code> with <code>"optimization"</code> for the <code>stage_name</code> argument.</p>
+</li>
+<li>
+<p><code>qubits_initially_zero</code> (<code>bool</code>) – Indicates whether the input circuit is zero-initialized.</p>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">import matplotlib.pyplot as plt
+from qiskit import QuantumCircuit
+from qiskit_ibm_runtime.fake_provider import FakeAuckland, FakeWashingtonV2
+from qiskit.transpiler import generate_preset_pass_manager
+
+backend = FakeAuckland()
+
+ghz = QuantumCircuit(15)
+ghz.h(0)
+ghz.cx(0, range(1, 15))
+
+depths = []
+for seed in range(100):
+    pass_manager = generate_preset_pass_manager(
+        optimization_level=1,
+        backend=backend,
+        layout_method=&quot;trivial&quot;,  # Fixed layout mapped in circuit order
+        seed_transpiler=seed,  # For reproducible results
+    )
+    depths.append(pass_manager.run(ghz).depth())
+
+plt.figure(figsize=(8, 6))
+plt.hist(depths, align=&quot;left&quot;, color=&quot;#AC557C&quot;)
+plt.xlabel(&quot;Depth&quot;, fontsize=14)
+plt.ylabel(&quot;Counts&quot;, fontsize=14)</code></pre><pre class="nb-output"><code>Text(0, 0.5, &#x27;Counts&#x27;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-018-1.png" alt="Figure produced by the code above" loading="lazy"></figure></div>
+<div class="nb-cell"><pre><code class="language-python">ghz.draw(&quot;mpl&quot;, idle_wires=False)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-019-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_circuit_layout
+
+# Plot the hardware graph and indicate which hardware qubits were chosen to run the circuit
+transpiled_circ = pass_manager.run(ghz)
+plot_circuit_layout(transpiled_circ, backend)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-020-0.png" alt="Device map drawn by the code above" loading="lazy"></figure></div>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+
+# 1. Setup Backend
+backend = FakeKolkataV2()
+
+# 2. Create a 6-qubit circuit with a &quot;difficult&quot; topology (a star/hub)
+circuit = QuantumCircuit(6)
+circuit.h(0)
+for i in range(1, 6):
+    circuit.cx(0, i)  # Qubit 0 is connected to everyone else
+circuit.measure_all()
+
+# 3. Use various options in generate_preset_pass_manager
+# optimization_level: 0 (none) to 3 (aggressive)
+# layout_method: &#x27;trivial&#x27;, &#x27;dense&#x27;, &#x27;sabre&#x27;
+# routing_method: &#x27;basic&#x27;, &#x27;lookahead&#x27;, &#x27;sabre&#x27;, &#x27;none&#x27;
+# translation_method: &#x27;translator&#x27;, &#x27;synthesis&#x27;
+pm = generate_preset_pass_manager(
+    optimization_level=3,
+    backend=backend,
+    layout_method=&#x27;dense&#x27;,    # Find the tightest cluster of 6 qubits on the chip
+    routing_method=&#x27;sabre&#x27;,   # Use heuristic SWAP insertion for heavy-hex layout
+    translation_method=&#x27;synthesis&#x27;, # Resynthesize blocks into basis gates
+    seed_transpiler=42        # Ensures deterministic results
+)
+
+# 4. Execute
+transpiled_circ = pm.run(circuit)
+
+# 5. Review results
+print(f&quot;Backend: {backend.name}&quot;)
+print(f&quot;Final Depth: {transpiled_circ.depth()}&quot;)
+print(f&quot;Gate Counts: {transpiled_circ.count_ops()}&quot;)
+
+# Check which physical qubits were chosen
+layout = transpiled_circ.layout.initial_layout
+for i, virt in enumerate(circuit.qubits):
+    print(f&quot;Virtual Qubit {i} -&gt; Physical Qubit {layout[virt]}&quot;)</code></pre><pre class="nb-output"><code>Backend: fake_kolkata
+Final Depth: 27
+Gate Counts: OrderedDict({&#x27;rz&#x27;: 16, &#x27;sx&#x27;: 12, &#x27;cx&#x27;: 10, &#x27;measure&#x27;: 6, &#x27;x&#x27;: 2, &#x27;barrier&#x27;: 1})
+Virtual Qubit 0 -&gt; Physical Qubit 26
+Virtual Qubit 1 -&gt; Physical Qubit 22
+Virtual Qubit 2 -&gt; Physical Qubit 25
+Virtual Qubit 3 -&gt; Physical Qubit 24
+Virtual Qubit 4 -&gt; Physical Qubit 23
+Virtual Qubit 5 -&gt; Physical Qubit 21</code></pre></div>
+</section>
+<section class="book-section" id="section-14-7" aria-labelledby="section-14-7-heading"><h2 id="section-14-7-heading">14.7 Custom Pass Managers</h2>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
+    UnitarySynthesis,
+    Collect2qBlocks,
+    ConsolidateBlocks,
+    UnitarySynthesis,
+    Unroll3qOrMore,
+)
+from qiskit.transpiler import PassManager, StagedPassManager
+ 
+basis_gates = [&quot;rx&quot;, &quot;ry&quot;, &quot;rxx&quot;]
+init = PassManager([UnitarySynthesis(basis_gates, min_qubits=3), Unroll3qOrMore()])
+translate = PassManager(
+    [
+        Collect2qBlocks(),
+        ConsolidateBlocks(basis_gates=basis_gates),
+        UnitarySynthesis(basis_gates),
+    ]
+)
+ 
+staged_pm = StagedPassManager(
+    stages=[&quot;init&quot;, &quot;translation&quot;], init=init, translation=translate
+)</code></pre></div>
+</section>
+<section class="book-section" id="section-14-8" aria-labelledby="section-14-8-heading"><h2 id="section-14-8-heading">14.8 Low level details</h2>
+<h3>14.8.1 Target</h3>
+<ul>
+<li><code>Target</code> is the chip description of the QPU.</li>
+</ul>
+<h4>Attributes</h4>
+<ul>
+<li><code>num_qubits</code></li>
+<li><code>physical_qubits</code> : returns a sorted list of physical qubits</li>
+<li><code>instructions</code> : returns the list of tuples (`Insntruction, (qargs))</li>
+<li><code>operations</code> : get the operation objects</li>
+<li><code>operation_names</code> : A list of all supported gate names (e.g., ['cx', 'id', 'rz', 'sx', 'x', 'measure']).</li>
+<li><code>qargs</code>: Returns all possible qubit combinations (tuples) that have at least one instruction defined on them.</li>
+</ul>
+<h4>Methods</h4>
+<ul>
+<li><code>instruction_properties(instruction, qargs)</code> : retruns the duration and error rate for a specific gate on specific qubits <strong>Usage</strong>: <code>target.instruction_properties('cx', (0, 1))</code></li>
+<li><code>add_instruction</code> : add a new instruction to the target</li>
+<li><code>build_coupling_map(two_q_gate=None, filter_idle_qubits=False)</code> : It scans every two-qubit gate in the target and generates a CouplingMap graph.</li>
+<li><code>instruction_supported(instruction, qargs)</code> : A boolean check to see if the hardware can physically perform a specific gate on the requested qubits. This is what the transpiler uses to decide if it needs to insert SWAP gates.</li>
+<li><code>instruction_supported(instruction, qargs)</code> : Returns names of instructions that are only available on specific qubits, which is helpful for identifying hardware asymmetries.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.transpiler import Target, InstructionProperties, generate_preset_pass_manager
+from qiskit.circuit.library import HGate, RXGate, CXGate, Measure
+from qiskit.circuit import Parameter
+import math
+
+# 1. Initialize an empty Target with 3 qubits
+# dt: system time resolution in seconds
+target = Target(num_qubits=3, dt=1e-9)
+
+# 2. Define single-qubit instructions (RX Gate)
+# We use a Parameter to show the gate is continuous (can take any theta)
+theta = Parameter(&#x27;theta&#x27;)
+rx_props = {
+    (0,): InstructionProperties(duration=50e-9, error=0.001),
+    (1,): InstructionProperties(duration=50e-9, error=0.001),
+    (2,): InstructionProperties(duration=50e-9, error=0.002), # Qubit 2 is noisier
+}
+target.add_instruction(RXGate(theta), rx_props)
+
+# H gate:
+h_props = {
+    (0,): InstructionProperties(duration=50e-9, error=0.001),
+    (1,): InstructionProperties(duration=50e-9, error=0.001),
+    (2,): InstructionProperties(duration=50e-9, error=0.002), # Qubit 2 is noisier
+}
+target.add_instruction(HGate(), h_props)
+# 3. Define two-qubit instructions (CX Gate)
+# This defines the &quot;Coupling Map&quot; implicitly. 
+# Here, Qubit 0 can talk to 1 and 2, but 1 and 2 cannot talk to each other.
+cx_props = {
+    (0, 1): InstructionProperties(duration=300e-9, error=0.01),
+    (0, 2): InstructionProperties(duration=400e-9, error=0.015),
+}
+target.add_instruction(CXGate(), cx_props)
+
+# 4. Add Measurement
+meas_props = {(i,): InstructionProperties(duration=1000e-9, error=0.05) for i in range(3)}
+target.add_instruction(Measure(), meas_props)
+
+# --- USING THE TARGET ---
+
+# Create a circuit that requires connectivity we didn&#x27;t provide (1 to 2)
+circuit = QuantumCircuit(3)
+circuit.h(0)
+circuit.cz(1, 2) # This is NOT in our target!
+circuit.measure_all()
+display(circuit.draw(&quot;mpl&quot;))
+
+# Generate a PassManager that uses our custom Target
+# The transpiler will see that (1,2) is missing and insert SWAPs via Qubit 0
+pm = generate_preset_pass_manager(optimization_level=3, target=target)
+transpiled_circuit = pm.run(circuit)
+display(transpiled_circuit.draw(&quot;mpl&quot;))
+
+# Verify the results
+print(f&quot;Target Qubits: {target.num_qubits}&quot;)
+print(f&quot;Target Basis Gates: {target.operation_names}&quot;)
+print(f&quot;Does it support CX(1,2)? {target.instruction_supported(&#x27;cx&#x27;, (1, 2))}&quot;)
+print(&quot;-&quot; * 30)
+print(f&quot;Transpiled Circuit Depth: {transpiled_circuit.depth()}&quot;)
+print(f&quot;Transpiled Ops: {transpiled_circuit.count_ops()}&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-025-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-025-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Target Qubits: 3
+Target Basis Gates: dict_keys([&#x27;rx&#x27;, &#x27;h&#x27;, &#x27;cx&#x27;, &#x27;measure&#x27;])
+Does it support CX(1,2)? False
+------------------------------
+Transpiled Circuit Depth: 4
+Transpiled Ops: OrderedDict({&#x27;h&#x27;: 3, &#x27;measure&#x27;: 3, &#x27;cx&#x27;: 1, &#x27;barrier&#x27;: 1})</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">print(backend.instruction_durations)</code></pre><pre class="nb-output"><code>measure(0,): 6.755555555555555e-07 s
+measure(1,): 6.755555555555555e-07 s
+measure(2,): 6.755555555555555e-07 s
+measure(3,): 6.755555555555555e-07 s
+measure(4,): 6.755555555555555e-07 s
+measure(5,): 6.755555555555555e-07 s
+measure(6,): 6.755555555555555e-07 s
+measure(7,): 6.755555555555555e-07 s
+measure(8,): 6.755555555555555e-07 s
+measure(9,): 6.755555555555555e-07 s
+measure(10,): 6.755555555555555e-07 s
+measure(11,): 6.755555555555555e-07 s
+measure(12,): 6.755555555555555e-07 s
+measure(13,): 6.755555555555555e-07 s
+measure(14,): 6.755555555555555e-07 s
+measure(15,): 6.755555555555555e-07 s
+measure(16,): 6.755555555555555e-07 s
+measure(17,): 6.755555555555555e-07 s
+measure(18,): 6.755555555555555e-07 s
+measure(19,): 6.755555555555555e-07 s
+measure(20,): 6.755555555555555e-07 s
+measure(21,): 6.755555555555555e-07 s
+measure(22,): 6.755555555555555e-07 s
+measure(23,): 6.755555555555555e-07 s
+measure(24,): 6.755555555555555e-07 s
+measure(25,): 6.755555555555555e-07 s
+measure(26,): 6.755555555555555e-07 s
+sx(0,): 3.5555555555555554e-08 s
+sx(1,): 3.5555555555555554e-08 s
+sx(2,): 3.5555555555555554e-08 s
+sx(3,): 3.5555555555555554e-08 s
+sx(4,): 3.5555555555555554e-08 s
+sx(5,): 3.5555555555555554e-08 s
+sx(6,): 3.5555555555555554e-08 s
+sx(7,): 3.5555555555555554e-08 s
+sx(8,): 3.5555555555555554e-08 s
+sx(9,): 3.5555555555555554e-08 s
+sx(10,): 3.5555555555555554e-08 s
+sx(11,): 3.5555555555555554e-08 s
+sx(12,): 3.5555555555555554e-08 s
+sx(13,): 3.5555555555555554e-08 s
+sx(14,): 3.5555555555555554e-08 s
+sx(15,): 3.5555555555555554e-08 s
+sx(16,): 3.5555555555555554e-08 s
+sx(17,): 3.5555555555555554e-08 s
+sx(18,): 3.5555555555555554e-08 s
+sx(19,): 3.5555555555555554e-08 s
+sx(20,): 3.5555555555555554e-08 s
+sx(21,): 3.5555555555555554e-08 s
+sx(22,): 3.5555555555555554e-08 s
+sx(23,): 3.5555555555555554e-08 s
+sx(24,): 3.5555555555555554e-08 s
+sx(25,): 3.5555555555555554e-08 s
+sx(26,): 3.5555555555555554e-08 s
+x(0,): 3.5555555555555554e-08 s
+x(1,): 3.5555555555555554e-08 s
+x(2,): 3.5555555555555554e-08 s
+x(3,): 3.5555555555555554e-08 s
+x(4,): 3.5555555555555554e-08 s
+x(5,): 3.5555555555555554e-08 s
+x(6,): 3.5555555555555554e-08 s
+x(7,): 3.5555555555555554e-08 s
+x(8,): 3.5555555555555554e-08 s
+x(9,): 3.5555555555555554e-08 s
+x(10,): 3.5555555555555554e-08 s
+x(11,): 3.5555555555555554e-08 s
+x(12,): 3.5555555555555554e-08 s
+x(13,): 3.5555555555555554e-08 s
+x(14,): 3.5555555555555554e-08 s
+x(15,): 3.5555555555555554e-08 s
+x(16,): 3.5555555555555554e-08 s
+x(17,): 3.5555555555555554e-08 s
+x(18,): 3.5555555555555554e-08 s
+x(19,): 3.5555555555555554e-08 s
+x(20,): 3.5555555555555554e-08 s
+x(21,): 3.5555555555555554e-08 s
+x(22,): 3.5555555555555554e-08 s
+x(23,): 3.5555555555555554e-08 s
+x(24,): 3.5555555555555554e-08 s
+x(25,): 3.5555555555555554e-08 s
+x(26,): 3.5555555555555554e-08 s
+id(0,): 3.5555555555555554e-08 s
+id(1,): 3.5555555555555554e-08 s
+id(2,): 3.5555555555555554e-08 s
+id(3,): 3.5555555555555554e-08 s
+id(4,): 3.5555555555555554e-08 s
+id(5,): 3.5555555555555554e-08 s
+id(6,): 3.5555555555555554e-08 s
+id(7,): 3.5555555555555554e-08 s
+id(8,): 3.5555555555555554e-08 s
+id(9,): 3.5555555555555554e-08 s
+id(10,): 3.5555555555555554e-08 s
+id(11,): 3.5555555555555554e-08 s
+id(12,): 3.5555555555555554e-08 s
+id(13,): 3.5555555555555554e-08 s
+id(14,): 3.5555555555555554e-08 s
+id(15,): 3.5555555555555554e-08 s
+id(16,): 3.5555555555555554e-08 s
+id(17,): 3.5555555555555554e-08 s
+id(18,): 3.5555555555555554e-08 s
+id(19,): 3.5555555555555554e-08 s
+id(20,): 3.5555555555555554e-08 s
+id(21,): 3.5555555555555554e-08 s
+id(22,): 3.5555555555555554e-08 s
+id(23,): 3.5555555555555554e-08 s
+id(24,): 3.5555555555555554e-08 s
+id(25,): 3.5555555555555554e-08 s
+id(26,): 3.5555555555555554e-08 s
+rz(0,): 0.0 s
+rz(1,): 0.0 s
+rz(2,): 0.0 s
+rz(3,): 0.0 s
+rz(4,): 0.0 s
+rz(5,): 0.0 s
+rz(6,): 0.0 s
+rz(7,): 0.0 s
+rz(8,): 0.0 s
+rz(9,): 0.0 s
+rz(10,): 0.0 s
+rz(11,): 0.0 s
+rz(12,): 0.0 s
+rz(13,): 0.0 s
+rz(14,): 0.0 s
+rz(15,): 0.0 s
+rz(16,): 0.0 s
+rz(17,): 0.0 s
+rz(18,): 0.0 s
+rz(19,): 0.0 s
+rz(20,): 0.0 s
+rz(21,): 0.0 s
+rz(22,): 0.0 s
+rz(23,): 0.0 s
+rz(24,): 0.0 s
+rz(25,): 0.0 s
+rz(26,): 0.0 s
+reset(0,): 8.177777777777777e-07 s
+reset(1,): 8.177777777777777e-07 s
+reset(2,): 8.177777777777777e-07 s
+reset(3,): 8.177777777777777e-07 s
+reset(4,): 8.177777777777777e-07 s
+reset(5,): 8.177777777777777e-07 s
+reset(6,): 8.177777777777777e-07 s
+reset(7,): 8.177777777777777e-07 s
+reset(8,): 8.177777777777777e-07 s
+reset(9,): 8.177777777777777e-07 s
+reset(10,): 8.888888888888888e-07 s
+reset(11,): 8.177777777777777e-07 s
+reset(12,): 8.177777777777777e-07 s
+reset(13,): 8.177777777777777e-07 s
+reset(14,): 8.177777777777777e-07 s
+reset(15,): 8.177777777777777e-07 s
+reset(16,): 8.177777777777777e-07 s
+reset(17,): 8.177777777777777e-07 s
+reset(18,): 8.177777777777777e-07 s
+reset(19,): 8.177777777777777e-07 s
+reset(20,): 8.177777777777777e-07 s
+reset(21,): 8.177777777777777e-07 s
+reset(22,): 8.177777777777777e-07 s
+reset(23,): 8.177777777777777e-07 s
+reset(24,): 8.177777777777777e-07 s
+reset(25,): 8.177777777777777e-07 s
+reset(26,): 8.177777777777777e-07 s
+cx(0, 1): 2.9866666666666664e-07 s
+cx(1, 0): 3.342222222222222e-07 s
+cx(1, 2): 4.053333333333333e-07 s
+cx(1, 4): 3.5555555555555553e-07 s
+cx(2, 1): 4.4088888888888883e-07 s
+cx(2, 3): 4.124444444444444e-07 s
+cx(3, 2): 4.48e-07 s
+cx(3, 5): 4.337777777777778e-07 s
+cx(4, 1): 3.2e-07 s
+cx(4, 7): 5.12e-07 s
+cx(5, 3): 3.9822222222222215e-07 s
+cx(5, 8): 5.262222222222221e-07 s
+cx(6, 7): 4.764444444444444e-07 s
+cx(7, 4): 4.764444444444444e-07 s
+cx(7, 6): 4.4088888888888883e-07 s
+cx(7, 10): 4.906666666666666e-07 s
+cx(8, 5): 4.906666666666666e-07 s
+cx(8, 9): 3.2e-07 s
+cx(8, 11): 2.9155555555555554e-07 s
+cx(9, 8): 2.8444444444444443e-07 s
+cx(10, 7): 5.262222222222221e-07 s
+cx(10, 12): 5.902222222222222e-07 s
+cx(11, 8): 3.271111111111111e-07 s
+cx(11, 14): 1.1733333333333333e-06 s
+cx(12, 10): 5.546666666666667e-07 s
+cx(12, 13): 3.413333333333333e-07 s
+cx(12, 15): 4.337777777777778e-07 s
+cx(13, 12): 3.0577777777777775e-07 s
+cx(13, 14): 3.164444444444444e-07 s
+cx(14, 11): 1.208888888888889e-06 s
+cx(14, 13): 2.453333333333333e-07 s
+cx(14, 16): 3.0577777777777775e-07 s
+cx(15, 12): 3.9822222222222215e-07 s
+cx(15, 18): 3.6266666666666663e-07 s
+cx(16, 14): 2.3466666666666665e-07 s
+cx(16, 19): 2.2755555555555555e-07 s
+cx(17, 18): 5.048888888888888e-07 s
+cx(18, 15): 3.9822222222222215e-07 s
+cx(18, 17): 4.693333333333333e-07 s
+cx(18, 21): 4.906666666666666e-07 s
+cx(19, 16): 2.9866666666666664e-07 s
+cx(19, 20): 6.684444444444444e-07 s
+cx(19, 22): 2.666666666666666e-07 s
+cx(20, 19): 6.328888888888888e-07 s
+cx(21, 18): 5.262222222222221e-07 s
+cx(21, 23): 3.6266666666666663e-07 s
+cx(22, 19): 1.9555555555555555e-07 s
+cx(22, 25): 2.133333333333333e-07 s
+cx(23, 21): 3.9822222222222215e-07 s
+cx(23, 24): 2.8444444444444443e-07 s
+cx(24, 23): 3.2e-07 s
+cx(24, 25): 3.271111111111111e-07 s
+cx(25, 22): 2.8444444444444443e-07 s
+cx(25, 24): 3.6266666666666663e-07 s
+cx(25, 26): 3.093333333333333e-07 s
+cx(26, 25): 2.382222222222222e-07 s</code></pre></div>
+<h3>14.8.2 CouplingMap</h3>
+<ul>
+<li>
+<p>Directed graph specifying fixed coupling.</p>
+</li>
+<li>
+<p>Nodes correspond to physical qubits (integers) and directed edges correspond to permitted CNOT gates, with source and destination corresponding to control and target qubits, respectively.</p>
+</li>
+</ul>
+<h4>Attributes</h4>
+<ul>
+<li><code>distance_matrix</code></li>
+<li><code>is_symmetric</code></li>
+<li><code>physical_qubits</code></li>
+</ul>
+<h4>Methods</h4>
+<ul>
+<li><code>add_edge</code></li>
+<li><code>add_physical_qubit</code></li>
+<li><code>compute_distance_matrix</code></li>
+<li><code>connected_components</code></li>
+<li><code>distance</code></li>
+<li><code>draw</code></li>
+<li><code>get_edges</code></li>
+<li><code>size</code></li>
+<li><code>neighbors</code></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler import CouplingMap, PassManager, generate_preset_pass_manager
+from qiskit.transpiler.passes import BasicSwap, SabreSwap
+from qiskit import QuantumCircuit
+from qiskit.visualization import plot_coupling_map
+
+# 1. Create a Coupling Map
+# You can define it manually via a list of edges [control, target]
+# Let&#x27;s build a ring: 0 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 0
+edges = [[0, 1], [1, 2], [2, 3], [3, 0]]
+cmap = CouplingMap(edges)
+
+# 2. Inspect the map
+print(f&quot;Number of qubits: {cmap.size()}&quot;)
+print(f&quot;Is it connected? {cmap.is_connected()}&quot;)
+print(f&quot;Physical distance between 0 and 2: {cmap.distance(0, 2)}&quot;)
+
+# 3. Create a circuit that violates this map
+# We want to do a CX between 0 and 2, which are NOT directly connected
+qc = QuantumCircuit(4)
+qc.cx(0, 2)
+qc.cx(1, 3)
+qc.measure_all()
+
+display(qc.draw(&quot;mpl&quot;))
+
+# 4. Use the CouplingMap in a PassManager
+# Option A: Using the low-level pass directly
+swap_pass = BasicSwap(coupling_map=cmap)
+pm_basic = PassManager([swap_pass])
+basic_circ = pm_basic.run(qc)
+
+display(basic_circ.draw(&quot;mpl&quot;))
+
+# Option B: Using the modern Preset Pass Manager (Recommended)
+pm_preset = generate_preset_pass_manager(
+    optimization_level=1, 
+    coupling_map=cmap,
+    basis_gates=[&#x27;u&#x27;, &#x27;cx&#x27;]
+)
+preset_circ = pm_preset.run(qc)
+
+display(preset_circ.draw(&quot;mpl&quot;))
+
+display(plot_coupling_map(num_qubits=4, qubit_coordinates=None, coupling_map=edges))
+
+print(&quot;-&quot; * 30)
+print(f&quot;Original Depth: {qc.depth()}&quot;)
+print(f&quot;Routed Depth (BasicSwap): {basic_circ.depth()}&quot;)
+print(f&quot;Routed Depth (Preset/Sabre): {preset_circ.depth()}&quot;)</code></pre><pre class="nb-output"><code>Number of qubits: 4
+Is it connected? True
+Physical distance between 0 and 2: 2</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-028-1.png" alt="Device map drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-028-2.png" alt="Device map drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-028-3.png" alt="Device map drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-028-4.png" alt="Device map drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>------------------------------
+Original Depth: 2
+Routed Depth (BasicSwap): 3
+Routed Depth (Preset/Sabre): 4</code></pre></div>
+<h5>Coupling map and Target</h5>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler import Target, CouplingMap, PassManager
+from qiskit.transpiler.passes import SabreLayout, SabreSwap
+from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+from qiskit.visualization import plot_circuit_layout
+
+
+qc = QuantumCircuit(4)
+qc.cx(0, 3)
+qc.cx(1, 3)
+qc.cx(2, 0)
+qc.cx(1, 2)
+qc.measure_all()
+
+display(qc.draw(&quot;mpl&quot;))
+
+
+# 1. Setup Backend
+backend = FakeKolkataV2()
+# 1. Start with a Target (The &quot;Full Package&quot;)
+target = backend.target 
+
+# 2. Extract the CouplingMap from the Target
+# This combines all two-qubit gate connectivity into one graph
+cmap = target.build_coupling_map()
+
+# 3. Combine them in your PassManager
+# SabreLayout uses the Target to find the &quot;quietest&quot; (lowest noise) qubits
+layout_pass = SabreLayout(coupling_map=cmap)
+
+# SabreSwap uses the CouplingMap to find the &quot;shortest&quot; path for SWAPs
+routing_pass = SabreSwap(coupling_map=cmap)
+
+pm = PassManager([layout_pass, routing_pass])
+edges = cmap.get_edges()
+passed_qc = pm.run(qc)
+display(passed_qc.draw(&quot;mpl&quot;))
+display(plot_coupling_map(num_qubits=27, qubit_coordinates=None, coupling_map=edges))
+display(plot_circuit_layout(passed_qc, backend))</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-030-0.png" alt="Device map drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-030-1.png" alt="Device map drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-030-2.png" alt="Device map drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-030-3.png" alt="Device map drawn by the code above" loading="lazy"></figure></div>
+<ul>
+<li>Notice that using SWAP the role of qubits is changed mid circuit.</li>
+</ul>
+</section>
+<section class="book-section" id="section-14-9" aria-labelledby="section-14-9-heading"><h2 id="section-14-9-heading">14.9 Custom passes</h2>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.transpiler import PassManager, StagedPassManager
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+from qiskit.circuit.library import efficient_su2
+from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+from qiskit.circuit import SessionEquivalenceLibrary as sel
+
+# 1. Fake 27-qubit backend (still valid in recent Qiskit)
+backend = FakeKolkataV2()
+
+# 2. Create a small circuit that triggers some init-stage clean-up
+qc = QuantumCircuit(6)
+
+# Some 1-qubit rotations + entangling gates
+qc.h(0)
+qc.cx(0, 3)
+qc.cz(1, 2)
+qc.cx(2, 5)
+
+# Add a modern efficient SU(2) circuit (function style — recommended in 2.x)
+qc.compose(
+    efficient_su2(
+        num_qubits=4,
+        reps=2,
+        entanglement=&quot;linear&quot;,
+        name=&quot;su2_ansatz&quot;
+    ),
+    qubits=[0, 1, 2, 3],
+    inplace=True
+)
+
+qc.barrier()
+qc.id(0)               # identity — should be removed in init
+qc.id(0)               # duplicate
+qc.reset(1)            # reset
+qc.cz(0, 1)            # another gate after reset
+# qc.measure_all()
+
+print(&quot;Original circuit:&quot;)
+display(qc.draw(&quot;mpl&quot;))
+
+
+# 3. Option A: Reuse the real built-in init stage (most realistic &amp; up-to-date)
+ref_pm = generate_preset_pass_manager(
+    optimization_level=1,   # level 1–3 usually have good representative init passes
+    backend=backend,
+)
+</code></pre><pre class="nb-output"><code>Original circuit:</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-033-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+</section>
+<section class="book-section" id="section-14-10" aria-labelledby="section-14-10-heading"><h2 id="section-14-10-heading">14.10 Initialization stage</h2>
+<ul>
+<li>
+<p>At optimization level 0, no abstract optimization is done. The default plugin simply “unrolls” operations with more than three qubits by accessing their hierarchical definition fields.</p>
+</li>
+<li>
+<p>At optimization levels 1 and above, the default plugin also does simple cancellation of adjacent inverse gates, such as two back-to-back cx gates.</p>
+</li>
+<li>
+<p>At optimization levels 2 and 3, the default plugin enables a much wider range of abstract optimizations. This includes:</p>
+<ul>
+<li>“Virtual permutation elision” (see <code>ElidePermutations</code>), where explicit permutation-inducing operations are removed and instead effected as remapping of virtual qubits.</li>
+<li>Analysis of the commutation structure of the IR to find pairs of gates that can be canceled out.</li>
+<li>Numerical splitting of two-qubit operations that can be expressed as a series of separable one-qubit operations.</li>
+<li>Removal of imperceivable operations, such as tiny-angle Pauli rotations and diagonal operations immediately preceding measurements.</li>
+</ul>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">
+from qiskit.transpiler.passes import (
+    RemoveIdentityEquivalent,
+    Optimize1qGatesSimpleCommutation,
+    UnrollCustomDefinitions,
+    Unroll3qOrMore,
+)
+
+built_in_init = ref_pm.init
+
+print(&quot;\nPasses in built-in &#x27;init&#x27; stage (from preset level=1):&quot;)
+print(built_in_init)
+
+# 4. Option B: Explicit lightweight custom init (for learning / minimal control)
+custom_init_passes = [
+    RemoveIdentityEquivalent(),
+    Optimize1qGatesSimpleCommutation(),     # merges simple 1q gates when possible
+    UnrollCustomDefinitions(equivalence_library=sel,basis_gates=backend.operation_names),
+    Unroll3qOrMore(),                       # decomposes &gt;2q gates not natively supported
+    # You can add more: Collect2qBlocks, ConsolidateBlocks, CommutationAnalysis, etc.
+    # but these are the most common &quot;early&quot; init-style passes
+]
+
+light_init = PassManager(custom_init_passes)
+
+# 5. Create StagedPassManager with ONLY init stage
+pm_custom = StagedPassManager()
+# pm_only_init.init = built_in_init          # ← recommended: use real one
+pm_custom.init = light_init           # ← or use the explicit version
+
+# 6. Run only the init stage
+qc_after_init = pm_custom.run(qc)
+
+print(&quot;\nCircuit after ONLY init stage:&quot;)
+display(qc_after_init.draw(&quot;mpl&quot;))
+
+# Quick comparison
+print(f&quot;\nOriginal depth:    {qc.depth()}&quot;)
+print(f&quot;After init only:   {qc_after_init.depth()}&quot;)
+print(f&quot;Original ops:      {qc.count_ops()}&quot;)
+print(f&quot;After init ops:    {qc_after_init.count_ops()}&quot;)</code></pre><pre class="nb-output"><code>
+Passes in built-in &#x27;init&#x27; stage (from preset level=1):
+&lt;qiskit.transpiler.passmanager.PassManager object at 0x7d233b01ef90&gt;
+
+Circuit after ONLY init stage:</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-035-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>
+Original depth:    16
+After init only:   15
+Original ops:      OrderedDict({&#x27;ry&#x27;: 12, &#x27;rz&#x27;: 12, &#x27;cx&#x27;: 8, &#x27;cz&#x27;: 2, &#x27;id&#x27;: 2, &#x27;h&#x27;: 1, &#x27;barrier&#x27;: 1, &#x27;reset&#x27;: 1})
+After init ops:    OrderedDict({&#x27;ry&#x27;: 12, &#x27;rz&#x27;: 12, &#x27;cx&#x27;: 8, &#x27;cz&#x27;: 2, &#x27;h&#x27;: 1, &#x27;barrier&#x27;: 1, &#x27;reset&#x27;: 1})</code></pre></div>
+</section>
+<section class="book-section" id="section-14-11" aria-labelledby="section-14-11-heading"><h2 id="section-14-11-heading">14.11 Layout stage</h2>
+<ul>
+<li>At any given point in a circuit, we can identify a mapping between currently active “virtual” qubits of the input circuit to hardware qubits of the backend. A hardware qubit can only ever represent a single virtual qubit at a given point, but the mapping might vary over the course of the circuit. In principle, some virtual qubits might not be mapped at all points in the circuit execution, if the lifetime of a virtual qubit state can be shortened, though Qiskit’s built-in pipelines do not use this currently.</li>
+<li>The choice of initial layout is one of the most important factors that affects the quality of the output circuit. The layout stage is often the most computationally expensive stage in the default pipelines; the default plugin for layout even tries several different algorithms</li>
+</ul>
+<h3>14.11.1 Built-in pluggins for layout</h3>
+<ul>
+<li><code>default</code> : At the highest optimization levels, attempts to find a perfect layout, then tries a Sabre-based layout-and-routing combined pass.</li>
+<li><code>dense</code> : Finds the densest subgraph (in terms of qubit link degrees) of the backend to use as the initial qubits.</li>
+<li><code>trivial</code> : Maps virtual qubit 0 to physical qubit 0, and so on.</li>
+<li><code>sabre</code> : Sabre layout algorithm</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
+    TrivialLayout,
+    VF2Layout,
+    DenseLayout,
+    FullAncillaAllocation,      # ← important: claims idle physical qubits as ancilla
+    EnlargeWithAncilla,
+    ApplyLayout,
+    SabreLayout,               # often used in higher optimization levels
+    VF2PostLayout,             # optional: post-routing layout improvement
+)
+# Option A: Explicit / custom layout stage with common passes
+layout_passes_explicit = [
+    TrivialLayout(coupling_map=backend.coupling_map),
+    VF2Layout(
+        target=backend.target,
+        # coupling_map=backend.coupling_map,
+        # properties=backend.properties(),
+        max_trials=2500,                # increase if you want more thorough search
+        strict_direction=True,
+    ),
+    DenseLayout(
+        target=backend.target
+    ),
+    FullAncillaAllocation(coupling_map=backend.coupling_map),   # or backend.target
+    EnlargeWithAncilla(),
+    ApplyLayout(),
+]
+
+custom_layout_stage = PassManager(layout_passes_explicit)
+built_in_layout_stage = ref_pm.layout
+pm_custom.layout = custom_layout_stage
+print(&quot;\nPasses included in the layout stage:&quot;)
+print(pm_custom.layout)
+# === After running the pass manager, you can inspect the chosen layout ===
+qc_after_init_layout = pm_custom.run(qc)
+display(qc_after_init_layout.draw(&quot;mpl&quot;))
+# Show the virtual → physical qubit mapping that was applied
+if qc_after_init_layout.layout:
+    print(&quot;\nInitial layout (virtual → physical):&quot;)
+    print(qc_after_init_layout.layout)</code></pre><pre class="nb-output"><code>
+Passes included in the layout stage:
+&lt;qiskit.transpiler.passmanager.PassManager object at 0x7d233820b230&gt;</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-038-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>
+Initial layout (virtual → physical):
+TranspileLayout(initial_layout=Layout({
+26: &lt;Qubit register=(6, &quot;q&quot;), index=0&gt;,
+22: &lt;Qubit register=(6, &quot;q&quot;), index=1&gt;,
+25: &lt;Qubit register=(6, &quot;q&quot;), index=2&gt;,
+24: &lt;Qubit register=(6, &quot;q&quot;), index=3&gt;,
+23: &lt;Qubit register=(6, &quot;q&quot;), index=4&gt;,
+21: &lt;Qubit register=(6, &quot;q&quot;), index=5&gt;,
+0: &lt;Qubit register=(21, &quot;ancilla&quot;), index=0&gt;,
+1: &lt;Qubit register=(21, &quot;ancilla&quot;), index=1&gt;,
+2: &lt;Qubit register=(21, &quot;ancilla&quot;), index=2&gt;,
+3: &lt;Qubit register=(21, &quot;ancilla&quot;), index=3&gt;,
+4: &lt;Qubit register=(21, &quot;ancilla&quot;), index=4&gt;,
+5: &lt;Qubit register=(21, &quot;ancilla&quot;), index=5&gt;,
+6: &lt;Qubit register=(21, &quot;ancilla&quot;), index=6&gt;,
+7: &lt;Qubit register=(21, &quot;ancilla&quot;), index=7&gt;,
+8: &lt;Qubit register=(21, &quot;ancilla&quot;), index=8&gt;,
+9: &lt;Qubit register=(21, &quot;ancilla&quot;), index=9&gt;,
+10: &lt;Qubit register=(21, &quot;ancilla&quot;), index=10&gt;,
+11: &lt;Qubit register=(21, &quot;ancilla&quot;), index=11&gt;,
+12: &lt;Qubit register=(21, &quot;ancilla&quot;), index=12&gt;,
+13: &lt;Qubit register=(21, &quot;ancilla&quot;), index=13&gt;,
+14: &lt;Qubit register=(21, &quot;ancilla&quot;), index=14&gt;,
+15: &lt;Qubit register=(21, &quot;ancilla&quot;), index=15&gt;,
+16: &lt;Qubit register=(21, &quot;ancilla&quot;), index=16&gt;,
+17: &lt;Qubit register=(21, &quot;ancilla&quot;), index=17&gt;,
+18: &lt;Qubit register=(21, &quot;ancilla&quot;), index=18&gt;,
+19: &lt;Qubit register=(21, &quot;ancilla&quot;), index=19&gt;,
+20: &lt;Qubit register=(21, &quot;ancilla&quot;), index=20&gt;
+}), input_qubit_mapping={&lt;Qubit register=(6, &quot;q&quot;), index=0&gt;: 0, &lt;Qubit register=(6, &quot;q&quot;), index=1&gt;: 1, &lt;Qubit register=(6, &quot;q&quot;), index=2&gt;: 2, &lt;Qubit register=(6, &quot;q&quot;), index=3&gt;: 3, &lt;Qubit register=(6, &quot;q&quot;), index=4&gt;: 4, &lt;Qubit register=(6, &quot;q&quot;), index=5&gt;: 5, &lt;Qubit register=(21, &quot;ancilla&quot;), index=0&gt;: 6, &lt;Qubit register=(21, &quot;ancilla&quot;), index=1&gt;: 7, &lt;Qubit register=(21, &quot;ancilla&quot;), index=2&gt;: 8, &lt;Qubit register=(21, &quot;ancilla&quot;), index=3&gt;: 9, &lt;Qubit register=(21, &quot;ancilla&quot;), index=4&gt;: 10, &lt;Qubit register=(21, &quot;ancilla&quot;), index=5&gt;: 11, &lt;Qubit register=(21, &quot;ancilla&quot;), index=6&gt;: 12, &lt;Qubit register=(21, &quot;ancilla&quot;), index=7&gt;: 13, &lt;Qubit register=(21, &quot;ancilla&quot;), index=8&gt;: 14, &lt;Qubit register=(21, &quot;ancilla&quot;), index=9&gt;: 15, &lt;Qubit register=(21, &quot;ancilla&quot;), index=10&gt;: 16, &lt;Qubit register=(21, &quot;ancilla&quot;), index=11&gt;: 17, &lt;Qubit register=(21, &quot;ancilla&quot;), index=12&gt;: 18, &lt;Qubit register=(21, &quot;ancilla&quot;), index=13&gt;: 19, &lt;Qubit register=(21, &quot;ancilla&quot;), index=14&gt;: 20, &lt;Qubit register=(21, &quot;ancilla&quot;), index=15&gt;: 21, &lt;Qubit register=(21, &quot;ancilla&quot;), index=16&gt;: 22, &lt;Qubit register=(21, &quot;ancilla&quot;), index=17&gt;: 23, &lt;Qubit register=(21, &quot;ancilla&quot;), index=18&gt;: 24, &lt;Qubit register=(21, &quot;ancilla&quot;), index=19&gt;: 25, &lt;Qubit register=(21, &quot;ancilla&quot;), index=20&gt;: 26}, final_layout=None, _input_qubit_count=6, _output_qubit_list=[&lt;Qubit register=(27, &quot;q&quot;), index=0&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=1&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=2&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=3&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=4&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=5&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=6&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=7&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=8&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=9&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=10&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=11&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=12&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=13&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=14&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=15&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=16&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=17&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=18&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=19&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=20&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=21&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=22&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=23&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=24&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=25&gt;, &lt;Qubit register=(27, &quot;q&quot;), index=26&gt;])</code></pre></div>
+</section>
+<section class="book-section" id="section-14-12" aria-labelledby="section-14-12-heading"><h2 id="section-14-12-heading">14.12 Routing stage</h2>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
+    SabreSwap,                 # most common heuristic routing in 2.x presets
+    CommutationAnalysis,       # often used before/after routing
+    VF2PostLayout,             # optional: improves layout after routing (common in level 2–3)
+)
+# === Create routing stage — two main options ===
+
+# Option A: Explicit / custom routing stage (SabreSwap is default in many presets)
+routing_passes_explicit = [
+    CommutationAnalysis(),             # helps SabreSwap by knowing commuting gates
+    SabreSwap(
+        coupling_map=backend.coupling_map,
+        # trials=..., seed_transpiler=..., max_iterations=...  # tune if needed
+    ),
+    # Optional: improve layout after routing (fidelity-aware)
+    # VF2PostLayout(
+    #     target=backend.target,
+    #     strict_direction=True,         # respect CX/ECR direction
+    #     # max_trials=..., seed=...
+    # ),
+    # Optional: if you want to re-apply layout after post-routing improvement
+    # ApplyLayout(),
+]
+
+custom_routing_stage = PassManager(routing_passes_explicit)
+
+
+# Option B: Reuse built-in routing stage (recommended — matches preset behavior)
+ref_pm = generate_preset_pass_manager(
+    optimization_level=2,              # 1–3; higher often uses Sabre + VF2PostLayout
+    backend=backend,
+    routing_method=&quot;sabre&quot;,            # &quot;sabre&quot; (default), &quot;basic&quot;, &quot;lookahead&quot;, &quot;none&quot;, or plugin name
+    # seed_transpiler=42,              # optional for reproducibility
+)
+
+built_in_routing_stage = ref_pm.routing
+
+print(&quot;\nPasses included in the routing stage (preset with routing_method=&#x27;sabre&#x27;):&quot;)
+print(built_in_routing_stage)
+
+pm_custom.routing = custom_routing_stage
+
+# === Run and inspect (now with routing) ===
+qc_routed = pm_custom.run(qc)   # or qc_final if you want to overwrite
+
+print(&quot;\nCircuit after full pipeline (including routing):&quot;)
+display(qc_routed.draw(&quot;mpl&quot;, idle_wires=False))
+
+# Quick checks
+print(&quot;Depth after routing:&quot;, qc_routed.depth())
+print(&quot;Operations:&quot;, qc_routed.count_ops())</code></pre><pre class="nb-output"><code>
+Passes included in the routing stage (preset with routing_method=&#x27;sabre&#x27;):
+&lt;qiskit.transpiler.passmanager.PassManager object at 0x7d22fd55a9f0&gt;
+
+Circuit after full pipeline (including routing):</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-040-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Depth after routing: 22
+Operations: OrderedDict({&#x27;ry&#x27;: 12, &#x27;rz&#x27;: 12, &#x27;cx&#x27;: 8, &#x27;swap&#x27;: 5, &#x27;cz&#x27;: 2, &#x27;h&#x27;: 1, &#x27;barrier&#x27;: 1, &#x27;reset&#x27;: 1})</code></pre></div>
+</section>
+<section class="book-section" id="section-14-13" aria-labelledby="section-14-13-heading"><h2 id="section-14-13-heading">14.13 Translation stage</h2>
+<ul>
+<li>The translation stage is responsible for rewriting all gates in the circuit into ones that are supported by the target ISA. For example, if a <code>cx</code> is requested on hardware qubits 0 and 1, but the ISA only contains a <code>cz</code> operation on those qubits, the translation stage must find a way of representing the <code>cx</code> gate using the <code>cz</code> and available one-qubit gates.</li>
+</ul>
+<h3>14.13.1 Built-in pluggins for translation</h3>
+<ul>
+<li><code>default</code> :   Use a Qiskit-chosen default translation method.</li>
+<li><code>translator</code> :    Symbolic translation of gates to the target basis using known equivalences.</li>
+<li><code>synthesis</code> : Collect each run of one- and two-qubit gates into a matrix representation, and resynthesize from there.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
+    HighLevelSynthesis,          # often first in translation — synthesizes high-level objects
+    BasisTranslator,             # core translation pass (uses equivalence rules)
+    UnitarySynthesis,            # alternative/more aggressive synthesis (used in some modes)
+)
+# === Create translation stage — two main options ===
+
+# Option A: Explicit / custom translation stage (common in &quot;translator&quot; method)
+translation_passes_explicit = [
+    BasisTranslator(                   # main symbolic translation to target basis
+        equivalence_library=sel,       # SessionEquivalenceLibrary (from earlier)
+        target=backend.target, 
+        target_basis=backend.operation_names        # or basis_gates=backend.operation_names
+    ),
+    # Optional extras depending on needs:
+    # Optimize1qGatesSimpleCommutation(),  # sometimes placed here in custom flows
+    # UnitarySynthesis(                    # if you want unitary-level resynthesis
+    #     basis_gates=backend.operation_names,
+    #     approximation_degree=1.0,
+    # ),
+]
+
+custom_translation_stage = PassManager(translation_passes_explicit)
+
+
+# Option B: Reuse built-in translation stage (recommended — matches preset behavior)
+ref_pm = generate_preset_pass_manager(
+    optimization_level=2,              # 1–3 usually give representative translation
+    backend=backend,
+    translation_method=&quot;translator&quot;,   # or &quot;synthesis&quot; / &quot;default&quot;
+    # approximation_degree=0.99,       # optional: if you want approximate synthesis
+)
+
+built_in_translation_stage = ref_pm.translation
+pm_custom.translation = custom_translation_stage
+print(&quot;\nPasses included in the translation stage:&quot;)
+print(built_in_translation_stage)
+# === Run and inspect ===
+qc_after_init_layout_translation = pm_custom.run(qc)
+
+print(&quot;\nCircuit after init + layout + translation stages:&quot;)
+display(qc_after_init_layout_translation.draw(&quot;mpl&quot;))
+
+# Quick check: all gates should now be in backend&#x27;s basis (except measure/reset/barriers)
+print(&quot;\nOperations after translation:&quot;)
+print(qc_after_init_layout_translation.count_ops())</code></pre><pre class="nb-output"><code>
+Passes included in the translation stage:
+&lt;qiskit.transpiler.passmanager.PassManager object at 0x7d22e3550350&gt;
+
+Circuit after init + layout + translation stages:</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-043-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>
+Operations after translation:
+OrderedDict({&#x27;rz&#x27;: 58, &#x27;sx&#x27;: 29, &#x27;cx&#x27;: 25, &#x27;barrier&#x27;: 1, &#x27;reset&#x27;: 1})</code></pre></div>
+</section>
+<section class="book-section" id="section-14-14" aria-labelledby="section-14-14-heading"><h2 id="section-14-14-heading">14.14 Optimization stage</h2>
+<ul>
+<li>
+<p>At optimization level 0, the stage is empty.</p>
+</li>
+<li>
+<p>At optimization level 1, the stage does matrix-based resynthesis of runs of single-qubit gates, and very simple symbolic inverse cancellation of two-qubit gates, if they appear consecutively. This runs in a loop until the size and depth of the circuit are fixed.</p>
+</li>
+<li>
+<p>At optimization level 2, in addition the optimizations of level 1, the loop contains commutation analysis of sets of gates to widen the range of gates that can be considered for cancellation. Before the loop, runs of both one- and two-qubit gates undergo a single matrix-based resynthesis.</p>
+</li>
+<li>
+<p>At optimization level 3, the two-qubit matrix-based resynthesis runs inside the optimization loop. The optimization loop condition also tries multiple runs and chooses the minimum point in the case of fluctuating output; this is necessary because matrix-based resynthesis is relatively unstable in terms of concrete gates.</p>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.transpiler.passes import (
+    Optimize1qGates,                    # merges / simplifies 1q gate chains
+    Optimize1qGatesSimpleCommutation,   # lighter 1q optimization (often early)
+    CommutativeCancellation,            # cancels self-inverse gates via commutation
+    InverseCancellation,                     # cancels consecutive CX gates (level 1 style)
+    RemoveResetInZeroState,             # removes useless resets
+    # Optional / more advanced (common in level 2–3):
+    Collect2qBlocks,
+    ConsolidateBlocks,
+    CommutationAnalysis,                # prerequisite for many cancellation passes
+)
+# === Create optimization stage — two main options ===
+
+# Option A: Explicit / custom optimization stage (typical for level 2)
+optimization_passes_explicit = [
+    CommutationAnalysis(),                  # analyze what commutes (needed for CommutativeCancellation)
+    CommutativeCancellation(),              # cancel non-adjacent self-inverse gates
+    Optimize1qGates(),                      # merge/simplify chains of 1q gates
+    InverseCancellation(),                       # cancel consecutive CX gates
+    RemoveResetInZeroState(),               # clean useless resets
+    # You can add more blocks for deeper optimization (level 3 style):
+    # Collect2qBlocks(),
+    # ConsolidateBlocks(),
+    # Optimize1qGates(),  # run again after block consolidation
+]
+
+custom_optimization_stage = PassManager(optimization_passes_explicit)
+
+
+# Option B: Reuse built-in optimization stage (recommended — closest to preset behavior)
+ref_pm = generate_preset_pass_manager(
+    optimization_level=2,              # try 1, 2 or 3 — changes passes significantly
+    backend=backend,
+    # translation_method=&quot;translator&quot;, # optional — influences if extra opts appear
+)
+
+built_in_optimization_stage = ref_pm.optimization
+
+print(&quot;\nPasses included in the optimization stage (preset level=2):&quot;)
+print(built_in_optimization_stage)
+
+pm_custom.optimization = custom_optimization_stage
+qc_after_opt = pm_custom.run(qc)
+
+print(&quot;\nCircuit after init + layout + translation + optimization stages:&quot;)
+display(qc_after_opt.draw(&quot;mpl&quot;))
+
+print(&quot;\nOperations count comparison:&quot;)
+print(&quot;Original:          &quot;, qc.count_ops())
+print(&quot;After optimization:&quot;, qc_after_opt.count_ops())
+print(&quot;Depth comparison:  &quot;, qc.depth(), &quot;→&quot;, qc_after_opt.depth())</code></pre><pre class="nb-output"><code>
+Passes included in the optimization stage (preset level=2):
+&lt;qiskit.transpiler.passmanager.PassManager object at 0x7d22fc1ccef0&gt;
+
+Circuit after init + layout + translation + optimization stages:</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-045-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>
+Operations count comparison:
+Original:           OrderedDict({&#x27;ry&#x27;: 12, &#x27;rz&#x27;: 12, &#x27;cx&#x27;: 8, &#x27;cz&#x27;: 2, &#x27;id&#x27;: 2, &#x27;h&#x27;: 1, &#x27;barrier&#x27;: 1, &#x27;reset&#x27;: 1})
+After optimization: OrderedDict({&#x27;rz&#x27;: 55, &#x27;sx&#x27;: 29, &#x27;cx&#x27;: 28, &#x27;barrier&#x27;: 1, &#x27;reset&#x27;: 1})
+Depth comparison:   16 → 61</code></pre></div>
+</section>
+<section class="book-section" id="section-14-15" aria-labelledby="section-14-15-heading"><h2 id="section-14-15-heading">14.15 Scheduling stage</h2>
+<ul>
+<li>The scheduling stage, if requested, is responsible for inserting explicit Delay instructions to make idle periods of qubits explicit. Plugins may optionally choose to do walltime-sensitive transformations, such as inserting dynamical decoupling sequences.</li>
+</ul>
+<h3>14.15.1 Built-in pluggins for scheduling</h3>
+<ul>
+<li><code>default</code> :   Attempt to satisfy timing alignment constraints without otherwise scheduling.</li>
+<li><code>alap</code> :  Schedule the circuit, preferring operations to be as late as possible.</li>
+<li><code>asap</code> :  Schedule the circuit, preferring operations to be as soon as possible.</li>
+</ul>
+</section>
+<section class="book-section" id="section-14-16" aria-labelledby="section-14-16-heading"><h2 id="section-14-16-heading">14.16 Manual Layout</h2>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime.fake_provider import FakeKolkataV2
+from qiskit.visualization import plot_circuit_layout
+
+# Your virtual circuit (2 qubits)
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+
+display(qc.draw(&quot;mpl&quot;))
+backend = FakeKolkataV2()
+
+# Force Virtual q0 -&gt; Physical Q3 and Virtual q1 -&gt; Physical Q4
+my_layout = [3, 4] 
+
+pm = generate_preset_pass_manager(
+    optimization_level=3, 
+    backend=backend, 
+    initial_layout=my_layout
+)
+
+transpiled_qc = pm.run(qc)
+display(transpiled_qc.draw(&quot;mpl&quot;))
+display(plot_circuit_layout(transpiled_qc, backend))
+# Verify the mapping
+print(f&quot;Initial Layout: {transpiled_qc.layout.initial_layout}&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-049-0.png" alt="Device map drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-049-1.png" alt="Device map drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/14-transpilation-049-2.png" alt="Device map drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Initial Layout: Layout({
+3: &lt;Qubit register=(2, &quot;q&quot;), index=0&gt;,
+4: &lt;Qubit register=(2, &quot;q&quot;), index=1&gt;,
+0: &lt;Qubit register=(25, &quot;ancilla&quot;), index=0&gt;,
+1: &lt;Qubit register=(25, &quot;ancilla&quot;), index=1&gt;,
+2: &lt;Qubit register=(25, &quot;ancilla&quot;), index=2&gt;,
+5: &lt;Qubit register=(25, &quot;ancilla&quot;), index=3&gt;,
+6: &lt;Qubit register=(25, &quot;ancilla&quot;), index=4&gt;,
+7: &lt;Qubit register=(25, &quot;ancilla&quot;), index=5&gt;,
+8: &lt;Qubit register=(25, &quot;ancilla&quot;), index=6&gt;,
+9: &lt;Qubit register=(25, &quot;ancilla&quot;), index=7&gt;,
+10: &lt;Qubit register=(25, &quot;ancilla&quot;), index=8&gt;,
+11: &lt;Qubit register=(25, &quot;ancilla&quot;), index=9&gt;,
+12: &lt;Qubit register=(25, &quot;ancilla&quot;), index=10&gt;,
+13: &lt;Qubit register=(25, &quot;ancilla&quot;), index=11&gt;,
+14: &lt;Qubit register=(25, &quot;ancilla&quot;), index=12&gt;,
+15: &lt;Qubit register=(25, &quot;ancilla&quot;), index=13&gt;,
+16: &lt;Qubit register=(25, &quot;ancilla&quot;), index=14&gt;,
+17: &lt;Qubit register=(25, &quot;ancilla&quot;), index=15&gt;,
+18: &lt;Qubit register=(25, &quot;ancilla&quot;), index=16&gt;,
+19: &lt;Qubit register=(25, &quot;ancilla&quot;), index=17&gt;,
+20: &lt;Qubit register=(25, &quot;ancilla&quot;), index=18&gt;,
+21: &lt;Qubit register=(25, &quot;ancilla&quot;), index=19&gt;,
+22: &lt;Qubit register=(25, &quot;ancilla&quot;), index=20&gt;,
+23: &lt;Qubit register=(25, &quot;ancilla&quot;), index=21&gt;,
+24: &lt;Qubit register=(25, &quot;ancilla&quot;), index=22&gt;,
+25: &lt;Qubit register=(25, &quot;ancilla&quot;), index=23&gt;,
+26: &lt;Qubit register=(25, &quot;ancilla&quot;), index=24&gt;
+})</code></pre></div>
+</section>

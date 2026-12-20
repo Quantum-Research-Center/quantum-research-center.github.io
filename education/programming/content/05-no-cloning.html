@@ -1,0 +1,66 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/05-no-cloning.ipynb" download>05-no-cloning.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><div class="nb-cell"><pre><code class="language-python">from IPython.display import Latex
+def showState(label, state):
+    stateSource = state.draw(&quot;latex_source&quot;)
+    display(Latex(label + &quot; $= &quot; + stateSource + &quot;$&quot;))</code></pre></div></div>
+<section class="book-section" id="section-5-1" aria-labelledby="section-5-1-heading"><h2 id="section-5-1-heading">5.1 Qubit copying gate</h2>
+<ul>
+<li>Does there exist a unitary transformation such that \(|a\rangle|0\rangle\to|a\rangle|a\rangle\)?</li>
+<li>A first attempt: Use \(|a\rangle\) as control, i.e. use CNOT gate \[\begin{align*}|0\rangle|0\rangle&amp;\xrightarrow{CNOT}|0\rangle|0\rangle\\ |1\rangle|0\rangle&amp;\xrightarrow{CNOT}|1\rangle|1\rangle\end{align*}\]<ul>
+<li>This seems to work. Lets apply it to a general state \(|\psi\rangle = \alpha |0\rangle + \beta |1\rangle\), \[|\psi\rangle|0\rangle = (\alpha|0\rangle + \beta|1\rangle)|0\rangle = \alpha|0\rangle|0\rangle + \beta|1\rangle|0\rangle \xrightarrow{CNOT}\alpha |0\rangle|0\rangle + \beta |1\rangle|1\rangle\neq |\psi\rangle|\psi\rangle\]</li>
+</ul>
+</li>
+<li>May be using only CNOT is not a good idea.</li>
+<li>Can some other unitary transform work?<ul>
+<li>No-cloning theorem says no, its impossible.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="book-section" id="section-5-2" aria-labelledby="section-5-2-heading"><h2 id="section-5-2-heading">5.2 No-cloning theorem</h2>
+<ul>
+<li><strong>Input</strong> : Unknown single qubit state \(|\psi\rangle\) and known ancilla qubits</li>
+<li><strong>Cloning Objective</strong> : Find a unitary transformation \(U\) such that \[|\psi\rangle\otimes |u\rangle\xrightarrow{U}|\psi\rangle\otimes|\psi\rangle\]</li>
+<li><strong>Theorem</strong> : \(U\) does not exist.</li>
+<li><strong><em>Proof</em></strong> :<ul>
+<li>Start with two states \(|a\rangle\) and \(|b\rangle\) that are neither parallel nor orthogonal and need to be cloned.
+                    \[\begin{align*}
+                        U(|a\rangle|u\rangle) &amp;= |a\rangle|a\rangle\\
+                        U(|b\rangle|u\rangle) &amp;= |b\rangle|b\rangle
+                        \end{align*}\]</li>
+<li>Consider their inner product 
+                    \[\begin{align*}
+                        \langle au|U^\dagger U|bu\rangle &amp;= \langle aa|bb\rangle\\
+                        \langle a|b\rangle &amp;= \langle a|b\rangle^2\\
+                        \implies \langle a|b\rangle &amp;= 0\text{ or } 1
+                        \end{align*}\]</li>
+<li>This implies that either \(|a\rangle\) and \(|b\rangle\) are parallel or orthogonal to each other.</li>
+<li>Hence, a universal cloning unitary operator \(U\) does not exist.</li>
+</ul>
+</li>
+</ul>
+<h3>5.2.1 How close can we come to cloning?</h3>
+<ul>
+<li>So \(\psi \to \psi\) cloning is not possible, try approximate cloning, i.e. \(\rho\to \sigma\) cloning where \(\sigma\) is as close to \(\rho\) as possible.</li>
+<li>Consider cloning unitary as follows: \[\begin{aligned}
+    \ket{0_{in}}\ket{0_{target}}\ket{0_{work}} &amp;\to a \ket{00}\ket{0} + b \ket{\beta_{01}}\ket{1}\\
+    \ket{1_{in}}\ket{0_{target}}\ket{0_{work}} &amp;\to a \ket{11}\ket{1} + b \ket{\beta_{01}}\ket{0}
+\end{aligned}\]</li>
+<li>Trace out work and input qubits and compare the reduced density matrix to \(\rho = \vert \psi\rangle\langle \psi\vert\)</li>
+<li>Best cloning achievable applies the following transformation \[|\psi\rangle\langle\psi|\xrightarrow{U_c}\frac{2}{3}|\psi\rangle\langle\psi|+\frac{1}{3}\frac{I}{2}\]</li>
+<li>The fidelity of this state is \[F = \langle \psi\vert \rho\vert \psi\rangle =\frac{5}{6}\]</li>
+<li><strong>Project</strong>: implement <a href="http://www.quantum.physics.sk/rcqi/mypapers/98fp521.pdf">Cloning circuit</a> in qiskit</li>
+</ul>
+<h3>5.2.2 Implication</h3>
+<ul>
+<li>Any algorithm that requires cloning or copying an intermediate state will not work in quantum computing.</li>
+</ul>
+<h4>Are there other such impossible operations we need to be aware of?</h4>
+<ul>
+<li>Recall that classical circuits used swapping as well.<ul>
+<li>We have already lost universal cloning.</li>
+<li>Do we lose universal swap as well?</li>
+</ul>
+</li>
+<li>It turns out universal swap works.</li>
+</ul>
+</section>

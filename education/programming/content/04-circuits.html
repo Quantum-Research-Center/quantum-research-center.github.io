@@ -1,0 +1,359 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/04-circuits.ipynb" download>04-circuits.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><div class="nb-cell"><pre><code class="language-python">from IPython.display import Latex
+def showState(label, state):
+    stateSource = state.draw(&quot;latex_source&quot;)
+    display(Latex(label + &quot; $= &quot; + stateSource + &quot;$&quot;))</code></pre></div></div>
+<section class="book-section" id="section-4-1" aria-labelledby="section-4-1-heading"><h2 id="section-4-1-heading">4.1 Quantum Circuits</h2>
+<ul>
+<li>Quantum computing is about building circuits.</li>
+<li>Just like classical computing has NAND gate as a universal gate, there are various set of gates that are universal for quantum computing.<ul>
+<li>CNOT gate and single qubit gates are universal.</li>
+<li>Any single qubit gate can be approximated efficiently within desired precision.</li>
+</ul>
+</li>
+<li>Now, we'll start creating circuits.</li>
+</ul>
+<h3>4.1.1 Creating Quantum circuits in qiskit</h3>
+</section>
+<section class="book-section" id="section-4-2" aria-labelledby="section-4-2-heading"><h2 id="section-4-2-heading">4.2 Hadamard gate</h2>
+<p>\(H = \frac{1}{\sqrt{2}}\begin{bmatrix}1 &amp; 1\\ 1 &amp; -1\end{bmatrix}\)</p>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit # circuit
+from qiskit.quantum_info import Statevector # quantum states
+
+qc = QuantumCircuit(1, 1) # One qubit, one classical bit for measurement outcome. qubit initialized to |0&gt;
+
+qc.x(0)
+qc.h(0) # Add a hadamard gate to qubit 0
+
+# display(qc.draw(&quot;mpl&quot;))
+psi1L = r&quot;$|\psi_1\rangle $&quot;
+qc.barrier(label=psi1L)
+
+psi1 = Statevector(qc) # Compute the current quantum state
+
+showState(psi1L, psi1)
+
+qc.measure(0, 0) # Add measure gate on qubit 0 and store the outcome on classical bit 0
+
+psi2L = r&quot;$|\psi_2\rangle $&quot;
+qc.barrier(label=psi2L)
+
+display(qc.draw(&quot;mpl&quot;))
+
+outcome, psi2 = psi1.measure() # ideal measurement ket_measured is state after measurement
+
+print(&#x27;Measurement Outcome&#x27;, outcome)
+
+display(psi2.draw(&quot;latex&quot;))</code></pre><div class="nb-output nb-math">\(|\psi_1\rangle\) \(= \frac{\sqrt{2}}{2} |0\rangle- \frac{\sqrt{2}}{2} |1\rangle\)</div><figure class="nb-figure"><img src="assets/notebooks/04-circuits-005-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Measurement Outcome 1</code></pre><div class="nb-output nb-math">\[- |1\rangle\]</div></div>
+<h3>4.2.1 Exercise</h3>
+<ul>
+<li>Create following states in composer<ul>
+<li>\((\ket{0} - i\ket{1})/\sqrt{2}\)</li>
+<li>\((-\ket{0} + \ket{1})/\sqrt{2}\)</li>
+<li>\((\ket{0} + i\ket{1})/\sqrt{2}\)</li>
+</ul>
+</li>
+<li>Show the following<ul>
+<li>\(XYX = -Y\)</li>
+<li>\(XZX = -Z\)</li>
+<li>\(HZH = X\)</li>
+<li>\(SXS^\dagger = Y\)</li>
+</ul>
+</li>
+</ul>
+<h3>4.2.2 Creating entangled states</h3>
+<ul>
+<li>
+<p>Bell states are 
+\[\begin{align*}
+|\beta_{00}\rangle &amp;= \frac{1}{\sqrt{2}}\left[|00\rangle + |11\rangle\right]\\
+|\beta_{01}\rangle &amp;= \frac{1}{\sqrt{2}}\left[|01\rangle + |10\rangle\right]\\
+|\beta_{10}\rangle &amp;= \frac{1}{\sqrt{2}}\left[|00\rangle - |11\rangle\right]\\
+|\beta_{11}\rangle &amp;= \frac{1}{\sqrt{2}}\left[|01\rangle - |10\rangle\right]\\
+\end{align*}\]</p>
+</li>
+<li>
+<p>We can obtain these states using the following operations
+\[\begin{align*}
+|a\rangle|b\rangle \xrightarrow{H(0)} |\cdot\rangle\xrightarrow{CNOT(0,1)} |\beta_{ab}\rangle
+\end{align*}\]
+as constructed by the circuit below.
+\[\begin{align*}
+|0\rangle|0\rangle &amp;\xrightarrow{H(0)} \left[\frac{|0\rangle + |1\rangle}{\sqrt{2}}\right]|0\rangle\\
+&amp;= \frac{1}{\sqrt{2}}(|00\rangle + |10\rangle)\\
+&amp;\xrightarrow{CNOT(0, 1)}\frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)
+\end{align*}\]</p>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+qc = QuantumCircuit(2, 2) 
+
+# qc.x(0)
+qc.x(1)
+qc.h(0)
+
+
+psi0L = r&quot;$|\psi_0\rangle $&quot;
+qc.barrier(label=psi0L)
+psi0 = Statevector(qc) # Compute the current quantum state
+
+
+# display(psi0.draw(&quot;latex&quot;))
+###########################################
+
+qc.cx(0, 1) # Add controlled-not gate with control at 0 and target 1
+
+psi1L = r&quot;$|\psi_1\rangle $&quot;
+qc.barrier(label=psi1L)
+psi1 = Statevector(qc) # Compute the current quantum state
+
+# display(psi1.draw(&quot;latex&quot;))
+############################################
+qc.measure(0, 0) # Add measure gate on qubit 0 and store the outcome on classical bit 0
+
+psi2L = r&quot;$|\psi_2\rangle $&quot;
+qc.barrier(label=psi2L)
+display(qc.draw(&quot;mpl&quot;))
+
+###################################################
+outcome, psi2 = psi1.measure() # ideal measurement ket_measured is state after measurement
+
+
+print(&#x27;Circuit states:&#x27;)
+
+showState(psi0L, psi0)
+showState(psi1L, psi1)
+showState(psi2L, psi2)
+# print(&#x27;Measurement Outcome&#x27;, outcome)
+# display(psi2.draw(&quot;latex&quot;))</code></pre><figure class="nb-figure"><img src="assets/notebooks/04-circuits-008-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Circuit states:</code></pre><div class="nb-output nb-math">\(|\psi_0\rangle\) \(= \frac{\sqrt{2}}{2} |10\rangle+\frac{\sqrt{2}}{2} |11\rangle\)</div><div class="nb-output nb-math">\(|\psi_1\rangle\) \(= \frac{\sqrt{2}}{2} |01\rangle+\frac{\sqrt{2}}{2} |10\rangle\)</div><div class="nb-output nb-math">\(|\psi_2\rangle\) \(=  |10\rangle\)</div></div>
+<h3>4.2.3 Exercise</h3>
+<p>Create following states in composer</p>
+<ul>
+<li>\((-\ket{00} + \ket{11})/\sqrt{2}\)</li>
+<li>\((\ket{00}+\ket{01} + \ket{10} - \ket{11})/2\)</li>
+<li>\(\ket{GHZ} = (\ket{000} + \ket{111})/\sqrt{2}\)</li>
+<li>\(\ket{W} = (\ket{001} + \ket{100} + \ket{010})/\sqrt{3}\)</li>
+</ul>
+<h3>4.2.4 Creating a swap operation using CNOT gates</h3>
+<p>\[\begin{align*}
+    |a\rangle|b\rangle &amp;\xrightarrow{CNOT(1,2)}|a\rangle|a\oplus b\rangle\\
+                       &amp;\xrightarrow{CNOT(2,1)}|a\oplus a\oplus b\rangle|a\oplus b\rangle=|b\rangle|a\oplus b\rangle\\
+                       &amp;\xrightarrow{CNOT(1,2)}|b\rangle|a\oplus b\oplus b\rangle = |b\rangle|a\rangle
+\end{align*}\]</p>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+qc = QuantumCircuit(2)
+qc.h(0)
+# qc.y(0)
+qc.x(1)
+qc.h(1)
+
+psi0L = r&quot;$|\psi_0\rangle $&quot;
+psi0 = Statevector(qc)
+qc.barrier(label=psi0L)
+
+qc.cx(0,1)
+
+psi1L = r&quot;$|\psi_1\rangle $&quot;
+psi1 = Statevector(qc)
+qc.barrier(label=psi1L)
+
+qc.cx(1,0)
+
+psi2L = r&quot;$|\psi_2\rangle $&quot;
+psi2 = Statevector(qc)
+qc.barrier(label=psi2L)
+
+qc.cx(0,1)
+
+psi3L = r&quot;$|\psi_3\rangle $&quot;
+psi3 = Statevector(qc)
+qc.barrier(label=psi3L)
+
+display(qc.draw(&quot;mpl&quot;))
+print(&#x27;Circuit states:&#x27;)
+showState(psi0L, psi0)
+showState(psi1L, psi1)
+showState(psi2L, psi2)
+showState(psi3L, psi3)</code></pre><figure class="nb-figure"><img src="assets/notebooks/04-circuits-011-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Circuit states:</code></pre><div class="nb-output nb-math">\(|\psi_0\rangle\) \(= \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle- \frac{1}{2} |10\rangle- \frac{1}{2} |11\rangle\)</div><div class="nb-output nb-math">\(|\psi_1\rangle\) \(= \frac{1}{2} |00\rangle- \frac{1}{2} |01\rangle- \frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\)</div><div class="nb-output nb-math">\(|\psi_2\rangle\) \(= \frac{1}{2} |00\rangle- \frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle- \frac{1}{2} |11\rangle\)</div><div class="nb-output nb-math">\(|\psi_3\rangle\) \(= \frac{1}{2} |00\rangle- \frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle- \frac{1}{2} |11\rangle\)</div></div>
+<h3>4.2.5 Exercise</h3>
+<p>Prove the following identities:</p>
+<ul>
+<li><strong>Flip CNOT</strong>: \((H\otimes H)\cdot CNOT_{01}\cdot(H\otimes H) = CNOT_{10}\)</li>
+<li>\((Z\otimes I)\cdot CNOT \cdot (Z\otimes I) = CNOT\)</li>
+<li>\((I\otimes X)\cdot CNOT \cdot (I\otimes X) = CNOT\)</li>
+<li>\((X\otimes X)\cdot CNOT \cdot (X\otimes I) = CNOT\)</li>
+<li>\((Z\otimes Z)\cdot CNOT \cdot (Z\otimes I) = CNOT\)</li>
+<li>\((I\otimes H)\cdot CNOT_{01} \cdot (I\otimes H) = CZ_{01}\)</li>
+<li>\(CR_z(\theta) = R_z(\theta/2)\cdot CNOT\cdot R_z(-\theta/2)\cdot CNOT\)</li>
+<li>\(CY_{01} = (I\otimes S)\cdot CNOT_{01}\cdot (I\otimes S^\dagger)\)</li>
+</ul>
+<h3>4.2.6 Constructing single qubit controlled gates</h3>
+<ul>
+<li>We saw that qiskit provides a way to get controlled gate.</li>
+<li>Now we provide the mechanism that is used to get the controlled gate for single qubit unitary gate \(U\).</li>
+<li>Any single qubit unitary operator can be expressed as \[U = e^{i\alpha}AXBXC\] where single qubit unitary gates satisfy \[ABC = I\]<ul>
+<li>Proof this fact is based on angle decomposition of \(U\).</li>
+<li>\(U = e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)\)</li>
+<li>\(A = R_z(\beta)R_y(\gamma/2)\)</li>
+<li>\(B = R_y(-\gamma/2)R_z(-(\delta + \beta)/2)\)</li>
+<li>\(C = R_z((\delta-\beta)/2)\)</li>
+<li>The trick of controlled version of \(U\) is to convert \(X\) gates inside \(e^{i\alpha}AXBXC\) to controlled-NOT gates.</li>
+</ul>
+</li>
+<li>Do all controlled-\(U\) gates create entanglement?</li>
+</ul>
+<h3>4.2.7 Toffoli gate</h3>
+<ul>
+<li>Recall that Toffoli gate is controlled-controlled NOT gate<ul>
+<li>Given state \(|a\rangle|b\rangle|c\rangle\), NOT gate is applied to \(|c\rangle\) only when \(a = b = 1\).</li>
+</ul>
+</li>
+<li>Toffoli gate can be implemented using Hadamard, phase, controlled-NOT and \(\pi/8\) gates.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
+from numpy import pi
+from qiskit.quantum_info import Statevector
+
+qreg_q = QuantumRegister(3, &#x27;q&#x27;)
+
+circuit = QuantumCircuit(qreg_q)
+
+# circuit.x(qreg_q[2])
+circuit.x(qreg_q[1])
+circuit.x(qreg_q[0])
+psi0L = r&quot;$|\psi_0\rangle $&quot;
+psi0 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi0L)
+circuit.h(qreg_q[2])
+psi1L = r&quot;$|\psi_1\rangle $&quot;
+psi1 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi1L)
+circuit.cx(qreg_q[1], qreg_q[2])
+psi2L = r&quot;$|\psi_2\rangle $&quot;
+psi2 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi2L)
+circuit.tdg(qreg_q[2])
+psi3L = r&quot;$|\psi_3\rangle $&quot;
+psi3 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi3L)
+circuit.cx(qreg_q[0], qreg_q[2])
+psi4L = r&quot;$|\psi_4\rangle $&quot;
+psi4 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi4L)
+circuit.t(qreg_q[2])
+psi5L = r&quot;$|\psi_5\rangle $&quot;
+psi5 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi5L)
+circuit.cx(qreg_q[1], qreg_q[2])
+psi6L = r&quot;$|\psi_6\rangle $&quot;
+psi6 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi6L)
+circuit.tdg(qreg_q[2])
+psi7L = r&quot;$|\psi_7\rangle $&quot;
+psi7 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi7L)
+circuit.cx(qreg_q[0], qreg_q[2])
+psi8L = r&quot;$|\psi_8\rangle $&quot;
+psi8 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi8L)
+circuit.tdg(qreg_q[1])
+circuit.t(qreg_q[2])
+psi9L = r&quot;$|\psi_9\rangle $&quot;
+psi9 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi9L)
+circuit.cx(qreg_q[0], qreg_q[1])
+circuit.h(qreg_q[2])
+psi10L = r&quot;$|\psi_{10}\rangle $&quot;
+psi10 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi10L)
+circuit.tdg(qreg_q[1])
+psi11L = r&quot;$|\psi_{11}\rangle $&quot;
+psi11 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi11L)
+circuit.cx(qreg_q[0], qreg_q[1])
+psi12L = r&quot;$|\psi_{12}\rangle $&quot;
+psi12 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi12L)
+circuit.t(qreg_q[0])
+circuit.s(qreg_q[1])
+psi13L = r&quot;$|\psi_{13}\rangle $&quot;
+psi13 = Statevector(circuit)
+circuit.barrier(qreg_q[0], qreg_q[1], qreg_q[2],label=psi13L)
+
+display(circuit.draw(&quot;mpl&quot;))
+print(&#x27;Circuit states:&#x27;)
+showState(psi0L, psi0)
+showState(psi1L, psi1)
+showState(psi2L, psi2)
+showState(psi3L, psi3)
+
+showState(psi4L, psi4)
+showState(psi5L, psi5)
+showState(psi6L, psi6)
+showState(psi7L, psi7)
+
+showState(psi8L, psi8)
+showState(psi9L, psi9)
+showState(psi10L, psi10)
+showState(psi11L, psi11)
+
+showState(psi10L, psi12)
+showState(psi11L, psi13)</code></pre><figure class="nb-figure"><img src="assets/notebooks/04-circuits-015-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Circuit states:</code></pre><div class="nb-output nb-math">\(|\psi_0\rangle\) \(=  |011\rangle\)</div><div class="nb-output nb-math">\(|\psi_1\rangle\) \(= \frac{\sqrt{2}}{2} |011\rangle+\frac{\sqrt{2}}{2} |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_2\rangle\) \(= \frac{\sqrt{2}}{2} |011\rangle+\frac{\sqrt{2}}{2} |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_3\rangle\) \(= \frac{\sqrt{2}}{2} |011\rangle+(\frac{1}{2} - \frac{i}{2}) |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_4\rangle\) \(= (\frac{1}{2} - \frac{i}{2}) |011\rangle+\frac{\sqrt{2}}{2} |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_5\rangle\) \(= (\frac{1}{2} - \frac{i}{2}) |011\rangle+(\frac{1}{2} + \frac{i}{2}) |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_6\rangle\) \(= (\frac{1}{2} + \frac{i}{2}) |011\rangle+(\frac{1}{2} - \frac{i}{2}) |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_7\rangle\) \(= (\frac{1}{2} + \frac{i}{2}) |011\rangle- \frac{\sqrt{2} i}{2} |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_8\rangle\) \(= - \frac{\sqrt{2} i}{2} |011\rangle+(\frac{1}{2} + \frac{i}{2}) |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_9\rangle\) \(= (- \frac{1}{2} - \frac{i}{2}) |011\rangle+(\frac{1}{2} + \frac{i}{2}) |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_{10}\rangle\) \(= (- \frac{\sqrt{2}}{2} - \frac{\sqrt{2} i}{2}) |101\rangle\)</div><div class="nb-output nb-math">\(|\psi_{11}\rangle\) \(= (- \frac{\sqrt{2}}{2} - \frac{\sqrt{2} i}{2}) |101\rangle\)</div><div class="nb-output nb-math">\(|\psi_{10}\rangle\) \(= (- \frac{\sqrt{2}}{2} - \frac{\sqrt{2} i}{2}) |111\rangle\)</div><div class="nb-output nb-math">\(|\psi_{11}\rangle\) \(=  |111\rangle\)</div></div>
+<div class="nb-cell"><pre><code class="language-python"># Qiskit provides the Toffoli gate
+from qiskit import QuantumCircuit
+qc = QuantumCircuit(3)
+qc.ccx(0,1,2)
+display(qc.draw(&#x27;mpl&#x27;))</code></pre><figure class="nb-figure"><img src="assets/notebooks/04-circuits-016-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<h3>4.2.8 Using Toffoli gate for multi-controlled gates</h3>
+<ul>
+<li>We have seen how to obtain controlled-\(U\) gates using decomposition of \(U\).</li>
+<li>We can use Toffoli gate along with controlled-\(U\) gate to construct multi-controlled-\(U\) gate.</li>
+<li>The following circuit implements \(C^3-H\) gate. \[|c_1c_2c_3\rangle|w_1w_2\rangle|t\rangle\xrightarrow{C^3-U}|c_1c_2c_3\rangle|w_1w_2\rangle(U^{c_1\cdot c_2\cdot c_3}|t\rangle)\]</li>
+<li>\(n\)-control requires additional \(n-2\) work qubits.</li>
+<li>The key is to store the checks on work qubits.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
+from numpy import pi
+from qiskit.quantum_info import Statevector
+
+qreg_q = QuantumRegister(6, &#x27;q&#x27;)
+
+circuit = QuantumCircuit(qreg_q)
+circuit.x([0, 1, 2, 3, 4, 5])
+psi0L = r&quot;$|\psi_0\rangle $&quot;
+psi0 = Statevector(circuit)
+circuit.barrier(qreg_q,label=psi0L)
+circuit.ccx(qreg_q[0], qreg_q[1], qreg_q[3])
+psi1L = r&quot;$|\psi_1\rangle $&quot;
+psi1 = Statevector(circuit)
+circuit.barrier(qreg_q,label=psi1L)
+circuit.ccx(qreg_q[2], qreg_q[3], qreg_q[4])
+psi2L = r&quot;$|\psi_2\rangle $&quot;
+psi2 = Statevector(circuit)
+circuit.barrier(qreg_q,label=psi2L)
+circuit.ch(qreg_q[4], qreg_q[5])
+psi3L = r&quot;$|\psi_3\rangle $&quot;
+psi3 = Statevector(circuit)
+circuit.barrier(qreg_q,label=psi3L)
+circuit.ccx(qreg_q[2], qreg_q[3], qreg_q[4])
+psi4L = r&quot;$|\psi_4\rangle $&quot;
+psi4 = Statevector(circuit)
+circuit.barrier(qreg_q,label=psi4L)
+circuit.ccx(qreg_q[0], qreg_q[1], qreg_q[3])
+psi5L = r&quot;$|\psi_5\rangle $&quot;
+psi5 = Statevector(circuit)
+circuit.barrier(qreg_q,label=psi5L)
+
+display(circuit.draw(&#x27;mpl&#x27;))
+print(&#x27;Circuit states:&#x27;)
+showState(psi0L, psi0)
+showState(psi1L, psi1)
+showState(psi2L, psi2)
+showState(psi3L, psi3)
+
+showState(psi4L, psi4)
+showState(psi5L, psi5)</code></pre><figure class="nb-figure"><img src="assets/notebooks/04-circuits-018-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Circuit states:</code></pre><div class="nb-output nb-math">\(|\psi_0\rangle\) \(=  |111111\rangle\)</div><div class="nb-output nb-math">\(|\psi_1\rangle\) \(=  |110111\rangle\)</div><div class="nb-output nb-math">\(|\psi_2\rangle\) \(=  |110111\rangle\)</div><div class="nb-output nb-math">\(|\psi_3\rangle\) \(= \frac{\sqrt{2}}{2} |010111\rangle- \frac{\sqrt{2}}{2} |110111\rangle\)</div><div class="nb-output nb-math">\(|\psi_4\rangle\) \(= \frac{\sqrt{2}}{2} |010111\rangle- \frac{\sqrt{2}}{2} |110111\rangle\)</div><div class="nb-output nb-math">\(|\psi_5\rangle\) \(= \frac{\sqrt{2}}{2} |011111\rangle- \frac{\sqrt{2}}{2} |111111\rangle\)</div></div>
+</section>

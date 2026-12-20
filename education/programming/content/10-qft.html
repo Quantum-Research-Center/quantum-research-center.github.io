@@ -1,0 +1,189 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/10-qft.ipynb" download>10-qft.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p></div>
+<section class="book-section" id="section-10-1" aria-labelledby="section-10-1-heading"><h2 id="section-10-1-heading">10.1 Quantum Fourier Transform</h2>
+<ul>
+<li>QFT is a unitary transform. </li>
+<li>Let \(N = 2^n\) and \(\omega = e^{\frac{2\pi i}{N}}\)</li>
+<li>
+<p>For \(n = 2\), \(\omega = i\)
+\[QFT_N = \frac{1}{\sqrt{2^n}}\sum_{x = 0}^{2^n-1}\sum_{y = 0}^{2^n-1}\omega^{xy}|x\rangle\langle y|\]
+\[QFT_N|y\rangle = \frac{1}{\sqrt{2^n}}\sum_{x = 0}^{2^n-1}\omega^{xy}|x\rangle\]</p>
+</li>
+<li>
+<p>For \(N = 2\), \(n = 1, \omega = e^{\frac{2\pi i}{2}} = -1\)
+\[QFT_2 = \frac{1}{\sqrt{2}}\sum_{x = 0}^{1}\sum_{y = 0}^{1}\omega^{xy}|x\rangle\langle y|=\frac{1}{\sqrt{2}}(|0\rangle\langle 0| + |0\rangle\langle 1| + |1\rangle\langle 0| - |1\rangle\langle 1|)=H\]</p>
+</li>
+</ul>
+<h3>10.1.1 Fast Fourier trick</h3>
+<ul>
+<li>Consider \(x\) and \(y\) to be bit strings representing states. \[\begin{align}|x\rangle|a\rangle &amp;= |2x + a\rangle\\|b\rangle|y\rangle &amp;= |2^{n-1}b + y\rangle\end{align}\]</li>
+<li>Recursive backtracking (\(n\geq 2\)) \[\begin{align*}
+QFT_n |2x + a\rangle = QFT_n|x\rangle|a\rangle &amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1\omega^{(2x+a)(2^{n-1}b + y)}|b2^{n-1} + y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1\omega^{(2^n xb+2xy+2^{n-1}ab + ay)}|b\rangle|y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1\omega^{2^n xb}\omega^{2xy}\omega^{2^{n-1}ab}\omega^{ay}|b\rangle|y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1(-1)^{ab}\omega^{2xy}\omega^{ay}|b\rangle|y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1(-1)^{ab}\omega^{2xy}\omega^{ay}|b\rangle|y\rangle\\
+&amp;= \frac{1}{\sqrt{2^n}}\sum_{y=0}^{2^{n-1} -1}\sum_{b=0}^1(-1)^{ab}\omega^{2xy}\omega^{ay}SWAP_{n-1,1}|y\rangle|b\rangle\\
+&amp;= SWAP_{n-1,1}\frac{1}{\sqrt{2^{n-1}}}\sum_{y=0}^{2^{n-1} -1}\omega^{2xy}\omega^{ay}|y\rangle\frac{1}{\sqrt{2}}\sum_{b=0}^1(-1)^{ab}|b\rangle\\
+&amp;= SWAP_{n-1,1}\frac{1}{\sqrt{2^{n-1}}}\sum_{y=0}^{2^{n-1} -1}\omega^{2xy}\omega^{ay}|y\rangle H|a\rangle\\
+&amp;= SWAP_{n-1,1}\cdot(I^{\otimes n-1}\otimes H)\frac{1}{\sqrt{2^{n-1}}}\sum_{y=0}^{2^{n-1} -1}\omega^{2xy}\omega^{ay}|y\rangle |a\rangle\\
+&amp;= SWAP_{n-1,1}\cdot(I^{\otimes n-1}\otimes H)\frac{1}{\sqrt{2^{n-1}}}\sum_{y=0}^{2^{n-1} -1}\omega^{2xy}CR_n|y\rangle |a\rangle\\
+&amp;= SWAP_{n-1,1}\cdot(I^{\otimes n-1}\otimes H)\cdot CR_{n}\cdot (QFT_{n-1}|x\rangle) |a\rangle\\
+\end{align*}\]</li>
+<li>\(QFT_n = SWAP_{n-1,1}\cdot(I^{\otimes n-1}\otimes H)\cdot CR_{n}\cdot (QFT_{n-1}\otimes I)\)</li>
+</ul>
+<h3>10.1.2 Phase gates</h3>
+<ul>
+<li>
+<p>The gates \(CR_n\) act as follows: \[|y\rangle|a\rangle\to \omega^{ay}|y\rangle|a\rangle\]
+\[\begin{align*}
+|y\rangle|a\rangle&amp;\to \omega^{ay}|y\rangle|a\rangle\\
+                  &amp;= \omega^{a(\sum_{k=0}^{n-2}y_k2^k)}|y_{n-2}2^{n-2}+\cdots+y_0\rangle|a\rangle\\
+                  &amp;= \otimes_{k=0}^{n-2}(\omega^{a\cdot 2^ky_k}|y_k\rangle)|a\rangle
+\end{align*}\]</p>
+</li>
+<li>
+<p>With \(n\geq 2, 0\leq k\leq n-2\), we can interpret that \(R_k\) acts on \(|a\rangle\) controlled by \(|y_k\rangle\). \[R_k = \begin{bmatrix}1 &amp; 0\\ 0 &amp; \omega^{2^k}\end{bmatrix}\]</p>
+</li>
+<li>In terms of \(R_k\) gates, we can obtain \(CR_n\) gate as \(R_k\) gates controlled by \(kth\) bit in \(y\) for every \(k\).</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python"># Create R gates
+from qiskit.circuit.library import UnitaryGate
+from qiskit.visualization import array_to_latex
+import numpy as np
+def Rk(k, n):
+    phase = 1j * 2 * np.pi / (2 ** (n - k))
+    if (n &lt; 2) or (k &lt; 0 ) or (k &gt; n - 2):
+        phase = 0
+    matrix = [[1, 0], [0, np.exp(phase)]]
+    # print(matrix)
+    lab = f&quot;$R_{n:d}^{k:d}$&quot;
+    gate = UnitaryGate(matrix, label=lab)
+    gate.name = f&quot;R{k:d}&quot;
+    display(array_to_latex(gate.to_matrix()))
+    return gate</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">Rk(3,5)
+Rk(0,2)</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; i  \\
+ \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; i  \\
+ \end{bmatrix}\]</div><pre class="nb-output"><code>Instruction(name=&#x27;R0&#x27;, num_qubits=1, num_clbits=0, params=[array([[1.000000e+00+0.j, 0.000000e+00+0.j],
+       [0.000000e+00+0.j, 6.123234e-17+1.j]])])</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+qc = QuantumCircuit(1)
+qc.x(0)
+newQc = qc.compose(Rk(2,5))
+display(newQc.draw(&quot;mpl&quot;))
+display(Statevector(newQc).draw(&quot;latex&quot;))
+</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; \frac{\sqrt{2}}{2} + \frac{\sqrt{2} i}{2}  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img src="assets/notebooks/10-qft-005-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><div class="nb-output nb-math">\[(\frac{\sqrt{2}}{2} + \frac{\sqrt{2} i}{2}) |1\rangle\]</div></div>
+<div class="nb-cell"><pre><code class="language-python"># Controlled Rk gates
+qcc = QuantumCircuit(2)
+qcc.h(0)
+qcc.x(1)
+cRk = Rk(2,5).control()
+newQcc = qcc.compose(cRk)
+display(newQcc.draw(&quot;mpl&quot;))
+display(Statevector(newQcc).draw(&quot;latex&quot;))</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; \frac{\sqrt{2}}{2} + \frac{\sqrt{2} i}{2}  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img src="assets/notebooks/10-qft-006-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |10\rangle+(\frac{1}{2} + \frac{i}{2}) |11\rangle\]</div></div>
+<div class="nb-cell"><pre><code class="language-python"># Construct CR_n gate: n control qubits and one target qubit |x&gt;|a&gt; here x is control and a is target
+def CRn(num_qubits):
+    if num_qubits &lt; 2:
+        qc0 = QuantumCircuit(num_qubits)
+        return qc0
+    # n = num_qubits - 2
+    qc = QuantumCircuit(num_qubits)
+    for k in range(num_qubits - 1):
+        print(k)
+        rk = Rk(k, num_qubits - 1)
+        crk = rk.control()
+        qc.compose(crk, [0, k + 1], inplace=True)
+        # display(qc.draw(&quot;mpl&quot;))
+    display(qc.draw(&quot;mpl&quot;))
+    crn = qc.to_gate(label=f&quot;$CR_{num_qubits:d}$&quot;)
+    crn.name = f&quot;CR{num_qubits:d}&quot;
+    return crn
+
+CRn(2)
+</code></pre><pre class="nb-output"><code>0</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; 1  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img src="assets/notebooks/10-qft-007-2.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Instruction(name=&#x27;CR2&#x27;, num_qubits=2, num_clbits=0, params=[])</code></pre></div>
+<h3>10.1.3 Swap gate</h3>
+<ul>
+<li>We need \(|y\rangle|b\rangle\to |b\rangle|y\rangle\)</li>
+<li>We can think of it as cyclic shift.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit.library import SwapGate
+def swapn(num_qubits):
+    print(num_qubits)
+    if num_qubits == 2:
+        qc2 = QuantumCircuit(num_qubits)
+        qc2.swap(0, 1)
+        return qc2
+    n = num_qubits - 1
+    qc = QuantumCircuit(num_qubits)
+    for k in range(n):
+        qc.swap(k, k + 1)
+    display(qc.draw(&quot;mpl&quot;))
+    lab = f&quot;$Swap_1^{num_qubits:d}$&quot;
+    gate = qc.to_gate(label=lab)
+    gate.name = &quot;Swapn&quot;
+    return gate
+
+swapn(4)</code></pre><pre class="nb-output"><code>4</code></pre><figure class="nb-figure"><img src="assets/notebooks/10-qft-009-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><pre class="nb-output"><code>Instruction(name=&#x27;Swapn&#x27;, num_qubits=4, num_clbits=0, params=[])</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">qc1 = QuantumCircuit(4)
+qc1.x(0)
+qc1.x(1)
+sn = swapn(4)
+display(Statevector(qc1).draw(&quot;latex&quot;))
+qc2 = qc1.compose(sn)
+display(Statevector(qc2).draw(&quot;latex&quot;))
+display(qc2.draw(&quot;mpl&quot;))
+</code></pre><pre class="nb-output"><code>4</code></pre><figure class="nb-figure"><img src="assets/notebooks/10-qft-010-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><div class="nb-output nb-math">\[|0011\rangle\]</div><div class="nb-output nb-math">\[|1001\rangle\]</div><figure class="nb-figure"><img src="assets/notebooks/10-qft-010-4.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<ul>
+<li>Now we have all the ingredients for recursive QFT.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit.library import HGate
+def QFT(num_qubits):
+    if num_qubits == 1:
+        qc1 = QuantumCircuit(1)
+        qc1.h(0)
+        return qc1
+    else:
+        qc = QuantumCircuit(num_qubits)
+        qft = QFT(num_qubits - 1)
+        qc.compose(qft, list(range(1,num_qubits)), inplace=True)
+        crn = CRn(num_qubits)
+        swn = swapn(num_qubits)
+        qc.compose(crn, inplace=True)
+        qc.h(0)
+        qc.compose(swn, inplace=True)
+        display(qc.draw(&quot;mpl&quot;))
+        return qc</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">QFT(4)</code></pre><pre class="nb-output"><code>0</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; 1  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img src="assets/notebooks/10-qft-013-2.png" alt="Figure produced by the code above" loading="lazy"></figure><pre class="nb-output"><code>2</code></pre><figure class="nb-figure"><img src="assets/notebooks/10-qft-013-4.png" alt="Figure produced by the code above" loading="lazy"></figure><pre class="nb-output"><code>0</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; i  \\
+ \end{bmatrix}\]</div><pre class="nb-output"><code>1</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; 1  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img src="assets/notebooks/10-qft-013-9.png" alt="Figure produced by the code above" loading="lazy"></figure><pre class="nb-output"><code>3</code></pre><figure class="nb-figure"><img src="assets/notebooks/10-qft-013-11.png" alt="Figure produced by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/10-qft-013-12.png" alt="Figure produced by the code above" loading="lazy"></figure><pre class="nb-output"><code>0</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; \frac{\sqrt{2}}{2} + \frac{\sqrt{2} i}{2}  \\
+ \end{bmatrix}\]</div><pre class="nb-output"><code>1</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; i  \\
+ \end{bmatrix}\]</div><pre class="nb-output"><code>2</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0  \\
+ 0 &amp;amp; 1  \\
+ \end{bmatrix}\]</div><figure class="nb-figure"><img src="assets/notebooks/10-qft-013-19.png" alt="Figure produced by the code above" loading="lazy"></figure><pre class="nb-output"><code>4</code></pre><figure class="nb-figure"><img src="assets/notebooks/10-qft-013-21.png" alt="Figure produced by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/10-qft-013-22.png" alt="Figure produced by the code above" loading="lazy"></figure><pre class="nb-output"><code>&lt;qiskit.circuit.quantumcircuit.QuantumCircuit at 0x793eb7e79b50&gt;</code></pre></div>
+</section>

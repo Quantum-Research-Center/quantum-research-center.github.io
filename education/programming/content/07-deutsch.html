@@ -1,0 +1,180 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/07-deutsch.ipynb" download>07-deutsch.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><div class="nb-cell"><pre><code class="language-python">from IPython.display import Latex
+def showState(label, state):
+    stateSource = state.draw(&quot;latex_source&quot;)
+    display(Latex(label + &quot; $= &quot; + stateSource + &quot;$&quot;))</code></pre></div></div>
+<section class="book-section" id="section-7-1" aria-labelledby="section-7-1-heading"><h2 id="section-7-1-heading">7.1 Boolean function \(f:\{0,1\}\to\{0,1\}\)</h2>
+<ul>
+<li>There are four possible functions.<ul>
+<li>\(f_0(0) = 0\) and \(f_0(1) = 0\), equivalently \(f(x) = 0\)</li>
+<li>\(f_1(0) = 1\) and \(f_1(1) = 1\), equivalently \(f(x) = 1\)</li>
+<li>\(f_2(0) = 0\) and \(f_2(1) = 1\), equivalently \(f(x) = x\)</li>
+<li>\(f_3(0) = 1\) and \(f_3(1) = 0\), equivalently \(f(x) = \bar{x}\)</li>
+</ul>
+</li>
+<li>We need a quantum circuit for each possible function.</li>
+<li>Notice that \(f_0\) and \(f_1\) are <strong>constant</strong> and \(f_2\) and \(f_3\) are <strong>balanced</strong> functions.</li>
+</ul>
+</section>
+<section class="book-section" id="section-7-2" aria-labelledby="section-7-2-heading"><h2 id="section-7-2-heading">7.2 Deutsch Problem</h2>
+<ul>
+<li>Suppose that one of the four Boolean functions is chosen at random, say \(f\).</li>
+<li>Is \(f\) constant or balanced?</li>
+</ul>
+<h3>7.2.1 Classical solution</h3>
+<ul>
+<li>We have to compute \(f\) for both inputs \(x = 0\) and \(x = 1\).</li>
+</ul>
+</section>
+<section class="book-section" id="section-7-3" aria-labelledby="section-7-3-heading"><h2 id="section-7-3-heading">7.3 Oracles for functions</h2>
+<ul>
+<li>We have seen that in reversible computation of a Boolean function \(f\), we required a circuit for \((x, y)\to(x, f(x))\).</li>
+<li>For quantum computation, we need a unitary transformation such that \[|x\rangle|y\rangle\xrightarrow{U_f}|x\rangle|y\oplus f(x)\rangle\]</li>
+<li>Often for analysis, the quantum circuit implementation of \(U_f\) is not given and taken as an <strong>oracle</strong>.</li>
+<li>But it is necessary to construct this oracle to solve any practical problem.</li>
+</ul>
+<h4>Different types of oracles</h4>
+<ul>
+<li>Multiplication (mod N): \(\ket{x}\to \ket{ax}\)</li>
+<li>Amplitude embedding (\(\vec{v}\)): \(\ket{0}\to \sum_i v_i\ket{i}\)</li>
+</ul>
+<h4>Quantum oracle</h4>
+<ul>
+<li>Use two qubits, one for \(x\) and another for \(f(x)\)</li>
+<li>If \(k = 0\), construct \(f_0\): set \(x = 0\), \(y = 0\), do nothing</li>
+<li>If \(k = 1\), construct \(f_1\): set \(x = 0\), \(y = 0\), apply \(X\) gate to \(y\)</li>
+<li>If \(k = 2\), construct \(f_2\): set \(x = 0\), \(y = 0\), apply CNOT gate to \(y\) controlled by \(x\)</li>
+<li>If \(k = 3\), construct \(f_3\); set \(x = 0\), \(y = 0\), apply \(X\) gate to \(y\), and then CNOT gate to \(y\) controlled by \(x\)</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+def oracle(k):
+    qc = QuantumCircuit(2)
+    if k % 2 == 1:
+        qc.x(1)
+    if k &gt;= 2:
+        qc.cx(0, 1)
+    return qc
+# def oracle(k):
+#     k = k % 4
+#     if k == 0:
+#         qc = QuantumCircuit(2)
+#         return qc
+#     if k == 1:
+#         qc = QuantumCircuit(2)
+#         qc.x(1)
+#         return qc
+#     if k == 2:
+#         qc = QuantumCircuit(2)
+#         qc.cx(0, 1)
+#         return qc
+#     if k == 3:
+#         qc = QuantumCircuit(2)
+#         qc.x(1)
+#         qc.cx(0, 1)
+#         return qc
+display(oracle(0).draw(&quot;mpl&quot;))
+display(oracle(1).draw(&quot;mpl&quot;))
+display(oracle(2).draw(&quot;mpl&quot;))
+display(oracle(3).draw(&quot;mpl&quot;))</code></pre><figure class="nb-figure"><img src="assets/notebooks/07-deutsch-007-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/07-deutsch-007-1.png" alt="Circuit drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/07-deutsch-007-2.png" alt="Circuit drawn by the code above" loading="lazy"></figure><figure class="nb-figure"><img src="assets/notebooks/07-deutsch-007-3.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<h3>7.3.1 Quantum Parallelism</h3>
+<ul>
+<li>Because we are implementing function computation as a unitary transform \(U_f\), it can be applied to a general input state, say \(a|x_1\rangle + b|x_2\rangle\)
+    \[U_f(a|x_1\rangle + b|x_2\rangle)|y\rangle = a|x_1\rangle|y\oplus f(x_1)\rangle + b|x_2\rangle|y\oplus f(x_2)\rangle\]</li>
+<li>In a single use of \(U_f\), \(f\) is computed at all input components.</li>
+<li>If the input state is linear combination of all possible input \(x\), then a single use of \(U_f\) can compute \(f\) on all such inputs.
+    \[U_f\sum_x a_x |x\rangle|y\rangle = \sum_x a_x |x\rangle|y\oplus f(x)\rangle\]</li>
+<li><strong>For any oracle \(U_f\) of a Boolean function \(f\), \(|x\rangle|-\rangle\) are its eigenvectors with eigenvalue \((-1)^{f(x)}\)</strong>
+                        \[U_f|x\rangle|-\rangle = (-1)^{f(x)}|x\rangle|-\rangle\]<ul>
+<li>Proof: \[\begin{align*}
+    U_f|x\rangle|-\rangle &amp;=U_f|x\rangle\left[\frac{|0\rangle - |1\rangle}{\sqrt{2}}\right]\\
+    &amp;= \left[\frac{|x\rangle|f(x)\rangle - |x\rangle|1\oplus f(x)\rangle}{\sqrt{2}}\right]\\
+    &amp;= |x\rangle\left[\frac{|f(x)\rangle - |1\oplus f(x)\rangle}{\sqrt{2}}\right]\\
+    &amp;= |x\rangle\left[(-1)^{f(x)}\frac{|0\rangle - |1\rangle}{\sqrt{2}}\right]\\
+    &amp;= (-1)^{f(x)}|x\rangle|-\rangle
+    \end{align*}\]</li>
+</ul>
+</li>
+<li>This is also known as <strong>phase kick-back</strong>.</li>
+<li>This observation is a key strategy in Deutsch algorithm.</li>
+</ul>
+</section>
+<section class="book-section" id="section-7-4" aria-labelledby="section-7-4-heading"><h2 id="section-7-4-heading">7.4 Deutsch&#x27;s algorithm</h2>
+<p>\[\begin{align}
+|\psi_0\rangle &amp;= |0\rangle|1\rangle\\
+\xrightarrow[H]{H}&amp;\left[\frac{|0\rangle + |1\rangle}{\sqrt{2}}\right]|-\rangle\\
+= &amp;\frac{1}{\sqrt{2}}\left[|0\rangle|-\rangle + |1\rangle|-\rangle\right]\\
+= &amp;\frac{1}{\sqrt{2}}\sum_x |x\rangle|-\rangle\\
+\xrightarrow{U_f}&amp;\frac{1}{\sqrt{2}}\sum_x (-1)^{f(x)}|x\rangle|-\rangle\\
+=&amp;\begin{cases}
+\pm |+\rangle|-\rangle &amp; \text{if }f(0) = f(1)\\
+\pm |-\rangle|-\rangle &amp; \text{if }f(0) \neq f(1)\\
+\end{cases}\\
+\xrightarrow{H}&amp;\begin{cases}
+\pm |0\rangle|-\rangle &amp; \text{if }f(0) = f(1)\\
+\pm |1\rangle|-\rangle &amp; \text{if }f(0) \neq f(1)\\
+\end{cases}\\
+\xrightarrow{measure~1}&amp;\begin{cases}
+constant &amp; \text{if outcome is } 0\\
+balanced &amp; \text{if outcome is } 1\\
+\end{cases}\\
+\end{align}\]</p>
+<div class="nb-cell"><pre><code class="language-python">import numpy as np
+# Choose a random function as oracle
+def deutsch_oracle():
+    k = np.random.randint(0, 4)
+    uf = oracle(k)
+    return uf</code></pre></div>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit#, Aer, execute
+from qiskit.quantum_info import Statevector
+from qiskit.circuit import BoxOp
+
+U_f = deutsch_oracle()
+
+# deutsch()
+
+def deutsch_state():
+    qc = QuantumCircuit(2, 1)
+    qc.x(1)                   # Set |1⟩ on target qubit
+    ket_0 = Statevector(qc)
+    lab_ket_0 = r&quot;$|\psi_0\rangle$&quot;
+    qc.barrier(label=lab_ket_0)
+    qc.h([0, 1])              # Hadamard on both qubits
+    ket_1 = Statevector(qc)
+    lab_ket_1 = r&quot;$|\psi_1\rangle$&quot;
+    qc.barrier(label=lab_ket_1)
+    # Attach oracle (choose &#x27;balanced&#x27; or &#x27;constant&#x27;)
+    Uf = U_f #BoxOp(ufgate, label=&quot;$U_f$&quot;)
+    qc.compose(Uf, inplace=True)
+    ket_2 = Statevector(qc)
+    lab_ket_2 = r&quot;$|\psi_2\rangle$&quot;
+    qc.barrier(label=lab_ket_2)
+    qc.h(0)                   # Hadamard on first (input) qubit
+    ket_3 = Statevector(qc)
+    lab_ket_3 = r&quot;$|\psi_3\rangle$&quot;
+    qc.barrier(label=lab_ket_3)
+    qc.measure(0, 0)          # Measure input qubit
+    outcomes, ket_4 = ket_3.measure([0]) # consider ideal measurement of statevector separately
+    lab_ket_4 = r&quot;$|\psi_4\rangle$&quot;
+    qc.barrier(label=lab_ket_4)
+    display(qc.draw(&quot;mpl&quot;))
+    print(&#x27;Circuit states:&#x27;)
+    showState(lab_ket_0, ket_0)
+    showState(lab_ket_1, ket_1)
+    showState(lab_ket_2, ket_2)
+    showState(lab_ket_3, ket_3)
+    print(outcomes)
+    if outcomes == &#x27;0&#x27;:
+        print(&quot;Constant&quot; )
+    else:
+        print(&quot;Balanced&quot;)
+    showState(lab_ket_4, ket_4)
+
+deutsch_state()
+# Run and display result
+# backend = Aer.get_backend(&#x27;aer_simulator&#x27;)
+# job = execute(qc, backend, shots=1024)
+# counts = job.result().get_counts(qc)
+# print(counts)
+# plot_histogram(counts)
+</code></pre><figure class="nb-figure"><img src="assets/notebooks/07-deutsch-011-0.png" alt="Histogram produced by the code above" loading="lazy"></figure><pre class="nb-output"><code>Circuit states:</code></pre><div class="nb-output nb-math">\(|\psi_0\rangle\) \(=  |10\rangle\)</div><div class="nb-output nb-math">\(|\psi_1\rangle\) \(= \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle- \frac{1}{2} |10\rangle- \frac{1}{2} |11\rangle\)</div><div class="nb-output nb-math">\(|\psi_2\rangle\) \(= - \frac{1}{2} |00\rangle- \frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\)</div><div class="nb-output nb-math">\(|\psi_3\rangle\) \(= - \frac{\sqrt{2}}{2} |00\rangle+\frac{\sqrt{2}}{2} |10\rangle\)</div><pre class="nb-output"><code>0
+Constant</code></pre><div class="nb-output nb-math">\(|\psi_4\rangle\) \(= - \frac{\sqrt{2}}{2} |00\rangle+\frac{\sqrt{2}}{2} |10\rangle\)</div></div>
+</section>

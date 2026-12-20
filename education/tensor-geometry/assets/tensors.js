@@ -168,7 +168,7 @@
       const us = [u[0], -u[1]], ms = [u[1], u[0]];
       const qx = cx + 95 * ms[0], qy = cy + 95 * ms[1];
       const at = t => [qx + S * (t - (gx * u[0] + gy * u[1])) * us[0], qy + S * (t - (gx * u[0] + gy * u[1])) * us[1]];
-      const [x1, y1] = at(lo - 1.2), [x2, y2] = at(hi + 1.2);
+      const [x1, y1] = at(lo - 0.6), [x2, y2] = at(hi + 0.6);
       g.append(el('line', { class: 'tg-axis', x1, y1, x2, y2 }));
       const [r1x, r1y] = at(lo), [r2x, r2y] = at(hi);
       g.append(el('line', { class: 'tg-range', x1: r1x, y1: r1y, x2: r2x, y2: r2y }));
@@ -215,7 +215,60 @@
     draw();
   }
 
-  const KINDS = { slices, cuts, border, widths, ratio };
+  // Section 8.3, equation (1.1), specialized to the binary diagonal on a unit triangle.
+  function stability(fig) {
+    const inputs = [...fig.querySelectorAll('input')];
+    const status = fig.querySelector('[data-tg-status]');
+    const bound = fig.querySelector('[data-bound]');
+    const bar = fig.querySelector('[data-fill]');
+    function draw() {
+      const values = {};
+      for (const input of inputs) {
+        values[input.name] = input.valueAsNumber;
+        input.closest('label').querySelector('output').value = input.value;
+      }
+      const {copies, error, bits, power, choices} = values;
+      const eta = Math.log2(1 + 3 * error / 100) + bits / (bits + power);
+      const sumLoss = 1.5 * choices / copies;
+      const info = 'Combined error parameter ' + eta.toFixed(3) + '. ';
+      const applicable = eta < 1;
+      const loss = applicable ? (3 * eta + 1.5 * Math.log2(3) / copies) / (1 - eta) : 0;
+      const minimum = applicable ? Math.max(0, 1.5 - loss - sumLoss) : 0;
+      bar.style.width = (100 * minimum / 1.5) + '%';
+      bound.textContent = applicable ? minimum.toFixed(3) : 'N/A';
+      status.textContent = info + (applicable
+        ? 'Loss from estimate ' + loss.toFixed(3) + ', from ' + (choices === 0 ? 'one summand ' : (2 ** choices) + ' summands ') + sumLoss.toFixed(3) + '. Bound per copy ' + minimum.toFixed(3) + '.'
+        : 'The estimate requires a combined parameter below one.');
+    }
+    fig.addEventListener('input', draw);
+    draw();
+  }
+
+  function detour(fig) {
+    const height = fig.querySelector('[name="height"]');
+    const polygon = fig.querySelector('polygon');
+    const route = fig.querySelector('.tg-range');
+    const site = fig.querySelector('circle:last-child');
+    const status = fig.querySelector('[data-tg-status]');
+    function draw() {
+      const h = Math.sqrt(3) / 2 * height.valueAsNumber / 100;
+      const y = 150 - 100 * h;
+      const via = 2 * Math.hypot(0.5, h);
+      const extra = (via - 1) / 2;
+      polygon.setAttribute('points', '50,150 100,' + y + ' 150,150');
+      route.setAttribute('d', 'M50 150L100 ' + y + 'L150 150');
+      site.setAttribute('cy', y);
+      fig.querySelector('output').value = height.value;
+      fig.querySelector('[data-via]').textContent = via.toFixed(3);
+      fig.querySelector('[data-extra]').textContent = extra.toFixed(3);
+      status.textContent = 'Height ' + h.toFixed(3) + '. Extra price ' + extra.toFixed(3) +
+        ' per bit. Total price ' + (1 + extra).toFixed(3) + '.';
+    }
+    height.addEventListener('input', draw);
+    draw();
+  }
+
+  const KINDS = { slices, cuts, border, widths, ratio, stability, detour };
   const start = () => {
     for (const fig of document.querySelectorAll('figure[data-tg]')) {
       const run = KINDS[fig.dataset.tg];

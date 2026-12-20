@@ -1,0 +1,211 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/01-introduction.ipynb" download>01-introduction.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p></div>
+<section class="book-section" id="section-1-1" aria-labelledby="section-1-1-heading"><h2 id="section-1-1-heading">1.1 Contents</h2>
+<ul>
+<li>What is Quantum Programming?</li>
+<li>Practical problems and applications</li>
+<li>About the course</li>
+<li>Quantum mechanics review</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-2" aria-labelledby="section-1-2-heading"><h2 id="section-1-2-heading">1.2 Quantum Programming</h2>
+<ul>
+<li>Quantum programming is the process of designing sequences of <strong>unitary transformations</strong> (gates) to manipulate the <strong>probability amplitudes</strong> of a quantum system to solve a computational problem.</li>
+<li>Qiskit is a python library, developed by IBM, that can be used to code quantum algorithms which can be <em>run</em> on a quantum computer.</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-3" aria-labelledby="section-1-3-heading"><h2 id="section-1-3-heading">1.3 Languages</h2>
+<p><a href="https://en.wikipedia.org/wiki/Quantum_programming">#Languages</a></p>
+<h4>Imperative languages</h4>
+<ul>
+<li>Ket : similar to python</li>
+<li>Q#</li>
+<li>Silq</li>
+<li>...</li>
+</ul>
+<h4>Functional languages</h4>
+<ul>
+<li>Quipper : based on Haskell</li>
+<li>QPL</li>
+<li>QML</li>
+<li>...</li>
+</ul>
+<h4>Software Development Kits</h4>
+<ul>
+<li>Qiskit : python (IBM)</li>
+<li>Cirq : python (Google)</li>
+<li>Quantum Development Kit : Q# (Microsoft)</li>
+<li>...</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-4" aria-labelledby="section-1-4-heading"><h2 id="section-1-4-heading">1.4 History</h2>
+<h4>Theory</h4>
+<ul>
+<li>1980 : Quantum Turing Machine by Paul Benioff</li>
+<li>1982 : Quantum computers for simulation by Richard Feynman</li>
+<li>1985 : Universal quantum computer by David Deutsch</li>
+<li>1989 : Quantum Circuit Model by David Deutsch</li>
+</ul>
+<h4>Algorithms</h4>
+<ul>
+<li>1985 : Deutsch algorithm</li>
+<li>1994 : Quantum Fourier Transform by Peter Shor</li>
+<li>1996 : Quantum Search by Lov Grover</li>
+</ul>
+<h4>Experiments</h4>
+<ul>
+<li>1998 : Deutsch-Jozsa algorithm using NMR by IBM and Oxford</li>
+<li>2001 : Shor's algorithm to factor 15 using NMR by IBM and Stanford</li>
+<li>2007-09 : Transmon qubits at Yale</li>
+<li>2011 : Quantum Annealing by D-Wave</li>
+</ul>
+<h4>Circuit Languages</h4>
+<ul>
+<li>1998 : QCL by Bernhard Ömer</li>
+<li>2013 : Quipper</li>
+<li>2016 : IBM circuit composer </li>
+<li>2017 : OpenQASM by IBM</li>
+</ul>
+<h4>SDKs</h4>
+<ul>
+<li>2017 : Qiskit by IBM, Q# by Microsoft, Forest by Rigetti</li>
+<li>2018 : Cirq by Google, PennyLane by Xanadu</li>
+<li>2020-21 : Braket by Amazon</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-5" aria-labelledby="section-1-5-heading"><h2 id="section-1-5-heading">1.5 Structure of Quantum programming</h2>
+<p><a href="https://quantum.cloud.ibm.com/docs/en/tutorials/hello-world">Hello World</a></p>
+<h4>1. Ideal circuit</h4>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.quantum_info import SparsePauliOp
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime.executor_estimator import Estimator
+ 
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+qc.draw(&quot;mpl&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/01-introduction-006-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<h4>2. Hardware specific transpilation</h4>
+<div class="nb-cell"><pre><code class="language-python">from qiskit_ibm_runtime.fake_provider import FakeBelemV2
+backend = FakeBelemV2()
+estimator = Estimator(mode=backend)
+ 
+# Convert to an ISA circuit and layout-mapped observables.
+pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
+isa_circuit = pm.run(qc)
+ 
+isa_circuit.draw(&quot;mpl&quot;, idle_wires=False)</code></pre><figure class="nb-figure"><img src="assets/notebooks/01-introduction-008-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<h4>3. Execute on simulator or quantum processor</h4>
+<div class="nb-cell"><pre><code class="language-python">observables_labels = [&quot;IZ&quot;, &quot;IX&quot;, &quot;ZI&quot;, &quot;XI&quot;, &quot;ZZ&quot;, &quot;XX&quot;]
+observables = [SparsePauliOp(label) for label in observables_labels]
+mapped_observables = [
+    observable.apply_layout(isa_circuit.layout) for observable in observables
+]
+ 
+job = estimator.run([(isa_circuit, mapped_observables)])
+result = job.result()
+ 
+# This is the result of the entire submission.  You submitted one Pub,
+# so this contains one inner result (and some metadata of its own).
+ 
+job_result = job.result()
+ 
+# This is the result from our single pub, which had six observables,
+# so contains information on all five.
+ 
+pub_result = job.result()[0]</code></pre></div>
+<h4>4. Analyze the results</h4>
+<div class="nb-cell"><pre><code class="language-python"># Plot the result
+ 
+from matplotlib import pyplot as plt
+values = pub_result.data.evs
+errors = pub_result.data.stds
+ 
+# plotting graph
+plt.plot(observables_labels, values, &quot;-o&quot;)
+plt.xlabel(&quot;Observables&quot;)
+plt.ylabel(&quot;Values&quot;)
+plt.show()</code></pre><figure class="nb-figure"><img src="assets/notebooks/01-introduction-012-0.png" alt="Figure produced by the code above" loading="lazy"></figure></div>
+<h3>1.5.1 Practical problems (NISQ: Noisy Intermediate-Scale Quantum)</h3>
+<ul>
+<li>Topology : Cross-talk</li>
+<li>Decoherence and gate noise</li>
+<li>Measurement error</li>
+<li>Specific basis gate</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-6" aria-labelledby="section-1-6-heading"><h2 id="section-1-6-heading">1.6 Types of applications</h2>
+<ul>
+<li>Fourier transform based : Shor's factoring</li>
+<li>Amplitude amplification : Grover's search</li>
+<li>Parameterize quantum circuits<ul>
+<li>Simulation</li>
+<li>Optimization</li>
+<li>Machine learning</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-7" aria-labelledby="section-1-7-heading"><h2 id="section-1-7-heading">1.7 About the Course</h2>
+<ul>
+<li>Review Quantum Mechanics (Dirac notation)</li>
+<li>Qiskit</li>
+<li>Projects</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-8" aria-labelledby="section-1-8-heading"><h2 id="section-1-8-heading">1.8 Qiskit</h2>
+<ul>
+<li>Circuit composer</li>
+<li>Python</li>
+<li>Jupyter notebook</li>
+<li>SDK</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-9" aria-labelledby="section-1-9-heading"><h2 id="section-1-9-heading">1.9 Toy Example</h2>
+<h3>1.9.1 A Quantum die</h3>
+<ul>
+<li>A die has 6 faces. When a rolled die lands, the top face can be 1, 2, 3, 4, 5 or 6.</li>
+<li>We say that a landed die can be in one of the face states \(\ket{1},\ket{2},\dots,\ket{6}\).</li>
+<li>The state of the die before it has landed will be written as \[\ket{\psi}=\frac{1}{\sqrt{6}}\left(\ket{1} + \ket{2} + \ket{3} + \ket{4} + \ket{5} + \ket{6}\right)\]</li>
+<li>When it lands, with probability \(\frac{1}{6}\), the state collapses to one of the face states.</li>
+</ul>
+<h3>1.9.2 Two Quantum Dice</h3>
+<ul>
+<li>Imagine rolling two quantum dice. There are 36 possible outcomes \[\{1,2,3,4, 5, 6\}\times \{1,2,3,4, 5, 6\}\]</li>
+<li>We say that landed dice are in one of the face states \(\ket{11}, \ket{12},\dots \ket{66}\).</li>
+<li>The state of the dice before they have landed will be written as \[\ket{\psi}=\frac{1}{\sqrt{6}}\left(\ket{1} + \ket{2} + \cdots + \ket{6}\right)\otimes\frac{1}{\sqrt{6}}\left(\ket{1} + \ket{2} + \cdots + \ket{6}\right)\]</li>
+<li>At this point, we can allow either both to land or only one to land. Say the second one landed and the outcome was \(\ket{4}\). Then the state will be \[\ket{\phi} = \frac{1}{\sqrt{6}}\left(\ket{1} + \ket{2} + \cdots + \ket{6}\right)\otimes \ket{4}\]</li>
+</ul>
+<h3>1.9.3 Connected Dice</h3>
+<ul>
+<li>Now suppose the two dice are glued together at faces with value 1 with the same orientation of other faces. (Assume 6 is at opposite end and we only roll horizontally).</li>
+<li>In such a case, the state of un-rolled dice will be written as \[\ket{\psi} = \frac{1}{2}\left(\ket{22} + \ket{33} + \ket{44} + \ket{55} \right)\]</li>
+<li>At this point, if 2nd die is allowed to land, and outcome is say \(\ket{4}\), then the 1st one also lands in \(\ket{4}\), i.e. the final states becomes \[\ket{\phi} = \ket{44}\]</li>
+<li>Notice that \(\ket{\psi}\) can not be expressed as \(\ket{\psi_1}\otimes\ket{\psi_2}\).</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-10" aria-labelledby="section-1-10-heading"><h2 id="section-1-10-heading">1.10 Quantum description</h2>
+<ul>
+<li>State of a quantum die lie in a Hilbert space \(\mathcal{H}\) of dimension 6.</li>
+<li>Face is an observable.</li>
+<li>Measurement is the process of letting the die land and read the outcome.</li>
+<li>Evolution is process of rolling the die.</li>
+</ul>
+</section>
+<section class="book-section" id="section-1-11" aria-labelledby="section-1-11-heading"><h2 id="section-1-11-heading">1.11 Quantum Mechanics</h2>
+<h4>Postulate 1</h4>
+<ul>
+<li>At any time, the state of an isolated system is described by a unit vector in a Hilbert space.</li>
+</ul>
+<h4>Postulate 2</h4>
+<ul>
+<li>Evolution of the state of an isolated system is determined by a (time evolution) unitary operator. </li>
+</ul>
+<h4>Postulate 3</h4>
+<ul>
+<li>Measurement of an observable projects the state to one of the eigenspaces of the observable with probability given by the modulus square of the corresponding component.</li>
+</ul>
+<h4>Postulate 4</h4>
+<ul>
+<li>The Hilbert spaces of two systems are provided by the tensor product of Hilbert spaces of individual systems.</li>
+</ul>
+</section>

@@ -206,19 +206,19 @@
   {
     "stem": "06-euclidean-prices",
     "title": "Euclidean Prices",
-    "question": "Can a wire cost exactly its length?",
+    "question": "How does the price of a shared bit change when a third party receives its label?",
     "prerequisites": "Chapters 4 and 5.",
     "example": "The equilateral triangle, and a tripod with three equal arms.",
-    "method": "Compare the perimeter of the triangle of wires with the price of the diagonal tensor; their ratio bounds the exponent.",
-    "pitfall": "No Euclidean triangle proves more than ω ≥ 2: a Euclidean diagonal tensor costs as much as the tripod that carries its distances.",
+    "method": "Compare a triangle with its reflection, then price their sum by adding the three edge segments.",
+    "pitfall": "A spectral point on three sites need not extend to a compatible system on the whole plane.",
     "sections": [
       {
         "id": "section-6-1",
         "number": "6.1",
         "title": "Prices on placed tensors",
         "subsections": [
-          "What is claimed",
-          "Moving an index costs its distance"
+          "Compatible spectral prices",
+          "Moving an index"
         ]
       },
       {
@@ -226,17 +226,17 @@
         "number": "6.2",
         "title": "The width is forced",
         "subsections": [
-          "Bounds that hold for any prices",
-          "Extending a diagonal"
+          "The triangle and its reflection",
+          "The price of an extra copy"
         ]
       },
       {
         "id": "section-6-3",
         "number": "6.3",
-        "title": "Every triangle gives two, and the tripod",
+        "title": "Triangles and tripods",
         "subsections": [
           "Euclidean triangles",
-          "What is claimed about nine fourths"
+          "The nine-fourths claim"
         ]
       }
     ],
@@ -284,18 +284,18 @@
   {
     "stem": "08-arithmetic",
     "title": "Arithmetic Tensor Geometry",
-    "question": "Which rank bounds survive two kinds of error at once?",
-    "prerequisites": "Chapters 5 and 6; integers, determinants, and the numbers a + b√2.",
+    "question": "How much wire capacity must remain when two kinds of error are allowed?",
+    "prerequisites": "Chapters 5 and 6, matrix determinants and singular values.",
     "example": "A flattening approximated up to a small error and an error divisible by a power of two; the little Coppersmith–Winograd tensor.",
-    "method": "Bound one minor from below by divisibility and from above by its size, and play the two bounds against each other.",
-    "pitfall": "Cut ranks are robust under both errors but cannot see that a sum of three wires is cheaper than the diagonal tensor on three parties.",
+    "method": "First compare the size and divisibility of a minor. Then derive a rate from the announced finite estimate for spectral prices.",
+    "pitfall": "The spectral systems agree on the target but may give the approximation different prices.",
     "sections": [
       {
         "id": "section-8-1",
         "number": "8.1",
         "title": "Two kinds of error",
         "subsections": [
-          "Small at one place, large at another",
+          "Size and divisibility",
           "A rank bound that survives both errors"
         ]
       },
@@ -313,7 +313,8 @@
         "number": "8.3",
         "title": "The two-error bound",
         "subsections": [
-          "What is claimed",
+          "The finite estimate",
+          "From a finite bound to a rate",
           "Field traces"
         ]
       }

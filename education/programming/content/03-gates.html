@@ -1,0 +1,313 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/03-gates.ipynb" download>03-gates.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><div class="nb-cell"><pre><code class="language-python">from IPython.display import Latex
+def showState(label, state):
+    stateSource = state.draw(&quot;latex_source&quot;)
+    display(Latex(label + &quot; $= &quot; + stateSource + &quot;$&quot;))</code></pre></div></div>
+<section class="book-section" id="section-3-1" aria-labelledby="section-3-1-heading"><h2 id="section-3-1-heading">3.1 Linear transformations</h2>
+<ul>
+<li>A transformation \(T : V\to V\) is linear if 
+        \[T(a\ket{\psi} + b\ket{\phi}) = aT(\ket{\psi}) + bT(\ket{\phi})\]</li>
+<li>
+<p>For any state \(\ket{\psi} = a\ket{0} + b\ket{1}\), we have
+\[T(\ket{\psi}) = aT(\ket{0}) + bT(\ket{1})\]</p>
+</li>
+<li>
+<p>Hence it is sufficient to specify the action of \(T\) on the basis vectors.</p>
+</li>
+<li>For example, consider a transformation \(H\) defined as \[\begin{aligned}
+        H(\ket{0}) &amp;= \frac{\ket{0} + \ket{1}}{\sqrt{2}} = \ket{+} \\
+        H(\ket{1}) &amp;= \frac{\ket{0} - \ket{1}}{\sqrt{2}} = \ket{-}
+        \end{aligned}\]</li>
+<li>In quantum mechanics, transformations are called <strong>operators</strong>.</li>
+<li>We often write \(T(\ket{\psi})\) as \(T\ket{\psi}\) and say that operator \(T\) is acting on ket \(\ket{\psi}\).</li>
+</ul>
+<h3>3.1.1 Writing an operator in outer product notation</h3>
+<ul>
+<li>Suppose an operator acts on a basis as follows \[\begin{aligned}
+        T\ket{0} &amp;= \ket{\psi_0} \\
+        T\ket{1} &amp;= \ket{\psi_1}
+        \end{aligned}\]</li>
+<li>Then we can write \(T\) as \[T = \vert \psi_0\rangle\langle 0\vert  + \vert \psi_1\rangle\langle 1\vert\]</li>
+<li>Such that 
+        \[\begin{aligned}
+        T\ket{0} &amp;= (\vert \psi_0\rangle\langle 0\vert  + \vert \psi_1\rangle\langle 1\vert )\ket{0} = \vert \psi_0\rangle\langle 0\vert \ket{0} + \vert \psi_1\rangle\langle 1\vert \ket{0} = \ket{\psi_0}\\
+        T\ket{1} &amp;= (\vert \psi_0\rangle\langle 0\vert  + \vert \psi_1\rangle\langle 1\vert )\ket{1} = \vert \psi_0\rangle\langle 0\vert \ket{1} + \vert \psi_1\rangle\langle 1\vert \ket{1} = \ket{\psi_1}
+        \end{aligned}\]</li>
+<li>Alternatively, we can write 
+\[\begin{aligned}
+T &amp;= a\vert 0\rangle\langle 0\vert  + b\vert 0\rangle\langle 1\vert  + c\vert 1\rangle\langle 0\vert  + d\vert 1\rangle\langle 1\vert \\ 
+  &amp;= \begin{bmatrix}
+        a &amp; b\\ 
+        c &amp; d 
+      \end{bmatrix}
+\end{aligned}\]</li>
+</ul>
+<h3>3.1.2 Adjoint of an operator \(T^\dagger\)</h3>
+<ul>
+<li>Recall dual of a ket is bra \(\bra{\psi} = \ket{\psi}^\dagger\) (column \(\to\) row with conjugation)</li>
+<li>Similarly, we can define dual (called adjoint) of an operator.</li>
+<li>But, first dual of an outer product needs to be defined which is \[\vert \psi\rangle\langle \phi\vert ^\dagger = \vert \phi\rangle\langle \psi\vert\]</li>
+<li>Now adjoint of \(T = a\vert 0\rangle\langle 0\vert  + b\vert 0\rangle\langle 1\vert  + c\vert 1\rangle\langle 0\vert  + d\vert 1\rangle\langle 1\vert\) is defined as \[\begin{aligned} T^\dagger &amp;= a^*\vert 0\rangle\langle 0\vert  + b^*\vert 1\rangle\langle 0\vert  + c^*\vert 0\rangle\langle 1\vert  + d^*\vert 1\rangle\langle 1\vert \\ &amp;= \begin{bmatrix}
+        a^* &amp; c^*\\ 
+        b^* &amp; d^* 
+      \end{bmatrix}= (T^*)^T
+\end{aligned}\]</li>
+<li>\(T^\dagger\) is complex conjugate transpose of \(T\).</li>
+<li>Adjoint of an operator is also an operator.</li>
+</ul>
+<h3>3.1.3 \(TT^\dagger \neq T^\dagger T\)</h3>
+<ul>
+<li>\[\begin{aligned}TT^\dagger = (|a|^2+|b|^2)\vert 0\rangle\langle 0\vert  &amp;+ (ac^*+bd^*)\vert 0\rangle\langle 1\vert \\ + (|c|^2+|d|^2)\vert 1\rangle\langle 1\vert  &amp;+ (a^*c+b^*d)\vert 1\rangle\langle 0\vert  \end{aligned}\]</li>
+<li>\[\begin{aligned}T^\dagger T = (|a|^2+|c|^2)\vert 0\rangle\langle 0\vert  &amp;+ (a^*b+c^*d)\vert 0\rangle\langle 1\vert \\ + (|b|^2+|d|^2)\vert 1\rangle\langle 1\vert  &amp;+ (ab^*+cd^*)\vert 1\rangle\langle 0\vert  \end{aligned}\]</li>
+</ul>
+<h4>Exercise</h4>
+<ul>
+<li>Find conditions for \(TT^\dagger = T^\dagger T\). Such operators are called <strong>normal operators</strong>.</li>
+<li>Find conditions for \(T = T^\dagger\). Such operators are called <strong>Hermitian operators</strong>.</li>
+<li>Find conditions for \(TT^\dagger = T^\dagger T = I\). Such operators are called <strong>unitary operators</strong>.<ul>
+<li>For unitary operators \(T^\dagger\) is inverse of \(T\).</li>
+<li>Determinant of a unitary matrix is \(e^{i\theta}\)</li>
+<li>Unitary operators send orthogonal vectors to orthogonal vectors, i.e. if basis set \(\{\ket{x}\}\) is orthogonal, then the set \(\{U\ket{x}\}\) is also orthogonal basis.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="book-section" id="section-3-2" aria-labelledby="section-3-2-heading"><h2 id="section-3-2-heading">3.2 State evolution</h2>
+<ul>
+<li>Since state is a vector, its change is achieved via transformations.</li>
+<li>Such transformations must be linear.</li>
+<li>Since we want vectors to be unit at each point of time, the state before the transform \(U\) and state after the transform must have the same length. \[\ket{\psi(t)} = U(t)\ket{\psi(0)}\]</li>
+<li>In addition, we assume that evolution is time reversible.</li>
+<li>All these assumptions imply that \(U\) must be unitary. \[UU^\dagger = U^\dagger U = I\]</li>
+<li>In quantum computing, unitary operators are called <strong>gates</strong>. \(\ket{\psi} = U\ket{\phi}\)</li>
+</ul>
+<h3>3.2.1 Single qubit Unitary operators</h3>
+<ul>
+<li>As a single qubit state can be written as \(\ket{\psi} = a \ket{0} + b\ket{1}\), action of single qubit gate can be seen as either modifying the coefficients \(a\) and \(b\) or states \(\ket{0}\) and \(\ket{1}\).</li>
+</ul>
+<h4>Standard gates</h4>
+<ul>
+<li><code>XGate</code>: The single-qubit Pauli-X gate (\(\sigma_x\))
+    \[\begin{aligned}X\ket{0} &amp;= \ket{1}\\ X\ket{1} &amp;= \ket{0}\end{aligned}\]
+    \[X =\begin{bmatrix}0 &amp; 1\\1 &amp; 0\end{bmatrix} = \vert 0\rangle\langle 1\vert  + \vert 1\rangle\langle 0\vert\]</li>
+<li><code>YGate</code>: The single-qubit Pauli-Y gate (\(\sigma_y\)) 
+    \[\begin{aligned}Y\ket{0} &amp;= -i\ket{1}\\ Y\ket{1} &amp;= i\ket{0}\end{aligned}\]
+    \[Y=i\begin{bmatrix}0 &amp; -1\\1 &amp; 0\end{bmatrix} = -i\vert 0\rangle\langle 1\vert  + i\vert 1\rangle\langle 0\vert\]</li>
+<li><code>ZGate</code>: The single-qubit Pauli-Z gate (\(\sigma_z\))
+    \[\begin{aligned}Z\ket{0} &amp;= \ket{0}\\ Z\ket{1} &amp;= -\ket{1}\end{aligned}\]
+    \[Z=\begin{bmatrix}1 &amp; 0\\0 &amp; -1\end{bmatrix} = \vert 0\rangle\langle 0\vert  - \vert 1\rangle\langle 1\vert\]</li>
+<li><code>IGate</code>: The single-qubit Pauli-I gate (\(I\))
+    \[\begin{aligned}I\ket{0} &amp;= \ket{0}\\ I\ket{1} &amp;= \ket{1}\end{aligned}\]
+    \[I=\begin{bmatrix}1 &amp; 0\\0 &amp; 1\end{bmatrix} = \vert 0\rangle\langle 0\vert  + \vert 1\rangle\langle 1\vert\]</li>
+<li><code>HGate</code>: The single-qubit Hadamard gate (\(H\))
+    \[\begin{aligned}H\ket{0} &amp;= \frac{\ket{0}+\ket{1}}{\sqrt{2}}\\ H\ket{1} &amp;= \frac{\ket{0}-\ket{1}}{\sqrt{2}}\end{aligned}\]
+    \[H=\frac{1}{\sqrt{2}}\begin{bmatrix}1 &amp; 1\\1 &amp; -1\end{bmatrix} = \vert +\rangle\langle 0\vert  + \vert -\rangle\langle 1\vert\]</li>
+<li><code>SGate</code>: The single-qubit S-gate (\(S\))
+    \[\begin{aligned}S\ket{0} &amp;= \ket{0}\\ S\ket{1} &amp;= i\ket{1}\end{aligned}\]
+    \[S=\begin{bmatrix}1 &amp; 0\\0 &amp; i\end{bmatrix} = \vert 0\rangle\langle 0\vert  + i\vert 1\rangle\langle 1\vert\]</li>
+<li><code>TGate</code>: The single-qubit T-gate (\(T\))
+    \[\begin{aligned}T\ket{0} &amp;= \ket{0}\\ T\ket{1} &amp;= e^{i\frac{\pi}{4}}\ket{1}\end{aligned}\]
+    \[T=\begin{bmatrix}1 &amp; 0\\0 &amp; e^{i\frac{\pi}{4}}\end{bmatrix} = \vert 0\rangle\langle 0\vert  + e^{i\frac{\pi}{4}}\vert 1\rangle\langle 1\vert\]</li>
+</ul>
+<h4>Rotation gates (Parameterized gates)</h4>
+<ul>
+<li>For a complex plane, \(e^{i\theta}\) represents rotating a complex number by angle \(\theta\).</li>
+<li><code>RXGate (rx)</code> : Rotation about \(x\)-axis
+    \[\begin{aligned}R_X(\theta)\ket{0} &amp;= \cos\frac{\theta}{2}\ket{0}- i\sin\frac{\theta}{2}\ket{1}\\ R_X(\theta)\ket{1} &amp;= - i\sin\frac{\theta}{2}\ket{0}+\cos\frac{\theta}{2}\ket{1}\end{aligned}\]
+    \[R_x(\theta) =RXGate(\theta)= e^{-i\frac{\theta}{2}X} = \cos\frac{\theta}{2}\cdot I - i\sin\frac{\theta}{2}\cdot X = \begin{bmatrix}\cos\frac{\theta}{2} &amp; - i\sin\frac{\theta}{2}\\- i\sin\frac{\theta}{2} &amp; \cos\frac{\theta}{2}\end{bmatrix}\]</li>
+<li><code>RYGate (ry)</code> : Rotation about \(y\)-axis
+    \[\begin{aligned}R_Y(\theta)\ket{0} &amp;= \cos\frac{\theta}{2}\ket{0}+\sin\frac{\theta}{2}\ket{1}\\ R_Y(\theta)\ket{1} &amp;= - \sin\frac{\theta}{2}\ket{0}+\cos\frac{\theta}{2}\ket{1}\end{aligned}\]
+    \[R_y(\theta) =RYGate(\theta)= e^{-i\frac{\theta}{2}Y} = \cos\frac{\theta}{2}\cdot I - i\sin\frac{\theta}{2}\cdot Y = \begin{bmatrix}\cos\frac{\theta}{2} &amp; -\sin\frac{\theta}{2}\\ \sin\frac{\theta}{2} &amp; \cos\frac{\theta}{2}\end{bmatrix}\]</li>
+<li><code>RZGate (rz)</code> : Rotation about \(z\)-axis. The <code>PhaseGate (p)</code> \(P(\theta)=\mathrm{diag}(1, e^{i\theta})\) equals it up to the global phase \(e^{i\theta/2}\).
+    \[R_z(\theta) = RZGate(\theta)= e^{-i\frac{\theta}{2}Z} = \cos\frac{\theta}{2}\cdot I - i\sin\frac{\theta}{2}\cdot Z = \begin{bmatrix}e^{-i\frac{\theta}{2}} &amp; 0\\0 &amp; e^{i\frac{\theta}{2}}\end{bmatrix}\]</li>
+<li><code>RVGate (rv)</code> : Rotation about arbitrary axis \(\vec{v} = \theta\hat{n}\)
+    \[R_{\hat{n}}(\theta) = RVGate(\theta)= e^{-i\frac{\theta}{2}\hat{n}\cdot\vec{\sigma}} = \cos\frac{\theta}{2}\cdot I - i\sin\frac{\theta}{2}\cdot (\hat{n}\cdot\vec{\sigma})\]</li>
+<li>Any single qubit unitary gate can be written as  \[U = e^{i\alpha}R_{\hat{n}}(\theta)\]</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit.library import XGate, HGate, RXGate, RYGate, RVGate
+from qiskit.visualization import array_to_latex
+import numpy as np
+
+X = XGate()
+H = HGate()
+RX = RXGate(np.pi/2)
+RY = RYGate(np.pi/2)
+RV = RVGate(1, 1, 1) # v = v_x, v_y, v_z 
+
+# For display only
+display(array_to_latex(X.to_matrix()))
+display(array_to_latex(H.to_matrix()))
+display(array_to_latex(RX.to_matrix()))
+display(array_to_latex(RY.to_matrix()))
+display(array_to_latex(RV.to_matrix()))</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+0 &amp;amp; 1  \\
+ 1 &amp;amp; 0  \\
+ \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
+\frac{\sqrt{2}}{2} &amp;amp; \frac{\sqrt{2}}{2}  \\
+ \frac{\sqrt{2}}{2} &amp;amp; - \frac{\sqrt{2}}{2}  \\
+ \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
+\frac{\sqrt{2}}{2} &amp;amp; - \frac{\sqrt{2} i}{2}  \\
+ - \frac{\sqrt{2} i}{2} &amp;amp; \frac{\sqrt{2}}{2}  \\
+ \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
+\frac{\sqrt{2}}{2} &amp;amp; - \frac{\sqrt{2}}{2}  \\
+ \frac{\sqrt{2}}{2} &amp;amp; \frac{\sqrt{2}}{2}  \\
+ \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
+0.6478593449 - 0.4398023303 i &amp;amp; -0.4398023303 - 0.4398023303 i  \\
+ 0.4398023303 - 0.4398023303 i &amp;amp; 0.6478593449 + 0.4398023303 i  \\
+ \end{bmatrix}\]</div></div>
+<h3>3.2.2 Unitary gate decompositions</h3>
+<ul>
+<li><strong>Z-Y-Z decomposition</strong> \[U = e^{i\alpha}R_z(\varphi)R_y(\theta)R_z(\lambda)\]<ul>
+<li>In qiskit, \[U(\theta,\varphi,\lambda)=\begin{bmatrix}\cos\frac{\theta}{2} &amp; -e^{i\lambda}\sin\frac{\theta}{2}\\e^{i\varphi}\sin\frac{\theta}{2} &amp; e^{i(\varphi+\lambda)}\cos\frac{\theta}{2}\end{bmatrix}\]</li>
+</ul>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit.library import UGate
+import numpy as np
+# Create a general gate with specific Euler angles
+# theta=pi/2, phi=0, lambda=pi corresponds to a Hadamard-like operation
+u = UGate(theta=np.pi/2, phi=0, lam=np.pi)
+array_to_latex(u.to_matrix())</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+\frac{\sqrt{2}}{2} &amp;amp; \frac{\sqrt{2}}{2}  \\
+ \frac{\sqrt{2}}{2} &amp;amp; - \frac{\sqrt{2}}{2}  \\
+ \end{bmatrix}\]</div></div>
+<div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
+from qiskit.visualization import visualize_transition
+
+# Create a circuit
+qc = QuantumCircuit(1) # single qubit circuit
+qc.h(0) # Hadamard gate
+
+# This will generate an interactive animation widget
+visualize_transition(qc)</code></pre><p class="nb-note">Not run on this page: in Jupyter this cell shows an animation of the state on the Bloch sphere.</p></div>
+</section>
+<section class="book-section" id="section-3-3" aria-labelledby="section-3-3-heading"><h2 id="section-3-3-heading">3.3 Multiple qubit gates</h2>
+<ul>
+<li>Tensor product of gates is used to apply single qubit gates to each qubit. \[X\otimes Z (\ket{q_1}\otimes\ket{q_0}) = (X\ket{q_1})\otimes(Z\ket{q_0})\]</li>
+<li>
+<p>Tensor product of two matrices is a \(4\times 4\) matrix.
+\[A\otimes B = \begin{bmatrix}a_{11} B &amp; a_{12} B\\ a_{21} B &amp; a_{22} B\end{bmatrix}\]</p>
+</li>
+<li>
+<p>In the outer product notation \[\vert 00\rangle\langle 10\vert  = \vert 0\rangle\langle 1\vert \otimes\vert 0\rangle\langle 0\vert\]</p>
+</li>
+<li>The outer products \[\vert i\rangle\langle j\vert \otimes\vert l\rangle\langle m\vert\] form basis for all operators.</li>
+</ul>
+<h3>3.3.1 CNOT gate</h3>
+<ul>
+<li>Controlled-NOT gate acts on two qubits such that first qubit controls whether NOT gate is applied to the second qubit<ul>
+<li>When the first qubit is in \(|0\rangle\), the second qubit remains unchanged.</li>
+<li>When the first qubit is in \(|1\rangle\), the second qubit is flipped.
+    \[\begin{align*}
+        |0\rangle|0\rangle &amp;\xrightarrow{CNOT} |0\rangle|0\rangle\\
+        |0\rangle|1\rangle &amp;\xrightarrow{CNOT} |0\rangle|1\rangle\\
+        |1\rangle|0\rangle &amp;\xrightarrow{CNOT} |1\rangle|1\rangle\\
+        |1\rangle|1\rangle &amp;\xrightarrow{CNOT} |1\rangle|0\rangle
+        \end{align*}\]
+    \[CNOT = |0\rangle\langle 0|\otimes I + |1\rangle\langle 1|\otimes X\]</li>
+</ul>
+</li>
+<li>In qiskit, the order of qubits is reversed.
+        \[CNOT = I\otimes |0\rangle\langle 0|+ X\otimes |1\rangle\langle 1|\]</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit.library import CXGate
+from qiskit.visualization import array_to_latex
+
+cnot = CXGate()
+array_to_latex(cnot.to_matrix())</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
+ 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1  \\
+ 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0  \\
+ 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
+ \end{bmatrix}\]</div></div>
+<h4>Arbitrary Unitary Gate</h4>
+<ul>
+<li>Pass a matrix as array of arrays</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit.library import UnitaryGate
+matrix = [[0, 0, 0, 1],
+            [0, 0, 1, 0],
+            [1, 0, 0, 0],
+            [0, 1, 0, 0]]
+gate = UnitaryGate(matrix, label=&quot;U&quot;)
+array_to_latex(gate.to_matrix())</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1  \\
+ 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0  \\
+ 1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
+ 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
+ \end{bmatrix}\]</div></div>
+<h3>3.3.2 Controlled Gate</h3>
+<ul>
+<li>
+<p>For any gate \(U\), its controlled version is given by
+\[CU = I\otimes |0\rangle \langle 0| + U\otimes |1\rangle\langle 1|\]</p>
+</li>
+<li>
+<p>Use <code>u.control(parameters)</code> to get controlled version of <code>u</code>, where the parameters are</p>
+<ul>
+<li><code>name</code> -- <code>string</code>, name of the gate</li>
+<li><code>num_qubits</code> -- <code>int</code>, number of qubits the gate acts on</li>
+<li><code>label</code> -- optional label for the gate like <code>CU</code></li>
+<li><code>num_ctrl_qubits</code> -- <code>int</code>, number of control qubits (default 1)</li>
+<li><code>ctrl_state</code> -- <code>int</code>, <code>string</code>, control state in decimal or bit string</li>
+</ul>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Operator
+from qiskit.circuit.library import HGate
+from qiskit.visualization import array_to_latex
+# Two qubit control gate, by default 0 qubit is control, 1 qubit is target
+CH = HGate().control(num_ctrl_qubits=2, ctrl_state=&quot;11&quot;)
+CH_op = Operator(CH)
+array_to_latex(CH_op.data)</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
+ 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
+ 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
+ 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; \frac{\sqrt{2}}{2} &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; \frac{\sqrt{2}}{2}  \\
+ 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
+ 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
+ 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0  \\
+ 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; \frac{\sqrt{2}}{2} &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; - \frac{\sqrt{2}}{2}  \\
+ \end{bmatrix}\]</div></div>
+<h3>3.3.3 SWAP gate</h3>
+<ul>
+<li>This is a two qubit gate and it is swaps the states of the qubits \[|a\rangle|b\rangle\to|b\rangle|a\rangle\]</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.circuit.library import SwapGate
+from qiskit.visualization import array_to_latex
+
+swp = SwapGate()
+array_to_latex(swp.to_matrix())</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+1 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0  \\
+ 0 &amp;amp; 0 &amp;amp; 1 &amp;amp; 0  \\
+ 0 &amp;amp; 1 &amp;amp; 0 &amp;amp; 0  \\
+ 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 1  \\
+ \end{bmatrix}\]</div></div>
+</section>
+<section class="book-section" id="section-3-4" aria-labelledby="section-3-4-heading"><h2 id="section-3-4-heading">3.4 Universality</h2>
+<ul>
+<li>Every unitary operator can be decomposed in terms of CNOT and single qubit gates.</li>
+<li>Every gate \(U\) can be expressed as \[U = S_nC_nS_{n-1}C_{n-1}\cdots S_0C_0\]
+    where \(S_i\) are product of single qubit gates and \(C_i\) are CNOT applied to chosen two qubits.</li>
+</ul>
+</section>
+<section class="book-section" id="section-3-5" aria-labelledby="section-3-5-heading"><h2 id="section-3-5-heading">3.5 Mapping input to states</h2>
+<ul>
+<li><strong>Number</strong> : convert to binary to quantum state
+    \[17 \to 10001 \to \ket{10001}\]</li>
+<li><strong>String</strong> : convert characters to numbers and then to states
+    \["ABC" \to 65~66~67\to 1000001~1000010~1000011\to \ket{1000001~1000010~100011}\]</li>
+<li><strong>List</strong> : fix number of bits for each element and then to states</li>
+<li><strong>Graph</strong> : number vertices, vertex pair for edges</li>
+<li><strong>Functions</strong> : create a unitary gate such that \[U_f\ket{x}\ket{y} = \ket{x}\ket{y\oplus f(x)}\]</li>
+</ul>
+</section>
+<section class="book-section" id="section-3-6" aria-labelledby="section-3-6-heading"><h2 id="section-3-6-heading">3.6 Utilizing superposition</h2>
+<ul>
+<li>Create superposition of all possible inputs \[\frac{1}{\sqrt{N}}\sum_x\ket{x}\]</li>
+<li>Apply \(U_f\) on superposition \[U_f(\frac{1}{\sqrt{N}}\sum_x\ket{x})\ket{0} = \frac{1}{\sqrt{N}}\sum_x\ket{x}\ket{f(x)}\]<ul>
+<li>\(f\) has been evaluated on all inputs in one application of \(U_f\) only!!</li>
+<li>This is <strong>quantum parallelism</strong>.</li>
+</ul>
+</li>
+</ul>
+</section>

@@ -27,11 +27,12 @@
   "Averaging \\(\\log_2\\) of the cut rank over all straight lines, with the factor \\(\\tfrac12\\), charges a binary wire its length (Crofton’s formula).",
   "A diagonal tensor costs its width, half the perimeter of the convex hull of its sites, because the range of a projected triangle is half the sum of its projected sides.",
   "On products of diagonal tensors the cut average is \\(\\sum_\\nu W(I_\\nu)\\log_2d_\\nu\\); it is monotone and proves \\(r\\ge n^2\\) on every triangle, but no more.",
-  "The cut average is not additive: three sites on a line give \\(G(X\\oplus Y)=2\\log_2(d+1)&gt;\\log_2d+2\\). Without additivity there is no bound on sums of alternatives."
+  "The cut average is not additive: three sites on a line give \\(G(X\\oplus Y)=2\\log_2(d+1)&gt;\\log_2d+2\\). The cut average fails the spectral bound on sums of alternatives."
  ],
  "06-euclidean-prices": [
-  "Announced: for every field and every Euclidean space there are compatible spectral prices in which a binary wire costs its length and \\(\\Delta_S(q)\\) costs \\(W(S)\\log_2q\\).",
-  "Proved for any such prices: moving an index of dimension \\(q\\) by distance \\(L\\) changes a price by at most \\(L\\log_2q\\), and a diagonal bit costs between the diameter and the length of any connecting tree.",
+  "OpenAI’s unreviewed Euclidean preprint asserts that compatible prices \\(H_S=c_S\\log_2 F_S\\) exist on a whole Hilbert space. Enlarging the set of sites preserves \\(H_S\\), even when \\(F_S\\) changes.",
+  "Under the stated geometric assumptions, the difference hexagon of a triangle of perimeter \\(p\\) costs \\(p\\). The two reflected triangles must therefore cost at least \\(p/2\\) each. Asymptotic subrank gives the matching upper bound.",
+  "Extending a binary diagonal from \\(A,B\\) to \\(C\\) costs half the detour through \\(C\\). Moving an independent index of dimension \\(d\\) by distance \\(L\\) changes the price by at most \\(L\\log_2 d\\).",
   "Every Euclidean triangle has perimeter twice the price of its diagonal bit, so Euclidean prices prove exactly \\(\\omega\\ge2\\): a Euclidean diagonal tensor costs the full length of the tripod that carries its distances.",
   "The established upper bound \\(\\omega\\le9/4\\) forces every diagonal tensor to cost at least \\(8/9\\) of its tripod; the announced lower bound says the extreme point has wire lengths \\(3/4\\) and arms \\(3/8\\)."
  ],
@@ -42,10 +43,10 @@
   "Their wires have the distances of a tripod with arms \\(\\theta_x\\), and their diagonal bit costs its whole length, so \\(F^\\theta(T_n)=n^2\\) for every \\(\\theta\\)."
  ],
  "08-arithmetic": [
-  "Number theory bounds approximations by a squeeze: a nonzero integer divisible by \\(2^q\\) is large, while a trace of small conjugates is small.",
-  "Proved: a flattening of a product of diagonal tensors keeps almost all of its rank under a small error and an error divisible by \\(2^q\\) together, when the dyadic approximation has far fewer bits than \\(q\\).",
-  "The little Coppersmith–Winograd tensor has the cut ranks of a diagonal tensor but, as a sum of three wires, costs only \\(\\log_2(d-1)+\\tfrac32\\log_23\\) under Euclidean prices, against \\(\\tfrac32\\log_2d\\).",
-  "Announced: products of diagonal tensors keep their weighted wire length under both errors with many copies, which limits how well an algebraic tensor can approximate them at one place while being simple at others."
+  "In \\(Y=Z+G+L\\), the approximation \\(Z\\) is dyadic, the entries of \\(G\\) are multiples of \\(2^q\\), and \\(L\\) is small in relative Frobenius norm.",
+  "A nonzero minor gives a lower bound for each cut rank of \\(Z\\). Equal cut ranks can still hide a price gap, as the three-wire sum in Section 8.2 shows.",
+  "The announced finite estimate uses the supremum \\(\\mathcal P\\) over compatible planar prices. It controls the drop from \\(w(Y)\\) to \\(\\mathcal P(Z)\\) when \\(\\log_2(1+3\\varepsilon)+b/(b+q)<1\\).",
+  "If both error parameters vanish and there are subexponentially many summands, the estimate forces some wire product to cost at least \\(nw(Y)-o(n)\\). Taking a field trace can supply the divisible term under additional arithmetic hypotheses."
  ],
  "09-entanglement-transformations": [
   "GHZ states and EPR pairs convert at the rates the cuts allow: one EPR bit per GHZ bit, and three halves of an EPR pair per GHZ bit by way of triangles of pairs.",

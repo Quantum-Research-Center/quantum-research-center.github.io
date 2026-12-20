@@ -1,754 +1,812 @@
 [
-  {
-    "stem": "01-quantum-programming-languages",
-    "title": "Quantum Programming Languages",
-    "question": "How should a programming language express quantum computation and its classical control?",
-    "example": "Compare descriptions of the same controlled operation and measurement in different programming styles.",
-    "prerequisites": "Quantum Computing and Quantum Algorithms, or equivalent knowledge. No Python is assumed: the few Python lines in this chapter are explained where they appear, and the next chapter develops Python further.",
-    "sections": [
-      {
-        "id": "section-1-1",
-        "title": "Language Families",
-        "number": "1.1",
-        "subsections": [
-          "Imperative and functional approaches",
-          "Standalone languages and embedded frameworks"
-        ]
-      },
-      {
-        "id": "section-1-2",
-        "title": "Design Principles",
-        "number": "1.2",
-        "subsections": [
-          "Types, ownership, and no-cloning",
-          "Reversibility, measurement, and classical control"
-        ]
-      },
-      {
-        "id": "section-1-3",
-        "title": "Abstraction and Execution",
-        "number": "1.3",
-        "subsections": [
-          "Circuit languages and intermediate representations",
-          "Qiskit as a Python SDK"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "A circuit drawing can say “apply H, then controlled-X, then measure.” A programming system must also decide what the qubits refer to, when measurements occur, and which instructions the hardware can execute. Language design makes these choices explicit.",
-      "worked_examples": [
-        "Does assigning <code>other = circuit</code> create an independent circuit?",
-        "Can every quantum function have an automatic inverse?",
-        "Why distinguish construction time from execution time?"
-      ],
-      "handoff": "We will use Python to build circuits and explicit execution interfaces to run them. The next chapter constructs a reproducible local environment.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "02-the-qiskit-environment",
-    "title": "The Qiskit Environment",
-    "question": "How do we make a quantum program reproducible and executable locally?",
-    "example": "Construct and run a one-qubit circuit in a clean Python environment.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-2-1",
-        "title": "Python and Environments",
-        "number": "2.1",
-        "subsections": [
-          "Python through circuit examples",
-          "Packages, versions, and isolated environments"
-        ]
-      },
-      {
-        "id": "section-2-2",
-        "title": "The Qiskit Ecosystem",
-        "number": "2.2",
-        "subsections": [
-          "SDK, Aer, and Runtime",
-          "Notebooks and executable scripts"
-        ]
-      },
-      {
-        "id": "section-2-3",
-        "title": "A First Program",
-        "number": "2.3",
-        "subsections": [
-          "Build, run, and inspect",
-          "Predictions and reproducible results"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "A first program should have a result we can predict without the computer. Starting from zero, H makes equal amplitudes; measurement should give a fair coin. We will separate that prediction from random fluctuations in a finite run.",
-      "worked_examples": [
-        "Why should a fair coin not be tested by demanding exactly 2048 ones?",
-        "What does changing the seed change?",
-        "Where are amplitudes measured in this example?"
-      ],
-      "handoff": "The next circuit has two qubits. Its correlations are simple, but its bit ordering must be made explicit.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "03-circuit-construction",
-    "title": "Circuit Construction",
-    "question": "How do circuit diagrams translate into unambiguous programs?",
-    "example": "Prepare a Bell pair and predict its measured bit strings.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-3-1",
-        "title": "Registers and Gates",
-        "number": "3.1",
-        "subsections": [
-          "Quantum and classical registers",
-          "Gate order and circuit composition"
-        ]
-      },
-      {
-        "id": "section-3-2",
-        "title": "Measurement",
-        "number": "3.2",
-        "subsections": [
-          "Mapping qubits to classical bits",
-          "Bit strings and tensor-product ordering"
-        ]
-      },
-      {
-        "id": "section-3-3",
-        "title": "Circuit Inspection",
-        "number": "3.3",
-        "subsections": [
-          "Drawing and decomposing circuits",
-          "Comparing code with predicted evolution"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "Prepare a Bell pair and measure it. Only equal bits should appear, but that symmetric example can conceal an ordering mistake. We will add an asymmetric test before trusting the program.",
-      "worked_examples": [
-        "Would counts containing only 00 and 11 prove entanglement?",
-        "What state results from X on qubit one alone?",
-        "Why include a text drawing in a runnable example?"
-      ],
-      "handoff": "With the indexing fixed, we can compare circuits directly with their mathematical states and operators.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "04-states-and-operators",
-    "title": "States and Operators",
-    "question": "How can simulation expose a program’s mathematical action?",
-    "example": "Compare a small circuit with its matrix and state-vector predictions.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-4-1",
-        "title": "State Representations",
-        "number": "4.1",
-        "subsections": [
-          "State vectors and density matrices",
-          "Composite systems and subsystem order"
-        ]
-      },
-      {
-        "id": "section-4-2",
-        "title": "Operators and Observables",
-        "number": "4.2",
-        "subsections": [
-          "Unitary operators",
-          "Pauli observables and expectation values"
-        ]
-      },
-      {
-        "id": "section-4-3",
-        "title": "Simulation",
-        "number": "4.3",
-        "subsections": [
-          "Exact evolution and sampled results",
-          "Simulator access versus physical measurement"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "A simulator can show the state hidden inside a circuit. Used carefully, this is a debugging instrument: it lets us compare the program with the predicted mathematical action before introducing sampling or hardware noise.",
-      "worked_examples": [
-        "What does partial_trace(state,[1]) keep for two qubits?",
-        "Does a zero expectation of Z imply a maximally mixed state?",
-        "Why avoid dense matrices in the large-instance benchmark?"
-      ],
-      "handoff": "Next we give circuit fragments explicit interfaces so they can be safely reused and inverted.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "05-reusable-quantum-programs",
-    "title": "Reusable Quantum Programs",
-    "question": "How can a circuit become a reliable reusable component?",
-    "example": "Build a parameterized controlled subroutine with explicit workspace requirements.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-5-1",
-        "title": "Circuit Interfaces",
-        "number": "5.1",
-        "subsections": [
-          "Python circuit factories",
-          "Register contracts and composition"
-        ]
-      },
-      {
-        "id": "section-5-2",
-        "title": "Reusable Operations",
-        "number": "5.2",
-        "subsections": [
-          "Custom gates and controlled gates",
-          "Inverses and parameter binding"
-        ]
-      },
-      {
-        "id": "section-5-3",
-        "title": "Workspace Contracts",
-        "number": "5.3",
-        "subsections": [
-          "Ancilla allocation",
-          "Uncomputation and cleanup checks"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "A useful circuit fragment should behave predictably when embedded in a larger computation. Its interface must specify wire order, parameters, and workspace, just as a classical function specifies its inputs and outputs.",
-      "worked_examples": [
-        "Why return a fresh circuit instead of a shared global one?",
-        "Does U followed by U† test the intended specification?",
-        "Can a symbolic circuit be sampled before all necessary parameters are bound?"
-      ],
-      "handoff": "Reusable parameterized circuits become numerical experiments through sampling and estimation primitives.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "06-sampling-and-estimation",
-    "title": "Sampling and Estimation",
-    "question": "How does a circuit produce the numerical result a program needs?",
-    "example": "Compare sampling and observable estimation for a parameterized qubit.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-6-1",
-        "title": "Execution Primitives",
-        "number": "6.1",
-        "subsections": [
-          "V2 Sampler and Estimator",
-          "Local implementations and result structures"
-        ]
-      },
-      {
-        "id": "section-6-2",
-        "title": "Statistical Readout",
-        "number": "6.2",
-        "subsections": [
-          "Shots, precision, and uncertainty",
-          "Bit strings and classical postprocessing"
-        ]
-      },
-      {
-        "id": "section-6-3",
-        "title": "Repeated Workloads",
-        "number": "6.3",
-        "subsections": [
-          "Parameter sweeps",
-          "Batching inputs and interpreting results"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "For Ry(θ)|0〉, the probability of one is sin²(θ/2), while the mean of Z is cos θ. These are two ways to ask about the same circuit, and they correspond to two execution interfaces.",
-      "worked_examples": [
-        "At θ=π/3, predict p(1) and the Z mean.",
-        "How does doubling shots change a standard error?",
-        "Why keep a circuit without measurements for the Estimator?"
-      ],
-      "handoff": "We can now run and interpret a circuit. The next step is to construct the input-dependent oracle that an algorithm assumes.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "07-oracles-and-arithmetic",
-    "title": "Oracles and Arithmetic",
-    "question": "How do we implement an oracle rather than assume it exists?",
-    "example": "Construct and verify a reversible predicate and its phase-oracle form.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-7-1",
-        "title": "Reversible Predicates",
-        "number": "7.1",
-        "subsections": [
-          "Boolean evaluation",
-          "Answer registers and retained inputs"
-        ]
-      },
-      {
-        "id": "section-7-2",
-        "title": "Arithmetic Circuits",
-        "number": "7.2",
-        "subsections": [
-          "Addition and comparison",
-          "Precision and workspace requirements"
-        ]
-      },
-      {
-        "id": "section-7-3",
-        "title": "Phase Oracles",
-        "number": "7.3",
-        "subsections": [
-          "Compute, phase, and uncompute",
-          "Superposition tests and resource counts"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "The oracle f(a,b,c)=ab XOR c is small enough to verify exhaustively and rich enough to expose the distinction between a Boolean truth table and a coherent circuit.",
-      "worked_examples": [
-        "What happens to an answer target initially one when f=1?",
-        "Why test a target minus state?",
-        "Is a four-bit adder an implementation of arbitrary-precision integer addition?"
-      ],
-      "handoff": "With verified oracles, the algorithms course can be translated into executable constructions.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "08-algorithm-implementation",
-    "title": "Algorithm Implementation",
-    "question": "How do the techniques of Quantum Algorithms become working programs?",
-    "example": "Implement a phase-estimation circuit and compare its outputs with a known phase.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-8-1",
-        "title": "Fourier Methods",
-        "number": "8.1",
-        "subsections": [
-          "Constructing the Fourier circuit",
-          "Controlled powers and phase estimation"
-        ]
-      },
-      {
-        "id": "section-8-2",
-        "title": "Amplitude Manipulation",
-        "number": "8.2",
-        "subsections": [
-          "Preparation and reflections",
-          "Search and amplification"
-        ]
-      },
-      {
-        "id": "section-8-3",
-        "title": "Quantum Walks",
-        "number": "8.3",
-        "subsections": [
-          "Position and coin registers",
-          "Implementation and classical baselines"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "Implement two familiar transformations and compare their matrices or output probabilities with independent formulas. Small examples are useful for debugging, but the construction must keep its conventions explicit.",
-      "worked_examples": [
-        "Why compare QFT matrices instead of only transforming zero?",
-        "What happens after a second Grover iteration in the four-item example?",
-        "Can the position register alone generally implement a reversible coined shift?"
-      ],
-      "handoff": "The examples suggest a testing discipline. The next chapter makes that discipline systematic.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "09-testing-and-verification",
-    "title": "Testing and Verification",
-    "question": "What evidence establishes that a quantum program implements its specification?",
-    "example": "Find a circuit bug that passes basis-probability tests but fails on superpositions.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-9-1",
-        "title": "Functional Tests",
-        "number": "9.1",
-        "subsections": [
-          "Basis inputs and superpositions",
-          "Equivalence and global phase"
-        ]
-      },
-      {
-        "id": "section-9-2",
-        "title": "State and Workspace Checks",
-        "number": "9.2",
-        "subsections": [
-          "Register ordering and ancilla cleanup",
-          "Inverse and composition tests"
-        ]
-      },
-      {
-        "id": "section-9-3",
-        "title": "Statistical Tests",
-        "number": "9.3",
-        "subsections": [
-          "Numerical tolerances",
-          "Sampling uncertainty and regression tests"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "A wrong circuit can pass every computational-basis probability test. Identity and Z are the simplest example: they preserve basis labels but disagree on plus. Verification must test the kind of behavior the component promises.",
-      "worked_examples": [
-        "Why does testing Z on zero miss the bug?",
-        "Can two individually global-equivalent gates always be substituted under control?",
-        "Is a larger tolerance always safer?"
-      ],
-      "handoff": "The next transformation is performed by a compiler. Its output needs the same semantic checks, with layout taken into account.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "10-compilation-and-transpilation",
-    "title": "Compilation and Transpilation",
-    "question": "How does a logical program become executable on a specific device?",
-    "example": "Compile one circuit onto different connectivity constraints and compare costs.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-10-1",
-        "title": "Backend Targets",
-        "number": "10.1",
-        "subsections": [
-          "Native operations",
-          "Connectivity and device constraints"
-        ]
-      },
-      {
-        "id": "section-10-2",
-        "title": "Transpilation",
-        "number": "10.2",
-        "subsections": [
-          "Decomposition and synthesis",
-          "Layout, routing, and optimization"
-        ]
-      },
-      {
-        "id": "section-10-3",
-        "title": "Compiler Inspection",
-        "number": "10.3",
-        "subsections": [
-          "Pass managers",
-          "Logical equivalence and physical resource counts"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "A circuit requests CNOT between qubits zero and two, but the device has only a line of neighboring qubits. Compilation must change the implementation while preserving the logical computation.",
-      "worked_examples": [
-        "Why may a native gate count exceed a logical count?",
-        "What does an optimization level guarantee?",
-        "Why record the layout with an experiment?"
-      ],
-      "handoff": "Compilation prepares a device-compatible workload. Hardware execution adds account access, budgets, and provenance.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "11-quantum-hardware-execution",
-    "title": "Quantum Hardware Execution",
-    "question": "How do we run a tested program on hardware and interpret the result?",
-    "example": "Compile a validated Bell circuit for a backend, guard its hardware submission behind explicit options, and plan how hardware counts would be compared with local predictions.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-11-1",
-        "title": "Execution Setup",
-        "number": "11.1",
-        "subsections": [
-          "Backend selection and credentials",
-          "Executable circuits and mapped observables"
-        ]
-      },
-      {
-        "id": "section-11-2",
-        "title": "Runtime Workloads",
-        "number": "11.2",
-        "subsections": [
-          "Submitting and retrieving jobs",
-          "Execution modes and budgets"
-        ]
-      },
-      {
-        "id": "section-11-3",
-        "title": "Result Analysis",
-        "number": "11.3",
-        "subsections": [
-          "Metadata and provenance",
-          "Simulation, hardware, and uncertainty"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "The same Bell circuit can be tested locally and submitted remotely. The two executions need different claims: a local simulation predicts an ideal model, while a hardware result reports a particular device at a particular time.",
-      "worked_examples": [
-        "Does importing the Runtime package submit a circuit?",
-        "Why map an Estimator observable after layout?",
-        "What is missing from a claim that hardware “gave 95% success”?"
-      ],
-      "handoff": "Hardware can sometimes act on measurement results before a circuit finishes. We next program that feedback explicitly.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "12-dynamic-circuits",
-    "title": "Dynamic Circuits",
-    "question": "How can a measurement change the remaining computation?",
-    "example": "Implement teleportation with measurement-dependent corrections.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-12-1",
-        "title": "Mid-Circuit Operations",
-        "number": "12.1",
-        "subsections": [
-          "Measurement and reset",
-          "Classical conditions and feedback"
-        ]
-      },
-      {
-        "id": "section-12-2",
-        "title": "Conditional Programs",
-        "number": "12.2",
-        "subsections": [
-          "Teleportation",
-          "Verifying every branch"
-        ]
-      },
-      {
-        "id": "section-12-3",
-        "title": "Execution Constraints",
-        "number": "12.3",
-        "subsections": [
-          "Simulator and backend capabilities",
-          "Latency, branches, and correctness"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "Teleportation is a demanding program test because every measurement branch must recover the same input state. Averaging only the easiest branch would hide a broken correction rule.",
-      "worked_examples": [
-        "Why apply Z controlled by c0 rather than c1?",
-        "Does Bob receive the state before Alice communicates her outcomes?",
-        "Why test a nontrivial phase as well as real amplitudes?"
-      ],
-      "handoff": "Correct dynamic logic can still fail under noise. The next chapter separates noise models from sampling and approximation.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "13-noise-and-reliability",
-    "title": "Noise and Reliability",
-    "question": "How can we distinguish a noisy experiment from an incorrect program?",
-    "example": "Predict the effect of a depolarizing gate error, compare it with a noisy simulation of the same circuit, and identify what a hardware comparison would add.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-13-1",
-        "title": "Noise Models",
-        "number": "13.1",
-        "subsections": [
-          "Gate and readout errors",
-          "Constructing noisy simulations"
-        ]
-      },
-      {
-        "id": "section-13-2",
-        "title": "Reliability Techniques",
-        "number": "13.2",
-        "subsections": [
-          "Error suppression",
-          "Error mitigation and its assumptions"
-        ]
-      },
-      {
-        "id": "section-13-3",
-        "title": "Interpreting Discrepancies",
-        "number": "13.3",
-        "subsections": [
-          "Noise, approximation, and sampling",
-          "Bias, uncertainty, and reporting limits"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "An X gate should produce one from zero, yet a noisy device sometimes reports zero. Before attempting a correction, distinguish an erroneous gate from an erroneous readout and from finite sampling fluctuations.",
-      "worked_examples": [
-        "For depolarization strength 0.2 after X, predict P(1).",
-        "At readout flip rate e=0.1, how does inverse correction scale variance?",
-        "Can error mitigation certify a fault-tolerant computation?"
-      ],
-      "handoff": "The next program uses repeated estimates to choose parameters, making the statistical budget part of the optimization loop.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "14-hybrid-quantum-programs",
-    "title": "Hybrid Quantum Programs",
-    "question": "How do quantum measurements guide a classical optimization loop?",
-    "example": "Build a small variational eigensolver with an explicit measurement budget.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-14-1",
-        "title": "Parameterized Workflows",
-        "number": "14.1",
-        "subsections": [
-          "Parameter binding and objectives",
-          "Repeated estimation"
-        ]
-      },
-      {
-        "id": "section-14-2",
-        "title": "Optimization Loops",
-        "number": "14.2",
-        "subsections": [
-          "Gradients and classical updates",
-          "Stopping criteria and reproducibility"
-        ]
-      },
-      {
-        "id": "section-14-3",
-        "title": "Applications",
-        "number": "14.3",
-        "subsections": [
-          "Variational eigensolvers",
-          "QAOA and performance comparisons"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "A variational program repeatedly prepares a parameterized state and asks for its energy. Start with an objective whose entire curve is known, so the optimizer cannot conceal an implementation mistake.",
-      "worked_examples": [
-        "Why is the energy at θ=0 equal to −1?",
-        "Can a measured energy below −2 be accepted as a better solution?",
-        "Why keep a grid baseline?"
-      ],
-      "handoff": "The next chapter implements operator constructions whose approximation and normalization must be tested as carefully as their code.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "15-advanced-algorithm-construction",
-    "title": "Advanced Algorithm Construction",
-    "question": "How do we implement operator transformations with explicit resource costs?",
-    "example": "Construct a small matrix embedding and verify its encoded action.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-15-1",
-        "title": "Hamiltonian Simulation",
-        "number": "15.1",
-        "subsections": [
-          "Product-formula circuits",
-          "Time and approximation error"
-        ]
-      },
-      {
-        "id": "section-15-2",
-        "title": "Operator Embeddings",
-        "number": "15.2",
-        "subsections": [
-          "Ancillas and normalization",
-          "Linear combinations of unitaries"
-        ]
-      },
-      {
-        "id": "section-15-3",
-        "title": "Polynomial Transformations",
-        "number": "15.3",
-        "subsections": [
-          "Phase sequences",
-          "Verification and compilation costs"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "Advanced circuit boxes often hide two separate issues: how accurately they implement a target transformation, and how often a selected auxiliary outcome occurs. We will expose both with small matrices.",
-      "worked_examples": [
-        "Why is the rotation angle 2/r rather than 1/r?",
-        "What is the success probability of the LCU example on system zero?",
-        "Why cannot a degree count alone specify total cost?"
-      ],
-      "handoff": "The final chapter packages these habits into a reproducible project rather than an isolated successful run.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  },
-  {
-    "stem": "16-reproducible-quantum-projects",
-    "title": "Reproducible Quantum Projects",
-    "question": "What makes a quantum programming result independently reproducible?",
-    "example": "Package a complete algorithm implementation with tests, execution records, and analysis.",
-    "prerequisites": "Earlier programming chapters; relevant constructions from Quantum Computing and Quantum Algorithms.",
-    "sections": [
-      {
-        "id": "section-16-1",
-        "title": "Project Structure",
-        "number": "16.1",
-        "subsections": [
-          "Modules, notebooks, and tests",
-          "Dependencies and version control"
-        ]
-      },
-      {
-        "id": "section-16-2",
-        "title": "Experiment Records",
-        "number": "16.2",
-        "subsections": [
-          "Saved circuits and configurations",
-          "Results, metadata, and execution costs"
-        ]
-      },
-      {
-        "id": "section-16-3",
-        "title": "Capstone Project",
-        "number": "16.3",
-        "subsections": [
-          "Specification and implementation",
-          "Evaluation, limitations, and documentation"
-        ]
-      }
-    ],
-    "status": "draft",
-    "development": {
-      "construction": "A project is reproducible when another reader can reconstruct its task, circuit, assumptions, and evidence. A plot without the program and execution record is not enough.",
-      "worked_examples": [
-        "Why does the target bit vary in the capstone output?",
-        "What changes if the secret is all zeros?",
-        "What evidence would be needed for a runtime advantage claim?"
-      ],
-      "handoff": "This completes the programming sequence. The companion examples form a locally tested starting point for projects, with hardware submission kept explicit and separately documented.",
-      "review_status": "Initial teaching draft; worked small examples checked; general theorems identified and sourced."
-    }
-  }
+ {
+  "stem": "01-introduction",
+  "title": "Introduction",
+  "question": "",
+  "notebook": "notebooks/01-introduction.ipynb",
+  "sections": [
+   {
+    "id": "section-1-1",
+    "title": "Contents",
+    "number": "1.1",
+    "subsections": []
+   },
+   {
+    "id": "section-1-2",
+    "title": "Quantum Programming",
+    "number": "1.2",
+    "subsections": []
+   },
+   {
+    "id": "section-1-3",
+    "title": "Languages",
+    "number": "1.3",
+    "subsections": []
+   },
+   {
+    "id": "section-1-4",
+    "title": "History",
+    "number": "1.4",
+    "subsections": []
+   },
+   {
+    "id": "section-1-5",
+    "title": "Structure of Quantum programming",
+    "number": "1.5",
+    "subsections": [
+     "Practical problems (NISQ: Noisy Intermediate-Scale Quantum)"
+    ]
+   },
+   {
+    "id": "section-1-6",
+    "title": "Types of applications",
+    "number": "1.6",
+    "subsections": []
+   },
+   {
+    "id": "section-1-7",
+    "title": "About the Course",
+    "number": "1.7",
+    "subsections": []
+   },
+   {
+    "id": "section-1-8",
+    "title": "Qiskit",
+    "number": "1.8",
+    "subsections": []
+   },
+   {
+    "id": "section-1-9",
+    "title": "Toy Example",
+    "number": "1.9",
+    "subsections": [
+     "A Quantum die",
+     "Two Quantum Dice",
+     "Connected Dice"
+    ]
+   },
+   {
+    "id": "section-1-10",
+    "title": "Quantum description",
+    "number": "1.10",
+    "subsections": []
+   },
+   {
+    "id": "section-1-11",
+    "title": "Quantum Mechanics",
+    "number": "1.11",
+    "subsections": []
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "02-statevector",
+  "title": "Statevectors",
+  "question": "",
+  "notebook": "notebooks/02-statevector.ipynb",
+  "sections": [
+   {
+    "id": "section-2-1",
+    "title": "Qubit",
+    "number": "2.1",
+    "subsections": [
+     "Exercise"
+    ]
+   },
+   {
+    "id": "section-2-2",
+    "title": "Measurement",
+    "number": "2.2",
+    "subsections": []
+   },
+   {
+    "id": "section-2-3",
+    "title": "Creating state vectors in qiskit",
+    "number": "2.3",
+    "subsections": [
+     "Exercise:"
+    ]
+   },
+   {
+    "id": "section-2-4",
+    "title": "States with angles",
+    "number": "2.4",
+    "subsections": []
+   },
+   {
+    "id": "section-2-5",
+    "title": "Normalizing states",
+    "number": "2.5",
+    "subsections": []
+   },
+   {
+    "id": "section-2-6",
+    "title": "Special states",
+    "number": "2.6",
+    "subsections": []
+   },
+   {
+    "id": "section-2-7",
+    "title": "Density operator of a qubit",
+    "number": "2.7",
+    "subsections": [
+     "Exercise"
+    ]
+   },
+   {
+    "id": "section-2-8",
+    "title": "Density operator from statevector",
+    "number": "2.8",
+    "subsections": []
+   },
+   {
+    "id": "section-2-9",
+    "title": "Pauli matrices",
+    "number": "2.9",
+    "subsections": [
+     "Exercise"
+    ]
+   },
+   {
+    "id": "section-2-10",
+    "title": "Bloch sphere",
+    "number": "2.10",
+    "subsections": []
+   },
+   {
+    "id": "section-2-11",
+    "title": "Measurement",
+    "number": "2.11",
+    "subsections": []
+   },
+   {
+    "id": "section-2-12",
+    "title": "Two qubits",
+    "number": "2.12",
+    "subsections": [
+     "Random quantum state",
+     "Ordering in qiskit",
+     "Measurement",
+     "Entanglement"
+    ]
+   },
+   {
+    "id": "section-2-13",
+    "title": "Density operators",
+    "number": "2.13",
+    "subsections": [
+     "Inner product",
+     "Outer product",
+     "Partial trace",
+     "Visualizing two qubit states",
+     "Qsphere",
+     "Other Visualization methods",
+     "Multi-qubit systems",
+     "Entanglement as a resource"
+    ]
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "03-gates",
+  "title": "Gates",
+  "question": "",
+  "notebook": "notebooks/03-gates.ipynb",
+  "sections": [
+   {
+    "id": "section-3-1",
+    "title": "Linear transformations",
+    "number": "3.1",
+    "subsections": [
+     "Writing an operator in outer product notation",
+     "Adjoint of an operator \\(T^\\dagger\\)",
+     "\\(TT^\\dagger \\neq T^\\dagger T\\)"
+    ]
+   },
+   {
+    "id": "section-3-2",
+    "title": "State evolution",
+    "number": "3.2",
+    "subsections": [
+     "Single qubit Unitary operators",
+     "Unitary gate decompositions"
+    ]
+   },
+   {
+    "id": "section-3-3",
+    "title": "Multiple qubit gates",
+    "number": "3.3",
+    "subsections": [
+     "CNOT gate",
+     "Controlled Gate",
+     "SWAP gate"
+    ]
+   },
+   {
+    "id": "section-3-4",
+    "title": "Universality",
+    "number": "3.4",
+    "subsections": []
+   },
+   {
+    "id": "section-3-5",
+    "title": "Mapping input to states",
+    "number": "3.5",
+    "subsections": []
+   },
+   {
+    "id": "section-3-6",
+    "title": "Utilizing superposition",
+    "number": "3.6",
+    "subsections": []
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "04-circuits",
+  "title": "Circuits",
+  "question": "",
+  "notebook": "notebooks/04-circuits.ipynb",
+  "sections": [
+   {
+    "id": "section-4-1",
+    "title": "Quantum Circuits",
+    "number": "4.1",
+    "subsections": [
+     "Creating Quantum circuits in qiskit"
+    ]
+   },
+   {
+    "id": "section-4-2",
+    "title": "Hadamard gate",
+    "number": "4.2",
+    "subsections": [
+     "Exercise",
+     "Creating entangled states",
+     "Exercise",
+     "Creating a swap operation using CNOT gates",
+     "Exercise",
+     "Constructing single qubit controlled gates",
+     "Toffoli gate",
+     "Using Toffoli gate for multi-controlled gates"
+    ]
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "05-no-cloning",
+  "title": "No-Cloning",
+  "question": "",
+  "notebook": "notebooks/05-no-cloning.ipynb",
+  "sections": [
+   {
+    "id": "section-5-1",
+    "title": "Qubit copying gate",
+    "number": "5.1",
+    "subsections": []
+   },
+   {
+    "id": "section-5-2",
+    "title": "No-cloning theorem",
+    "number": "5.2",
+    "subsections": [
+     "How close can we come to cloning?",
+     "Implication"
+    ]
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "06-quantum-teleportation",
+  "title": "Quantum Teleportation",
+  "question": "",
+  "notebook": "notebooks/06-quantum-teleportation.ipynb",
+  "sections": [
+   {
+    "id": "section-6-1",
+    "title": "Quantum teleportation",
+    "number": "6.1",
+    "subsections": []
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "07-deutsch",
+  "title": "Deutsch's Algorithm",
+  "question": "",
+  "notebook": "notebooks/07-deutsch.ipynb",
+  "sections": [
+   {
+    "id": "section-7-1",
+    "title": "Boolean function \\(f:\\{0,1\\}\\to\\{0,1\\}\\)",
+    "number": "7.1",
+    "subsections": []
+   },
+   {
+    "id": "section-7-2",
+    "title": "Deutsch Problem",
+    "number": "7.2",
+    "subsections": [
+     "Classical solution"
+    ]
+   },
+   {
+    "id": "section-7-3",
+    "title": "Oracles for functions",
+    "number": "7.3",
+    "subsections": [
+     "Quantum Parallelism"
+    ]
+   },
+   {
+    "id": "section-7-4",
+    "title": "Deutsch's algorithm",
+    "number": "7.4",
+    "subsections": []
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "08-deutsch-jozsa",
+  "title": "The Deutsch–Jozsa Algorithm",
+  "question": "",
+  "notebook": "notebooks/08-deutsch-jozsa.ipynb",
+  "sections": [
+   {
+    "id": "section-8-1",
+    "title": "Deutsch-Jozsa algorithm",
+    "number": "8.1",
+    "subsections": [
+     "Task:",
+     "Classical algorithms:",
+     "Quantum algorithm:",
+     "Quantum strategy",
+     "Constructing the Oracle \\(U_f\\) for constant function",
+     "Constructing the Oracle \\(U_f\\) for balanced function",
+     "Deutsch Oracle",
+     "Circuit"
+    ]
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "09-grover",
+  "title": "Grover's Search",
+  "question": "",
+  "notebook": "notebooks/09-grover.ipynb",
+  "sections": [
+   {
+    "id": "section-9-1",
+    "title": "Grover's Search algorithm",
+    "number": "9.1",
+    "subsections": [
+     "Oracle",
+     "Reflection",
+     "Initial State",
+     "Operations in new 2-dimensional basis",
+     "Grover's operator"
+    ]
+   },
+   {
+    "id": "section-9-2",
+    "title": "Grover search in qiskit",
+    "number": "9.2",
+    "subsections": []
+   },
+   {
+    "id": "section-9-3",
+    "title": "Amplitude Amplification",
+    "number": "9.3",
+    "subsections": [
+     "State preparation"
+    ]
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "10-qft",
+  "title": "Quantum Fourier Transform",
+  "question": "",
+  "notebook": "notebooks/10-qft.ipynb",
+  "sections": [
+   {
+    "id": "section-10-1",
+    "title": "Quantum Fourier Transform",
+    "number": "10.1",
+    "subsections": [
+     "Fast Fourier trick",
+     "Phase gates",
+     "Swap gate"
+    ]
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "11-phase-estimation",
+  "title": "Phase Estimation",
+  "question": "",
+  "notebook": "notebooks/11-phase-estimation.ipynb",
+  "sections": [
+   {
+    "id": "section-11-1",
+    "title": "Phase Estimation",
+    "number": "11.1",
+    "subsections": []
+   },
+   {
+    "id": "section-11-2",
+    "title": "Pseudocode",
+    "number": "11.2",
+    "subsections": [
+     "Qiskit implimentation"
+    ]
+   },
+   {
+    "id": "section-11-3",
+    "title": "Controlled \\(U^j\\) gates",
+    "number": "11.3",
+    "subsections": []
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "12-order-finding",
+  "title": "Order Finding",
+  "question": "",
+  "notebook": "notebooks/12-order-finding.ipynb",
+  "sections": [
+   {
+    "id": "section-12-1",
+    "title": "Order-finding algorithm",
+    "number": "12.1",
+    "subsections": [
+     "Oracle"
+    ]
+   },
+   {
+    "id": "section-12-2",
+    "title": "Algorithm",
+    "number": "12.2",
+    "subsections": []
+   },
+   {
+    "id": "section-12-3",
+    "title": "Continued fractions",
+    "number": "12.3",
+    "subsections": []
+   },
+   {
+    "id": "section-12-4",
+    "title": "Factoring",
+    "number": "12.4",
+    "subsections": []
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "13-hidden-subgroup",
+  "title": "Hidden Subgroup Problem",
+  "question": "",
+  "notebook": "notebooks/13-hidden-subgroup.ipynb",
+  "sections": [
+   {
+    "id": "section-13-1",
+    "title": "Hidden subgroup problem",
+    "number": "13.1",
+    "subsections": [
+     "Deutsch Problem",
+     "Deutsch-Jozsa Problem",
+     "Simon's algorithm",
+     "Period-finding",
+     "Order-finding"
+    ]
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "14-transpilation",
+  "title": "Transpilation",
+  "question": "",
+  "notebook": "notebooks/14-transpilation.ipynb",
+  "sections": [
+   {
+    "id": "section-14-1",
+    "title": "Backends (Fake providers)",
+    "number": "14.1",
+    "subsections": []
+   },
+   {
+    "id": "section-14-2",
+    "title": "Backend",
+    "number": "14.2",
+    "subsections": []
+   },
+   {
+    "id": "section-14-3",
+    "title": "Transpilation",
+    "number": "14.3",
+    "subsections": [
+     "Default transpilation",
+     "Transpiler stages"
+    ]
+   },
+   {
+    "id": "section-14-4",
+    "title": "Pass Managers",
+    "number": "14.4",
+    "subsections": []
+   },
+   {
+    "id": "section-14-5",
+    "title": "Passes",
+    "number": "14.5",
+    "subsections": [
+     "1. Layout Selection (Placement)",
+     "2. Routing",
+     "3. Basis Change",
+     "4. Optimizations",
+     "5. Scheduling & Noise Mitigation",
+     "6. Circuit Analysis"
+    ]
+   },
+   {
+    "id": "section-14-6",
+    "title": "generate_preset_pass_manager",
+    "number": "14.6",
+    "subsections": [
+     "Parameters"
+    ]
+   },
+   {
+    "id": "section-14-7",
+    "title": "Custom Pass Managers",
+    "number": "14.7",
+    "subsections": []
+   },
+   {
+    "id": "section-14-8",
+    "title": "Low level details",
+    "number": "14.8",
+    "subsections": [
+     "Target",
+     "CouplingMap"
+    ]
+   },
+   {
+    "id": "section-14-9",
+    "title": "Custom passes",
+    "number": "14.9",
+    "subsections": []
+   },
+   {
+    "id": "section-14-10",
+    "title": "Initialization stage",
+    "number": "14.10",
+    "subsections": []
+   },
+   {
+    "id": "section-14-11",
+    "title": "Layout stage",
+    "number": "14.11",
+    "subsections": [
+     "Built-in pluggins for layout"
+    ]
+   },
+   {
+    "id": "section-14-12",
+    "title": "Routing stage",
+    "number": "14.12",
+    "subsections": []
+   },
+   {
+    "id": "section-14-13",
+    "title": "Translation stage",
+    "number": "14.13",
+    "subsections": [
+     "Built-in pluggins for translation"
+    ]
+   },
+   {
+    "id": "section-14-14",
+    "title": "Optimization stage",
+    "number": "14.14",
+    "subsections": []
+   },
+   {
+    "id": "section-14-15",
+    "title": "Scheduling stage",
+    "number": "14.15",
+    "subsections": [
+     "Built-in pluggins for scheduling"
+    ]
+   },
+   {
+    "id": "section-14-16",
+    "title": "Manual Layout",
+    "number": "14.16",
+    "subsections": []
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "15-primitives",
+  "title": "Primitives",
+  "question": "",
+  "notebook": "notebooks/15-primitives.ipynb",
+  "sections": [
+   {
+    "id": "section-15-1",
+    "title": "Primitive",
+    "number": "15.1",
+    "subsections": []
+   },
+   {
+    "id": "section-15-2",
+    "title": "Core Primitives",
+    "number": "15.2",
+    "subsections": [
+     "Sampler (For bitstrings and distributions)",
+     "Estimator (For physical properties/observables)",
+     "Implementation Tiers",
+     "Local sampler"
+    ]
+   },
+   {
+    "id": "section-15-3",
+    "title": "Local estimator",
+    "number": "15.3",
+    "subsections": []
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "16-aer",
+  "title": "Qiskit Aer",
+  "question": "",
+  "notebook": "notebooks/16-aer.ipynb",
+  "sections": [
+   {
+    "id": "section-16-1",
+    "title": "Qiskit Aer",
+    "number": "16.1",
+    "subsections": [
+     "Core functionalities",
+     "Simulating a Quantum Circuit",
+     "Simulation methods",
+     "Saving Simulator state",
+     "Setting the simulator to a custom state"
+    ]
+   },
+   {
+    "id": "section-16-2",
+    "title": "Backend",
+    "number": "16.2",
+    "subsections": [
+     "Backend simulation"
+    ]
+   },
+   {
+    "id": "section-16-3",
+    "title": "Building noise models",
+    "number": "16.3",
+    "subsections": [
+     "Qiskit Aer Noise module",
+     "Quantum errors",
+     "Add errors to a noise model"
+    ]
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "17-runtime",
+  "title": "IBM Runtime",
+  "question": "",
+  "notebook": "notebooks/17-runtime.ipynb",
+  "sections": [
+   {
+    "id": "section-17-1",
+    "title": "IBM Runtime Service",
+    "number": "17.1",
+    "subsections": [
+     "Credentials",
+     "Service",
+     "Ideal circuit",
+     "Configuration",
+     "Live properties (update every 24 hours)"
+    ]
+   }
+  ],
+  "status": "draft"
+ },
+ {
+  "stem": "18-end-term-projects",
+  "title": "End-Term Projects",
+  "question": "",
+  "notebook": "notebooks/18-end-term-projects.ipynb",
+  "sections": [
+   {
+    "id": "section-18-1",
+    "title": "Problem 1: Simulating Synthetic \"Fractional\" Matter",
+    "number": "18.1",
+    "subsections": [
+     "1. Context: The Rules of the Universe",
+     "2. The Objective",
+     "3. Your Tasks",
+     "4. Technical Constraints",
+     "5. Deliverables"
+    ]
+   },
+   {
+    "id": "section-18-2",
+    "title": "Problem 2: Forensic Fingerprinting of Quantum Hardware",
+    "number": "18.2",
+    "subsections": [
+     "1. Context: The Digital Fingerprint",
+     "2. The Objective",
+     "3. Your Tasks",
+     "4. Technical Constraints",
+     "5. Deliverables"
+    ]
+   },
+   {
+    "id": "section-18-3",
+    "title": "Problem 3: Flexible Representation of Quantum Images (FRQI)",
+    "number": "18.3",
+    "subsections": [
+     "1. Context: Pixels vs. Amplitudes",
+     "2. The Objective",
+     "3. Your Tasks",
+     "4. Technical Constraints",
+     "5. Deliverables"
+    ]
+   },
+   {
+    "id": "section-18-4",
+    "title": "Problem 4: Portfolio Optimization with Real Market Data",
+    "number": "18.4",
+    "subsections": [
+     "1. Context: The Risk-Reward Balance",
+     "2. The Objective",
+     "3. Your Tasks",
+     "4. Technical Constraints",
+     "5. Deliverables"
+    ]
+   },
+   {
+    "id": "section-18-5",
+    "title": "Problem 5: Quantum Nim (The State-Eater Game)",
+    "number": "18.5",
+    "subsections": [
+     "1. Context: The Game of Nim",
+     "2. The Objective",
+     "3. Your Tasks",
+     "4. Technical Constraints",
+     "5. Deliverables"
+    ]
+   },
+   {
+    "id": "section-18-6",
+    "title": "Problem 6: Shor's factoring",
+    "number": "18.6",
+    "subsections": []
+   }
+  ],
+  "status": "draft"
+ }
 ]

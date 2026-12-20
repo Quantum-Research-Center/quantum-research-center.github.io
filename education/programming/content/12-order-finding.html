@@ -1,0 +1,125 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/12-order-finding.ipynb" download>12-order-finding.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><div class="nb-cell"><pre><code class="language-python">from IPython.display import Latex
+def showState(label, state):
+    stateSource = state.draw(&quot;latex_source&quot;)
+    display(Latex(label + &quot; $= &quot; + stateSource + &quot;$&quot;))</code></pre></div></div>
+<section class="book-section" id="section-12-1" aria-labelledby="section-12-1-heading"><h2 id="section-12-1-heading">12.1 Order-finding algorithm</h2>
+<ul>
+<li><strong>Input</strong>: Positive integers \(N\) and \(a \lt N\) and they are coprime to each other.</li>
+<li><strong>Task</strong>: Find smallest integer \(r\) such that \[a^r\equiv 1\bmod N\]</li>
+</ul>
+<h3>12.1.1 Oracle</h3>
+<ul>
+<li>Construct the oracle \(U_a\) such that \[U_a|x\rangle = |ax\bmod N\rangle\]</li>
+<li>Here after, we assume that all multiplications within a ket are \(\bmod N\).</li>
+<li>
+<p>\(U_a\) is unitary because it is effectively a permutation.</p>
+<ul>
+<li>If \(a\) and \(N\) are not coprime, then let \(d = gcd(N,a)\).</li>
+<li>Then \(x\) and \(x + N/d\) are different inputs with \(a(x + N/d) = ax + (a/d)N \equiv ax\).</li>
+<li>\(U_a\ket{x + N/d} = U_a\ket{x}\), hence \(U_a\) is not unitary.</li>
+</ul>
+</li>
+<li>
+<p>What are the eigenvalues and eigenvectors of \(U_a\)? </p>
+</li>
+<li>Notice that \[U_a^r|x\rangle = |a^rx\rangle = |x\rangle\]</li>
+</ul>
+<h4>Eigenvalues</h4>
+<ul>
+<li>Let \(\varphi\) be phase of an eigenvalue and \(|u\rangle\) be the corresponding eigenvector. \[U_a|u\rangle = e^{2\pi i\varphi}|u\rangle\]</li>
+<li>Applying \(U_a^r\) we get \[\begin{align}
+                                U_a^r|u\rangle &amp;= e^{2\pi i r\varphi}|u\rangle = |u\rangle\\ 
+                                \implies 2\pi r\varphi &amp;= 2\pi s\\
+                                \implies \varphi &amp;= \frac{s}{r} 
+                            \end{align}\]</li>
+<li>The only measureable values of \(s\) are \(0\leq s\leq r-1\).</li>
+</ul>
+<h4>Eigenvectors</h4>
+<ul>
+<li>Vectors \(|a^0\rangle, |a^1\rangle, \dots, |a^{r-1}\rangle\) are orthogonal and span an \(r\)-dimensional subspace such that 
+        \[\begin{align}
+            U_a|a^k\rangle &amp;= |a^{k + 1}\rangle\\
+            U_a|a^{r-1}\rangle &amp;= |1\rangle
+        \end{align}\]</li>
+<li><strong>Claim</strong>: \(|u_s\rangle = \frac{1}{\sqrt{r}}\sum_{k=0}^{r-1}e^{-2\pi isk/r}|a^k\rangle\).<ul>
+<li>This is easily verifiable as \(U_a|u_s\rangle = \frac{1}{\sqrt{r}}\sum_{k=0}^{r-1}e^{-2\pi isk/r}|a^{k+1}\rangle=e^{2\pi is/r}|u_s\rangle\)</li>
+</ul>
+</li>
+<li>Even though we know the form of \(|u_s\rangle\) from above, we can not use it as \(r\) is not known.</li>
+<li><strong>Claim</strong>: \(\frac{1}{\sqrt{r}}\sum_{s=0}^{r-1}|u_s\rangle = |1\rangle\)<ul>
+<li>\[\begin{align}
+            \frac{1}{\sqrt{r}}\sum_{s=0}^{r-1}|u_s\rangle &amp;= \frac{1}{\sqrt{r}}\sum_{s=0}^{r-1}\frac{1}{\sqrt{r}}\sum_{k=0}^{r-1}e^{-2\pi isk/r}|a^k\rangle\\
+            &amp;= \frac{1}{r}\sum_{k,s}e^{-2\pi isk/r}|a^k\rangle\\
+            &amp;= \frac{1}{r}\sum_k(\sum_s (e^{-2\pi ik/r})^s)|a^k\rangle\\
+            &amp;= \frac{1}{r}\sum_k r\delta_{0,k}|a^k\rangle\\
+            &amp;= |1\rangle
+        \end{align}\]</li>
+</ul>
+</li>
+<li>Starting with \(|1\rangle\) instead of \(|u_s\rangle\), we can use phase estimation algorithm.</li>
+</ul>
+</section>
+<section class="book-section" id="section-12-2" aria-labelledby="section-12-2-heading"><h2 id="section-12-2-heading">12.2 Algorithm</h2>
+<p>\[\begin{align}
+|0^{\otimes t}\rangle|1\rangle &amp;\xrightarrow{H^{\otimes t}} \frac{1}{\sqrt{2^t}}\sum_{j = 0}^{2^t - 1}|j\rangle |1\rangle\\
+&amp;\xrightarrow{c-U^j_a} \frac{1}{\sqrt{2^t}}\sum_{j = 0}^{2^t - 1}|j\rangle |a^j\rangle\\
+&amp;= \frac{1}{\sqrt{r2^t}}\sum_{s=0}^{r-1}\sum_{j = 0}^{2^t - 1}e^{2\pi i sj/r}|j\rangle |u_s\rangle\\
+&amp;\xrightarrow{QFT^\dagger}\frac{1}{\sqrt{r}}\sum_{s=0}^{r-1}|\varphi_{s,t}\rangle |u_s\rangle\\
+&amp;\xrightarrow{measure}\varphi_{s,t}\quad (t-\text{bits of } \frac{s}{r})\\
+&amp;\xrightarrow{continued fraction} r
+\end{align}\]</p>
+</section>
+<section class="book-section" id="section-12-3" aria-labelledby="section-12-3-heading"><h2 id="section-12-3-heading">12.3 Continued fractions</h2>
+<ul>
+<li>
+<p>Express a real number as \(x = [a_0, a_1, \dots, a_N]\):
+\[\begin{aligned}
+x &amp;= a_0 + \frac{1}{a_1 + \frac{1}{a_2 + \frac{1}{\cdots + \frac{1}{a_N}}}}\end{aligned}\]
+\[\begin{aligned}
+\frac{22}{7} &amp;= 3 + \frac{1}{7} = [3, 7]\\
+\frac{31}{13} &amp;= 2 + \frac{5}{13} = 2 + \frac{1}{\frac{13}{5}} = 2 + \frac{1}{2 + \frac{3}{5}}\\
+              &amp;= 2 + \frac{1}{2 + \frac{1}{\frac{5}{3}}} = 2 + \frac{1}{2 + \frac{1}{1 + \frac{2}{3}}}= 2 + \frac{1}{2 + \frac{1}{1 + \frac{1}{\frac{3}{2}}}}\\
+              &amp;= 2 + \frac{1}{2 + \frac{1}{1 + \frac{1}{1 + \frac{1}{2}}}} = [2, 2, 1, 1, 2]
+\end{aligned}\]</p>
+</li>
+<li>
+<p>If \(x = [a_0, a_1, \dots, a_N]\), then \([a_0, \dots, a_i] = \frac{p_i}{q_i}\) are called convergents of \(x\).</p>
+</li>
+<li>
+<p>Recurrence relation for a sequence of positive numbers \(a_0, a_1, \dots, a_N\) defining the continued fractions \[[a_0, \dots, a_n] = \frac{p_n}{q_n}\] is given by 
+\[\begin{aligned}
+p_0 &amp;= a_0\quad q_0 = 1\\
+p_1 &amp;= 1 + a_0a_1\quad q_1 = a_1\\
+p_n &amp;= a_n p_{n-1} + p_{n-2}\\
+q_n &amp;= a_n q_{n-1} + q_{n-2}
+\end{aligned}\]</p>
+</li>
+<li>
+<p><strong>Theorem</strong>: If \(p/q\) is within \(1/2q^2\) of a rational number \(x\), then it is a convergent of continued fraction for \(x\).</p>
+</li>
+<li>Application to Order finding:<ul>
+<li>\(\varphi_{s,t}\) is within \(1/2^{2t+1}\) of desired \(s/r\). As \(r\leq N\leq 2^t\), above theorem applies.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="book-section" id="section-12-4" aria-labelledby="section-12-4-heading"><h2 id="section-12-4-heading">12.4 Factoring</h2>
+<ul>
+<li>Task: Find factors of an integer \(N\).</li>
+<li>Choose a number \(x\) between \(3\) and \(N-1\). <ul>
+<li>If \(gcd(x, N) &gt; 1\), then we have found a factor.</li>
+<li>Otherwise, \(gcd(x, N) = 1\). Find order \(r\) of \(x\bmod N\).</li>
+<li>If \(r\) is even with \(x^{r/2}\neq -1\bmod N\),<ul>
+<li>Compute \(gcd(x^{r/2} - 1, N)\) and \(gcd(x^{r/2} + 1, N)\)</li>
+<li>One of them is likely a factor.</li>
+<li>Otherwise repeat, i.e. start with another \(x\).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Theorem</strong>: If \(a^2 = 1\bmod N\) such that \(a\neq \pm 1\bmod N\), then at least one of \(gcd(a\pm 1, N)\) is a factor of \(N\).<ul>
+<li>Trivially, \(N\) divides \(a^2-1=(a+1)(a-1)\). Hence, both \(a\pm 1\) can not be coprime to \(N\) at the same time.</li>
+</ul>
+</li>
+</ul>
+</section>

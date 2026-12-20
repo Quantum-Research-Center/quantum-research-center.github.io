@@ -1,9 +1,9 @@
-# Tested examples
+# Tested notebooks
 
-All sixteen chapter scripts were executed locally with Python 3.14.4 on Linux
-x86_64, using Qiskit 2.6.0, Aer 0.17.2, IBM Runtime 0.50.0, NumPy 2.5.4, and
-SciPy 1.18.1. Direct dependencies are pinned in `requirements.txt`; the full
-resolved environment is recorded in `requirements-lock.txt`.
+The course's chapters are generated from the lecture notebooks in `notebooks/`. All 18
+notebooks were executed top to bottom in fresh kernels with Python 3.14.4 on Linux x86_64,
+using Qiskit 2.6.0, Aer 0.17.2, IBM Runtime 0.50.0, and qiskit-algorithms 0.4.0. Direct
+dependencies are pinned in `requirements.txt`; the full environment is in `requirements-lock.txt`.
 
 From the repository root:
 
@@ -11,36 +11,37 @@ From the repository root:
 python3 -m venv .venv-quantum
 source .venv-quantum/bin/activate
 python -m pip install -r education/programming/requirements.txt
-python education/programming/checks/run_examples.py
+python education/programming/checks/execute_notebooks.py   # run every notebook, store outputs
+python education/programming/notebook_pages.py             # notebooks -> content/*.html, chapters.json
+python3 education/programming/build.py                     # render the course pages
 ```
 
-The runner launches each script in a fresh process. It checks state preparation,
-bit order, coherent oracle signs, Fourier matrices, search success, controlled
-phases, compilation with layout, all observed teleportation branches, a noisy
-channel's analytic prediction, variational energies, product-formula error,
-operator blocks, and circuit serialization. Finite examples do not prove
-asymptotic algorithmic or hardware performance.
+`execute_notebooks.py` fails if any cell raises an error. Outputs are stored in the
+notebooks, so the pages show what the code actually produced. Random results (oracles chosen
+at random, sampled counts) differ between runs.
 
-## Linux Aer loading
+## Not executed
 
-The tested Linux process reported `cannot allocate memory in static TLS block`
-when importing Aer after dynamically loading scientific libraries. The runner
-preloads the OpenMP library bundled with the installed Aer distribution into its
-child processes. It does not modify shell settings or system libraries. If a
-standalone Aer script encounters the same error, use the runner or set
-`LD_PRELOAD` to the installed distribution's `qiskit_aer.libs/libgomp*.so*` file
-for that invocation only. This is an environment workaround, not a quantum
-programming requirement.
+- In Chapter 3, the `visualize_transition` animation (Jupyter only).
+- In Chapter 17, the cells that need an IBM Quantum account: saving credentials, opening the
+  service, transpiling for a real backend, submitting, and reading results. They were
+  reviewed against the Runtime 0.50 API but **not run**, and no hardware results are shown.
+  No credentials are included.
 
-## Execution boundaries
+## Corrections to the lecture notebooks
 
-Chapter 11 was checked only in its default local compilation mode using a
-synthetic backend. Its explicitly guarded `--submit --backend NAME` branch was
-reviewed against the Runtime API but was **not run on hardware**. It requires a
-separately configured account, compatible backend, and an execution budget.
-No credentials are included and no hardware results are claimed.
+Clear errors were corrected and deprecated code updated so that every cell runs: the
+teleportation Z correction acts on Bob's qubit; Grover's cos(θ/2) = √((N − M)/N);
+Rz and the phase gate are distinguished; β₁₁ = (|01⟩ − |10⟩)/√2;
+the phase-estimation target phase and `UCRXGate` qubit order; the order-finding unitarity
+argument and exponent; the depolarizing and thermal-relaxation formulas; the FRQI
+probability; several history dates; and Runtime's deprecated `SamplerV2`/`EstimatorV2`,
+`QFT`, `configuration()` and `properties()` replaced by current interfaces.
 
-Chapters 12 and 13 used Aer simulation. Other examples use local SDK primitives
-or mathematical state/operator calculations. Seeds support reproduction within
-the pinned implementation; exact random count strings are not a portable API
-contract. The examples assert predictions using exact checks or stated tolerances.
+## Environment notes
+
+- Linux Aer loading: the tested process reported `cannot allocate memory in static TLS
+  block` when importing Aer. The runner preloads the OpenMP library bundled with the installed
+  Aer distribution into the kernel's process only.
+- Qiskit's device maps (`plot_gate_map`, `plot_circuit_layout`, `plot_coupling_map`) call
+  Graphviz's `neato`. On Ubuntu it is in the package `libgvplugin-neato-layout8`.

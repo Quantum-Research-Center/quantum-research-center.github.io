@@ -103,10 +103,10 @@
     "title": "Quantum Programming",
     "path": "education/programming/index.html",
     "format": "Self-paced course · Draft textbook",
-    "description": "Turn quantum algorithms into correct, testable, and reproducible programs with Qiskit. Explore language design, circuit construction, simulation, compilation, and hardware execution.",
-    "details": "16 developed chapters · Worked examples and solved problems · By Mithilesh Kumar",
-    "prerequisite": "Quantum Computing and Quantum Algorithms, or equivalent knowledge. Python essentials are introduced in the course.",
-    "summary": "Turn quantum algorithms into testable, reproducible programs with Qiskit.",
+    "description": "Lecture notebooks on quantum programming with Qiskit: state vectors, gates and circuits, teleportation, the Deutsch, Grover, Fourier and phase-estimation algorithms, order finding, transpilation, primitives, Aer, and IBM Runtime.",
+    "details": "18 chapters, one per notebook · Every code cell run, notebooks downloadable · By Mithilesh Kumar",
+    "prerequisite": "Basic linear algebra and Python. The postulates of quantum mechanics and Dirac notation are reviewed in Chapters 1 and 2.",
+    "summary": "Quantum programming with Qiskit, from state vectors to IBM hardware, as lecture notebooks.",
     "level": "basics"
   },
   {

@@ -65,7 +65,7 @@ def shell(course, stem, title, body):
  return fill(TEMPLATE,dict(DESCRIPTION=course.description,TITLE=esc(title),COURSE=course.title,SLUG=course.root.name,PAGE='' if stem=='index' else stem+'.html',CSS=css,JS=js,STEM=stem,COURSE_NAV=COURSE_NAV,NAVIGATION=navigation(course,stem),CREDIT=course.credit,BODY=body,SEARCH_EXAMPLE=course.search_example))
 
 
-def build(course):
+def build(course, *, prepare_manuscript=None):
  course.prepare()
  root=course.root
  chapters=course.chapters=json.loads((root/'chapters.json').read_text())
@@ -76,6 +76,8 @@ def build(course):
  for i,c in enumerate(chapters,1):
   stem=c['stem'];manuscript=(root/'content'/f'{stem}.html').read_text()
   soup=BeautifulSoup(manuscript,'html.parser')
+  if prepare_manuscript:
+   prepare_manuscript(soup)
   # Stable subsection destinations for the chapter mind map.
   for section in c['sections']:
    headings=soup.find(id=section['id']).find_all('h3')
@@ -95,7 +97,7 @@ def build(course):
   notice=course.lesson_note if status=='draft' else 'This chapter is an outline; its lesson remains to be developed.'
   toc=''.join(f'<li><a href="#{sec["id"]}"><span>{sec["number"]}</span> {esc(sec["title"])}</a></li>' for sec in c['sections'])
   guide=''.join(f'<p><strong>{label}:</strong> {esc(c[key])}</p>' for label,key in course.guide)
-  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{esc(course.title)} · Chapter {i:02}</p><h1>{esc(c["title"])}</h1>{render_chapter_map(c["title"],c)}<p class="chapter-subtitle">{esc(c["question"])}</p><details class="chapter-contents"><summary>In this chapter · {len(c["sections"])} sections</summary><ol>{toc}</ol></details></header><details class="learning-guide"><summary>Reading guide · preparation and approach</summary>{guide}<p>{notice}</p></details>'+manuscript
+  body=f'<header class="chapter-header" id="chapter-top"><p class="book-kicker">{esc(course.title)} · Chapter {i:02}</p><h1>{esc(c["title"])}</h1>{render_chapter_map(c["title"],c)}'+(f'<p class="chapter-subtitle">{esc(c["question"])}</p>' if c.get("question") else '')+f'<details class="chapter-contents"><summary>In this chapter · {len(c["sections"])} sections</summary><ol>{toc}</ol></details></header><details class="learning-guide"><summary>Reading guide · preparation and approach</summary>{guide}<p>{notice}</p></details>'+manuscript
   body+=chapter_summary.render(summaries.get(stem))+chapter_exercises.render(stem,c['title'],exercises.get(stem,[]),set(ids),search)
   prev=chapters[i-2] if i>1 else None;nxt=chapters[i] if i<len(chapters) else None
   links=(f'<a rel="prev" href="{prev["stem"]}.html"><small>Previous chapter</small>{esc(prev["title"])} ←</a>' if prev else '<a href="index.html"><small>Course overview</small>← Introduction</a>')+(f'<a rel="next" href="{nxt["stem"]}.html"><small>Next chapter</small>{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html"><small>Return to</small>Course contents →</a>')

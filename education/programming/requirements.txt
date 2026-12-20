@@ -2,5 +2,16 @@
 qiskit==2.6.0
 qiskit-aer==0.17.2
 qiskit-ibm-runtime==0.50.0
+qiskit-algorithms==0.4.0
 numpy==2.5.4
 scipy==1.18.1
+# Drawing circuits, states and plots in the notebooks
+matplotlib==3.11.2
+pylatexenc==2.11
+sympy==1.14.0
+seaborn==0.13.2
+# Running the notebooks and turning them into chapters
+nbclient==0.11.0
+nbformat==5.11.1
+ipykernel==7.4.0
+markdown==3.11.4

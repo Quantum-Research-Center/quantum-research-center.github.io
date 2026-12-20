@@ -1,0 +1,10 @@
+/* Code outputs from the lecture notebooks. */
+.ebook .book-section .nb-cell{margin:14px 0 20px}
+.ebook .book-section .nb-cell pre{margin:0 0 6px}
+.ebook .book-section pre.nb-output{background:var(--surface);border-left:3px solid var(--line-strong);font-size:13px}
+.ebook .book-section .nb-math{overflow-x:auto;padding:4px 0}
+.ebook .book-section .nb-figure{margin:8px 0}
+.ebook .book-section .nb-figure img{display:block;max-width:100%;height:auto;background:#fff;border-radius:4px}
+.ebook .book-section .nb-note{font:13px/1.5 var(--sans);color:var(--muted)}
+.ebook .book-section table{border-collapse:collapse;margin:10px 0;font-size:14px}
+.ebook .book-section th,.ebook .book-section td{border:1px solid var(--line-strong);padding:4px 8px;text-align:left;vertical-align:top}

@@ -40,7 +40,18 @@ def main(courses=None):
                         assert len(rendered.select('.probing-question li details.problem-solution'))==3,(path,topic['id'])
                 assert len(reader.select('#practice .exercise'))==10,path
                 continue
-            for sec in c['sections']:
+            if course=='programming':
+                # Chapters are generated from lecture notebooks: every chapter links its notebook,
+                # and every code cell of the notebook appears on the page.
+                nb=folder/c['notebook'];assert nb.exists() and manuscript.find('a',href=c['notebook']),path
+                codes={code.get_text() for code in manuscript.select('pre code.language-python')}
+                for cell in json.loads(nb.read_text())['cells']:
+                    if cell['cell_type']=='code' and 'site-hidden' not in cell.get('metadata',{}).get('tags',[]):
+                        assert ''.join(cell['source']) in codes,(path,''.join(cell['source'])[:60])
+                for sec in c['sections']:
+                    el=manuscript.find(id=sec['id']);assert el and el.h2.get_text()==sec['number']+' '+sec['title'],(path,sec['id'])
+                    assert [h.get_text().split(' ',1)[1] for h in el.find_all('h3')]==sec['subsections'],(path,sec['id'])
+            for sec in ([] if course=='programming' else c['sections']):
                 el=manuscript.find(id=sec['id']);assert el,(path,sec)
                 assert el.h2.get_text()==sec['number']+' '+sec['title']
                 headings=el.find_all('h3')
@@ -49,13 +60,10 @@ def main(courses=None):
                     following=heading.find_next_sibling()
                     assert following and following.name not in ('h2','h3'),(path,heading)
                 assert len(el.get_text().split())>100,(path,sec['id'])
+            if course=='programming':continue
             if course!='algorithms':assert len(manuscript.select('details.problem-solution'))>=3,path
             exercises=soup(path).select('#practice .exercise')
             assert len(exercises)==10 and all(e.select('.exercise-hint') and e.select('.exercise-solution') for e in exercises),path
-            if course=='programming':
-                number=manifest.index(c)+1
-                source=(folder/f'examples/chapter_{number:02}.py').read_text()
-                assert any(source==code.get_text() for code in manuscript.select('pre code')),path
         extra=[folder/'glossary.html',folder/'study-guide.html'] if course=='algorithms' else []
         for page in [folder/'index.html',*[folder/f'{c["stem"]}.html' for c in manifest],*extra]:
             pages+=1;doc=soup(page)

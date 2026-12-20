@@ -1,24 +1,13 @@
 # Quantum Programming
 
-16 developed draft chapters, with explanations, worked examples,
-solved problems, and circuit illustrations where they clarify the construction.
-The course is an initial teaching manuscript, not a claim that every advanced
-result receives a full proof. The text identifies theorem-level results and
-links to their sources.
+Mithilesh Kumar's lecture notebooks on quantum programming with Qiskit
+(github.com/drmithileshkumar/qiskit), one chapter per notebook: introduction, state vectors,
+gates, circuits, no-cloning, teleportation, Deutsch, Deutsch–Jozsa, Grover, the quantum
+Fourier transform, phase estimation, order finding, the hidden subgroup problem,
+transpilation, primitives, Aer, IBM Runtime, and end-term projects.
 
-Open `index.html` to navigate. Edit canonical manuscripts in `content/*.html`,
-not the generated root pages. Chapter order, headings, and planning notes live
-in `chapters.json`. Follow [AGENTS.md](AGENTS.md) for the teaching philosophy.
-
-```sh
-python3 education/programming/build.py
-python3 education/checks/check_courses.py
-```
-
-The reader shares CSS and MathJax with the computing course, with independent
-search and reading-position storage. Preserve manual research/student pages
-when updating the site catalog.
-
-Each chapter has a downloadable script in `examples/`. See [TESTING.md](TESTING.md)
-for the pinned environment, execution commands, and the distinction between local
-validation and unexecuted hardware submission.
+The notebooks in `notebooks/` are the source. Edit a notebook, then run
+`checks/execute_notebooks.py` and `notebook_pages.py` in the course's virtual environment,
+which regenerate `content/*.html`, `chapters.json` and `assets/notebooks/`, and then
+`python3 education/programming/build.py`. Do not edit `content/*.html` by hand. See
+[TESTING.md](TESTING.md) for the environment and [AGENTS.md](AGENTS.md) for conventions.

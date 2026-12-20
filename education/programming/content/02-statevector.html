@@ -1,0 +1,651 @@
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/02-statevector.ipynb" download>02-statevector.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><div class="nb-cell"><pre><code class="language-python">from IPython.display import Latex
+def showState(label, state):
+    stateSource = state.draw(&quot;latex_source&quot;)
+    display(Latex(label + &quot; $= &quot; + stateSource + &quot;$&quot;))</code></pre></div></div>
+<section class="book-section" id="section-2-1" aria-labelledby="section-2-1-heading"><h2 id="section-2-1-heading">2.1 Qubit</h2>
+<ul>
+<li>Any physical system that has a property that assumes only two possible values can act as a quantum bit.</li>
+<li>Some examples are <ul>
+<li>spin of an electron</li>
+<li>polarization of a photon</li>
+<li>first two states of an anharmonic oscillator (superconduction LC circuits)</li>
+</ul>
+</li>
+<li>The state describing the property is a unit vector in a Hilbert space \(\mathcal{H}\) of dimension 2.</li>
+<li>Two orthogonal vectors forming a basis are selected as \(\ket{0}\) (read as <strong>ket 0</strong>) and \(\ket{1}\).  </li>
+<li>Any state of a qubit can be written as \[\ket{\psi} = a\ket{0} + b\ket{1}\] such that \(a,b\) are complex numbers satisfying the normalization condition \[|a|^2 + |b|^2 = 1\]</li>
+</ul>
+<h3>2.1.1 Exercise</h3>
+<ul>
+<li>Show that \[\ket{\psi} = e^{i\gamma}(\cos\frac{\theta}{2} \ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1})\] with \(0\leq \theta\leq \pi\) and \(0\leq \varphi\leq 2\pi\).<ul>
+<li>The reason for using \(\frac{\theta}{2}\) instead of \(\theta\) will become clear when we consider visualization of the state.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="book-section" id="section-2-2" aria-labelledby="section-2-2-heading"><h2 id="section-2-2-heading">2.2 Measurement</h2>
+<ul>
+<li>Measurement is a process via which a qubit interacts with a measuring device and its state collapses to one of the basis vectors.</li>
+<li>If a qubit is in state \(\ket{\psi} = a\ket{0} + b\ket{1}\), then after measurement, it's state becomes either<ul>
+<li>\(\ket{0}\) with probability \(|a|^2\), or</li>
+<li>\(\ket{1}\) with probability \(|b|^2\)</li>
+</ul>
+</li>
+<li>Due to this probability interpretation, the coefficients \(a\) and \(b\) are called <strong>probability amplitudes</strong> (or simply amplitudes).<ul>
+<li>This is also the reason why we require the state vector to be of unit length.</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="book-section" id="section-2-3" aria-labelledby="section-2-3-heading"><h2 id="section-2-3-heading">2.3 Creating state vectors in qiskit</h2>
+<p><a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/quantum_info">quantum_info</a></p>
+<ul>
+<li>Import <code>Statevector</code> from <code>qiskit.quantum_info</code></li>
+<li>Import <code>numpy</code> for mathematics</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
+import numpy as np</code></pre></div>
+<ul>
+<li>Create coefficient array</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">a = 1/np.sqrt(2)
+b = 1/np.sqrt(2)
+coef = [a, b]</code></pre></div>
+<ul>
+<li>Use the coefficient array in <code>Statevector</code> to create state \(\ket{\psi}\).</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">psi = Statevector(coef)
+print(&quot;A qubit state:&quot;)
+psi.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>A qubit state:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2}}{2} |1\rangle\]</div></div>
+<h3>2.3.1 Exercise:</h3>
+<p>Create following states:</p>
+<ul>
+<li>\(\frac{1}{\sqrt{2}}|0\rangle - \frac{1}{\sqrt{2}}|1\rangle\)</li>
+<li>\(\frac{\sqrt{3}}{2}|0\rangle + \frac{1}{2}|1\rangle\)</li>
+<li>\(\frac{\sqrt{3}}{2}|0\rangle + i\frac{1}{2}|1\rangle\)</li>
+</ul>
+</section>
+<section class="book-section" id="section-2-4" aria-labelledby="section-2-4-heading"><h2 id="section-2-4-heading">2.4 States with angles</h2>
+<ul>
+<li>Use <code>numpy</code> built-in functions <code>cos, sin, exp</code>.</li>
+<li>Complex number \(i=\sqrt{-1}\) is represented by <code>j</code> in <code>numpy</code>. </li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">theta = np.pi/3
+phi = np.pi/3
+a = np.cos(theta/2)
+b = np.exp(1j * phi) * np.sin(theta/2)
+coef = [a, b]
+psi = Statevector(coef)
+print(&quot;State from angles:&quot;)
+psi.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>State from angles:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{3}}{2} |0\rangle+(\frac{1}{4} + \frac{\sqrt{3} i}{4}) |1\rangle\]</div></div>
+</section>
+<section class="book-section" id="section-2-5" aria-labelledby="section-2-5-heading"><h2 id="section-2-5-heading">2.5 Normalizing states</h2>
+<ul>
+<li>Sometimes the normalization condition may not be there to start with, i.e. we may have vector \(a\ket{0} + b\ket{1}\) but \(|a|^2 + |b|^2\neq 1\).</li>
+<li>To normalize, divide the state with \(\sqrt{|a|^2 + |b|^2}\).</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">a = 1/np.sqrt(2)
+b = 2j
+coeff = [a, b]
+norm = np.linalg.norm(coeff) # calculates norm sqrt{|a|^2 + |b|^2}
+unket = Statevector(coeff) # un-normalized state
+ket = Statevector(coeff/norm) # normalized state
+print(&quot;Un-normalized state:&quot;)
+display(unket.draw(&#x27;latex&#x27;)) # prints un-normalized state
+print(&quot;Normalized state:&quot;)
+display(ket.draw(&#x27;latex&#x27;)) # prints normalized state</code></pre><pre class="nb-output"><code>Un-normalized state:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+2 i |1\rangle\]</div><pre class="nb-output"><code>Normalized state:</code></pre><div class="nb-output nb-math">\[\frac{1}{3} |0\rangle+\frac{2 \sqrt{2} i}{3} |1\rangle\]</div></div>
+</section>
+<section class="book-section" id="section-2-6" aria-labelledby="section-2-6-heading"><h2 id="section-2-6-heading">2.6 Special states</h2>
+<ul>
+<li>There are some special qubit states that occur frequently. Qiskit provides labels for them to create.
+\[\begin{aligned}
+\ket{+} &amp;= \frac{1}{\sqrt{2}}[\ket{0} + \ket{1}]\\
+\ket{-} &amp;= \frac{1}{\sqrt{2}}[\ket{0} - \ket{1}]\\
+\ket{r} &amp;= \frac{1}{\sqrt{2}}[\ket{0} + i\ket{1}]\\
+\ket{l} &amp;= \frac{1}{\sqrt{2}}[\ket{0} - i\ket{1}]
+\end{aligned}\]</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">display(Statevector.from_label(&#x27;+&#x27;).draw(&quot;latex&quot;))
+display(Statevector.from_label(&#x27;-&#x27;).draw(&quot;latex&quot;))
+display(Statevector.from_label(&#x27;r&#x27;).draw(&quot;latex&quot;))
+display(Statevector.from_label(&#x27;l&#x27;).draw(&quot;latex&quot;))</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2}}{2} |1\rangle\]</div><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle- \frac{\sqrt{2}}{2} |1\rangle\]</div><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2} i}{2} |1\rangle\]</div><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle- \frac{\sqrt{2} i}{2} |1\rangle\]</div></div>
+</section>
+<section class="book-section" id="section-2-7" aria-labelledby="section-2-7-heading"><h2 id="section-2-7-heading">2.7 Density operator of a qubit</h2>
+<ul>
+<li>In addition to representing state of a qubit using a vector \(\ket{\psi}\), there is an equivalent representation as an outer product.</li>
+<li>This outer product is called density operator \(\rho\) given by
+                    \[\rho = \vert \psi\rangle\langle \psi\vert\]</li>
+<li>The dual vector \(\bra{\psi}\) is called <strong>bra</strong> vector obtained by taking complex conjugate of coefficients. \[\begin{aligned}\ket{\psi} &amp;= a\ket{0} + b\ket{1}\\ \bra{\psi} &amp;= a^*\bra{0} + b^*\bra{1}\end{aligned}\]</li>
+<li>The density operator becomes 
+        \[\begin{aligned}
+        \rho &amp;= \vert \psi\rangle\langle \psi\vert \\
+             &amp;= [a\ket{0} + b\ket{1}][a^*\bra{0} + b^*\bra{1}]\\
+             &amp;= aa^*\vert 0\rangle\langle 0\vert  + ab^*\vert 0\rangle\langle 1\vert  + ba^*\vert 1\rangle\langle 0\vert  + bb^*\vert 1\rangle\langle 1\vert \\
+             &amp;= \begin{bmatrix}|a|^2 &amp; ab^*\\ ba^* &amp; |b|^2\end{bmatrix}
+        \end{aligned}\]</li>
+<li>Normalization condition implies that the sum of diagonal elements must be equal to 1. This is stated as <strong>trace</strong> function \[tr(\rho) = |a|^2 + |b|^2 = 1\]</li>
+</ul>
+<h3>2.7.1 Exercise</h3>
+<ul>
+<li>Express the density operator for the general representation of a qubit state.
+\[\rho = \begin{bmatrix}
+\cos^2\frac{\theta}{2} &amp; e^{-i\varphi}\sin\frac{\theta}{2}\cos\frac{\theta}{2}\\
+e^{i\varphi}\sin\frac{\theta}{2}\cos\frac{\theta}{2} &amp; \sin^2\frac{\theta}{2}
+\end{bmatrix} = \frac{1}{2}\begin{bmatrix}
+1 + \cos\theta &amp; e^{-i\varphi}\sin\theta\\
+e^{i\varphi}\sin\theta &amp; 1-\cos\theta\end{bmatrix}\]</li>
+</ul>
+</section>
+<section class="book-section" id="section-2-8" aria-labelledby="section-2-8-heading"><h2 id="section-2-8-heading">2.8 Density operator from statevector</h2>
+<ul>
+<li>Use <code>DensityMatrix</code> from <code>qiskit.quantum_info</code></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector, DensityMatrix
+import numpy as np
+
+# 1. Create a statevector (e.g., the |+&gt; state)
+psi = Statevector([1/np.sqrt(2), 1/np.sqrt(2)])
+
+# 2. Convert to a density matrix
+rho = DensityMatrix(psi)
+
+# Display the matrix
+rho.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+\frac{1}{2} &amp;amp; \frac{1}{2}  \\
+ \frac{1}{2} &amp;amp; \frac{1}{2}  \\
+ \end{bmatrix}\]</div></div>
+</section>
+<section class="book-section" id="section-2-9" aria-labelledby="section-2-9-heading"><h2 id="section-2-9-heading">2.9 Pauli matrices</h2>
+<p>\[\begin{aligned}
+\sigma_1 = \sigma_x &amp;= \begin{bmatrix}0 &amp; 1\\ 1 &amp; 0\end{bmatrix} = \vert 0\rangle\langle 1\vert  + \vert 1\rangle\langle 0\vert \\
+\sigma_2 = \sigma_y &amp;= \begin{bmatrix}0 &amp; -i\\ i &amp; 0\end{bmatrix} = -i\vert 0\rangle\langle 1\vert  + i\vert 1\rangle\langle 0\vert \\
+\sigma_3 = \sigma_z &amp;= \begin{bmatrix}1 &amp; 0\\ 0 &amp; -1\end{bmatrix} = \vert 0\rangle\langle 0\vert  - \vert 1\rangle\langle 1\vert \\
+\end{aligned}\]</p>
+<h3>2.9.1 Exercise</h3>
+<ul>
+<li>Show that for any state vector, the density operator can be written as 
+            \[\rho = \frac{1}{2}(I + \vec{r}\cdot\vec{\sigma})\]
+  where \(\vec{r} = (r_x, r_y, r_z)\) are real with \(|\vec{r}| = 1\) and \(\vec{\sigma} = (\sigma_x, \sigma_y, \sigma_z)\).</li>
+</ul>
+</section>
+<section class="book-section" id="section-2-10" aria-labelledby="section-2-10-heading"><h2 id="section-2-10-heading">2.10 Bloch sphere</h2>
+<ul>
+<li>For \(\ket{\psi} = \cos\frac{\theta}{2}\ket{0} + e^{i\varphi}\sin\frac{\theta}{2}\ket{1}\), the real 3-d vector \(\vec{r} = (\cos\varphi\sin\theta, \sin\varphi\sin\theta, \cos\theta)\) which is a point on sphere of radius 1. </li>
+<li>This provides a way to visually represent a state as a point on a sphere called Bloch sphere.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_bloch_vector
+x = 1
+y = 1
+z = -1 
+coef = [x, y, z]
+norm = np.linalg.norm(coef)
+plot_bloch_vector(coef/norm, title=&quot;Bloch (x, y, z)&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-025-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
+<div class="nb-cell"><pre><code class="language-python"># You can use spherical coordinates instead of cartesian.
+theta_by_2 = np.pi/2
+phi = np.pi
+plot_bloch_vector([1, theta_by_2, phi], coord_type=&#x27;spherical&#x27;, title=&quot;Bloch angles&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-026-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
+<div class="nb-cell"><pre><code class="language-python">import matplotlib.pyplot as plt
+from qiskit.quantum_info import Statevector
+from qiskit.visualization import plot_bloch_multivector
+from qiskit.visualization.bloch import Bloch
+import numpy as np
+
+plus = [1, 0, 0]
+minus = [-1,0, 0]
+r = [0, 1, 0]
+l = [0, -1, 0]
+
+fig = plt.figure(figsize=(6, 6))
+ax = fig.add_subplot(projection=&#x27;3d&#x27;)
+B = Bloch(axes=ax)
+B.add_vectors([plus, minus, r, l])
+B.add_annotation(plus, r&#x27;$|+\rangle$&#x27;, fontsize=10, color=&quot;red&quot;)
+B.add_annotation(minus, r&#x27;$|-\rangle$&#x27;, fontsize=10, color=&quot;blue&quot;)
+B.add_annotation(r, r&#x27;$|r\rangle$&#x27;, fontsize=10)
+B.add_annotation(l, r&#x27;$|l\rangle$&#x27;, fontsize=10, color=&quot;purple&quot;)
+B.render()
+
+plt.show()
+</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-027-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
+</section>
+<section class="book-section" id="section-2-11" aria-labelledby="section-2-11-heading"><h2 id="section-2-11-heading">2.11 Measurement</h2>
+<ul>
+<li>First one selects a basis for the measurement.</li>
+<li>\(\{\ket{0},\ket{1}\}\) is called <strong>standard basis</strong>.</li>
+<li>Write the state in the chosen basis.</li>
+<li>For example, we can choose \(\ket{+},\ket{-}\) as our basis. Then the state \(\ket{\psi} = a\ket{0} + b\ket{1}\) can be written as \[\ket{\psi} = \frac{a + b}{\sqrt{2}}\ket{+} + \frac{a-b}{\sqrt{2}}\ket{-}\]</li>
+<li>Measurement performed on \(\ket{\psi}\) in standard basis results in <ul>
+<li>\(\ket{0}\) with probability \(|a|^2\) or</li>
+<li>\(\ket{1}\) with probability \(|b|^2\)</li>
+</ul>
+</li>
+<li>Measurement performed on \(\ket{\psi}\) in \(\{\ket{+},\ket{-}\}\) basis results in<ul>
+<li>\(\ket{+}\) with probability \(|\frac{a+b}{\sqrt{2}}|^2\), or</li>
+<li>\(\ket{-}\) with probability \(|\frac{a-b}{\sqrt{2}}|^2\)</li>
+</ul>
+</li>
+<li>The measurement in which the final state is one of the chosen (orthogonal) basis states is known as <strong>projective measurement</strong>.</li>
+<li>In qiskit, the measurement is always done in standard basis.<ul>
+<li>To perform measurement in another basis, we need to rotate to standard basis.</li>
+</ul>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
+import numpy as np
+
+a = 1/np.sqrt(2)
+b = 1j/np.sqrt(2)
+coef = [a, b]
+psi = Statevector(coef)
+outcome, result = psi.measure() # Measurement
+print(&quot;A qubit state:&quot;)
+display(psi.draw(&quot;latex&quot;))
+print(outcome)
+display(result.draw(&quot;latex&quot;))</code></pre><pre class="nb-output"><code>A qubit state:</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2} i}{2} |1\rangle\]</div><pre class="nb-output"><code>1</code></pre><div class="nb-output nb-math">\[i |1\rangle\]</div></div>
+</section>
+<section class="book-section" id="section-2-12" aria-labelledby="section-2-12-heading"><h2 id="section-2-12-heading">2.12 Two qubits</h2>
+<ul>
+<li>Formally, the Hilbert space of a two qubit system is equal to tensor product of Hilbert spaces of each of the qubits, written as \[\mathcal{H}^{\otimes 2} = \mathcal{H}\otimes\mathcal{H}\]</li>
+<li>Two qubit basis vectors are
+        \[\begin{align*}
+            0\equiv 00 &amp;\to |00\rangle = |0\rangle\otimes|0\rangle\equiv |0\rangle\\
+            1\equiv 01 &amp;\to |01\rangle = |0\rangle\otimes|1\rangle\equiv |1\rangle\\
+            2\equiv 10 &amp;\to |10\rangle = |1\rangle\otimes|0\rangle\equiv |2\rangle\\
+            3\equiv 11 &amp;\to |11\rangle = |1\rangle\otimes|1\rangle\equiv |3\rangle\\
+        \end{align*}\]</li>
+<li>This pattern is generalized for any number of qubits.</li>
+<li>An \(n\) qubit state lies in \(2^n\) dimensional vector space with basis vectors written as \(|x\rangle\) where \(x\) is a string of 0s and 1s of length \(n\).</li>
+<li>State of two qubit system is a vector obtained as linear combination of basis states \(\{\ket{00}, \ket{01}, \ket{10}, \ket{11}\}\) written as \[\ket{\psi} = a\ket{00} + b\ket{01} + c\ket{10} + d\ket{11}\] where \(a,b,c,d\) are complex numbers and satisfy the normalization condition \[|a|^2 + |b|^2 + |c|^2 + |d|^2 = 1\] </li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
+import numpy as np
+
+# 1. Initialize from a custom NumPy array (the coefficients a,b,c,d)
+# Basis order: |00&gt;, |01&gt;, |10&gt;, |11&gt;
+a = 1/2
+b = a
+c = a
+d = a
+coeff = [a,b,c,d]
+norm = np.linalg.norm(coeff) # normalize arrays
+coeff_norm = coeff/norm
+
+ket = Statevector(coeff_norm)
+
+ket.draw(&#x27;latex&#x27;) </code></pre><div class="nb-output nb-math">\[\frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\]</div></div>
+<h3>2.12.1 Random quantum state</h3>
+<ul>
+<li>use <code>random_statevector(n)</code> to create random state of dimension <code>n</code>.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import random_statevector
+psi_2 = random_statevector(4) # two qubits
+psi_2.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\[(0.1672066389 - 0.2819428798 i) |00\rangle+(0.1052019045 - 0.4695750227 i) |01\rangle+(0.4563656528 - 0.6069487703 i) |10\rangle+(-0.2588124453 + 0.131687923 i) |11\rangle\]</div></div>
+<h3>2.12.2 Ordering in qiskit</h3>
+<ul>
+<li>The qubits in qiskit are arranged from right to left \[\ket{q_{n-1}q_{n-2}\cdots q_1q_0}\]</li>
+</ul>
+<h3>2.12.3 Measurement</h3>
+<ul>
+<li>A full measurement performed on \(\ket{\psi} = a\ket{00} + b\ket{01} + c\ket{10} + d\ket{11}\) results in<ul>
+<li>\(\ket{00}\) with probability \(|a|^2\), or</li>
+<li>\(\ket{01}\) with probability \(|b|^2\), or</li>
+<li>\(\ket{10}\) with probability \(|c|^2\), or</li>
+<li>\(\ket{11}\) with probability \(|d|^2\)</li>
+</ul>
+</li>
+<li>It is possible to perform measurement on only one of the qubits.</li>
+</ul>
+<h4>Measurement on 1st qubit (rightmost)</h4>
+<ul>
+<li>Express the state as \(\ket{\psi} = (a\ket{0} + c\ket{1})\ket{0} + (b\ket{0} + d\ket{1})\ket{1}\)</li>
+<li>Normalize partial states \(a\ket{0} + c\ket{1}\) and \(b\ket{0} + d\ket{1}\) of the 2nd qubit.<ul>
+<li>Normalization factors are \(\sqrt{|a|^2 + |c|^2}\) and \(\sqrt{|b|^2 + |d|^2}\), respectively.</li>
+</ul>
+</li>
+<li>
+<p>Rewrite the state 
+\[\begin{aligned}\ket{\psi} &amp;= \sqrt{|a|^2 + |c|^2}\times\frac{1}{\sqrt{|a|^2 + |c|^2}}(a\ket{0} + c\ket{1})\ket{0}\\ &amp;+ \sqrt{|b|^2 + |d|^2}\times\frac{1}{\sqrt{|b|^2 + |d|^2}}(b\ket{0} + d\ket{1})\ket{1}\end{aligned}\]</p>
+</li>
+<li>
+<p>Perform measurement on the 1st qubit resulting in</p>
+<ul>
+<li>\(\frac{1}{\sqrt{|a|^2 + |c|^2}}(a\ket{0} + c\ket{1})\ket{0}\) with probability \(|a|^2 + |c|^2\)</li>
+<li>\(\frac{1}{\sqrt{|b|^2 + |d|^2}}(b\ket{0} + d\ket{1})\ket{1}\) with probability \(|b|^2 + |d|^2\)</li>
+</ul>
+</li>
+</ul>
+<h4>Exercise</h4>
+<ul>
+<li>Describe measurement on 2nd qubit as above.</li>
+<li>What will be the states of the 1st qubit after measurement performed on the 2nd qubit when the combined states are<ol>
+<li>\(\frac{1}{\sqrt{2}}[\ket{00} + \ket{11}]\)</li>
+<li>\(\frac{1}{\sqrt{2}}[\ket{0}\frac{\ket{0}+\ket{1}}{\sqrt{2}} + \ket{1}\frac{\ket{0} + \ket{1}}{\sqrt{2}}]\)</li>
+<li>\(\frac{1}{2\sqrt{2}}\ket{00} + \frac{1}{2\sqrt{2}}\ket{01} + \frac{\sqrt{3}}{2\sqrt{2}}\ket{10} + \frac{\sqrt{3}}{2\sqrt{2}}\ket{11}\)</li>
+</ol>
+</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
+import numpy as np
+
+# 1. Initialize from a custom NumPy array (the coefficients a,b,c,d)
+# Basis order: |00&gt;, |01&gt;, |10&gt;, |11&gt;
+a = 1/2
+b = a
+c = a
+d = a
+coeff = [a,b,c,d]
+norm = np.linalg.norm(coeff) # normalize arrays
+coeff_norm = coeff/norm
+
+ket = Statevector(coeff_norm)
+
+ket.draw(&#x27;latex&#x27;) </code></pre><div class="nb-output nb-math">\[\frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\]</div></div>
+<div class="nb-cell"><pre><code class="language-python"># Measure all qubits
+outcome, collapsed_ket = ket.measure()
+
+print(f&quot;outcome: {outcome}&quot;)
+collapsed_ket.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>outcome: 00</code></pre><div class="nb-output nb-math">\[|00\rangle\]</div></div>
+<div class="nb-cell"><pre><code class="language-python"># Measure only 1st qubit
+outcome, measured_ket0 = ket.measure([0])
+prob_q0 = ket.probabilities([0])
+print(f&quot;outcome: {outcome}&quot;)
+print(f&quot;probability: {prob_q0}&quot;)
+measured_ket0.draw(&quot;latex&quot;)</code></pre><pre class="nb-output"><code>outcome: 0
+probability: [0.5 0.5]</code></pre><div class="nb-output nb-math">\[\frac{\sqrt{2}}{2} |00\rangle+\frac{\sqrt{2}}{2} |10\rangle\]</div></div>
+<h3>2.12.4 Entanglement</h3>
+<ul>
+<li>What are the states of individual qubits when \(\ket{\psi}\) is the state of the two-qubit system?</li>
+<li>Consider two possible states \[\begin{aligned}\ket{\psi_s} &amp;= \frac{1}{2}[\ket{00} - \ket{01} + \ket{10} - \ket{11}]\\ \ket{\psi_e} &amp;= \frac{1}{\sqrt{2}}[\ket{00} + \ket{11}]\end{aligned}\]</li>
+<li>The first state can be written as \[\ket{\psi_s} = \frac{\ket{0} + \ket{1}}{\sqrt{2}}\otimes\frac{\ket{0} - \ket{1}}{\sqrt{2}}\]<ul>
+<li>For the first qubit (from right) the state is \[\ket{\psi_0} = \frac{\ket{0} - \ket{1}}{\sqrt{2}}\]</li>
+<li>For the second qubit, the state is \[\ket{\psi_1} = \frac{\ket{0} + \ket{1}}{\sqrt{2}}\]</li>
+</ul>
+</li>
+<li>The second state can not be written in the form \(\ket{\psi_1}\otimes\ket{\psi_0}\) for any choice of \(\ket{\psi_0}\) and \(\ket{\psi_1}\).<ul>
+<li>Such states are called <strong>entangled states</strong>.</li>
+<li>For entangled states, individual subsystems can not be described by a state vector.</li>
+</ul>
+</li>
+<li>Checking whether a general (mixed) multipartite state is entangled is NP-hard.</li>
+</ul>
+<h4>Exercise</h4>
+<ul>
+<li>Which of the states are entangled?<ol>
+<li>\(\frac{1}{2}[\ket{00} + \ket{01} + \ket{10} + \ket{11}]\)</li>
+<li>\(\frac{1}{2\sqrt{2}}\ket{00} + \frac{\sqrt{3}}{2\sqrt{2}}\ket{01} + \frac{1}{2\sqrt{2}}\ket{10} + \frac{\sqrt{3}}{2\sqrt{2}}\ket{11}\)</li>
+<li>\(\frac{3}{5}\ket{01} + \frac{4}{5}\ket{10}\)</li>
+</ol>
+</li>
+</ul>
+</section>
+<section class="book-section" id="section-2-13" aria-labelledby="section-2-13-heading"><h2 id="section-2-13-heading">2.13 Density operators</h2>
+<ul>
+<li>If statevectors can not be assigned to individual qubits, how do can we describe them?</li>
+<li>This is done using density operators.</li>
+<li>The idea is to start with the density operator of the two-qubit system and then compute <strong>partial trace</strong> to obtain <strong>reduced density operator</strong> for each qubit.</li>
+<li>To compute these, let's first introduce inner and outer product.</li>
+</ul>
+<h3>2.13.1 Inner product</h3>
+<ul>
+<li>Inner product is a function \(f: V\times V \to C\) that maps two vectors to a complex number.</li>
+<li>It is generalization of the dot product of standard vector calculus, it keeps track of angle between vectors.</li>
+<li>Inner product of \(\ket{\phi}\) with \(\ket{\psi}\) is denoted as \(\langle\phi|\psi\rangle\) obtained by multiplying \(\bra{\phi}\) to \(\ket{\psi}\).</li>
+<li>When \(\langle\phi|\psi\rangle = 0\), we say the vectors are <strong>orthogonal</strong>.
+            \[\begin{aligned}\langle 0|1\rangle = 0 = \langle 1|0\rangle\end{aligned}\]</li>
+<li>For unit vectors, inner product is 1.
+        \[\begin{aligned}\langle 0|0\rangle = 1 = \langle 1|1\rangle\end{aligned}\]</li>
+<li><strong>Linearity</strong>: \(\langle\psi|(a\ket{0} + b\ket{1}) = a\langle \psi\vert 0\rangle  + b\langle \psi\vert 1\rangle\)</li>
+<li><strong>Conjugate</strong>: \(\langle \psi\vert \phi\rangle  = \langle \phi\vert \psi\rangle ^*\)</li>
+<li><strong>Positivity</strong>: \(\langle \psi\vert \psi\rangle \geq 0\), equality only if \(\ket{\psi} = 0\)</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector
+import numpy as np
+
+# Define two statevectors
+psi = Statevector.from_label(&#x27;0&#x27;)      # |0&gt;
+phi = Statevector.from_label(&#x27;+&#x27;)      # |+&gt; = (|0&gt; + |1&gt;) / sqrt(2)
+
+# kets latex
+psi_L = r&quot;$|\psi\rangle $&quot;
+phi_L = r&quot;$|\phi\rangle $&quot;
+
+
+# Calculate the inner product &lt;phi | psi&gt;
+result = phi.inner(psi)
+showState(psi_L, psi)
+showState(phi_L, phi)
+print(f&quot;Inner Product &lt;phi|psi&gt;: {result}&quot;)
+# Output: (0.7071067811865475+0j) which is 1/sqrt(2)</code></pre><div class="nb-output nb-math">\(|\psi\rangle\) \(=  |0\rangle\)</div><div class="nb-output nb-math">\(|\phi\rangle\) \(= \frac{\sqrt{2}}{2} |0\rangle+\frac{\sqrt{2}}{2} |1\rangle\)</div><pre class="nb-output"><code>Inner Product &lt;phi|psi&gt;: (0.7071067811865475+0j)</code></pre></div>
+<h3>2.13.2 Outer product</h3>
+<ul>
+<li>Outer product is a linear function \(g : V\times V \to \mathcal{L}(V)\) that maps two vectors to a linear operator.</li>
+<li>The outer product of \(\ket{\phi}\) with \(\ket{\psi}\) is obtained by multiplying \(\ket{\phi}\) to \(\bra{\psi}\), denoted as \(|\phi\rangle\langle\psi|\).</li>
+<li>Outer product is like multiplying a row to a column resulting in a matrix.</li>
+<li>Notice that we used outer product to define density operator.</li>
+<li>The outer product of two qubit states are written as 
+                \[\begin{aligned}
+                |00\rangle\langle 00| &amp;= |0\rangle\langle 0|\otimes |0\rangle\langle 0|\\
+                |01\rangle\langle 10| &amp;= |0\rangle\langle 1|\otimes |1\rangle\langle 0|\\
+                \end{aligned}\]</li>
+<li>In qiskit, use <code>outer</code> function from <code>numpy</code> to compute the matrix and <code>Operator</code> from <code>qiskit.quantum_info</code> to convert to an operator.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector, Operator, random_statevector
+import numpy as np
+
+# Define two statevectors
+psi = random_statevector(4) # two qubits
+phi = random_statevector(4)  
+psi_L = r&quot;$|\psi\rangle $&quot;
+phi_L = r&quot;$|\phi\rangle $&quot;
+# Compute outer product |psi&gt;&lt;phi|
+# np.outer(u, v) computes u * conj(v)
+outer_matrix = np.outer(psi.data, np.conj(phi.data))
+
+# Convert to a Qiskit Operator
+op = Operator(outer_matrix)
+
+showState(psi_L, psi)
+showState(phi_L, phi)
+print(&quot;Outer Product Matrix:&quot;)
+# print(op.data)
+op.draw(&#x27;latex&#x27;)</code></pre><div class="nb-output nb-math">\(|\psi\rangle\) \(= (0.3935522927 - 0.3365522442 i) |00\rangle+(-0.6277112527 - 0.0471284543 i) |01\rangle+(0.1864839371 + 0.4874218602 i) |10\rangle+(0.1664054769 - 0.1885724278 i) |11\rangle\)</div><div class="nb-output nb-math">\(|\phi\rangle\) \(= (-0.5507774884 + 0.2023077465 i) |00\rangle+(0.5212109815 - 0.0163553003 i) |01\rangle+(0.4083178982 + 0.2203278565 i) |10\rangle+(-0.3497515511 - 0.2149263433 i) |11\rangle\)</div><pre class="nb-output"><code>Outer Product Matrix:</code></pre><div class="nb-output nb-math">\[\begin{bmatrix}
+-0.2848468694 + 0.1057467223 i &amp;amp; 0.2106281898 - 0.1689780596 i &amp;amp; 0.0865426104 - 0.2241308381 i &amp;amp; -0.0653115817 + 0.2022944246 i  \\
+ 0.3361947758 + 0.1529481407 i &amp;amp; -0.3263991981 - 0.034830274 i &amp;amp; -0.2666894507 + 0.1190588834 i &amp;amp; 0.2296721306 - 0.1184284342 i  \\
+ -0.0041019364 - 0.306188133 i &amp;amp; 0.089225545 + 0.257099627 i &amp;amp; 0.1835373429 + 0.1579354634 i &amp;amp; -0.1699828443 - 0.130396241 i  \\
+ -0.1298020535 + 0.0701963312 i &amp;amp; 0.0898165206 - 0.0955644086 i &amp;amp; 0.0263985757 - 0.1136612594 i &amp;amp; -0.0176713913 + 0.1017184198 i  \\
+ \end{bmatrix}\]</div></div>
+<h4>Inner product and outer product</h4>
+<ul>
+<li>An outer product can <strong>act</strong> on a ket.
+    \[|\phi\rangle\langle\psi|\cdot\ket{k} = \ket{\phi}\cdot\langle\psi|k\rangle = c\ket{\phi}\]
+    where \(c= \langle\psi|k\rangle\) is the inner product (a complex number).</li>
+<li>A bra can act on an outer product from the left.
+    \[\bra{k}\cdot|\phi\rangle\langle\psi| = \langle k|\phi\rangle\cdot\bra{\psi} = c\bra{\psi}\]
+    where \(c= \langle k|\phi\rangle\) is the inner product (a complex number).</li>
+<li>We can combine both operations at the same time, i.e. a bra acts from the left and a ket acts from the right on an outer product.
+    \[\bra{b}\cdot|\phi\rangle\langle\psi|\cdot\ket{k} = \langle b|\phi\rangle\cdot\langle\psi|k\rangle = c_1c_2\]
+  which results in a complex number.</li>
+</ul>
+<h4>Trace</h4>
+<ul>
+<li>Trace of a matrix is defined as the sum of diagonal entries.</li>
+<li>
+<p>For a single qubit, it's density operator can be expressed as 
+\[\begin{aligned}\rho &amp;= a|0\rangle\langle 0| + b|0\rangle\langle 1| + c|1\rangle\langle 0| + d|1\rangle\langle 1|\\ &amp;= \begin{bmatrix}a &amp; b\\ c &amp; d\end{bmatrix}\end{aligned}\]</p>
+</li>
+<li>
+<p>As trace is sum of diagonals (\(a + d\)), we can define 
+     \[tr(\rho) = \langle 0|\rho|0\rangle + \langle 1|\rho|1\rangle\]</p>
+</li>
+</ul>
+<h4>Exercise</h4>
+<ul>
+<li>Calculate of Pauli matrices.</li>
+<li>Show that trace is a cyclic function, i.e. \(tr(AB) = tr(BA)\)</li>
+</ul>
+<h3>2.13.3 Partial trace</h3>
+<ul>
+<li>
+<p>Density operator for a two qubit system can be written as 
+\[\rho = a|0\rangle\langle 0|\otimes|0\rangle\langle 0| + \text{all combinations of 0s and 1s}\]</p>
+</li>
+<li>
+<p>This will be \(2^n\times 2^n\) matrix, here \(n=2\).</p>
+</li>
+<li>Partial trace is applying trace to only one part of the outer products.<ul>
+<li>Tracing out 1 (rightmost)
+    \[\rho_2 = tr_1(\rho) = a|0\rangle\langle 0|\cdot \langle 0|0\rangle\langle 0| 0\rangle + a|0\rangle\langle 0|\cdot \langle 1|0\rangle\langle 0| 1\rangle + \text{other terms}\]
+    \[\begin{bmatrix}
+            \vert 0\rangle\langle 0\vert \begin{bmatrix}
+                \langle 0\vert 0\rangle ^2 &amp; 0\\
+                    0  &amp; \langle 1\vert 1\rangle ^2
+            \end{bmatrix} &amp; \vert 0\rangle\langle 1\vert \begin{bmatrix}
+                \langle 0\vert 0\rangle ^2 &amp; 0\\
+                    0  &amp; \langle 1\vert 1\rangle ^2
+            \end{bmatrix}\\
+            \\
+            \vert 1\rangle\langle 0\vert \begin{bmatrix}
+                \langle 0\vert 0\rangle ^2 &amp; 0\\
+                    0  &amp; \langle 1\vert 1\rangle ^2
+            \end{bmatrix} &amp; \vert 1\rangle\langle 1\vert \begin{bmatrix}
+                \langle 0\vert 0\rangle ^2 &amp; 0\\
+                    0  &amp; \langle 1\vert 1\rangle ^2
+            \end{bmatrix}
+        \end{bmatrix}\]</li>
+<li>Tracing out 2
+    \[\rho_1 = tr_2(\rho) = a\langle 0|0\rangle\langle 0| 0\rangle\cdot|0\rangle\langle 0|  + a\langle 1|0\rangle\langle 0| 1\rangle\cdot|0\rangle\langle 0| + \text{other terms}\]</li>
+<li>In general, \(\rho_1\neq \rho_2\)</li>
+</ul>
+</li>
+<li>Tracing out 1 converts states of 1 to complex number.</li>
+<li>Tracing out 2 converts states of 2 to complex number.</li>
+<li>In both cases, a \(4\times 4\) matrix becomes \(2\times 2\) matrix.</li>
+<li>Partial tracing is like discarding a qubit.<ul>
+<li>Whatever remains is called <strong>reduced density operator</strong> describing the remaining system.</li>
+</ul>
+</li>
+<li>In case of entangled system, it is this reduced density operator that is used to describe parts of the system.</li>
+<li>For reduced density operator, we can write \[\rho = \frac{1}{2}(I + \vec{r}\cdot\vec{\sigma})\] where \(|\vec{r}|\leq 1\), i.e. point may lie inside the Bloch sphere unlike pure states that must lie on the sphere.<ul>
+<li>When \(\vec{r} = 0, \rho = I/2\), i.e. the point lies at the center of the sphere.</li>
+</ul>
+</li>
+</ul>
+<h4>Exercise</h4>
+<p>Calculate reduced density operators </p>
+<ul>
+<li>\(\ket{00}\)</li>
+<li>\(\frac{1}{\sqrt{2}}[\ket{00} + \ket{10}]\) </li>
+<li>\(\frac{1}{\sqrt{2}}[\ket{00} + \ket{11}]\) </li>
+<li>\(\frac{1}{\sqrt{2}}[\ket{01} - \ket{10}]\) </li>
+<li>\(\frac{\sqrt{3}}{2}\ket{01} + \frac{1}{2}\ket{10}\) </li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.quantum_info import Statevector, partial_trace
+
+# Example for Exercise 4
+psi = Statevector([1/2, 1/2, 1/2, 1/2]) # Order |00&gt;, |01&gt;, |10&gt;, |11&gt;
+psi_L = r&quot;$|\psi\rangle$&quot;
+rho0 = partial_trace(psi, [1]) # Trace out qubit 1 (index 1)
+rho1 = partial_trace(psi, [0])
+showState(psi_L, psi)
+display(rho0.draw(&quot;latex&quot;))
+display(rho1.draw(&quot;latex&quot;))
+# print(rho0.data)</code></pre><div class="nb-output nb-math">\(|\psi\rangle\) \(= \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\)</div><div class="nb-output nb-math">\[\begin{bmatrix}
+\frac{1}{2} &amp;amp; \frac{1}{2}  \\
+ \frac{1}{2} &amp;amp; \frac{1}{2}  \\
+ \end{bmatrix}\]</div><div class="nb-output nb-math">\[\begin{bmatrix}
+\frac{1}{2} &amp;amp; \frac{1}{2}  \\
+ \frac{1}{2} &amp;amp; \frac{1}{2}  \\
+ \end{bmatrix}\]</div></div>
+<h3>2.13.4 Visualizing two qubit states</h3>
+<h4>Multivector on Bloch sphere</h4>
+<ul>
+<li>Plot reduced density matrices for each qubit.</li>
+<li>Use <code>plot_bloch_multivector</code></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_bloch_multivector
+plot_bloch_multivector(psi)</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-054-0.png" alt="Bloch sphere drawn by the code above" loading="lazy"></figure></div>
+<h3>2.13.5 Qsphere</h3>
+<ul>
+<li>For a state \(\ket{\psi}\), the coefficients of each computational basis \(\ket{k}\) can be written as \(\sqrt{p_k}e^{i\varphi_k}\).</li>
+<li>Many visualization methods find a way to represent these coefficients. <code>plot_state_qsphere</code></li>
+<li>In qsphere, a sphere is sliced horizontally creating layers (latitudes).</li>
+<li>At the North pole, all zeros state \(|000...\rangle\) is place and at the South pole, all ones state \(\ket{111...}\) is placed.</li>
+<li>For any other state a layer is assigned depending on the number of 0s or 1s.<ul>
+<li>For example, states with only one 1 are assigned layer just below North pole.</li>
+</ul>
+</li>
+<li>Size of disk shows \(\sqrt{p_k}\) and phase \(\varphi_k\) is shown by color.</li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">from qiskit.visualization import plot_state_qsphere
+showState(psi_L, psi)
+plot_state_qsphere(psi, show_state_phases = True, use_degrees = True)</code></pre><div class="nb-output nb-math">\(|\psi\rangle\) \(= \frac{1}{2} |00\rangle+\frac{1}{2} |01\rangle+\frac{1}{2} |10\rangle+\frac{1}{2} |11\rangle\)</div><figure class="nb-figure"><img src="assets/notebooks/02-statevector-056-1.png" alt="Q-sphere drawn by the code above" loading="lazy"></figure></div>
+<h3>2.13.6 Other Visualization methods</h3>
+<ul>
+<li>qiskit.visualization<ul>
+<li>plot_histogram</li>
+<li>plot_state_city</li>
+<li>plot_bloch_multivector</li>
+<li>plot_state_hinton</li>
+<li>plot_state_paulivec</li>
+<li>plot_state_qsphere</li>
+</ul>
+</li>
+</ul>
+<h3>2.13.7 Multi-qubit systems</h3>
+<ul>
+<li>For \(n\) qubit systems, the basis states are \(\ket{x}\) where \(x\) is all possible sequence of 0s and 1s of length \(n\). \[x = 00101011\quad \ket{x}=\ket{00101011}\]</li>
+<li>Again we require the states to be unit. \[\ket{\psi} = \sum_x c_x\ket{x}\] such that \(\sum_x|c_x|^2 = 1\)</li>
+<li>There are \(2^n\) basis vectors for \(n\) qubits.</li>
+<li>Visualization of multi-qubit system is challenging.</li>
+<li>A key aspect is determining amount of entanglement in the system.</li>
+</ul>
+<h3>2.13.8 Entanglement as a resource</h3>
+<ul>
+<li>
+<p>Maximally entangled two qubit states
+\[\begin{aligned}
+\ket{\psi} &amp;= \frac{1}{\sqrt{2}}[\ket{00} + \ket{11}]\\
+\ket{\psi} &amp;= \frac{1}{\sqrt{2}}[\ket{01} + \ket{10}]\\
+\ket{\psi} &amp;= \frac{1}{\sqrt{2}}[\ket{01} - \ket{10}]\\
+\ket{\psi} &amp;= \frac{1}{\sqrt{2}}[\ket{00} - \ket{11}]
+\end{aligned}\]</p>
+</li>
+<li>
+<p>There are various ways to compute or characterize entanglement.</p>
+</li>
+<li><strong>von Neumann entropy</strong>: \(S(\rho_1) = -Tr(\rho_1\log_2\rho_1)=-(\lambda_1\log_2\lambda_1 + \lambda_2\log_2\lambda_2)\)</li>
+<li><strong>Concurrence</strong>: \(C(\ket{\psi}) = 2|ad-bc|\)</li>
+<li><strong>Negativity</strong>: \(\mathcal{N} = \sum_i\frac{|\lambda_i|-\lambda_i}{2}\) (negative eigenvalues of \(\rho^{T_A}\))</li>
+<li><strong>Entanglement of formation</strong> </li>
+<li><strong>Schmidt decomposition</strong></li>
+</ul>
+<div class="nb-cell"><pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from qiskit.quantum_info import Statevector, concurrence, entropy, partial_trace
+
+alphas = np.linspace(0, np.pi/2, 50)
+conc_vals = []
+ent_vals = []
+
+for a in alphas:
+    # Create the state cos(a)|00&gt; + sin(a)|11&gt;
+    psi = Statevector([np.cos(a), 0, 0, np.sin(a)])
+    
+    # Calculate Concurrence
+    conc_vals.append(concurrence(psi))
+    
+    # Calculate Von Neumann Entropy of the reduced state (base 2)
+    rho_0 = partial_trace(psi, [1])
+    ent_vals.append(entropy(rho_0, base=2))
+
+# Plotting the results
+plt.figure(figsize=(8, 5))
+plt.plot(alphas, conc_vals, label=&#x27;Concurrence&#x27;, linewidth=2)
+plt.plot(alphas, ent_vals, label=&#x27;Entropy (bits)&#x27;, linestyle=&#x27;--&#x27;)
+plt.xlabel(&#x27;Angle Alpha (rad)&#x27;)
+plt.ylabel(&#x27;Measure Value&#x27;)
+plt.title(&#x27;Comparison of Entanglement Measures&#x27;)
+plt.legend()
+plt.grid(True)
+plt.show()</code></pre><figure class="nb-figure"><img src="assets/notebooks/02-statevector-060-0.png" alt="Figure produced by the code above" loading="lazy"></figure></div>
+</section>
