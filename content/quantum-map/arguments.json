@@ -48,6 +48,7 @@
       ["spectral-theorem", "Over the real numbers an operator may have no eigenvector.", "A \\(90^\\circ\\) rotation has \\(\\lambda^2=-1\\), which no real \\(\\lambda\\) satisfies, so the induction needs complex numbers."]
     ],
     "papers": [
+      ["2612.30208", 0, "No fixed assignment of signs can win every round of the Peres–Mermin game.", "The nine signs multiply to \\(-1\\) by rows and \\(+1\\) by columns. The two-qubit observables commute within each setting and realize both product rules."],
       ["2610.26465", 0, "Every grid of nine observables inside a doily violates at least one of its six contexts under every assignment of values, which gives a lower bound before any search.", "Counted modulo 2 over rows and columns, each value appears twice and drops out, leaving only the signs; multiplying the nine operators in the two orders differs by nine anticommuting swaps, an odd number."],
       ["2611.21840", 0, "Shallow classical circuits cannot sample the target distribution: every one stays at total-variation distance at least \\(1/64\\).", "XOR-ing the six parity equations, the left-hand sides cancel to 0 for every locally controlled strategy, while the right-hand sides add up to 1."]
     ]
@@ -64,6 +65,7 @@
       ["superposition", "A superposition's probabilities contain an interference term.", "The amplitude of an outcome is \\(\\alpha A_a+\\beta A_b\\), the same combination of the parts' amplitudes, and squaring it produces the cross term."]
     ],
     "papers": [
+      ["2612.30464", 1, "A shared measurement fixes interference between levels seen in different conditional Bell tests.", "Fix the projection of the shared direction \\(b\\) and subtract a multiple of it from \\(x\\) to make a vector orthogonal to \\(u\\). Linearity then fixes the projection of \\(x\\) in both tests."],
       ["2611.23165", 0, "A logical qubit is teleported between surface-code patches by one joint parity measurement and one single-qubit measurement.", "Following \\(\\alpha\\ket0+\\beta\\ket1\\) through the \\(XX\\) projector and the \\(Z\\) measurement is linear in \\(\\alpha\\) and \\(\\beta\\), so one Pauli correction per outcome restores every input state."],
       ["2612.13839", 0, "A phase rotation that Clifford+\\(T\\) gates cannot make directly is applied exactly with one \\(THT\\) circuit and a reusable catalyst.", "Data \\(\\ket0\\) and \\(\\ket1\\) pick up the catalyst's two eigenvalues, \\(\\lambda\\) and \\(-\\lambda'\\); by linearity every \\(\\ket\\psi\\) receives the phase gate \\(P(\\theta)\\) with \\(e^{i\\theta}=-\\lambda'/\\lambda\\), and the catalyst comes back unchanged."],
       ["2612.17325", 1, "A coset digit is erased exactly and coherently, which brings the quantum Fourier transform over \\(S_n\\) to \\(\\widetilde O(n^{5/2})\\) gates.", "Because \\(\\bra wU^\\dagger\\Pi U\\ket v=\\sin^2\\theta_m\\braket wv\\), the same rotation by \\(2\\theta_m\\) acts in every input's plane, so the rounds that finish one input finish any superposition of inputs."],

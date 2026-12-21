@@ -1,6 +1,18 @@
 {
-  "reviewed_on": "2026-12-16",
+  "reviewed_on": "2026-12-21",
   "problems": [
+    {
+      "id": "birch-swinnerton-dyer",
+      "field": "Mathematics",
+      "problem": "Birch–Swinnerton-Dyer conjecture",
+      "question": "Does the behavior of an elliptic curve’s L-function determine the rank of its rational points?",
+      "scope": "For elliptic curves over the rationals, OpenAI claims that the number of independent rational points of infinite order equals the order of vanishing at one. Andrew Sutherland reports that independent checks of the formal rank statement passed. The general leading coefficient over the rationals remains unresolved in this work. The full formula in the release concerns abelian varieties over global function fields.",
+      "category": "claimed",
+      "status": "Rank equality claimed and checked in Lean",
+      "source": "https://github.com/openai/math/blob/main/lean/docs/386.md",
+      "claimant": "OpenAI",
+      "announced": "2026-12-19"
+    },
     {
       "id": "schanuel",
       "field": "Mathematics",
@@ -8,7 +20,7 @@
       "question": "If complex numbers z1, …, zn are linearly independent over the rationals, are at least n of the numbers z1, …, zn, e^z1, …, e^zn algebraically independent?",
       "claimant": "OpenAI",
       "status": "Proof claimed; Lean proof posted",
-      "scope": "Claims the complex and p-adic conjectures, with consequences including the algebraic independence of e and π, the four exponentials conjecture, Leopoldt's conjecture and the algebraic independence of π, ζ(3), ζ(5), …, through a new theory called arithmetic tensor geometry. Sutherland's independent rebuild passed every finished check on the nine Schanuel-related Lean statements on 12 December, with one whole-library replay still running; the p-adic, Leopoldt and zeta-value statements have not been rerun, the Mumford–Tate claim is not formalized, and no expert assessment of the manuscripts has been published.",
+      "scope": "OpenAI claims the complex and p-adic conjectures and consequences including the algebraic independence of e and π. Andrew Sutherland reports that all nine Schanuel-related formal challenges passed. A supplementary replay of the entire library ran out of memory in one checker and passed in another. The checks leave the broader manuscript claims, including Mumford–Tate, outside their scope.",
       "source": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
       "announced": "2026-12-12",
       "article": "openai-abc-schanuel-extended-riemann",
@@ -31,10 +43,10 @@
       "field": "Mathematics",
       "problem": "abc conjecture",
       "question": "For coprime positive integers with a + b = c and every ε > 0, is c at most a constant times rad(abc)^(1+ε)?",
-      "claimant": "Levent Alpöge and a colleague with Claude (statements only, 7 Dec); OpenAI (12 Dec)",
-      "status": "Proofs claimed; Lean proof posted",
-      "scope": "Alpöge claims abc over number fields and related conjectures but has released only Lean statements, with every proof missing. OpenAI claims abc with an explicit constant, abc over every number field and an effective Vojta inequality, with manuscripts and a Lean library; Sutherland's independent rebuild passed every check on the classical, effective and higher abc statements, while a fourth file failed one comparison over an auxiliary proof. Mochizuki's 2012 claimed proof is not accepted by most number theorists, and no expert assessment of the new manuscripts has been published.",
-      "source": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "claimant": "Levent Alpöge and a colleague with Claude (7 Dec), OpenAI (12 Dec)",
+      "status": "Proofs claimed with independent Lean checks",
+      "scope": "Alpöge and a colleague released proof archives on 12 December. Andrew Sutherland reports that independent checkers accepted the readable edition of all 41 statements, including abc over number fields, after edits that preserved the statements. Separately, all four OpenAI abc challenges passed after an edit to an auxiliary instance in one challenge file. The proof exports were unchanged.",
+      "source": "https://github.com/AndrewVSutherland/alpoge-anon-claude",
       "announced": "2026-12-07",
       "article": "openai-abc-schanuel-extended-riemann",
       "category": "claimed"
@@ -225,17 +237,6 @@
       "problem": "Hodge conjecture",
       "question": "Which geometric features of a smooth projective complex variety come from algebraic cycles?",
       "scope": "The general conjecture remains unresolved despite known special cases.",
-      "category": "open",
-      "status": "Still open",
-      "source": "https://www.claymath.org/millennium-problems/",
-      "source_label": "Clay Mathematics Institute"
-    },
-    {
-      "id": "birch-swinnerton-dyer",
-      "field": "Mathematics",
-      "problem": "Birch–Swinnerton-Dyer conjecture",
-      "question": "Does the behavior of an elliptic curve’s L-function determine the rank of its rational points?",
-      "scope": "The general conjecture remains open.",
       "category": "open",
       "status": "Still open",
       "source": "https://www.claymath.org/millennium-problems/",

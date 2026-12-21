@@ -1,17 +1,16 @@
 {
   "slug": "openai-abc-schanuel-extended-riemann",
   "title": "OpenAI posts proofs of abc, Schanuel and the extended Riemann hypothesis, with Lean checks",
-  "summary": "On 12 December OpenAI released twelve manuscripts claiming proofs of three central conjectures of number theory, each with a Lean formalization. Independent reruns confirm most of the formal statements within hours. What each conjecture says, how the proofs are said to work, what the checks cover, and what no one has reviewed yet.",
+  "summary": "On 12 December OpenAI released twelve manuscripts on three central conjectures of number theory. Independent checks have since tested the formal proofs. The scope of each check depends on the precise statement the authors gave to Lean.",
   "banner": {
     "file": "banner.svg",
     "alt": "Illustration: a shaded vertical strip with a dashed centre line carrying a column of dots; two bars laid end to end matching a third, marked with ticks; a triangle of three nodes wired to a central hub; and a spiral that starts at 1 on a pair of axes and winds once around the origin."
   },
   "key_points": [
     "On 12 December 2026 OpenAI added twelve manuscripts to its public mathematics repository. They claim proofs of the extended Riemann hypothesis for every number field, the abc conjecture with an explicit constant, and Schanuel's conjecture, among others, each with a Lean formalization of the main statements.",
-    "The same evening Andrew Sutherland (MIT) and Michael Rubinstein rebuilt the Lean proofs independently. Every check passed for the extended Riemann hypothesis. For abc, three of four statement files passed and the fourth failed one comparison over a difference in an auxiliary proof. For Schanuel, all nine files passed, with one whole-library replay still running.",
-    "The checks confirm the formal statements in OpenAI's own challenge files. They do not cover the manuscripts' arguments, and several claimed results, including the Mumford–Tate conjecture, are not formalized at all.",
-    "Five days earlier Levent Alpöge of Anthropic had claimed Claude-assisted proofs of overlapping problems, releasing only Lean statements. OpenAI's papers say their work was done without knowledge of his proofs and make no claim of priority.",
-    "No number theorist has published a review of the manuscripts. Scientific American reports that bugs were found in some of the other proofs, possibly easy to fix."
+    "Independent checks passed for the extended Riemann hypothesis, all four abc challenges and all nine Schanuel challenges.",
+    "These checks cover the formal statements. Several claims in the manuscripts, including the Mumford–Tate conjecture, lie outside them.",
+    "Levent Alpöge and a colleague announced overlapping results with Claude on 7 December. Their Lean proof archives followed on 12 December. OpenAI says it worked independently."
   ],
   "author": "Quantum Research Center",
   "published": "2026-12-13",
@@ -103,7 +102,7 @@
       "paragraphs": [
         "A number is transcendental if it is not a root of any nonzero polynomial with rational coefficients; \\(e\\) and \\(\\pi\\) are, by theorems of 1873 and 1882. Several numbers are algebraically independent if no nonzero polynomial relation holds among them. Even simple questions are open here: nobody knew whether \\(e+\\pi\\) is irrational.",
         "Exponentials can lose information: \\(e^{i\\pi}=-1\\) is algebraic although \\(i\\pi\\) is not. Schanuel proposed in the 1960s to count the arguments together with their exponentials. If \\(z_1,\\dots,z_m\\) are linearly independent over \\(\\mathbb{Q}\\), then among the \\(2m\\) numbers \\[ z_1,\\dots,z_m,\\;e^{z_1},\\dots,e^{z_m} \\] at least \\(m\\) are algebraically independent. Apply it to \\(z=(1,i\\pi)\\), whose exponentials are \\(e\\) and \\(-1\\): two of \\(1,i\\pi,e,-1\\) must be independent, which forces \\(e\\) and \\(\\pi\\) to be algebraically independent. So \\(e+\\pi\\) and \\(e\\pi\\) are both transcendental. The conjecture also implies the four exponentials conjecture and, by a theorem of Macintyre and Wilkie, that the theory of the real numbers with addition, multiplication and exponentiation is decidable, a question Tarski asked.",
-        "The 21-page Schanuel manuscript writes each \\(z_j\\) as a period, the integral \\(\\int du/u\\) along the path \\(u=e^{sz_j}\\), \\(0\\le s\\le1\\), from 1 to \\(e^{z_j}\\), and adds the loop around zero, whose period is \\(2\\pi i\\). Algebraic relations among such integrals are then controlled by a monodromy theorem and by estimates from arithmetic tensor geometry, proved in the companion papers. Hector Pasten, a number theorist at the Pontifical Catholic University of Chile, told Scientific American: “We had no idea how to approach it, the proof by OpenAI is very short, and Anthropic has not claimed it.”"
+        "The Schanuel manuscript expresses each \\(z_j\\) as a period, the integral \\(\\int du/u\\) along the path \\(u=e^{sz_j}\\), \\(0\\le s\\le1\\), from 1 to \\(e^{z_j}\\), and adds the loop around zero, whose period is \\(2\\pi i\\). Algebraic relations among such integrals are then controlled by a monodromy theorem and by estimates from arithmetic tensor geometry, proved in the companion papers."
       ],
       "source_refs": [
         5,
@@ -118,7 +117,7 @@
       "paragraphs": [
         "A Lean proof is reduced to steps that a small trusted program, the kernel, checks one at a time. The checks therefore rest on three things outside the proof: that the formal statements say what the papers claim, that the kernel is sound, and that nothing extra was assumed. Sutherland's reports address the last two thoroughly. Each library builds in a sandbox without errors, depends only on Mathlib's three standard axioms, and is accepted by more than one independent kernel. Rubinstein's report adds five checkers on an exported copy of the Riemann proof, all of which accepted it.",
         "The statements are another matter. They sit in challenge files written by OpenAI, and both reports say that whether these files match the papers is a separate question that the checks do not settle. For the Riemann group the answer is reassuring: Rubinstein read the statements by hand, and the Riemann hypothesis is Mathlib's own definition, not one written for the occasion. The extended statement speaks about every continuation of Mathlib's Dedekind series that is complex-differentiable away from 1; since such a continuation is unique, this is the intended function.",
-        "The table summarizes the state of the checks on the evening of 12 December. The single abc failure is technical. Lean's comparator requires every constant a statement uses to be identical in challenge and solution, proofs included, and one auxiliary fact, that a certain polynomial ideal is prime, was proved by a different route in the two files. Sutherland judges that this cannot change what the theorems say, and checkers that compare statements rather than proofs accept the file. Sutherland notes that his checks were run with Claude Code."
+        "On 12 December a comparison failed on one abc challenge. Lean found two different proofs of an auxiliary fact about a polynomial ideal. OpenAI changed the challenge file so that Lean selects the same proof in both places. Sutherland ran the checks again and reported on 15 December that all four challenges passed. His comparison showed that the proof exports themselves were unchanged."
       ],
       "table": {
         "columns": [
@@ -135,12 +134,12 @@
           [
             "abc (1,189 modules, about 248,000 lines)",
             "abc with finitely many exceptions, explicit and least constants, higher abc, four-term exceptional set; by Sutherland",
-            "First three files pass every check; the four-term file fails the comparator on an auxiliary proof, and every kernel accepts it"
+            "All four challenges passed after the change to the fourth challenge file."
           ],
           [
             "Schanuel (5,993 modules, about 1.41 million lines)",
             "Schanuel, \\(e\\) and \\(\\pi\\), \\(e^{e}\\), four exponentials, logarithms: nine files; by Sutherland",
-            "All nine pass every finished check; one whole-library kernel replay was still running at 22:01 UTC"
+            "All nine passed. A supplementary replay of the full library ran out of memory in Lean’s kernel and passed in lean4lean."
           ],
           [
             "Formalized but not yet rerun",
@@ -153,7 +152,7 @@
             "Rests on the manuscripts alone"
           ]
         ],
-        "caption": "Independent reruns of OpenAI's Lean libraries, from Sutherland's three status pages (last updated 21:00, 21:39 and 22:01 UTC on 12 December) and Rubinstein's report (22:19 UTC). The rows on unchecked results follow OpenAI's scope notes."
+        "caption": "Independent checks reported by Andrew Sutherland and Michael Rubinstein, including Sutherland’s updates for abc on 15 December and Schanuel on 19 December. OpenAI’s scope notes list the other results."
       },
       "source_refs": [
         6,
@@ -168,16 +167,17 @@
     {
       "heading": "What is still missing",
       "paragraphs": [
-        "A Lean check answers whether a statement is true. It does not tell anyone why, and it says nothing about the parts of the papers that were never formalized. Here, unlike in Alpöge's November release, there are human-readable manuscripts, but no number theorist has yet published a reading of them. Scientific American reports that mathematicians have already found bugs in some of the other OpenAI proofs, which may be easy to fix; it does not say which.",
+        "A proof checker verifies the steps leading to a formal statement. Readers still have to compare that statement with the conjecture and assess the argument in the manuscript. Scientific American reported that mathematicians found bugs in some other OpenAI proofs without identifying the papers.",
         "The early reactions are about method as much as truth. David Loeffler told Scientific American that the work “really doesn't seem to use any of the methods of contemporary number theory at all”, and that it left him worrying that thirty years of number theory might have been “completely on the wrong track”. Michael Harris said that “time will undoubtedly tell whether or not this is the kind of theory anyone will want to study.” Nestor Guillen compared the rush of announcements to looting, and Daniel Litt observed that spite has always motivated interesting work.",
-        "Priority is unsettled and both sides say so. Alpöge's claims of 7 December cover abc over number fields and, according to OpenAI's paper, the extended hypothesis, but no proofs have appeared. OpenAI's paper “makes no claims of priority” and says the work “was conducted independently of any knowledge about the proofs” in that announcement. It also mentions AI-assisted proofs of the extended hypothesis for totally real and CM fields announced by others after Alpöge's November release."
+        "Alpöge and his colleague published 41 statements on 7 December and released their Lean proofs in 14 archives on 12 December. Andrew Sutherland reports that multiple independent checkers accepted a readable edition after edits to some proofs that preserved the statements. OpenAI says it developed its arguments independently and makes no claim of priority."
       ],
       "source_refs": [
         1,
         2,
         13,
         14,
-        15
+        15,
+        18
       ]
     },
     {
@@ -188,9 +188,9 @@
       ],
       "asks": [
         "Will a number theorist publish a reading of the Riemann manuscript, and does its tensor step survive?",
-        "Do the remaining Lean files, Vojta and Leopoldt among them, pass independent reruns, and does the last Schanuel replay finish cleanly?",
+        "Will independent groups also check the files on Vojta and Leopoldt?",
         "Which of the other OpenAI proofs contain bugs, and are they fixed?",
-        "Will Alpöge release proofs of his 7 December statements, and how do the two approaches compare?"
+        "How do the two groups’ proofs of abc over number fields compare?"
       ],
       "source_refs": [
         1,
@@ -266,11 +266,16 @@
     {
       "title": "Matthias Christandl, Péter Vrana and Jeroen Zuiddam: Universal points in the asymptotic spectrum of tensors",
       "url": "https://arxiv.org/abs/1709.07851"
+    },
+    {
+      "title": "Andrew Sutherland, readable edition of the Alpöge collaboration’s Lean proofs and verification report",
+      "url": "https://github.com/AndrewVSutherland/alpoge-anon-claude"
     }
   ],
   "related_articles": [
     "riemann-hypothesis-lean-proof",
     "matrix-multiplication-exponent-nine-fourths",
     "openai-yang-mills-existence"
-  ]
+  ],
+  "updated": "2026-12-21"
 }

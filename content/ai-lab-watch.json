@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-20",
+ "checked_on": "2026-12-21",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -1802,6 +1802,7 @@
    "https://github.com/openai/math/tree/main/preprints/Finite-ordinary-minimal-model-programs-on-compact-Kahler-fourfolds-September-24-2026",
    "https://github.com/openai/math/tree/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
    "https://github.com/openai/math/tree/main/preprints/Finite-triangular-approximation-of-radial-sweeps-September-27-2026",
+   "https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026",
    "https://github.com/openai/math/tree/main/preprints/Fixed-Points-of-Nonexpansive-Maps-in-Reflexive-Banach-Spaces-September-24-2026",
    "https://github.com/openai/math/tree/main/preprints/Fixed-energy-universality-for-weak-Anderson-disorder-on-random-regular-graphs-October-5-2026",
    "https://github.com/openai/math/tree/main/preprints/Fontaine-Mazur-modularity-at-the-prime-2-October-6-2026",
@@ -1917,6 +1918,7 @@
    "https://github.com/openai/math/tree/main/preprints/Numerical-Semiampleness-of-Nef-Adjoint-Divisors-October-3-2026",
    "https://github.com/openai/math/tree/main/preprints/Numerical-semiampleness-of-nef-adjoint-classes-on-compact-Kahler-manifolds-October-4-2026",
    "https://github.com/openai/math/tree/main/preprints/Numerical-semiampleness-of-nef-adjoint-classes-on-compact-Kahler-manifolds-October-6-2026",
+   "https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026",
    "https://github.com/openai/math/tree/main/preprints/One-Rational-Matrix-Hitting-Point-for-Noncommutative-Formulas-September-24-2026",
    "https://github.com/openai/math/tree/main/preprints/One-Sample-Suffices-for-Matroid-Prophet-Inequalities-against-an-Almighty-Adversary-September-23-2026",
    "https://github.com/openai/math/tree/main/preprints/One-sided-negative-sectional-curvature-and-the-holomorphic-Liouville-property-September-25-2026",
@@ -2113,6 +2115,7 @@
    "https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026",
    "https://github.com/openai/math/tree/main/preprints/The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026",
    "https://github.com/openai/math/tree/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026",
+   "https://github.com/openai/math/tree/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026",
    "https://github.com/openai/math/tree/main/preprints/The-Selmer-converse-for-elliptic-curves-at-every-prime-October-7-2026",
    "https://github.com/openai/math/tree/main/preprints/The-Selmer-converse-for-elliptic-curves-at-every-prime-September-24-2026",
    "https://github.com/openai/math/tree/main/preprints/The-Sharp-Logarithmic-Exponent-of-r-5-t-September-24-2026",
@@ -2122,6 +2125,7 @@
    "https://github.com/openai/math/tree/main/preprints/The-Stable-Hurewicz-Image-of-the-Sphere-at-Two-September-25-2026",
    "https://github.com/openai/math/tree/main/preprints/The-Strong-Hyperkahler-SYZ-Conjecture-September-23-2026",
    "https://github.com/openai/math/tree/main/preprints/The-Subcritical-Henon-Lane-Emden-Conjecture-September-24-2026",
+   "https://github.com/openai/math/tree/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026",
    "https://github.com/openai/math/tree/main/preprints/The-Unique-Games-Theorem-September-23-2026",
    "https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026",
    "https://github.com/openai/math/tree/main/preprints/The-abelianity-conjecture-for-special-compact-Kahler-manifolds-September-23-2026",

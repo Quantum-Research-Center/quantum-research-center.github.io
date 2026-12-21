@@ -1,0 +1,45 @@
+{
+  "id": "2612.30517",
+  "topic": "computing",
+  "title": "A surface-code memory learns when to repeat a noisy check",
+  "authors": "Xiaotian Nie, Yuqing Wang, Tao Zhang, Linghui Chen",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Circuit simulation of quantum error correction",
+  "problem": "Measuring a stabilizer reveals signs of an error, but the gates and readout can introduce fresh errors. Waiting saves those operations while leaving data qubits exposed to idle noise. Can a controller decide where another measurement is worth its cost?",
+  "result": "In simulations of a distance-five rotated surface code, a learned controller requested 17% of the possible checks. Averaged over 60 possible stopping times, logical error fell from 2.12% for the best periodic schedule to 1.44%. The periodic schedule used about 13% of the checks.",
+  "significance": "The controller often left a quiet neighborhood alone and returned quickly to one where a reading changed. The comparison separates the value of choosing where to measure from the much larger cost of measuring every check at every step.",
+  "limitations": "The authors simulated one code distance and noise model. Idle error probability was 0.003 per background step and gate and readout error probabilities were 0.005. The best periodic schedule used fewer checks, so these are different operating points. Real-time controller latency and scaling to larger codes remain untested. The authors report using Codex for simulation and analysis code and Gemini for editing.",
+  "summary_basis": "Reviewed the v1 arXiv PDF on 21 December 2026. Recomputed the relative reduction in Figure 3 from the quoted mean accuracies and counted the scheduled checks for the periodic baseline. The training runs were not reproduced.",
+  "verified_on": "2026-12-21",
+  "methods_source_section": "Sections II–V, Figures 2–4 and Appendices A–D, especially equations B1 and B9–B11",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "A stabilizer checks a parity of several data qubits while leaving the encoded information intact in the ideal circuit. The distance-five memory has 24 such checks. At each step the controller chooses a subset. A decoder later uses those readings and a final readout to infer whether the logical bit flipped.",
+    "A gap in a record has two possible meanings for a naive decoder. A measured parity may have stayed constant, or nobody may have measured it. The network marks missing observations explicitly and tracks time since the last real reading. The controller and the decoder share this representation.",
+    "Training gives equal weight to memories in the \\(X\\) and \\(Z\\) bases and hides the choice from the controller. Each comparison schedule has its own decoder trained on its own histories. Measuring every seventh step gave the best mean accuracy among eight periodic schedules. The learned policy also beat the strongest heuristic, which measured 49% of available checks.",
+    "The reported mean accuracy of 98.56% describes a uniformly chosen stopping time. At the last step the accuracy was 96.76%. Neither quantity estimates a constant error probability per round."
+  ],
+  "methods": [
+    {
+      "technique": "Two histories for an irregular record",
+      "explanation": "Elapsed time predicts idle errors. The succession of actual measurements tells the decoder when a parity changed. Skipping a check must preserve both histories.",
+      "math": [
+        "Let \\(m_t\\) indicate a measurement and \\(u<t\\) be the last measured time at this site. For a measured bit \\(s_t\\) the detection event is \\(e_t=s_t\\oplus s_u\\). On an unmeasured step the network inserts zeros for the current reading and event, sets \\(m_t=0\\), and retains \\(s_u\\).",
+        "One attention branch sees all frames. The other normalizes attention over measured frames. Editorial illustration for a nonempty measured history, with scores \\(q_i\\) and values \\(v_i\\), \\[v_{\\rm obs}=\\frac{\\sum_{i\\le t}m_i e^{q_i}v_i}{\\sum_{i\\le t}m_i e^{q_i}}.\\] Inserting a missing frame contributes no weight to this sum, while the dense branch still records the elapsed step."
+      ],
+      "transfer": "For an adaptive sensor, store the observation mask and age explicitly. Define a starting record so the first comparison has a reference."
+    },
+    {
+      "technique": "Virtual readouts at all possible stopping times",
+      "explanation": "Reading the memory destroys it. A simulator can branch after every step, score a copy, and keep the original trajectory for the next action.",
+      "math": [
+        "Let \\(r_t\\) be the readout score and \\(T\\) uniform on \\(1,\\ldots,R\\). Averaging the branches gives \\[\\mathbb E_T[r_T]=\\frac1R\\sum_{t=1}^R r_t.\\] An action after step \\(t\\) affects only later scores, so the policy uses \\(G_t=\\sum_{u=t+1}^R r_u\\). Subtracting the mean return of the other episodes gives an action-independent baseline.",
+        "Editorial check. Eight full rounds at steps seven through 56 occupy \\(8/60\\approx13.3\\%\\) of the opportunities. From the rounded mean accuracies, the relative error reduction is \\[1-\\frac{1-0.9856}{1-0.9788}\\approx0.321.\\] That is consistent with the authors’ description of about 30%."
+      ],
+      "transfer": "Branching supplies dense feedback when termination is irreversible. Keep each branch isolated so information from its terminal readout cannot enter the next decision."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-21"
+}

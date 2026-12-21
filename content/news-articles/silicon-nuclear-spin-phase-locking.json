@@ -1,0 +1,58 @@
+{
+  "slug": "silicon-nuclear-spin-phase-locking",
+  "title": "Timed electrical pulses bring nuclear spins into step in silicon",
+  "summary": "A Rochester team used two electrons to set the rhythm of nearby silicon nuclei. When the researchers paused the pulses, they could follow the nuclei’s collective motion for milliseconds.",
+  "published": "2026-12-21",
+  "author": "Quantum Research Center",
+  "status": "published",
+  "topic": "discoveries",
+  "format": "News",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: arrows show the direction of the collective nuclear spin every 15 microseconds. Over 120 microseconds the top row turns once at one millitesla and the bottom row turns twice at two millitesla. Shading marks returns to the starting direction."
+  },
+  "key_points": [
+    "A steady magnetic field set the rate of rotation. Electrical pulses set where the nuclei were in each turn.",
+    "Doubling the field roughly halved the time for one turn.",
+    "The experiment measured how long the nuclei stayed in step. Whether this improves a qubit’s accuracy remains to be tested."
+  ],
+  "sections": [
+    {
+      "heading": "One turn and two turns",
+      "paragraphs": [
+        "Read each row of arrows from left to right. Each step takes 15 microseconds. Halfway across, the top arrow points down and the bottom one points up. The faster group has already made a full turn.",
+        "These are the rotation periods that Habitamu Walelign, Manas Ranjan Sahu and John Nichol measured for silicon-29 nuclei at two magnetic field strengths. The University of Rochester announced the work on 17 December. Phys.org carried the university’s report on 18 December.",
+        "Each nucleus acts like a tiny magnet. In a steady field its axis circles the field direction, a motion called precession. Even if many nuclei turn at the same rate, they can point in different directions at any instant. Their signals then tend to cancel. The team found a way to make their combined signal point in a predictable direction at the instant of each pulse."
+      ],
+      "stats": [
+        {"value": "120.0 µs", "label": "One turn at 1 mT"},
+        {"value": "59.9 µs", "label": "One turn at 2 mT"}
+      ],
+      "source_refs": [1, 2, 3, 4]
+    },
+    {
+      "heading": "The electrons set the phase",
+      "paragraphs": [
+        "The researchers confined two electrons in a pair of tiny traps called quantum dots. An electrical pulse shifted the balance between the traps, bringing two electron spin configurations close enough in energy for the electrons to switch between them.",
+        "Two interactions can produce that switch. One couples the electrons to the nuclei. The other, called spin–orbit coupling, links an electron’s motion to its spin. The two contributions can cancel when the nuclei reach the right point in their turn, called their phase.",
+        "Each sweep nudged the nuclei. When the team repeated the sweeps one turn apart, the nuclei settled into a phase that suppressed the switch. Changing the timing shifted the phase. The chip supplied a reference through spin–orbit coupling, so the team could set the phase without a separate radio signal driving the nuclei."
+      ],
+      "source_refs": [1, 2, 5]
+    },
+    {
+      "heading": "Watching the spins drift apart",
+      "paragraphs": [
+        "After 128 sweeps the team let the nuclei turn freely, then used one more sweep to read the electrons. Varying the delay made the chance of finding the electrons in the triplet spin state rise and fall. The peaks showed when the nuclei came back around.",
+        "The peaks faded as the nuclei drifted out of step. At two millitesla the team measured a decay time of about 3.7 milliseconds, enough for roughly 62 turns. This is a measure of the collective nuclear signal. A separate experiment would have to show whether an electron qubit makes fewer errors when the nuclei start in that state."
+      ],
+      "source_refs": [1, 2]
+    }
+  ],
+  "sources": [
+    {"title": "Walelign, Sahu and Nichol, Phase locking nuclear spins in silicon with spin-orbit coupling, Science", "url": "https://doi.org/10.1126/science.aek1747"},
+    {"title": "Authors’ preprint, figures 2–4 and experimental protocol", "url": "https://arxiv.org/pdf/2606.20340v1"},
+    {"title": "University of Rochester announcement, 17 December 2026", "url": "https://www.rochester.edu/newscenter/qudits-nuclear-spin-control-silicon-quantum-computing-737712/"},
+    {"title": "Phys.org, University of Rochester report, 18 December 2026", "url": "https://phys.org/news/2026-12-physicists-nuclear-silicon.html"},
+    {"title": "TSN, Silicon-29 nuclear spins phase-locked by electrons, 18 December 2026", "url": "https://tsnmedia.org/rochester-silicon-nuclear-spins/"}
+  ]
+}

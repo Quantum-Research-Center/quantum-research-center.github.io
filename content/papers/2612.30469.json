@@ -1,0 +1,45 @@
+{
+  "id": "2612.30469",
+  "topic": "computing",
+  "title": "An auxiliary system speeds up the measurements that steer a state into a ground space",
+  "authors": "Artem Mamichev, Thilo Scharnhorst, Yipei Zhang, Tathagata Karmakar, Alain Sarlette, Birgitta Whaley",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Theory of quantum state preparation",
+  "problem": "A frustration-free Hamiltonian has a ground state that minimizes every local constraint at once. Slowly changing the constraints can guide an easy initial state toward a solution. When the energy gap becomes small, how long must the system spend distinguishing solutions from excitations?",
+  "result": "Mamichev and colleagues preserve a common zero-energy space along the path and couple the constraints to an auxiliary system. The dependence of the dephasing time on the minimum path gap \\(\\Delta\\) improves from inverse to inverse square root. For general local dimensions their preparation bound is \\(\\widetilde O(n^2 b/\\sqrt{\\Delta})\\), where \\(b\\) sums the local dimensions minus one per site.",
+  "significance": "The same construction applies when the solution is entangled and there is no preferred classical basis. It separates two design problems, choosing a path with a usable gap and exploiting that gap at each step.",
+  "limitations": "The guarantee gives constant-order fidelity with constant-order probability for the randomized initialization. It assumes access to the auxiliary couplings, resets and suitable spectral bounds. The minimum path gap can still be exponentially small. Comparing two different paths requires measuring or bounding both gaps.",
+  "summary_basis": "Reviewed the v1 arXiv PDF on 21 December 2026. Checked the squared auxiliary Hamiltonian on two overlapping noncommuting projectors with a shared kernel and verified the halving schedule’s cosine bound.",
+  "verified_on": "2026-12-21",
+  "methods_source_section": "Sections 2.1–2.2, Protocol A, Theorems 1 and 3, Section 3 and Appendix A",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "Imagine a sequence of tests whose accepted subspaces change a little at each step. A state in the old subspace has a large projection onto the next one. Repeatedly suppressing coherence between accepted and rejected components lets the state follow the moving subspace. This is quantum Zeno dragging.",
+    "The inner routine couples each projector to a different level of an auxiliary system. Evolution and reset suppress the off-diagonal blocks between the ground space and the rest. A single such operation preserves the ground population. The motion of the accepted subspace supplies the preparation mechanism.",
+    "The outer routine picks a random local direction at each site and deforms every allowed subspace using the same local filters. At the starting angle the deformed ground space can overlap strongly with the chosen product state. At the final angle the filters become identities. For qubits \\(b=n\\), so the general bound includes a cubic size factor.",
+    "The paper compares effective gaps on random 3-SAT problems with a unique solution, using 300 instances per size for four through thirteen variables. The small-instance comparison with transverse-field annealing leaves the large-system ordering of the two paths unsettled."
+  ],
+  "methods": [
+    {
+      "technique": "Turn the energy into an oscillation frequency",
+      "explanation": "The auxiliary system records which constraint acts. Orthogonality of its levels removes cross terms when the coupling acts twice.",
+      "math": [
+        "Let \\(H=\\sum_j\\Pi_j\\) for projectors \\(\\Pi_j\\) and introduce \\[W=\\sum_j\\Pi_j\\otimes(\\ketbra0j+\\ketbra j0).\\] Starting at auxiliary level zero gives \\[W^2(\\ket\\psi\\otimes\\ket0)=H\\ket\\psi\\otimes\\ket0,\\] since returning to zero requires matching the label and \\(\\Pi_j^2=\\Pi_j\\).",
+        "For energy \\(E>0\\), the return amplitude is \\(\\cos(t\\sqrt E)\\). A ground state stays at level zero, so discarding the auxiliary system multiplies the coherence with that excitation by the return amplitude. Starting at \\(t=\\pi/(3\\sqrt\\Delta)\\) and halving until the upper spectral scale is reached puts some \\(t\\sqrt E\\) in \\([\\pi/3,2\\pi/3]\\). Its cosine has magnitude at most one half."
+      ],
+      "transfer": "Check which block of a squared coupling equals the desired operator. Extra zero modes elsewhere in the enlarged system need not be useful solutions."
+    },
+    {
+      "technique": "Deform the allowed subspaces together",
+      "explanation": "Changing constraints independently can destroy their common solution. A product of invertible local maps moves all their kernels consistently.",
+      "math": [
+        "For a chosen direction define \\(P_\\ell=\\ketbra{\\eta_\\ell}{\\eta_\\ell}\\). The local filter is \\[M_\\ell(\\theta)=\\sqrt2\\left[\\cos(\\theta/2)P_\\ell+\\sin(\\theta/2)(I-P_\\ell)\\right].\\] Both coefficients are positive for \\(0<\\theta\\le\\pi/2\\). At the endpoint they both equal one.",
+        "Let \\(M=\\bigotimes_\\ell M_\\ell\\) and let \\(K_j\\) denote each allowed space extended to all sites. Invertibility gives \\[\\bigcap_j MK_j=M\\left(\\bigcap_j K_j\\right).\\] Indeed the same inverse sends any vector on the left back into every original kernel. Penalizing the orthogonal complement of each moved space therefore retains frustration freedom."
+      ],
+      "transfer": "This constructs a path with a known solution-space dimension. Estimate its spectral gap separately, since an invertible filter can be poorly conditioned near the starting angle."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-21"
+}

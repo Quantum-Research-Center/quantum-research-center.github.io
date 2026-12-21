@@ -4,6 +4,7 @@ Banners are original, text-free illustrations of each story's subject, 1200x400.
 Marks use the .fig-* classes from news/editorial.css, so the inlined SVG follows the
 site theme; no ids, scripts or event handlers (the build rejects them).
 """
+import json
 import math
 import random
 from pathlib import Path
@@ -12,8 +13,8 @@ HERE = Path(__file__).resolve().parent
 W, H = 1200, 400
 
 
-def svg(body):
-    return (f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+def svg(body, fit='slice'):
+    return (f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid {fit}" xmlns="http://www.w3.org/2000/svg">'
             f'<rect width="{W}" height="{H}" class="fig-bg"/>{body}</svg>\n')
 
 
@@ -1314,7 +1315,28 @@ def pqc_deadline():
     return svg(''.join(out))
 
 
+def silicon_precession():
+    """Sample the fitted precession periods on the same time axis."""
+    article = json.loads((HERE.parent / 'silicon-nuclear-spin-phase-locking.json').read_text())
+    out = []
+    for row, stat in enumerate(article['sections'][0]['stats'], 1):
+        period = float(stat['value'].split()[0])
+        y = 110 if row == 1 else 290
+        for step in range(9):
+            x = 600 + 128 * (step - 4)
+            phase = math.tau * 15 * step / period
+            if math.cos(phase) > 0.999:
+                out.append(circle(x, y, 54, f'fig-wash-{row}'))
+            out.append(circle(x, y, 54, 'fig-axis'))
+            out.append(f'<g transform="translate({x} {y}) rotate({math.degrees(phase):.2f}) scale(2)">')
+            out.append(arrow(0, 0, 0, -23, f'fig-line-{row}', head=8))
+            out.append(circle(0, 0, 3, f'fig-fill-{row}'))
+            out.append('</g>')
+    return svg(''.join(out), fit='meet')
+
+
 BANNERS = {
+    'silicon-nuclear-spin-phase-locking': silicon_precession,
     'microsoft-pqc-transition-end-2027': pqc_deadline,
     'us-export-controls-quantum-cryogenics-cavities': export_controls,
     'd-wave-first-gate-model-sale-quantumct': dual_rail_sale,

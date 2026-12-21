@@ -1,0 +1,45 @@
+{
+  "id": "2612.30100",
+  "topic": "information",
+  "title": "Two measured averages can certify an optical cat state",
+  "authors": "Šimon Bräuer, Jan Provazík, Michal Matulík, Petr Marek, Jaromír Fiurášek",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Theory of optical state certification",
+  "problem": "An optical mode can contain arbitrarily many photons. Reconstructing its entire quantum state is costly when the question is simply whether a source made a specified superposition. Which measured quantities distinguish the target from every other state?",
+  "result": "Bräuer and colleagues design a positive operator that vanishes on a small subspace and use a second observable to pick out the target within it. For even and odd coherent cats, the second observable can be the mean photon number. For imperfect data they bound the smallest fidelity compatible with the measured averages.",
+  "significance": "The same approach covers superpositions of opposite squeezings and of fixed photon numbers. It gives a way to check a particular prediction even when there are too many unknowns for full state reconstruction.",
+  "limitations": "The target amplitude or squeezing must be specified. Two averages can require many individual shots and several measurement settings. The photon-number separation becomes exponentially small for large coherent cats. The loss examples are numerical. The authors credit ChatGPT-6.2 Astra with verification and with proofs in supplementary sections S5 and S6.",
+  "summary_basis": "Reviewed the v1 arXiv PDF on 21 December 2026. Checked the even and odd means by summing photon probabilities, and the finite-block correction in S5 by completing the square.",
+  "verified_on": "2026-12-21",
+  "methods_source_section": "Sections II–VI, equations (5)–(8) and (40)–(46), Supplement S5",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "A coherent state \\(\\ket{\\alpha}\\) is an eigenstate of the photon annihilation operator \\(a\\). Adding and subtracting \\(\\ket{\\alpha}\\) and \\(\\ket{-\\alpha}\\) gives the even and odd cat states. Both have exactly the same eigenvalue of \\(a^2\\), so a measurement sensitive only to that eigenvalue misses the distinction.",
+    "The first test rules out everything outside their span. Within that span photon number has no matrix element between opposite parities. Its smallest and largest possible averages therefore select the two pure cats. Intermediate averages generally leave the coherence between the cats unknown.",
+    "For opposite squeezed vacua both inputs already have even parity. The authors instead exploit their different photon numbers modulo four after addition or subtraction. The observable that selects a target depends on the subspace left by the first test.",
+    "Under simulated photon loss the authors minimize the target overlap over compatible states. Their calculations use 24 and 50 photon-number basis states for the coherent and squeezed examples, respectively. They also bound the omitted tail and report a decrease of about \\(10^{-6}\\) in the fidelity lower bounds."
+  ],
+  "methods": [
+    {
+      "technique": "A positive operator restricts the possible states",
+      "explanation": "The expectation of a positive operator cannot vanish by cancellation between positive and negative contributions. That makes a zero reading especially informative.",
+      "math": [
+        "Set \\(G=a^2-\\alpha^2 I\\) and \\(C=G^\\dagger G\\). For \\(\\rho=\\sum_j p_j\\ketbra{v_j}{v_j}\\), \\[\\tr(\\rho C)=\\sum_j p_j\\|G\\ket{v_j}\\|^2.\\] At zero, each occupied vector lies in the kernel. Its photon coefficients obey \\[\\sqrt{(k+1)(k+2)}c_{k+2}=\\alpha^2 c_k.\\] Even and odd coefficients each have one free starting value.",
+        "For \\(x=|\\alpha|^2>0\\), the two normalization sums are \\(\\cosh x\\) and \\(\\sinh x\\). Applying \\(x\\,d/dx\\) to their logarithms gives means \\(x\\tanh x\\) and \\(x\\coth x\\). Their difference is \\(2x/\\sinh(2x)\\). Editorial check at \\(x=1\\) gives about 0.762 and 1.313 photons."
+      ],
+      "transfer": "After identifying a kernel, diagonalize the second observable restricted to it. A nondegenerate extreme eigenvalue identifies a pure state, and the separation tells you how precisely the mean must be resolved."
+    },
+    {
+      "technique": "Certify a bound beyond a photon cutoff",
+      "explanation": "A finite matrix calculation omits possible high-photon states. The authors turn the proposed bound into an operator inequality that must also hold on the omitted states.",
+      "math": [
+        "For the target projector \\(S\\), choose real coefficients satisfying \\[G=S-y_0I-y_1 C-y_2 a^\\dagger a\\succeq0.\\] Here \\(G\\) denotes the residual of the inequality. Taking the expectation gives a fidelity lower bound \\(y_0+y_1\\langle C\\rangle+y_2\\langle a^\\dagger a\\rangle\\) for every compatible state.",
+        "Split the residual into blocks \\(\\left(\\begin{smallmatrix}A&B\\\\B^\\dagger&D\\end{smallmatrix}\\right)\\) at the cutoff. If diagonal dominance gives \\(D\\succeq dI\\) for \\(d>0\\), completing the square leaves \\[u^\\dagger(A-BB^\\dagger/d)u+d\\|v+B^\\dagger u/d\\|^2\\] as a lower bound on the quadratic form. Positivity of the remaining finite matrix suffices."
+      ],
+      "transfer": "In other infinite-dimensional optimization problems, keep a bound on the tail and the coupling across the cutoff. Apparent convergence as the cutoff grows gives no such guarantee by itself."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-21"
+}

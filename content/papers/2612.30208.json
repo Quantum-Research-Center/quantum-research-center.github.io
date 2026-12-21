@@ -1,0 +1,45 @@
+{
+  "id": "2612.30208",
+  "topic": "foundations",
+  "title": "Three linked Peres–Mermin squares certify all fifteen two-qubit Pauli observables",
+  "authors": "Barnik Bhaumik, Abhijith S, Anil Shaji, Debashis Saha",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Theory of quantum nonlocality",
+  "problem": "One perfect strategy for the magic-square game certifies two entangled qubit pairs and nine real observables. Six further two-qubit Pauli observables have imaginary entries. How can two distant devices agree on a single convention for them?",
+  "result": "Bhaumik and colleagues link three squares using six settings for Alice and seven for Bob, each with four outcomes. Perfect scores certify the fifteen nonidentity Pauli products up to a common complex conjugation. Additional measurements give four bits of local randomness or about 5.70 bits of joint randomness in their respective protocols.",
+  "significance": "A complete set of Pauli products lets the authors identify other measurements from their correlations with the certified ones. This connects a test of perfect agreement to a way of certifying many unpredictable outcomes.",
+  "limitations": "The argument requires ideal correlations. The paper leaves a robust version of the full test open. The randomness protocols use additional settings, and the separate network application assumes independent sources.",
+  "summary_basis": "Reviewed the v1 arXiv PDF on 21 December 2026. Multiplied the nine matrices in Table I along every row and column, counted distinct observables in Table II and recomputed the joint entropy.",
+  "verified_on": "2026-12-21",
+  "methods_source_section": "Section II A–D, Tables I and II, Theorems 1–4 and Appendices A–D",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "The two players receive a row and a column. They each return two signs and infer a third from a prescribed product. They win when they agree at the intersection. Classical players cannot agree on every cell because the row and column rules give opposite products for the whole square.",
+    "Two maximally entangled qubit pairs allow perfect agreement. Each row or column consists of commuting observables, so a player can measure the required triple together. The first square identifies the real Pauli products. Two more squares reuse measurements to tie the remaining choices together.",
+    "Complex conjugation flips the sign of \\(Y\\) and fixes \\(X\\) and \\(Z\\). The linked tests force all products with an odd number of \\(Y\\) factors to carry the same auxiliary sign on each side. The signs agree across the two devices. The data cannot choose between the two conjugate descriptions.",
+    "With this reference the authors constrain extremal rank-one generalized measurements on a four-level system. For more than ten outcomes, the physical effects can still contain terms connecting the conjugate sectors. The randomness argument accounts for this freedom. In one construction a single player obtains sixteen equally likely outcomes. In another, four outcomes on one side and thirteen on the other give 52 equally likely pairs even in the randomness analysis with side information."
+  ],
+  "methods": [
+    {
+      "technique": "Opposite products in a single square",
+      "explanation": "A fixed sign for each cell would have to satisfy both sets of product rules. Commuting triples of matrices can meet those rules because matrices belonging to different triples need not commute.",
+      "math": [
+        "Write \\(XZ\\) here for \\(X\\otimes Z\\). The rows of Table I are \\[\\begin{matrix}IZ&XI&XZ\\\\ZI&IX&ZX\\\\ZZ&XX&YY\\end{matrix}.\\] In the third row, \\((Z\\otimes Z)(X\\otimes X)=-Y\\otimes Y\\), so the product is \\(-I\\). In the third column the first two operators multiply to \\(Y\\otimes Y\\), giving \\(+I\\).",
+        "The first two rows and first two columns all multiply to \\(+I\\). A numerical assignment would thus have total product \\(-1\\) by rows and \\(+1\\) by columns. The quantum strategy uses commuting measurements within each context and perfect correlations across the shared pairs to reach the score \\(9\\)."
+      ],
+      "transfer": "For a proposed contextuality test, check commutation within each setting before multiplying the signs across settings. An inconsistent sign assignment alone does not construct a quantum realization."
+    },
+    {
+      "technique": "Tomography from a maximally entangled reference",
+      "explanation": "Once the Pauli observables are certified, joint probabilities measure the coefficients of an unknown effect. This replaces direct access to the measurement device.",
+      "math": [
+        "For \\(\\ket{\\Phi_4}=\\tfrac12\\sum_{j=0}^3\\ket{j,j}\\), expanding both sums gives \\[\\langle\\Phi_4|M\\otimes P|\\Phi_4\\rangle=\\tfrac14\\tr(MP^{\\mathsf T}).\\] The transpose reverses the sign of every product containing one \\(Y\\). A common conjugation convention is therefore essential.",
+        "The sixteen products including the identity obey \\(\\tr(PQ)=4\\delta_{PQ}\\). Thus \\[M=\\tfrac14\\sum_P\\tr(MP)P.\\] The identity coefficient comes from the outcome probability. Extremality rules out decompositions into different measurements known to an observer. For uniform joint outcomes the resulting entropy is \\(\\log_2(4\\cdot13)\\approx5.7004\\) bits."
+      ],
+      "transfer": "Use the reconstruction with a calibrated maximally entangled state and a complete operator basis. Uniform frequencies by themselves leave open the possibility that a third party knows the outcomes."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-21"
+}

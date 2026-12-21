@@ -1,0 +1,45 @@
+{
+  "id": "2612.30464",
+  "topic": "foundations",
+  "title": "Bell tests for every finite-dimensional pure entangled state",
+  "authors": "Yunguang Han, Xingyuan Bu",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Theory of Bell experiments",
+  "problem": "Two laboratories can certify a shared pair from their joint results alone. With three laboratories, different pairs can probe different levels of the same device. Can the data force one consistent description of that device, even when its internal dimension is unknown?",
+  "result": "Yunguang Han and Xingyuan Bu construct a finite Bell experiment for any pure entangled target shared among finitely many parties of finite local dimension. Exact probabilities certify the state and any prescribed finite list of local projective measurements on its occupied supports. Each laboratory uses one local isometry throughout.",
+  "significance": "The construction keeps the original laboratories intact. A laboratory holding a four-level system can make joint measurements on all four levels. Dividing it into two independent qubit stations would change the experiment.",
+  "limitations": "The physical realizations must be finite dimensional. The result assumes the entire probability table is exact and supplies no noise tolerance. Each entangled factor retains a shared choice of complex conjugation, which may be coherent. The authors credit ChatGPT Astra 6.2 with help developing proof strategies and preparing the manuscript.",
+  "summary_basis": "Reviewed the v1 arXiv PDF on 21 December 2026. Checked the three-level probabilities in Figure 1 directly from the six signed amplitudes and checked the frame identity in equation (14).",
+  "verified_on": "2026-12-21",
+  "methods_source_section": "Theorem 1, Sections III–V, Proposition 1 and Appendices C–G",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "In a Bell experiment each laboratory chooses a setting and reports an outcome. A self-test infers which state and measurements could have produced the joint probabilities, allowing each device to change coordinates and carry unused degrees of freedom. The change of coordinates must preserve inner products. Such a map is called an isometry.",
+    "Consider three laboratories sharing the antisymmetric state of three levels. Measuring all three in the coordinate basis gives the six permutations of the levels with equal probability. Conditioning on Charlie seeing level \\(2\\) gives Alice and Bob an entangled pair on levels \\(0,1\\). Conditioning on Bob seeing \\(1\\) gives Alice and Charlie a pair on \\(0,2\\). Each pair alone leaves the relative phase of levels \\(1,2\\) undetermined.",
+    "The authors use the event where both conditions hold to identify a common physical subspace. Shared measurement settings then fix how the different subspaces interfere. Repeating this argument reduces a many-party test to smaller tests and assembles the resulting descriptions into one per laboratory.",
+    "Simultaneously conjugating a state and its measurements preserves every probability. The theorem keeps that ambiguity explicit with a shared flag for each entangled factor. How accurately finite data can determine the extracted state remains open."
+  ],
+  "methods": [
+    {
+      "technique": "A joint event identifies the same physical level",
+      "explanation": "Two remote outcomes can coincide in a single run. Conditioning in either order must then give exactly the same local state, including the parts hidden inside the device.",
+      "math": [
+        "For the normalized antisymmetric state, fixing \\(B=1,C=2\\) leaves only the term \\(\\ket{0,1,2}/\\sqrt6\\). The event has weight \\(1/6\\). For \\(h=(\\ket0+\\ket1+\\ket2)/\\sqrt3\\), the joint probability is \\[p(h,1,2)=\\tfrac16|\\braket{h}{0}|^2=\\tfrac1{18}.\\] A device that merely renamed coordinate outcome zero as \\(h\\) would give \\(1/6\\).",
+        "In either conditional test, the certified remote projection acts as the identity on the unused system. Within each flag sector the local conditional operator therefore has the form \\(\\ketbra{0}{0}\\otimes\\sigma/6\\), with the sector weights included in \\(\\sigma\\). Taking the support of the same operator in the two descriptions identifies all physical representatives of level zero."
+      ],
+      "transfer": "When combining conditional experiments, seek an event common to both and verify that conditioning preserves the full auxiliary support. Equal event frequencies alone cannot establish that."
+    },
+    {
+      "technique": "One frame fixes interference across subspaces",
+      "explanation": "The common level fixes a reference. A shared collection of measurement bases, called a frame, extends that reference to superpositions spanning several tests.",
+      "math": [
+        "In a fixed conjugation sector write \\(v_x\\) for a physical representative of \\(x\\), and \\(b\\) for a shared direction. Choose a frame vector \\(u\\) with \\(\\braket{u}{b}\\ne0\\). The vector \\[x-\\frac{\\braket{u}{x}}{\\braket{u}{b}}b\\] is orthogonal to \\(u\\). Its representative is killed by the certified projection \\(Q_u\\).",
+        "Linearity now gives \\[Q_uv_x=\\braket{u}{x}a_u,\\qquad a_u=\\frac{Q_uv_b}{\\braket{u}{b}}.\\] Both tests give the same \\(a_u\\). Summing over an orthonormal frame basis expresses \\(v_x\\) in common coordinates, so linear relations across the two spaces are preserved."
+      ],
+      "transfer": "To align independently calibrated subspaces, use measurement directions with nonzero overlap with each common reference. Tiny overlaps can amplify errors in a noisy version."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-21"
+}

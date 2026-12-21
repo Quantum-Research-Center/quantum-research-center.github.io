@@ -1,0 +1,45 @@
+{
+  "id": "2612.30440",
+  "topic": "information",
+  "title": "The measurements an observer can make determine how quantum privacy guarantees combine",
+  "authors": "Ji Guan, Yecheng Qin",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Theory of quantum measurements and privacy",
+  "problem": "Suppose separate noisy devices each process one qubit. Changing one input by a local operation leaves the other inputs individually unchanged, but the qubits may be entangled. Can a joint observation reveal more about the change than the least private device allows on its own?",
+  "result": "Guan and Qin show that the worst individual privacy profile is exact for product, local adaptive, separable and positive-partial-transpose measurements on parallel qubit channels. A joint entangled measurement can exceed it even for two identical depolarizing channels. Sufficiently strong local noise restores the rule for unrestricted observers.",
+  "significance": "The comparison holds the input model and noise fixed while changing which measurements the observer may perform. Initial entanglement alone does not explain the failure of the classical rule for parallel processing.",
+  "limitations": "The main equality concerns worst cases over neighboring inputs related by a channel on one register. It does not imply that the measurement classes perform equally on each particular pair. The proof uses the qubit dimension, and the sufficient condition for unrestricted measurements is not a general characterization.",
+  "summary_basis": "Reviewed the v1 arXiv PDF on 21 December 2026. Applied the two depolarizing channels to the states in equations (16)–(17) and independently checked both event probabilities and the resulting deficit.",
+  "verified_on": "2026-12-21",
+  "methods_source_section": "Sections 2–5, Theorem 3.5, Theorem 4.1, Lemma 4.2 and Proposition 5.2",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "A privacy guarantee compares the probability of the same event on two neighboring inputs. Allow the second probability to be multiplied by \\(\\gamma\\ge1\\). The largest remaining excess, optimized over inputs and allowed events, is the privacy profile at that multiplier. An observer can always look at a single output, so the largest individual profile is a lower bound.",
+    "The authors obtain a matching upper bound when the two effects of a binary measurement stay positive after transposing the changed subsystem. This positive partial transpose condition includes separate measurements coordinated by classical communication. The argument allows entangled inputs throughout.",
+    "The key reduction compresses the unchanged side to at most two dimensions for each optimization in a family of small semidefinite programs. The authors pull the event back through the unchanged channels before compression. On two qubits, positivity under partial transpose implies separability, so the compressed effects split into sums of positive products.",
+    "An entangled event evades this reduction. For depolarizing noise of strength \\(1/5\\), a factor of nine suffices on a single qubit but leaves a positive deficit on two. At noise strength at least \\(2/3\\) the paper guarantees the individual rule even with collective measurements."
+  ],
+  "methods": [
+    {
+      "technique": "Use the complementary event to normalize the bound",
+      "explanation": "Bounding each positive product separately can overcount the allowed additive error. A binary observation also specifies the complementary event, which has less weight whenever the first event has too much.",
+      "math": [
+        "Let \\(\\beta\\) be the unchanged marginal shared by both inputs and \\(\\delta\\) the standalone profile. Write the separable effect as \\(K=\\sum_k N_k\\otimes F_k\\) with each \\(N_k\\) a qubit state. Conditioning on \\(F_k\\) gives equal input weights \\(\\tr(F_k\\beta)\\). Thus for the output difference \\(H=\\rho_{\\rm out}-\\gamma\\sigma_{\\rm out}\\), \\[\\tr(KH)\\le\\delta\\mu,\\qquad \\mu=\\tr(\\beta\\,\\tr_A K).\\]",
+        "If \\(\\mu\\le1\\) this suffices. Otherwise \\(I-K\\) has weight \\(2-\\mu\\) because the first output is a qubit. Applying the standalone bound to the complementary local effects in its decomposition and using \\(\\tr H=1-\\gamma\\) gives \\[\\tr(KH)\\le1-\\gamma+(\\gamma-1+\\delta)(2-\\mu)\\le\\delta.\\]"
+      ],
+      "transfer": "For other binary decisions with shared marginals, track both normalization weights. The proof needs separability of both effects and uses the fact that the two weights add to two."
+    },
+    {
+      "technique": "Compare a joint event with the single-qubit limit",
+      "explanation": "The depolarizing channel sets a floor on the probability of each rank-one outcome. A two-qubit projection can combine the surviving correlations differently.",
+      "math": [
+        "Write \\(D_p(\\rho)=(1-p)\\rho+pI/2\\). A one-qubit rank-one outcome lies between \\(p/2\\) and \\(1-p/2\\), giving a largest ratio of nine at \\(p=1/5\\). Start with \\(\\ket{\\Phi}=(\\ket{00}+\\ket{11})/\\sqrt2\\). For the neighbor apply the channel with operators \\[K_0=\\operatorname{diag}(1,-3/10),\\qquad K_1=\\tfrac{\\sqrt{91}}{10}\\ketbra01\\] on the first qubit. The channel preserves trace because \\(K_0^\\dagger K_0+K_1^\\dagger K_1=I\\).",
+        "After applying \\(D_p\\) on both sites, project onto \\((\\ket{00}+3\\ket{11})/\\sqrt{10}\\). The two probabilities give \\[\\frac{301}{500}-9\\frac{153}{2500}=\\frac{32}{625}>0.\\] The partial transpose of this projection has eigenvalue \\(-3/10\\), which puts the event outside the restricted class."
+      ],
+      "transfer": "When comparing observation models, verify the input relation and classify the event separately. One explicit event gives a lower bound on the worst case without determining the optimum."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-21"
+}
