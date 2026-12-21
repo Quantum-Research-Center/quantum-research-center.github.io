@@ -1,3 +1,4 @@
+import copy
 import importlib.util
 import json
 import os
@@ -941,11 +942,26 @@ def onion_world():
     return world, files
 
 
-def surveyed():
-    m = qmap.Map(*onion_world())
-    _, _, failed = qmap.survey(m, 'core', 'right', -30, '2026-12-10')
-    assert not failed, failed
-    return m
+_surveys = {}
+
+
+def surveyed(trees=None, fresh=False):
+    """The onion world surveyed (its fields laid out as learning trees when trees names them).
+
+    A survey takes seconds, so it runs once per test run and each test gets its own copy to change;
+    fresh=True surveys again, for the test that compares two surveys."""
+    key = tuple(trees or ())
+    if fresh or key not in _surveys:
+        m = qmap.Map(*onion_world())
+        if trees:
+            _, _, failed = qmap.survey(m, 'core', 'right', -30, '2026-12-19', list(trees))
+        else:
+            _, _, failed = qmap.survey(m, 'core', 'right', -30, '2026-12-10')
+        assert not failed, failed
+        if fresh:
+            return m
+        _surveys[key] = m
+    return copy.deepcopy(_surveys[key])
 
 
 class OnionTests(unittest.TestCase):
@@ -959,7 +975,7 @@ class OnionTests(unittest.TestCase):
         self.assertEqual(m.layout['core'], 4)  # core-b-2 is step 4, so left and right start at step 5
 
     def test_survey_is_deterministic(self):
-        a, b = surveyed(), surveyed()
+        a, b = surveyed(), surveyed(fresh=True)
         self.assertEqual({k: p['pos'] for k, p in a.places.items()}, {k: p['pos'] for k, p in b.places.items()})
         self.assertEqual([c['coastline'] for c in a.world], [c['coastline'] for c in b.world])
 
@@ -984,9 +1000,7 @@ class OnionTests(unittest.TestCase):
         self.assertEqual(qmap.check(m, baseline=before), [])
 
     def test_learning_tree_fields_pass_every_check_and_stand_by_their_learning_neighbours(self):
-        m = qmap.Map(*onion_world())
-        _, _, failed = qmap.survey(m, 'core', 'right', -30, '2026-12-19', ['left', 'right'])
-        self.assertFalse(failed)
+        m = surveyed(['left', 'right'])
         self.assertEqual(qmap.check(m), [])
         self.assertEqual(m.layout['trees'], ['left', 'right'])
         self.assertTrue(m.tree_field('left') and not m.tree_field('core'))
@@ -999,8 +1013,7 @@ class OnionTests(unittest.TestCase):
         self.assertEqual(qmap.border_segments(m), [])  # subfields interleave: named, not walled off
 
     def test_a_new_topic_in_a_learning_tree_field_extends_its_branch_and_nothing_moves(self):
-        m = qmap.Map(*onion_world())
-        qmap.survey(m, 'core', 'right', -30, '2026-12-19', ['left', 'right'])
+        m = surveyed(['left', 'right'])
         before = {k: list(p['pos']) for k, p in m.places.items()}
         m.files['right'].append({'id': 'right-a-5', 'name': 'right-a 5', 'kind': 'topic', 'type': 'object', 'parent': 'right-a',
                                  'minzoom': 4, 'status': 'stub', 'prereqs': ['right-a-4']})

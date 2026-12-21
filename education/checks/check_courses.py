@@ -14,6 +14,19 @@ def soup(path):
     if path not in parsed:parsed[path]=BeautifulSoup(path.read_text(),'html.parser')
     return parsed[path]
 
+indexed={}
+
+def by_id(path,id_):
+    """The first element with this id in the page, found through an index built once per page."""
+    path=path.resolve()
+    if path not in indexed:
+        table=indexed[path]={}
+        for el in soup(path).find_all(id=True):table.setdefault(el['id'],el)
+    return indexed[path].get(id_)
+
+def tagged(el,name):
+    return el if el is not None and el.name==name else None
+
 
 def main(courses=None):
     pages=0;chapters_count=0
@@ -32,11 +45,11 @@ def main(courses=None):
                 # Parts and topics are authored compactly and expanded by build.py.
                 reader=soup(path)
                 for sec in c['sections']:
-                    part=manuscript.find('section',id=sec['id']);assert part and part['data-title']==sec['title'],(path,sec['id'])
+                    part=tagged(by_id(folder/'content'/path.name,sec['id']),'section');assert part and part['data-title']==sec['title'],(path,sec['id'])
                     for topic in sec['topics']:
-                        art=manuscript.find('article',id=topic['id']);assert art and art['data-title']==topic['title'],(path,topic['id'])
+                        art=tagged(by_id(folder/'content'/path.name,topic['id']),'article');assert art and art['data-title']==topic['title'],(path,topic['id'])
                         assert len(art.get_text().split())>200,(path,topic['id'])
-                        rendered=reader.find(id=topic['id']);assert rendered,(path,topic['id'])
+                        rendered=by_id(path,topic['id']);assert rendered,(path,topic['id'])
                         assert len(rendered.select('.probing-question li details.problem-solution'))==3,(path,topic['id'])
                 assert len(reader.select('#practice .exercise'))==10,path
                 continue
@@ -49,10 +62,10 @@ def main(courses=None):
                     if cell['cell_type']=='code' and 'site-hidden' not in cell.get('metadata',{}).get('tags',[]):
                         assert ''.join(cell['source']) in codes,(path,''.join(cell['source'])[:60])
                 for sec in c['sections']:
-                    el=manuscript.find(id=sec['id']);assert el and el.h2.get_text()==sec['number']+' '+sec['title'],(path,sec['id'])
+                    el=by_id(folder/'content'/path.name,sec['id']);assert el and el.h2.get_text()==sec['number']+' '+sec['title'],(path,sec['id'])
                     assert [h.get_text().split(' ',1)[1] for h in el.find_all('h3')]==sec['subsections'],(path,sec['id'])
             for sec in ([] if course=='programming' else c['sections']):
-                el=manuscript.find(id=sec['id']);assert el,(path,sec)
+                el=by_id(folder/'content'/path.name,sec['id']);assert el,(path,sec)
                 assert el.h2.get_text()==sec['number']+' '+sec['title']
                 headings=el.find_all('h3')
                 assert [h.get_text().removesuffix('§').split(' ',1)[1] for h in headings]==sec['subsections']
@@ -77,7 +90,7 @@ def main(courses=None):
                 target=(page.parent/unquote(url.path)).resolve() if url.path else page.resolve()
                 assert target.exists(),(page,target)
                 if url.fragment and target.suffix=='.html':
-                    assert soup(target).find(id=unquote(url.fragment)),(page,target,url.fragment)
+                    assert by_id(target,unquote(url.fragment)),(page,target,url.fragment)
             for image in doc.select('main img'):assert image.get('alt'),(page,image)
     print(f'PASS: {chapters_count} developed chapters; {pages} reader pages; headings, solutions, embedded code, local links, fragments, and image alternatives.')
 

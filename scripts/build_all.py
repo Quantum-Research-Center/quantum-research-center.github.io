@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the whole site in dependency order: section builders first, then the shared pages and maps."""
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -35,11 +36,16 @@ def publish(root, target):
     """Copy the built site without its sources, ready for hosting."""
     target = Path(target)
     if target.exists(): shutil.rmtree(target)
-    for path in sorted(root.rglob('*')):
-        name = path.relative_to(root)
-        if path.is_file() and not private(name):
-            (target / name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, target / name)
+    for folder, subfolders, files in os.walk(root):
+        folder = Path(folder)
+        # Never walk into hidden folders (.git, editor settings) or local Python environments.
+        subfolders[:] = sorted(d for d in subfolders
+                               if not d.startswith('.') and not (folder / d / 'pyvenv.cfg').exists())
+        for file in sorted(files):
+            name = (folder / file).relative_to(root)
+            if not private(name):
+                (target / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(folder / file, target / name)
 
 
 def main():
