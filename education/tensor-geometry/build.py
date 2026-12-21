@@ -16,12 +16,13 @@ COURSE_TITLE = 'Tensor Geometry and Entanglement'
 COURSE_SUBTITLE = 'Euclidean and arithmetic tensor geometry'
 COURSE_ABOUT = (
     comparison(cover=True)
-    + r'Three laboratories sit at the corners of a unit equilateral triangle. Each edge carries an independent bit. A shaded triangle means all three laboratories share the same bit. '
-    r'The numbers give the Euclidean prices proposed in OpenAI’s preprints. Why does extending one edge to the third laboratory cost an extra \(\tfrac12\) per bit? How much of that cost survives approximation?'
+    + r'This course develops <em>Euclidean and arithmetic tensor geometry</em>—a new mathematical framework that assigns tensors geometric <em>prices</em> that local linear maps can never increase—and applies it to multipartite quantum entanglement. '
+    r'In the three diagrams above, three tensor factors sit at the corners of a unit equilateral triangle: a single edge is a pairwise wire (quantum reading: one EPR pair) of price \(1\), a shaded triangle is a three-way shared bit (one GHZ bit) of price \(\tfrac32\), and three independent edges form the matrix-multiplication tensor (three EPR pairs) of price \(3\). '
+    r'Comparing these prices bounds how many copies of one tensor are needed to build another. The course builds the tensor theory from scratch, derives where these geometric prices come from, and examines how much of them survives approximate conversions.'
 )
 COURSE_PREREQUISITES = 'Start with bases, linear maps, matrix rank and determinants. Chapter 5 uses a definite integral. Chapter 7 uses reduced density matrices, introduced in <a href="../information/index.html">Quantum Information</a>. Chapter 8 develops the number theory it uses.'
 COURSE_EXTRA = (
-    r'<p><strong>Reading path.</strong> Chapters 1–4 translate local transformations of entangled states into tensor restrictions and rates. '
+    r'<p><strong>Reading path.</strong> Chapters 1–4 develop tensors, local linear restrictions, and asymptotic conversion rates, and interpret them as local transformations of entangled states. '
     r'<a href="05-cuts-widths.html">Chapter 5</a> computes a price by averaging cuts and tests where that method fails. '
     r'<a href="06-euclidean-prices.html">Chapter 6</a> derives the triangle formula from geometric assumptions. Chapter 7 compares it with entropy. '
     r'<a href="08-arithmetic.html">Chapter 8</a> follows the same shared bit through a small error and a divisibility constraint. Chapter 9 returns to conversion rates.</p>'
