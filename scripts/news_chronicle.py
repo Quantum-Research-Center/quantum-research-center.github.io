@@ -115,8 +115,10 @@ def chronicle(root, articles, papers, featured, article_path, paper_path, first_
     while d <= end:
         x = LABEL_W + ((d - start).days + 0.5) * day_w
         if d.weekday() == 0:
+            # A Monday at the right edge still needs room for the full month abbreviation.
+            label_x = min(x, LABEL_W + PLOT_W - 24)
             axis += (f'<line class="nc-tick" x1="{x:.1f}" y1="26" x2="{x:.1f}" y2="{total:.0f}"/>'
-                     f'<text class="nc-date" x="{x:.1f}" y="18" text-anchor="middle">{d:%-d %b}</text>')
+                     f'<text class="nc-date" x="{label_x:.1f}" y="18" text-anchor="middle">{d:%-d %b}</text>')
         d += timedelta(days=1)
     rows = ''
     for l in lanes:
