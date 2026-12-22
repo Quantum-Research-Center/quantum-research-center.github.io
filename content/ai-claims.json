@@ -1,6 +1,50 @@
 {
-  "reviewed_on": "2026-12-21",
+  "reviewed_on": "2026-12-22",
   "claims": [
+    {
+      "id": "openai-gpt-ada-de-sitter-m-theory",
+      "date": "2026-12-21",
+      "field": "Physics (string theory and cosmology)",
+      "problem": "An explicit, stable de Sitter vacuum in M theory",
+      "known_since": "The expansion of the universe was found to be accelerating in 1998. Whether string or M theory has controlled vacua with a positive cosmological constant has been studied and disputed since, with constructions such as Kachru–Kallosh–Linde–Trivedi (2003) and conjectures that no such vacuum exists.",
+      "claimant": "OpenAI; G. Bruno De Luca, Eva Silverstein and Gonzalo Torroba",
+      "ai": "OpenAI credits GPT-Ada, the first model in its Voyager programme. The preprint says the model put contributions from several research groups together in a new way, and bounded residual forces and Hessian components using stability strategies the authors developed with it.",
+      "claim": "A metastable de Sitter minimum at large radius in M theory, with cosmological constant \\(\\Lambda/M_4^2\\simeq7\\times10^{-35}\\), under stated assumptions on local source matching and effective-field-theory power counting.",
+      "verification": "partly-formal",
+      "summary": "OpenAI calls the result the simplest model yet of stable accelerating expansion in M theory. The authors’ abstract states that stability holds under stated assumptions on local sources and power counting, and supplies by-hand estimates of residual forces. A Lean check covers properties of the wall vector bundle, not the stability argument. No independent review has been reported.",
+      "sources": [
+        {
+          "label": "OpenAI, GPT-Ada helps physicists make progress on decades-old problems, 21 December",
+          "url": "https://openai.com/index/gpt-ada-physics"
+        },
+        {
+          "label": "De Luca, Silverstein and Torroba, A Frontier de Sitter model in M theory, arXiv:2612.30255, 18 December",
+          "url": "https://arxiv.org/abs/2612.30255"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-ada-chiral-lattice-gauge",
+      "date": "2026-12-21",
+      "field": "Physics (lattice gauge theory)",
+      "problem": "A lattice formulation of chiral gauge theories such as the Standard Model",
+      "known_since": "Putting left-handed fermions on a lattice without unwanted partner fermions has been an open problem since the 1970s; the Nielsen–Ninomiya theorem (1981) shows why simple discretizations fail.",
+      "claimant": "OpenAI; Nathaniel Craig",
+      "ai": "OpenAI states that GPT-Ada produced a proof that a Hamiltonian lattice formulation can keep the unwanted partners out of the calculation at low energies, and that Craig then worked with OpenAI models to put the method into practice.",
+      "claim": "A proof in principle of a Hamiltonian formulation of chiral lattice gauge theories that excludes the unwanted fermion partners at low energies.",
+      "verification": "unverified",
+      "summary": "OpenAI describes the work as a proof of principle and links a preprint hosted on its own site; no arXiv version is given. It builds on a November proposal by Craig and GPT-6 Astra for defining the Standard Model on a lattice. No independent check has been reported.",
+      "sources": [
+        {
+          "label": "OpenAI, GPT-Ada helps physicists make progress on decades-old problems, 21 December",
+          "url": "https://openai.com/index/gpt-ada-physics"
+        },
+        {
+          "label": "Hamiltonian formulation of chiral lattice gauge theories, preprint on OpenAI’s site",
+          "url": "https://cdn.openai.com/pdf/e30847dd-30ae-4b10-94c2-d0797c97be47/hamiltonian-formulation-of-chiral-lattice-gauge-theories.pdf"
+        }
+      ]
+    },
     {
       "id": "openai-bsd-rank",
       "date": "2026-12-19",

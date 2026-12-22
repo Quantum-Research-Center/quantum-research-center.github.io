@@ -6,6 +6,7 @@ site theme; no ids, scripts or event handlers (the build rejects them).
 """
 import json
 import math
+import re
 import random
 from pathlib import Path
 
@@ -1334,8 +1335,45 @@ def silicon_precession():
             out.append('</g>')
     return svg(''.join(out), fit='meet')
 
+def silicon_rails():
+    """Chip layout (3 rails of 18 dots, triple-dot qubits) and repetition-code
+    logical error per round versus distance, from the article's table."""
+    article = json.loads((HERE.parent / 'ibm-silicon-spin-error-correction.json').read_text())
+    rows = article['sections'][2]['table']['rows']
+    out = []
+    # chip: three rails of 18 dots, every three dots outlined as one qubit
+    x0, dx, gap = 70, 24, 22
+    for rail in range(3):
+        y = 130 + 70 * rail
+        for q in range(6):
+            xs = x0 + (3 * dx + gap) * q
+            out.append(rect(xs - 14, y - 18, dx * 2 + 28, 36, 'fig-wash-1', rx=18))
+            for k in range(3):
+                out.append(circle(xs + dx * k, y, 9, 'fig-node'))
+    # repetition-code suppression on a log scale
+    left, right, top, bottom = 640, 1140, 60, 340
+    lo, hi = -7, -2
+    def ypos(v):
+        return bottom - (math.log10(v) - lo) / (hi - lo) * (bottom - top)
+    for e in range(lo, hi + 1):
+        out.append(line(left, ypos(10.0 ** e), right, ypos(10.0 ** e), 'fig-grid'))
+    out.append(line(left, top, left, bottom, 'fig-axis'))
+    for series, row in enumerate(rows, 1):
+        m = re.search(r'([0-9.]+)\\times10\^\{(-?[0-9]+)\}', row[1])
+        ler9 = float(m.group(1)) * 10 ** int(m.group(2))
+        lam = float(row[2])
+        pts = []
+        for i, d in enumerate((3, 5, 7, 9)):
+            x = left + 60 + i * 130
+            pts.append((x, ypos(ler9 * lam ** ((9 - d) / 2))))
+        out.append(path(pts, f'fig-line-{series}'))
+        for x, y in pts:
+            out.append(circle(x, y, 9, f'fig-fill-{series}'))
+    return svg(''.join(out), fit='meet')
+
 
 BANNERS = {
+    'ibm-silicon-spin-error-correction': silicon_rails,
     'silicon-nuclear-spin-phase-locking': silicon_precession,
     'microsoft-pqc-transition-end-2027': pqc_deadline,
     'us-export-controls-quantum-cryogenics-cavities': export_controls,

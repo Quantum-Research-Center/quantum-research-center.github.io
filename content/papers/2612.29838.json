@@ -1,0 +1,45 @@
+{
+  "id": "2612.29838",
+  "topic": "information",
+  "title": "Catalysts that return exactly cannot create new periods of oscillation",
+  "authors": "Shixuan Lai, Da-Jian Zhang",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Theorem in quantum thermodynamics",
+  "problem": "A catalyst that may end up correlated with the system, provided its own state returns exactly, removes almost all constraints on thermodynamic transformations except the free energy. It can even amplify weak coherence between energy levels. Shiraishi and Takagi conjectured that it still cannot create coherence at frequencies outside the integer combinations of those already present. Is that true?",
+  "result": "Shixuan Lai and Da-Jian Zhang prove that any finite catalyst that returns exactly under a symmetric operation preserves every symmetry of the input that lies in the connected part of the symmetry group. For time translations this proves the conjecture. Every period of the input remains a period of the output, and conversions that violate it can be forced to make errors approaching certainty as the number of energy levels grows.",
+  "significance": "Combined with a finite-bath construction, the theorem gives necessary and sufficient conditions for correlated-catalytic thermal operations. Arbitrary-precision conversion is possible exactly when free energy does not increase and the output's frequencies are integer combinations of the input's. The paper also characterizes exact conversion to full-rank targets and at equal free energy.",
+  "limitations": "Symmetries outside the identity component of the group can be broken, and the paper shows how. Exact conversion to rank-deficient targets is characterized only partly, by a necessary support condition. The results require finite-dimensional systems and catalysts.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 22 December 2026: the main text with Theorems 1–3 and the structure of Supplemental Sections S1 and S2. The appendices' full proofs were read in outline. Checked the qutrit example numerically: the free-energy drop is 1.2504 in units of \\(k_BT\\), and removing the forbidden coherence leaves trace distance exactly 1/32.",
+  "verified_on": "2026-12-22",
+  "methods_source_section": "Theorem 1, the mechanism paragraph and Supplemental Section S1",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "In a thermal operation a system exchanges energy with a heat bath through a unitary that conserves total energy. Such operations commute with time evolution. They cannot create coherence between energy levels, but they can process coherence that is already present. A catalyst is an auxiliary system that must be returned. If it may stay correlated with the system while its own state returns exactly, most of the infinitely many constraints collapse to the free energy.",
+    "Consider a qutrit with energies \\(0,1,2\\) in the state \\((\\ket0+\\ket2)/\\sqrt2\\). It oscillates with frequency 2, so it returns to itself after half the basic period. A target with coherence between \\(\\ket0\\) and \\(\\ket1\\) oscillates with frequency 1. Earlier results excluded only frequencies outside the rational span of the input's, and 1 and 2 have the same rational span. Shiraishi and Takagi conjectured that the integer span is the right constraint.",
+    "The theorem settles this for any compact symmetry group. A symmetry of the input that can be reached continuously from the identity is also a symmetry of the output. Time evolution generates a torus, which is connected, so the output's frequencies stay in the integer span of the input's. In the qutrit example the \\(\\ket0\\)–\\(\\ket1\\) coherence must vanish, an unavoidable error of 1/32.",
+    "Symmetries outside the connected component can be broken by lifting a protocol to a register that labels the components. What exactly can be reached at rank-deficient targets, and at what rate forbidden coherence is suppressed when the catalyst may return only approximately, are open."
+  ],
+  "methods": [
+    {
+      "technique": "Stationary sectors of the catalyst cannot mix",
+      "explanation": "Feeding a fixed input into the operation defines a channel on the catalyst alone. A catalyst that returns exactly is a fixed point of that channel. The fixed points split into sectors, and the output depends only on how much weight the catalyst puts in each sector.",
+      "math": [
+        "For each group element \\(g\\) define \\[T_g(x)=\\operatorname{Tr}_S\\Phi\\big(U_S(g)\\rho U_S(g)^\\dagger\\otimes x\\big)=\\sum_\\nu K_\\nu(g)xK_\\nu(g)^\\dagger.\\] The catalyst satisfies \\(T_e(c)=c\\). The supports of stationary states span a space \\(R=\\bigoplus_jR_j\\), cut out by the minimal central projections \\(P_j\\) of the fixed-point algebra.",
+        "A common Kraus representation gives the identity \\[\\sum_\\nu K_\\nu(e)^\\dagger K_\\nu(g)=\\operatorname{Tr}[\\rho U_S(g)]\\,I_C.\\] At \\(g=e\\) it reduces to a fixed-point equation for the off-diagonal block \\(P_jYP_k\\), whose only solution is zero. The equation stays invertible near \\(e\\), which forces \\(P_jU_C(g)P_k=0\\) for \\(j\\ne k\\). Real analyticity along one-parameter subgroups extends this to the whole identity component."
+      ],
+      "transfer": "To show that a catalyst cannot break a symmetry, study the catalyst channel induced by a fixed input. Decompose its fixed points into central sectors and show that the symmetry cannot move weight between sectors."
+    },
+    {
+      "technique": "From preserved sectors to preserved symmetries",
+      "explanation": "If a symmetry fixes the input, rotating the catalyst by it gives another stationary catalyst. Since the rotation keeps each sector, the rotated catalyst has the same sector weights and so yields the same output. The output is therefore invariant.",
+      "math": [
+        "Let \\(g\\) lie in the identity component and fix \\(\\rho\\). Covariance gives \\(T_e\\circ\\operatorname{Ad}_{U_C(g)}=\\operatorname{Ad}_{U_C(g)}\\circ T_e\\), so \\(U_C(g)\\) maps stationary states to stationary states and preserves \\(R\\). By the no-mixing law it preserves each \\(R_j\\). Then \\(c_g=U_C(g)cU_C(g)^\\dagger\\) has the same weights \\(\\operatorname{Tr}(c_gP_j)\\). It outputs \\(U_S(g)\\omega_SU_S(g)^\\dagger\\), which must equal \\(\\omega_S\\).",
+        "For \\(H_S=\\operatorname{diag}(0,1,2)\\), the input \\((\\ket0+\\ket2)/\\sqrt2\\) is fixed by \\(e^{-i\\pi H_S}\\), which flips the sign of \\(\\ket1\\). Every output must then have \\((\\omega_S)_{01}=0\\). For the full-rank target \\[\\sigma=\\gamma_S+\\tfrac1{32}\\big(\\ket0\\!\\bra1+\\ket1\\!\\bra0\\big),\\qquad \\gamma_S=\\tfrac17\\operatorname{diag}(4,2,1),\\] the trace distance is at least \\(1/32\\). This holds although the free energy drops by \\(1.2504\\,k_BT\\)."
+      ],
+      "transfer": "A discrete symmetry that sits inside a continuous connected group inherits the constraints of the continuous group. Embedding a discrete period in the torus of time evolution is enough to show it is conserved."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-22"
+}

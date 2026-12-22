@@ -1,0 +1,46 @@
+{
+  "id": "2612.31330",
+  "topic": "computing",
+  "title": "Sample-based quantum diagonalization is as hard as factoring on suitable Hamiltonians",
+  "authors": "Joel Rajakumar, Su-un Lee, Riccardo Molteni, Leo Zhou, Javier Robledo-Moreno, Kunal Sharma, Will Kirby, Abhinav Deshpande",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Complexity of a quantum algorithm",
+  "problem": "Sample-based Krylov quantum diagonalization measures time-evolved states on a quantum computer and then diagonalizes the Hamiltonian classically on the sampled configurations. Its convergence guarantee needs a nearly sparse ground state, and classical methods exploit the same sparsity. Can the method still do something a classical computer cannot?",
+  "result": "Joel Rajakumar and seven coauthors construct 6-local Hamiltonians on which the method reaches the required inverse-polynomial accuracy in polynomial time, while that accuracy would let a classical algorithm decide a version of factoring. More generally, finding a polynomial set of configurations that certifies low energy is complete for the search problems that are easy quantumly and checkable classically.",
+  "significance": "The result gives the method the same role for classically verifiable problems that phase estimation has for all of BQP. It also explains why sparsity alone does not make the method classically simulable: in the hard instances, the ground state's small tail and its overlap with the starting state shrink together.",
+  "limitations": "The hard instances are circuit-to-Hamiltonian constructions, not chemistry or materials models. Whether useful Hamiltonians show an advantage remains open. The comparison with the classical truncated power method concerns their proven bounds, not the best possible classical algorithm. The authors state that generative AI tools were used substantially in developing the proofs and drafting the text, without naming a system.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 22 December 2026, including Theorems 2–3, Section 2.3 and Appendix A. Checked numerically, for clocks of length 3 to 60 and biases from 0.05 to 1, that the biased history state is the unique zero-energy state of the path Hamiltonian in equations (A.3)–(A.4) and that its gap exceeds the stated bound \\(1/[T(T+1)]\\).",
+  "verified_on": "2026-12-22",
+  "methods_source_section": "Sections 1.1, 2.3 and 4 and Appendix A",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "Many classical methods for ground-state energies keep only the most important basis configurations of the wavefunction. Sample-based quantum diagonalization lets a quantum computer choose them. It prepares states evolved under the Hamiltonian for several times, measures them in the computational basis, and diagonalizes the Hamiltonian on the span of the bitstrings it obtains. The lowest eigenvalue is an upper bound on the true energy even when the quantum computer is noisy.",
+    "The known guarantee needs a nonvanishing gap, a starting state with polynomial overlap, and a ground state concentrated on polynomially many configurations. Classical truncated power iteration converges under similar conditions, which raised the question whether the quantum step adds anything.",
+    "The authors encode any problem that is checkable classically and solvable quantumly. They build a Hamiltonian whose ground states record a quantum computation that ends in an accepted witness, with almost all their weight on that final witness. The method samples the witness efficiently. A classical algorithm reaching the same accuracy would solve factoring, which is believed impossible.",
+    "The problem class matches the method exactly. Finding a certifying set of configurations is complete for the class FNP ∩ FBQP. Because its yes answers can be checked classically, the method is believed to be strictly weaker than phase estimation."
+  ],
+  "methods": [
+    {
+      "technique": "A history state that ends on the answer",
+      "explanation": "The Feynman–Kitaev construction turns a circuit into a Hamiltonian whose ground state superposes all intermediate steps. That state is far from sparse. The authors drop the input penalty, penalize unaccepted outputs at the final step instead, and tilt the clock so that most weight sits on the last step.",
+      "math": [
+        "Let \\(U=U_T\\cdots U_1\\) produce a witness \\(w\\) that a classical verifier accepts. On yes instances the ground space is spanned by \\[\\sqrt{1-\\beta^2/4}\\,\\ket{w}\\ket{T}+\\frac{\\beta}{2\\sqrt T}\\sum_{t=0}^{T-1}U_{t+1}^\\dagger\\cdots U_T^\\dagger\\ket{w}\\ket{t},\\] one state for each accepted \\(w\\). The weight outside the final configuration is \\(\\beta^2/4\\).",
+        "Only the last propagation term is changed. Along one path, write an arbitrary vector as \\(\\sum_t h_tf_t\\ket t\\), where \\(h_t\\) are the amplitudes above. The propagation energy is a weighted sum of \\(|f_t-f_{t-1}|^2\\), so the history state is the unique zero-energy state on its path. A Cauchy–Schwarz estimate gives a gap of at least \\(1/[T(T+1)]\\), independent of \\(\\beta\\). Our numerical check found gaps above this bound for every clock length and bias tested.",
+        "Starting from all zeros still gives polynomial overlap. Each history state puts weight \\(\\beta^2/(4T)\\) on clock zero, so the squared overlap of the all-zero state with the ground space is \\(\\beta^2/(4T)\\) times the probability that the circuit, run on all zeros, outputs an accepted witness (editorial derivation). For a bounded-error witness finder that probability is at least \\(2/3\\)."
+      ],
+      "transfer": "To make a hard computation produce an approximately sparse ground state, bias the clock towards the output and impose correctness at the end. The gap need not depend on the bias."
+    },
+    {
+      "technique": "Why the classical guarantee fails on the same instances",
+      "explanation": "Truncated power iteration also keeps a few large amplitudes. Its proven error bound needs the ground state's tail weight to be small compared with the starting overlap. In the construction, both quantities scale with the bias.",
+      "math": [
+        "Call \\(\\tau^2\\) the probability outside the dominant configurations and \\(\\delta^2\\) the squared overlap of the starting state with the ground state. The method's energy error is controlled by \\(\\tau^2\\) alone. The classical bounds need \\(\\tau^2\\ll\\delta^2\\varepsilon_{\\rm out}\\) in the gap-independent form.",
+        "On yes instances only the clock-zero part of the history overlaps the starting state, so \\(\\delta^2=\\Theta(\\beta^2/T)\\), while \\(\\tau^2\\le\\beta^2/4\\). The ratio \\(\\tau^2/\\delta^2\\) does not decay. Theorem 12 shows that, unless factoring is classically easy, no polynomial cutoff lets those classical bounds certify the required accuracy on infinitely many instances."
+      ],
+      "transfer": "Compare quantum and classical guarantees through the ratio of tail weight to starting overlap. Instances where the two shrink together separate methods that need only sparsity from methods that also need a large overlap."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-22"
+}

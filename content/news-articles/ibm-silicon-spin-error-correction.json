@@ -1,0 +1,76 @@
+{
+  "slug": "ibm-silicon-spin-error-correction",
+  "title": "IBM runs three error-correcting codes on a silicon spin-qubit chip",
+  "summary": "IBM’s silicon spin-qubit team used qubit swaps to run surface, Shor and colour codes on a chip whose quantum dots sit in three rows. Repetition codes reached fewer than one logical error per million rounds.",
+  "published": "2026-12-22",
+  "author": "Quantum Research Center",
+  "status": "published",
+  "topic": "discoveries",
+  "format": "News",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: left, the chip’s 54 quantum dots in three rows of 18, grouped in threes into 18 qubits. Right, the logical error per round of repetition codes at distances 3, 5, 7 and 9 on a logarithmic scale, falling about tenfold per step, slightly faster when leakage heralds are used."
+  },
+  "key_points": [
+    "The preprint, posted on 18 December, reports repeated error correction with three different quantum codes on one silicon processor with 4 K control electronics.",
+    "Distance-3 quantum codes lost their logical information at about 2 to 9 per cent per round, depending on the code. Repetition codes, which protect against one kind of error only, reached \\(8.7\\times10^{-7}\\) per round.",
+    "The team’s own model projects that larger surface codes on this geometry would still fall just short of the error suppression that scaling requires."
+  ],
+  "sections": [
+    {
+      "heading": "Three rows of dots, many code shapes",
+      "paragraphs": [
+        "The chip on the left of the figure holds 54 quantum dots in three rows. Each qubit is stored in the spins of three electrons on three neighbouring dots, so the chip can form up to 18 qubits. Gates use only the exchange interaction between neighbouring spins. A controller chip held at 4 kelvin generates all the pulses and reaches the qubit chip, which is much colder, through a superconducting ribbon cable.",
+        "The IBM Silicon Spin Qubit Team, 136 authors including staff of HRL Laboratories, posted the results to arXiv on 18 December. Quantum Computing Report covered them on 21 December. The preprint has not yet been peer reviewed.",
+        "Most error-correcting codes need each check qubit to interact with qubits that are not its neighbours in a row. The team instead moves qubits with SWAP gates, which exchange the states of two neighbouring qubits. The preprint gives mean errors of \\(6\\times10^{-4}\\) per SWAP and \\(1.6\\times10^{-3}\\) per CNOT, the latter about three times lower than in the team’s previous device. Moving qubits this way let the same chip run a distance-3 surface code, the concatenated Shor code and the Steane colour code. Each code stores one logical qubit and corrects any single error."
+      ],
+      "table": {
+        "columns": ["Code", "Logical error per round", "Leakage heralds"],
+        "rows": [
+          ["Surface code \\([[9,1,3]]\\)", "0.0186", "Used"],
+          ["Shor code \\([[9,1,3]]\\)", "0.0231", "None"],
+          ["Colour code \\([[7,1,3]]\\)", "0.0908", "None"]
+        ],
+        "caption": "Basis-averaged logical error per round of error correction, decoded with correlated matching, from the preprint. With a second decoder (tesseract) the surface code gives 0.0167."
+      },
+      "source_refs": [1, 2]
+    },
+    {
+      "heading": "Removing and flagging leaked spins",
+      "paragraphs": [
+        "A three-spin qubit can leak: a stray spin flip moves it out of the states that encode 0 and 1. The preprint says leakage accounts for up to about half the error of some operations. Each round therefore ends with leakage-reduction steps. A fresh helper qubit interacts with a data qubit and resets it if it has leaked. With these steps the rate of check failures stayed roughly constant over 1,000 rounds. Without them it grew quickly.",
+        "A variant of the reset also flips the helper qubit when it finds leakage, telling the decoder where an error is likely. Errors at known locations are easier to correct. Using these heralds lowered the surface code’s logical error by about 15 per cent."
+      ],
+      "source_refs": [1]
+    },
+    {
+      "heading": "Below one error per million rounds, for one kind of error",
+      "paragraphs": [
+        "A repetition code protects against bit flips only, so it is not a full quantum memory. It uses the same operations as the quantum codes, however, and is sensitive to rare errors that strike many qubits together. The team ran repetition codes up to distance 9 on 15 qubits. Each increase of the distance by two cut the logical error by about a factor of ten, and with heralds the distance-9 code failed \\(8.7\\times10^{-7}\\) times per round. An error model built from measurements of individual operations predicted \\(4.7\\times10^{-7}\\).",
+        "A second test, called a stability experiment, is most sensitive to errors that persist in time. It found events that began roughly once every 150,000 rounds and raised the error rate locally for many rounds. The team links them to charges settling temporarily into other configurations and expects better electrostatic design to suppress them."
+      ],
+      "table": {
+        "columns": ["Repetition code, distance 9", "Logical error per round", "Suppression factor \\(\\Lambda\\)"],
+        "rows": [
+          ["Leakage heralds used", "\\(8.7\\times10^{-7}\\)", "11.95"],
+          ["Leakage heralds not measured", "\\(1.8\\times10^{-6}\\)", "9.48"]
+        ],
+        "caption": "From the preprint, decoded with tesseract. \\(\\Lambda\\) is the factor by which the logical error falls when the distance grows by two."
+      },
+      "source_refs": [1, 2]
+    },
+    {
+      "heading": "What the results do not yet show",
+      "paragraphs": [
+        "Error correction pays off only when larger codes fail less often, that is, when \\(\\Lambda\\) exceeds one for the quantum code itself. The team’s model of larger surface codes on a longer three-row chip gives \\(\\Lambda\\) between 0.89 and 0.97 up to distance 9, just short of that. On this geometry the moves needed by two-dimensional codes add errors faster than extra distance removes them.",
+        "The authors propose codes designed for nearly one-dimensional layouts, including high-rate codes, and list higher isotopic purity, faster preparation and readout, and better control hardware as needed improvements. None of these has been demonstrated on this device yet."
+      ],
+      "source_refs": [1]
+    }
+  ],
+  "sources": [
+    {"title": "IBM Silicon Spin Qubit Team, Flexible quantum error correction in silicon, arXiv:2612.31343, 18 December 2026", "url": "https://arxiv.org/abs/2612.31343"},
+    {"title": "Quantum Computing Report, IBM silicon spin qubit team demonstrates multi-code QEC, 21 December 2026", "url": "https://quantumcomputingreport.com/ibm-silicon-spin-qubit-team-demonstrates-multi-code-qec-and-sub-ppm-repetition-codes-on-18-qubit-processor/"}
+  ],
+  "related_articles": ["quantinuum-color-code-error-record", "silicon-nuclear-spin-phase-locking"]
+}

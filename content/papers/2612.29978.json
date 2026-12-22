@@ -1,0 +1,45 @@
+{
+  "id": "2612.29978",
+  "topic": "computing",
+  "title": "How many qubits a code needs to apply transversal T gates to chosen groups",
+  "authors": "Qiwei Zhang, Weijian Liu",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Exact bound for quantum codes",
+  "problem": "A transversal gate applies a one-qubit gate to every physical qubit and cannot spread errors. Bravyi–Haah codes apply a T gate to all their logical qubits at once. A computation often needs T gates on a chosen subset of logical qubits instead. How many physical qubits does a stabilizer code need to offer that choice while still detecting any single-qubit error?",
+  "result": "Qiwei Zhang and Weijian Liu determine the exact minimum. For k logical qubits split into g independently addressable groups, a binary stabilizer code needs 3k+4g+4 physical qubits, plus 3 more if some group has odd size. The bound allows arbitrary one-qubit gates and any encoding, and a single CSS construction attains it.",
+  "significance": "The formula also shows that the 3k+8 columns of the Bravyi–Haah triorthogonal matrices are optimal for even k at distance two. Each new addressable group costs four qubits. Codes outside the stabilizer formalism can store the group weights in cyclic registers and use far fewer qubits, about k+2g, at a cost in non-Clifford encoding gates.",
+  "limitations": "The exact minimum concerns detection of one error. For correcting one error the paper gives only a lower bound, and whether stabilizer families reach it within a logarithmic term is open. The authors directed OpenAI GPT-6.3 Astra for research assistance, manuscript and figure preparation, and code review.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 22 December 2026: Sections I–III and VI, Theorem 2.1, Corollary 2.2 and the construction in Section III A. The proofs in Appendices A–D were read in outline only. Rebuilt the construction for seven partitions, confirming the lengths in Table 1 (26, 34, 37 and 49) and that each group's signed rotation gives its weight modulo 8 for every input.",
+  "verified_on": "2026-12-22",
+  "methods_source_section": "Theorem 2.1 and Sections III A–III C",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "The T gate multiplies the state \\(\\ket1\\) by \\(e^{i\\pi/4}\\). Applying T to every logical qubit of a block multiplies a basis string by a phase that depends only on its Hamming weight modulo eight. Applying it to a chosen group must instead track each group's weight separately. That splits the code's eigenspaces further and requires more physical qubits.",
+    "In the model a fixed code encodes \\(k\\) logical qubits partitioned into \\(g\\) groups. For each request, a single layer of one-qubit gates must multiply every encoded string by \\(\\omega^{c^\\top q(x)}\\), where \\(q_i(x)\\) is the weight of group \\(i\\). The code must also detect any single-qubit error.",
+    "The answer is exactly \\(3k+4g+4+3\\epsilon\\) qubits, where \\(\\epsilon=1\\) when some group has odd size. For six logical qubits this gives 26 for one group, 34 for three pairs, 37 for groups of sizes 1, 2 and 3, and 49 for individual control. The general version of the theorem covers phase gates of order \\(2^h\\) and gives a lower bound for distance three.",
+    "The lower bound counts the phases that a stabilizer code can supply against the distinct joint eigenvalues that the requested gates must produce. A general code with phase-power gates can store each group's weight in a small cyclic register. It needs about \\(k+2g\\) qubits, but the paper proves that preparing such codes then requires a linear number of T gates."
+  ],
+  "methods": [
+    {
+      "technique": "One shared block cancels the check phases",
+      "explanation": "The construction gives each group a long block that records its parity and each logical qubit a short block. One long block, shared by all groups, cancels the phase that the code's checks would otherwise pick up. Odd groups share a single extra short block.",
+      "math": [
+        "For T, with \\(y\\in\\mathbb F_2^2\\) and \\(z\\in\\mathbb F_2\\), define \\[L_y(t)=(t\\oplus a\\cdot y)_{a\\in\\mathbb F_2^2},\\qquad S_y(t)=(t\\oplus a\\cdot y)_{a\\ne0}.\\] These blocks have lengths 4 and 3. The codeword for \\(x\\) is the uniform superposition over \\(y,z\\) of the concatenation of \\(L_y(z)\\), then \\(S_y(0)\\) if some group is odd, then \\(L_y(z\\oplus X_i)\\) for each group with parity \\(X_i\\), then \\(S_y(x_j)\\) for each logical qubit. The length is \\(4+3\\epsilon+4g+3k\\).",
+        "To address group \\(i\\), apply \\(T^{-1}\\) to its long block, to its short blocks and, if the group is odd, to the shared short block. Apply \\(T^{\\pm1}\\) to the shared long block, with the sign set by the group size. For \\(y\\ne0\\) every long block has weight 2 and \\(S_y(t)\\) has weight \\(2-t\\), so the phases cancel modulo 8. For \\(y=0\\) the signed weight is \\[4z+4(z\\oplus X_i)-3q_i(x)\\equiv q_i(x)\\pmod 8.\\] Our enumeration confirmed this for every input and check value in seven partitions."
+      ],
+      "transfer": "When several independent phase requests share one code, let a single block absorb the stabilizer-dependent phase for all of them. Each request then needs only its own data blocks."
+    },
+    {
+      "technique": "Counting phases the code must supply",
+      "explanation": "The lower bound compares two counts. On one side are the cyclic phase factors a stabilizer code can realize with one-qubit gates. On the other are the independent phase distinctions the requested gates force on the logical space.",
+      "math": [
+        "In a suitable local Clifford frame the gates act diagonally. The diagonal logical actions form an abelian group whose cyclic factors have orders \\(2^{h_\\ell}\\). Let \\(a_s\\) count the factors of order at least \\(2^s\\). A factor of order 8 needs \\(1+2+4\\) distinct physical columns, and the checks need 4 more, so \\[N\\ge a_1+2a_2+4a_3+4.\\]",
+        "Squaring each group generator turns its normalized logical trace into \\(\\prod_i((1+i^{c_i})/2)^{s_i}\\) up to a fourth root of unity. With all \\(c_i\\) odd its magnitude is \\(2^{-k/2}\\), which counts logical qubits, and setting one \\(c_i\\) to 2 makes it vanish, which counts groups. This gives \\(a_3\\ge g\\) and \\(a_2+a_3\\ge k+g\\). With \\(a_1\\ge k\\), the bound becomes \\(N\\ge3k+4g+4\\). An odd group forces one more dimension, adding 3."
+      ],
+      "transfer": "To bound the size of a code that supports a family of diagonal gates, compute the group of logical phases those gates generate and charge each cyclic factor the physical columns its order requires."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-22"
+}

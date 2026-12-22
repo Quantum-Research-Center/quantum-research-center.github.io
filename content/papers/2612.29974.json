@@ -1,0 +1,46 @@
+{
+  "id": "2612.29974",
+  "topic": "foundations",
+  "title": "Pairwise no-signalling boxes and a shared quantum state cannot imitate every three-party correlation",
+  "authors": "Claude Crépeau, Rémi Ligez, Gurleen Padda, Dave Touchette",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Theory of nonlocal correlations",
+  "problem": "A Popescu–Rohrlich box gives two parties the strongest correlation that still forbids signalling, and wiring such boxes together reproduces many two-party correlations. Boxes have classical inputs and outputs, so they cannot be combined in a joint measurement in the way that entangled pairs are combined in teleportation. Does adding entanglement and a shared three-party quantum state remove the obstacle for three parties?",
+  "result": "Claude Crépeau, Rémi Ligez, Gurleen Padda and Dave Touchette show that no strategy with finitely many no-signalling boxes per pair of players and any finite-dimensional three-party quantum state wins their three-player game with certainty. A three-party no-signalling box wins it every time. The same set of resources therefore cannot reproduce that box exactly.",
+  "significance": "The resource set covers boxes that output entangled pairs, which allow joint measurements on box outputs. The failure is therefore not caused by the classical interface of the Popescu–Rohrlich box alone. The paper also proves that a single GHZ state is optimal for the game among quantum strategies.",
+  "limitations": "The theorem rules out perfect simulation only. It gives no bound on how far below one the winning probability stays, so approximate simulation with many boxes remains open. The number of boxes must be finite and the quantum state finite dimensional.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 22 December 2026, including Theorem 1 and the proofs of Lemmas 1–2 and Proposition 3 in Appendix B. Checked by enumeration that the box in Table 2 is no-signalling and wins with probability 1, that the best deterministic strategy wins with probability 0.875, and that the GHZ value equals 0.9268.",
+  "verified_on": "2026-12-22",
+  "methods_source_section": "Sections 2, 4 and 5 and Appendix B",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "Three players, Alice, Bob and Charlie, each receive one bit and answer with one bit. In the game, called CHSH+1, the referee never asks Alice 1 while asking Charlie 0. When Alice gets 0, she must agree with Charlie if Charlie got 0 and with Bob if Charlie got 1. When Alice and Charlie both get 1, the three answers must add up, modulo two, to Bob's question.",
+    "A deterministic strategy wins seven times in eight: Alice and Charlie always answer 0, and Bob repeats his question. Arbitrary two-party boxes do no better. A GHZ state wins with probability \\(1-\\tfrac12\\sin^2(\\pi/8)\\approx0.927\\). The authors exhibit a three-party no-signalling box that wins every round. For each question it outputs a uniformly random answer from a list of allowed triples.",
+    "The main theorem adds every finite collection of two-party no-signalling boxes and any shared three-party quantum state. Even then, the probability of winning stays strictly below one. Boxes that output entangled pairs reduce to classical boxes plus entanglement, so they are covered too.",
+    "The argument reduces a perfect CHSH+1 strategy to a perfect strategy for the ordinary two-party CHSH game that uses only a quantum state. Tsirelson's bound rules that out. How far from one the winning probability must stay, and whether many boxes can approach the three-party box arbitrarily closely, are open."
+  ],
+  "methods": [
+    {
+      "technique": "Freezing the boxes Alice shares with Bob",
+      "explanation": "When Alice receives 0 and Charlie receives 0, only Alice and Charlie need to agree. The proof replaces Alice's outputs from her boxes with Bob by fixed values, chosen box by box, without lowering this agreement.",
+      "math": [
+        "Write Alice's strategy as a sequence of measurements, each choosing the next box and its input from the record so far. For a box \\(m\\) she still queries with Bob, no-signalling makes the distribution of its output independent of Charlie's whole record \\(\\mathtt t\\). The probability of agreement on question 000 is then an average, over that output \\(\\alpha_m\\), of conditional agreement probabilities.",
+        "An average is at most its largest term. Fixing \\(\\alpha_m\\) to the value with the highest conditional agreement therefore cannot lower \\[\\Pr[A=C\\mid X=0,Z=0].\\] Repeating this for each of the \\(N\\) boxes gives a strategy \\(S'\\) in which Alice never uses those boxes on input 0. Only the questions with \\(Z=1\\) can get worse, and they enter the losing probability with weight \\(1/8\\) each.",
+        "Keeping only those terms gives \\[\\Pr_S[\\text{lose CHSH+1}]\\ \\ge\\ \\tfrac12\\Pr_{S'}[\\text{lose CHSHmodC}],\\] where CHSHmodC is a CHSH game between Alice and Bob whose labelling is set by Charlie's output."
+      ],
+      "transfer": "When only some players must coordinate on a question, the resources outside that pair can be frozen to their best fixed values before analysing the rest. No-signalling makes the averaging step legitimate."
+    },
+    {
+      "technique": "Boxes Alice ignores cannot help Bob",
+      "explanation": "In \\(S'\\) Alice consults the Alice–Bob boxes only when she receives 1. On input 0 Bob's answer must equal hers whatever his boxes return. The boxes therefore carry no useful information for Bob, and the proof removes them one at a time.",
+      "math": [
+        "Perfect play forces \\(B=A\\) when \\(X=0\\). Alice's answer there does not depend on the boxes, so Bob's final POVM must give the same outcome for every box output that occurs with nonzero probability. Bob can replace each box output by local randomness drawn from its marginal. That leaves the joint distribution unchanged on \\(X=0\\). An induction over Bob's box calls shows that it is also unchanged on \\(X=1\\).",
+        "Removing all the boxes leaves a perfect quantum strategy for ordinary CHSH. Tsirelson's bound caps the quantum winning probability at \\[\\cos^2(\\pi/8)\\approx0.854,\\] a contradiction. Hence \\(S'\\) loses CHSHmodC with positive probability, and \\(S\\) loses CHSH+1 with positive probability. The same chain with no boxes, together with the CHSH loss \\(\\sin^2(\\pi/8)\\), gives the GHZ optimum."
+      ],
+      "transfer": "A perfect-correlation requirement on one input can make a resource irrelevant on the others. Removing it reduces the problem to a game whose quantum value is already known."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-22"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "2612.31349",
+  "topic": "information",
+  "title": "A channel whose one-use rate finds the threshold but misses the capacity by hundreds of orders of magnitude",
+  "authors": "Yuyao Jian",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Theorem in quantum Shannon theory",
+  "problem": "The quantum capacity of a channel is a limit over ever longer blocks of uses. In practice it is estimated from one or two uses. Some channels show zero capacity at every fixed block length. If one use already detects positive capacity, can it still badly underestimate the rate?",
+  "result": "Yuyao Jian shows that it can. For a qubit erasure channel with a partial measurement on the surviving branch, a single use detects positive capacity whenever the erasure probability is below one half. Close to that threshold the capacity vanishes quadratically, but every fixed-length estimate vanishes exponentially. At one parameter the single-use rate is about \\(10^{-485}\\) of the capacity.",
+  "significance": "A positive single-use rate does not certify that the rate is close to capacity. The gap is closed by a simple input: a single excitation spread coherently over about 1,800 uses recovers more than 85 per cent of capacity. Spreading the same excitation incoherently, which leaves every single-use state unchanged, gives a negative rate.",
+  "limitations": "The family is a constructed channel, not a model of a specific device. Whether \\(\\mathcal Q/\\Delta^2\\) converges is open; its limit points lie between 0.398 and 0.468. The block length needed for a constant fraction of capacity is known only within the single-excitation family. The author states that OpenAI Codex assisted with parts of the derivations, code and editing.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 22 December 2026, including the main text and Supplementary Notes 1–8. Simulated the channel exactly for blocks of one to three uses and reproduced formula (4) for the single-excitation input to ten digits. Checked numerically that the one-use rate approaches its stated asymptotic form, and recomputed the constants 0.3983 and 0.4672 and the optimal block of about 1,804 uses.",
+  "verified_on": "2026-12-22",
+  "methods_source_section": "Main text and Supplementary Notes 1–8",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "In a quantum erasure channel a qubit arrives with probability \\(a\\) and is otherwise lost to the environment. Above \\(a=1/2\\) the capacity is \\(\\Delta=2a-1\\) qubits per use, and one use with a maximally mixed input achieves it. The paper modifies the surviving branch. A test identifies a zero with probability \\(2/3\\) and never identifies a one, and the environment learns its outcome.",
+    "The threshold stays at \\(a=1/2\\), since below it the environment can simulate the receiver. Above it, an input with a small population of ones has coherent information \\(\\Delta h(t)-a\\,t\\ln3\\) to first order. The binary entropy \\(h(t)\\) wins for tiny \\(t\\), so one use detects positive capacity. Near threshold the required \\(t\\) is exponentially small, and so is the rate. The one-use rate is about \\(\\Delta\\,3^{-a/\\Delta}/\\ln2\\), while the capacity is of order \\(\\Delta^2\\).",
+    "At \\(\\Delta=1/2048\\) the capacity lies between \\(9.48\\times10^{-8}\\) and \\(1.12\\times10^{-7}\\), the one-use rate is about \\(10^{-485}\\) of it, and two uses give less than \\(10^{-14}\\) of it. A mixture of the vacuum and a single excitation spread equally over 1,805 uses gives more than 85 per cent.",
+    "The same picture holds for any fixed finite test that treats a shared outcome unequally for the two inputs. Tests with infinitely many outcomes can shift the onset to higher powers or add a logarithm. An upper bound comes from a classical private-information problem that sandwiches both capacities within a factor of two."
+  ],
+  "methods": [
+    {
+      "technique": "A uniform upper bound from an integral form of relative entropy",
+      "explanation": "Upper bounds on capacity must hold for entangled inputs of any length. The proof replaces receiver outputs by environment outputs one use at a time. It compares the two information terms at each step through an integral representation of relative entropy.",
+      "math": [
+        "Purify the input with a reference \\(R\\). Write \\(X\\) for a computational-basis readout of input \\(i\\) and \\(M_i\\) for the environment's test outcome, and let \\(W\\) range over the two conditioning systems. The coherent information then splits as \\[2J_n=\\sum_{i=1}^n\\sum_{W}\\big[(a-v)I(R{:}X|W)-aI(R{:}M_i|W)\\big].\\] Both terms can be written as integrals of one function \\(g(s)\\le\\min(s,1-s)\\) on \\([0,1]\\), weighted by \\(1\\) and by \\(K(s)\\) respectively.",
+        "For this test \\(K(s)=2(1-s)/(3-2s)\\), and the integrand \\(\\delta-aK(s)\\) is positive only when \\(1-s<\\Delta/(1-\\Delta)\\). Since \\(g(s)/[s(1-s)]\\le2\\), each term is at most the area of a triangle of height \\(2\\Delta\\) and width of order \\(\\Delta\\). This gives \\[\\mathcal Q\\le\\frac{\\Delta^2}{(1-\\Delta)\\ln2}.\\]"
+      ],
+      "transfer": "When a channel's environment observes a classical outcome, an integral representation of relative entropy can turn a capacity bound into the area of the region where a scalar kernel is positive. The bound holds for all block lengths at once."
+    },
+    {
+      "technique": "A single excitation spread over many uses",
+      "explanation": "Rare ones are expensive because each one inconclusive test tells the environment a lot. Spreading one excitation coherently over \\(m\\) uses dilutes this. The environment's evidence becomes an average over many tests whose fluctuations shrink like \\(1/m\\).",
+      "math": [
+        "Mix the vacuum with probability \\(1-t\\) and the state \\[\\ket{W_m}=\\frac1{\\sqrt m}\\sum_{j=1}^m\\ket{0\\cdots1_j\\cdots0}\\] with probability \\(t\\). Inside the vacuum output's support, the likelihood ratio of excitation to vacuum is a sample mean: the fraction of erased sites at the receiver, and three times the fraction of inconclusive tests at the environment. Their means are \\(1-a\\) and \\(a\\).",
+        "At threshold their variances are \\(1/(4m)\\) and \\(5/(4m)\\). For \\(t=1/4\\) and \\(x=m\\Delta\\) of order one, the mean difference gains \\(\\Delta(\\ln7)/4\\) nats per block and the extra variance costs \\(3/(14m)\\). Per use this gives \\[\\frac{\\Delta^2}{\\ln2}\\Big(\\frac{D}{x}-\\frac{B}{x^2}\\Big),\\qquad D=\\frac{\\ln7}4,\\ B=\\frac3{14},\\] which peaks at \\(x=2B/D\\), about 1,804 uses at \\(\\Delta=1/2048\\), with coefficient \\(D^2/(4B\\ln2)\\approx0.398\\). Our exact simulation of the equal mixture on up to three uses reproduced the underlying formula (4)."
+      ],
+      "transfer": "When an input symbol is informative but leaks too much to an eavesdropper, spread it coherently over a block. Then only the fluctuations of a sample mean, not the symbol itself, reach the environment."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-22"
+}

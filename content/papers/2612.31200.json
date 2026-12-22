@@ -1,0 +1,46 @@
+{
+  "id": "2612.31200",
+  "topic": "foundations",
+  "title": "When two classical sub-experiments always have a common state",
+  "authors": "Dominika Burešová, Jan Ševic",
+  "submitted": "2026-12-18",
+  "version": "v1",
+  "kind": "Theorem in quantum logic",
+  "problem": "Two compatible sub-experiments of a quantum system are each described by a Boolean algebra of events, and each comes with a probability assignment. A single state of the whole system can reproduce both only if the two assignments respect every inclusion between their events. For which event structures is that condition also sufficient?",
+  "result": "Dominika Burešová and Jan Ševic prove that every compatible pair of probability assignments extends to a state on the whole orthomodular poset exactly when, for any two non-orthogonal events, some state gives both of them probability one. This settles a conjecture from their earlier work, which had proved sufficiency only when such states could be chosen to take values 0 and 1.",
+  "significance": "The condition involves only the states, not the structure of the subalgebras. Hilbert-space quantum mechanics fails it in dimension three or more, so there two locally consistent classical descriptions need not come from one quantum state. The proof also gives a new route to the classical Boolean result.",
+  "limitations": "The theorem concerns finitely additive states and two subalgebras. The authors show that it fails for three subalgebras even in a Boolean algebra, and the countably additive case is open because the compactness step no longer applies.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 22 December 2026, including the proofs of Lemma 3.1, Lemma 4.1, Corollary 4.3 and Proposition 4.4 and Remark 5.3. Checked the three-subalgebra counterexample in Section 6 and the Hilbert-space example in Remark 5.3 by hand.",
+  "verified_on": "2026-12-22",
+  "methods_source_section": "Sections 3–5",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "In the quantum-logic approach, the yes–no events of an experiment form an orthomodular poset: a partial order with a complement and orthogonal joins. A state assigns probabilities that add over orthogonal events. A Boolean subalgebra collects mutually compatible events, a classical sub-experiment.",
+    "Suppose a probability assignment \\(s_1\\) is given on one Boolean subalgebra \\(A\\) and \\(s_2\\) on another, \\(B\\). A common extension can exist only if \\(s_1(a)\\le s_2(b)\\) whenever an event \\(a\\) of \\(A\\) lies below an event \\(b\\) of \\(B\\). The authors call such a pair well conditioned and ask when this necessary condition suffices.",
+    "The answer is a property of the state space alone. Whenever two events \\(u,v\\) are not orthogonal, some state must give both of them probability one. The authors call this 0–1 distinguishing. On the lattice of subspaces of a Hilbert space of dimension at least three it fails. By Gleason's theorem, a state giving probability one to a line is the pure state of that line, and it gives any other non-orthogonal line a probability below one.",
+    "The proof for finite subalgebras is a transport problem between their atoms, and compactness of the state space handles the general case. For three subalgebras the condition breaks down. On three points, the events \\(\\{1\\},\\{2\\},\\{3\\}\\), each with probability one half, are consistent in pairs but not all together."
+  ],
+  "methods": [
+    {
+      "technique": "Well-conditioning is Hall's condition",
+      "explanation": "For finite subalgebras the extension problem becomes a transport problem. Probability must flow from the atoms of \\(A\\) to the atoms of \\(B\\) along pairs that are not orthogonal. Gale's supply–demand theorem says when such a flow exists.",
+      "math": [
+        "Let \\(\\alpha_1,\\dots,\\alpha_m\\) and \\(\\beta_1,\\dots,\\beta_n\\) be the atoms. Join \\(i\\) to \\(j\\) when \\(\\alpha_i\\not\\perp\\beta_j\\), and write \\(N(I)\\) for the neighbours of a set \\(I\\). Weights \\(\\lambda_{ij}\\ge0\\) on edges with row sums \\(s_1(\\alpha_i)\\) and column sums \\(s_2(\\beta_j)\\) exist exactly when \\[\\sum_{i\\in I}s_1(\\alpha_i)\\le\\sum_{j\\in N(I)}s_2(\\beta_j)\\quad\\text{for every }I.\\]",
+        "Put \\(x=\\bigvee_{i\\in I}\\alpha_i\\in A\\) and \\(y=\\bigvee_{j\\in N(I)}\\beta_j\\in B\\). Every atom \\(\\beta_j\\) outside \\(N(I)\\) is orthogonal to \\(x\\), so the complement of \\(y\\) lies below the complement of \\(x\\), that is \\(x\\le y\\). Well-conditioning gives \\(s_1(x)\\le s_2(y)\\), which is the displayed inequality. Conversely, Hall's inequalities imply well-conditioning, so the two conditions coincide."
+      ],
+      "transfer": "When two marginal descriptions must be glued, look for a bipartite compatibility graph between their finest events. Hall-type inequalities on that graph are often exactly the necessary consistency conditions."
+    },
+    {
+      "technique": "Mixing states that certify single edges",
+      "explanation": "Each edge needs a state that gives both of its atoms probability one. Such a state gives every other atom probability zero, so a mixture of edge states weighted by the transport plan reproduces both assignments.",
+      "math": [
+        "For an edge \\((i,j)\\), the 0–1 property supplies a state \\(t_{ij}\\) with \\(t_{ij}(\\alpha_i)=t_{ij}(\\beta_j)=1\\). Additivity on the orthogonal pair \\(\\alpha_i,\\alpha_k\\) then forces \\(t_{ij}(\\alpha_k)=0\\) for \\(k\\ne i\\), and likewise for the other \\(\\beta_l\\).",
+        "The convex combination \\[s=\\sum_{(i,j)}\\lambda_{ij}\\,t_{ij}\\] is a state with \\(s(\\alpha_k)=\\sum_j\\lambda_{kj}=s_1(\\alpha_k)\\) and \\(s(\\beta_l)=s_2(\\beta_l)\\). Every element of a finite Boolean subalgebra is an orthogonal join of atoms, so \\(s\\) extends both assignments.",
+        "For infinite subalgebras, take the extensions for all pairs of finite subalgebras. The state space is compact in the product topology, so the resulting net has a cluster point. Each event is eventually fixed along the net, so the cluster point extends both assignments. Conversely, the subalgebras \\(\\{0,u,u',1\\}\\) and \\(\\{0,v,v',1\\}\\) with two-valued assignments show that 0–1 distinguishing is necessary."
+      ],
+      "transfer": "If extreme assignments can be certified one edge at a time, a transport plan turns them into a global solution. Compactness then passes from finite to infinite structures."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-22"
+}
