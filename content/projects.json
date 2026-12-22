@@ -17,11 +17,45 @@
       "website": true
     },
     {
+      "title": "Quantum foundations",
+      "repo": "foundations",
+      "description": "A map of the mathematical foundations of quantum information, from inner products and distances to the assumptions behind quantum mechanics.",
+      "website": true
+    },
+    {
+      "title": "Quantum teleportation",
+      "repo": "teleportation",
+      "description": "A map of teleportation protocols, the experiments that implement them and the benchmarks used to judge how well they transfer a quantum state.",
+      "website": true
+    },
+    {
+      "title": "Superconductivity",
+      "repo": "superconducting",
+      "description": "A map of theories of superconductivity, the search for new materials and the limits on their performance.",
+      "website": true
+    },
+    {
+      "title": "Consciousness and quantum mechanics",
+      "repo": "consciousness",
+      "description": "A research map of the role of observers in quantum measurement and proposed links between quantum mechanics and consciousness.",
+      "website": true
+    },
+    {
+      "title": "Agents",
+      "repo": "agents",
+      "description": "A directory of research on artificial agents, including mathematical reasoning, collaboration between agents and evaluation methods.",
+      "website": true
+    },
+    {
       "title": "Asteroid research",
       "repo": "asteroid",
       "question": "How are small bodies observed, modelled and interpreted?",
       "description": "A structured guide by Mithilesh Kumar and Upasana Rai, with a searchable web edition generated from the book manuscript.",
       "website": true
+    },
+    {
+      "title": "Type theory",
+      "repo": "types"
     },
     {
       "title": "Kets",
@@ -34,9 +68,10 @@
       "status": "In preparation"
     },
     {
-      "title": "Consciousness",
-      "repo": "consciousness",
-      "status": "In preparation"
+      "title": "Quantum Research Center website",
+      "repo": "quantum-research-center.github.io",
+      "description": "Source files and build scripts for this website, including the quantum map, courses, research pages and news archive.",
+      "website": true
     }
   ]
 }
