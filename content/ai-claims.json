@@ -2,6 +2,32 @@
   "reviewed_on": "2026-12-22",
   "claims": [
     {
+      "id": "openai-astra-lattice-standard-model",
+      "date": "2026-11-15",
+      "field": "Physics (lattice gauge theory)",
+      "problem": "A nonperturbative lattice definition of the Standard Model",
+      "known_since": "Overlap fermions remove the unwanted doubler fermions on a lattice, but a gauge-invariant fermion measure was known only for simpler chiral theories. Lüscher built one for abelian chiral gauge theories in 1999; the nonabelian case that includes the Standard Model has been open since.",
+      "claimant": "Nathaniel Craig (UC Santa Barbara; visiting scientist at OpenAI)",
+      "ai": "Craig writes that the strategy of comparing fermion states on successively finer lattices was his, and that GPT-6 Astra “helped turn that strategy into a construction and took the lead in developing the detailed proof”.",
+      "claim": "A gauge-invariant measure for overlap fermions on four-dimensional Euclidean lattices, at finite lattice spacing and for admissible gauge fields, in a class of nonabelian chiral gauge theories that includes the Standard Model. Craig calls it a candidate nonperturbative lattice definition of the Standard Model.",
+      "verification": "formal",
+      "summary": "The preprint builds the measure by comparing chiral projectors at successive lattice spacings, which gives an exponentially local current and the global properties needed for Lüscher’s reconstruction. A Lean formalization deposited with it covers the SU(5) construction and its restrictions to the Standard Model’s global forms, and states the locality, symmetry, anomaly and integrability properties. Craig names three lattice theorists who questioned him on the proof, but none has endorsed it in public, and he leaves open reflection positivity and the continuum theory.",
+      "sources": [
+        {
+          "label": "Nathaniel Craig, A step toward defining the Standard Model, OpenAI, 15 November",
+          "url": "https://openai.com/index/step-toward-defining-the-standard-model/"
+        },
+        {
+          "label": "Craig, A gauge-invariant measure for lattice chiral fermions, arXiv:2610.09093, 6 October",
+          "url": "https://arxiv.org/abs/2610.09093"
+        },
+        {
+          "label": "Mathematical companion and Lean formalization, Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.23196062"
+        }
+      ]
+    },
+    {
       "id": "openai-gpt-ada-de-sitter-m-theory",
       "date": "2026-12-21",
       "field": "Physics (string theory and cosmology)",
@@ -33,7 +59,7 @@
       "ai": "OpenAI states that GPT-Ada produced a proof that a Hamiltonian lattice formulation can keep the unwanted partners out of the calculation at low energies, and that Craig then worked with OpenAI models to put the method into practice.",
       "claim": "A proof in principle of a Hamiltonian formulation of chiral lattice gauge theories that excludes the unwanted fermion partners at low energies.",
       "verification": "unverified",
-      "summary": "OpenAI describes the work as a proof of principle and links a preprint hosted on its own site; no arXiv version is given. It builds on a November proposal by Craig and GPT-6 Astra for defining the Standard Model on a lattice. No independent check has been reported.",
+      "summary": "OpenAI describes the work as a proof of principle and links a preprint hosted on its own site; no arXiv version is given. It builds on Craig’s lattice measure for the Standard Model, built with GPT-6 Astra and posted in October. No independent check has been reported.",
       "sources": [
         {
           "label": "OpenAI, GPT-Ada helps physicists make progress on decades-old problems, 21 December",
