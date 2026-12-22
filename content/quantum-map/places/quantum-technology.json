@@ -1507,11 +1507,11 @@
     "minzoom": 4,
     "pos": [19379, 11323],
     "summary": "Filling an array of optical tweezers without gaps. Tweezers load atoms at random, about one site in two, so the array is imaged and a movable tweezer carries atoms into a defect-free pattern (Barredo et al. 2016; Endres et al. 2016). Moving entangled atoms in the middle of a computation later gave neutral-atom processors reconfigurable connections (Bluvstein et al. 2022).",
-    "prereqs": ["optical-tweezers", "neutral-atom-qubits"],
+    "prereqs": ["neutral-atom-qubits"],
     "sources": ["D. Barredo et al., An atom-by-atom assembler of defect-free arbitrary two-dimensional atomic arrays, Science 354, 1021 (2016)", "M. Endres et al., Atom-by-atom assembly of defect-free one-dimensional cold atom arrays, Science 354, 1024 (2016)", "D. Bluvstein et al., A quantum processor based on coherent transport of entangled atom arrays, Nature 604, 451 (2022)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "polarization-encoding",
@@ -1572,11 +1572,11 @@
     "minzoom": 4,
     "pos": [29030, 19353],
     "summary": "The energy that separates the two lowest conduction-band valleys of silicon at the interface of a quantum dot. Bulk silicon has six equivalent valleys; strain and confinement leave two, and the interface splits them by typically tens to a few hundred microelectronvolts. Where the splitting is small, a spin qubit leaks into the other valley state, so raising it reliably is a materials problem for silicon spin qubits.",
-    "prereqs": ["semiconductor-spin-qubits", "band-theory"],
+    "prereqs": ["semiconductor-spin-qubits"],
     "sources": ["F. A. Zwanenburg et al., Silicon quantum electronics, Reviews of Modern Physics 85, 961 (2013)", "G. Burkard, T. D. Ladd, A. Pan, J. M. Nichol and J. R. Petta, Semiconductor spin qubits, Reviews of Modern Physics 95, 025003 (2023)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "electric-dipole-spin-resonance",
@@ -1605,11 +1605,11 @@
     "minzoom": 4,
     "pos": [28330, 26025],
     "summary": "Semiconductor nanowires with strong spin–orbit coupling, such as indium antimonide or indium arsenide, partly covered by a superconductor and placed in a magnetic field. Above a critical field they are predicted to become topological superconductors with Majorana zero modes at their ends (Lutchyn, Sau and Das Sarma 2010; Oreg, Refael and von Oppen 2010); the zero-bias conductance peaks reported since 2012 proved ambiguous, because non-topological states can mimic them.",
-    "prereqs": ["majorana-zero-modes", "superconductivity", "spin-orbit-coupling"],
+    "prereqs": ["majorana-zero-modes", "spin-orbit-coupling"],
     "sources": ["R. M. Lutchyn, J. D. Sau and S. Das Sarma, Majorana fermions and a topological phase transition in semiconductor-superconductor heterostructures, Physical Review Letters 105, 077001 (2010)", "Y. Oreg, G. Refael and F. von Oppen, Helical liquids and Majorana bound states in quantum wires, Physical Review Letters 105, 177002 (2010)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "topological-gap-protocol",
@@ -1638,11 +1638,11 @@
     "minzoom": 4,
     "pos": [22850, 12128],
     "summary": "Microwave amplifiers that pump a circuit containing Josephson junctions, whose nonlinear inductance transfers energy from the pump to a weak signal. They add close to the least noise quantum mechanics allows, which makes single-shot readout of superconducting qubits possible, and travelling-wave versions amplify the signals of many qubits at once (Macklin et al. 2015).",
-    "prereqs": ["josephson-effect", "circuit-qed"],
+    "prereqs": ["circuit-qed"],
     "sources": ["A. A. Clerk et al., Introduction to quantum noise, measurement, and amplification, Reviews of Modern Physics 82, 1155 (2010)", "C. Macklin et al., A near-quantum-limited Josephson traveling-wave parametric amplifier, Science 350, 307 (2015)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "cross-resonance-gate",

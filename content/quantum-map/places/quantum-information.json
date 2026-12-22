@@ -2880,11 +2880,11 @@
     "minzoom": 5,
     "pos": [19680, 31034],
     "summary": "Choosing the measurement that minimises the average probability of naming the wrong state, among several known states with known priors. For two states the least error is \\(\\tfrac12\\big(1-\\|p_0\\rho_0-p_1\\rho_1\\|_1\\big)\\), reached by projecting onto the positive part of \\(p_0\\rho_0-p_1\\rho_1\\) (Helstrom 1976); for more states the optimum is a semidefinite program with few closed forms.",
-    "prereqs": ["quantum-state-discrimination", "trace-distance"],
+    "prereqs": ["quantum-state-discrimination"],
     "sources": ["C. W. Helstrom, Quantum Detection and Estimation Theory (Academic Press, 1976)", "J. Bae and L.-C. Kwek, Quantum state discrimination and its applications, Journal of Physics A 48, 083001 (2015)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "unambiguous-state-discrimination",
@@ -2912,11 +2912,11 @@
     "minzoom": 4,
     "pos": [16761, 32491],
     "summary": "In testing \\(\\rho^{\\otimes n}\\) against \\(\\sigma^{\\otimes n}\\), if the probability of mistaking \\(\\rho\\) for \\(\\sigma\\) is held below a fixed bound, the other error can fall as \\(e^{-nD(\\rho\\|\\sigma)}\\) and no faster, where \\(D\\) is the quantum relative entropy (Hiai and Petz 1991; Ogawa and Nagaoka 2000). It gives the relative entropy its operational meaning.",
-    "prereqs": ["quantum-hypothesis-testing", "quantum-relative-entropy"],
+    "prereqs": ["quantum-hypothesis-testing"],
     "sources": ["F. Hiai and D. Petz, The proper formula for relative entropy and its asymptotics in quantum probability, Communications in Mathematical Physics 143, 99 (1991)", "T. Ogawa and H. Nagaoka, Strong converse and Stein's lemma in quantum hypothesis testing, IEEE Transactions on Information Theory 46, 2428 (2000)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "hypothesis-testing-relative-entropy",
@@ -2945,11 +2945,11 @@
     "minzoom": 4,
     "pos": [16832, 38914],
     "summary": "The free operations of the resource theory of coherence: channels with Kraus operators that each map incoherent states, those diagonal in the fixed basis, to incoherent states (Baumgratz, Cramer and Plenio 2014). Stricter variants, such as strictly incoherent and physically incoherent operations, allow fewer conversions between states.",
-    "prereqs": ["coherence-as-a-resource", "kraus-operators"],
+    "prereqs": ["coherence-as-a-resource"],
     "sources": ["T. Baumgratz, M. Cramer and M. B. Plenio, Quantifying coherence, Physical Review Letters 113, 140401 (2014)", "A. Streltsov, G. Adesso and M. B. Plenio, Colloquium: Quantum coherence as a resource, Reviews of Modern Physics 89, 041003 (2017)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "coherence-distillation",

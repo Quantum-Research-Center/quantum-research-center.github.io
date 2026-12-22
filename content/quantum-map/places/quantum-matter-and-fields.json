@@ -3044,11 +3044,11 @@
     "minzoom": 4,
     "pos": [54355, 25756],
     "summary": "Superpositions of the ways of pairing neighbouring spins into singlets, valence bonds, proposed by Anderson as the ground state of a frustrated antiferromagnet (Anderson 1973) and later as the parent of high-temperature superconductivity (Anderson 1987). On non-bipartite lattices short-range versions can carry \\(\\mathbb Z_2\\) topological order (Moessner and Sondhi 2001).",
-    "prereqs": ["spin-liquids", "heisenberg-model"],
+    "prereqs": ["spin-liquids"],
     "sources": ["P. W. Anderson, Resonating valence bonds: a new kind of insulator?, Materials Research Bulletin 8, 153 (1973)", "P. W. Anderson, The resonating valence bond state in La2CuO4 and superconductivity, Science 235, 1196 (1987)", "R. Moessner and S. L. Sondhi, Resonating valence bond phase in the triangular lattice quantum dimer model, Physical Review Letters 86, 1881 (2001)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "fractionalization",

@@ -3449,11 +3449,11 @@
     "minzoom": 4,
     "pos": [47708, 26735],
     "summary": "A proof system for quantum programs that proves statements of the form: from any state satisfying a precondition, the program reaches a state satisfying a postcondition, where conditions are quantum predicates, operators between \\(0\\) and the identity (Ying 2011). It is sound and relatively complete for a while-language with measurement, and has been mechanised in proof assistants.",
-    "prereqs": ["quantum-programming-languages", "hermitian-operators"],
+    "prereqs": ["quantum-programming-languages"],
     "sources": ["M. Ying, Floyd–Hoare logic for quantum programs, ACM Transactions on Programming Languages and Systems 33, 19 (2011)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "circuit-equivalence-checking",
@@ -3532,11 +3532,11 @@
     "minzoom": 4,
     "pos": [50963, 21632],
     "summary": "The toric code on a four-dimensional lattice, with qubits on plaquettes, so that both kinds of logical operator are membranes. An error costs energy along its boundary, which grows with its size, so below a critical temperature the code keeps quantum information for a time that grows with system size (Dennis et al. 2002; Alicki et al. 2010): the standard example of self-correction.",
-    "prereqs": ["toric-code", "self-correcting-quantum-memory"],
+    "prereqs": ["self-correcting-quantum-memory"],
     "sources": ["E. Dennis, A. Kitaev, A. Landahl and J. Preskill, Topological quantum memory, Journal of Mathematical Physics 43, 4452 (2002)", "R. Alicki, M. Horodecki, P. Horodecki and R. Horodecki, On thermal stability of topological qubit in Kitaev's 4D model, Open Systems & Information Dynamics 17, 1 (2010)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "haahs-cubic-code",
@@ -3549,11 +3549,11 @@
     "minzoom": 4,
     "pos": [51631, 22633],
     "summary": "A stabilizer code on a cubic lattice with two qubits per site whose excitations cannot be moved by string operators: isolated defects appear only at the corners of fractal operators (Haah 2011). Its energy barrier grows logarithmically with system size, so its memory time grows with size up to an optimum set by temperature, a partial self-correction, and it began the study of fracton phases.",
-    "prereqs": ["stabilizer-codes", "self-correcting-quantum-memory"],
+    "prereqs": ["self-correcting-quantum-memory"],
     "sources": ["J. Haah, Local stabilizer codes in three dimensions without string logical operators, Physical Review A 83, 042330 (2011)", "S. Bravyi and J. Haah, Quantum self-correction in the 3D cubic code model, Physical Review Letters 111, 200501 (2013)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "fusion-based-quantum-computing",
@@ -3598,11 +3598,11 @@
     "minzoom": 4,
     "pos": [37206, 28028],
     "summary": "States of light modes whose Wigner function is Gaussian, fixed by the means and the covariance matrix of the quadratures: coherent, squeezed and thermal states and their combinations. Gaussian operations keep them Gaussian, so a computation that uses only these can be simulated efficiently on a classical computer, and a non-Gaussian element is needed for any advantage.",
-    "prereqs": ["squeezed-states", "coherent-states"],
+    "prereqs": ["squeezed-states"],
     "sources": ["C. Weedbrook et al., Gaussian quantum information, Reviews of Modern Physics 84, 621 (2012)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "cubic-phase-gate",
@@ -3885,11 +3885,11 @@
     "minzoom": 8,
     "pos": [37173, 21949],
     "summary": "An open-source Python library from Xanadu for differentiable programming of hybrid quantum–classical computations (Bergholm et al. 2018). It computes gradients of circuit outputs, with the parameter-shift rule on hardware, and connects them to machine-learning libraries such as PyTorch and JAX, so that variational circuits are trained like neural networks.",
-    "prereqs": ["variational-quantum-circuits", "parameter-shift-rule"],
+    "prereqs": ["parameter-shift-rule"],
     "sources": ["V. Bergholm et al., PennyLane: automatic differentiation of hybrid quantum-classical computations, arXiv:1811.04968 (2018)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-22"
   },
   {
     "id": "tket",
