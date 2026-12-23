@@ -110,6 +110,7 @@ def build(course, *, prepare_manuscript=None):
 <section class="book-about"><h2>Prerequisites and approach</h2><p>{course.prerequisites}</p><p>{drafts} of {len(chapters)} chapters{course.draft_note}</p>{course.extra}</section>
 {render_course_map(course.title,chapters)}'''
  (root/'index.html').write_text(shell(course,'index',course.title,body))
+ (root/'assets').mkdir(parents=True,exist_ok=True)
  (root/'assets/search-index.js').write_text('window.BOOK_SEARCH = '+json.dumps(search,ensure_ascii=False)+';\n')
  version_pages(root)
  print(f'Built {course.title}: {drafts} draft lessons, {len(chapters)-drafts} outlines.')
