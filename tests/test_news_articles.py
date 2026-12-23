@@ -44,29 +44,30 @@ class NewsPublishingTests(unittest.TestCase):
         self.assertIn('<h1>Research Papers</h1>', output['news/papers/index.html'])
         self.assertIn('articles/index.html', output['news/index.html'])
 
-    def test_news_page_charts_news_and_explainers_by_kind(self):
-        import json
-        from datetime import date
+    def test_news_page_places_every_published_article_by_field_and_topic(self):
         from bs4 import BeautifulSoup
+        from research_index import _field, _places
         output = self.render()
         page = BeautifulSoup(output['news/index.html'], 'html.parser')
-        data = json.loads(page.find(id='nc-data').string)
-        marks = {m['data-select']: m for m in page.select('.nc-mark')}
-        self.assertEqual(set(marks), set(data))
-        dates = [date.fromisoformat(a['published']) for a in self.articles if a['status'] == 'published']
-        newest = max([*dates, *(date.fromisoformat(p['approved_on']) for p in self.papers if p['status'] == 'approved')])
+        _, places, crosswalk = _places(ROOT)
+        self.assertIsNotNone(page.select_one('svg.fields-map .fm-region'))
+        self.assertEqual(len(page.select('.fm-sub')), sum(a['status'] == 'published' and
+            news_articles.article_path(a) in _places(ROOT)[2] for a in self.articles))
         for article in self.articles:
-            ident = 'a-' + article['slug']
-            if article['status'] != 'published' or (newest - date.fromisoformat(article['published'])).days >= 84:
+            if article['status'] != 'published':
                 continue
             with self.subTest(article=article['slug']):
-                self.assertIn(ident, data)
-                kind = 'explainer' if article['format'] == 'Explainer' else 'news'
-                self.assertIn('nc-' + kind, marks[ident]['class'])
-                self.assertEqual(marks[ident]['href'], data[ident]['url'])
-        selected = page.select('.nc-mark.is-selected')
-        self.assertEqual(len(selected), 1)
-        self.assertEqual(page.select_one('.nc-panel .nc-title')['href'], selected[0]['href'])
+                link = page.find('a', href=f'articles/{article["slug"]}/index.html')
+                self.assertIsNotNone(link)
+                ids = [i for i in crosswalk.get(news_articles.article_path(article), []) if i in places]
+                if ids:
+                    panel = link.find_parent(class_='field-panel')
+                    self.assertIn(places[ids[0]]['name'], panel.get_text())
+                    self.assertIn(_field(places, ids[0])['name'], panel.get_text())
+                    self.assertIn(news_articles.TOPICS[article['topic']], panel.get_text())
+                    marker = page.find('a', class_='fm-sub', attrs={'data-select': article['slug']})
+                    self.assertIsNotNone(marker)
+                    self.assertTrue(marker.find('text').get_text(strip=True))
         self.assertIsNotNone(page.find('a', href='articles/index.html'))
 
     def test_draft_never_leaks_into_public_outputs(self):

@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from homepage import fields_home
-from news_chronicle import chronicle
+from news_map import news_map
 from conferences import render_conferences
 from companies import render_companies
 from paper_news import load_papers, long_date, paper_path, tex_traps
@@ -247,10 +247,10 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
             body = ('<header class="editorial-intro compact"><p class="eyebrow">Quantum Research Center / News</p>'
                     '<h1>Quantum News</h1></header>') + stream_nav(source, 'all')
             if published:
-                body += chronicle(root, published, approved, featured, article_path, paper_path, first_figure, TOPICS)
+                body += news_map(root, published, article_path, TOPICS)
             else:
                 body += '<section class="empty-news"><h2>Quantum News</h2><p>Our first stories are on the way. Explore the research papers and courses below.</p></section>'
-            shell(source, 'News', 'Twelve weeks of news, explainers, selected papers and AI claims in quantum science, by field.', body)
+            shell(source, 'News', 'Quantum news articles by field and topic on the quantum map.', body)
             continue
         if not home:
             body += stream_nav(source, 'all')

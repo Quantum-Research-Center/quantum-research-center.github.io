@@ -329,7 +329,7 @@ def _plural(n, word):
     return f"{n} {word}{'' if n == 1 else 's'}"
 
 
-def _map_svg(world, subfields, selected, material, links):
+def _map_svg(world, subfields, selected, material, links, news_markers=False):
     def u(v):
         return v / _UNIT
     xs = [u(p[0]) for c in world for p in c['coastline']]
@@ -341,7 +341,7 @@ def _map_svg(world, subfields, selected, material, links):
         for s in subfields.get(c['id'], []):
             n = sum(material.get(s['id'], (0, 0)))
             subs.append((u(s['pos'][0]), u(s['pos'][1]), s, c, n, 3 + 1.3 * _math.sqrt(min(n, 30)) if n else 3.2))
-    spots = _label_boxes([(x, y, s['name'], r) for x, y, s, _, _, r in subs])
+    spots = _label_boxes([(x, y, s['name'], r) for x, y, s, _, _, r in subs], 10 if news_markers else None)
     dot_boxes = [(x - r - 2, y - r - 2, x + r + 2, y + r + 2) for x, y, *_, r in subs]
     taken = [b for b, *_ in spots] + dot_boxes
     regions, names, dots, anchor = '', '', '', {}
@@ -373,11 +373,18 @@ def _map_svg(world, subfields, selected, material, links):
         arcs += (f'<path class="fm-link" data-touches="{a} {b}" d="M{x0:.0f} {y0:.0f}Q{cx:.0f} {cy:.0f} {x1:.0f} {y1:.0f}" '
                  f'stroke-width="{0.8 + 2.4 * n / top:.1f}"><title>{_plural(n, "thread")} of the map run through both fields</title></path>')
     for (x, y, s, c, n, r), (_, side, tx, ty) in zip(subs, spots):
-        ch, qs = material.get(s['id'], (0, 0))
-        held = ', '.join(t for t in (ch and _plural(ch, 'course chapter'), qs and _plural(qs, 'research question')) if t) or 'nothing on this site yet'
-        dots += (f'<a class="fm-sub{"" if n else " is-empty"}" href="quantum-map/index.html#place={_esc(s["id"])}">'
-                 f'<title>{_esc(s["name"])}: {held}</title><circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" '
-                 f'style="--field:var({c["colour"]})"/><text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{side}">{_esc(s["name"])}</text></a>')
+        if news_markers:
+            dots += (f'<a class="fm-sub" href="#article-{_esc(s["id"])}" data-select="{_esc(s["id"])}" '
+                     f'aria-label="{_esc(s["title"])} — {_esc(s["place"])}">'
+                     f'<title>{_esc(s["title"])} — {_esc(s["place"])}</title>'
+                     f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" style="--field:var({c["colour"]})"/>'
+                     f'<text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{side}">{_esc(s["name"])}</text></a>')
+        else:
+            ch, qs = material.get(s['id'], (0, 0))
+            held = ', '.join(t for t in (ch and _plural(ch, 'course chapter'), qs and _plural(qs, 'research question')) if t) or 'nothing on this site yet'
+            dots += (f'<a class="fm-sub{"" if n else " is-empty"}" href="quantum-map/index.html#place={_esc(s["id"])}">'
+                     f'<title>{_esc(s["name"])}: {held}</title><circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" '
+                     f'style="--field:var({c["colour"]})"/><text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{side}">{_esc(s["name"])}</text></a>')
     return (f'<svg class="fields-map" viewBox="{box[0]:.0f} {box[1]:.0f} {box[2]:.0f} {box[3]:.0f}" role="img" '
             f'aria-labelledby="home-title">{regions}<g class="fm-links">{arcs}</g>'
             f'<g class="fm-names" aria-hidden="true">{names}</g><g class="fm-dots">{dots}</g></svg>')

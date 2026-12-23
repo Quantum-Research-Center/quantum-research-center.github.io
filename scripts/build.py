@@ -153,7 +153,7 @@ def render(book):
     render_news(ROOT, page, outputs, book['url'])
     article_dates = render_editorial(ROOT, outputs, book, site_logo, social_meta, json_ld)
     education=education_map(ROOT,courses)
-    page('education/index.html','Education',education,[('course-map','Course map'),('course-panels','Courses')])
+    page('education/index.html','Education',education,[('course-map','Course map'),('course-panels','Selected course'),('all-courses','All courses')])
     for index,item in enumerate(entries):
         source=path(item)
         is_question=bool(item.get('manuscript'))
