@@ -12,8 +12,9 @@ Recurring updates follow written procedures, which an AI assistant can follow as
   the register of claims about open problems.
 - [content/DAILY-UPDATE.md](content/DAILY-UPDATE.md): the daily news update, which combines both and gates
   publication on the site checks.
-- [content/quantummap.md](content/quantummap.md): the design of the quantum map and its daily growth procedure;
-  its log is `content/quantum-map/LOG.md`.
+- [content/quantummap.md](content/quantummap.md): the design of the quantum map, and
+  [content/quantummap-daily.md](content/quantummap-daily.md): its daily growth procedure; its log is
+  `content/quantum-map/LOG.md`.
 - [content/VIDEO.md](content/VIDEO.md): narrated article videos.
 - [conferences/README.md](conferences/README.md) and [companies/README.md](companies/README.md): the two
   directories and how their entries are verified.

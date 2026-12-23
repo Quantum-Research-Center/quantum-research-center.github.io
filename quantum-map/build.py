@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quantum map builder; see content/quantummap.md.
+"""Quantum map builder; see content/quantummap.md (design) and content/quantummap-daily.md (daily procedure).
 
     python3 quantum-map/build.py place [--relocate ID]   give new places a frozen position
     python3 quantum-map/build.py resurvey [--root ID --anchor ID --anchor-angle DEG]   redraw the onion (§B8)
@@ -1437,7 +1437,7 @@ def slug(text):
 
 
 def markdown(text, place_href, site_href_, problems):
-    """The small markdown of place pages (content/quantummap.md §B7): ## and ### headings, paragraphs, - and 1. lists,
+    """The small markdown of place pages (content/quantummap-daily.md §B7): ## and ### headings, paragraphs, - and 1. lists,
     display math on its own lines between \\[ and \\], **bold**, *italic*, `code`, [text](href) and [[place-id]] or
     [[place-id|text]]. TeX between \\( \\) or \\[ \\] is left alone. Anything outside the subset is reported in
     `problems` rather than guessed at."""

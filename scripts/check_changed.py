@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Each pattern (matched against a repository path) selects the test modules that exercise it.
 # Pages anywhere also run PAGE_TESTS, which scan every built HTML file and take a few seconds.
 TESTS = [
-    (r'quantum-map/|content/quantum-map/|content/quantummap\.md', 'quantum_map'),
+    (r'quantum-map/|content/quantum-map/|content/quantummap(-daily)?\.md', 'quantum_map'),
     (r'scripts/news_(articles|chronicle|editor)\.py|content/news-articles/|content/news\.json|scripts/templates/news', 'news_articles'),
     (r'content/papers/|scripts/(paper_news|arxiv_papers)\.py', 'news_articles build ai_claims'),
     (r'content/ai-claims\.json|scripts/ai_claims\.py', 'ai_claims news_articles'),

@@ -1,6 +1,6 @@
 # Quantum map log
 
-One entry per session, newest last (content/quantummap.md §B9).
+One entry per session, newest last (content/quantummap-daily.md §B9).
 
 ## 2026-12-08 — Milestone M0; seed import
 - Built `quantum-map/build.py` (`place`, `check`, `report`, `find`, `preview`, `add-continent`; the site build step validates only) and `tests/test_quantum_map.py`.
