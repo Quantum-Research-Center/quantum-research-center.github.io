@@ -1,0 +1,432 @@
+[
+ {
+  "stem": "01-complex-vectors",
+  "title": "Complex Numbers and Vectors",
+  "question": "What kind of numbers and arrows does quantum mechanics describe a system with?",
+  "prerequisites": "Real numbers, the plane, and solving two linear equations in two unknowns.",
+  "example": "The number \\(i\\) as a quarter turn, and one arrow written in two different bases.",
+  "method": "Read every operation on numbers and vectors as a picture in the plane, then check it by computation.",
+  "pitfall": "Coordinates belong to a vector and a basis together; change the basis and the same vector has new coordinates.",
+  "sections": [
+   {
+    "id": "section-1-1",
+    "number": "1.1",
+    "title": "Complex numbers",
+    "subsections": [
+     "Numbers with a direction",
+     "Polar form and multiplication",
+     "Phase factors"
+    ]
+   },
+   {
+    "id": "section-1-2",
+    "number": "1.2",
+    "title": "Vector spaces",
+    "subsections": [
+     "Column vectors",
+     "The rules of a vector space",
+     "Linear combinations and span"
+    ]
+   },
+   {
+    "id": "section-1-3",
+    "number": "1.3",
+    "title": "Bases and dimension",
+    "subsections": [
+     "Linear independence",
+     "Bases and coordinates",
+     "Dimension"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ },
+ {
+  "stem": "02-inner-products",
+  "title": "Inner Products and Dirac Notation",
+  "question": "How do we measure lengths and angles between complex vectors?",
+  "prerequisites": "Complex numbers, vectors in \\(\\mathbb C^n\\), bases and coordinates.",
+  "example": "Projecting one vector onto another, and orthonormalising two vectors in the plane.",
+  "method": "Define the inner product by the properties we need, then derive length, angle and coordinates from it.",
+  "pitfall": "The complex inner product is conjugate-linear in its first slot; forgetting the conjugate gives negative or complex lengths.",
+  "sections": [
+   {
+    "id": "section-2-1",
+    "number": "2.1",
+    "title": "The inner product",
+    "subsections": [
+     "Length in a complex space",
+     "The axioms of an inner product",
+     "The Cauchy–Schwarz inequality"
+    ]
+   },
+   {
+    "id": "section-2-2",
+    "number": "2.2",
+    "title": "Orthonormal bases",
+    "subsections": [
+     "Orthogonality",
+     "Coordinates from inner products",
+     "The Gram–Schmidt procedure"
+    ]
+   },
+   {
+    "id": "section-2-3",
+    "number": "2.3",
+    "title": "Dirac notation",
+    "subsections": [
+     "Kets and bras",
+     "Brackets and outer products",
+     "Projection onto a vector"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ },
+ {
+  "stem": "03-operators",
+  "title": "Linear Operators and Matrices",
+  "question": "How do we describe a change of a vector that respects linear combinations?",
+  "prerequisites": "Vector spaces, bases, inner products and Dirac notation.",
+  "example": "A shear of the plane, drawn as the motion of its grid.",
+  "method": "A linear map is fixed by what it does to a basis; record those images as the columns of a matrix.",
+  "pitfall": "A matrix describes an operator only relative to a basis; the same operator has different matrices in different bases.",
+  "sections": [
+   {
+    "id": "section-3-1",
+    "number": "3.1",
+    "title": "Linear maps",
+    "subsections": [
+     "Maps that preserve combinations",
+     "The matrix of an operator",
+     "Composition is multiplication"
+    ]
+   },
+   {
+    "id": "section-3-2",
+    "number": "3.2",
+    "title": "The algebra of operators",
+    "subsections": [
+     "Outer products and the identity",
+     "Kernel, range and invertibility",
+     "Commutators"
+    ]
+   },
+   {
+    "id": "section-3-3",
+    "number": "3.3",
+    "title": "Adjoints, change of basis and trace",
+    "subsections": [
+     "The adjoint",
+     "Change of basis",
+     "Trace and determinant"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ },
+ {
+  "stem": "04-spectral",
+  "title": "Eigenvalues and the Spectral Theorem",
+  "question": "Which directions does an operator leave unchanged, and when do they form a basis?",
+  "prerequisites": "Linear operators, matrices, adjoints and the determinant.",
+  "example": "The eigenvectors of the Pauli matrices and of a symmetric \\(2\\times2\\) matrix.",
+  "method": "Find eigenvalues from the characteristic polynomial, then decompose the operator into projectors onto eigenspaces.",
+  "pitfall": "Not every operator has a basis of eigenvectors; the spectral theorem needs the operator to be normal.",
+  "sections": [
+   {
+    "id": "section-4-1",
+    "number": "4.1",
+    "title": "Eigenvalues and eigenvectors",
+    "subsections": [
+     "Directions an operator keeps",
+     "The characteristic polynomial",
+     "The Pauli matrices"
+    ]
+   },
+   {
+    "id": "section-4-2",
+    "number": "4.2",
+    "title": "Hermitian, unitary and projection operators",
+    "subsections": [
+     "Hermitian operators",
+     "Unitary operators",
+     "Orthogonal projectors"
+    ]
+   },
+   {
+    "id": "section-4-3",
+    "number": "4.3",
+    "title": "The spectral decomposition",
+    "subsections": [
+     "The spectral theorem",
+     "Functions of an operator",
+     "Commuting operators"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ },
+ {
+  "stem": "05-qubit-states",
+  "title": "Qubit States",
+  "question": "What is the state of the simplest quantum system, and how can we picture all of them?",
+  "prerequisites": "Inner products, Dirac notation, Hermitian and unitary operators, and the Pauli matrices.",
+  "example": "The states \\(\\ket0\\), \\(\\ket1\\), \\(\\ket\\pm\\) and \\(\\ket{\\pm i}\\) as six points of a sphere.",
+  "method": "Remove the parts of the state vector that no experiment can detect, and draw the two parameters that remain.",
+  "pitfall": "A global phase changes the vector but not the state; a relative phase changes the state.",
+  "sections": [
+   {
+    "id": "section-5-1",
+    "number": "5.1",
+    "title": "States as unit vectors",
+    "subsections": [
+     "The state postulate",
+     "Superposition",
+     "Global and relative phase"
+    ]
+   },
+   {
+    "id": "section-5-2",
+    "number": "5.2",
+    "title": "The Bloch sphere",
+    "subsections": [
+     "Two angles describe a qubit",
+     "Points on a sphere",
+     "Orthogonal states are antipodal"
+    ]
+   },
+   {
+    "id": "section-5-3",
+    "number": "5.3",
+    "title": "Pauli operators and the three bases",
+    "subsections": [
+     "The Pauli algebra",
+     "The three Pauli bases",
+     "The Bloch vector from the Pauli operators"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ },
+ {
+  "stem": "06-measurement",
+  "title": "Measurement",
+  "question": "What does quantum mechanics predict when we look at a system?",
+  "prerequisites": "Qubit states, orthonormal bases, Hermitian operators and the spectral theorem.",
+  "example": "Measuring the state at polar angle \\(60^\\circ\\) along \\(z\\) and along \\(x\\).",
+  "method": "Turn the spectral decomposition of an observable into outcome probabilities and post-measurement states.",
+  "pitfall": "A measurement outcome is random even for a known state; only the frequencies over many copies are predicted.",
+  "sections": [
+   {
+    "id": "section-6-1",
+    "number": "6.1",
+    "title": "The Born rule",
+    "subsections": [
+     "Probabilities from amplitudes",
+     "Measuring in any orthonormal basis",
+     "The state after a measurement"
+    ]
+   },
+   {
+    "id": "section-6-2",
+    "number": "6.2",
+    "title": "Observables",
+    "subsections": [
+     "Observables are Hermitian operators",
+     "Expectation value and variance",
+     "Spin along an axis"
+    ]
+   },
+   {
+    "id": "section-6-3",
+    "number": "6.3",
+    "title": "Incompatible measurements",
+    "subsections": [
+     "Commuting and non-commuting observables",
+     "The uncertainty relation",
+     "Distinguishing states"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ },
+ {
+  "stem": "07-dynamics",
+  "title": "Dynamics",
+  "question": "How does the state of an isolated system change in time?",
+  "prerequisites": "Unitary and Hermitian operators, the spectral theorem, functions of operators and the Bloch sphere.",
+  "example": "A spin in a magnetic field precessing about the field, and a resonant drive flipping \\(\\ket0\\) to \\(\\ket1\\).",
+  "method": "Diagonalise the Hamiltonian; in its eigenbasis time evolution only turns phases.",
+  "pitfall": "Energy eigenstates do not move; motion is the changing relative phase between eigenstates.",
+  "sections": [
+   {
+    "id": "section-7-1",
+    "number": "7.1",
+    "title": "Unitary evolution",
+    "subsections": [
+     "Evolution preserves probabilities",
+     "Gates as unitary operators",
+     "Rotations of the Bloch sphere"
+    ]
+   },
+   {
+    "id": "section-7-2",
+    "number": "7.2",
+    "title": "The Schrödinger equation",
+    "subsections": [
+     "Hamiltonians",
+     "Solving with the spectral theorem",
+     "Stationary states and relative phases"
+    ]
+   },
+   {
+    "id": "section-7-3",
+    "number": "7.3",
+    "title": "Precession and Rabi oscillations",
+    "subsections": [
+     "Precession about a field",
+     "Rabi’s formula",
+     "The Heisenberg picture"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ },
+ {
+  "stem": "08-composite",
+  "title": "Composite Systems",
+  "question": "How do we describe two quantum systems together?",
+  "prerequisites": "Qubit states, measurement, operators, and the singular value idea of writing a matrix as a sum of outer products.",
+  "example": "The Bell state \\(\\ket{\\Phi^+}\\), and why it cannot be written as one state for each qubit.",
+  "method": "Write a two-qubit state as a matrix of amplitudes; its rank decides whether it is entangled.",
+  "pitfall": "Entanglement is not a correlation of hidden values; the parts of an entangled pure state have no pure state of their own.",
+  "sections": [
+   {
+    "id": "section-8-1",
+    "number": "8.1",
+    "title": "Tensor products",
+    "subsections": [
+     "Two systems, one state space",
+     "Kronecker products",
+     "Operators on each part"
+    ]
+   },
+   {
+    "id": "section-8-2",
+    "number": "8.2",
+    "title": "Entanglement",
+    "subsections": [
+     "Product states",
+     "The matrix of amplitudes",
+     "The Bell states"
+    ]
+   },
+   {
+    "id": "section-8-3",
+    "number": "8.3",
+    "title": "The Schmidt decomposition",
+    "subsections": [
+     "Singular values",
+     "The Schmidt decomposition",
+     "Measuring one part of an entangled pair"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ },
+ {
+  "stem": "09-density",
+  "title": "Density Operators",
+  "question": "How do we describe a system whose preparation is uncertain, or which is part of a larger system?",
+  "prerequisites": "Measurement, composite systems, the Schmidt decomposition and positive operators.",
+  "example": "An equal mixture of \\(\\ket0\\) and \\(\\ket1\\), indistinguishable from an equal mixture of \\(\\ket+\\) and \\(\\ket-\\).",
+  "method": "Keep only what fixes the outcome probabilities of every measurement: one positive operator of trace one.",
+  "pitfall": "Different ensembles can give the same density operator, and then no experiment can tell them apart.",
+  "sections": [
+   {
+    "id": "section-9-1",
+    "number": "9.1",
+    "title": "Ensembles and density operators",
+    "subsections": [
+     "Uncertainty about the preparation",
+     "Density operators",
+     "Different ensembles, one operator"
+    ]
+   },
+   {
+    "id": "section-9-2",
+    "number": "9.2",
+    "title": "The Bloch ball",
+    "subsections": [
+     "Qubit density matrices",
+     "Purity",
+     "Eigenvalues as probabilities"
+    ]
+   },
+   {
+    "id": "section-9-3",
+    "number": "9.3",
+    "title": "States of subsystems",
+    "subsections": [
+     "The partial trace",
+     "Reduced states of entangled states",
+     "Purification"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ },
+ {
+  "stem": "10-operations",
+  "title": "Quantum Operations and Generalised Measurements",
+  "question": "What is the most general thing that can happen to a quantum system?",
+  "prerequisites": "Density operators, partial trace, purification and the spectral theorem.",
+  "example": "Dephasing, which squeezes the Bloch ball onto its axis, and the three-outcome trine measurement.",
+  "method": "Describe the system together with an environment that evolves unitarily, then discard the environment.",
+  "pitfall": "A positive map need not be a physical operation; it must stay positive when it acts on part of an entangled state.",
+  "sections": [
+   {
+    "id": "section-10-1",
+    "number": "10.1",
+    "title": "Generalised measurements",
+    "subsections": [
+     "Measurements with more outcomes than dimensions",
+     "Naimark’s dilation",
+     "Unambiguous discrimination"
+    ]
+   },
+   {
+    "id": "section-10-2",
+    "number": "10.2",
+    "title": "Quantum channels",
+    "subsections": [
+     "What an operation must satisfy",
+     "The Kraus representation",
+     "Channels from interactions"
+    ]
+   },
+   {
+    "id": "section-10-3",
+    "number": "10.3",
+    "title": "Noise on a qubit",
+    "subsections": [
+     "Dephasing",
+     "Depolarising and amplitude damping",
+     "Where the other courses begin"
+    ]
+   }
+  ],
+  "status": "draft",
+  "exercise_count": 10
+ }
+]

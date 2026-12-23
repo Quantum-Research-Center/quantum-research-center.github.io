@@ -6,7 +6,7 @@ import json
 from bs4 import BeautifulSoup
 
 ROOT=Path(__file__).resolve().parents[2]
-COURSES=('algorithms','programming','information','hardware','foundations','information-theory','error-correction','interpretations','cryptography','tensor-geometry')
+COURSES=('algorithms','programming','information','hardware','foundations','information-theory','error-correction','interpretations','cryptography','tensor-geometry','qubit-mechanics')
 parsed={}
 
 def soup(path):

@@ -1,0 +1,72 @@
+{
+ "01-complex-vectors": [
+  "A complex number \\(z=a+bi\\) is an arrow in the plane; \\(z\\bar z=\\lvert z\\rvert^2\\), and in polar form \\(z=re^{i\\theta}\\) multiplication multiplies lengths and adds angles.",
+  "Phase factors \\(e^{i\\theta}\\) never change a modulus, but they change sums: \\(\\lvert1+e^{i\\theta}\\rvert^2=2+2\\cos\\theta\\) is interference.",
+  "A vector space is a set with addition and scaling obeying a few rules; \\(\\mathbb C^n\\), matrices and polynomials are examples.",
+  "Independent vectors give unique coefficients; a basis is an independent spanning list, and every basis of a space has the same length, its dimension.",
+  "Coordinates belong to a vector and a basis together: one vector has different coordinates in different bases."
+ ],
+ "02-inner-products": [
+  "The inner product \\(\\braket uv=\\sum_k\\bar u_kv_k\\) conjugates its first argument, so that \\(\\lVert v\\rVert^2=\\braket vv\\ge0\\).",
+  "Cauchy–Schwarz, \\(\\lvert\\braket uv\\rvert\\le\\lVert u\\rVert\\lVert v\\rVert\\), follows from splitting \\(v\\) into a projection and a perpendicular part.",
+  "In an orthonormal basis, coordinates are inner products, \\(v=\\sum_k\\braket{e_k}{v}e_k\\), and \\(\\lVert v\\rVert^2=\\sum_k\\lvert\\braket{e_k}{v}\\rvert^2\\).",
+  "Gram–Schmidt turns any basis into an orthonormal one with the same nested spans.",
+  "Kets are vectors and bras are the linear functionals \\(\\bra v=\\braket v\\cdot\\); the outer product \\(\\ketbra uu\\) projects onto the line through a unit vector \\(\\ket u\\)."
+ ],
+ "03-operators": [
+  "A linear map is fixed by the images of a basis; in an orthonormal basis its matrix has entries \\(A_{jk}=\\bra{e_j}A\\ket{e_k}\\), and composition is matrix multiplication.",
+  "The completeness relation \\(\\sum_k\\ketbra{e_k}{e_k}=I\\) writes every operator as \\(\\sum_{j,k}A_{jk}\\ketbra{e_j}{e_k}\\).",
+  "Rank–nullity: \\(\\dim\\ker A+\\dim\\operatorname{ran}A=n\\); an operator is invertible exactly when its kernel is zero.",
+  "The adjoint satisfies \\(\\braket u{Av}=\\braket{A^\\dagger u}v\\) and is the conjugate transpose; \\((AB)^\\dagger=B^\\dagger A^\\dagger\\).",
+  "Changing orthonormal basis conjugates the matrix by a unitary; trace and determinant are the same in every basis."
+ ],
+ "04-spectral": [
+  "Eigenvalues are the roots of \\(\\det(A-\\lambda I)\\); over \\(\\mathbb C\\) every operator has one, but not every operator has a basis of eigenvectors.",
+  "Hermitian operators have real eigenvalues and orthogonal eigenvectors; unitary operators preserve inner products and have eigenvalues of modulus one; projectors have eigenvalues \\(0\\) and \\(1\\).",
+  "Spectral theorem: an operator is normal exactly when \\(A=\\sum_\\lambda\\lambda P_\\lambda\\) with orthogonal projectors onto its eigenspaces.",
+  "Functions of operators act on eigenvalues: \\(f(A)=\\sum_\\lambda f(\\lambda)P_\\lambda\\), and \\(e^{-i\\theta\\,\\hat n\\cdot\\vec\\sigma}=\\cos\\theta\\,I-i\\sin\\theta\\,\\hat n\\cdot\\vec\\sigma\\).",
+  "Hermitian operators commute exactly when they share an orthonormal eigenbasis."
+ ],
+ "05-qubit-states": [
+  "Postulate: a state is a unit vector of a Hilbert space; a qubit state is \\(\\alpha\\ket0+\\beta\\ket1\\) with \\(\\lvert\\alpha\\rvert^2+\\lvert\\beta\\rvert^2=1\\).",
+  "A global phase changes no prediction, so it is not part of the state; a relative phase is.",
+  "Every qubit state is \\(\\cos\\frac\\theta2\\ket0+e^{i\\varphi}\\sin\\frac\\theta2\\ket1\\), a point of the Bloch sphere with Bloch vector \\((\\sin\\theta\\cos\\varphi,\\sin\\theta\\sin\\varphi,\\cos\\theta)\\).",
+  "\\(\\lvert\\braket\\chi\\psi\\rvert^2=\\tfrac12(1+\\vec r\\cdot\\vec s)\\): orthogonal states are antipodal.",
+  "The Pauli matrices satisfy \\((\\vec a\\cdot\\vec\\sigma)(\\vec b\\cdot\\vec\\sigma)=(\\vec a\\cdot\\vec b)I+i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma\\), and \\(\\ketbra\\psi\\psi=\\tfrac12(I+\\vec r\\cdot\\vec\\sigma)\\) with \\(r_j=\\bra\\psi\\sigma_j\\ket\\psi\\)."
+ ],
+ "06-measurement": [
+  "Born rule: measuring in an orthonormal basis gives outcome \\(k\\) with probability \\(\\lvert\\braket{e_k}\\psi\\rvert^2\\), and leaves the state \\(\\ket{e_k}\\).",
+  "An observable is a Hermitian operator \\(A=\\sum_\\lambda\\lambda P_\\lambda\\); outcome \\(\\lambda\\) has probability \\(\\bra\\psi P_\\lambda\\ket\\psi\\), and \\(\\langle A\\rangle=\\bra\\psi A\\ket\\psi\\).",
+  "Measuring a qubit along \\(\\hat m\\) gives \\(\\pm1\\) with probabilities \\(\\tfrac12(1\\pm\\vec r\\cdot\\hat m)\\).",
+  "Robertson: \\(\\Delta A\\,\\Delta B\\ge\\tfrac12\\lvert\\langle[A,B]\\rangle\\rvert\\); only commuting observables can be sharp together in every case.",
+  "Two states can be distinguished with certainty exactly when they are orthogonal."
+ ],
+ "07-dynamics": [
+  "Postulate: an isolated system evolves by unitary operators, which preserve probabilities and are reversible.",
+  "Every single-qubit unitary is, up to phase, a rotation \\(R_{\\hat n}(\\theta)=e^{-i\\theta\\hat n\\cdot\\vec\\sigma/2}\\) of the Bloch sphere.",
+  "Schrödinger equation: \\(i\\hbar\\frac d{dt}\\ket\\psi=H\\ket\\psi\\); for constant \\(H\\), each energy component turns its phase as \\(e^{-iE_kt/\\hbar}\\).",
+  "Energy eigenstates are stationary; observable motion comes from relative phases between energies.",
+  "Rabi: under \\(\\tfrac\\hbar2(\\Delta Z+\\Omega X)\\), \\(p_1(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\frac{\\Omega_Rt}2\\). In the Heisenberg picture, \\(\\dot A=\\tfrac i\\hbar[H,A]\\)."
+ ],
+ "08-composite": [
+  "Postulate: composite systems live in the tensor product \\(\\mathcal H_A\\otimes\\mathcal H_B\\), whose dimension is the product of the dimensions.",
+  "\\((A\\otimes B)(C\\otimes D)=AC\\otimes BD\\); operators on different parts commute.",
+  "A pure state is a product exactly when its matrix of amplitudes has rank one; for two qubits, \\(M_{00}M_{11}-M_{01}M_{10}=0\\).",
+  "The four Bell states form an orthonormal basis of entangled states, related by Pauli gates on one qubit.",
+  "Schmidt decomposition: \\(\\ket\\Psi=\\sum_i\\lambda_i\\ket{\\alpha_i}\\ket{\\beta_i}\\), from the singular values of the amplitude matrix. Measurements on one part cannot signal to the other."
+ ],
+ "09-density": [
+  "An ensemble \\(\\{p_i,\\ket{\\psi_i}\\}\\) is described for all predictions by \\(\\rho=\\sum_ip_i\\ketbra{\\psi_i}{\\psi_i}\\), with \\(p(\\lambda)=\\tr(P_\\lambda\\rho)\\).",
+  "Density operators are exactly the positive operators of trace one; different ensembles with the same \\(\\rho\\) cannot be told apart.",
+  "Qubit states fill the Bloch ball: \\(\\rho=\\tfrac12(I+\\vec r\\cdot\\vec\\sigma)\\) with \\(\\lvert\\vec r\\rvert\\le1\\), eigenvalues \\(\\tfrac12(1\\pm\\lvert\\vec r\\rvert)\\) and purity \\(\\tfrac12(1+\\lvert\\vec r\\rvert^2)\\).",
+  "The partial trace gives the unique reduced state that predicts all local measurements.",
+  "The reduced states of a pure state have the Schmidt weights as eigenvalues; every mixed state has a purification."
+ ],
+ "10-operations": [
+  "A generalised measurement (POVM) is a list of positive effects summing to \\(I\\), with \\(p(k)=\\tr(E_k\\rho)\\); Naimark's dilation realises it as a projective measurement on a larger system.",
+  "Non-orthogonal states can be identified without error at the cost of an inconclusive outcome.",
+  "A quantum channel is linear, trace-preserving and completely positive; the transpose is positive but not completely positive.",
+  "Channels are exactly the maps \\(\\rho\\mapsto\\sum_iK_i\\rho K_i^\\dagger\\) with \\(\\sum_iK_i^\\dagger K_i=I\\), and arise from unitary interaction with an environment that is then discarded.",
+  "On a qubit, dephasing squeezes the Bloch ball onto an axis, depolarising shrinks it uniformly, and amplitude damping shrinks it towards \\(\\ket0\\)."
+ ]
+}

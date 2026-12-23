@@ -1,0 +1,939 @@
+{
+ "01-complex-vectors": [
+  {
+   "kind": "Quick check",
+   "question": "Write \\(z=-1+i\\sqrt3\\) in polar form and compute \\(z^3\\).",
+   "hints": [
+    "Find the modulus and the angle of the arrow \\((-1,\\sqrt3)\\)."
+   ],
+   "answer": "\\(\\lvert z\\rvert=\\sqrt{1+3}=2\\) and the arrow points at \\(120^\\circ\\), so \\(z=2e^{2\\pi i/3}\\). Then \\(z^3=8e^{2\\pi i}=8\\).",
+   "review": "section-1-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Compute \\((2+i)/(1-i)\\).",
+   "hints": [
+    "Multiply numerator and denominator by \\(1+i\\)."
+   ],
+   "answer": "\\(\\frac{(2+i)(1+i)}{(1-i)(1+i)}=\\frac{2+2i+i+i^2}{2}=\\frac{1+3i}{2}\\).",
+   "review": "section-1-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that \\(\\lvert z+w\\rvert^2=\\lvert z\\rvert^2+\\lvert w\\rvert^2+2\\operatorname{Re}(\\bar zw)\\) for complex \\(z,w\\).",
+   "hints": [
+    "Use \\(\\lvert u\\rvert^2=u\\bar u\\) with \\(u=z+w\\).",
+    "\\(\\bar zw+z\\bar w\\) is a number plus its conjugate."
+   ],
+   "answer": "\\(\\lvert z+w\\rvert^2=(z+w)(\\bar z+\\bar w)=z\\bar z+w\\bar w+\\bar zw+z\\bar w\\). The last two terms are conjugates of each other, so they sum to \\(2\\operatorname{Re}(\\bar zw)\\). This is the interference term: it is what phases change.",
+   "review": "section-1-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says that \\(e^{i\\theta}\\) and \\(e^{i(\\theta+2\\pi)}\\) are different numbers because their exponents differ. Are they?",
+   "hints": [
+    "Evaluate both with cosine and sine."
+   ],
+   "answer": "They are equal: \\(\\cos\\) and \\(\\sin\\) have period \\(2\\pi\\). The argument of a complex number is defined only up to whole turns, which is why phases are often quoted modulo \\(2\\pi\\).",
+   "review": "section-1-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Is the set of vectors \\((v_1,v_2)\\in\\mathbb C^2\\) with \\(v_1+v_2=1\\) a subspace?",
+   "hints": [
+    "Does it contain the zero vector?"
+   ],
+   "answer": "No. It does not contain \\((0,0)\\), and the sum of two of its vectors has entries summing to \\(2\\). The set with \\(v_1+v_2=0\\) is a subspace.",
+   "review": "section-1-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that \\(1\\), \\(1+x\\), \\(1+x+x^2\\) is a basis of the polynomials of degree at most two, and find the coordinates of \\(x^2\\).",
+   "hints": [
+    "Write \\(a+b(1+x)+c(1+x+x^2)\\) and collect powers of \\(x\\).",
+    "Three independent vectors in a space of dimension three form a basis."
+   ],
+   "answer": "\\(a+b(1+x)+c(1+x+x^2)=(a+b+c)+(b+c)x+cx^2\\). Setting this to zero forces \\(c=0\\), then \\(b=0\\), then \\(a=0\\): independent, hence a basis of the three-dimensional space. For \\(x^2\\): \\(c=1\\), \\(b+c=0\\), \\(a+b+c=0\\), so the coordinates are \\((0,-1,1)\\): \\(x^2=(1+x+x^2)-(1+x)\\).",
+   "review": "section-1-3"
+  },
+  {
+   "kind": "Quick check",
+   "question": "For which complex \\(t\\) are \\((1,t)\\) and \\((t,1)\\) linearly dependent in \\(\\mathbb C^2\\)?",
+   "hints": [
+    "Two vectors in \\(\\mathbb C^2\\) are dependent when the determinant of the matrix with them as columns vanishes."
+   ],
+   "answer": "The determinant is \\(1-t^2\\), which is zero for \\(t=\\pm1\\). For \\(t=1\\) the vectors coincide; for \\(t=-1\\) one is the negative of the other.",
+   "review": "section-1-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student argues that \\(\\mathbb C^2\\) has dimension four, because a vector has four real numbers in it. In what sense are they right, and in what sense wrong?",
+   "hints": [
+    "Dimension depends on which scalars are allowed."
+   ],
+   "answer": "As a complex vector space \\(\\mathbb C^2\\) has dimension two: \\(\\ket0,\\ket1\\) is a basis with complex coefficients. As a real vector space it has dimension four, with basis \\((1,0),(i,0),(0,1),(0,i)\\). Quantum mechanics uses complex scalars, so the dimension of a qubit's space is two.",
+   "review": "section-1-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Using the nearly parallel basis of Figure 1.2, \\(b_1=(1,0.25)\\), \\(b_2=(0.9,0.7)\\), find the coordinates of \\(v=(0,1)\\). Why are they large?",
+   "hints": [
+    "Solve \\(c_1+0.9c_2=0\\) and \\(0.25c_1+0.7c_2=1\\)."
+   ],
+   "answer": "From the first equation \\(c_1=-0.9c_2\\); then \\(-0.225c_2+0.7c_2=1\\) gives \\(c_2\\approx2.105\\) and \\(c_1\\approx-1.895\\). The two basis vectors nearly point the same way, so reaching a direction between their perpendiculars requires adding large, nearly cancelling multiples. The determinant \\(0.7-0.225=0.475\\) is small, and coordinates scale like its inverse.",
+   "review": "section-1-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that the complex numbers \\(a+bi\\) can be represented by the real \\(2\\times2\\) matrices \\(\\begin{pmatrix}a&-b\\\\ b&a\\end{pmatrix}\\), with addition and multiplication matching. Which matrix represents \\(e^{i\\theta}\\)?",
+   "hints": [
+    "Multiply two such matrices and compare with \\((a+bi)(c+di)\\)."
+   ],
+   "answer": "The product of the matrices for \\(a+bi\\) and \\(c+di\\) is \\(\\begin{pmatrix}ac-bd&-(ad+bc)\\\\ ad+bc&ac-bd\\end{pmatrix}\\), the matrix of \\((ac-bd)+(ad+bc)i\\); sums match entry by entry. The phase factor \\(e^{i\\theta}\\) becomes \\(\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\ \\sin\\theta&\\cos\\theta\\end{pmatrix}\\), the rotation of the plane by \\(\\theta\\): multiplication by a phase is a rotation, as Figure 1.1 shows.",
+   "review": "section-1-1"
+  }
+ ],
+ "02-inner-products": [
+  {
+   "kind": "Quick check",
+   "question": "Compute \\(\\braket uv\\), \\(\\lVert u\\rVert\\) and \\(\\lVert v\\rVert\\) for \\(u=(1+i,2)\\), \\(v=(i,1-i)\\).",
+   "hints": [
+    "Conjugate the entries of \\(u\\)."
+   ],
+   "answer": "\\(\\braket uv=(1-i)i+2(1-i)=i+1+2-2i=3-i\\). \\(\\lVert u\\rVert=\\sqrt{2+4}=\\sqrt6\\), \\(\\lVert v\\rVert=\\sqrt{1+2}=\\sqrt3\\). Cauchy–Schwarz: \\(\\lvert3-i\\rvert=\\sqrt{10}\\le\\sqrt{18}\\).",
+   "review": "section-2-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student computes the length of \\((1,i)\\) as \\(\\sqrt{1^2+i^2}=0\\). Which axiom of an inner product does their formula break?",
+   "hints": [
+    "Which vectors may have length zero?"
+   ],
+   "answer": "Positivity: only the zero vector may have \\(\\braket vv=0\\). Without the conjugate, the 'length' of a nonzero vector can be zero or even complex. With it, \\(\\lVert(1,i)\\rVert^2=1+\\lvert i\\rvert^2=2\\).",
+   "review": "section-2-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Prove the parallelogram law \\(\\lVert u+v\\rVert^2+\\lVert u-v\\rVert^2=2\\lVert u\\rVert^2+2\\lVert v\\rVert^2\\).",
+   "hints": [
+    "Expand both squares; the cross terms appear with opposite signs."
+   ],
+   "answer": "\\(\\lVert u\\pm v\\rVert^2=\\lVert u\\rVert^2\\pm2\\operatorname{Re}\\braket uv+\\lVert v\\rVert^2\\). Adding the two cancels the cross terms. In a parallelogram, the squares of the diagonals sum to the squares of the four sides.",
+   "review": "section-2-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "When is equality attained in the Cauchy–Schwarz inequality for \\(u=(1,1)\\) and \\(v=(a,b)\\)?",
+   "hints": [
+    "Equality means one vector is a multiple of the other."
+   ],
+   "answer": "Exactly when \\(v=c\\,(1,1)\\) for some complex \\(c\\), that is when \\(a=b\\). Then \\(\\lvert\\braket uv\\rvert=\\lvert2a\\rvert=\\sqrt2\\cdot\\sqrt2\\lvert a\\rvert\\).",
+   "review": "section-2-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Expand \\(v=(3,1)\\) in the orthonormal basis \\(e_\\pm=\\tfrac1{\\sqrt2}(1,\\pm i)\\).",
+   "hints": [
+    "The coordinates are \\(\\braket{e_\\pm}{v}\\), with the conjugate on \\(e_\\pm\\)."
+   ],
+   "answer": "\\(\\braket{e_+}{v}=\\tfrac1{\\sqrt2}(3-i)\\) and \\(\\braket{e_-}{v}=\\tfrac1{\\sqrt2}(3+i)\\). Check the lengths: \\(\\tfrac12(10+10)=10=\\lVert v\\rVert^2\\).",
+   "review": "section-2-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Apply Gram–Schmidt to \\(v_1=(1,i,0)\\), \\(v_2=(0,1,i)\\) in \\(\\mathbb C^3\\).",
+   "hints": [
+    "\\(e_1=v_1/\\sqrt2\\).",
+    "\\(\\braket{e_1}{v_2}=\\tfrac1{\\sqrt2}\\bar i=-\\tfrac{i}{\\sqrt2}\\)."
+   ],
+   "answer": "\\(e_1=\\tfrac1{\\sqrt2}(1,i,0)\\). \\(w_2=v_2-\\braket{e_1}{v_2}e_1=(0,1,i)+\\tfrac i2(1,i,0)=(\\tfrac i2,\\tfrac12,i)\\), of squared norm \\(\\tfrac14+\\tfrac14+1=\\tfrac32\\). So \\(e_2=\\sqrt{\\tfrac23}(\\tfrac i2,\\tfrac12,i)=\\tfrac1{\\sqrt6}(i,1,2i)\\). Check: \\(\\braket{e_1}{e_2}=\\tfrac1{\\sqrt{12}}(i-i+0)=0\\).",
+   "review": "section-2-2"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says that in an orthonormal basis \\(\\braket{v}{e_k}\\) is the \\(k\\)-th coordinate of \\(v\\). What is wrong?",
+   "hints": [
+    "Which slot of the inner product is conjugated?"
+   ],
+   "answer": "\\(\\braket{v}{e_k}=\\overline{\\braket{e_k}{v}}\\) is the conjugate of the coordinate. The coordinate is \\(\\braket{e_k}{v}\\), with the basis vector as the bra. For real vectors the difference is invisible, which is why the error survives until complex amplitudes appear.",
+   "review": "section-2-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Write the matrix of \\(\\ketbra{+i}{+i}\\), where \\(\\ket{+i}=\\tfrac1{\\sqrt2}(\\ket0+i\\ket1)\\).",
+   "hints": [
+    "Column times conjugated row."
+   ],
+   "answer": "\\(\\tfrac12\\begin{pmatrix}1\\\\ i\\end{pmatrix}(1\\ \\ -i)=\\tfrac12\\begin{pmatrix}1&-i\\\\ i&1\\end{pmatrix}\\).",
+   "review": "section-2-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Let \\(P=\\ketbra uu\\) for a unit vector \\(\\ket u\\). Show that \\(I-P\\) is the projection onto the vectors orthogonal to \\(\\ket u\\), and that \\(\\lVert v\\rVert^2=\\lVert Pv\\rVert^2+\\lVert(I-P)v\\rVert^2\\).",
+   "hints": [
+    "Compute \\((I-P)^2\\) and \\(\\braket{u}{(I-P)v}\\).",
+    "Use Pythagoras for orthogonal vectors."
+   ],
+   "answer": "\\((I-P)^2=I-2P+P^2=I-P\\), and \\(\\braket u{(I-P)v}=\\braket uv-\\braket uv=0\\), so its range is orthogonal to \\(\\ket u\\), and it fixes every vector orthogonal to \\(\\ket u\\). Since \\(Pv\\) and \\((I-P)v\\) are orthogonal and sum to \\(v\\), Pythagoras gives the identity. Read as probabilities: the two outcomes 'is \\(u\\)' and 'is orthogonal to \\(u\\)' have probabilities summing to one.",
+   "review": "section-2-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that the trace inner product \\(\\braket AB=\\tr(A^\\dagger B)\\) on \\(2\\times2\\) matrices makes \\(\\tfrac1{\\sqrt2}I,\\tfrac1{\\sqrt2}X,\\tfrac1{\\sqrt2}Y,\\tfrac1{\\sqrt2}Z\\) an orthonormal basis.",
+   "hints": [
+    "Use \\(\\sigma_j\\sigma_k=\\delta_{jk}I+i\\epsilon_{jkl}\\sigma_l\\) and \\(\\tr\\sigma_j=0\\) (Chapter 5).",
+    "Or compute directly with the matrices."
+   ],
+   "answer": "\\(\\tr(I^\\dagger I)=2\\) and \\(\\tr(\\sigma_j^\\dagger\\sigma_j)=\\tr I=2\\), so each scaled matrix has norm one. For \\(j\\ne k\\), \\(\\sigma_j\\sigma_k\\) is \\(\\pm i\\) times the third Pauli matrix, which is traceless, and \\(\\tr(I\\sigma_j)=0\\). Four orthonormal vectors in a four-dimensional space form a basis; the expansion \\(A=\\tfrac12\\bigl(\\tr(A)I+\\sum_j\\tr(\\sigma_jA)\\sigma_j\\bigr)\\) is the one used for the Bloch vector.",
+   "review": "section-2-2"
+  }
+ ],
+ "03-operators": [
+  {
+   "kind": "Quick check",
+   "question": "Find the matrix, in the standard basis, of the operator on \\(\\mathbb C^2\\) with \\(A\\ket0=\\ket+\\) and \\(A\\ket1=\\ket-\\).",
+   "hints": [
+    "Columns are images of basis vectors."
+   ],
+   "answer": "\\(A=\\tfrac1{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}=H\\), the Hadamard matrix.",
+   "review": "section-3-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Find the matrix of differentiation \\(D\\) on polynomials of degree at most two in the basis \\(1,x,x^2\\), and compute \\(D^3\\).",
+   "hints": [
+    "\\(D1=0\\), \\(Dx=1\\), \\(Dx^2=2x\\).",
+    "Multiply the matrix by itself."
+   ],
+   "answer": "Columns: \\(D1=(0,0,0)\\), \\(Dx=(1,0,0)\\), \\(Dx^2=(0,2,0)\\), so \\(D=\\begin{pmatrix}0&1&0\\\\0&0&2\\\\0&0&0\\end{pmatrix}\\). Then \\(D^2\\) has a single entry \\(2\\) in the top right, and \\(D^3=0\\): the third derivative of a quadratic vanishes.",
+   "review": "section-3-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Compute \\(HZH\\) and \\(HYH\\).",
+   "hints": [
+    "Use \\(HXH=Z\\) and \\(H^2=I\\), or multiply directly."
+   ],
+   "answer": "\\(HZH=X\\) (conjugate \\(HXH=Z\\) by \\(H\\)), and \\(HYH=-Y\\). The Hadamard swaps the \\(x\\) and \\(z\\) axes and reverses \\(y\\): a half turn about the axis \\((1,0,1)/\\sqrt2\\).",
+   "review": "section-3-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student claims that \\((AB)^{-1}=A^{-1}B^{-1}\\). Give the correct rule and a reason.",
+   "hints": [
+    "Undo the last operation first."
+   ],
+   "answer": "\\((AB)^{-1}=B^{-1}A^{-1}\\): in \\(AB\\), \\(B\\) acts first and \\(A\\) second, so undoing requires \\(A^{-1}\\) first, then \\(B^{-1}\\). Check: \\(B^{-1}A^{-1}AB=I\\). The same reversal holds for adjoints, \\((AB)^\\dagger=B^\\dagger A^\\dagger\\).",
+   "review": "section-3-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Find the kernel and range of \\(\\begin{pmatrix}1&i\\\\ i&-1\\end{pmatrix}\\).",
+   "hints": [
+    "The second row is \\(i\\) times the first."
+   ],
+   "answer": "The rank is one. The kernel is spanned by \\((-i,1)\\), since \\(1\\cdot(-i)+i\\cdot1=0\\). The range is spanned by the first column \\((1,i)\\). \\(1+1=2\\), as rank–nullity requires.",
+   "review": "section-3-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that \\([A,B]^\\dagger=[B^\\dagger,A^\\dagger]\\), and deduce that \\(i[A,B]\\) is Hermitian when \\(A\\) and \\(B\\) are.",
+   "hints": [
+    "Use \\((AB)^\\dagger=B^\\dagger A^\\dagger\\)."
+   ],
+   "answer": "\\([A,B]^\\dagger=(AB)^\\dagger-(BA)^\\dagger=B^\\dagger A^\\dagger-A^\\dagger B^\\dagger=[B^\\dagger,A^\\dagger]\\). For Hermitian \\(A,B\\), \\([A,B]^\\dagger=[B,A]=-[A,B]\\), so \\((i[A,B])^\\dagger=-i\\cdot(-[A,B])=i[A,B]\\). This is why \\([X,Y]=2iZ\\) has a factor \\(i\\).",
+   "review": "section-3-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Write \\(\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\) as a combination of \\(\\ketbra00,\\ketbra01,\\ketbra10,\\ketbra11\\).",
+   "hints": [
+    "Entry \\((j,k)\\) multiplies \\(\\ketbra jk\\)."
+   ],
+   "answer": "\\(a\\ketbra00+b\\ketbra01+c\\ketbra10+d\\ketbra11\\).",
+   "review": "section-3-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that the trace is the same in every orthonormal basis directly from the completeness relation, without matrices.",
+   "hints": [
+    "Write \\(\\sum_k\\bra{f_k}A\\ket{f_k}\\) and insert \\(\\sum_j\\ketbra{e_j}{e_j}\\)."
+   ],
+   "answer": "\\(\\sum_k\\bra{f_k}A\\ket{f_k}=\\sum_{k,j}\\braket{f_k}{e_j}\\bra{e_j}A\\ket{f_k}=\\sum_j\\bra{e_j}A\\Bigl(\\sum_k\\ketbra{f_k}{f_k}\\Bigr)\\ket{e_j}=\\sum_j\\bra{e_j}A\\ket{e_j}\\).",
+   "review": "section-3-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says that since \\(\\tr(ABC)=\\tr(CAB)\\), also \\(\\tr(ABC)=\\tr(BAC)\\). Test this with \\(A=\\ketbra01\\), \\(B=\\ketbra10\\), \\(C=\\ketbra00\\).",
+   "hints": [
+    "Compute both products."
+   ],
+   "answer": "\\(ABC=\\ketbra01\\ketbra10\\ketbra00=\\ketbra00\\), with trace \\(1\\). \\(BAC=\\ketbra10\\ketbra01\\ketbra00=\\ketbra11\\ketbra00=0\\). Only cyclic permutations preserve the trace.",
+   "review": "section-3-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that \\(\\det(e^{A})=e^{\\tr A}\\) for a diagonalisable \\(A\\), and deduce that \\(\\det e^{-iHt}\\) has modulus one for Hermitian \\(H\\).",
+   "hints": [
+    "In the eigenbasis \\(e^A\\) is diagonal with entries \\(e^{\\lambda_k}\\)."
+   ],
+   "answer": "If \\(A=S\\operatorname{diag}(\\lambda_k)S^{-1}\\), then \\(e^A=S\\operatorname{diag}(e^{\\lambda_k})S^{-1}\\), and \\(\\det e^A=\\prod_ke^{\\lambda_k}=e^{\\sum_k\\lambda_k}=e^{\\tr A}\\). For Hermitian \\(H\\), \\(\\tr(-iHt)\\) is purely imaginary, so \\(\\lvert\\det e^{-iHt}\\rvert=1\\), consistent with unitarity.",
+   "review": "section-3-3"
+  }
+ ],
+ "04-spectral": [
+  {
+   "kind": "Quick check",
+   "question": "Find the eigenvalues and eigenvectors of \\(\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}\\).",
+   "hints": [
+    "Trace \\(2\\), determinant \\(-3\\)."
+   ],
+   "answer": "\\(\\lambda^2-2\\lambda-3=0\\) gives \\(\\lambda=3,-1\\), with eigenvectors \\((1,1)\\) and \\((1,-1)\\), which are orthogonal because the matrix is Hermitian.",
+   "review": "section-4-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Find the eigenvalues of \\(\\hat n\\cdot\\vec\\sigma\\) for \\(\\hat n=(\\sin\\theta\\cos\\varphi,\\sin\\theta\\sin\\varphi,\\cos\\theta)\\), and an eigenvector for \\(+1\\).",
+   "hints": [
+    "Write out the matrix \\(\\begin{pmatrix}\\cos\\theta&e^{-i\\varphi}\\sin\\theta\\\\ e^{i\\varphi}\\sin\\theta&-\\cos\\theta\\end{pmatrix}\\).",
+    "Try \\(\\cos\\frac\\theta2\\ket0+e^{i\\varphi}\\sin\\frac\\theta2\\ket1\\)."
+   ],
+   "answer": "Trace \\(0\\), determinant \\(-\\cos^2\\theta-\\sin^2\\theta=-1\\), so \\(\\lambda=\\pm1\\). Applying the matrix to \\((\\cos\\frac\\theta2,e^{i\\varphi}\\sin\\frac\\theta2)\\): the first entry is \\(\\cos\\theta\\cos\\frac\\theta2+\\sin\\theta\\sin\\frac\\theta2=\\cos\\frac\\theta2\\), and the second is \\(e^{i\\varphi}(\\sin\\theta\\cos\\frac\\theta2-\\cos\\theta\\sin\\frac\\theta2)=e^{i\\varphi}\\sin\\frac\\theta2\\). The eigenvector for \\(+1\\) is the state with Bloch vector \\(\\hat n\\), as Chapter 5 uses.",
+   "review": "section-4-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says every square matrix can be diagonalised by choosing the right basis. Give a counterexample and say which condition fixes the claim.",
+   "hints": [
+    "Look at the shear."
+   ],
+   "answer": "The shear \\(\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}\\) has a single eigenvalue with a one-dimensional eigenspace, so it has no basis of eigenvectors. Normal matrices, including Hermitian and unitary ones, can be diagonalised, and in an orthonormal basis (the spectral theorem).",
+   "review": "section-4-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Show that the product of two unitary operators is unitary, and that the product of two Hermitian operators is Hermitian only if they commute.",
+   "hints": [
+    "Compute \\((UV)^\\dagger(UV)\\) and \\((AB)^\\dagger\\)."
+   ],
+   "answer": "\\((UV)^\\dagger UV=V^\\dagger U^\\dagger UV=I\\). \\((AB)^\\dagger=B^\\dagger A^\\dagger=BA\\), which equals \\(AB\\) exactly when they commute. For instance \\(XZ\\) is not Hermitian.",
+   "review": "section-4-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that every eigenvalue of a positive operator (\\(\\bra vA\\ket v\\ge0\\) for all \\(v\\)) is nonnegative, and that \\(A^\\dagger A\\) is positive for every \\(A\\).",
+   "hints": [
+    "Apply positivity to an eigenvector.",
+    "\\(\\bra vA^\\dagger A\\ket v=\\lVert Av\\rVert^2\\)."
+   ],
+   "answer": "If \\(A\\ket v=\\lambda\\ket v\\) with \\(\\lVert v\\rVert=1\\), then \\(\\lambda=\\bra vA\\ket v\\ge0\\). And \\(\\bra vA^\\dagger A\\ket v=\\braket{Av}{Av}\\ge0\\). These two facts are used for singular values (Chapter 8) and density operators (Chapter 9).",
+   "review": "section-4-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Which of these are orthogonal projectors: \\(\\ketbra{+}{+}\\), \\(\\tfrac12(I+Z)\\), \\(\\tfrac12(I+X+Z)\\)?",
+   "hints": [
+    "Check \\(P^2=P\\)."
+   ],
+   "answer": "\\(\\ketbra++\\) is one. \\(\\tfrac12(I+Z)=\\ketbra00\\) is one. \\(\\tfrac12(I+X+Z)\\) squares to \\(\\tfrac14(I+2X+2Z+X^2+Z^2+XZ+ZX)=\\tfrac14(3I+2X+2Z)\\ne\\) itself, so it is not; its eigenvalues are \\(\\tfrac12(1\\pm\\sqrt2)\\).",
+   "review": "section-4-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Compute \\(e^{-i\\theta X/2}\\) and apply it to \\(\\ket0\\) for \\(\\theta=\\pi/2\\) and \\(\\theta=\\pi\\).",
+   "hints": [
+    "\\(e^{-i\\alpha A}=\\cos\\alpha\\,I-i\\sin\\alpha\\,A\\) when \\(A^2=I\\)."
+   ],
+   "answer": "\\(e^{-i\\theta X/2}=\\begin{pmatrix}\\cos\\frac\\theta2&-i\\sin\\frac\\theta2\\\\-i\\sin\\frac\\theta2&\\cos\\frac\\theta2\\end{pmatrix}\\). For \\(\\theta=\\pi/2\\): \\(\\ket0\\mapsto\\tfrac1{\\sqrt2}(\\ket0-i\\ket1)\\). For \\(\\theta=\\pi\\): \\(\\ket0\\mapsto-i\\ket1\\), which is \\(\\ket1\\) up to a global phase.",
+   "review": "section-4-3"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Use the spectral decomposition to compute \\(Z^{1/2}\\) (choosing \\(\\sqrt{-1}=i\\)) and \\(\\lvert Z\\rvert\\).",
+   "hints": [
+    "\\(Z=\\ketbra00-\\ketbra11\\)."
+   ],
+   "answer": "\\(Z^{1/2}=\\ketbra00+i\\ketbra11=S\\), the phase gate. \\(\\lvert Z\\rvert=\\ketbra00+\\ketbra11=I\\).",
+   "review": "section-4-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student computes \\(e^{A+B}=e^Ae^B\\) for \\(A=-i\\frac\\pi2 X\\), \\(B=-i\\frac\\pi2Z\\). Show this fails.",
+   "hints": [
+    "Compute both sides with the Pauli exponential formula; \\(X+Z=\\sqrt2\\,\\hat n\\cdot\\vec\\sigma\\)."
+   ],
+   "answer": "\\(e^Ae^B=(-iX)(-iZ)=-XZ=iY\\). On the other side \\(A+B=-i\\frac{\\pi}{\\sqrt2}\\,\\hat n\\cdot\\vec\\sigma\\) with \\(\\hat n=(1,0,1)/\\sqrt2\\), so \\(e^{A+B}=\\cos\\frac\\pi{\\sqrt2}I-i\\sin\\frac\\pi{\\sqrt2}\\,\\hat n\\cdot\\vec\\sigma\\), which has a nonzero multiple of \\(I\\). They differ, because \\(X\\) and \\(Z\\) do not commute; \\(e^{A+B}=e^Ae^B\\) is guaranteed only when \\([A,B]=0\\).",
+   "review": "section-4-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Let \\(A\\) and \\(B\\) be commuting Hermitian operators on \\(\\mathbb C^2\\) with \\(A=Z\\). Show that \\(B\\) is diagonal in the computational basis.",
+   "hints": [
+    "\\(B\\) maps each eigenspace of \\(A\\) into itself."
+   ],
+   "answer": "\\(A\\) has the one-dimensional eigenspaces spanned by \\(\\ket0\\) and \\(\\ket1\\). \\(AB\\ket0=BA\\ket0=B\\ket0\\), so \\(B\\ket0\\) is in the \\(+1\\) eigenspace, a multiple of \\(\\ket0\\); likewise \\(B\\ket1\\propto\\ket1\\). So \\(B=b_0\\ketbra00+b_1\\ketbra11=\\tfrac{b_0+b_1}2I+\\tfrac{b_0-b_1}2Z\\). An operator commuting with a non-degenerate one is a function of it.",
+   "review": "section-4-3"
+  }
+ ],
+ "05-qubit-states": [
+  {
+   "kind": "Quick check",
+   "question": "Normalise \\(3\\ket0-4i\\ket1\\) and give its probabilities in the computational basis.",
+   "hints": [
+    "The squared norm is \\(9+16\\)."
+   ],
+   "answer": "\\(\\tfrac15(3\\ket0-4i\\ket1)\\), with \\(p(0)=\\tfrac9{25}\\) and \\(p(1)=\\tfrac{16}{25}\\).",
+   "review": "section-5-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says \\(\\tfrac1{\\sqrt2}(\\ket0+\\ket1)\\) and \\(\\tfrac1{\\sqrt2}(\\ket0-\\ket1)\\) are the same state, because they differ only by a phase. Are they?",
+   "hints": [
+    "Is the phase global or relative?"
+   ],
+   "answer": "No. The minus sign multiplies only the \\(\\ket1\\) component: a relative phase. They are \\(\\ket+\\) and \\(\\ket-\\), orthogonal states at opposite points of the equator, perfectly distinguishable by measuring in the \\(X\\) basis.",
+   "review": "section-5-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Find \\(\\theta\\) and \\(\\varphi\\) for \\(\\ket\\psi=\\tfrac{1}{2}\\ket0+\\tfrac{\\sqrt3}{2}e^{i\\pi/4}\\ket1\\) and its Bloch vector.",
+   "hints": [
+    "\\(\\cos\\frac\\theta2=\\frac12\\)."
+   ],
+   "answer": "\\(\\theta=120^\\circ\\), \\(\\varphi=45^\\circ\\). \\(\\vec r=(\\sin120^\\circ\\cos45^\\circ,\\sin120^\\circ\\sin45^\\circ,\\cos120^\\circ)=(\\tfrac{\\sqrt6}4,\\tfrac{\\sqrt6}4,-\\tfrac12)\\).",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Put \\(\\ket\\psi=\\tfrac{1}{\\sqrt2}(i\\ket0+\\ket1)\\) in standard form and find its Bloch vector.",
+   "hints": [
+    "Multiply by the global phase \\(-i\\) to make the first amplitude real and positive."
+   ],
+   "answer": "\\(-i\\ket\\psi=\\tfrac1{\\sqrt2}(\\ket0-i\\ket1)\\), so \\(\\theta=\\pi/2\\) and \\(\\varphi=-\\pi/2\\equiv3\\pi/2\\): the state \\(\\ket{-i}\\), with \\(\\vec r=(0,-1,0)\\).",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Compute \\(\\lvert\\braket{\\psi}{\\chi}\\rvert^2\\) for states whose Bloch vectors are \\(60^\\circ\\) apart.",
+   "hints": [
+    "Use \\(\\cos^2(\\omega/2)\\)."
+   ],
+   "answer": "\\(\\cos^230^\\circ=\\tfrac34\\).",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student argues that orthogonal states should be at \\(90^\\circ\\) on the Bloch sphere, since orthogonal vectors are at right angles. Explain the factor of two.",
+   "hints": [
+    "Compare the angle between the vectors in \\(\\mathbb C^2\\) with the angle between Bloch vectors."
+   ],
+   "answer": "The amplitudes depend on \\(\\theta/2\\): \\(\\ket0\\) and \\(\\ket1\\) are a 'right angle' apart in \\(\\mathbb C^2\\) (\\(\\theta/2\\) changes by \\(90^\\circ\\)) while \\(\\theta\\) changes by \\(180^\\circ\\). The overlap formula \\(\\lvert\\braket\\chi\\psi\\rvert^2=\\cos^2\\frac\\omega2\\) vanishes at \\(\\omega=180^\\circ\\). States \\(90^\\circ\\) apart on the sphere, such as \\(\\ket0\\) and \\(\\ket+\\), have overlap \\(\\tfrac12\\).",
+   "review": "section-5-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Verify \\(YZ=iX\\) by multiplying the matrices.",
+   "hints": [
+    "\\(Y=\\begin{pmatrix}0&-i\\\\ i&0\\end{pmatrix}\\)."
+   ],
+   "answer": "\\(YZ=\\begin{pmatrix}0&-i\\\\ i&0\\end{pmatrix}\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}=\\begin{pmatrix}0&i\\\\ i&0\\end{pmatrix}=iX\\).",
+   "review": "section-5-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Use the product formula \\((\\vec a\\cdot\\vec\\sigma)(\\vec b\\cdot\\vec\\sigma)=(\\vec a\\cdot\\vec b)I+i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma\\) to compute the commutator \\([\\vec a\\cdot\\vec\\sigma,\\vec b\\cdot\\vec\\sigma]\\).",
+   "hints": [
+    "Swap \\(\\vec a\\) and \\(\\vec b\\) and subtract."
+   ],
+   "answer": "Swapping changes the sign of the cross product only, so \\([\\vec a\\cdot\\vec\\sigma,\\vec b\\cdot\\vec\\sigma]=2i(\\vec a\\times\\vec b)\\cdot\\vec\\sigma\\). Two spin measurements commute exactly when their axes are parallel.",
+   "review": "section-5-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Find the Bloch vector of \\(\\ket\\psi=\\cos\\tfrac\\pi8\\ket0+\\sin\\tfrac\\pi8\\ket1\\) from \\(\\langle X\\rangle\\), \\(\\langle Y\\rangle\\), \\(\\langle Z\\rangle\\).",
+   "hints": [
+    "\\(\\langle X\\rangle=2\\operatorname{Re}(\\bar\\alpha\\beta)\\), \\(\\langle Y\\rangle=2\\operatorname{Im}(\\bar\\alpha\\beta)\\), \\(\\langle Z\\rangle=\\lvert\\alpha\\rvert^2-\\lvert\\beta\\rvert^2\\)."
+   ],
+   "answer": "\\(\\langle X\\rangle=2\\cos\\frac\\pi8\\sin\\frac\\pi8=\\sin\\frac\\pi4=\\tfrac1{\\sqrt2}\\), \\(\\langle Y\\rangle=0\\), \\(\\langle Z\\rangle=\\cos\\frac\\pi4=\\tfrac1{\\sqrt2}\\). The state lies halfway between \\(\\ket0\\) and \\(\\ket+\\); it is the eigenvector of \\(H\\) with eigenvalue \\(+1\\).",
+   "review": "section-5-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "A qutrit has \\(\\mathcal H=\\mathbb C^3\\). Count the real parameters of its pure states, and explain why no sphere can represent them as the Bloch sphere does for a qubit.",
+   "hints": [
+    "Three complex amplitudes, minus normalisation and global phase."
+   ],
+   "answer": "Six real numbers, minus one for normalisation and one for the global phase, leave four. The surface of a sphere has two dimensions, so qutrit states need a four-dimensional space (complex projective space \\(\\mathbb{CP}^2\\)). The Bloch sphere is special to dimension two; for qudits one works with the vectors or the projectors directly.",
+   "review": "section-5-1"
+  }
+ ],
+ "06-measurement": [
+  {
+   "kind": "Quick check",
+   "question": "\\(\\ket\\psi=\\tfrac1{\\sqrt3}\\ket0+\\sqrt{\\tfrac23}\\ket1\\) is measured in the \\(X\\) basis. Find \\(p(+)\\).",
+   "hints": [
+    "\\(\\braket+\\psi=\\tfrac1{\\sqrt2}(\\alpha+\\beta)\\)."
+   ],
+   "answer": "\\(p(+)=\\tfrac12\\bigl(\\tfrac1{\\sqrt3}+\\sqrt{\\tfrac23}\\bigr)^2=\\tfrac12\\bigl(\\tfrac13+\\tfrac23+\\tfrac{2\\sqrt2}3\\bigr)=\\tfrac12+\\tfrac{\\sqrt2}3\\approx0.971\\).",
+   "review": "section-6-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "A qubit in \\(\\ket0\\) passes through \\(H\\), then \\(S=\\operatorname{diag}(1,i)\\), then \\(H\\), and is measured in the computational basis. Find the probabilities.",
+   "hints": [
+    "\\(H\\ket0=\\ket+\\), \\(S\\ket+=\\ket{+i}\\).",
+    "Compute \\(H\\ket{+i}\\)."
+   ],
+   "answer": "\\(HSH\\ket0=H\\ket{+i}=\\tfrac12\\bigl((1+i)\\ket0+(1-i)\\ket1\\bigr)\\), so \\(p(0)=p(1)=\\tfrac12\\). Without \\(S\\), \\(HH\\ket0=\\ket0\\) with certainty; the relative phase \\(i\\) changed the interference.",
+   "review": "section-6-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says that measuring \\(\\ket+\\) in the computational basis and finding \\(0\\) shows the qubit 'was really \\(\\ket0\\) all along'. What does the theory say?",
+   "hints": [
+    "What would an \\(X\\)-basis measurement of the original state have given?"
+   ],
+   "answer": "An \\(X\\) measurement of \\(\\ket+\\) gives \\(+\\) with certainty, which no qubit that 'was \\(\\ket0\\)' would do, since \\(\\ket0\\) gives \\(\\pm\\) at random. The outcome \\(0\\) is produced by the measurement together with the update postulate; the state before was \\(\\ket+\\).",
+   "review": "section-6-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Compute \\(\\langle Z\\rangle\\) and \\(\\Delta Z\\) for \\(\\ket\\psi=\\tfrac35\\ket0+\\tfrac45\\ket1\\).",
+   "hints": [
+    "\\(\\langle Z\\rangle=p(0)-p(1)\\)."
+   ],
+   "answer": "\\(\\langle Z\\rangle=\\tfrac9{25}-\\tfrac{16}{25}=-\\tfrac7{25}\\). \\((\\Delta Z)^2=1-\\tfrac{49}{625}=\\tfrac{576}{625}\\), so \\(\\Delta Z=\\tfrac{24}{25}\\).",
+   "review": "section-6-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Measure \\(A=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}+\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}=X+Z\\) on \\(\\ket0\\). Give the outcomes and their probabilities.",
+   "hints": [
+    "\\(X+Z=\\sqrt2\\,\\hat n\\cdot\\vec\\sigma\\) with \\(\\hat n=(1,0,1)/\\sqrt2\\).",
+    "Use the axis formula with \\(\\vec r=(0,0,1)\\)."
+   ],
+   "answer": "The eigenvalues are \\(\\pm\\sqrt2\\). With \\(\\vec r\\cdot\\hat n=\\tfrac1{\\sqrt2}\\), \\(p(+\\sqrt2)=\\tfrac12(1+\\tfrac1{\\sqrt2})\\approx0.854\\) and \\(p(-\\sqrt2)\\approx0.146\\). Check: \\(\\langle A\\rangle=\\sqrt2(0.854-0.146)=1=\\bra0(X+Z)\\ket0\\).",
+   "review": "section-6-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Show that \\(p(+1)\\) for measuring \\(\\hat m\\cdot\\vec\\sigma\\) is the same for \\(\\vec r\\) and for any \\(\\vec r\\,'\\) obtained by rotating \\(\\vec r\\) about \\(\\hat m\\).",
+   "hints": [
+    "The probability depends only on \\(\\vec r\\cdot\\hat m\\)."
+   ],
+   "answer": "Rotation about \\(\\hat m\\) preserves the component along \\(\\hat m\\), so \\(\\vec r\\,'\\cdot\\hat m=\\vec r\\cdot\\hat m\\) and \\(p(\\pm1)=\\tfrac12(1\\pm\\vec r\\cdot\\hat m)\\) is unchanged. This is why precession about \\(z\\) is invisible to \\(Z\\) measurements (Chapter 7).",
+   "review": "section-6-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Check the Robertson relation for \\(X\\) and \\(Z\\) on \\(\\ket{+i}\\).",
+   "hints": [
+    "\\([X,Z]=-2iY\\) and \\(\\langle Y\\rangle=1\\) on \\(\\ket{+i}\\)."
+   ],
+   "answer": "\\(\\Delta X=\\Delta Z=1\\) since \\(r_x=r_z=0\\). The bound is \\(\\tfrac12\\lvert\\langle-2iY\\rangle\\rvert=\\lvert r_y\\rvert=1\\). Equality.",
+   "review": "section-6-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student concludes from the uncertainty relation that \\(\\Delta X\\,\\Delta Z>0\\) for every qubit state. Is that right?",
+   "hints": [
+    "Try \\(\\ket0\\)."
+   ],
+   "answer": "No. For \\(\\ket0\\), \\(\\Delta Z=0\\) and \\(\\Delta X=1\\), so the product is \\(0\\); the bound \\(\\lvert r_y\\rvert\\) is \\(0\\) too. The relation forbids both being zero only when \\(\\langle[X,Z]\\rangle\\ne0\\). Here a different argument applies: no state is an eigenvector of both, so they can never both be zero.",
+   "review": "section-6-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Find the best probability of guessing correctly which of \\(\\ket0\\) and \\(\\ket1\\) was sent, and which of \\(\\ket0\\) and \\(\\ket+\\) was sent, if you are restricted to measuring in the \\(Z\\) basis and the priors are equal.",
+   "hints": [
+    "For the second pair, use outcome \\(1\\) as evidence for \\(\\ket+\\)."
+   ],
+   "answer": "\\(\\ket0\\) and \\(\\ket1\\) are orthogonal: success \\(1\\). For \\(\\ket0\\) versus \\(\\ket+\\) the best \\(Z\\)-basis strategy is the one in the Check of Section 6.3, success \\(\\tfrac34\\). Measuring in a basis halfway between does better (about \\(0.854\\)); certainty is impossible because the states are not orthogonal.",
+   "review": "section-6-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that the probability of outcome \\(\\lambda\\) does not change if a global phase is applied, but that the post-measurement state of a degenerate measurement can depend on relative phases inside the eigenspace.",
+   "hints": [
+    "Use \\(P_\\lambda(e^{i\\gamma}\\ket\\psi)=e^{i\\gamma}P_\\lambda\\ket\\psi\\).",
+    "Consider \\(P=\\ketbra11+\\ketbra22\\) on a qutrit."
+   ],
+   "answer": "\\(\\lVert P_\\lambda e^{i\\gamma}\\psi\\rVert=\\lVert P_\\lambda\\psi\\rVert\\). For the qutrit projector \\(P=\\ketbra11+\\ketbra22\\), the states \\(\\tfrac1{\\sqrt3}(\\ket0+\\ket1\\pm\\ket2)\\) give the same probability \\(\\tfrac23\\) for outcome \\(P\\), but leave \\(\\tfrac1{\\sqrt2}(\\ket1\\pm\\ket2)\\), two orthogonal states. A coarse measurement preserves coherence within the eigenspace.",
+   "review": "section-6-2"
+  }
+ ],
+ "07-dynamics": [
+  {
+   "kind": "Quick check",
+   "question": "Show that \\(HZH=X\\) means that \\(H\\) followed by a \\(Z\\) measurement is an \\(X\\) measurement.",
+   "hints": [
+    "\\(\\lvert\\bra kH\\ket\\psi\\rvert^2=\\lvert\\braket{Hk}{\\psi}\\rvert^2\\)."
+   ],
+   "answer": "The outcome probabilities are \\(\\lvert\\bra k H\\ket\\psi\\rvert^2=\\lvert\\braket{Hk}\\psi\\rvert^2\\), and \\(H\\ket0=\\ket+\\), \\(H\\ket1=\\ket-\\). So the outcomes are those of the \\(X\\) basis. In operator form, \\(H^\\dagger ZH=X\\).",
+   "review": "section-7-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Find the axis and angle of the rotation performed by \\(S=\\operatorname{diag}(1,i)\\) on the Bloch sphere.",
+   "hints": [
+    "Factor out a global phase so that the eigenvalues are \\(e^{\\mp i\\theta/2}\\)."
+   ],
+   "answer": "\\(S=e^{i\\pi/4}\\operatorname{diag}(e^{-i\\pi/4},e^{i\\pi/4})=e^{i\\pi/4}R_z(\\pi/2)\\): a quarter turn about \\(z\\). It sends \\(\\ket+\\) to \\(\\ket{+i}\\), as expected.",
+   "review": "section-7-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student argues that measurement is just a very fast unitary that sends every state to a basis state. Why can no unitary do that?",
+   "hints": [
+    "What would it do to two different states that end at the same basis state?"
+   ],
+   "answer": "A unitary preserves inner products. If it sent \\(\\ket0\\) and \\(\\ket+\\) both to \\(\\ket0\\), it would map states with overlap \\(\\tfrac1{\\sqrt2}\\) to states with overlap \\(1\\). Unitaries are one-to-one; the measurement update is not.",
+   "review": "section-7-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "\\(H=\\hbar\\omega\\ketbra11\\). Write \\(U(t)\\) and the state at time \\(t\\) starting from \\(\\ket+\\).",
+   "hints": [
+    "The Hamiltonian is already diagonal."
+   ],
+   "answer": "\\(U(t)=\\ketbra00+e^{-i\\omega t}\\ketbra11\\), so \\(\\ket{\\psi(t)}=\\tfrac1{\\sqrt2}(\\ket0+e^{-i\\omega t}\\ket1)\\). It differs from \\(\\tfrac{\\hbar\\omega}2Z\\) by the constant \\(\\tfrac{\\hbar\\omega}2I\\), which only adds a global phase.",
+   "review": "section-7-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "A qubit has \\(H=\\tfrac{\\hbar\\omega}2X\\) and starts in \\(\\ket0\\). Find \\(p_1(t)\\) and the time of the first full flip.",
+   "hints": [
+    "\\(U(t)=\\cos\\frac{\\omega t}2I-i\\sin\\frac{\\omega t}2X\\)."
+   ],
+   "answer": "\\(U(t)\\ket0=\\cos\\frac{\\omega t}2\\ket0-i\\sin\\frac{\\omega t}2\\ket1\\), so \\(p_1(t)=\\sin^2\\frac{\\omega t}2\\). The first flip is at \\(t=\\pi/\\omega\\): Rabi's formula with \\(\\Delta=0\\).",
+   "review": "section-7-2"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says that a stationary state is one in which nothing happens, so the state vector \\(e^{-iEt/\\hbar}\\ket E\\) must be constant. Is the vector constant?",
+   "hints": [
+    "Look at the phase factor."
+   ],
+   "answer": "The vector turns its global phase in time; the state, which ignores global phases, does not change. Its probabilities for every measurement are constant. Superpositions of different energies are not stationary because the relative phase changes.",
+   "review": "section-7-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "In Figure 7.1, with the axis tilted \\(30^\\circ\\) from \\(z\\), what is the largest probability of reaching \\(\\ket1\\) from \\(\\ket0\\)? What detuning ratio \\(\\Delta/\\Omega\\) does this correspond to?",
+   "hints": [
+    "Largest probability \\(\\sin^2a\\); \\(\\tan a=\\Omega/\\Delta\\)."
+   ],
+   "answer": "\\(\\sin^230^\\circ=\\tfrac14\\). \\(\\tan30^\\circ=\\Omega/\\Delta\\) gives \\(\\Delta/\\Omega=\\sqrt3\\).",
+   "review": "section-7-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Using the Heisenberg equation, find \\(\\langle Z\\rangle(t)\\) for \\(H=\\tfrac{\\hbar\\Omega}2X\\) and initial state \\(\\ket0\\).",
+   "hints": [
+    "\\(\\dot Z=\\tfrac{i\\Omega}2[X,Z]\\) and \\(\\dot Y=\\tfrac{i\\Omega}2[X,Y]\\).",
+    "\\([X,Z]=-2iY\\), \\([X,Y]=2iZ\\)."
+   ],
+   "answer": "\\(\\dot Z=\\Omega Y\\) and \\(\\dot Y=-\\Omega Z\\), so \\(\\langle Z\\rangle\\) obeys \\(\\ddot z=-\\Omega^2z\\) with \\(z(0)=1\\), \\(\\dot z(0)=\\Omega\\langle Y\\rangle(0)=0\\). Hence \\(\\langle Z\\rangle=\\cos\\Omega t\\) and \\(p_1=\\tfrac12(1-\\cos\\Omega t)=\\sin^2\\frac{\\Omega t}2\\), matching Rabi's formula.",
+   "review": "section-7-3"
+  },
+  {
+   "kind": "Quick check",
+   "question": "What pulse duration on resonance turns \\(\\ket0\\) into \\(\\tfrac1{\\sqrt2}(\\ket0-i\\ket1)\\)?",
+   "hints": [
+    "Half of a \\(\\pi\\) pulse."
+   ],
+   "answer": "\\(t=\\pi/(2\\Omega)\\), a \\(\\pi/2\\) pulse: \\(\\cos\\frac\\pi4\\ket0-i\\sin\\frac\\pi4\\ket1\\).",
+   "review": "section-7-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Ramsey's method: apply a \\(\\pi/2\\) pulse about \\(x\\), wait a time \\(\\tau\\) under \\(H=\\tfrac{\\hbar\\delta}2Z\\), apply a second \\(\\pi/2\\) pulse, and measure. Show that \\(p_1=\\cos^2(\\delta\\tau/2)\\).",
+   "hints": [
+    "After the first pulse the state is on the equator at \\(\\varphi=-90^\\circ\\).",
+    "The wait rotates it about \\(z\\) by \\(\\delta\\tau\\); the second pulse turns the equator into a meridian."
+   ],
+   "answer": "After the first pulse \\(\\vec r=(0,-1,0)\\). Waiting rotates it to \\((\\sin\\delta\\tau,-\\cos\\delta\\tau,0)\\). A quarter turn about \\(x\\) sends \\((x,y,z)\\) to \\((x,-z,y)\\), giving \\((\\sin\\delta\\tau,0,-\\cos\\delta\\tau)\\). Then \\(p_1=\\tfrac12(1-r_z)=\\tfrac12(1+\\cos\\delta\\tau)=\\cos^2\\frac{\\delta\\tau}2\\). The fringe measures the frequency offset \\(\\delta\\); atomic clocks use it.",
+   "review": "section-7-3"
+  }
+ ],
+ "08-composite": [
+  {
+   "kind": "Quick check",
+   "question": "Compute \\(\\ket+\\otimes\\ket{-i}\\) as a column.",
+   "hints": [
+    "Each entry of the first column times the whole second column."
+   ],
+   "answer": "\\(\\tfrac1{\\sqrt2}(1,1)^{\\mathsf T}\\otimes\\tfrac1{\\sqrt2}(1,-i)^{\\mathsf T}=\\tfrac12(1,-i,1,-i)^{\\mathsf T}\\).",
+   "review": "section-8-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Write the \\(4\\times4\\) matrices of \\(Z\\otimes I\\) and \\(I\\otimes Z\\), and of \\(\\mathrm{CNOT}\\).",
+   "hints": [
+    "Block form: replace each entry of the first factor by that entry times the second."
+   ],
+   "answer": "\\(Z\\otimes I=\\operatorname{diag}(1,1,-1,-1)\\), \\(I\\otimes Z=\\operatorname{diag}(1,-1,1,-1)\\). \\(\\mathrm{CNOT}=\\begin{pmatrix}I&0\\\\0&X\\end{pmatrix}\\), with \\(2\\times2\\) blocks: it swaps the last two basis states \\(\\ket{10},\\ket{11}\\).",
+   "review": "section-8-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says that \\(\\ket{\\Phi^+}\\) is a product state because \\(\\ket{00}\\) and \\(\\ket{11}\\) are both products. What is wrong?",
+   "hints": [
+    "Is a sum of products a product?"
+   ],
+   "answer": "Being a product is not preserved by addition. \\(\\ket{00}+\\ket{11}\\) has amplitude matrix \\(\\tfrac1{\\sqrt2}I\\), of rank two, so it is entangled. Every state is a sum of products; entanglement means no single product suffices.",
+   "review": "section-8-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "For which \\(t\\) is \\(\\tfrac1{\\sqrt{2+t^2}}(\\ket{00}+\\ket{01}+t\\ket{10})\\) entangled? (Add \\(\\ket{11}\\) with coefficient zero.)",
+   "hints": [
+    "Compute \\(M_{00}M_{11}-M_{01}M_{10}\\)."
+   ],
+   "answer": "The determinant is \\(1\\cdot0-1\\cdot t=-t\\). The state is a product exactly when \\(t=0\\), where it is \\(\\ket0\\ket+\\).",
+   "review": "section-8-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that \\(\\ket{\\Psi^-}\\) is unchanged, up to a global phase, by \\(U\\otimes U\\) for every single-qubit unitary \\(U\\).",
+   "hints": [
+    "\\(\\ket{\\Psi^-}\\) spans the antisymmetric subspace: the vectors that change sign under swapping the qubits.",
+    "Use \\(\\det U\\)."
+   ],
+   "answer": "The antisymmetric subspace is one-dimensional and \\(U\\otimes U\\) commutes with the swap, so it maps \\(\\ket{\\Psi^-}\\) to a multiple of itself. Computing: \\((U\\otimes U)(\\ket{01}-\\ket{10})=U\\ket0U\\ket1-U\\ket1U\\ket0\\), which expands to \\((U_{00}U_{11}-U_{01}U_{10})(\\ket{01}-\\ket{10})\\). The factor is \\(\\det U\\), of modulus one. So \\(\\ket{\\Psi^-}\\) gives opposite results on both qubits along every common axis.",
+   "review": "section-8-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Find the Schmidt coefficients of \\(\\tfrac1{\\sqrt2}\\ket0\\ket0+\\tfrac12\\ket1\\ket0+\\tfrac12\\ket1\\ket1\\).",
+   "hints": [
+    "Compute \\(M^\\dagger M\\) with \\(M=\\begin{pmatrix}1/\\sqrt2&0\\\\1/2&1/2\\end{pmatrix}\\)."
+   ],
+   "answer": "\\(M^\\dagger M=\\begin{pmatrix}3/4&1/4\\\\1/4&1/4\\end{pmatrix}\\), with trace \\(1\\) and determinant \\(\\tfrac18\\). Its eigenvalues \\(\\tfrac12\\pm\\tfrac{\\sqrt2}4\\approx0.854,0.146\\) are the Schmidt weights \\(\\lambda_i^2\\).",
+   "review": "section-8-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Two parties share \\(\\ket{\\Phi^+}\\). \\(A\\) measures \\(Z\\) and \\(B\\) measures \\(X\\). Show that the four outcome pairs are equally likely.",
+   "hints": [
+    "Expand \\(\\ket{\\Phi^+}\\) with \\(B\\)'s qubit in the \\(X\\) basis."
+   ],
+   "answer": "\\(\\ket{\\Phi^+}=\\tfrac1{\\sqrt2}(\\ket0\\ket0+\\ket1\\ket1)=\\tfrac12\\bigl(\\ket0(\\ket++\\ket-)+\\ket1(\\ket+-\\ket-)\\bigr)\\). Each of the four terms \\(\\ket a\\ket\\pm\\) has amplitude of modulus \\(\\tfrac12\\), probability \\(\\tfrac14\\). In mismatched bases the results are uncorrelated.",
+   "review": "section-8-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student argues: when \\(A\\) measures \\(\\ket{\\Phi^+}\\) and gets \\(0\\), \\(B\\)'s qubit becomes \\(\\ket0\\) instantly, so \\(A\\) can send a bit by choosing whether to measure. Why does this fail?",
+   "hints": [
+    "What does \\(B\\) see on average if \\(A\\) measures, compared with not measuring?"
+   ],
+   "answer": "Without knowing \\(A\\)'s outcome, \\(B\\) has \\(\\ket0\\) or \\(\\ket1\\) with probability \\(\\tfrac12\\) each, which gives exactly the same statistics for every measurement as the untouched half of \\(\\ket{\\Phi^+}\\). The no-signalling theorem says this always holds. The correlation appears only when records are compared.",
+   "review": "section-8-3"
+  },
+  {
+   "kind": "Quick check",
+   "question": "How many real parameters describe the pure states of two qubits, and how many describe pairs of single-qubit states?",
+   "hints": [
+    "Count as for one qubit: complex amplitudes minus normalisation and phase."
+   ],
+   "answer": "Two qubits: \\(8-2=6\\). A pair of single-qubit states: \\(2+2=4\\). The product states form a small subset of all states.",
+   "review": "section-8-1"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that the Schmidt rank of \\(\\ket\\Psi\\) cannot be changed by local unitaries \\(U\\otimes V\\), and that \\(\\ket{\\Phi^+}\\) can be turned into every Bell state by a unitary on \\(A\\) alone.",
+   "hints": [
+    "\\(U\\otimes V\\) changes the amplitude matrix to \\(UMV^{\\mathsf T}\\).",
+    "Use the Pauli gates."
+   ],
+   "answer": "\\((U\\otimes V)\\ket\\Psi\\) has amplitude matrix \\(UMV^{\\mathsf T}\\), and multiplying by invertible matrices preserves rank (and, for unitaries, singular values). The Bell basis proposition gives the second claim: \\(I,Z,X,XZ\\) on \\(A\\) produce \\(\\ket{\\Phi^+},\\ket{\\Phi^-},\\ket{\\Psi^+},\\ket{\\Psi^-}\\) up to sign. This is superdense coding: two classical bits chosen by \\(A\\)'s operation.",
+   "review": "section-8-3"
+  }
+ ],
+ "09-density": [
+  {
+   "kind": "Quick check",
+   "question": "Write the density matrix of the ensemble \\(\\{\\tfrac13,\\ket0;\\ \\tfrac23,\\ket+\\}\\) and its Bloch vector.",
+   "hints": [
+    "Average the Bloch vectors \\((0,0,1)\\) and \\((1,0,0)\\)."
+   ],
+   "answer": "\\(\\vec r=(\\tfrac23,0,\\tfrac13)\\), so \\(\\rho=\\tfrac12\\begin{pmatrix}4/3&2/3\\\\2/3&2/3\\end{pmatrix}=\\begin{pmatrix}2/3&1/3\\\\1/3&1/3\\end{pmatrix}\\). Check: \\(\\tfrac13\\ketbra00+\\tfrac23\\cdot\\tfrac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}\\) gives the same.",
+   "review": "section-9-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student writes the equal mixture of \\(\\ket0\\) and \\(\\ket1\\) as the state \\(\\tfrac1{\\sqrt2}(\\ket0+\\ket1)\\). What is the difference?",
+   "hints": [
+    "Compare measurements in the \\(X\\) basis."
+   ],
+   "answer": "The superposition is \\(\\ket+\\), a pure state with \\(p(+)=1\\) in the \\(X\\) basis. The mixture is \\(\\tfrac12I\\), with \\(p(+)=\\tfrac12\\). In the \\(Z\\) basis they agree; the off-diagonal entries \\(\\tfrac12\\) of \\(\\ketbra++\\), the coherences, distinguish them.",
+   "review": "section-9-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that \\(\\rho=\\begin{pmatrix}a&b\\\\ \\bar b&1-a\\end{pmatrix}\\) is a density matrix if and only if \\(0\\le a\\le1\\) and \\(\\lvert b\\rvert^2\\le a(1-a)\\).",
+   "hints": [
+    "A Hermitian \\(2\\times2\\) matrix is positive iff its trace and determinant are nonnegative."
+   ],
+   "answer": "The trace is \\(1\\). Both eigenvalues are nonnegative exactly when their product, the determinant \\(a(1-a)-\\lvert b\\rvert^2\\), is nonnegative (their sum is \\(1\\)). That implies \\(a(1-a)\\ge0\\), so \\(0\\le a\\le1\\). In Bloch terms it is \\(\\lvert\\vec r\\rvert\\le1\\).",
+   "review": "section-9-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Find the eigenvalues and purity of \\(\\rho=\\begin{pmatrix}0.7&0.2\\\\0.2&0.3\\end{pmatrix}\\).",
+   "hints": [
+    "\\(\\vec r=(0.4,0,0.4)\\)."
+   ],
+   "answer": "\\(\\lvert\\vec r\\rvert=0.4\\sqrt2\\approx0.566\\), so the eigenvalues are \\(\\tfrac12(1\\pm0.566)\\approx0.783,0.217\\), and \\(\\tr\\rho^2=\\tfrac12(1+0.32)=0.66\\).",
+   "review": "section-9-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Find two different two-state ensembles of pure states for \\(\\rho=\\tfrac34\\ketbra00+\\tfrac14\\ketbra11\\), and show that no ensemble of two equatorial states gives it.",
+   "hints": [
+    "\\(\\vec r=(0,0,\\tfrac12)\\). Which chords of the ball pass through it?",
+    "A chord joining two equatorial points stays in the equatorial plane."
+   ],
+   "answer": "The eigen-ensemble \\(\\{\\tfrac34,\\ket0;\\tfrac14,\\ket1\\}\\) is one. Another uses the chord from \\(\\ket0\\) through \\((0,0,\\tfrac12)\\): it is the vertical diameter, the same ensemble. A different one: the horizontal chord through \\((0,0,\\tfrac12)\\) joins \\((\\pm\\tfrac{\\sqrt3}2,0,\\tfrac12)\\), each with weight \\(\\tfrac12\\). An ensemble of two equatorial states is impossible: any mixture of points with \\(r_z=0\\) has \\(r_z=0\\), not \\(\\tfrac12\\).",
+   "review": "section-9-2"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says that a state with purity \\(\\tfrac12\\) on a qutrit is maximally mixed. Is it?",
+   "hints": [
+    "What is the smallest purity in dimension three?"
+   ],
+   "answer": "No. On \\(\\mathbb C^3\\) the minimum purity is \\(\\tfrac13\\), at \\(I/3\\). Purity \\(\\tfrac12\\) is achieved, for example, by \\(\\tfrac12(\\ketbra00+\\ketbra11)\\), which is maximally mixed only on a two-dimensional subspace.",
+   "review": "section-9-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Compute \\(\\rho_A\\) and \\(\\rho_B\\) for \\(\\tfrac{\\sqrt3}2\\ket{00}+\\tfrac12\\ket{11}\\) and their Bloch vectors.",
+   "hints": [
+    "The state is already in Schmidt form."
+   ],
+   "answer": "\\(\\rho_A=\\rho_B=\\tfrac34\\ketbra00+\\tfrac14\\ketbra11\\), with Bloch vector \\((0,0,\\tfrac12)\\), of length \\(\\lambda_1^2-\\lambda_2^2=\\tfrac12\\), as Figure 8.2 shows for this preset.",
+   "review": "section-9-3"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that \\(\\tr_B\\) of \\(\\ketbra{\\Psi^-}{\\Psi^-}\\) is \\(\\tfrac12I\\) by using \\(MM^\\dagger\\).",
+   "hints": [
+    "\\(M=\\tfrac1{\\sqrt2}\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\)."
+   ],
+   "answer": "\\(MM^\\dagger=\\tfrac12\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}=\\tfrac12I\\). Every Bell state has maximally mixed halves.",
+   "review": "section-9-3"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student says: \\(\\rho_A\\) and \\(\\rho_B\\) determine the joint state \\(\\rho_{AB}\\). Give two joint states with the same reduced states.",
+   "hints": [
+    "Compare a Bell state with a product of mixed states."
+   ],
+   "answer": "\\(\\ketbra{\\Phi^+}{\\Phi^+}\\) and \\(\\tfrac I2\\otimes\\tfrac I2\\) both have \\(\\rho_A=\\rho_B=\\tfrac I2\\). The first is pure and perfectly correlated in every basis; the second is uncorrelated. The correlations live in the joint state only.",
+   "review": "section-9-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Show that two purifications \\(\\ket\\Psi,\\ket{\\Psi'}\\in\\mathcal H_A\\otimes\\mathcal H_R\\) of the same \\(\\rho\\) are related by a unitary on \\(R\\) alone.",
+   "hints": [
+    "Write both in Schmidt form; the Schmidt weights and the \\(A\\)-vectors can be taken from the eigen-decomposition of \\(\\rho\\).",
+    "Map one set of \\(R\\)-vectors to the other."
+   ],
+   "answer": "Both have Schmidt forms \\(\\sum_k\\sqrt{\\mu_k}\\ket{e_k}\\ket{f_k}\\) and \\(\\sum_k\\sqrt{\\mu_k}\\ket{e_k}\\ket{f'_k}\\) with the same \\(\\mu_k\\) and \\(\\ket{e_k}\\) (for a degenerate eigenvalue, rotate the \\(e\\)'s within the eigenspace and compensate on \\(R\\)). A unitary \\(V\\) on \\(R\\) with \\(V\\ket{f_k}=\\ket{f'_k}\\), extended to the whole space, gives \\((I\\otimes V)\\ket\\Psi=\\ket{\\Psi'}\\). Whoever holds \\(R\\) can switch between all purifications.",
+   "review": "section-9-3"
+  }
+ ],
+ "10-operations": [
+  {
+   "kind": "Quick check",
+   "question": "Check that \\(E_0=\\tfrac12\\ketbra00\\), \\(E_1=\\tfrac12\\ketbra11\\), \\(E_+=\\tfrac12\\ketbra++\\), \\(E_-=\\tfrac12\\ketbra--\\) is a POVM and describe it physically.",
+   "hints": [
+    "Sum the effects in pairs."
+   ],
+   "answer": "\\(E_0+E_1=\\tfrac12I\\) and \\(E_++E_-=\\tfrac12I\\), so the sum is \\(I\\), and each is positive. It is a fair coin choosing between a \\(Z\\) and an \\(X\\) measurement, with the outcome reported together with the basis.",
+   "review": "section-10-1"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "For the trine POVM, compute the outcome probabilities on \\(\\ket0\\) and on \\(\\ket1\\).",
+   "hints": [
+    "\\(p(k)=\\tfrac13(1+\\vec r\\cdot\\vec n_k)\\) with \\(\\vec n_k\\) at \\(0^\\circ,120^\\circ,240^\\circ\\) from \\(z\\)."
+   ],
+   "answer": "For \\(\\ket0\\), \\(\\vec r\\cdot\\vec n_k=1,-\\tfrac12,-\\tfrac12\\), so \\(p=\\tfrac23,\\tfrac16,\\tfrac16\\). For \\(\\ket1\\), \\(\\vec r\\cdot\\vec n_k=-1,\\tfrac12,\\tfrac12\\), so \\(p=0,\\tfrac12,\\tfrac12\\). Outcome \\(1\\) excludes \\(\\ket1\\) with certainty.",
+   "review": "section-10-1"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student thinks that because a POVM on a qubit can have three outcomes, it can also distinguish three states perfectly. Why not?",
+   "hints": [
+    "Perfect distinction needs \\(\\tr(E_k\\rho_j)=\\delta_{kj}\\)."
+   ],
+   "answer": "If \\(\\tr(E_k\\ketbra{\\psi_j}{\\psi_j})=\\delta_{kj}\\), then \\(E_k\\ket{\\psi_j}=0\\) for \\(j\\ne k\\) while \\(\\bra{\\psi_k}E_k\\ket{\\psi_k}=1\\). With \\(E_k\\le I\\) this forces \\(E_k\\ket{\\psi_k}=\\ket{\\psi_k}\\) and the states to be orthogonal (as in Chapter 6). A qubit has at most two orthogonal states.",
+   "review": "section-10-1"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Is \\(\\rho\\mapsto\\tfrac12(\\rho+X\\rho X)\\) a channel? What does it do to the Bloch ball?",
+   "hints": [
+    "Kraus operators \\(\\tfrac1{\\sqrt2}I\\), \\(\\tfrac1{\\sqrt2}X\\)."
+   ],
+   "answer": "Yes: \\(\\tfrac12(I+X^2)=I\\). Conjugation by \\(X\\) flips \\(r_y\\) and \\(r_z\\), so the average keeps \\(r_x\\) and sets \\(r_y=r_z=0\\): it squeezes the ball onto the \\(x\\) axis, dephasing in the \\(X\\) basis.",
+   "review": "section-10-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "Show that the map \\(\\rho\\mapsto\\tr(\\rho)\\,\\sigma\\), which discards the input and prepares a fixed state \\(\\sigma\\), is a channel by giving Kraus operators.",
+   "hints": [
+    "Write \\(\\sigma=\\sum_j s_j\\ketbra{f_j}{f_j}\\) and try \\(K_{jk}=\\sqrt{s_j}\\ketbra{f_j}{e_k}\\)."
+   ],
+   "answer": "\\(\\sum_{j,k}K_{jk}\\rho K_{jk}^\\dagger=\\sum_{j,k}s_j\\ket{f_j}\\bra{e_k}\\rho\\ket{e_k}\\bra{f_j}=\\tr(\\rho)\\sigma\\), and \\(\\sum_{j,k}K_{jk}^\\dagger K_{jk}=\\sum_{j,k}s_j\\ketbra{e_k}{e_k}=I\\). Resetting to \\(\\ket0\\) is the case \\(\\sigma=\\ketbra00\\), possible as a channel though not as a unitary.",
+   "review": "section-10-2"
+  },
+  {
+   "kind": "Misconception",
+   "question": "A student claims that since the transpose maps every density matrix to a density matrix, a qubit can be 'transposed' by some physical device. Explain the obstruction.",
+   "hints": [
+    "Apply the transpose to half of a Bell pair."
+   ],
+   "answer": "Applied to one half of \\(\\ket{\\Phi^+}\\), the transpose produces an operator with eigenvalue \\(-\\tfrac12\\), which is not a state. A physical device acting on one qubit must give a valid joint state whatever the qubit is entangled with, so the transpose is not completely positive and no device implements it.",
+   "review": "section-10-2"
+  },
+  {
+   "kind": "Quick check",
+   "question": "For the environment interaction \\(U=\\mathrm{CNOT}\\) with the environment as target, starting in \\(\\ket0_E\\), what does the system's \\(\\ket+\\) become?",
+   "hints": [
+    "The joint state is \\(\\ket{\\Phi^+}\\)."
+   ],
+   "answer": "\\(\\mathrm{CNOT}\\ket+\\ket0=\\ket{\\Phi^+}\\), and tracing out the environment leaves \\(\\tfrac12I\\): the coherence of \\(\\ket+\\) is gone, while \\(\\ket0\\) and \\(\\ket1\\) are unaffected.",
+   "review": "section-10-2"
+  },
+  {
+   "kind": "Worked problem",
+   "question": "A qubit dephases with \\(p=1-e^{-t/T_2}\\). Starting in \\(\\ket+\\), find the probability of \\(+\\) in an \\(X\\) measurement at time \\(t\\).",
+   "hints": [
+    "\\(r_x\\mapsto(1-p)r_x=e^{-t/T_2}\\)."
+   ],
+   "answer": "\\(\\vec r(t)=(e^{-t/T_2},0,0)\\), so \\(p(+)=\\tfrac12(1+e^{-t/T_2})\\), decaying from \\(1\\) to \\(\\tfrac12\\). Measuring this decay is how \\(T_2\\) is determined.",
+   "review": "section-10-3"
+  },
+  {
+   "kind": "Quick check",
+   "question": "Show that amplitude damping with \\(p=1\\) sends every state to \\(\\ket0\\).",
+   "hints": [
+    "Use the Bloch map."
+   ],
+   "answer": "\\((r_x,r_y,r_z)\\mapsto(0,0,1+0\\cdot r_z)=(0,0,1)\\), the state \\(\\ket0\\). This is the reset channel.",
+   "review": "section-10-3"
+  },
+  {
+   "kind": "Extension",
+   "question": "Compose dephasing \\(\\mathcal D_p\\) with itself. Is the result a dephasing channel, and with what strength? What does this say about continuous dephasing?",
+   "hints": [
+    "The Bloch map multiplies \\(r_x,r_y\\) by \\(1-p\\)."
+   ],
+   "answer": "Two applications multiply \\(r_x,r_y\\) by \\((1-p)^2=1-p'\\) with \\(p'=2p-p^2\\), so the result is \\(\\mathcal D_{p'}\\). Strengths compose multiplicatively in \\(1-p\\), which is why continuous dephasing gives \\(1-p=e^{-t/T_2}\\): an exponential decay of coherence.",
+   "review": "section-10-3"
+  }
+ ]
+}

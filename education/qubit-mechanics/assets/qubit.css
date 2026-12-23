@@ -1,0 +1,107 @@
+/* Qubit Mechanics: statement boxes, proofs and the figures drawn by qm_figures.py and assets/qubit.js.
+   Figures are .book-drawing, which the shared theme keeps light in both themes, so their marks use one fixed
+   palette taken from the light tokens: blue for the first vector or outcome, warm for the second, violet (the
+   colour of the quantum mechanics field) for what is derived from them. */
+
+/* ---------- Statements ---------- */
+.statement-box{margin:1.4em 0;padding:14px 18px;border:1px solid var(--line-strong);border-left:3px solid var(--violet);border-radius:6px;background:var(--surface)}
+.statement-box.postulate{border-left-color:var(--warm)}
+.statement-box .statement-label,.definition-box .definition-label,.example-box .example-label{margin:0 0 6px;font:600 12.5px/1.4 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--heading)}
+.statement-box .qm-kind,.definition-box .qm-kind,.example-box .qm-kind{color:var(--violet);font-weight:700}
+.definition-box .qm-kind{color:var(--blue-strong)}
+.example-box .qm-kind{color:var(--section-heading)}
+.statement-box.postulate .qm-kind{color:var(--warm)}
+.statement-box p{margin:0 0 .75em;line-height:1.65}
+.statement-box>p:last-child,.statement-box>details:last-child{margin-bottom:0}
+.statement-box details.proof{margin-top:.4em}
+.statement-box details.proof>p:last-child::after{content:"∎";float:right;margin-left:1em;color:var(--muted)}
+.ebook .definition-box,.ebook .example-box{margin:1.4em 0}
+.definition-box .definition-label,.example-box .example-label{text-transform:none}
+html[data-theme=dark] .definition-box{background:var(--blue-soft);border-color:var(--line-strong);border-left-color:var(--blue)}
+html[data-theme=dark] .example-box{background:rgba(126,211,196,.06);border-color:var(--line-strong);border-left-color:var(--section-heading)}
+.example-box .problem-solution,.statement-box .problem-solution{margin-top:.4em}
+.statement-box mjx-container[display="true"],.definition-box mjx-container[display="true"],.example-box mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+
+/* ---------- Figures ---------- */
+.qm-figure{--qm-a:#246593;--qm-b:#934d36;--qm-c:#7654b5;--qm-green:#2f7a5b;--qm-ink:#30343b;--qm-muted:#646a71;--qm-line:#d5dce4;--qm-wash:#e9eef5;--qm-paper:#fff}
+.qm-stage{display:flex;justify-content:center}
+.qm-stage .drawing-scroll{width:100%;overflow-x:auto}
+.qm-svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.qm-svg.qm-wide{max-width:700px;min-width:500px}
+.qm-figure .qm-fignum{font-weight:600;color:var(--ink)}
+.qm-svg text{font:15px Georgia,serif;fill:var(--qm-ink)}
+.qm-svg .qm-small{font:12.5px var(--sans);fill:var(--qm-muted)}
+.qm-svg .qm-tiny{font:11px var(--sans);fill:var(--qm-muted)}
+.qm-svg .qm-axis-label{font-size:13px;fill:var(--qm-muted)}
+.qm-svg .qm-count,.qm-svg .qm-entry-text{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;fill:var(--qm-ink)}
+.qm-frame{fill:var(--qm-paper);stroke:var(--qm-line)}
+.qm-grid{stroke:var(--qm-line);stroke-width:1}
+.qm-axis{stroke:var(--qm-muted);stroke-width:1}
+.qm-lattice{stroke:var(--qm-line);stroke-width:1}
+.qm-unit{fill:none;stroke:var(--qm-muted);stroke-width:1;stroke-dasharray:3 4}
+.qm-shaft{stroke-width:2.6;stroke-linecap:round}
+.qm-head{stroke:none}
+.qm-shaft.qm-a{stroke:var(--qm-a)}.qm-head.qm-a,.qm-tip.qm-a,.qm-bar.qm-a,.qm-amp.qm-a{fill:var(--qm-a)}
+.qm-shaft.qm-b{stroke:var(--qm-b)}.qm-head.qm-b,.qm-tip.qm-b,.qm-bar.qm-b,.qm-amp.qm-b{fill:var(--qm-b)}
+.qm-shaft.qm-c{stroke:var(--qm-c)}.qm-head.qm-c,.qm-tip.qm-c,.qm-bar.qm-c{fill:var(--qm-c)}
+.qm-shaft.qm-faint{stroke:var(--qm-muted);opacity:.45}.qm-head.qm-faint{fill:var(--qm-muted);opacity:.45}
+.qm-shaft.qm-basis{stroke:var(--qm-ink);stroke-width:1.6}.qm-head.qm-basis{fill:var(--qm-ink)}
+.qm-shaft.qm-span-arrow{stroke:var(--qm-c);stroke-width:1.6;stroke-dasharray:5 4}.qm-head.qm-span-arrow{fill:var(--qm-c)}
+.qm-bar.qm-ink{fill:var(--qm-muted);opacity:.55}
+.qm-amp{opacity:.85}
+.qm-tag.qm-a text,.qm-tag.qm-a{fill:var(--qm-a);color:var(--qm-a)}
+.qm-tag.qm-b text,.qm-tag.qm-b{fill:var(--qm-b);color:var(--qm-b)}
+.qm-tag.qm-c text,.qm-tag.qm-c{fill:var(--qm-c);color:var(--qm-c)}
+.qm-tag.qm-green text,.qm-tag.qm-green{fill:var(--qm-green);color:var(--qm-green)}
+.qm-tag.qm-faint{opacity:.6}
+.qm-hidden{display:none}
+.qm-arc{fill:none;stroke-width:1.5}.qm-arc.qm-a{stroke:var(--qm-a)}
+.qm-span{stroke:var(--qm-a);stroke-width:1;opacity:.45}
+.qm-perp,.qm-guide{stroke:var(--qm-muted);stroke-width:1;stroke-dasharray:4 4}
+.qm-right{fill:none;stroke:var(--qm-muted);stroke-width:1}
+.qm-cell{fill:var(--qm-c);fill-opacity:.12;stroke:var(--qm-c);stroke-width:1}
+.qm-image{fill:none;stroke:var(--qm-c);stroke-width:1.5;opacity:.6}
+.qm-eigenline{stroke:var(--qm-green);stroke-width:1.5;stroke-dasharray:7 5}
+.qm-sphere{fill:var(--qm-wash);stroke:var(--qm-muted);stroke-width:1.2}
+.qm-sphere-line{fill:none;stroke:var(--qm-muted);stroke-width:1;opacity:.55}
+.qm-sphere-line.is-behind{stroke-dasharray:3 5;opacity:.35}
+.qm-bloch-axis{stroke:var(--qm-muted);stroke-width:1;stroke-dasharray:2 4}
+.qm-origin{fill:var(--qm-muted)}
+.qm-antipode{fill:var(--qm-paper);stroke:var(--qm-muted);stroke-width:1.5}
+.qm-maxis{stroke:var(--qm-ink);stroke-width:3;opacity:.35;stroke-linecap:round}
+.qm-pole{stroke:var(--qm-paper);stroke-width:1.5}.qm-plus{fill:var(--qm-a)}.qm-minus{fill:var(--qm-b)}
+.qm-expect{stroke:var(--qm-ink);stroke-width:1.5;stroke-dasharray:5 3}
+.qm-naxis{stroke:var(--qm-green);stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round}
+.qm-npole{fill:none;stroke:var(--qm-green);stroke-width:2}
+.qm-orbit{fill:none;stroke:var(--qm-a);stroke-width:1.2;stroke-dasharray:2 4;opacity:.8}
+.qm-curve{fill:none;stroke:var(--qm-a);stroke-width:2}
+.qm-now{stroke:var(--qm-muted);stroke-width:1;stroke-dasharray:3 3}
+.qm-cellframe{fill:var(--qm-paper);stroke:var(--qm-line)}
+.qm-chord{stroke:var(--qm-ink);stroke-width:1.4;opacity:.6}
+.qm-eigenchord{stroke:var(--qm-c);stroke-width:1.4;stroke-dasharray:6 4}
+.qm-mix{fill:var(--qm-c);stroke:var(--qm-paper);stroke-width:1.5}
+.qm-bracket{fill:none;stroke:var(--qm-ink);stroke-width:1.4}
+.qm-image-body{fill:var(--qm-c);fill-opacity:.14;stroke:var(--qm-c);stroke-width:1.2}
+.qm-image-line{fill:none;stroke:var(--qm-c);stroke-width:1.2;opacity:.75}
+.qm-col{stroke:var(--qm-line);stroke-width:1}
+.qm-node{fill:var(--qm-paper);stroke:var(--qm-ink);stroke-width:1.5}
+
+/* ---------- Controls: hidden until the script runs; the drawing alone shows the initial state ---------- */
+.qm-controls{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px;font:13.5px/1.4 var(--sans);color:var(--qm-ink)}
+.qm-row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.qm-controls label{display:inline-flex;gap:8px;align-items:center}
+.qm-controls input[type=range]{width:140px;accent-color:var(--qm-a)}
+.qm-controls output{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;min-width:3.6em;color:var(--qm-muted)}
+.qm-controls select,.qm-controls input[type=number]{font:13px var(--sans);padding:2px 4px;border:1px solid var(--qm-line);border-radius:4px;background:var(--qm-paper);color:var(--qm-ink)}
+.qm-controls button{font:13px var(--sans);padding:4px 10px;border:1px solid var(--qm-line);border-radius:4px;background:var(--qm-paper);color:var(--qm-ink);cursor:pointer}
+.qm-controls button:hover{border-color:var(--qm-a);color:var(--qm-a)}
+.qm-controls button[aria-pressed=true]{border-color:var(--qm-a);color:var(--qm-a)}
+.qm-note{color:var(--qm-muted)}
+.qm-matrix{display:inline-flex;align-items:center;gap:6px}
+.qm-matrix-grid{display:inline-grid;grid-template-columns:auto auto;gap:3px;padding:0 6px;border-left:1.5px solid var(--qm-ink);border-right:1.5px solid var(--qm-ink)}
+.qm-matrix-grid input{width:4.2em}
+.qm-readout{margin:6px 0 0;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--qm-muted);min-height:1.5em}
+.qm-steps p{margin:8px 0 0;font:14px/1.55 var(--sans);color:var(--qm-ink)}
+.qm-figure:not(.qm-live) :is(.qm-controls,.qm-readout,.qm-steps){display:none}
+@media (max-width:640px){.qm-controls input[type=range]{width:110px}}
+@media print{.qm-controls,.qm-readout{display:none}.qm-svg.qm-wide{min-width:0}}

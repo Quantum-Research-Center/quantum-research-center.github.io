@@ -1,11 +1,21 @@
 [
   {
+    "title": "Qubit Mechanics",
+    "path": "education/qubit-mechanics/index.html",
+    "format": "Self-paced course · Interactive textbook",
+    "description": "Linear algebra and finite-dimensional quantum mechanics together: complex vector spaces, inner products, operators and the spectral theorem, then qubit states, measurement, dynamics, entanglement, density operators and quantum channels, with interactive figures throughout.",
+    "details": "10 chapters · Definitions, worked examples, theorems with folded proofs · 12 interactive figures · 100 exercises with hints and worked solutions",
+    "prerequisite": "Secondary-school algebra and trigonometry. Complex numbers and matrices are introduced from the beginning; no physics is assumed.",
+    "summary": "The entry course: the linear algebra of quantum mechanics and the postulates of the theory, for qubits and other finite systems.",
+    "level": "basics"
+  },
+  {
     "title": "Quantum Foundations",
     "path": "education/foundations/index.html",
     "format": "Self-paced course · Draft textbook",
     "description": "Develop quantum theory from physical principles, compare alternative theories, and explore measurement, contextuality, entanglement, dynamics, and open systems.",
     "details": "17 draft chapters · Exercises with hints and worked solutions",
-    "prerequisite": "Comfort with vectors, matrices, and probability at the level of a first university course. No prior quantum mechanics required.",
+    "prerequisite": "Qubit Mechanics, or comfort with vectors, matrices, and probability at the level of a first university course.",
     "summary": "Derive quantum theory from physical principles and examine what its assumptions mean.",
     "level": "advanced"
   },
@@ -65,7 +75,7 @@
     "format": "Self-paced course · Interactive textbook",
     "description": "Explore laboratory and thought experiments from single-particle interference to Wigner’s friend, with animated models, explicit assumptions, and quantitative investigations.",
     "details": "24 developed chapters · 24 interactive models · 72 solved problems · Synthetic-data capstone",
-    "prerequisite": "Basic algebra, waves, and probability. Vectors and quantum notation are introduced through examples; later chapters use simple matrices and tensor products.",
+    "prerequisite": "Qubit Mechanics, or basic algebra, waves, and probability. Vectors and quantum notation are introduced through examples; later chapters use simple matrices and tensor products.",
     "summary": "Connect quantum laboratory and thought experiments to predictions, measurements, and evidence.",
     "level": "advanced"
   },
@@ -75,7 +85,7 @@
     "format": "Self-paced course · Draft textbook",
     "description": "The new Euclidean and arithmetic geometry of tensors, developed from tensors as functions on finite index sets, rank and Strassen’s asymptotic spectrum, and applied to quantum states: GHZ states, EPR pairs and the rates at which multipartite entanglement can be converted.",
     "details": "9 chapters drafted · Interactive figures · Map with slide decks · Exercises with hints and worked solutions",
-    "prerequisite": "Linear algebra: bases, linear maps, matrix rank, and determinants. Tensors and their quantum reading are developed from the beginning; familiarity with qubits helps but is not required.",
+    "prerequisite": "Qubit Mechanics, or linear algebra: bases, linear maps, matrix rank, and determinants. Tensors and their quantum reading are developed from the beginning.",
     "summary": "Price diagonal tensors geometrically and apply the new tensor geometry to multipartite entanglement.",
     "level": "advanced"
   },
@@ -85,7 +95,7 @@
     "format": "Self-paced course · Interactive textbook",
     "description": "From logic and reversible computation to quantum states, interference, circuits, and algorithms, ending with what query lower bounds prove about the limits of quantum speedups. Develop the mathematical foundations and explore them through interactive experiments.",
     "details": "10 chapters · Appendices · Assignment and exam with solutions · By Mithilesh Kumar",
-    "prerequisite": "Basic linear algebra. No prior quantum mechanics required.",
+    "prerequisite": "Qubit Mechanics, or basic linear algebra. The course develops the quantum mechanics it uses.",
     "summary": "Build from classical computation to quantum states, circuits, algorithms, and the proved limits of quantum speedups.",
     "level": "basics"
   },
@@ -105,7 +115,7 @@
     "format": "Self-paced course · Draft textbook",
     "description": "Lecture notebooks on quantum programming with Qiskit: state vectors, gates and circuits, teleportation, the Deutsch, Grover, Fourier and phase-estimation algorithms, order finding, transpilation, primitives, Aer, and IBM Runtime.",
     "details": "18 chapters, one per notebook · Every code cell run, notebooks downloadable · By Mithilesh Kumar",
-    "prerequisite": "Basic linear algebra and Python. The postulates of quantum mechanics and Dirac notation are reviewed in Chapters 1 and 2.",
+    "prerequisite": "Qubit Mechanics, or basic linear algebra, and Python. The postulates of quantum mechanics and Dirac notation are reviewed in Chapters 1 and 2.",
     "summary": "Quantum programming with Qiskit, from state vectors to IBM hardware, as lecture notebooks.",
     "level": "basics"
   },
@@ -115,7 +125,7 @@
     "format": "Self-paced course · Draft textbook",
     "description": "From distinguishable messages and classical information to quantum states, entanglement, compression, error correction, communication, and cryptography. Develop the necessary mathematics through concrete information-processing tasks.",
     "details": "16 developed chapters · Worked examples and solved problems · By Mithilesh Kumar",
-    "prerequisite": "No prior quantum mechanics, information theory, or linear algebra course required. Mathematics is developed in context.",
+    "prerequisite": "Qubit Mechanics, or a willingness to learn linear algebra in context. No prior information theory required.",
     "summary": "Study quantum states, entanglement, and the limits of communication.",
     "level": "basics"
   },
