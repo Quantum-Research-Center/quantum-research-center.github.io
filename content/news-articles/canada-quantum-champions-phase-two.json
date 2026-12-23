@@ -1,0 +1,132 @@
+{
+  "slug": "canada-quantum-champions-phase-two",
+  "title": "Canada proposes up to $200 million for a second phase of its Quantum Champions Program",
+  "summary": "Canada's industry department has announced a proposed second phase of the Canadian Quantum Champions Program, with up to $200 million in contributions for quantum computing companies that complete the first phase. Intake is expected to begin in early 2027. The release names no milestones or technical targets, and the money is a proposal, not signed agreements.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: four small panels showing different qubit hardware, a superconducting grid, a bosonic oscillator, spins linked by light and a photonic loop, wired through one benchmarking gauge, with an arrow to a larger dashed panel of encoded qubit blocks."
+  },
+  "key_points": [
+    "On 21 December 2026 Innovation, Science and Economic Development Canada announced Phase 2 of the Canadian Quantum Champions Program, with up to $200 million (Canadian) in proposed contributions.",
+    "Only companies that successfully complete Phase 1 and meet eligibility requirements will be invited to apply; Phase 1, announced in December 2025, signed agreements of up to $23 million each with Anyon Systems, Nord Quantique, Photonic and Xanadu.",
+    "Intake, assessment of proposals and negotiation of contribution agreements are expected to begin in early 2027.",
+    "The government presents the programme as part of its Defence Industrial Strategy, aimed at keeping leading quantum computing companies in Canada as they work toward fault-tolerant machines.",
+    "No technical milestones, performance targets or allocation between companies were published, and no Phase 2 agreement has yet been signed."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-23",
+  "status": "published",
+  "topic": "government",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "On 21 December 2026 Innovation, Science and Economic Development Canada (ISED) announced that the Canadian Quantum Champions Program will advance to a second phase. The release, issued for Evan Solomon, Minister of Artificial Intelligence and Digital Innovation, and Mélanie Joly, Minister of Industry, says the government intends to provide up to $200 million in proposed contributions through Phase 2. All amounts are in Canadian dollars; Quantum Computing Report converts the total to about US$139 million.",
+        "Eligibility is narrow: only companies that successfully complete Phase 1 and meet eligibility requirements will be invited to apply. The release expects intake, proposal assessments and negotiation of contribution agreements to begin in early 2027. It states the purpose as helping to retain and support leading Canadian quantum computing companies as they move toward fault-tolerant quantum computing, and calls the programme a key initiative under Canada's Defence Industrial Strategy. Joly is quoted as saying that Canada's economic security depends on its ability to develop and control critical technologies."
+      ],
+      "stats": [
+        {
+          "value": "≤$200M",
+          "label": "proposed Phase 2 contributions (CAD)"
+        },
+        {
+          "value": "≤$92M",
+          "label": "Phase 1, four agreements (CAD)"
+        },
+        {
+          "value": "4",
+          "label": "Phase 1 companies"
+        },
+        {
+          "value": "early 2027",
+          "label": "expected start of Phase 2 intake"
+        }
+      ],
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "What Phase 1 set up",
+      "paragraphs": [
+        "Phase 1 was announced on 15 December 2025. ISED signed agreements of up to $23 million each, up to $92 million in total, with four Canadian-headquartered firms: Anyon Systems, Nord Quantique, Photonic and Xanadu Quantum Technologies. The money came from a $334.3 million, five-year quantum allocation in Budget 2025, and the stated aim was to accelerate the development of fault-tolerant quantum computers that demonstrate industrial application.",
+        "The four pursue different hardware: superconducting circuits at Anyon, error-correcting bosonic states in microwave cavities at Nord Quantique, spin qubits in silicon linked by light at Photonic, and photonic circuits at Xanadu. The same release said the National Research Council of Canada would set up a Benchmarking Quantum Platform initiative to carry out expert assessment of the companies' technologies, working with them, and that details of later phases, including funding, milestones and requirements, would be provided as the programme advanced."
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Phase 1",
+          "Phase 2 (proposed)"
+        ],
+        "rows": [
+          [
+            "Announced",
+            "15 December 2025",
+            "21 December 2026"
+          ],
+          [
+            "Amount",
+            "Up to $92M, up to $23M per firm",
+            "Up to $200M in proposed contributions"
+          ],
+          [
+            "Recipients",
+            "Anyon Systems, Nord Quantique, Photonic, Xanadu",
+            "By invitation, only firms that complete Phase 1 and are eligible"
+          ],
+          [
+            "Status",
+            "Agreements signed",
+            "Intake and negotiation expected from early 2027"
+          ],
+          [
+            "Assessment",
+            "NRC Benchmarking Quantum Platform initiative",
+            "Not described in the release"
+          ]
+        ],
+        "caption": "The two phases as stated in ISED's releases of 15 December 2025 and 21 December 2026. Amounts in Canadian dollars."
+      },
+      "source_refs": [
+        2,
+        1
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "The announcement is an intention to fund, not a commitment to particular companies. The $200 million is described as proposed contributions, the amount for each firm is not stated, and the agreements will only be negotiated next year. Whether all four Phase 1 firms qualify depends on how completing Phase 1 is judged, and the new release does not say what that judgement involves or what Phase 2 must deliver. The Phase 1 release had promised that milestones would be set out later; the Phase 2 release does not set them out.",
+        "The structure resembles the UK's ProQure programme: a first round funds several competing hardware approaches, and only those that pass go on to a larger second round. The difference in emphasis is stated in the releases themselves. Canada frames the money as retaining domestic companies and building a sovereign capability under a defence strategy, rather than as buying testbeds for evaluation. The technical evidence that will decide Phase 2 is therefore the National Research Council's benchmarking, which has not been published."
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Innovation, Science and Economic Development Canada: Canada advances to next phase of Quantum Champions Program to strengthen sovereign computing capabilities, news release, 21 December 2026",
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/canada-advances-to-next-phase-of-quantum-champions-program-to-strengthen-sovereign-computing-capabilities.html"
+    },
+    {
+      "title": "Innovation, Science and Economic Development Canada: Minister Solomon announces major new quantum initiative, news release, 15 December 2025",
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2025/12/minister-solomon-announces-major-new-quantum-initiative.html"
+    },
+    {
+      "title": "Quantum Computing Report: Canada Announces Proposed $200M CAD ($139.2M USD) Phase 2 of the Canadian Quantum Champions Program, 21 December 2026",
+      "url": "https://quantumcomputingreport.com/canada-announces-proposed-200m-cad-139-2m-usd-phase-2-of-the-canadian-quantum-champions-program/"
+    },
+    {
+      "title": "The Quantum Insider: Canada Announces Second Phase of Quantum Champions Program with $200 Million in Proposed Funding, 22 December 2026",
+      "url": "https://thequantuminsider.com/2026/12/22/canada-quantum-champions-program-phase-2-200-million/"
+    }
+  ],
+  "related_articles": [
+    "uk-proqure-phase-one-testbeds",
+    "eu-quantum-act-proposal"
+  ]
+}

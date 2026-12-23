@@ -1,0 +1,46 @@
+{
+  "id": "2612.36545",
+  "topic": "foundations",
+  "title": "Most incompatible dichotomic qubit measurements: four and six settings via the cut polytope and the elliptope",
+  "authors": "Ion Nechita, Monique Laurent",
+  "submitted": "2026-12-22",
+  "version": "v1",
+  "kind": "Measurement incompatibility",
+  "problem": "Adding white noise to quantum measurements eventually makes them jointly measurable. The compatibility degree \\(\\gamma(2,g)\\) is the noise level at which every \\(g\\)-tuple of two-outcome qubit measurements becomes compatible. It was known for \\(g\\le3\\), where the Pauli observables are worst, and numerically for larger \\(g\\). Which four or six qubit measurements are most incompatible, and how incompatible are they?",
+  "result": "Ion Nechita and Monique Laurent prove \\(\\gamma(2,4)=2/\\sqrt{13}\\), confirming a conjecture, and show that the most incompatible quadruple is unique up to symmetry: sharp measurements along three coplanar axes at 60° and the axis normal to their plane. They also prove \\(\\gamma(2,6)=\\sqrt{10}/6\\), attained by sharp measurements along the six edge directions of a regular tetrahedron.",
+  "significance": "These are the first exact values beyond three measurements, the measurement analogue of identifying maximally entangled states or maximal Bell violations. The proofs turn a nonconvex problem over Gram matrices of rank at most three into explicit certificates from the cut polytope of combinatorial optimisation, and they compute the contraction factor of the elliptope into the cut polytope for up to six points.",
+  "limitations": "The case of five measurements remains open; numerics give \\(\\gamma(2,5)\\approx0.5422\\) with a less symmetric maximiser. Uniqueness of the six-measurement optimum is not proved. The two certificates are of different kinds and neither extends to the other case, so there is no general method yet for larger \\(g\\). Results are for qubits only.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 23 December 2026, including Sections 1–5 and the open questions in Section 6. Checked numerically that the stated configurations give \\(R_4=\\sqrt{13}/2\\) and \\(R_6=6/\\sqrt{10}\\), that random searches over vector configurations do not exceed these values, and that the function \\(F(c)\\) of Lemma 4.3 stays below \\(13/4\\) on \\(10^5\\) random inputs.",
+  "verified_on": "2026-12-23",
+  "methods_source_section": "Sections 2, 3.2, 4 and 5",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "Two measurements are compatible if a single measurement produces both outcomes as marginals. Position and momentum are not, and incompatibility is the resource behind Bell violation and steering. One quantifies it by noise robustness: replace each effect \\(E_\\pm\\) by \\(sE_\\pm+(1-s)I/2\\) and ask for the largest \\(s\\) at which every \\(g\\)-tuple on a qubit becomes compatible. This is \\(\\gamma(2,g)\\). Three Pauli observables give \\(1/\\sqrt3\\), and every tuple is compatible at \\(s=1/2\\).",
+    "Between these, only numerical values were known: about 0.5547, 0.5422 and 0.5270 for four, five and six measurements, with \\(2/\\sqrt{13}\\) conjectured for four on the basis of semidefinite hierarchies.",
+    "A known reduction turns the question into geometry: \\(1/\\gamma(2,g)\\) equals the largest value \\(R_g\\) of \\(\\sum_i\\|x_i\\|\\) over vectors \\(x_i\\in\\mathbb R^3\\) whose \\(2^g\\) signed sums lie in the unit ball. The authors bound \\(R_4\\) and \\(R_6\\) by choosing, for each configuration, a matrix in the cut polytope adapted to it, and they show the bounds are attained.",
+    "The open cases are five measurements, the uniqueness of the six-measurement optimum, and a single rule that would produce certificates for every \\(g\\)."
+  ],
+  "methods": [
+    {
+      "technique": "Cut-polytope certificates for signed sums",
+      "explanation": "The constraint that all signed sums lie in the unit ball is linear in the Gram matrix \\(G\\) of the vectors. Any matrix in the convex hull of the sign patterns therefore gives a lower bound on the largest signed sum.",
+      "math": [
+        "For signs \\(\\varepsilon\\in\\{\\pm1\\}^g\\), \\(\\|\\sum_i\\varepsilon_ix_i\\|^2=\\langle\\varepsilon\\varepsilon^T,G\\rangle\\). Hence for every \\(C\\) in the cut polytope \\(\\mathrm{CUT}_g=\\mathrm{conv}\\{\\varepsilon\\varepsilon^T\\}\\), \\(\\langle C,G\\rangle\\le M^2\\), where \\(M\\) is the largest signed-sum norm. Without the rank constraint, \\(C=I\\) gives the trivial bound; the constraint that the vectors live in \\(\\mathbb R^3\\) must enter through the choice of \\(C\\).",
+        "For four vectors, rank at most three gives a kernel vector \\(c\\ge0\\) (after sign flips) with \\(Gc=0\\). Lemma 4.1 shows that \\[C_c=I+\\frac{1}{P_c}\\big(\\mathrm{diag}(c_i^2)-cc^T\\big),\\qquad P_c=c_1c_2+c_1c_3+c_2c_3,\\] lies in \\(\\mathrm{CUT}_4\\), checked by triangle inequalities. Since \\(\\langle cc^T,G\\rangle=0\\), \\(\\langle C_c,G\\rangle=\\sum_i(1+c_i^2/P_c)\\ell_i^2\\) with \\(\\ell_i=\\|x_i\\|\\).",
+        "Cauchy–Schwarz then gives \\[\\Big(\\sum_i\\ell_i\\Big)^2\\le\\sum_i\\frac{1}{1+c_i^2/P_c}\\cdot\\sum_i\\Big(1+\\frac{c_i^2}{P_c}\\Big)\\ell_i^2\\le\\frac{13}{4}M^2,\\] because the first factor is at most \\(13/4\\) (Lemma 4.3), with equality only for \\(c=(t,t,t,0)\\). Equality forces three coplanar vectors with zero sum up to signs, which are 60° apart, and a fourth vector normal to them."
+      ],
+      "transfer": "For a nonconvex problem over low-rank Gram matrices with sign-pattern constraints, build the dual certificate from the configuration's own kernel vector; the rank constraint then enters without any semidefinite hierarchy."
+    },
+    {
+      "technique": "Contracting the elliptope into the cut polytope",
+      "explanation": "For six vectors the kernel is three-dimensional and the first method fails. Instead the certificate is a uniform contraction of the correlation matrix of the directions toward the identity, and the rank constraint enters through a frame operator.",
+      "math": [
+        "Let \\(U\\) be the correlation matrix of the unit directions \\(u_i\\). Lemma 5.2 shows \\(\\tfrac13I+\\tfrac23X\\in\\mathrm{CUT}_6\\) for every correlation matrix \\(X\\): the hypermetric facets of \\(\\mathrm{CUT}_6\\) need \\(\\langle b,Cb\\rangle\\ge1\\) for vectors \\(b\\) with \\(\\|b\\|^2\\in\\{3,5,9\\}\\), and \\(\\langle b,Cb\\rangle\\ge\\|b\\|^2/3\\). The factor \\(2/3\\) is optimal for every \\(g\\) from 3 to 6.",
+        "With this \\(C\\), \\(M^2\\ge\\tfrac13\\sum_i\\ell_i^2+\\tfrac23\\mathrm{Tr}(B^2)\\), where \\(B=\\sum_i\\ell_iu_iu_i^T\\) is a \\(3\\times3\\) matrix with trace \\(L=\\sum_i\\ell_i\\). Rank three gives \\(\\mathrm{Tr}B^2\\ge L^2/3\\), and \\(\\sum\\ell_i^2\\ge L^2/g\\), so \\[R_g\\le\\frac{3\\sqrt g}{\\sqrt{2g+3}},\\] which equals \\(6/\\sqrt{10}\\) at \\(g=6\\). The tetrahedron's edge directions have equal lengths and an isotropic frame operator, so both inequalities are tight there."
+      ],
+      "transfer": "When a semidefinite relaxation is not tight, compute how far its feasible set must be shrunk toward a common centre to fit inside the combinatorial polytope; that factor converts any rank-constrained configuration into an explicit certificate."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-23"
+}

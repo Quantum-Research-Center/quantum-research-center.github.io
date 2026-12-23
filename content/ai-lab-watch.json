@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-22",
+ "checked_on": "2026-12-23",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -294,6 +294,7 @@
    "https://openai.com/index/chatgpt-enterprise-aws-marketplace",
    "https://openai.com/index/chatgpt-enterprise-spend-controls",
    "https://openai.com/index/chatgpt-expanding-world-of-work",
+   "https://openai.com/index/chatgpt-financial-services-updates",
    "https://openai.com/index/chatgpt-for-academic-researchers",
    "https://openai.com/index/chatgpt-for-excel",
    "https://openai.com/index/chatgpt-for-teachers",
@@ -1099,6 +1100,7 @@
    "https://openai.com/index/openai-pytorch",
    "https://openai.com/index/openai-research-assistant",
    "https://openai.com/index/openai-residency",
+   "https://openai.com/index/openai-safety-cases-update",
    "https://openai.com/index/openai-safety-update",
    "https://openai.com/index/openai-scholars",
    "https://openai.com/index/openai-scholars-2018-final-projects",
@@ -1122,6 +1124,7 @@
    "https://openai.com/index/openai-to-acquire-pierre",
    "https://openai.com/index/openai-to-acquire-promptfoo",
    "https://openai.com/index/openai-welcomes-cfo-cpo",
+   "https://openai.com/index/opening-an-openai-office-in-canada",
    "https://openai.com/index/operator-system-card",
    "https://openai.com/index/optimizing-chatgpt",
    "https://openai.com/index/oracle",
@@ -2333,6 +2336,7 @@
    "https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/",
    "https://deepmind.google/blog/announcing-our-partnership-with-the-republic-of-korea/",
    "https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/",
+   "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
    "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
    "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
    "https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/",
@@ -2461,6 +2465,7 @@
    "https://research.google/blog/does-better-work-always-mean-better-workers/",
    "https://research.google/blog/dynamic-surface-codes-open-new-avenues-for-quantum-error-correction/",
    "https://research.google/blog/earth-ais-planetary-geospatial-foundation-models-for-global-public-health/",
+   "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
    "https://research.google/blog/empirical-research-assistance-era-from-nature-publication-to-catalyzing-computational-discovery/",
    "https://research.google/blog/empowering-frontline-maternal-care-with-ai-assisted-ultrasound/",
    "https://research.google/blog/empty-shelves-or-lost-keys-recall-is-the-bottleneck-for-parametric-factuality/",
@@ -2681,6 +2686,7 @@
    "https://www.anthropic.com/research/the-missing-map-of-the-sky",
    "https://www.anthropic.com/research/wellbeing-ai-use",
    "https://www.anthropic.com/research/what-work-can-robots-do",
+   "https://www.anthropic.com/research/will-claude-discover-dark-matter",
    "https://www.anthropic.com/research/working-with-ai"
   ],
   "anthropic-formal-math": [
@@ -2704,6 +2710,7 @@
    "https://github.com/anthropics/claude-tag-wif-gateway-sample",
    "https://github.com/anthropics/code-migration-kit-with-claude-code",
    "https://github.com/anthropics/commerce-agents",
+   "https://github.com/anthropics/crypto-notes",
    "https://github.com/anthropics/cryptography-research-demo",
    "https://github.com/anthropics/fermats-last-theorem",
    "https://github.com/anthropics/formal-math",

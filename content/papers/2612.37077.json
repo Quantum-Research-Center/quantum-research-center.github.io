@@ -1,0 +1,45 @@
+{
+  "id": "2612.37077",
+  "topic": "computing",
+  "title": "Decoded Quantum Interferometry Is the Dual of Encoded Hamiltonian Simulation",
+  "authors": "Zhong-Xia Shang, Daniel Stilck França",
+  "submitted": "2026-12-22",
+  "version": "v1",
+  "kind": "Structure of quantum algorithms",
+  "problem": "Decoded quantum interferometry (DQI) prepares states weighted by a polynomial of a cost function and reduces this to decoding a classical code. Homomorphic polynomial transduction generalises it: a map between a simple source Hamiltonian and a target Hamiltonian carries the polynomial state of one to that of the other. What is the same map good for in dynamics, and why does the static version need a degree limit?",
+  "result": "Zhong-Xia Shang and Daniel Stilck França show that the map has two readings. Read as a stabilizer code, the source is the physical and the target the logical system, and encoding turns evolution under the source into evolution under the target exactly, for all times. Read as errors and syndromes, the same map transduces polynomial states only when twice the degree is below the code's relative distance. The two problems are related like encoding and decoding, and for classical cost functions like a code and its dual.",
+  "significance": "The duality explains where DQI's degree limit comes from: the encoder satisfies \\(V^\\dagger V=I\\), which makes dynamics exact, while the static map involves \\(VV^\\dagger=\\Pi\\), a projector that hides stabilizers below the relative distance. As consequences, fast-forwardable source Hamiltonians transfer fast-forwarding to their images, shown for the Kitaev spin–orbital model, and simulating Hamiltonians whose terms obey no multiplicative relations is BQP-complete.",
+  "limitations": "The framework covers Hamiltonians that are sums of Pauli terms with matching commutation patterns. The fast-forwarding examples could also be fast-forwarded by other means, as the authors note; the contribution there is the unified construction. The paper gives no new speedup for an optimisation problem. The authors write that they observed and conjectured the duality, and that Claude Fable and ChatGPT Astra helped to formalise the results and with the writing.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 23 December 2026, the main text including Results 1–4 and Eqs. (3)–(15). Checked numerically for the classical case, with seven terms built from a three-bit generator matrix whose dual distance is 3, that \\(e^{-iH_Bt}=V^\\dagger e^{-iH_At}V\\) holds exactly and that the polynomial-state norms of source and target agree for degree 1 and differ for degrees 2–4, as \\(2D<d_{\\rm rel}\\) predicts.",
+  "verified_on": "2026-12-23",
+  "methods_source_section": "Main text, Results 1, 2 and 4",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The numerical example and the transfer suggestions are editorial.",
+  "description": [
+    "DQI prepares, for a cost function \\(f\\) on bit strings, a state \\(\\sum_xp(f(x))\\ket x\\) with a polynomial \\(p\\) that favours good solutions. It does so by first preparing a simple state in which each term of \\(f\\) is a free spin, and then computing which combination of terms produced each basis state, a decoding problem for the code those terms form. Homomorphic polynomial transduction recasts this as a map from a source Hamiltonian \\(H_A\\), whose terms are independent, to the target \\(H_B\\), sending each source term \\(a_j\\) to the target term \\(b_j\\).",
+    "The paper asks what the same pair of Hamiltonians does for time evolution. Suppose one can evolve under \\(H_A\\); can one then evolve under \\(H_B\\)? The answer is yes, exactly and for all times, and the reason is the same structure that limits the static problem.",
+    "The target terms satisfy multiplicative relations, products equal to the identity, that the source terms need not satisfy. The new relations are the stabilizers of a code with an encoder \\(V\\) satisfying \\(a_jV=Vb_j\\). For dynamics, \\(V\\) encodes a logical state, the source evolves it, and \\(V^\\dagger\\) decodes it, with no error because \\(V^\\dagger V=I\\). For statics, the map acts on operators through \\(V^\\dagger xV\\), and inner products pick up the projector \\(VV^\\dagger\\), which is invisible only to products of fewer than \\(d_{\\rm rel}\\) terms.",
+    "In the classical case of DQI, the same matrix \\(G\\) is a generator matrix in the dynamics and its transpose a parity-check matrix in the statics, and \\(d_{\\rm rel}\\) is the distance of the dual code. Whether the duality yields new quantum speedups, beyond clarifying old ones, is left open."
+  ],
+  "methods": [
+    {
+      "technique": "Encoding: exact simulation from an intertwining isometry",
+      "explanation": "If one Hamiltonian is the other written in the physical space of a stabilizer code, simulating the physical one simulates the logical one. The required structure is an isometry that intertwines the terms.",
+      "math": [
+        "Assume \\(a_jV=Vb_j\\) for all terms. Then \\(H_A^nV=VH_B^n\\) for every power, hence \\(e^{-iH_At}V=Ve^{-iH_Bt}\\), and since \\(V^\\dagger V=I\\), \\[e^{-iH_Bt}=V^\\dagger e^{-iH_At}V.\\] The encoder is \\(V\\ket\\psi=C(\\ket\\psi\\otimes\\ket0^{\\otimes k})\\) for a Clifford unitary \\(C\\), where \\(k\\) counts the new relations. One appends \\(k\\) qubits, applies \\(C\\), evolves under the source and applies \\(C^\\dagger\\), which returns the added qubits to \\(\\ket0\\) with certainty.",
+        "In the classical case the source terms are \\(Z_j\\) on \\(m\\) qubits and the target terms are \\(Z^{g_j}\\) for the rows \\(g_j\\) of \\(G\\), with \\(V\\ket x=\\ket{Gx}\\). Then \\(Z_j\\ket{Gx}=(-1)^{g_j\\cdot x}\\ket{Gx}\\), which is \\(V\\) applied to \\(Z^{g_j}\\ket x\\), so the intertwining holds (editorial check)."
+      ],
+      "transfer": "To simulate a Hamiltonian whose terms obey awkward relations, look for a source with the same commutation pattern and fewer relations; an intertwining Clifford encoder then transfers simulation algorithms, including fast-forwarding, from source to target."
+    },
+    {
+      "technique": "Decoding: the projector sets the relative distance",
+      "explanation": "The static map acts on Choi states of operators and must preserve their inner products to be implemented by a unitary. The projector onto the code space spoils this exactly when a stabilizer can be built from the terms in play.",
+      "math": [
+        "With \\(\\pi(x)=V^\\dagger xV\\) and Choi-state inner products \\(\\langle\\langle x|y\\rangle\\rangle=\\mathrm{Tr}(x^\\dagger y)/2^n\\), one finds \\[\\langle\\langle\\pi(x)|\\pi(y)\\rangle\\rangle=2^k\\langle\\langle x|\\Pi y\\rangle\\rangle,\\qquad \\Pi=VV^\\dagger=2^{-k}\\sum_cS_c,\\] a sum over the \\(2^k\\) stabilizers. The identity stabilizer returns \\(\\langle\\langle x|y\\rangle\\rangle\\); a nontrivial \\(S_c\\) contributes only if it is a product of at most \\(D_x+D_y\\) terms.",
+        "Hence inner products of polynomial states of degree at most \\(D\\) are preserved exactly when \\(2D<d_{\\rm rel}\\), the least number of source terms whose product is a nontrivial stabilizer. Projecting instead of decoding would succeed only with probability \\(2^{-k}\\). In our classical example with dual distance 3, source and target norms agree at degree 1 and disagree from degree 2 (editorial check)."
+      ],
+      "transfer": "When a static state-preparation map is the adjoint of an isometry, compute the projector \\(VV^\\dagger\\) as an average of stabilizers; the least weight of a stabilizer among the operators involved is the degree limit of the map."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-23"
+}

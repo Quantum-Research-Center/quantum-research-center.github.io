@@ -1,0 +1,45 @@
+{
+  "id": "2612.37243",
+  "topic": "information",
+  "title": "Absolutely maximally entangled states of fifteen qutrits do not exist",
+  "authors": "Palash Pandya",
+  "submitted": "2026-12-22",
+  "version": "v1",
+  "kind": "Nonexistence theorem",
+  "problem": "An absolutely maximally entangled state AME\\((n,d)\\) is a pure state of \\(n\\) systems of dimension \\(d\\) whose every reduction to at most half the parties is maximally mixed. For qutrits, examples were known for small \\(n\\) and the standard tests ruled out most other sizes, leaving only eleven and fifteen qutrits undecided. Does AME\\((15,3)\\) exist?",
+  "result": "Palash Pandya proves that no pure state of fifteen qutrits has all seven-party reductions maximally mixed, using positivity tests on three copies of the state that the earlier two-copy tests could not reach. A second theorem rules out equality in Scott's upper bounds on \\(n\\) in every dimension except six qubits.",
+  "significance": "Eleven qutrits is now the only open qutrit case. The result also excludes pure qutrit codes of length fifteen and distance eight, and it shows that combining ordinary and partially transposed three-copy tests can close cases that pass all two-copy tests. Theorem 2 adds three new exclusions, at \\((59,5)\\), \\((70,6)\\) and \\((83,6)\\), that pass the shadow inequalities.",
+  "limitations": "The contradiction rests on an exact certificate whose coefficients come from a computer search and are verified in exact integer arithmetic by supplementary code; the paper does not give a conceptual reason why these sixteen tests suffice. A concurrent proof by MathWorkbench / felayerlatos, a research draft of 18 December 2026, reaches the same contradiction \\(-775168/729\\). The tests give no new exclusions for \\(d=4\\). The author states that OpenAI Codex and Anthropic Claude helped develop and check the proofs, write and test the verification code, and draft the manuscript.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 23 December 2026, including Sections 1–5 and Appendices A–C. Checked in exact arithmetic that the fifteen-qutrit purities satisfy the shadow inequalities (zero for odd sets, smallest scaled value 48 for even sets) and Scott's two-copy test (weights zero on sets of size 1–7, positive above), that the size-\\((m+2)\\) weight formula of Appendix C vanishes at every excluded endpoint listed, and that the shadow inequalities fail at the six endpoints stated and pass at \\((59,5)\\), \\((70,6)\\) and \\((83,6)\\). The 34-coefficient certificate itself was not recomputed.",
+  "verified_on": "2026-12-23",
+  "methods_source_section": "Sections 2 and 3, Appendices A and B",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "AME states are the most entangled multipartite pure states: every split into a smaller and a larger group is maximally entangled. They are the same objects as pure quantum codes of maximal distance and as perfect tensors in holographic models, and they enable threshold secret sharing. Which sizes exist is a long-running case-by-case question.",
+    "Two families of necessary conditions were known, both on two copies of the state. The shadow inequalities come from measuring each party's two copies in the symmetric and antisymmetric subspaces; Scott's bound comes from transposing one copy and measuring overlaps with the identity. For qutrits they exclude everything except \\(n=11\\) and \\(n=15\\) beyond the known examples, and stabilizer AME states of both sizes were already ruled out.",
+    "The paper moves to three copies. Each party carries one of the six permutations of the copies, and the expectation of such a product is fixed by the AME property whenever enough parties leave the third copy untouched: 377 of 448 symmetry classes are fixed. Positivity of operators built from the irreducible representations of the permutation group gives inequalities on the remaining 71 unknowns. One family uses three identical copies, the other a complex conjugate on the third.",
+    "Twelve ordinary and four transposed tests, combined with positive weights, contain the same 34 unknowns with opposite signs. Adding them cancels every unknown and leaves \\(-775168/729<0\\), a contradiction. Whether a mixed state of rank two can have the same marginals, and whether AME\\((11,3)\\) exists, remain open."
+  ],
+  "methods": [
+    {
+      "technique": "Two-copy tests from the purities",
+      "explanation": "For a pure AME state all marginal purities are known, and they determine every two-copy invariant. The two classical tests are probabilities of measurements on two copies, so they must be nonnegative; the fifteen-qutrit purities pass both, which is why a stronger test was needed.",
+      "math": [
+        "The Schmidt decomposition gives \\(\\mathrm{Tr}\\rho_S^2=d^{-\\min(|S|,n-|S|)}\\) for every set \\(S\\). Measuring each party's two copies with \\((I\\pm F_i)/2\\), where \\(F_i\\) swaps the copies, gives the antisymmetric outcome exactly on \\(T\\) with probability \\[p(T)=2^{-n}\\sum_S(-1)^{|S\\cap T|}\\mathrm{Tr}\\rho_S^2\\ge0,\\] the shadow inequalities. For \\(n=15\\), \\(d=3\\), complementary sets cancel when \\(|T|\\) is odd, and for even \\(|T|\\) the smallest value of \\(2^{15}3^7p(T)\\) is 48.",
+        "Transposing one copy turns the swap into \\(d\\) times the projector onto a maximally entangled pair, and the resulting probabilities are correlation weights \\(a(S)\\ge0\\), fixed by \\(d^{|S|}\\mathrm{Tr}\\rho_S^2=\\sum_{U\\subseteq S}a(U)\\). With \\(n=2m+\\epsilon\\), the weight on sets of size \\(m+2\\) is \\(d^{4-\\epsilon}-1-(m+2)(d^{2-\\epsilon}-1)\\), whose sign gives Scott's bound \\(n\\le2d(d+1)-1\\) for odd \\(n\\). For fifteen qutrits it is positive, so this test passes too."
+      ],
+      "transfer": "Before searching for a construction, list all invariants that the target marginals fix on \\(k\\) copies; when every \\(k\\)-copy positivity test passes, go to \\(k+1\\) copies, where unfixed invariants appear as variables of a semidefinite feasibility problem."
+    },
+    {
+      "technique": "Cancelling unknowns between ordinary and transposed tests",
+      "explanation": "Three-copy tests leave 71 expectation values undetermined, and each family alone admits a consistent assignment. The contradiction comes from finding one combination of tests from each family that bounds the same combination of unknowns from opposite sides.",
+      "math": [
+        "Lemma 1 fixes a three-copy invariant whenever at most \\(\\lfloor n/2\\rfloor\\) parties act on the third copy: those parties' marginal of the third copy is maximally mixed, tracing it out contributes \\(1/d\\) per party, and what remains is a two-copy swap expectation, a purity. All 34 unknowns that enter the certificate have exactly eight such parties, one beyond this range.",
+        "Each test has the form \\(\\mathcal L(Q(v))\\ge0\\) for a product of positive local operators contracted with an auxiliary vector \\(v\\). Writing \\(J\\) for the contribution of the unknowns to \\(3^{15}\\mathcal L(O)\\), the ordinary combination requires \\(J\\ge162437100831360\\) and the transposed one \\(J\\le162421843199616\\). The lower bound exceeds the upper by \\(15257631744\\), so no assignment of the unknowns satisfies both; equivalently \\(\\mathcal L(O+T)=-775168/729\\)."
+      ],
+      "transfer": "When two families of necessary conditions are separately satisfiable, search for positive combinations in each that involve the same unknowns with opposite coefficients; their sum is then a constant, and a negative constant is a proof of impossibility checkable in exact arithmetic."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-23"
+}

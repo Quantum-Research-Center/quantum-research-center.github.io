@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-22",
+  "reviewed_on": "2026-12-23",
   "claims": [
     {
       "id": "openai-astra-lattice-standard-model",
@@ -2756,6 +2756,54 @@
           "url": "https://arxiv.org/abs/hep-th/0310285"
         }
       ]
+    },
+    {
+      "id": "quantum-collision-time-space-gpt",
+      "date": "2026-12-22",
+      "field": "Quantum computing",
+      "problem": "Quantum time-space trade-off for collision finding: does a quantum algorithm with optimal query count need large memory?",
+      "known_since": "Brassard, Høyer and Tapp (1997) find collisions with \\(O(N^{1/3})\\) queries but \\(\\tilde O(N^{1/3})\\) memory; Aaronson listed the time-space cost of collision finding among twelve open problems in quantum query complexity, and no lower bound beyond the query bound was known for general algorithms.",
+      "claimant": "Matthew Ding, Fangqi Dong, Qipeng Liu, Kewen Wu, Tzu-Yi Yang and Mark Zhandry",
+      "ai": "GPT-6.2 gave an early proof of \\(T^{8/3}S^{2/3}=\\Omega(N)\\) that suggested the puncturing technique; with GPT-6.3 the authors combined it with a second-moment bound to reach \\(T^{5/2}S=\\Omega(N)\\); GPT-6.3 found the proofs of the explicit constant 128 and of the stronger optimal-query endpoint. The authors' methodology table marks AI use for the approach, proof development, writing and bug checking, but not for the research question",
+      "claim": "Proof claimed: any quantum algorithm with \\(T\\) queries and \\(S\\) qubits finds a collision in a random function with probability \\(O(T^{5/2}S/N)\\); a Lean formalization also claims \\(T=\\tilde O(N^{1/3})\\) forces \\(S=\\tilde\\Omega(N^{1/3})\\)",
+      "verification": "formal",
+      "summary": "The preprint gives the first time-space lower bound against general quantum algorithms for collision finding and element distinctness, short of the conjectured \\(T^2S\\). The authors say the formal results were verified and simplified by them, and a public Lean repository states the main bound with constant 128 (under the hypothesis \\(MN\\le2^S\\)) and a second, stronger bound at optimal query count, both checked against the standard axioms according to its README. The repository was not built for this entry, and the paper has not been peer reviewed.",
+      "sources": [
+        {
+          "label": "arXiv:2612.37740, AI methodology section",
+          "url": "https://arxiv.org/abs/2612.37740"
+        },
+        {
+          "label": "Lean formalization (constant 128 and the optimal-query endpoint)",
+          "url": "https://github.com/1tthinking/quantum_collision_finding_time_space_tradeoff_lean"
+        }
+      ],
+      "paper": "2612.37740",
+      "reviewed_on": "2026-12-23"
+    },
+    {
+      "id": "ame-fifteen-qutrits-pandya",
+      "date": "2026-12-22",
+      "field": "Quantum information theory",
+      "problem": "Existence of an absolutely maximally entangled state of fifteen qutrits, AME\\((15,3)\\)",
+      "known_since": "One of the two qutrit cases (with eleven) left open by the shadow inequalities and Scott's bound and listed as open in Huber and Wyderka's table of AME states; stabilizer examples had been excluded by Sanchez.",
+      "claimant": "Palash Pandya (Center for Theoretical Physics, Polish Academy of Sciences)",
+      "ai": "OpenAI Codex and Anthropic Claude: the author used them to help develop and check the proofs, write and test the verification code, and draft and revise the manuscript",
+      "claim": "Nonexistence proof: no pure fifteen-qutrit state has all seven-party reductions maximally mixed; also equality in Scott's bounds is impossible except for six qubits",
+      "verification": "unverified",
+      "summary": "The preprint combines ordinary and partially transposed positivity tests on three copies of the state; a positive combination cancels all undetermined expectation values and gives \\(-775168/729<0\\), checked by exact-arithmetic code in a supplement. The author notes a concurrent proof by MathWorkbench / felayerlatos, a research draft of 18 December, which reaches the same contradiction. No formal or peer-reviewed verification is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.37243, Use of AI tools and Note added",
+          "url": "https://arxiv.org/abs/2612.37243"
+        },
+        {
+          "label": "Huber and Wyderka, table of AME states",
+          "url": "https://huberfe.github.io/ame"
+        }
+      ],
+      "paper": "2612.37243",
+      "reviewed_on": "2026-12-23"
     }
   ]
 }

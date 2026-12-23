@@ -1,0 +1,46 @@
+{
+  "id": "2612.37740",
+  "topic": "computing",
+  "title": "Fast Quantum Algorithms for Collision Finding Require Exponential Memory",
+  "authors": "Matthew Ding, Fangqi Dong, Qipeng Liu, Kewen Wu, Tzu-Yi Yang, Mark Zhandry",
+  "submitted": "2026-12-22",
+  "version": "v1",
+  "kind": "Quantum time-space lower bound",
+  "problem": "The Brassard–Høyer–Tapp algorithm finds a collision in a random function \\(H:[N]\\to[N]\\) with about \\(N^{1/3}\\) queries, but it stores a table of about \\(N^{1/3}\\) values. With less memory the best known trade-off is \\(T^2S\\approx N\\). Classically, Pollard's rho needs no table at all. Must a quantum collision finder pay in memory, and how much?",
+  "result": "Matthew Ding, Fangqi Dong, Qipeng Liu, Kewen Wu, Tzu-Yi Yang and Mark Zhandry prove that any quantum algorithm with \\(T\\) queries and \\(S\\) qubits of workspace finds a collision with probability at most \\(O(T^{5/2}S/N)\\). Optimal query count \\(T\\approx N^{1/3}\\) therefore needs \\(S=\\Omega(N^{1/6})\\), and polylogarithmic memory needs \\(T\\ge N^{2/5-o(1)}\\) queries. The same bound gives \\(T^{5/2}S=\\Omega(M^2)\\) for element distinctness.",
+  "significance": "This is the first time-space lower bound against general quantum algorithms for a natural problem with a short output, and the first progress since the query bound on a question Aaronson listed among twelve open problems in quantum query complexity. It rules out a quantum analogue of Pollard's rho that is optimal in both resources, and it gives the first formal support for treating the BHT attack as a conservative benchmark for hash-function output lengths.",
+  "limitations": "The bound \\(T^{5/2}S\\) does not reach the conjectured \\(T^2S\\) that BHT attains, and the authors show their framework cannot reach it as it stands: in the relaxed model their proof actually covers, \\(T^{5/2}\\) is tight. The bound does not distinguish qubits from classical bits, although BHT needs only logarithmically many qubits. It holds for random oracles, not for hash functions with exploitable structure. A stronger endpoint, \\(T\\approx N^{1/3}\\Rightarrow S\\approx N^{1/3}\\), and the explicit constant 128 are given only as Lean formalizations, not in the paper. The authors report that an early proof by GPT-6.2 suggested the puncturing technique, and that GPT-6.3 helped combine it with the second-moment bound and found the proofs of the constant and of the stronger endpoint.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 23 December 2026, including Sections 1.1–1.3, 3, 5.1 and 6 and the AI methodology statement. Checked that summing the per-block bound over \\(T/b\\) blocks gives \\(T^2S(b+T/b)\\), minimised at \\(b=\\sqrt T\\), and that the paper's example (\\(T=2^{128}\\), a 384-bit hash, success probability \\(1/2\\), constant 128) gives \\(S\\ge 2^{56}\\).",
+  "verified_on": "2026-12-23",
+  "methods_source_section": "Sections 1.3, 3, 4 and 5",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "A collision of a function \\(H\\) is a pair of distinct inputs with the same output. Classically, the birthday attack finds one in a random function with about \\(\\sqrt N\\) evaluations, and Pollard's rho does so with only logarithmic memory by walking the sequence \\(x, H(x), H(H(x)),\\dots\\) until it cycles. Quantumly, the BHT algorithm uses about \\(N^{1/3}\\) queries: it stores \\(N^{1/3}\\) evaluated points and uses Grover search to find a new input that collides with one of them. The table is essential to the speedup, and no quantum version of Pollard's trick is known.",
+    "The question is a lower bound that charges for memory. Earlier space-bounded results covered problems with very long outputs, settings with precomputed advice, or algorithms restricted by a symmetry that Pollard's rho itself violates. A collision is just two inputs, a few hundred bits, and an algorithm with tiny memory could in principle hold it at any moment, which is what makes short-output problems hard to bound.",
+    "The main theorem states that success probability is at most \\(CT^{5/2}S/N\\). The proof splits the computation into blocks of \\(b\\) queries and treats the \\(S\\)-qubit memory at each cut as advice to the next block. A progress measure counts how strongly the state responds when the same value is planted at two inputs; each block raises its square root by \\(O(b\\sqrt{S(b+t/b)})\\) after \\(t\\) earlier queries, and choosing \\(b=\\sqrt T\\) gives the theorem.",
+    "The remaining gap is between \\(T^{5/2}S\\) and the \\(T^2S\\) that BHT achieves. The authors show that their block model allows a modified BHT that matches \\(T^{5/2}\\), so closing the gap needs an argument that uses the memory limit inside each block, and probably one that separates quantum from classical memory."
+  ],
+  "methods": [
+    {
+      "technique": "Second-order differences as a progress measure",
+      "explanation": "A collision can be detected by asking how much the algorithm's state changes when one plants the same output at two inputs. This measure starts at zero, controls the final success probability, and its growth per query is what memory must limit.",
+      "math": [
+        "Write \\(H^{(i,y)}\\) for the oracle with \\(H(i)\\) replaced by \\(y\\), and \\(\\Delta_i^y\\) for the resulting change of a function of \\(H\\). The second-order difference \\(\\Delta_{ij}^y=\\Delta_i^y\\Delta_j^y\\) applied to the state \\(\\ket{\\psi(H)}\\) is \\[\\ket{\\psi(H^{(i,y),(j,y)})}-\\ket{\\psi(H^{(i,y)})}-\\ket{\\psi(H^{(j,y)})}+\\ket{\\psi(H)},\\] and the progress measure is \\(\\mathcal D=\\sum_{i\\neq j}\\mathbb E_{H,y}\\|\\Delta_{ij}^y\\ket\\psi\\|^2\\). The state at the start does not depend on \\(H\\), so \\(\\mathcal D=0\\), and Lemma 3.1 gives \\(\\sqrt{Np}\\le 3+\\sqrt{\\mathcal D}\\) at the end.",
+        "Without a memory limit each query raises \\(\\sqrt{\\mathcal D}\\) by \\(O(\\sqrt t)\\), giving \\(\\sqrt{\\mathcal D}=O(T^{3/2})\\) and the known \\(p=O(T^3/N)\\). Replacing \\(\\sqrt t\\) by \\(\\sqrt S\\) per query would give \\(T^2S\\), but the measure also remembers values the algorithm has discarded, so no per-query argument can work.",
+        "Instead, the proof cuts the computation into blocks of \\(b\\) queries. A product rule for differences splits the change across one block into a term where both planted inputs are queried in the block, bounded by \\(O(b^3S)\\), and terms where one was queried earlier, bounded by \\(O(b^3S+bSt)\\). Summing \\(O(b\\sqrt{S(b+t/b)})\\) over \\(T/b\\) blocks with \\(t\\le T\\) gives \\(\\sqrt{Np}=O(T\\sqrt{S(b+T/b)})\\), so \\(p=O(T^2S(b+T/b)/N)\\). The bracket is smallest at \\(b=\\sqrt T\\), where it equals \\(2\\sqrt T\\) (editorial step), giving \\(p=O(T^{5/2}S/N)\\)."
+      ],
+      "transfer": "To bound an algorithm with short output and little memory, measure progress by how the state responds to planted structure and charge memory only at block boundaries; the block length is then a free parameter to balance."
+    },
+    {
+      "technique": "Memory as advice, tested by trace moments and puncturing",
+      "explanation": "At a block boundary the \\(S\\)-qubit memory can depend on everything queried before, so it acts like advice of unbounded degree. The proof shows that the block cannot exploit such advice much more than advice of low degree, because what the advice must maximise is itself of low degree.",
+      "math": [
+        "For the within-block term, write \\(\\mathcal W=4b^2\\,\\mathbb E_H\\langle g(H),A(H)g(H)\\rangle\\), where \\(g\\) is the incoming memory state and \\(A\\) is a positive operator on the \\(d\\le2^S\\)-dimensional memory. The best advice is a top eigenvector, so \\(\\mathcal W\\le4b^2\\,\\mathbb E\\|A\\|_{\\rm op}\\). Since \\(A^m\\) involves only oracle degrees up to \\(2bm\\), \\(\\mathbb E\\,\\mathrm{Tr}A^{2m}\\le d\\cdot O(bm)^{2m}\\), and taking \\(m=\\Theta(S)\\) makes \\(d^{1/(2m)}\\) a constant. This gives \\(\\mathcal W=O(b^3S)\\).",
+        "For the cross terms, the block might respond to many values the memory has recorded, as BHT's table does. The proof hides each input independently with probability \\(\\delta=1/(4b)\\) and builds one block that ignores the hidden set; its response operators then form a single family of tests on the memory. A matrix potential that starts at \\(\\ln d=O(S)\\), controlled by the Golden–Thompson inequality, bounds the total response, and Markov's polynomial inequality bounds the response to a fresh value by \\(O(S/b)\\)."
+      ],
+      "transfer": "When quantum memory acts as advice to later computation, bound its effect through the operator norm of the quadratic form it must maximise and control that norm by a trace moment of order \\(S\\); the dimension \\(2^S\\) then costs only a constant."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-23"
+}

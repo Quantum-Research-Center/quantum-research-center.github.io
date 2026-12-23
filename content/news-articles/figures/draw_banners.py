@@ -1372,7 +1372,56 @@ def silicon_rails():
     return svg(''.join(out), fit='meet')
 
 
+def champions_phase_two():
+    """Four Phase 1 hardware panels (superconducting grid, bosonic oscillator, spin-photon chip, photonic loop) pass through one benchmarking gauge; an arrow leads to a larger dashed panel of encoded blocks, the proposed Phase 2 toward fault tolerance."""
+    out = [grid(0, 0, W, H, 40)]
+    gauge = (600, 200)
+    panels = [(110, 40), (110, 120), (110, 200), (110, 280)]
+    for x, y in panels:
+        out.append(line(x + 160, y + 40, gauge[0] - 52, gauge[1], 'fig-ref'))
+    for k, (x, y) in enumerate(panels):
+        out.append(rect(x, y + 4, 160, 72, 'fig-wash-1', 8))
+        cx, cy = x + 80, y + 40
+        if k == 0:  # superconducting qubit grid
+            for i in range(5):
+                for j in range(2):
+                    out.append(circle(cx - 44 + 22 * i, cy - 10 + 20 * j, 4.5, 'fig-node'))
+            out.append(line(cx - 44, cy - 10, cx + 44, cy - 10))
+            out.append(line(cx - 44, cy + 10, cx + 44, cy + 10))
+        elif k == 1:  # bosonic oscillator: two coherent-state blobs in phase space
+            out.append(circle(cx, cy, 26, 'fig-hollow'))
+            out.append(circle(cx - 14, cy, 7, 'fig-fill-2'))
+            out.append(circle(cx + 14, cy, 7, 'fig-fill-2'))
+        elif k == 2:  # spins in silicon linked by photons
+            for i in range(3):
+                out.append(circle(cx - 40 + 40 * i, cy, 6, 'fig-fill-1'))
+            out.append(path([(cx - 34, cy), (cx - 20, cy - 12), (cx - 6, cy)], 'fig-line-2'))
+            out.append(path([(cx + 6, cy), (cx + 20, cy - 12), (cx + 34, cy)], 'fig-line-2'))
+        else:  # photonic interferometer loop
+            out.append(rect(cx - 50, cy - 16, 100, 32, 'fig-hollow', 16))
+            for i in range(4):
+                out.append(circle(cx - 36 + 24 * i, cy - 16, 3.5, 'fig-fill-2'))
+    out.append(circle(gauge[0], gauge[1], 52, 'fig-wash-2'))
+    out.append(circle(gauge[0], gauge[1], 34, 'fig-hollow'))
+    for t in range(7):
+        a = math.pi * (1 + t / 6)
+        out.append(line(gauge[0] + 28 * math.cos(a), gauge[1] + 28 * math.sin(a), gauge[0] + 34 * math.cos(a), gauge[1] + 34 * math.sin(a), 'fig-link'))
+    a = math.pi * 1.72
+    out.append(line(gauge[0], gauge[1], gauge[0] + 26 * math.cos(a), gauge[1] + 26 * math.sin(a), 'fig-line-1'))
+    out.append(arrow(668, 200, 780, 200, 'fig-ref'))
+    out.append(rect(800, 70, 300, 260, 'fig-box-open', 14))
+    for i in range(3):
+        for j in range(2):
+            bx, by = 830 + 90 * i, 100 + 110 * j
+            out.append(rect(bx, by, 70, 90, 'fig-wash-1', 8))
+            for u in range(3):
+                for v in range(4):
+                    out.append(circle(bx + 15 + 20 * u, by + 15 + 20 * v, 3.2, 'fig-fill-muted'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'canada-quantum-champions-phase-two': champions_phase_two,
     'ibm-silicon-spin-error-correction': silicon_rails,
     'silicon-nuclear-spin-phase-locking': silicon_precession,
     'microsoft-pqc-transition-end-2027': pqc_deadline,

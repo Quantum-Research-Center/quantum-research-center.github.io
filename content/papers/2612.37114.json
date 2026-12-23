@@ -1,0 +1,45 @@
+{
+  "id": "2612.37114",
+  "topic": "foundations",
+  "title": "Maximal prepare-and-measure randomness in every finite dimension",
+  "authors": "Carles Roch i Carceller, Rafael Chaves",
+  "submitted": "2026-12-22",
+  "version": "v1",
+  "kind": "Semi-device-independent randomness",
+  "problem": "A measurement on a \\(d\\)-level system has at most \\(d^2\\) outcomes in any extremal form, so it can yield at most \\(2\\log_2d\\) random bits per round. That limit was known to be reachable when the state or the measurement is trusted, or in Bell tests. Can it be certified in a prepare-and-measure experiment in which neither device is characterised, and in every dimension?",
+  "result": "Carles Roch i Carceller and Rafael Chaves show that with devices sharing only classical randomness, \\(2\\log_2d\\) bits can be certified in every finite dimension, using an explicit pure state and a rank-one extremal measurement with \\(d^2\\) equiprobable outcomes and a witness that certifies only preparation overlaps and measurement kernels. For qubits, four preparations and three test measurements suffice. If the devices may share entanglement, randomness from a qubit message cannot be certified at all.",
+  "significance": "The construction does not need a symmetric informationally complete measurement, whose existence in every dimension is unproved, and it shows that certifying maximal randomness needs far less than a full self-test of the devices. The no-go result marks the assumption of no shared entanglement as essential to the whole prepare-and-measure approach rather than a technicality.",
+  "limitations": "Security holds only against classical side information. The qubit protocol tolerates little noise: the witness certifies some randomness only above about 0.982, equivalent to roughly 99.1 percent visibility. The general-dimension witness needs up to \\(d^2(d-1)+d\\) preparations and quadratically many test settings. The analysis is asymptotic, without finite-data statistics.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 23 December 2026, the main text including Results 1–2, Lemma 1 and Eqs. (4)–(17). Checked numerically for \\(d=2\\) to \\(6\\) that the construction of Eqs. (4)–(6) gives a complete POVM, a normalised state and outcome probabilities \\(1/d^2\\), with linearly independent effects and \\(S\\succeq d\\,I\\); checked the qubit POVM of Eq. (12), the stated overlaps 3/7, 13/49 and 4/7, the balancing weights, and the kernel conditions.",
+  "verified_on": "2026-12-23",
+  "methods_source_section": "Main text, Result 1 and the black-box certification",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "Randomness is private when an eavesdropper who knows everything about the devices except the measurement outcome still cannot guess it. In the prepare-and-measure setting, one device sends a system of dimension at most \\(d\\) to another, which measures it; nothing else about the devices is trusted, and the eavesdropper may hold a classical variable correlated with both. The figure of merit is the guessing probability \\(p_g\\), and \\(-\\log_2p_g\\) bits are certified.",
+    "An extremal measurement in dimension \\(d\\) has at most \\(d^2\\) outcomes, so some outcome has probability at least \\(1/d^2\\) in every strategy the eavesdropper can know; \\(2\\log_2d\\) bits is the ceiling. The question is whether a black-box test can force all \\(d^2\\) outcomes to be equally likely in every hidden strategy.",
+    "The authors construct, for every \\(d\\), \\(d^2\\) vectors whose projectors are linearly independent, rescale them into an extremal POVM, and choose a state that sees all outcomes with probability \\(1/d^2\\). A witness built from a known overlap test plus penalties on outcomes in each effect's kernel reaches its maximum only if the overlaps and kernels are as designed, which fixes the effects' weights and hence the uniform distribution, without identifying the devices completely.",
+    "With shared entanglement the eavesdropper can use dense coding to send the input label and let the measuring device output a prearranged answer. For qubits this defeats every generation input; for \\(d\\ge3\\) it defeats up to \\(d^2-2^{\\lceil\\log_2(2d)\\rceil}\\) of them. Whether randomness can be certified against such adversaries with other correlations is open."
+  ],
+  "methods": [
+    {
+      "technique": "An extremal POVM with uniform statistics",
+      "explanation": "Uniform outcomes and extremality are both needed, and a SIC measurement would provide them, but SICs are not known in all dimensions. The construction instead rescales a simple linearly independent family so that one fixed state sees every effect equally.",
+      "math": [
+        "Take the \\(d^2\\) vectors \\(\\ket j\\), \\(\\ket j+\\ket k\\) and \\(\\ket j+i\\ket k\\) (\\(k<j\\)), whose projectors span all \\(d\\times d\\) matrices. With \\(\\ket s=d^{-1/2}\\sum_j\\ket j\\), set \\(\\ket{a_b}=\\ket{u_b}/\\langle s|u_b\\rangle\\) and \\(S=\\sum_b\\ket{a_b}\\!\\bra{a_b}\\). Define \\[E_b=S^{-1/2}\\ket{a_b}\\!\\bra{a_b}S^{-1/2},\\qquad \\ket\\phi=\\tfrac1dS^{1/2}\\ket s.\\] Then \\(\\sum_bE_b=I\\), and since \\(\\langle s|a_b\\rangle=1\\), \\(\\langle\\phi|E_b|\\phi\\rangle=|\\langle s|a_b\\rangle|^2/d^2=1/d^2\\) and \\(\\langle\\phi|\\phi\\rangle=\\langle s|S|s\\rangle/d^2=d^2/d^2=1\\) (editorial expansion).",
+        "Extremality follows from linear independence: if \\(E_b=tF_b+(1-t)G_b\\), each \\(F_b\\) must be supported on the same rank-one projector as \\(E_b\\), and completeness with linearly independent projectors fixes its weight, so \\(F_b=E_b\\)."
+      ],
+      "transfer": "When a symmetric object such as a SIC is unavailable, start from any spanning family of rank-one projectors and reweight it against a reference state; extremality survives the rescaling and uniformity is enforced by the choice of state."
+    },
+    {
+      "technique": "Certifying overlaps and kernels instead of a full self-test",
+      "explanation": "A full self-test identifies states and measurements up to symmetry and is costly. The generation statistics here depend only on the Gram matrix of the effects' supports and on their kernels, so a witness that fixes just these suffices.",
+      "math": [
+        "For pure preparations \\(\\rho_i\\) with \\(\\sum_i\\alpha_i\\rho_i=I/d\\), the witness \\(W_\\psi=\\sum_{i<j}\\alpha_i\\alpha_j\\|\\rho_i-\\rho_j\\|_1S_{ij}\\le1-1/d\\) is saturated only by preparations with the target pairwise overlaps. Adding penalties \\(-\\sum_{b,k}p(b|z_{bk},y^*)\\) for preparations \\(z_{bk}\\) spanning each effect's kernel forces each implemented effect to be \\(t_bP_b'\\), a rank-one projector with the target overlaps.",
+        "Completeness then reads \\(G\\vec t=\\vec1\\) for the Hilbert–Schmidt Gram matrix \\(G_{bc}=\\mathrm{Tr}(P_bP_c)\\), which is invertible by linear independence, so \\(t_b\\) equals the target weights. The generation state's overlaps with the kernels are also certified, so every outcome has probability \\(1/d^2\\). Because the witness is linear and saturated, every hidden strategy saturates it, and so \\(p_g=1/d^2\\)."
+      ],
+      "transfer": "In device-independent tasks, identify the smallest set of invariants, here overlaps and kernels, that determine the statistic to be certified, and design the witness to fix only those."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-23"
+}
