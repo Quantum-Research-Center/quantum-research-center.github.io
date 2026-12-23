@@ -1001,7 +1001,7 @@
   let mathjax = null;
   function loadMathJax() {
     const add = src => new Promise((ok, fail) => document.head.append(el('script', {src, onload: ok, onerror: fail})));
-    const base = '../education/computing/assets/source/';
+    const base = '../assets/';
     if (!mathjax) mathjax = add(base + 'mathjax-config.js').then(() => add(base + 'vendor/mathjax/tex-svg.js'))
       .then(() => MathJax.startup.promise);
     return mathjax;

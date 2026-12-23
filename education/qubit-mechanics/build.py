@@ -41,7 +41,7 @@ COURSE_EXTRA = (
     'of Chapter 10 says what each of them takes from it.</p>'
 )
 
-COURSE = Course(
+COURSE = Course(book_key='qm',
     root=ROOT,
     title=COURSE_TITLE,
     tagline='Linear algebra and finite-dimensional quantum mechanics',

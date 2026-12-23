@@ -46,7 +46,7 @@ TESTS = [
     (r'^tests/test_(\w+)\.py$', None),  # a changed test runs itself
 ]
 # Shared machinery: a change here can break any page, so every test runs.
-EVERYTHING = r'^scripts/(build|build_all|check_site|homepage|course_catalog)\.py$|^scripts/templates/|^education/course_builder\.py$|^styles\.css$|^tests/(__init__|helpers)'
+EVERYTHING = r'^assets/|^scripts/(build|build_all|check_site|homepage|course_catalog)\.py$|^scripts/templates/|^education/course_builder\.py$|^styles\.css$|^tests/(__init__|helpers)'
 PAGE_TESTS = 'accessibility navigation theme'
 PAGES = r'\.(html|html\.in|js|css|json|py)$'
 COURSE_CHECKS = ROOT/'education/checks/check_courses.py'
@@ -74,7 +74,7 @@ def plan(paths):
         if re.search(PAGES, path) and not path.startswith('tests/'): tests.update(PAGE_TESTS.split())
         m = re.match(r'education/([^/]+)/', path)
         if m and m[1] in courses_known: courses.add(m[1])
-        if re.match(r'education/(checks/|computing/assets/|course_builder\.py|course\.css)', path): all_courses = True
+        if re.match(r'education/(checks/|shared/|computing/assets/|course_builder\.py|course\.css)', path): all_courses = True
     steps = [('Build the site', ['python3', 'scripts/build_all.py']),
              ('Links resolve and every page is reachable', ['python3', 'scripts/check_site.py'])]
     if all_courses or courses:

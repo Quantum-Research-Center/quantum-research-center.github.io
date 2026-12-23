@@ -104,7 +104,7 @@ Outlines need not contain fabricated exercises, illustrations, or completed proo
 - `chapters.json`: order, questions, prerequisites, examples, and section plans.
 - `content/*.html`: canonical manuscripts; root chapter pages are generated.
 - Build with `python3 education/information/build.py`.
-- Shared CSS and MathJax come from `../computing/assets/`; deploy the courses together.
+- Shared CSS comes from `../shared/` and MathJax from the site-wide `assets/`; deploy the courses together.
 - `assets/book.js` uses isolated `qi-book-` reading storage; search data is course-local.
 - Keep headings, manifests, navigation, search, catalog, and sitemap consistent.
 - Update only necessary site outputs. Preserve manual student and research edits.

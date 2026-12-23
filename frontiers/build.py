@@ -114,7 +114,7 @@ def render_svg(data):
 def head(title, description, prefix, extra=''):
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
             f'<title>{escape(title)} | Quantum Research Center</title><meta name="description" content="{escape(description, quote=True)}"><link rel="icon" href="{prefix}icons/icon.svg">'
-            f'<script src="{prefix}education/computing/assets/theme.js"></script><script src="{prefix}navigation.js"></script><link rel="stylesheet" href="{prefix}styles.css">{extra}</head>')
+            f'<script src="{prefix}assets/theme.js"></script><script src="{prefix}navigation.js"></script><link rel="stylesheet" href="{prefix}styles.css">{extra}</head>')
 
 
 def legend():

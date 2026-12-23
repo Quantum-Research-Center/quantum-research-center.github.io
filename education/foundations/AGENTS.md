@@ -76,5 +76,5 @@ fabricate citations or experimental results.
 - `content/exercises.json`: ten exercises per chapter, rendered by `../chapter_exercises.py`.
 - Build with `python3 education/foundations/build.py`; check with
   `python3 education/checks/check_courses.py --course foundations`.
-- Shared CSS and MathJax come from `../computing/assets/`. Do not commit or publish
+- Shared CSS comes from `../shared/` and MathJax from the site-wide `assets/`. Do not commit or publish
   unless requested.

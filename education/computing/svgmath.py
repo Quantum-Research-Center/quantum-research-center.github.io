@@ -1,7 +1,7 @@
 """TeX in SVG figures: labels carry TeX for MathJax and a Unicode fallback.
 
 Labels use the book's inline delimiters, for example 'Apply \\(H\\) to \\(\\ket0\\)'.
-MathJax typesets inline SVG text carrying data-tex or data-math (assets/source/mathjax-config.js);
+MathJax typesets inline SVG text carrying data-tex or data-math (assets/mathjax-config.js);
 plain() supplies the readable fallback for alt text, descriptions, and standalone files.
 """
 from html import escape

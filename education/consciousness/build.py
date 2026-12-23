@@ -13,7 +13,7 @@ COURSE_ABOUT = 'Quantum mechanics places observation, interaction, and records a
 COURSE_PREREQUISITES = 'Complete <a href="../foundations/index.html">Quantum Foundations</a> and <a href="../interpretations/index.html">Interpretations of Quantum Mechanics</a>, or bring equivalent knowledge of density operators, tensor products, partial traces, decoherence, and projective/POVM measurement. <a href="../information-theory/index.html">Quantum Information Theory</a> is helpful for entropy and channel bounds.'
 COURSE_EXTRA = '<p>Ten chapters progress from the observer gap in physics through open quantum systems, decoherence, and thermodynamics of memory to formal definitions of intelligence (Chapter 4) and consciousness (Chapter 9), concluding with biological brains, classical AI, and quantum agents.</p><p>Each chapter includes worked checks, exercises with hints and reasoned solutions, a summary, and primary-source readings. Explanations stay conversational while tying every claim to explicit equations, operational assumptions, and physical bounds.</p><p>Conventions: finite-dimensional examples use normalized kets and left-to-right tensor order; \\(\\ket{\\pm}=(\\ket{0}\\pm\\ket{1})/\\sqrt{2}\\); \\(X, Y, Z\\) denote the Pauli operators; \\(\\operatorname{Tr}\\) denotes the trace; logarithms in entropy are base 2 for bits or natural when noted alongside \\(k_B T\\).</p><p>Read with an assumption ledger: separate what follows from unitary quantum mechanics and thermodynamics from what is a proposed definition or an empirical hypothesis about biological or engineered substrates.</p>'
 
-COURSE = Course(
+COURSE = Course(book_key='interpretations',
     root=ROOT,
     title=COURSE_TITLE,
     tagline='Observers, agency, and intrinsic experience',

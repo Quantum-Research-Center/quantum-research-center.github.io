@@ -167,7 +167,7 @@ def package():
   add('styles.css',(ROOT.parents[1]/'styles.css').read_bytes())
   add('navigation.js',(ROOT.parents[1]/'navigation.js').read_bytes())
   add('diagrams.js',(ROOT.parents[1]/'diagrams.js').read_bytes())
-  for folder in ('icons','fonts'):
+  for folder in ('icons','fonts','assets','education/shared'):
    for file in sorted((ROOT.parents[1]/folder).rglob('*')):
     if file.is_file() and file.suffix!='.html':add(file.relative_to(ROOT.parents[1]).as_posix(),file.read_bytes())
   for file in sorted([*ROOT.glob('*.html'),*(ROOT/'assets').rglob('*')]):

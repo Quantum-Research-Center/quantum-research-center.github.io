@@ -97,7 +97,7 @@ def render(book):
             # News sections are (href, label) links; a None href starts a labelled group.
             up='../'*source.count('/')
             navigation=''.join(f'<p class="kicker">{esc(label)}</p>' if href is None else f'<a href="{esc(href)}">{esc(label)}</a>' for href,label in sections)
-            mathjax=f'<script defer src="{up}education/computing/assets/source/mathjax-config.js"></script><script defer src="{up}education/computing/assets/source/vendor/mathjax/tex-svg.js"></script>' if '\\(' in body or '\\[' in body else ''
+            mathjax=f'<script defer src="{up}assets/mathjax-config.js"></script><script defer src="{up}assets/vendor/mathjax/tex-svg.js"></script>' if '\\(' in body or '\\[' in body else ''
             description=description or 'Selected quantum research papers: problems, results, and transferable methods.'
             canonical=book['url']+'/'+source.removesuffix('index.html')
             kind='article' if re.fullmatch(r'news/papers/(?:[0-9]{4}\.[0-9]+|quant-ph-[0-9]+)/index\.html',source) else 'website'
@@ -135,7 +135,7 @@ def render(book):
         toolbar_link=site_logo('toolbar-logo','index.html') if source=='index.html' else (site_logo('editorial-brand',prefix+'index.html') if section_home else f'<a href="{prefix}{intro_target}">{toolbar_title}</a>')
         landing_nav=site_navigation(source, 'editorial-nav') if section_home else site_nav  # Home / Education / Research sit in the top bar on every page
         font_toggle = '' if section_home else '<button id="font-toggle" type="button" aria-label="Increase text size" aria-pressed="false" hidden>Aa</button>'
-        mathjax=(f'<script defer src="{prefix}education/computing/assets/source/mathjax-config.js"></script><script defer src="{prefix}education/computing/assets/source/vendor/mathjax/tex-svg.js"></script>' if '\\(' in body or '\\[' in body else '')
+        mathjax=(f'<script defer src="{prefix}assets/mathjax-config.js"></script><script defer src="{prefix}assets/vendor/mathjax/tex-svg.js"></script>' if '\\(' in body or '\\[' in body else '')
         outputs[source]=fill(TEMPLATES/'reader.html.in',dict(
             TITLE='Quantum Research Center: quantum science courses, research questions and papers' if source=='index.html' else esc(title)+' | Quantum Research Center',
             DESCRIPTION=esc(description),CANONICAL=canonical,SOCIAL=social_meta(title,description,canonical,'website'),SITE_DATA=site_data(book['url']) if source=='index.html' else '',

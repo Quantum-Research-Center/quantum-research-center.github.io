@@ -2,7 +2,7 @@
 
 A course keeps a ``banners.py`` with a ``BANNERS`` dict (stem -> (draw function, alt text))
 and writes ``assets/banners/<stem>.svg``. ``render`` inlines the SVG so its ``.cb-*``
-classes (education/computing/assets/book.css) follow the light and dark themes.
+classes (education/shared/book.css) follow the light and dark themes.
 """
 import html
 import importlib.util

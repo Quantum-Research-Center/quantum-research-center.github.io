@@ -34,7 +34,7 @@ COURSE_EXTRA = (
     r'<p>All logarithms use base two. We keep tensors unnormalized until interpreting them as quantum states. The <a href="explore.html">map and slides</a> follow the same examples.</p>'
 )
 
-COURSE = Course(
+COURSE = Course(book_key='tg',
     root=ROOT,
     title=COURSE_TITLE,
     tagline='Euclidean and arithmetic tensor geometry',
@@ -53,7 +53,7 @@ COURSE = Course(
 
 
 def write_explore(body):
-    page = replace(COURSE, styles=COURSE.styles + ('../computing/assets/explore.css',), scripts=COURSE.scripts + ('../computing/assets/explore.js',))
+    page = replace(COURSE, styles=COURSE.styles + ('../shared/explore.css',), scripts=COURSE.scripts + ('../shared/explore.js',))
     page.chapters = CHAPTERS  # navigation() reads the manifest that build() attaches
     (ROOT / 'explore.html').write_text(shell(page, 'explore', 'Map and slides', body))
     version_pages(ROOT)

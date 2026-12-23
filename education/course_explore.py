@@ -1,7 +1,7 @@
 """Build explore.html: a course as a graph of chapters and sections, with a slide deck for each node.
 
 Used by Tensor Geometry and Entanglement and by Quantum Computing. The page's script and
-styles are computing/assets/explore.js and explore.css; their class names keep the tg- prefix
+styles are education/shared/explore.js and explore.css; their class names keep the tg- prefix
 of the course that introduced them.
 
 Slides are authored in content/slides.html (or another file the course names), one

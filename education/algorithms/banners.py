@@ -2,7 +2,7 @@
 
 Writes assets/banners/<chapter>.svg. Each banner is an original, text-free drawing of the
 chapter's anchor example (chapters.json "example"), 1200x400, using the .cb-* classes in
-education/computing/assets/book.css and the drawing helpers of the Quantum Computing banners.
+education/shared/book.css and the drawing helpers of the Quantum Computing banners.
 """
 import importlib.util
 import math

@@ -50,7 +50,7 @@ drawings, interactive probabilities, search, direct problem links, printing, and
 the static fallback when JavaScript is disabled. `CHROME` can select another
 Chrome executable. Screenshots are written to the system temporary directory.
 
-Shared CSS and MathJax come from `../computing/assets/`; deploy the courses
+Shared CSS comes from `../shared/` and MathJax from the site-wide `assets/`; deploy the courses
 together. Course-specific styles and experiments live in `assets/information.css`
 and `assets/experiments.js`. Search excludes hidden problem solutions. Reading
 position and text size use isolated `qi-book-` browser storage. Native problem

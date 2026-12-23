@@ -107,7 +107,7 @@ to make an unfinished outline look complete.
   Keep figures as specifications rendered by `figures.py`; do not hand-edit SVGs.
 - `build.py`: reader generation with the computing course's design; it validates
   the outline, problems, figure names, exercise links, glossary keywords, and IDs.
-- `assets/book.js`: reader controls with an independent `qa-book-` storage namespace.
+- Reader controls come from the shared `../shared/book.js`, with the `qa-book-` storage namespace set in `build.py`.
 - Build using `python3 education/algorithms/build.py`; check with
   `python3 education/checks/check_courses.py` and the scripts in `checks/`.
 - Keep chapter metadata, headings, links, navigation, and search in sync.

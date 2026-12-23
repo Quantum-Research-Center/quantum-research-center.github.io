@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 from course_builder import Course, build
 
-COURSE = Course(
+COURSE = Course(book_key='qp', search_prompt='Search the course outline.',
     root=ROOT,
     title='Quantum Programming',
     tagline='Lecture notebooks in Qiskit',

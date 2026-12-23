@@ -674,8 +674,8 @@ def scene_html(spec, art, scene, said, index, times, duration, settings, theme):
     source = f'<div class="source"><b>Source</b> · {esc(scene["source"])}</div>' if scene.get('source') else ''
     return f'''<!doctype html><html lang="en" data-theme="{theme}"><head><meta charset="utf-8"><title>{esc(scene['id'])}</title>
 <link rel="stylesheet" href="/scripts/templates/video/video.css">
-<script src="/education/computing/assets/source/mathjax-config.js"></script>
-<script src="/education/computing/assets/source/vendor/mathjax/tex-svg.js"></script></head>
+<script src="/assets/mathjax-config.js"></script>
+<script src="/assets/vendor/mathjax/tex-svg.js"></script></head>
 <body class="{scene['layout']}"><div class="frame-top"><span>Quantum Research Center</span><span class="section">{esc(scene.get('section', ''))}</span></div>
 <div class="stage">{stage}</div>{caption_html}{source}<div class="progress">{progress}</div>
 <script>window.SCENE = {json.dumps(data)};</script><script src="/scripts/templates/video/video.js"></script></body></html>'''

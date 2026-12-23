@@ -1,7 +1,7 @@
 """Chapter banners for the quantum computing book. Run: python3 banners.py
 
 Writes assets/banners/<chapter>.svg. Each banner is an original, text-free drawing of the
-chapter's anchor example, 1200x400. Marks use the .cb-* classes in assets/book.css, so the
+chapter's anchor example, 1200x400. Marks use the .cb-* classes in education/shared/book.css, so the
 SVG (inlined by build.py) follows the light and dark themes. No ids or scripts.
 """
 import math

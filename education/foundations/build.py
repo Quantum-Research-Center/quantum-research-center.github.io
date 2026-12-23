@@ -15,7 +15,7 @@ COURSE_EXTRA = '<p>The course works in finite dimensions, where every step can b
 
 COURSE_EXTRA += '<p><strong>Continue the advanced sequence:</strong> <a href="../information-theory/index.html">Quantum Information Theory</a> develops distinguishability, entropy inequalities, communication limits, and recovery. Take the introductory Quantum Information course first if entropy and information-processing protocols are new to you.</p>'
 
-COURSE = Course(
+COURSE = Course(book_key='qf',
     root=ROOT,
     title=COURSE_TITLE,
     tagline='Quantum theory from principles',

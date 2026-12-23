@@ -43,6 +43,8 @@ class Course:
     credit: str = 'Mithilesh Kumar'
     lesson_note: str = 'This lesson includes explanations, worked examples, and problems with solutions. Advanced results whose proofs are outside the chapter are identified explicitly.'
     draft_note: str = ' contain draft lessons with worked examples and solved problems. These are teaching manuscripts in development; advanced results are stated with their assumptions and sources where a full proof lies beyond the course.'
+    book_key: str = ''  # localStorage prefix for text size and reading position; default: the folder name
+    search_prompt: str = 'Search the course.'
     styles: tuple = ()
     scripts: tuple = ()
     prepare: Callable = lambda: None  # Runs first; generates or verifies this course's assets.
@@ -60,8 +62,9 @@ def navigation(course, current):
 
 def shell(course, stem, title, body):
  chapter_stems={c['stem'] for c in course.chapters}
- css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../computing/assets/source/slides.css','../computing/assets/source/classical.css','../computing/assets/source/math.css',*(['../computing/assets/topic-map.css'] if stem=='index' or stem in chapter_stems else []),'../computing/assets/book.css','../../styles.css','../computing/assets/learning.css','../course.css',*course.styles]))
- js=''.join(f'<script defer src="{s}"></script>' for s in ['../computing/assets/source/mathjax-config.js','../computing/assets/source/vendor/mathjax/tex-svg.js','assets/search-index.js','assets/book.js',*course.scripts])
+ css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../../assets/slides.css','../../assets/classical.css','../../assets/math.css',*(['../shared/topic-map.css'] if stem=='index' or stem in chapter_stems else []),'../shared/book.css','../../styles.css','../shared/learning.css','../course.css',*course.styles]))
+ book=f'<script defer src="../shared/book.js" data-key="{esc(course.book_key or course.root.name)}" data-search-prompt="{esc(course.search_prompt)}"></script>'
+ js=''.join(f'<script defer src="{s}"></script>' for s in ['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js','assets/search-index.js'])+book+''.join(f'<script defer src="{s}"></script>' for s in course.scripts)
  return fill(TEMPLATE,dict(DESCRIPTION=course.description,TITLE=esc(title),COURSE=course.title,SLUG=course.root.name,PAGE='' if stem=='index' else stem+'.html',CSS=css,JS=js,STEM=stem,COURSE_NAV=COURSE_NAV,NAVIGATION=navigation(course,stem),CREDIT=course.credit,BODY=body,SEARCH_EXAMPLE=course.search_example))
 
 

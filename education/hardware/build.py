@@ -19,7 +19,7 @@ def check_figures():
         if not (ROOT / 'assets/figures' / f'{figure["name"]}.svg').is_file():
             raise ValueError('Missing figure; regenerate using figures.py: ' + figure['name'])
 
-COURSE = Course(
+COURSE = Course(book_key='qh',
     root=ROOT,
     title=COURSE_TITLE,
     tagline='Devices, control, and architecture',

@@ -17,7 +17,7 @@ Public pages, `website-map/` and `sitemap.xml` are build output and are not comm
 
 # Math on pages
 
-Set every mathematical expression with the local MathJax bundle rather than a unicode or HTML approximation: `\(n\)`, `\(2^n\)`, `\(\ket{n,k}\)`, `\(z^n+1\)`, `\(E_G\)` in place of `2<sup>n</sup>`, `|n,k⟩`, `zⁿ + 1`, `E<sub>G</sub>`. Inline math is `\(...\)` and display math is `\[...\]`; `scripts/build.py` adds the MathJax script tags whenever a page body contains either delimiter. The macros `\ket`, `\bra`, `\braket`, `\ketbra` and `\tr` come from `education/computing/assets/source/mathjax-config.js`.
+Set every mathematical expression with the local MathJax bundle rather than a unicode or HTML approximation: `\(n\)`, `\(2^n\)`, `\(\ket{n,k}\)`, `\(z^n+1\)`, `\(E_G\)` in place of `2<sup>n</sup>`, `|n,k⟩`, `zⁿ + 1`, `E<sub>G</sub>`. Inline math is `\(...\)` and display math is `\[...\]`; `scripts/build.py` adds the MathJax script tags whenever a page body contains either delimiter. The macros `\ket`, `\bra`, `\braket`, `\ketbra` and `\tr` come from `assets/mathjax-config.js`.
 
 Inside an SVG, HTML math cannot be nested in `<text>`, so put the TeX on the label as `data-tex` (math only) or `data-math` (prose around `\(...\)`) and let the config typeset it into the figure.
 

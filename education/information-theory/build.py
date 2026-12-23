@@ -15,7 +15,7 @@ COURSE_EXTRA = '<p>Chapters 1â€“3 establish the mathematical tools. Chapters 4â€
 
 COURSE_EXTRA += '<p><strong>Continue the advanced sequence:</strong> <a href="../error-correction/index.html">Quantum Error Correction</a> turns the conditions for recovery into code constructions, protected logical operations, and explicit reliability budgets.</p>'
 
-COURSE = Course(
+COURSE = Course(book_key='qit',
     root=ROOT,
     title=COURSE_TITLE,
     tagline='Information, resources, and limits',

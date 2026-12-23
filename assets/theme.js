@@ -1,7 +1,7 @@
 /* Shared appearance preference, applied before styles paint. No network dependencies. */
 (() => {
-  const navigationURL = new URL('../../../navigation.js', document.currentScript.src).href;
-  const diagramURL = new URL('../../../diagrams.js', document.currentScript.src).href;
+  const navigationURL = new URL('../navigation.js', document.currentScript.src).href;
+  const diagramURL = new URL('../diagrams.js', document.currentScript.src).href;
   const root = document.documentElement;
   root.classList.add('js');
   const preference = matchMedia('(prefers-color-scheme: dark)');

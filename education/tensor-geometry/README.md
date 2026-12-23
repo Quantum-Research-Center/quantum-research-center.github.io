@@ -30,7 +30,7 @@ sections. Selecting a node opens its slide deck
 below the graph. The arrow keys move through the whole course in reading order,
 and *Present* shows the slides full screen. `education/course_explore.py`, shared
 with Quantum Computing, builds the page from `content/slides.html` and
-`chapters.json`; its script and styles are `../computing/assets/explore.js` and
+`chapters.json`; its script and styles are `../shared/explore.js` and
 `explore.css`. Each drafted section needs at least
 one slide. Chapter overview slides are generated; a chapter's own `data-links`
 go on an empty `<section data-node="chapter-NN">`. `build_explore` also takes a
