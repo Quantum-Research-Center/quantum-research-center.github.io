@@ -21,10 +21,12 @@ Summaries are abstract-based; read the linked version before approving a news ar
 Fetch recent metadata with Python's standard library:
 
 ```sh
-python3 scripts/arxiv_papers.py fetch --days 30 --limit 100 --as-of 2026-10-19
+python3 scripts/arxiv_papers.py fetch            # the latest quant-ph announcement
+python3 scripts/arxiv_papers.py fetch --recent   # the last five announcements
+python3 scripts/arxiv_papers.py text <id> ...    # full texts into .cache/arxiv/
 ```
 
-This makes one request to the [arXiv API](https://info.arxiv.org/help/api/user-manual.html) and writes `content/arxiv-inbox.json`. Network access is required. Leave at least three seconds between requests. Results are capped and ordered by initial submission date; this is discovery, not automatic quality scoring. The quant-ph feed covers all three areas but needs editorial classification. The inbox is not rendered by the website. Fetching never overwrites curated summaries or approvals.
+`fetch` reads arXiv's quant-ph listing pages, leaves out papers already in `content/papers/`, and writes the rest to `content/arxiv-inbox.json`. Network access is required. (`fetch --api --days 30 --limit 100` queries the [arXiv API](https://info.arxiv.org/help/api/user-manual.html) by submission date instead, but the API has refused requests since December 2026.) This is discovery, not automatic quality scoring. The quant-ph feed covers all three areas but needs editorial classification. The inbox is not rendered by the website. Fetching never overwrites curated summaries or approvals.
 
 Review the inbox, check the full paper, and add promising candidates to `content/papers/` using the existing schema. Record `problem`, `result`, `significance`, `limitations`, source `version`, `submitted`, `verified_on`, `summary_basis`, and `topic` (`foundations`, `computing`, or `information`). Update the collection's `reviewed_on` after a review. Use `status: "candidate"` until the editor has chosen it. Revised versions require a fresh summary review; the fetcher does not silently replace a cited version.
 

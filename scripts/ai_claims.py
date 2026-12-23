@@ -7,6 +7,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from paper_news import tex_traps
+
 PAGE = 'news/ai-claims/index.html'
 SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
 # Ordered from least to most established, then refuted. Each label says what has and has not been checked.
@@ -41,6 +43,8 @@ def load_feed(root, articles, papers):
     if not path.exists():
         return {'reviewed_on': None, 'claims': []}
     data = json.loads(path.read_text())
+    traps = tex_traps(data)
+    if traps: raise ValueError('TeX trap in content/ai-claims.json: ' + '; '.join(traps[:3]))
     reviewed = date.fromisoformat(data['reviewed_on'])
     approved = {p['id'] for p in papers if p['status'] == 'approved'}
     public = {a['slug'] for a in articles if a['status'] == 'published'}

@@ -25,7 +25,7 @@
     "Use \\(\\lvert u\\rvert^2=u\\bar u\\) with \\(u=z+w\\).",
     "\\(\\bar zw+z\\bar w\\) is a number plus its conjugate."
    ],
-   "answer": "\\(\\lvert z+w\\rvert^2=(z+w)(\\bar z+\\bar w)=z\\bar z+w\\bar w+\\bar zw+z\\bar w\\). The last two terms are conjugates of each other, so they sum to \\(2\\operatorname{Re}(\\bar zw)\\). This is the interference term: it is what phases change.",
+   "answer": "\\[\\lvert z+w\\rvert^2=(z+w)(\\bar z+\\bar w)=z\\bar z+w\\bar w+\\bar zw+z\\bar w.\\] The last two terms are conjugates of each other, so they sum to \\(2\\operatorname{Re}(\\bar zw)\\). This is the interference term: it is what phases change.",
    "review": "section-1-1"
   },
   {
@@ -53,7 +53,7 @@
     "Write \\(a+b(1+x)+c(1+x+x^2)\\) and collect powers of \\(x\\).",
     "Three independent vectors in a space of dimension three form a basis."
    ],
-   "answer": "\\(a+b(1+x)+c(1+x+x^2)=(a+b+c)+(b+c)x+cx^2\\). Setting this to zero forces \\(c=0\\), then \\(b=0\\), then \\(a=0\\): independent, hence a basis of the three-dimensional space. For \\(x^2\\): \\(c=1\\), \\(b+c=0\\), \\(a+b+c=0\\), so the coordinates are \\((0,-1,1)\\): \\(x^2=(1+x+x^2)-(1+x)\\).",
+   "answer": "\\[a+b(1+x)+c(1+x+x^2)=(a+b+c)+(b+c)x+cx^2.\\] Setting this to zero forces \\(c=0\\), then \\(b=0\\), then \\(a=0\\): independent, hence a basis of the three-dimensional space. For \\(x^2\\): \\(c=1\\), \\(b+c=0\\), \\(a+b+c=0\\), so the coordinates are \\((0,-1,1)\\): \\(x^2=(1+x+x^2)-(1+x)\\).",
    "review": "section-1-3"
   },
   {
@@ -100,7 +100,7 @@
    "hints": [
     "Conjugate the entries of \\(u\\)."
    ],
-   "answer": "\\(\\braket uv=(1-i)i+2(1-i)=i+1+2-2i=3-i\\). \\(\\lVert u\\rVert=\\sqrt{2+4}=\\sqrt6\\), \\(\\lVert v\\rVert=\\sqrt{1+2}=\\sqrt3\\). Cauchy–Schwarz: \\(\\lvert3-i\\rvert=\\sqrt{10}\\le\\sqrt{18}\\).",
+   "answer": "\\[\\braket uv=(1-i)i+2(1-i)=i+1+2-2i=3-i.\\] \\(\\lVert u\\rVert=\\sqrt{2+4}=\\sqrt6\\), \\(\\lVert v\\rVert=\\sqrt{1+2}=\\sqrt3\\). Cauchy–Schwarz: \\(\\lvert3-i\\rvert=\\sqrt{10}\\le\\sqrt{18}\\).",
    "review": "section-2-1"
   },
   {
@@ -146,7 +146,7 @@
     "\\(e_1=v_1/\\sqrt2\\).",
     "\\(\\braket{e_1}{v_2}=\\tfrac1{\\sqrt2}\\bar i=-\\tfrac{i}{\\sqrt2}\\)."
    ],
-   "answer": "\\(e_1=\\tfrac1{\\sqrt2}(1,i,0)\\). \\(w_2=v_2-\\braket{e_1}{v_2}e_1=(0,1,i)+\\tfrac i2(1,i,0)=(\\tfrac i2,\\tfrac12,i)\\), of squared norm \\(\\tfrac14+\\tfrac14+1=\\tfrac32\\). So \\(e_2=\\sqrt{\\tfrac23}(\\tfrac i2,\\tfrac12,i)=\\tfrac1{\\sqrt6}(i,1,2i)\\). Check: \\(\\braket{e_1}{e_2}=\\tfrac1{\\sqrt{12}}(i-i+0)=0\\).",
+   "answer": "\\(e_1=\\tfrac1{\\sqrt2}(1,i,0)\\). \\[w_2=v_2-\\braket{e_1}{v_2}e_1=(0,1,i)+\\tfrac i2(1,i,0)=(\\tfrac i2,\\tfrac12,i),\\] of squared norm \\(\\tfrac14+\\tfrac14+1=\\tfrac32\\). So \\(e_2=\\sqrt{\\tfrac23}(\\tfrac i2,\\tfrac12,i)=\\tfrac1{\\sqrt6}(i,1,2i)\\). Check: \\(\\braket{e_1}{e_2}=\\tfrac1{\\sqrt{12}}(i-i+0)=0\\).",
    "review": "section-2-2"
   },
   {
@@ -241,7 +241,7 @@
    "hints": [
     "Use \\((AB)^\\dagger=B^\\dagger A^\\dagger\\)."
    ],
-   "answer": "\\([A,B]^\\dagger=(AB)^\\dagger-(BA)^\\dagger=B^\\dagger A^\\dagger-A^\\dagger B^\\dagger=[B^\\dagger,A^\\dagger]\\). For Hermitian \\(A,B\\), \\([A,B]^\\dagger=[B,A]=-[A,B]\\), so \\((i[A,B])^\\dagger=-i\\cdot(-[A,B])=i[A,B]\\). This is why \\([X,Y]=2iZ\\) has a factor \\(i\\).",
+   "answer": "\\[[A,B]^\\dagger=(AB)^\\dagger-(BA)^\\dagger=B^\\dagger A^\\dagger-A^\\dagger B^\\dagger=[B^\\dagger,A^\\dagger].\\] For Hermitian \\(A,B\\), \\([A,B]^\\dagger=[B,A]=-[A,B]\\), so \\((i[A,B])^\\dagger=-i\\cdot(-[A,B])=i[A,B]\\). This is why \\([X,Y]=2iZ\\) has a factor \\(i\\).",
    "review": "section-3-2"
   },
   {
@@ -259,7 +259,7 @@
    "hints": [
     "Write \\(\\sum_k\\bra{f_k}A\\ket{f_k}\\) and insert \\(\\sum_j\\ketbra{e_j}{e_j}\\)."
    ],
-   "answer": "\\(\\sum_k\\bra{f_k}A\\ket{f_k}=\\sum_{k,j}\\braket{f_k}{e_j}\\bra{e_j}A\\ket{f_k}=\\sum_j\\bra{e_j}A\\Bigl(\\sum_k\\ketbra{f_k}{f_k}\\Bigr)\\ket{e_j}=\\sum_j\\bra{e_j}A\\ket{e_j}\\).",
+   "answer": "\\[\\sum_k\\bra{f_k}A\\ket{f_k}=\\sum_{k,j}\\braket{f_k}{e_j}\\bra{e_j}A\\ket{f_k}=\\sum_j\\bra{e_j}A\\Bigl(\\sum_k\\ketbra{f_k}{f_k}\\Bigr)\\ket{e_j}=\\sum_j\\bra{e_j}A\\ket{e_j}.\\]",
    "review": "section-3-3"
   },
   {
@@ -335,7 +335,7 @@
    "hints": [
     "Check \\(P^2=P\\)."
    ],
-   "answer": "\\(\\ketbra++\\) is one. \\(\\tfrac12(I+Z)=\\ketbra00\\) is one. \\(\\tfrac12(I+X+Z)\\) squares to \\(\\tfrac14(I+2X+2Z+X^2+Z^2+XZ+ZX)=\\tfrac14(3I+2X+2Z)\\ne\\) itself, so it is not; its eigenvalues are \\(\\tfrac12(1\\pm\\sqrt2)\\).",
+   "answer": "\\(\\ketbra++\\) is one. \\(\\tfrac12(I+Z)=\\ketbra00\\) is one. \\(\\tfrac12(I+X+Z)\\) squares to \\[\\tfrac14(I+2X+2Z+X^2+Z^2+XZ+ZX)=\\tfrac14(3I+2X+2Z)\\ne\\] itself, so it is not; its eigenvalues are \\(\\tfrac12(1\\pm\\sqrt2)\\).",
    "review": "section-4-2"
   },
   {
@@ -400,7 +400,7 @@
    "hints": [
     "\\(\\cos\\frac\\theta2=\\frac12\\)."
    ],
-   "answer": "\\(\\theta=120^\\circ\\), \\(\\varphi=45^\\circ\\). \\(\\vec r=(\\sin120^\\circ\\cos45^\\circ,\\sin120^\\circ\\sin45^\\circ,\\cos120^\\circ)=(\\tfrac{\\sqrt6}4,\\tfrac{\\sqrt6}4,-\\tfrac12)\\).",
+   "answer": "\\(\\theta=120^\\circ\\), \\(\\varphi=45^\\circ\\). \\[\\vec r=(\\sin120^\\circ\\cos45^\\circ,\\sin120^\\circ\\sin45^\\circ,\\cos120^\\circ)=(\\tfrac{\\sqrt6}4,\\tfrac{\\sqrt6}4,-\\tfrac12).\\]",
    "review": "section-5-2"
   },
   {
@@ -436,7 +436,7 @@
    "hints": [
     "\\(Y=\\begin{pmatrix}0&-i\\\\ i&0\\end{pmatrix}\\)."
    ],
-   "answer": "\\(YZ=\\begin{pmatrix}0&-i\\\\ i&0\\end{pmatrix}\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}=\\begin{pmatrix}0&i\\\\ i&0\\end{pmatrix}=iX\\).",
+   "answer": "\\[YZ=\\begin{pmatrix}0&-i\\\\ i&0\\end{pmatrix}\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}=\\begin{pmatrix}0&i\\\\ i&0\\end{pmatrix}=iX.\\]",
    "review": "section-5-3"
   },
   {
@@ -474,7 +474,7 @@
    "hints": [
     "\\(\\braket+\\psi=\\tfrac1{\\sqrt2}(\\alpha+\\beta)\\)."
    ],
-   "answer": "\\(p(+)=\\tfrac12\\bigl(\\tfrac1{\\sqrt3}+\\sqrt{\\tfrac23}\\bigr)^2=\\tfrac12\\bigl(\\tfrac13+\\tfrac23+\\tfrac{2\\sqrt2}3\\bigr)=\\tfrac12+\\tfrac{\\sqrt2}3\\approx0.971\\).",
+   "answer": "\\[p(+)=\\tfrac12\\bigl(\\tfrac1{\\sqrt3}+\\sqrt{\\tfrac23}\\bigr)^2=\\tfrac12\\bigl(\\tfrac13+\\tfrac23+\\tfrac{2\\sqrt2}3\\bigr)=\\tfrac12+\\tfrac{\\sqrt2}3\\approx0.971.\\]",
    "review": "section-6-1"
   },
   {
@@ -484,7 +484,7 @@
     "\\(H\\ket0=\\ket+\\), \\(S\\ket+=\\ket{+i}\\).",
     "Compute \\(H\\ket{+i}\\)."
    ],
-   "answer": "\\(HSH\\ket0=H\\ket{+i}=\\tfrac12\\bigl((1+i)\\ket0+(1-i)\\ket1\\bigr)\\), so \\(p(0)=p(1)=\\tfrac12\\). Without \\(S\\), \\(HH\\ket0=\\ket0\\) with certainty; the relative phase \\(i\\) changed the interference.",
+   "answer": "\\[HSH\\ket0=H\\ket{+i}=\\tfrac12\\bigl((1+i)\\ket0+(1-i)\\ket1\\bigr),\\] so \\(p(0)=p(1)=\\tfrac12\\). Without \\(S\\), \\(HH\\ket0=\\ket0\\) with certainty; the relative phase \\(i\\) changed the interference.",
    "review": "section-6-1"
   },
   {
@@ -512,7 +512,7 @@
     "\\(X+Z=\\sqrt2\\,\\hat n\\cdot\\vec\\sigma\\) with \\(\\hat n=(1,0,1)/\\sqrt2\\).",
     "Use the axis formula with \\(\\vec r=(0,0,1)\\)."
    ],
-   "answer": "The eigenvalues are \\(\\pm\\sqrt2\\). With \\(\\vec r\\cdot\\hat n=\\tfrac1{\\sqrt2}\\), \\(p(+\\sqrt2)=\\tfrac12(1+\\tfrac1{\\sqrt2})\\approx0.854\\) and \\(p(-\\sqrt2)\\approx0.146\\). Check: \\(\\langle A\\rangle=\\sqrt2(0.854-0.146)=1=\\bra0(X+Z)\\ket0\\).",
+   "answer": "The eigenvalues are \\(\\pm\\sqrt2\\). With \\(\\vec r\\cdot\\hat n=\\tfrac1{\\sqrt2}\\), \\(p(+\\sqrt2)=\\tfrac12(1+\\tfrac1{\\sqrt2})\\approx0.854\\) and \\(p(-\\sqrt2)\\approx0.146\\). Check: \\[\\langle A\\rangle=\\sqrt2(0.854-0.146)=1=\\bra0(X+Z)\\ket0.\\]",
    "review": "section-6-2"
   },
   {
@@ -700,7 +700,7 @@
     "\\(\\ket{\\Psi^-}\\) spans the antisymmetric subspace: the vectors that change sign under swapping the qubits.",
     "Use \\(\\det U\\)."
    ],
-   "answer": "The antisymmetric subspace is one-dimensional and \\(U\\otimes U\\) commutes with the swap, so it maps \\(\\ket{\\Psi^-}\\) to a multiple of itself. Computing: \\((U\\otimes U)(\\ket{01}-\\ket{10})=U\\ket0U\\ket1-U\\ket1U\\ket0\\), which expands to \\((U_{00}U_{11}-U_{01}U_{10})(\\ket{01}-\\ket{10})\\). The factor is \\(\\det U\\), of modulus one. So \\(\\ket{\\Psi^-}\\) gives opposite results on both qubits along every common axis.",
+   "answer": "The antisymmetric subspace is one-dimensional and \\(U\\otimes U\\) commutes with the swap, so it maps \\(\\ket{\\Psi^-}\\) to a multiple of itself. Computing: \\[(U\\otimes U)(\\ket{01}-\\ket{10})=U\\ket0U\\ket1-U\\ket1U\\ket0,\\] which expands to \\((U_{00}U_{11}-U_{01}U_{10})(\\ket{01}-\\ket{10})\\). The factor is \\(\\det U\\), of modulus one. So \\(\\ket{\\Psi^-}\\) gives opposite results on both qubits along every common axis.",
    "review": "section-8-2"
   },
   {
@@ -718,7 +718,7 @@
    "hints": [
     "Expand \\(\\ket{\\Phi^+}\\) with \\(B\\)'s qubit in the \\(X\\) basis."
    ],
-   "answer": "\\(\\ket{\\Phi^+}=\\tfrac1{\\sqrt2}(\\ket0\\ket0+\\ket1\\ket1)=\\tfrac12\\bigl(\\ket0(\\ket++\\ket-)+\\ket1(\\ket+-\\ket-)\\bigr)\\). Each of the four terms \\(\\ket a\\ket\\pm\\) has amplitude of modulus \\(\\tfrac12\\), probability \\(\\tfrac14\\). In mismatched bases the results are uncorrelated.",
+   "answer": "\\[\\ket{\\Phi^+}=\\tfrac1{\\sqrt2}(\\ket0\\ket0+\\ket1\\ket1)=\\tfrac12\\bigl(\\ket0(\\ket++\\ket-)+\\ket1(\\ket+-\\ket-)\\bigr).\\] Each of the four terms \\(\\ket a\\ket\\pm\\) has amplitude of modulus \\(\\tfrac12\\), probability \\(\\tfrac14\\). In mismatched bases the results are uncorrelated.",
    "review": "section-8-3"
   },
   {
@@ -887,7 +887,7 @@
    "hints": [
     "Write \\(\\sigma=\\sum_j s_j\\ketbra{f_j}{f_j}\\) and try \\(K_{jk}=\\sqrt{s_j}\\ketbra{f_j}{e_k}\\)."
    ],
-   "answer": "\\(\\sum_{j,k}K_{jk}\\rho K_{jk}^\\dagger=\\sum_{j,k}s_j\\ket{f_j}\\bra{e_k}\\rho\\ket{e_k}\\bra{f_j}=\\tr(\\rho)\\sigma\\), and \\(\\sum_{j,k}K_{jk}^\\dagger K_{jk}=\\sum_{j,k}s_j\\ketbra{e_k}{e_k}=I\\). Resetting to \\(\\ket0\\) is the case \\(\\sigma=\\ketbra00\\), possible as a channel though not as a unitary.",
+   "answer": "\\[\\sum_{j,k}K_{jk}\\rho K_{jk}^\\dagger=\\sum_{j,k}s_j\\ket{f_j}\\bra{e_k}\\rho\\ket{e_k}\\bra{f_j}=\\tr(\\rho)\\sigma,\\] and \\(\\sum_{j,k}K_{jk}^\\dagger K_{jk}=\\sum_{j,k}s_j\\ketbra{e_k}{e_k}=I\\). Resetting to \\(\\ket0\\) is the case \\(\\sigma=\\ketbra00\\), possible as a channel though not as a unitary.",
    "review": "section-10-2"
   },
   {

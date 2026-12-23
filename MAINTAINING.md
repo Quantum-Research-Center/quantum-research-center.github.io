@@ -40,6 +40,11 @@ python3 scripts/check_site.py       # every local link and anchor resolves and e
 python3 -m unittest discover -s tests
 ```
 
+While editing, `python3 scripts/check_changed.py` runs the build, the link check, and only the course checks and
+tests that the uncommitted changes affect, in about a minute. `node scripts/render_check.mjs PAGE.html ...` renders
+pages in headless Chrome at desktop and phone widths in both themes and reports script and MathJax errors, overflow,
+and figure labels that overlap or leave their frame (`--shots DIR` also saves each figure).
+
 `python3 scripts/build.py` alone rebuilds the shared pages and maps, once the other builders have run.
 It refuses to overwrite generated pages that were edited by hand.
 

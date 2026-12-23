@@ -11,7 +11,7 @@ from homepage import fields_home
 from news_chronicle import chronicle
 from conferences import render_conferences
 from companies import render_companies
-from paper_news import load_papers, long_date, paper_path
+from paper_news import load_papers, long_date, paper_path, tex_traps
 from site_navigation import site_navigation
 from tools import render_tools
 from games import render_games
@@ -53,6 +53,8 @@ def validate(articles, config, papers):
         if not re.fullmatch(SLUG, slug) or slug in seen:
             raise ValueError('Invalid or duplicate article slug: ' + slug)
         seen.add(slug)
+        traps = tex_traps(article)
+        if traps: raise ValueError(f'TeX trap in article {slug}: ' + '; '.join(traps[:3]))
         if article.get('status') not in ('draft', 'published'):
             raise ValueError('Invalid article status: ' + slug)
         for key in ('title', 'summary', 'author'):

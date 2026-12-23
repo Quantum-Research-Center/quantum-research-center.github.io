@@ -24,17 +24,22 @@ papers with `approved_on` equal to `TODAY`, the update has already run; stop.
 ## 1. Papers: fetch
 
 ```sh
-cp content/arxiv-inbox.json /tmp/inbox-backup.json
-python3 scripts/arxiv_papers.py fetch --days 4 --limit 80 --as-of TODAY
+python3 scripts/arxiv_papers.py fetch            # the latest announcement, with abstracts
+python3 scripts/arxiv_papers.py fetch --recent   # the last five announcements, titles only
 ```
 
-- arXiv indexing lags about two days, so `--days 2` often returns nothing;
-  use `--days 4` and pick papers not already in `content/papers/`.
-- The API can be slow (about 30 s a request) and rate-limits with HTTP 429.
-  `--limit 200` exceeds the script's timeout; 80 works. Wait at least
-  3 seconds between requests, and longer after a 429; retry at most three times.
-- An empty fetch overwrites the inbox. If it comes back empty, restore
-  `/tmp/inbox-backup.json`.
+`fetch` reads arXiv's quant-ph listing (new submissions and cross-lists, not
+replacements), drops every paper already in `content/papers/`, writes the rest
+to `content/arxiv-inbox.json` and prints one line per paper. It never
+overwrites the inbox with an empty result. Read an abstract from the inbox
+with `jq '.papers[] | select(.id=="<id>")' content/arxiv-inbox.json`.
+
+- New listings appear Monday to Friday at about 00:00–01:00 UTC (20:00 US
+  Eastern the evening before); there are none on Saturday or Sunday, and
+  holidays pause them. When today's listing is not up, or is already covered, use
+  `--recent` and choose from the uncovered papers of earlier days.
+- The export API (`fetch --api`) has refused requests with HTTP 403 since
+  2 December 2026; do not write a scraper of your own around it.
 
 ## 2. Papers: choose two per area
 
@@ -46,8 +51,18 @@ cover fewer rather than padding.
 
 ## 3. Papers: write the entries
 
-Read each paper's full arXiv HTML (`https://arxiv.org/html/<id>v<N>`; fall
-back to the PDF), not just the abstract. Write the entry in the existing
+Read each paper's full text, not just the abstract:
+
+```sh
+python3 scripts/arxiv_papers.py text <id> <id> ...
+```
+
+This saves each text to `.cache/arxiv/<id>.txt` (from the arXiv HTML, or
+the PDF when the HTML is missing or truncated) and prints the version,
+the submission date, any AI-use statement and the acknowledgements. Read
+the acknowledgements yourself as well: AI use is sometimes credited in unusual
+wording. Some papers keep their supplementary derivations only in the PDF;
+fetch it when the text refers to them. Write the entry in the existing
 schema, at the depth of the most recent approved entries (compare two of them
 before writing):
 
@@ -92,11 +107,21 @@ python3 scripts/arxiv_papers.py approve <id> <id> ... --date TODAY
 python3 scripts/build_all.py
 ```
 
-If headless Chrome or Chromium is available, render each new paper page
-(`--dump-dom` after MathJax has finished, with an isolated `--user-data-dir`)
-and grep for `data-mjx-error`. Fix every error and rebuild. If no browser is
-available, check the TeX by eye against the rules above, and note in the report
-that the pages were not rendered.
+Validation rejects the TeX traps listed above (control characters,
+`\boldsymbol`, `\lambdabar`) in papers, articles and the AI claims feed.
+If headless Chrome or Chromium is available, render each new paper page:
+
+```sh
+node scripts/render_check.mjs news/papers/<id>/index.html ...
+```
+
+It reports MathJax errors, script errors and phone-width overflow as text.
+Fix every problem and rebuild. If no browser is available, check the TeX by
+eye against the rules above, and note in the report that the pages were not
+rendered.
+
+If an approved paper is the arXiv version of a story an article already
+covers, add its ID to that article's `related_papers`.
 
 ## 4b. AI claims
 
@@ -150,6 +175,10 @@ paper, an official announcement, a company release) plus a reputable report,
 and if it is not already covered in `content/news-articles/`. Most days
 there will be nothing; then skip this step and say so in the report.
 
+Trade news often re-reports old results: check the date on the primary
+source itself (the paper, the release) before treating an item as new.
+Quantum Computing Report's `/news/` page is a usable dated index.
+
 When writing one, follow the schema in NEWS.md: `status: "published"`,
 `published: TODAY`, `author: "Quantum Research Center"`, attributed claims,
 explicit announcement dates, a clear line between goals, funding,
@@ -170,6 +199,12 @@ All must pass. `git status` must show changes only under `content/`, because
 the pages are build output and git ignores them; an unexpected file means
 something went wrong. Then commit with the message `news: daily update TODAY`
 and push to `main`. The push publishes the site once its checks pass.
+
+When the update is run by hand in someone's working copy, commit only the
+files this update changed, leave any other uncommitted work alone, and leave
+the push to the editor. To catch up on missed days, run one batch per day and
+approve each with `--date` set to that day; `verified_on` and `summary_basis`
+keep the date the paper was actually read.
 
 ## 7. Report
 

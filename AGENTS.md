@@ -38,3 +38,14 @@ In courses and articles, each section leads with the figure that carries its arg
 # Register
 
 The site is a place for the serious pursuit of quantum knowledge. Name fields, pages and sections plainly, in the discipline's own terms. Do not use marketing devices such as counts used as boasts, calls to action, urgency, slogans, or rhetorical questions as headings and navigation. Say plainly what is established and what is not yet known.
+
+# Working economically
+
+The repository is large, and an assistant re-reads its whole conversation on every step, so keep what enters it small.
+
+- **Read sources, not output.** Every page listed in `.gitignore` is build output; read and edit its source (`content/`, `education/<course>/content/`, `content/quantum-map/`, the section's `build.py`). `_site/` and `_video/` hold about 900 MB of build and video output: search with `git grep`, or pass `--exclude-dir=_site --exclude-dir=_video` to `grep -r`.
+- **Query large files.** Look up entries in files over about 100 KB (`content/quantum-map/places/*.json`, `threads.json`, `exercises.json`, `ai-lab-watch.json`, notebooks, the vendored MathJax) with `python3 quantum-map/build.py find TERM`, `jq`, or `grep -n`, then read only the lines you need. Read only the section of a procedure document that the step needs.
+- **Check what changed.** While working, run `python3 scripts/check_changed.py`. It rebuilds the site, checks links, runs the course checks and tests that the changed files affect, and prints one line a step. Run `sh scripts/check_all.sh` once before pushing.
+- **Check rendering as text.** `node scripts/render_check.mjs PAGE.html ... [--act]` reports script and MathJax errors, pages wider than a phone, long inline formulas, and figure labels that overlap or leave the frame, at 1300 and 390 px in both themes. Take screenshots (`--shots DIR`) only of the figure that needs a visual judgement.
+- **arXiv.** `python3 scripts/arxiv_papers.py fetch` lists the uncovered papers of the latest announcement; `text ID ...` saves full texts to `.cache/arxiv/` and reports versions, dates and AI-use statements.
+- **One task per session.** Start recurring runs (the daily news, the daily map growth) and unrelated tasks in a fresh session. A helper script needed twice belongs in `scripts/`, not in a scratch folder.

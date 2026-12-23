@@ -1,8 +1,12 @@
 /* Additions for developed course manuscripts; the shared book theme sets layout. */
 .ebook .book-section pre {max-width:100%;overflow-x:auto;padding:1rem;background:var(--sidebar);font-size:.78em;line-height:1.55;white-space:pre;tab-size:4;}
 .ebook .book-section pre code {white-space:pre;overflow-wrap:normal;word-break:normal;}
+/* Display math anywhere in a course (exercises and summaries too) scrolls in its own box on a narrow screen;
+   position keeps MathJax's hidden MathML copy inside that box. */
+.ebook mjx-container[display="true"] {max-width:100%;overflow-x:auto;overflow-y:hidden;position:relative;}
 .ebook .book-section .drawing-scroll:focus-visible {outline:3px solid var(--focus,#1b5884);outline-offset:3px;}
 @media print {
  .ebook .book-section pre {white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere;}
  .ebook .book-section pre code {white-space:pre-wrap;}
+ .ebook mjx-container[display="true"] {overflow:visible;}
 }

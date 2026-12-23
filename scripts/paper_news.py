@@ -30,12 +30,26 @@ def save_papers(root, data):
     for path in directory.glob('*.json'):
         if path.name != COLLECTION and path.name not in files: path.unlink()
 
+# TeX that broke published entries: a control character is an escape such as \t in \theta or \f in \frac
+# that a non-raw Python string swallowed; the others are macros the site's MathJax does not load.
+TEX_TRAPS = re.compile(r'[\x00-\x09\x0b-\x1f]|\\boldsymbol|\\lambdabar')
+
+def tex_traps(value, where=''):
+    """Each string inside a JSON value that contains a known TeX trap, as 'path: excerpt'."""
+    if isinstance(value, str):
+        m = TEX_TRAPS.search(value)
+        return [f'{where}: {value[max(0, m.start()-30):m.end()+20]!r}'] if m else []
+    items = value.items() if isinstance(value, dict) else enumerate(value) if isinstance(value, list) else ()
+    return [hit for key, item in items for hit in tex_traps(item, f'{where}.{key}' if where else str(key))]
+
 def validate(data):
     seen = set()
     for p in data['papers']:
         if not re.fullmatch(r'(?:\d{4}\.\d{4,5}|quant-ph/\d{7})', p['id']) or p['id'] in seen:
             raise ValueError('Invalid or duplicate arXiv ID: '+p['id'])
         seen.add(p['id'])
+        traps = tex_traps(p)
+        if traps: raise ValueError(f'TeX trap in {p["id"]} (write entries with raw strings; use \\mathbf): '+'; '.join(traps[:3]))
         if p['topic'] not in TOPICS or p['status'] not in ('candidate', 'approved'):
             raise ValueError('Invalid paper topic/status')
         date.fromisoformat(p['submitted'])
