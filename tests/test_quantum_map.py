@@ -617,8 +617,8 @@ class PlacePageTests(unittest.TestCase):
                                     '\\[\nx_*y*\n\\]\n\n1. a\n2. b')
         self.assertEqual(problems, [])
         self.assertIn('<h2 id="why">Why \\(a_*b*\\)?</h2>', out)  # TeX is never touched by emphasis
-        self.assertIn('<a href="../../index.html#place=bell-states">Bell states</a>', out)  # the map at the site's root
-        self.assertIn('<a href="../../index.html#place=bell-states">a pair</a>', out)
+        self.assertIn('<a href="bell-states.html">Bell states</a>', out)  # every place on the map has a page
+        self.assertIn('<a href="bell-states.html">a pair</a>', out)
         self.assertIn('<a href="../../education/index.html">a course</a>', out)
         self.assertIn('<strong>bold</strong> and <em>it</em>', out)
         self.assertIn('<ul><li>one two</li><li><code>x</code></li></ul>', out)
@@ -656,7 +656,27 @@ class PlacePageTests(unittest.TestCase):
         self.assertIn('<h2>Before this</h2>', text)
         self.assertIn('<h2>Sources</h2>', text)
         self.assertEqual(card['pg'], 'places/quantum-teleportation.html')
-        self.assertIn('<a href="places/quantum-teleportation.html">Quantum teleportation</a>', qmap.directory(m))
+        self.assertIn('<a href="places/index.html">Every place, as a list</a>', qmap.directory(m))
+
+    def test_every_place_on_the_map_has_a_page_with_a_figure_and_is_listed(self):
+        m = qmap.load()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            written = qmap.build_place_pages(m, out)
+            index = (out / 'places' / 'index.html').read_text()
+            roads = (out / 'places' / 'born-rule.html').read_text()      # has prerequisites and places after it
+            alone = (out / 'places' / 'gisin-theorem.html').read_text()  # no roads: drawn among its region
+            unwritten = (out / 'places' / 'gisin-theorem.html').read_text()
+        placed = {pid for pid, p in m.places.items() if 'pos' in p}
+        self.assertEqual(set(written), placed)
+        for pid in placed:
+            self.assertIn(f'<a href="{pid}.html">', index)
+        self.assertIn('class="road"', roads)
+        self.assertIn('<a href="probability-amplitudes.html">', roads)   # each station is a link to its page
+        self.assertIn('class="ground"', alone)
+        self.assertIn('class="ring"', alone)
+        self.assertIn('<figcaption id="fig-gisin-theorem">', alone)
+        self.assertNotIn('content/quantum-map/pages/gisin-theorem.md', unwritten)
 
 
 class PageTests(unittest.TestCase):

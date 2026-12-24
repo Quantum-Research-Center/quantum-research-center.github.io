@@ -52,7 +52,8 @@ where \(A\) is the spin component of the Hermitian operators page, with eigenval
 
 This is its spectral decomposition: a mixture of the two eigenstates of \(A\) with weights \(0.854\) and \(0.146\), which sum to one as they must. Now apply functions.
 
-- **Entropy.** \(-\tr(\rho\log_2\rho) = -0.854\log_2 0.854 - 0.146\log_2 0.146 \approx 0.601\) bits: less than one bit, because the state is partly known.
+- **Entropy.** The entropy is less than one bit, because the state is partly known:
+  \[-\tr(\rho\log_2\rho) = -0.854\log_2 0.854 - 0.146\log_2 0.146 \approx 0.601 \text{ bits.}\]
 - **Distance from the maximally mixed state.** \(\rho - I/2 = \tfrac{1}{2\sqrt2}(P_+ - P_-)\) has eigenvalues \(\pm\tfrac{1}{2\sqrt2} \approx \pm 0.354\), so its trace distance from \(I/2\) is \(\tfrac12(0.354 + 0.354) \approx 0.354\).
 
 Neither number could be computed from the matrix entries directly; both come from the eigenvalues.

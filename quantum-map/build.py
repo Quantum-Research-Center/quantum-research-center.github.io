@@ -1511,7 +1511,7 @@ def markdown(text, place_href, site_href_, problems):
 
 
 class PlaceHref:
-    """Where a [[place-id]] in a place page links: its page if it has one, otherwise the map, selecting it."""
+    """Where a [[place-id]] in a place page links: its page (every place on the map has one), otherwise the map."""
     def __init__(self, m, prefix=''):
         self.m, self.prefix = m, prefix
 
@@ -1520,7 +1520,7 @@ class PlaceHref:
             if problems is not None:
                 problems.append(f'[[{pid}]] is not a place')
             return '#'
-        return f'{self.prefix}{pid}.html' if self.m.places[pid].get('page') else f'{self.prefix}../../index.html#place={pid}'
+        return f'{self.prefix}{pid}.html' if 'pos' in self.m.places[pid] else f'{self.prefix}../../index.html#place={pid}'
 
     def name(self, pid):
         return html.escape(self.m.places[pid]['name']) if pid in self.m.places else pid
@@ -2353,8 +2353,7 @@ def build_index(m, out, pages=None, walk=None):
             card['prj'] = working[pid]
         if card['pap']:  # the news layer filters by date, so it gets each item's date, newest first
             layers['news'][pid] = sorted((i['d'] for i in card['pap']), reverse=True)
-        if p.get('page') and (DATA / 'pages' / f'{pid}.md').is_file():
-            card['pg'] = f'places/{pid}.html'
+        card['pg'] = f'places/{pid}.html'   # every place on the map has a page
         if p['kind'] in ('continent', 'subfield') or m.children[pid]:
             card['t'] = [[round(x), round(y)] for x, y in m.territory(pid)]
         cards[m.continent(pid)][pid] = {k: v for k, v in card.items() if v}
@@ -2378,17 +2377,153 @@ def directory(m):
         subs = sorted(m.children[c['id']], key=lambda x: m.places[x]['name'].lower())
         links = ''.join(f'<li><a href="#place={s}">{html.escape(m.places[s]["name"])}</a></li>' for s in subs)
         items.append(f'<li><a href="#place={c["id"]}">{html.escape(c["name"])}</a><ul>{links}</ul></li>')
-    paged = sorted((p['name'], pid) for pid, p in m.places.items() if p.get('page') and (DATA / 'pages' / f'{pid}.md').is_file())
-    pages = ('<p class="qmap-directory-head">Places with their own page</p><ul>' +
-             ''.join(f'<li><a href="places/{pid}.html">{html.escape(name)}</a></li>' for name, pid in paged) + '</ul>'
-             if paged else '')
-    return '<ul>' + ''.join(items) + '</ul>' + pages
+    return '<ul>' + ''.join(items) + '</ul><p class="qmap-directory-head"><a href="places/index.html">Every place, as a list</a></p>'
+
+
+ROW = 30   # the height of one name in a place page's figure
+
+
+def svg_text(text):
+    return html.escape(text, quote=False)
+
+
+def field_colour(m, pid):
+    return f"var({m.places[m.continent(pid)].get('colour', '--ink')})"
+
+
+def roads_figure(m, pid, before, after, ref):
+    """A place page's figure when the place has roads: one line read downwards, with what the place needs as
+    stations above it, the place, and where it leads below. Each station is a link to that place's page; the dots
+    take the colour of the station's field on the map."""
+    cap = 6
+    rows = []                                   # (kind, place id or count)
+    for x in before[:cap]:
+        rows.append(('before', x))
+    if len(before) > cap:
+        rows.append(('more', len(before) - cap))
+    rows.append(('here', pid))
+    for x in after[:cap]:
+        rows.append(('after', x))
+    if len(after) > cap:
+        rows.append(('more', len(after) - cap))
+    X, T, W = 20, 40, 360
+    H = len(rows) * ROW + 16
+    y = lambda i: 20 + i * ROW
+    marks = [f'<path class="road" d="M{X} {y(0)}V{y(len(rows) - 1)}"/>']
+    here = rows.index(('here', pid))
+    if here:                                     # arrows show the reading direction into and out of the place
+        marks.append(f'<path class="arrow" d="M{X - 5} {y(here) - 16}l5 7l5 -7"/>')
+    if here < len(rows) - 1:
+        marks.append(f'<path class="arrow" d="M{X - 5} {y(here) + 12}l5 7l5 -7"/>')
+    for i, (kind, x) in enumerate(rows):
+        if kind == 'more':
+            marks.append(f'<text class="more" x="{T}" y="{y(i) + 5}">and {x} more, listed below</text>')
+            continue
+        name = m.places[x]['name']
+        fit = int((W - T - 8) / (14 * (.62 if kind == 'here' else .56)))   # characters that fit, bold for the place
+        short = name if len(name) <= fit else name[:fit - 1].rstrip() + '…'
+        if kind == 'here':
+            marks.append(f'<circle class="here" cx="{X}" cy="{y(i)}" r="8" style="fill:{field_colour(m, x)}"/>'
+                         f'<text class="here" x="{T}" y="{y(i) + 5}">{svg_text(short)}</text>')
+        else:
+            marks.append(f'<a href="{ref(x)}"><title>{svg_text(name)}</title>'
+                         f'<circle cx="{X}" cy="{y(i)}" r="5" style="fill:{field_colour(m, x)}"/>'
+                         f'<text x="{T}" y="{y(i) + 5}">{svg_text(short)}</text></a>')
+    name = html.escape(m.places[pid]['name'])
+    parts = []
+    if before:
+        parts.append(f'above it, the {len(before)} place{"s" if len(before) != 1 else ""} it needs first')
+    if after:
+        parts.append(f'below it, the {len(after)} that need{"s" if len(after) == 1 else ""} it')
+    caption = f'{name} on the map\'s roads: ' + '; '.join(parts) + '.'
+    return (f'<figure class="place-figure"><svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="group" aria-labelledby="fig-{pid}">'
+            f'{"".join(marks)}</svg><figcaption id="fig-{pid}">{caption}</figcaption></figure>')
+
+
+def locator_figure(m, pid, ref):
+    """A place page's figure when the place has no roads: the places of its region at their positions on the map,
+    the place itself marked and named. Every other dot is a link to that place's page."""
+    def inside(region):                        # every placed place within a region, at any depth
+        out, todo = [], list(m.children.get(region, []))
+        while todo:
+            x = todo.pop()
+            todo.extend(m.children.get(x, []))
+            if 'pos' in m.places[x]:
+                out.append(x)
+        return out
+    parent, group = None, []
+    for region in m.ancestors(pid):            # the nearest region that holds the place and at least two others
+        group = inside(region)
+        if len(group) >= 3:
+            parent = region
+            break
+    if parent is None or m.places[parent]['kind'] == 'continent' and len(group) > 400:
+        return ''
+    xs = [m.places[x]['pos'][0] for x in group]
+    ys = [m.places[x]['pos'][1] for x in group]
+    W, H, pad = 360, 220, 30
+    span = max(max(xs) - min(xs), max(ys) - min(ys), 1)
+    k = min((W - 2 * pad) / max(max(xs) - min(xs), span * .2), (H - 2 * pad) / max(max(ys) - min(ys), span * .2))
+    ox = (W - (max(xs) - min(xs)) * k) / 2 - min(xs) * k
+    oy = (H - (max(ys) - min(ys)) * k) / 2 - min(ys) * k
+    at = lambda x: (m.places[x]['pos'][0] * k + ox, m.places[x]['pos'][1] * k + oy)
+    # Labels: the place first, then its nearest neighbours, each set beside its dot where it collides with no label
+    # or dot already placed and stays in the frame. Unlabelled dots keep their names as tooltips and links.
+    boxes = [(a - 5, b - 5, a + 5, b + 5) for a, b in map(at, group)]
+    labels = []
+    def place_label(x, size):
+        a, b = at(x)
+        name = m.places[x]['name']
+        short = name if len(name) <= 28 else name[:26] + '…'
+        w = len(short) * size * .55
+        here = x == pid
+        spots = [('start', a + 12, b), ('end', a - 12, b)] + ([('middle', a, b - 16), ('middle', a, b + 22)] if here else [])
+        for anchor, tx, ty in spots:
+            x0 = tx if anchor == 'start' else tx - w if anchor == 'end' else tx - w / 2
+            box = (x0, ty - size * .8, x0 + w, ty + size * .35)
+            if box[0] < 2 or box[2] > W - 2 or box[1] < 2 or box[3] > H - 2:
+                continue
+            if any(not (box[2] < c[0] or box[0] > c[2] or box[3] < c[1] or box[1] > c[3]) for c in labels):
+                continue
+            if any(not (box[2] < c[0] or box[0] > c[2] or box[3] < c[1] or box[1] > c[3]) for c in boxes if c != (a - 5, b - 5, a + 5, b + 5)):
+                continue
+            labels.append(box)
+            return f'<text{' class="here"' if here else ''} x="{tx:.0f}" y="{ty + size * .35:.0f}" text-anchor="{anchor}">{svg_text(short)}</text>'
+        if here:                               # the place is always named, on a backing that keeps it legible
+            x0 = a + 12 if a < W / 2 else a - 12 - w
+            x0 = max(4, min(x0, W - 4 - w))   # kept inside the frame
+            labels.append((x0, b - size * .8, x0 + w, b + size * .35))
+            return f'<text class="here halo" x="{x0:.0f}" y="{b + size * .35:.0f}" text-anchor="start">{svg_text(short)}</text>'
+        return ''
+    ax, ay = at(pid)
+    near = sorted((x for x in group if x != pid), key=lambda x: (at(x)[0] - ax) ** 2 + (at(x)[1] - ay) ** 2)
+    texts = {pid: place_label(pid, 14)}
+    for x in near[:8]:
+        texts[x] = place_label(x, 12)
+    marks = []
+    for x in group:
+        if x == pid:
+            continue
+        a, b = at(x)
+        marks.append(f'<a href="{ref(x)}"><title>{svg_text(m.places[x]["name"])}</title>'
+                     f'<circle cx="{a:.0f}" cy="{b:.0f}" r="4" style="fill:{field_colour(m, x)}"/>{texts.get(x, "")}</a>')
+    marks.append(f'<circle class="ring" cx="{ax:.0f}" cy="{ay:.0f}" r="11"/>'
+                 f'<circle class="here" cx="{ax:.0f}" cy="{ay:.0f}" r="7" style="fill:{field_colour(m, pid)}"/>{texts[pid]}')
+    name = m.places[pid]['name']
+    region = html.escape(m.places[parent]['name'])
+    caption = (f'{html.escape(name)} among the {len(group) - 1} other places of {region}, at their positions on the map.'
+               ' Each dot is a link to its place.')
+    return (f'<figure class="place-figure"><svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="group" aria-labelledby="fig-{pid}">'
+            f'<rect class="ground" x="1" y="1" width="{W - 2}" height="{H - 2}" rx="6"/>{"".join(marks)}</svg>'
+            f'<figcaption id="fig-{pid}">{caption}</figcaption></figure>')
 
 
 def build_place_pages(m, out, items=None):
-    """Write places/<id>.html for every place with page: true, removing pages of places that no longer have one.
-    Returns the ids written. The body comes from content/quantum-map/pages/<id>.md; the builder adds the breadcrumb,
-    the summary as the standfirst, links back to the map, and the lists of what it needs, leads to and links to."""
+    """Write places/<id>.html for every place on the map, and places/index.html listing them all, removing pages
+    of places that are gone. Returns the ids written. Each page leads with a figure drawn from the map (its roads,
+    or its region); a place with page: true adds its written body from content/quantum-map/pages/<id>.md. The
+    builder adds the breadcrumb, the summary as the standfirst, links back to the map, and the lists of what the
+    place needs, leads to, contains and links to on the site."""
     import shutil
     sys.path.insert(0, str(ROOT / 'education'))
     from asset_versions import version_assets
@@ -2397,7 +2532,7 @@ def build_place_pages(m, out, items=None):
     target = out / 'places'
     if target.exists():
         shutil.rmtree(target)
-    ids = [pid for pid, p in sorted(m.places.items()) if p.get('page') and (DATA / 'pages' / f'{pid}.md').is_file()]
+    ids = [pid for pid, p in sorted(m.places.items()) if 'pos' in p]
     if not ids:
         return []
     target.mkdir(parents=True)
@@ -2412,21 +2547,27 @@ def build_place_pages(m, out, items=None):
     args = argument_links(m)
     strats = strategy_links(m)
     up = '../../'
-    by_name = lambda xs: sorted(xs, key=lambda x: m.places[x]['name'].lower())
+    by_name = lambda xs: sorted((x for x in xs if x in m.places), key=lambda x: m.places[x]['name'].lower())
+    working = defaultdict(list)
+    for prj in projects_on_map(m).values():
+        for x in prj['s']:
+            working[x].append(prj)
     for pid in ids:
         p = m.places[pid]
         problems = []
-        body = markdown((DATA / 'pages' / f'{pid}.md').read_text(), ref, page_site_href(None), problems)
+        written = p.get('page') and (DATA / 'pages' / f'{pid}.md').is_file()
+        body = markdown((DATA / 'pages' / f'{pid}.md').read_text(), ref, page_site_href(None), problems) if written else ''
         crumbs = site_crumbs(f'quantum-map/places/{pid}.html', p['name'],  # Map › field › subfield › … › the place
-                             [(f'quantum-map/places/{a}.html' if m.places[a].get('page') else f'index.html#place={a}', m.places[a]['name'])
+                             [(f'quantum-map/places/{a}.html' if 'pos' in m.places[a] else f'index.html#place={a}', m.places[a]['name'])
                               for a in reversed(m.ancestors(pid))])
+        before, after = by_name(p.get('prereqs', [])), by_name(leads[pid])
+        figure = roads_figure(m, pid, before, after, ref) if before or after else locator_figure(m, pid, ref)
 
         def places(title, xs):
             if not xs:
                 return ''
             return (f'<h2>{title}</h2><ul class="place-list">' +
-                    ''.join(f'<li><a href="{ref(x)}">{html.escape(m.places[x]["name"])}</a>'
-                            f'{"" if m.places[x].get("page") else " <span>on the map</span>"}</li>' for x in xs) + '</ul>')
+                    ''.join(f'<li><a href="{ref(x)}">{html.escape(m.places[x]["name"])}</a></li>' for x in xs) + '</ul>')
 
         def pages(title, xs):
             if not xs:
@@ -2459,16 +2600,21 @@ def build_place_pages(m, out, items=None):
                         '</dl>' for thm, *vals in rows) +
                 '<ul class="place-list">' +
                 ''.join(f'<li><a href="{ref(o)}">{html.escape(m.places[o]["name"])}</a>'
-                        f'{"" if m.places[o].get("page") else " <span>on the map</span>"}</li>' for o in others) + '</ul>'
+                        '</li>' for o in others) + '</ul>'
                 for sid, name, steps, rows, others in uses)
 
         own = items.get(pid, [])
         extra = (strategies(strats.get(pid, [])) + proved(args.get(pid, [])) +
-                 places('Before this', by_name(p.get('prereqs', []))) + places('Where it leads', by_name(leads[pid])) +
+                 places('Before this', before) + places('Where it leads', after) +
+                 places('Inside this', by_name(m.children.get(pid, []))) +
                  places('Related', by_name(p.get('related', []))) +
                  pages('On this site', [i for i in own if LAYER_OF[i['kind']] == 'site']) +
+                 (('<h2>Research projects</h2><ul class="place-list">' +
+                   ''.join(f'<li><a href="{html.escape(prj["h"])}">{html.escape(prj["t"])}</a></li>' for prj in working[pid]) + '</ul>')
+                  if working[pid] else '') +
                  pages('Papers and news', [i for i in own if LAYER_OF[i['kind']] == 'news'][:10]) +
-                 '<h2>Sources</h2><ol class="place-sources">' + ''.join(f'<li>{html.escape(x)}</li>' for x in p['sources']) + '</ol>')
+                 ('<h2>Sources</h2><ol class="place-sources">' + ''.join(f'<li>{html.escape(x)}</li>' for x in p['sources']) + '</ol>'
+                  if p.get('sources') else ''))
         kind = 'Field' if p['kind'] == 'continent' else p['kind'].capitalize()
         summary = html.escape(p['summary'], quote=False)
         text = body + summary + extra
@@ -2477,19 +2623,49 @@ def build_place_pages(m, out, items=None):
                    if '\\(' in text or '\\[' in text else '')
         title = html.escape(p['name'])
         description = html.escape(re.sub(r'\\[()\[\]]', '', p['summary']))
-        page = f"""<!doctype html><!-- Generated by quantum-map/build.py from content/quantum-map/pages/{pid}.md and the map data. -->
+        page = f"""<!doctype html><!-- Generated by quantum-map/build.py from the map data{' and content/quantum-map/pages/' + pid + '.md' if written else ''}. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | Quantum map | Quantum Research Center</title><meta name="description" content="{description}"><link rel="canonical" href="{base}quantum-map/places/{pid}.html"><link rel="icon" href="{up}icons/icon.svg"><script src="{up}assets/theme.js"></script><script src="{up}navigation.js"></script><link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}news/editorial.css"><link rel="stylesheet" href="../place.css">{mathjax}</head>
 <body class="editorial"><a class="skip-link" href="#main">Skip to content</a><header class="site-bar toolbar editorial-header">{site_logo('editorial-brand', up + 'index.html')}{site_navigation(f'quantum-map/places/{pid}.html', 'editorial-nav')}</header><main id="main" tabindex="-1" class="editorial-main"><article class="general-article place-page">
 {crumbs}
 <header><p class="story-label">{kind}</p><h1>{title}</h1><p class="article-deck">{summary}</p>
 <p class="place-actions"><a href="../../index.html#place={pid}">See it on the map</a><a href="../../index.html#dir=..{pid}">Directions to here</a></p></header>
+{figure}
 <div class="article-prose">
 {body}
 <section class="place-links">{extra}</section>
 </div></article></main><footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>News, learning, and inquiry into quantum science.</p></div><nav aria-label="Footer"><a href="{up}conferences/index.html">Conferences</a><a href="{up}companies/index.html">Companies</a><a href="{up}references/index.html">Bibliography</a><a href="mailto:{html.escape(site.get('email', ''))}">Contact</a></nav></footer></body></html>
 """
         (target / f'{pid}.html').write_text(version_assets(page, target))
+    build_place_index(m, target, base, site)
     return ids
+
+
+def build_place_index(m, target, base, site):
+    """places/index.html: every place on the map as a tree, field › subfield › … , each a link to its page. It is
+    the map's text alternative, and how a reader or a crawler reaches every place page without the map's script."""
+    sys.path.insert(0, str(ROOT / 'education'))
+    from asset_versions import version_assets
+    from site_logo import site_logo
+    from site_navigation import site_navigation, site_crumbs
+    up = '../../'
+    def tree(pid):
+        kids = sorted((x for x in m.children.get(pid, []) if 'pos' in m.places[x]), key=lambda x: m.places[x]['name'].lower())
+        inner = '<ul>' + ''.join(tree(x) for x in kids) + '</ul>' if kids else ''
+        return f'<li><a href="{pid}.html">{html.escape(m.places[pid]["name"])}</a>{inner}</li>'
+    fields = [c['id'] for c in m.world if 'pos' in m.places.get(c['id'], {})]
+    count = sum(1 for p in m.places.values() if 'pos' in p)
+    body = ''.join(f'<section class="place-tree-field" style="--field:var({m.places[f].get("colour", "--ink")})"><h2><a href="{f}.html">'
+                   f'{html.escape(m.places[f]["name"])}</a></h2><ul class="place-tree">' +
+                   ''.join(tree(x) for x in sorted(m.children.get(f, []), key=lambda x: m.places[x]['name'].lower()) if 'pos' in m.places[x]) +
+                   '</ul></section>' for f in fields)
+    page = f"""<!doctype html><!-- Generated by quantum-map/build.py from the map data. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Every place on the quantum map | Quantum Research Center</title><meta name="description" content="The {count} places of the quantum map, by field and subfield, each with its own page."><link rel="canonical" href="{base}quantum-map/places/"><link rel="icon" href="{up}icons/icon.svg"><script src="{up}assets/theme.js"></script><script src="{up}navigation.js"></script><link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}news/editorial.css"><link rel="stylesheet" href="../place.css"></head>
+<body class="editorial"><a class="skip-link" href="#main">Skip to content</a><header class="site-bar toolbar editorial-header">{site_logo('editorial-brand', up + 'index.html')}{site_navigation('quantum-map/places/index.html', 'editorial-nav')}</header><main id="main" tabindex="-1" class="editorial-main"><article class="general-article place-page">
+{site_crumbs('quantum-map/places/index.html', 'Every place')}
+<header><p class="story-label">Quantum map</p><h1>Every place on the map</h1><p class="article-deck">The map's {count} places as a list, by field and subfield. Each name leads to its page; the map shows where it lies.</p></header>
+<div class="article-prose place-index">{body}</div></article></main></body></html>
+"""
+    (target / 'index.html').write_text(version_assets(page, target))
 
 
 def build_redirect(root=ROOT):

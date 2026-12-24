@@ -13,3 +13,29 @@
 .place-steps { margin: 0 0 12px; font: 15px/1.6 var(--sans); }
 .place-steps dt { margin: 8px 0 0; font-weight: 600; color: var(--muted); }
 .place-steps dd { margin: 0; }
+/* The figure each place page leads with, drawn by quantum-map/build.py from the map: the place on its roads
+   (what it needs above, what needs it below) or, with no roads, among the places of its region. */
+.place-figure { margin: 28px 0 8px; }
+.place-figure svg { display: block; width: 100%; max-width: 360px; height: auto; overflow: visible; font: 14px/1 var(--sans); }
+.place-figure text { fill: var(--ink); }
+.place-figure a text { fill: var(--blue-strong); font-size: 12px; }
+.place-figure a text.here, .place-figure text.here { font-size: 14px; }
+.place-figure a:hover text, .place-figure a:focus-visible text { text-decoration: underline; }
+.place-figure a:focus-visible { outline: none; }
+.place-figure a:focus-visible circle { stroke: var(--focus, var(--blue)); stroke-width: 3; }
+.place-figure text.here { font-weight: 650; fill: var(--heading); }
+.place-figure text.more { fill: var(--muted); font-size: 13px; }
+.place-figure .road { stroke: var(--line-strong); stroke-width: 2; fill: none; }
+.place-figure .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.place-figure circle.here { stroke: var(--paper); stroke-width: 3; }
+.place-figure .ground { fill: var(--surface, var(--card)); stroke: var(--line); }
+.place-figure figcaption { margin-top: 10px; font: 13px/1.5 var(--sans); color: var(--muted); max-width: 560px; }
+/* places/index.html: the whole map as a list. */
+.place-index h2 { margin: 36px 0 8px; font: 600 18px/1.3 var(--sans); }
+.place-index h2 a { color: var(--heading); text-decoration: none; border-left: 4px solid var(--field); padding-left: 10px; }
+.place-tree, .place-tree ul { list-style: none; margin: 0; padding-left: 18px; font: 15px/1.7 var(--sans); }
+.place-tree { padding-left: 14px; }
+.place-tree > li > a { font-weight: 600; }
+.place-figure .ring { fill: none; stroke: var(--heading); stroke-width: 1.5; }
+.place-figure text.halo { paint-order: stroke; stroke: var(--surface, var(--card)); stroke-width: 4px; stroke-linejoin: round; }
+.place-page mjx-container[jax][display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
