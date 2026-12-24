@@ -37,18 +37,18 @@ class PrimaryNavigation(HTMLParser):
 
 class NavigationTests(unittest.TestCase):
     def test_nested_pages_highlight_the_section_and_resolve_links(self):
-        for source, active in [('index.html', 'Home'), ('news/articles/example/index.html', 'News'),
-                               ('education/computing/01-example.html', 'Education'),
+        for source, active in [('index.html', 'Map'), ('news/articles/example/index.html', 'News'),
+                               ('education/computing/01-example.html', 'Courses'),
                                ('research/students/index.html', 'Research'),
                                ('tools/single-qubit.html', 'Tools'),
-                               ('games/quantum-2028.html', 'Games'),
-                               ('quantum-map/places/quantum-teleportation.html', 'Home')]:
+                               ('games/quantum-2028.html', 'Tools'),
+                               ('quantum-map/places/quantum-teleportation.html', 'Map')]:
             with self.subTest(source=source):
                 nav = PrimaryNavigation(site_navigation(source)).navs[0]
-                self.assertEqual([a['text'] for a in nav['links']], ['Home', 'News', 'Education', 'Research', 'Tools', 'Games'])
+                self.assertEqual([a['text'] for a in nav['links']], ['Map', 'Courses', 'News', 'Research', 'Tools'])
                 self.assertEqual([a['text'] for a in nav['links'] if 'aria-current' in a], [active])
                 for a in nav['links']:
-                    self.assertTrue((ROOT / posixpath.normpath(posixpath.join(posixpath.dirname(source), a['href']))).is_file())
+                    self.assertTrue((ROOT / posixpath.normpath(posixpath.join(posixpath.dirname(source), a['href'].split('#')[0]))).is_file())
 
     def test_all_published_primary_menus_use_the_shared_component(self):
         checked = 0
@@ -59,10 +59,10 @@ class NavigationTests(unittest.TestCase):
                 checked += 1
                 with self.subTest(page=str(path.relative_to(ROOT))):
                     self.assertIn('primary-nav', nav['attrs'].get('class', '').split())
-                    self.assertEqual([a['text'] for a in nav['links'][:6]], ['Home', 'News', 'Education', 'Research', 'Tools', 'Games'])
-                    for a in nav['links'][:6]:
+                    self.assertEqual([a['text'] for a in nav['links'][:5]], ['Map', 'Courses', 'News', 'Research', 'Tools'])
+                    for a in nav['links'][:5]:
                         self.assertNotIn('icon-nav', a.get('class', ''))
-                        self.assertTrue((path.parent / a['href']).is_file())
+                        self.assertTrue((path.parent / a['href'].split('#')[0]).is_file())
         self.assertGreater(checked, 100)
 
 

@@ -5,6 +5,7 @@ import hashlib
 import html
 import json
 import os
+import posixpath
 import re
 import sys
 from pathlib import Path
@@ -218,6 +219,7 @@ def render(book):
     used=list(dict.fromkeys(ref for item in entries for ref in item['papers']))
     page('references/index.html','Bibliography','<p class="kicker">Reference material</p><h1>Bibliography</h1><p class="lead">Papers cited across the research questions, with links to the sources.</p><section id="papers"><h2>Research papers and reviews</h2>'+bibliography(used)+'</section>',[('papers','Papers and reviews')],
          description='Papers cited across the research questions, with links to journals and preprint servers.')
+    move_section_fronts(outputs, book['url'])
     # One public-page inventory drives both maps, including standalone and nested pages.
     graph = render_site_graph(ROOT, outputs, book['url'], site_logo, site_navigation)
     listed = [node['id'] for node in graph['nodes'] if node['id'] not in UNLISTED]
@@ -233,6 +235,28 @@ def render(book):
         canonical=esc(book['url']+'/'+target.removesuffix('index.html'))
         outputs[old]=f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Research page moved | Quantum Research Center</title><meta name="robots" content="noindex"><link rel="canonical" href="{canonical}"><meta http-equiv="refresh" content="0;url={href}"></head><body><main><h1>Research has been reorganized</h1><p>This overview now leads to a related research question. <a href="{href}">Continue to the research page →</a></p></main></body></html>'
     return {name:(mark_generated(version_assets(name,source)) if name.endswith('.html') else source) for name,source in outputs.items()}
+
+# The quantum map is the site's interface: a section's front address opens the map with that section's layer on, and
+# the page that used to stand there moves beside it, in the same folder, as the section's plain list.
+SECTION_FRONTS={'education/index.html':('education/courses.html','courses','Courses'),
+                'research/index.html':('research/questions.html','research','Research'),
+                'tools/index.html':('tools/list.html','tools','Tools'),
+                'news/index.html':(None,'news','News')}  # news lists its articles and papers at news/articles/ and news/papers/
+UNLISTED|=set(SECTION_FRONTS)  # the old front addresses only forward to the map
+def move_section_fronts(outputs,url):
+    for front,(moved,layer,label) in SECTION_FRONTS.items():
+        page=outputs.pop(front,None)
+        if page is None:raise ValueError('Missing section front: '+front)
+        if moved:
+            old=url+'/'+front.removesuffix('index.html')
+            outputs[moved]=page.replace(f'href="{old}"',f'href="{url}/{moved}"').replace(f'content="{old}"',f'content="{url}/{moved}"')
+        target='../index.html#layers='+layer
+        outputs[front]=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{label} | Quantum Research Center</title><meta name="robots" content="noindex"><link rel="canonical" href="{url}/">'
+            f'<meta http-equiv="refresh" content="0;url={target}"></head><body><main><h1>{label}</h1>'
+            f'<p>This section is shown on the quantum map. <a href="{target}">Open the map at {label} →</a></p>'
+            +(f'<p><a href="{posixpath.basename(moved)}">{label} as a list</a></p>' if moved else
+              '<p><a href="articles/index.html">Articles</a> · <a href="papers/index.html">Papers</a></p>')+'</main></body></html>')
 
 THEOREM_HOME='research/theorem-of-the-day/index.html'
 THEOREM_SECTIONS=[('statement','The theorem'),('proof','The proof'),('discovery','New result'),('check','Worked check')]

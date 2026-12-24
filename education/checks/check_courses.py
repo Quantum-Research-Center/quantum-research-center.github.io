@@ -89,7 +89,7 @@ def main(courses=None):
                 if url.scheme or url.netloc:continue
                 target=(page.parent/unquote(url.path)).resolve() if url.path else page.resolve()
                 assert target.exists(),(page,target)
-                if url.fragment and target.suffix=='.html':
+                if url.fragment and target.suffix=='.html' and '=' not in url.fragment:  # key=value fragments are map views, not ids
                     assert by_id(target,unquote(url.fragment)),(page,target,url.fragment)
             for image in doc.select('main img'):assert image.get('alt'),(page,image)
     print(f'PASS: {chapters_count} developed chapters; {pages} reader pages; headings, solutions, embedded code, local links, fragments, and image alternatives.')

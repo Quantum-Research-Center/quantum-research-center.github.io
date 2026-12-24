@@ -841,7 +841,7 @@ class PageTests(unittest.TestCase):
           sec('research').querySelector('summary').click(); await pause();
           return {header, links, news, research, closed: location.hash};''')
         self.assertFalse(r['header'])  # the map has no site header; its section buttons are the navigation
-        self.assertEqual(r['links'], ['All courses', 'News', 'Articles', 'Papers', 'Research questions', 'Projects', 'Tools', 'Games'])
+        self.assertEqual(r['links'], ['All courses', 'Articles', 'Papers', 'Research questions', 'Projects', 'Tools', 'Games'])
         self.assertIn('layers=news', r['news'])
         self.assertIn('layers=research', r['research']['hash'])
         self.assertNotIn('news', r['research']['hash'].split('layers=')[1])  # opening a section closes the others

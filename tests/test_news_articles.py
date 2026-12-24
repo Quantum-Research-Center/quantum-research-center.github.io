@@ -42,33 +42,18 @@ class NewsPublishingTests(unittest.TestCase):
             self.assertIn('/news/papers/', link.text)
         self.assertTrue(feed.findtext('channel/link').endswith('/news/papers/'))
         self.assertIn('<h1>Research Papers</h1>', output['news/papers/index.html'])
-        self.assertIn('articles/index.html', output['news/index.html'])
+        self.assertIn('articles/index.html', output['news/index.html'])  # the forwarder links the article list
 
-    def test_news_page_places_every_published_article_by_field_and_topic(self):
-        from bs4 import BeautifulSoup
-        from research_index import _field, _places
+    def test_news_front_opens_the_map_and_lists_stay_reachable(self):
         output = self.render()
-        page = BeautifulSoup(output['news/index.html'], 'html.parser')
-        _, places, crosswalk = _places(ROOT)
-        self.assertIsNotNone(page.select_one('svg.fields-map .fm-region'))
-        self.assertEqual(len(page.select('.fm-sub')), sum(a['status'] == 'published' and
-            news_articles.article_path(a) in _places(ROOT)[2] for a in self.articles))
+        front = output['news/index.html']  # the News layer of the quantum map replaces the news front page
+        self.assertIn('url=../index.html#layers=news', front)
+        self.assertIn('noindex', front)
+        for link in ('articles/index.html', 'papers/index.html'):
+            self.assertIn(f'href="{link}"', front)
         for article in self.articles:
-            if article['status'] != 'published':
-                continue
-            with self.subTest(article=article['slug']):
-                link = page.find('a', href=f'articles/{article["slug"]}/index.html')
-                self.assertIsNotNone(link)
-                ids = [i for i in crosswalk.get(news_articles.article_path(article), []) if i in places]
-                if ids:
-                    panel = link.find_parent(class_='field-panel')
-                    self.assertIn(places[ids[0]]['name'], panel.get_text())
-                    self.assertIn(_field(places, ids[0])['name'], panel.get_text())
-                    self.assertIn(news_articles.TOPICS[article['topic']], panel.get_text())
-                    marker = page.find('a', class_='fm-sub', attrs={'data-select': article['slug']})
-                    self.assertIsNotNone(marker)
-                    self.assertTrue(marker.find('text').get_text(strip=True))
-        self.assertIsNotNone(page.find('a', href='articles/index.html'))
+            if article['status'] == 'published':
+                self.assertIn(f'{article["slug"]}/index.html', output['news/articles/index.html'])
 
     def test_draft_never_leaks_into_public_outputs(self):
         draft = copy.deepcopy(self.articles[0])

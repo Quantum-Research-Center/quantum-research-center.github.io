@@ -41,7 +41,7 @@ class TheoremPages(unittest.TestCase):
     def test_pages_are_linked_from_research(self):
         builder.check_output(self.output)
         home=self.output[builder.THEOREM_HOME]
-        self.assertIn('theorem-of-the-day/index.html',self.output['research/index.html'])
+        self.assertIn('theorem-of-the-day/index.html',self.output['research/questions.html'])
         for item in self.entries:
             self.assertIn(builder.relative(item['_path'],builder.THEOREM_HOME),home)
     def test_newest_theorem_comes_first(self):

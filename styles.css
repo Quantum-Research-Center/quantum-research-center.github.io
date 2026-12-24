@@ -869,3 +869,9 @@ main :is(p,li,dd,td,th,blockquote,figcaption) a:not([class]):not(nav a,.chapter-
   html[data-theme=dark] dialog::backdrop{background:rgba(6,8,14,.68)}
   html[data-theme=dark] .home-interference{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--blue) 8%,transparent),transparent 72%);border-color:var(--line-strong)}
 }
+/* Site navigation: the map, then its four sections, each marked with its layer's colour as on the map's own buttons. */
+.primary-nav a[data-section]::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--nav-section,var(--muted))}
+.primary-nav a[data-section=courses]{--nav-section:var(--blue-strong)}
+.primary-nav a[data-section=news]{--nav-section:var(--warm)}
+.primary-nav a[data-section=research]{--nav-section:var(--violet)}
+.primary-nav a[data-section=tools]{--nav-section:var(--section-heading)}
