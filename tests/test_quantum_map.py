@@ -335,7 +335,8 @@ class IndexTests(unittest.TestCase):
             qmap.build_index(m, out, pages, walk)
             layers = json.loads((out / 'layers.json').read_text())
             cards = json.loads((out / 'cards/land.json').read_text())
-        self.assertEqual(layers, {'site': {'alpha-1': 1}, 'papers': {'alpha-1': 3, 'beta': 1}})
+        self.assertEqual(layers['news'], {'alpha-1': ['2026-11-05', '2026-06-01', '2026-01-05'], 'beta': ['2026-11-05']})  # dates, newest first
+        self.assertEqual((layers['research'], layers['tools'], layers['courses'], layers['projects']), ({}, {}, [], []))
         self.assertEqual([i['label'] for i in cards['alpha-1']['pap']], ['New paper', 'A story', 'Old paper'])  # newest first
         self.assertEqual(cards['alpha-1']['pap'][1], {'href': '../news/articles/a/index.html', 'label': 'A story',
                                                       'k': 'news', 'd': '2026-06-01'})
@@ -665,7 +666,10 @@ class PageTests(unittest.TestCase):
             self.skipTest('run python3 scripts/build_all.py first')
         text = page.read_text()
         self.assertNotIn('noindex', text)
-        self.assertIn('href="quantum-map/index.html"', (ROOT / 'index.html').read_text())
+        landing = (ROOT / 'index.html').read_text()  # the landing page is the map itself, reading its files from quantum-map/
+        self.assertIn('data-base="quantum-map/"', landing)
+        self.assertIn('src="quantum-map/map.js', landing)
+        self.assertIn('<link rel="canonical"', landing)
         data = json.loads(re.search(r'<script id="map-data" type="application/json">(.*?)</script>', text).group(1))
         self.assertEqual(len(data['continents']), len(qmap.load().world))
         for z, keys in enumerate(data['tiles']):
@@ -803,21 +807,104 @@ class PageTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')
+    def test_a_project_area_opens_its_card(self):
+        wait = "await new Promise(r => setTimeout(r, 1200)); await quantumMap.idle();"
+        (r,) = self.browser('--hash', '#@50000,23000,3z&layers=research', '--eval', wait + '''
+          const canvas = document.querySelector('#quantum-map canvas'), box = canvas.getBoundingClientRect();
+          const [x, y] = quantumMap.screenOf('superconductivity');
+          for (const type of ['pointerdown', 'pointerup']) canvas.dispatchEvent(new PointerEvent(type,
+            {clientX: box.left + x + 14, clientY: box.top + y + 14, bubbles: true, pointerId: 1, isPrimary: true, button: 0}));
+          await new Promise(r => setTimeout(r, 900));
+          const card = document.getElementById('qmap-card');
+          const opened = {project: quantumMap.projectView(), kind: card.querySelector('.kind').textContent, hash: location.hash,
+            links: [...card.querySelectorAll('.qmap-more a')].map(a => a.getAttribute('href'))};
+          card.querySelector('li .qmap-link').click(); await new Promise(r => setTimeout(r, 800));
+          return {...opened, after: quantumMap.projectView(), place: quantumMap.selected()};''')
+        self.assertEqual(r['project'], 'superconducting')  # a click inside a project's dashed area opens its card
+        self.assertEqual(r['kind'], 'Research project')
+        self.assertIn('project=superconducting', r['hash'])
+        self.assertTrue(r['links'][1].endswith('/superconducting'))  # its site, then its repository
+        self.assertIsNone(r['after'])  # choosing one of its places shows that place instead
+        self.assertTrue(r['place'])
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_section_buttons_open_one_layer_at_a_time(self):
+        wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
+        (r,) = self.browser('--eval', wait + '''
+          const sec = name => document.querySelector(`.qmap-sec[data-layer=${name}]`), pause = () => new Promise(r => setTimeout(r, 200));
+          const header = !!document.querySelector('.primary-nav'), links = [...document.querySelectorAll('.qmap-seclinks a')].map(a => a.textContent);
+          sec('news').querySelector('summary').click(); await pause();
+          const news = location.hash;
+          sec('research').querySelector('summary').click(); await pause();
+          const research = {hash: location.hash, newsOpen: sec('news').open};
+          sec('research').querySelector('summary').click(); await pause();
+          return {header, links, news, research, closed: location.hash};''')
+        self.assertFalse(r['header'])  # the map has no site header; its section buttons are the navigation
+        self.assertEqual(r['links'], ['All courses', 'News', 'Articles', 'Papers', 'Research questions', 'Projects', 'Tools', 'Games'])
+        self.assertIn('layers=news', r['news'])
+        self.assertIn('layers=research', r['research']['hash'])
+        self.assertNotIn('news', r['research']['hash'].split('layers=')[1])  # opening a section closes the others
+        self.assertFalse(r['research']['newsOpen'])
+        self.assertNotIn('layers=', r['closed'])
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_a_chosen_course_is_a_path_and_projects_show_on_cards(self):
+        wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
+        (r,) = self.browser('--hash', '#layers=courses', '--eval', wait + '''
+          const all = Object.keys(quantumMap.badges().courses || {}).length, box = document.getElementById('qmap-course');
+          const options = [...box.options].map(o => o.value);
+          box.value = 'qubit-mechanics'; box.dispatchEvent(new Event('change')); await quantumMap.idle();
+          const chosen = Object.keys(quantumMap.badges().courses || {}).length;
+          const info = document.getElementById('qmap-course-info'), open = info.querySelector('a').getAttribute('href');
+          await new Promise(r => setTimeout(r, 400));
+          const chapters = info.querySelectorAll(':scope > .qmap-tree > li').length;
+          info.querySelectorAll('.qmap-tree details')[1].open = true;
+          info.querySelectorAll('.qmap-tree details')[1].querySelector('.qmap-tree-pin').click(); await new Promise(r => setTimeout(r, 1200));
+          const flown = location.hash;
+          quantumMap.select('gram-schmidt-process'); await new Promise(r => setTimeout(r, 600));
+          const taught = [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent);
+          quantumMap.select('quantum-teleportation'); await new Promise(r => setTimeout(r, 600));
+          const heads = [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent);
+          return {all, options, chosen, hash: location.hash, heads, taught, open, hidden: info.hidden, chapters, flown};''')
+        self.assertGreater(r['all'], 10)  # all courses: chapters counted at their places
+        self.assertIn('qubit-mechanics', r['options'])
+        self.assertEqual(r['chosen'], 0)  # one course: drawn as a path instead of counts
+        self.assertIn('course=qubit-mechanics', r['hash'])
+        self.assertIn('Research projects', r['heads'])
+        self.assertFalse(r['hidden'])  # the chosen course's page and sections are linked from the layer
+        self.assertTrue(r['open'].endswith('education/qubit-mechanics/index.html'))
+        self.assertIn('In Qubit Mechanics', r['taught'])  # a stop's card lists the sections that teach it
+        self.assertEqual(r['chapters'], 10)  # the outline as a tree in the Courses panel
+        self.assertIn('place=inner-product', r['flown'])  # a heading's dot shows its topic on the map
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
     def test_layers_roll_counts_up_and_learned_places_persist(self):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
-        (world,) = self.browser('--hash', '#layers=site,papers', '--eval', wait + '''
+        (world,) = self.browser('--hash', '#layers=site,papers&news=0', '--eval', wait + '''
           const zoomed = quantumMap.badges(); quantumMap.setView(50500, 21500, 9); await quantumMap.idle();
           return {zoomed, deep: quantumMap.badges(), hash: location.hash, boxes: [...document.querySelectorAll('.qmap-layers input:not([name=thread])')].map(b => b.checked),
+                  sections: [...document.querySelectorAll('.qmap-sec')].map(d => d.open),
                   data: await (await fetch('layers.json')).json()};''')
-        for layer in ('site', 'papers'):
+        chapters = {}
+        for c in world['data']['courses']:
+            for _, _, ids, _ in c['ch']:
+                for pid in ids:
+                    chapters[pid] = chapters.get(pid, 0) + 1
+        total = {'courses': chapters, 'research': world['data']['research'], 'tools': world['data']['tools'],
+                 'news': {k: len(v) for k, v in world['data']['news'].items()}}
+        for layer in total:  # the old names site and papers open the courses, research, tools and news layers
             with self.subTest(layer=layer):  # rolling up moves counts to ancestors but never loses or adds any
-                self.assertEqual(sum(world['zoomed'][layer].values()), sum(world['data'][layer].values()))
-                self.assertEqual(sum(world['deep'][layer].values()), sum(world['data'][layer].values()))
+                self.assertEqual(sum(world['zoomed'][layer].values()), sum(total[layer].values()))
+                self.assertEqual(sum(world['deep'][layer].values()), sum(total[layer].values()))
         m = qmap.load()
-        self.assertTrue(all(m.places[pid]['kind'] in ('continent', 'subfield') for pid in world['zoomed']['papers']))
-        self.assertEqual(world['deep']['papers'], world['data']['papers'])  # at zoom 9 every place shows
-        self.assertIn('layers=site,papers', world['hash'])
-        self.assertEqual(world['boxes'], [True, True, False])
+        self.assertTrue(all(m.places[pid]['kind'] in ('continent', 'subfield') for pid in world['zoomed']['news']))
+        self.assertEqual(world['deep']['news'], total['news'])  # at zoom 9 every place shows
+        self.assertIn('layers=courses,news,research,tools&news=0', world['hash'])
+        self.assertEqual(world['boxes'], [False])  # only What I have learned stays in the Layers menu
+        self.assertEqual(world['sections'], [True, True, True, True])  # the section buttons show the layers that are on
         (card,) = self.browser('--hash', '#place=quantum-error-correction', '--eval', wait + '''
           const heads = [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent);
           const inside = [...document.querySelectorAll('#qmap-card .qmap-item .meta .qmap-link')].map(b => b.textContent);

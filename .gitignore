@@ -55,6 +55,7 @@ scripts/.generated-manifest.json
 /quantum-map/strategies.json
 /quantum-map/districts.json
 /quantum-map/cards/
+/quantum-map/courses/
 /quantum-map/places/
 /.venv-quantum/
 /.cache/

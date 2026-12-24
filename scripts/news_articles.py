@@ -7,7 +7,6 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from homepage import fields_home
 from news_map import news_map
 from conferences import render_conferences
 from companies import render_companies
@@ -237,52 +236,15 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
     render_claims_page(root, articles, shell)
     render_feed_page(root, articles, papers, shell, stream_nav)
 
-    for source in ('index.html', 'news/index.html'):
-        home = source == 'index.html'
-        if home:
-            shell(source, 'Quantum Research Center', 'The fields of quantum science, with the courses, research questions and selected papers on this site for each.',
-                  fields_home(root, approved, paper_path, relative))
-            continue
-        else:
-            body = ('<header class="editorial-intro compact"><p class="eyebrow">Quantum Research Center / News</p>'
-                    '<h1>Quantum News</h1></header>') + stream_nav(source, 'all')
-            if published:
-                body += news_map(root, published, article_path, TOPICS)
-            else:
-                body += '<section class="empty-news"><h2>Quantum News</h2><p>Our first stories are on the way. Explore the research papers and courses below.</p></section>'
-            shell(source, 'News', 'Quantum news articles by field and topic on the quantum map.', body)
-            continue
-        if not home:
-            body += stream_nav(source, 'all')
-        if featured:
-            body += lead_feature(root, featured, source)
-        else:
-            body += '<section class="empty-news"><h2>Quantum News</h2><p>Our first stories are on the way. Explore the research papers and courses below.</p></section>'
-        for article_format, section_id, title, kicker in (
-            ('News', 'latest-news', 'News', 'Latest'),
-            ('Explainer', 'latest-explainers', 'Explainers', 'Background'),
-        ):
-            selection = [a for a in published if a != featured and a['format'] == article_format][:3]
-            if not selection:
-                continue
-            body += (f'<section class="latest-stories" id="{section_id}" aria-labelledby="{section_id}-title">'
-                     f'<div class="section-top"><div><p class="eyebrow">{kicker}</p><h2 id="{section_id}-title">{title}</h2></div>'
-                     f'<a href="{relative("news/articles/index.html", source)}?format={article_format}">All {title.lower()} ↗</a></div>'
-                     + (('<p class="home-section-intro">Reported developments, with links to the sources and a clear account of what was found.</p>' if article_format == 'News' else '<p class="home-section-intro">Take time with the ideas behind the headlines, one explanation at a time.</p>') if home else '')
-                     + '<div class="story-grid">' + ''.join(card(a, source, thumbnail=first_figure(root, a)) for a in selection) + '</div></section>')
-        if home:
-            body += render_claims_home(root, articles)
-        else:
-            body += render_feed_preview(root, articles, papers, source)
-        if home:
-            body += ('<nav class="home-reference" aria-label="Reference and community"><span>Keep exploring</span>'
-                     '<a href="quantum-map/index.html">Quantum map ↗</a><a href="references/index.html">Bibliography ↗</a>'
-                     '<a href="conferences/index.html">Conferences ↗</a></nav>')
-        else:
-            body += '<section class="explore-paths" aria-label="Sections of the site"><div><p class="eyebrow">Sections</p><h2>Education, research, and the quantum map</h2><p><a href="'+relative('conferences/index.html', source)+'">Quantum conferences ↗</a></p></div><a href="'+relative('education/index.html', source)+'"><span>01 / Education</span><strong>Courses and experiments ↗</strong><p>Course texts, worked examples, and interactive experiments.</p></a><a href="'+relative('research/index.html', source)+'"><span>02 / Research</span><strong>Research questions ↗</strong><p>Questions developed as models, calculations, and open problems.</p></a><a href="'+relative('quantum-map/index.html', source)+'"><span>03 / Map</span><strong>Quantum map ↗</strong><p>A zoomable map of quantum science, from fields down to individual topics.</p></a></section>'
-        body += paper_preview(approved, source)
-        shell(source, 'Quantum science: news, courses, and reference' if home else 'News',
-              'Reported results in quantum science with their sources, alongside research papers, courses, and reference material.', body)
+    # The landing page is the quantum map, written by quantum-map/build.py; the news front is the news map.
+    source = 'news/index.html'
+    body = ('<header class="editorial-intro compact"><p class="eyebrow">Quantum Research Center / News</p>'
+            '<h1>Quantum News</h1></header>') + stream_nav(source, 'all')
+    if published:
+        body += news_map(root, published, article_path, TOPICS)
+    else:
+        body += '<section class="empty-news"><h2>Quantum News</h2><p>Our first stories are on the way. Explore the research papers and courses below.</p></section>'
+    shell(source, 'News', 'Quantum news articles by field and topic on the quantum map.', body)
 
     source = 'news/articles/index.html'
     body = '<header class="editorial-intro compact"><p class="eyebrow">News</p><h1>Quantum News</h1><p>Summaries of reported results, appointments, and public programmes in quantum science, with the paper or announcement each one rests on.</p></header>'+stream_nav(source, 'articles')

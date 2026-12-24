@@ -7,55 +7,105 @@
       "repo": "impossibilities",
       "question": "Which tasks does quantum theory forbid, and how firmly is each limit established?",
       "description": "An interactive map of impossibility results in quantum computing, quantum information and generalised probabilistic theories, from no-cloning and Bell's theorem to quantum bit commitment and the computability of channel capacity. Each result is marked as established, partly settled, conjectured, open or refuted.",
-      "website": true
+      "website": true,
+      "places": [
+        "no-cloning-theorem",
+        "optimal-universal-cloning",
+        "no-broadcasting-theorem",
+        "no-signalling-principle",
+        "bells-theorem",
+        "tsirelsons-bound",
+        "kochenspecker-theorem",
+        "pbr-theorem",
+        "frauchiger-renner-no-go",
+        "bcf-position-verification-no-go",
+        "wiesner-no-cloning-money",
+        "no-2d-self-correction"
+      ]
     },
     {
       "title": "Quantum experiments",
       "repo": "quantumexperiments",
       "question": "How are experiments that build entangled photonic states represented, designed by computers, and bounded by theory?",
       "description": "A map of the claims in this field, each linked to the publications behind it and marked as settled, partly settled or open.",
-      "website": true
+      "website": true,
+      "places": [
+        "photonic-qubits",
+        "ghz-states",
+        "graph-states",
+        "hongoumandel-effect",
+        "entanglement-swapping"
+      ]
     },
     {
       "title": "Quantum foundations",
       "repo": "foundations",
       "description": "A map of the mathematical foundations of quantum information, from inner products and distances to the assumptions behind quantum mechanics.",
-      "website": true
+      "website": true,
+      "places": [
+        "hilbert-space",
+        "inner-product",
+        "state-vectors",
+        "observables",
+        "born-rule",
+        "tensor-product",
+        "time-evolution"
+      ]
     },
     {
       "title": "Quantum teleportation",
       "repo": "teleportation",
       "description": "A map of teleportation protocols, the experiments that implement them and the benchmarks used to judge how well they transfer a quantum state.",
-      "website": true
+      "website": true,
+      "places": [
+        "quantum-teleportation",
+        "teleportation-protocol-bennett",
+        "gottesman-chuang-gate-teleportation",
+        "entanglement-swapping"
+      ]
     },
     {
       "title": "Superconductivity",
       "repo": "superconducting",
       "description": "A map of theories of superconductivity, the search for new materials and the limits on their performance.",
-      "website": true
+      "website": true,
+      "places": [
+        "superconductivity",
+        "bcs-theory",
+        "josephson-effect",
+        "superconducting-qubits"
+      ]
     },
     {
       "title": "Consciousness and quantum mechanics",
       "repo": "consciousness",
       "description": "A research map of the role of observers in quantum measurement and proposed links between quantum mechanics and consciousness.",
-      "website": true
+      "website": true,
+      "places": [
+        "quantum-mind",
+        "von-neumann-wigner-interpretation",
+        "measurement-problem"
+      ]
     },
     {
       "title": "Agents",
       "repo": "agents",
       "description": "A directory of research on artificial agents, including mathematical reasoning, collaboration between agents and evaluation methods.",
-      "website": true
+      "website": true,
+      "scope": "other"
     },
     {
       "title": "Asteroid research",
       "repo": "asteroid",
       "question": "How are small bodies observed, modelled and interpreted?",
       "description": "A structured guide by Mithilesh Kumar and Upasana Rai, with a searchable web edition generated from the book manuscript.",
-      "website": true
+      "website": true,
+      "scope": "other"
     },
     {
       "title": "Type theory",
-      "repo": "types"
+      "repo": "types",
+      "scope": "other"
     },
     {
       "title": "Kets",

@@ -3,6 +3,9 @@
   'use strict';
   const meta = JSON.parse(document.getElementById('map-data').textContent);
   const host = document.getElementById('quantum-map');
+  // The map's folder, when the page is not in it: the landing page at the site root sets data-base="quantum-map/".
+  const BASE = host.dataset.base || '';
+  const at = u => /^([a-z]+:|#|\/)/i.test(u) ? u : BASE + u;
   const canvas = host.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const levelText = document.getElementById('qmap-level');
@@ -49,7 +52,7 @@
     palette = {
       sea: v('--blue-wash'), heading: v('--heading'), soft: v('--ink-soft'), muted: v('--muted'),
       route: v('--blue-strong'), onRoute: v('--on-blue'), card: v('--card'),
-      layer: {site: v('--blue-strong'), papers: v('--warm'), progress: v('--topic-information')},
+      layer: {courses: v('--blue-strong'), news: v('--warm'), research: v('--violet'), tools: v('--section-heading'), progress: v('--topic-information')},
       dark: document.documentElement.dataset.theme === 'dark', land: continents.map(c => v(c.colour)),
       family: getComputedStyle(host).fontFamily || 'system-ui, sans-serif',
       type: (meta.types || []).map(t => getComputedStyle(host).getPropertyValue(`--qmap-type-${t}`).trim() || '#888'),
@@ -174,8 +177,8 @@
     if (pointers.size) { trail = []; return; }
     canvas.classList.remove('dragging');
     if (down && !down.multi && Math.hypot(e.offsetX - down.x, e.offsetY - down.y) < 5) {
-      const id = hitAt(e.offsetX, e.offsetY);
-      if (id) select(id); else deselect();
+      const hit = hitAt(e.offsetX, e.offsetY);
+      if (hit && hit.project) openProject(hit.project); else if (hit) select(hit.id); else { deselect(); closeProject(); }
       return;
     }
     const a = trail[0], b = trail[trail.length - 1];
@@ -234,7 +237,7 @@
       const t = queue.shift();
       if (t.state !== 'queued' || cache.get(t.key) !== t) continue;
       t.state = 'loading'; inflight++;
-      fetch(`tiles/${t.key}.json?v=${meta.version}`)
+      fetch(at(`tiles/${t.key}.json?v=${meta.version}`))
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(d => { t.data = prepare(d); t.state = 'ready'; }, () => { t.state = 'failed'; })
         .finally(() => { inflight--; request(); pump(); });
@@ -446,6 +449,8 @@
       claim([x - r - 2, y - r - 2, x + r + 2, y + r + 2]);
       hits.push({id, b: [x - r - 3, y - r - 3, x + r + 3, y + r + 3]});
     }
+    drawProjects(claim, free);
+    drawCourse(z, claim, free);
     const badges = drawBadges(z, inView, claim, free);
     ctx.textAlign = 'left';
     for (const p of visible) {
@@ -523,29 +528,121 @@
   }
   // Layers (§A6): a count badge per layer at each place that has something in it. What belongs to a place not yet
   // shown is counted at its nearest shown ancestor, so a zoomed-out map shows where the activity is.
-  const LAYERS = ['site', 'papers', 'progress'];
+  // The news layer is a pin per place, filtered to a time range and strongest where its newest item is most recent.
+  const LAYERS = ['courses', 'news', 'research', 'tools', 'progress'];
+  // The courses layer counts chapters at their places, or, with one course chosen, draws that course as a path.
+  const courseBox = document.getElementById('qmap-course');
+  let course = '';
+  function fillCourses() {
+    if (!courseBox || courseBox.options.length > 1 || !layerData) return;
+    for (const c of layerData.courses || []) courseBox.append(el('option', {value: c.id, textContent: c.t}));
+    courseBox.value = course;
+  }
+  const courseInfo = document.getElementById('qmap-course-info');
+  function showCourseInfo() {
+    // The chosen course's own page and its sections on the map, so the layer leads to the course as well as its topics.
+    if (!courseInfo) return;
+    const c = course && layerData && (layerData.courses || []).find(x => x.id === course);
+    courseInfo.hidden = !c;
+    if (!c) return courseInfo.replaceChildren();
+    const open = el('a', {href: at(c.h), textContent: `Open ${c.t}`});
+    courseInfo.replaceChildren(open, el('p', {className: 'qmap-tree-note', textContent: 'Loading the outline…'}));
+    loadTree(c.id).then(tree => {
+      if (course !== c.id) return;
+      if (!tree) return courseInfo.replaceChildren(open);
+      courseInfo.replaceChildren(open, el('p', {className: 'qmap-tree-note',
+        textContent: 'The course outline. Each heading opens its place in the chapter; a dot beside it shows its topic on the map.'}),
+        treeList(tree, 0));
+    });
+  }
+  // The chosen course's outline as a tree: chapters fold open to their sections and subsections.
+  const trees = new Map();
+  function loadTree(id) {
+    if (!trees.has(id)) trees.set(id, fetch(at(`courses/${id}.json?v=${meta.version}`)).then(r => r.ok ? r.json() : null).catch(() => null));
+    return trees.get(id);
+  }
+  function treeList(nodes, depth) {
+    return el('ol', {className: depth ? 'qmap-tree qmap-tree-sub' : 'qmap-tree'}, ...nodes.map(([n, title, href, ids, kids]) => {
+      const row = el('span', {className: 'qmap-tree-row'}, el('span', {className: 'qmap-tree-n', textContent: n}),
+        href ? el('a', {href: at(href), textContent: title}) : el('span', {textContent: title}),
+        ...(ids.length ? [el('button', {type: 'button', className: 'qmap-tree-pin', title: 'Show on the map',
+          'aria-label': `Show ${title} on the map`, onclick: event => { event.preventDefault(); select(ids[0], {fly: true}); }})] : []));
+      if (depth === 0 && kids.length) return el('li', {}, el('details', {}, el('summary', {}, row), treeList(kids, 1)));
+      return el('li', {}, row, ...(kids.length ? [treeList(kids, depth + 1)] : []));
+    }));
+  }
+  function setCourse(id, write = true) {
+    course = (layerData ? (layerData.courses || []).some(c => c.id === id) : !!id) ? id : '';
+    if (courseBox) courseBox.value = course;
+    showCourseInfo();
+    rollups.clear();
+    if (write) writeHash(true);
+    request();
+  }
+  if (courseBox) courseBox.addEventListener('change', () => { setCourse(courseBox.value); if (course && !layers.has('courses')) setLayers([...(layers.has('progress') ? ['progress'] : []), 'courses']); });
+  function courseSource() {  // [place id, chapters there]
+    const n = new Map();
+    for (const c of layerData.courses || []) for (const [, , ids] of c.ch) for (const id of ids) n.set(id, (n.get(id) || 0) + 1);
+    return [...n].map(([id, k]) => [id, k, '']);
+  }
+  const rangeBox = document.getElementById('qmap-news-range');
+  const NEWS_DEFAULT = 30;
+  let newsRange = NEWS_DEFAULT;
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const today = iso(new Date());
+  function newsCut() {
+    if (!newsRange) return '';
+    const d = new Date();
+    d.setDate(d.getDate() - newsRange);
+    return iso(d);
+  }
+  function newsSource() {  // [place id, items in range, newest date]
+    const cut = newsCut(), out = [];
+    for (const [id, dates] of Object.entries(layerData.news || {})) {
+      const kept = cut ? dates.filter(d => d && d >= cut) : dates;
+      if (kept.length) out.push([id, kept.length, kept[0] || '']);
+    }
+    return out;
+  }
+  function freshness(date) {  // 1 for today, falling to 0.35 at the far end of the range
+    if (!date) return 0.35;
+    const span = newsRange || 365, age = (Date.parse(today) - Date.parse(date)) / 864e5;
+    return Math.max(0.35, Math.min(1, 1 - 0.65 * age / span));
+  }
+  function setRange(days, write = true) {
+    newsRange = [7, 30, 90, 365, 0].includes(days) ? days : NEWS_DEFAULT;
+    if (rangeBox) rangeBox.value = String(newsRange);
+    rollups.clear();
+    if (write) writeHash(true);
+    request();
+  }
+  if (rangeBox) rangeBox.addEventListener('change', () => setRange(+rangeBox.value));
   const layers = new Set(), rollups = new Map();
   let layerData = null, layering = null;
   const learned = new Set(JSON.parse(localStorage.getItem('quantum-map-learned') || '[]'));
   function loadLayers() {
-    if (!layering) layering = Promise.all([loadIndex(), fetch(`layers.json?v=${meta.version}`).then(r => r.json())])
-      .then(([, d]) => { layerData = d; rollups.clear(); request(); });
+    if (!layering) layering = Promise.all([loadIndex(), fetch(at(`layers.json?v=${meta.version}`)).then(r => r.json())])
+      .then(([, d]) => { layerData = d; fillCourses(); if (course) setCourse(course, false); rollups.clear(); request(); });
     return layering;
   }
   function rollup(z) {
     // layer → Map(target id → count), plus the badges bucketed in a grid of cells about 512 px wide at this zoom,
     // so drawing visits only the cells in view. Cached per step of zoom at which places appear.
-    const step = Math.floor(z + FADE / 2), key = step + '|' + [...layers].join() + '|' + learned.size;
+    const step = Math.floor(z + FADE / 2), key = step + '|' + [...layers].join() + '|' + learned.size + '|' + newsRange + '|' + course;
     if (!rollups.has(key)) {
       const counts = {}, at = new Map(), cell = 512 * 256 / 2 ** step, grid = new Map();
       for (const layer of LAYERS) {
         if (!layers.has(layer)) continue;
-        const c = counts[layer] = new Map();
-        const source = layer === 'progress' ? [...learned].map(id => [id, 1]) : Object.entries(layerData[layer]);
-        for (const [id, n] of source) {
+        const c = counts[layer] = new Map(), newest = new Map();
+        const source = layer === 'progress' ? [...learned].map(id => [id, 1, ''])
+          : layer === 'news' ? newsSource() : layer === 'courses' ? (course ? [] : courseSource())
+          : Object.entries(layerData[layer] || {}).map(([id, n]) => [id, n, '']);
+        for (const [id, n, date] of source) {
           let t = index.byId.get(id);
           while (t && t.kind !== 0 && t.minzoom > step) t = index.byId.get(t.parent);
-          if (t) c.set(t.id, (c.get(t.id) || 0) + n);
+          if (!t) continue;
+          c.set(t.id, (c.get(t.id) || 0) + n);
+          if (date > (newest.get(t.id) || '')) newest.set(t.id, date);
         }
         for (const [id, n] of c) {
           if (!at.has(id)) {
@@ -554,13 +651,200 @@
             if (!grid.has(k)) grid.set(k, []);
             grid.get(k).push(b);
           }
-          at.get(id).pills.push([layer, n]);
+          at.get(id).pills.push([layer, n, newest.get(id) || '']);
         }
       }
       if (rollups.size > 64) rollups.clear();
       rollups.set(key, {counts, grid, cell});
     }
     return rollups.get(key);
+  }
+  function shown(id, z) {  // a place, or its nearest ancestor shown at this zoom
+    const step = Math.floor(z + FADE / 2);
+    let t = index.byId.get(id);
+    while (t && t.kind !== 0 && t.minzoom > step) t = index.byId.get(t.parent);
+    return t;
+  }
+  function drawCourse(z, claim, free) {
+    // The chosen course's outline as a tree on the places shown at this zoom (until the outline has loaded, a path
+    // through its stops in reading order, a numbered stop per place).
+    if (!layers.has('courses') || !course || !layerData || !index) return;
+    const c = (layerData.courses || []).find(x => x.id === course);
+    if (!c) return;
+    const stops = [];
+    c.ch.forEach(([, , ids, num]) => {
+      for (const id of ids) {
+        const t = shown(id, z);
+        if (!t) continue;
+        const last = stops[stops.length - 1];
+        if (last && last.e === t) { if (!last.n.includes(num)) last.n.push(num); }
+        else stops.push({e: t, n: [num]});
+      }
+    });
+    if (!stops.length) return;
+    if (treeData.has(course)) { if (treeData.get(course)) return drawCourseTree(c, treeData.get(course), z); }
+    else loadTree(course).then(t => { treeData.set(course, t); request(); });  // drawn as a path until the outline arrives
+    ctx.globalAlpha = 0.55;
+    ctx.strokeStyle = palette.layer.courses;
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    stops.forEach((s, k) => k ? ctx.lineTo(sx(s.e.x), sy(s.e.y)) : ctx.moveTo(sx(s.e.x), sy(s.e.y)));
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.font = `700 10px ${palette.family}`;
+    ctx.letterSpacing = '0px';
+    ctx.textAlign = 'center';
+    const seen = new Map();  // a place the path returns to keeps one stop, listing every chapter there
+    const order = (a, b) => a.localeCompare(b, undefined, {numeric: true});
+    for (const s of stops) seen.set(s.e.id, {e: s.e, n: [...new Set([...((seen.get(s.e.id) || {}).n || []), ...s.n])].sort(order)});
+    for (const {e, n} of seen.values()) {
+      // A dot on the place and the section numbers just above it, so the place's own name still shows beside it.
+      const x = sx(e.x), y = sy(e.y), text = n.length > 3 ? `${n[0]}–${n[n.length - 1]}` : n.join(','), w = Math.max(18, measure(text, ctx.font) + 10);
+      ctx.fillStyle = palette.layer.courses;
+      ctx.beginPath();
+      ctx.arc(x, y, 5, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - 26, w, 16, 8);
+      ctx.fill();
+      ctx.fillStyle = palette.onRoute;
+      ctx.fillText(text, x, y - 17.5);
+      const box = [x - w / 2 - 1, y - 27, x + w / 2 + 1, y - 9];
+      claim(box);
+      hits.push({id: e.id, b: [x - w / 2 - 1, y - 27, x + w / 2 + 1, y + 6]});
+    }
+  }
+  const treeData = new Map();
+  function drawCourseTree(c, tree, z) {
+    // The chosen course as the order in which it teaches the map's places: a dot on each place its outline names,
+    // in reading order (chapter, then its sections, each followed by its subsections), and an arrow from each place to
+    // the next. A place not shown at this zoom is drawn at its nearest shown ancestor, so zooming in moves the dots
+    // from fields and subfields down to the topics; consecutive steps that land on the same place are one dot, and an
+    // arrow between the same two places is drawn once. No labels: the map's own names say what each place is.
+    const seq = [];
+    const step = id => {
+      const e = shown(id, z);
+      if (e && seq[seq.length - 1] !== e) seq.push(e);
+    };
+    for (const [, , , ids, sections] of tree) {
+      ids.forEach(step);
+      for (const [, , , sids, subs] of sections) {
+        sids.forEach(step);
+        for (const [, , , uids] of subs) uids.forEach(step);
+      }
+    }
+    if (!seq.length) return;
+    const R = 5, head = 7, seen = new Set();
+    ctx.strokeStyle = ctx.fillStyle = palette.layer.courses;
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    for (let i = 1; i < seq.length; i++) {
+      const a = seq[i - 1], b = seq[i], key = a.id + '>' + b.id;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const x1 = sx(a.x), y1 = sy(a.y), x2 = sx(b.x), y2 = sy(b.y), d = Math.hypot(x2 - x1, y2 - y1);
+      if (d < 2 * R + head) continue;
+      const ux = (x2 - x1) / d, uy = (y2 - y1) / d, ex = x2 - ux * (R + 2), ey = y2 - uy * (R + 2);
+      ctx.globalAlpha = 0.6;
+      ctx.beginPath(); ctx.moveTo(x1 + ux * (R + 1), y1 + uy * (R + 1)); ctx.lineTo(ex - ux * head * 0.6, ey - uy * head * 0.6); ctx.stroke();
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath(); ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - ux * head - uy * head * 0.55, ey - uy * head + ux * head * 0.55);
+      ctx.lineTo(ex - ux * head + uy * head * 0.55, ey - uy * head - ux * head * 0.55);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const first = seq[0];
+    for (const e of new Set(seq)) {
+      const x = sx(e.x), y = sy(e.y);
+      ctx.beginPath(); ctx.arc(x, y, R, 0, 2 * Math.PI);
+      ctx.fillStyle = palette.layer.courses; ctx.fill();
+      if (e === first) {  // where the course starts: a ring round its first place
+        ctx.beginPath(); ctx.arc(x, y, R + 4, 0, 2 * Math.PI);
+        ctx.lineWidth = 2; ctx.strokeStyle = palette.layer.courses; ctx.stroke();
+      }
+      hits.push({id: e.id, b: [x - R - 3, y - R - 3, x + R + 3, y + R + 3]});  // no claim: the place's name still shows
+    }
+  }
+  function drawProjects(claim, free) {
+    // Each project as a dashed area around the places it works on, named at its top.
+    if (!layers.has('research') || !layerData || !index) return;
+    const pad = 22;
+    ctx.font = `700 12px ${palette.family}`;
+    ctx.letterSpacing = '0px';
+    ctx.textAlign = 'center';
+    for (const p of layerData.projects || []) {
+      // Places close on screen form one group, drawn as a dashed area; the groups of a project are joined by a thin
+      // dashed line and the project is named over its largest group, so a project across fields stays readable.
+      const pts = [...new Map(p.s.map(id => shown(id, view.z)).filter(Boolean).map(e => [e.id, [sx(e.x), sy(e.y)]])).values()];
+      if (!pts.length) continue;
+      const groups = [];
+      for (const q of pts) {
+        const near = groups.filter(g => g.some(r => Math.hypot(r[0] - q[0], r[1] - q[1]) < 140));
+        const merged = near.flat().concat([q]);
+        for (const g of near) groups.splice(groups.indexOf(g), 1);
+        groups.push(merged);
+      }
+      const centre = g => [g.reduce((a, q) => a + q[0], 0) / g.length, g.reduce((a, q) => a + q[1], 0) / g.length];
+      ctx.strokeStyle = palette.layer.research;
+      ctx.fillStyle = palette.layer.research;
+      if (groups.length > 1) {
+        ctx.globalAlpha = 0.5;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([2, 4]);
+        ctx.beginPath();
+        groups.map(centre).forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+        ctx.stroke();
+      }
+      const on = projectView === p.id;
+      for (const g of groups) {
+        const hull = convexHull(g), [cx, cy] = centre(hull);
+        let box;
+        ctx.beginPath();
+        if (hull.length < 3) {
+          const [a, b] = [hull[0], hull[hull.length - 1]], r = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 + pad;
+          const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+          ctx.arc(mx, my, r, 0, 2 * Math.PI);
+          box = [mx - r, my - r, mx + r, my + r];
+        } else {
+          const edge = hull.map(([x, y]) => {
+            const d = Math.hypot(x - cx, y - cy) || 1;
+            return [x + (x - cx) / d * pad, y + (y - cy) / d * pad];
+          });
+          edge.forEach(([X, Y], k) => k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y));
+          ctx.closePath();
+          box = [Math.min(...edge.map(q => q[0])), Math.min(...edge.map(q => q[1])), Math.max(...edge.map(q => q[0])), Math.max(...edge.map(q => q[1]))];
+        }
+        hits.push({project: p.id, b: box});  // the area opens the project; places inside it, drawn later, still win
+        ctx.globalAlpha = on ? 0.2 : 0.08;
+        ctx.fill();
+        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = on ? 3 : 2;
+        ctx.setLineDash([6, 4]);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      const main = groups.reduce((a, g) => g.length > a.length ? g : a), [mx] = centre(main);
+      const top = Math.min(...main.map(q => q[1])) - pad - 8, w = measure(p.t, ctx.font);
+      const box = [mx - w / 2 - 3, top - 9, mx + w / 2 + 3, top + 6];
+      if (free(box)) {
+        ctx.globalAlpha = 1;
+        ctx.fillText(p.t, mx, top);
+        claim(box);
+        hits.push({project: p.id, b: box});
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function convexHull(pts) {  // monotone chain
+    const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (p.length < 3) return p;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [], upper = [];
+    for (const q of p) { while (lower.length > 1 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop(); lower.push(q); }
+    for (const q of p.reverse()) { while (upper.length > 1 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop(); upper.push(q); }
+    return lower.slice(0, -1).concat(upper.slice(0, -1));
   }
   function drawBadges(z, inView, claim, free) {
     if (!layers.size || !layerData || !index) return 0;
@@ -586,13 +870,19 @@
           let y0 = sy(e.y) - gap - PH;
           if (!free([x0, y0, x0 + total, y0 + PH])) y0 = sy(e.y) + gap;
           let x = x0;
+          const above = y0 < sy(e.y);
           pills.forEach((p, k) => {
             const w = widths[k];
-            ctx.globalAlpha = 1;
+            ctx.globalAlpha = p[0] === 'news' ? freshness(p[2]) : 1;
             ctx.fillStyle = palette.layer[p[0]];
             ctx.beginPath();
             ctx.roundRect(x, y0, w, PH, PH / 2);
+            if (p[0] === 'news') {  // a pin: the badge points at its place
+              const cx = x + w / 2, edge = above ? y0 + PH : y0, tip = above ? edge + 5 : edge - 5;
+              ctx.moveTo(cx - 4, edge); ctx.lineTo(cx, tip); ctx.lineTo(cx + 4, edge); ctx.closePath();
+            }
             ctx.fill();
+            ctx.globalAlpha = 1;
             ctx.fillStyle = palette.onRoute;
             ctx.fillText(text(p), x + w / 2, y0 + PH / 2 + 0.5);
             x += w + 3;
@@ -609,11 +899,20 @@
     layers.clear();
     for (const l of list) if (LAYERS.includes(l)) layers.add(l);
     for (const box of layerBoxes) box.checked = layers.has(box.value);
+    for (const sec of sections) if (sec.open !== layers.has(sec.dataset.layer)) sec.open = layers.has(sec.dataset.layer);
     if (layers.size) loadLayers();
     if (write) writeHash(true);
     request();
   }
   const layerBoxes = [...host.querySelectorAll('.qmap-layers input:not([name=thread])')];
+  // The site's sections at the top right: opening one shows its layer, alone, and its panel; closing it hides both.
+  const sections = [...host.querySelectorAll('.qmap-sec')];
+  for (const sec of sections) sec.addEventListener('toggle', () => {
+    const layer = sec.dataset.layer;
+    if (sec.open === layers.has(layer)) return;
+    const keep = layers.has('progress') ? ['progress'] : [];
+    setLayers(sec.open ? [...keep, layer] : [...layers].filter(l => l !== layer));
+  });
   for (const box of layerBoxes) box.addEventListener('change', () => setLayers(layerBoxes.filter(b => b.checked).map(b => b.value)));
   function setLearned(id, on) {
     if (on) learned.add(id); else learned.delete(id);
@@ -627,7 +926,7 @@
   const threadsOn = new Set();
   let threadData = null, threading = null, threadView = null;
   function loadThreads() {
-    if (!threading) threading = Promise.all([loadIndex(), fetch(`threads.json?v=${meta.version}`).then(r => r.json())])
+    if (!threading) threading = Promise.all([loadIndex(), fetch(at(`threads.json?v=${meta.version}`)).then(r => r.json())])
       .then(([, list]) => {
         const byId = new Map(list.map(t => [t.id, t])), at = new Map();
         for (const t of list) {
@@ -722,6 +1021,7 @@
     if (!t) return false;
     if (dir.open) closeDirections();
     selection = null;
+    projectView = null;
     threadView = id;
     if (!threadsOn.has(id)) setThreads([...threadsOn, id], false);
     const title = el('h2', {id: 'qmap-card-title', textContent: t.name, tabindex: '-1'});
@@ -752,6 +1052,51 @@
     request();
     return true;
   }
+  // A research project's card: what it asks, what it is, where it is published, and the places it works on.
+  let projectView = null;
+  async function openProject(id, {fly = false, instant = false, focus = true} = {}) {
+    await loadLayers();
+    const p = (layerData.projects || []).find(x => x.id === id);
+    if (!p) return false;
+    if (dir.open) closeDirections();
+    selection = null;
+    threadView = null;
+    projectView = id;
+    if (!layers.has('research')) setLayers([...(layers.has('progress') ? ['progress'] : []), 'research'], false);
+    const title = el('h2', {id: 'qmap-card-title', textContent: p.t, tabindex: '-1'});
+    const nodes = [el('button', {type: 'button', className: 'qmap-close', textContent: '×', ariaLabel: 'Close', onclick: () => { closeProject(); canvas.focus(); }}),
+      title, el('p', {className: 'kind', textContent: 'Research project'})];
+    if (p.q) nodes.push(el('p', {className: 'summary', textContent: p.q}));
+    if (p.d) nodes.push(el('p', {textContent: p.d}));
+    nodes.push(el('p', {className: 'qmap-more'}, el('a', {href: p.h, textContent: 'Open the project'}), ' · ', el('a', {href: p.g, textContent: 'Repository'})));
+    const byField = new Map();
+    for (const pid of p.s) {
+      const e = index.byId.get(pid);
+      if (!e) continue;
+      if (!byField.has(e.c)) byField.set(e.c, []);
+      byField.get(e.c).push(pid);
+    }
+    nodes.push(el('h3', {textContent: 'Places it works on'}));
+    for (const [c, ids] of [...byField].sort((a, b) => a[0] - b[0]))
+      nodes.push(el('p', {className: 'qmap-field-head', textContent: continents[c].name}), el('ul', {}, ...ids.map(pid => el('li', {}, placeButton(pid)))));
+    card.replaceChildren(...nodes);
+    card.hidden = false;
+    if (focus) title.focus({preventScroll: true});
+    if (fly) {
+      const pts = p.s.map(pid => index.byId.get(pid)).filter(Boolean);
+      go(framing([Math.min(...pts.map(q => q.x)), Math.min(...pts.map(q => q.y)), Math.max(...pts.map(q => q.x)), Math.max(...pts.map(q => q.y))], 6), instant);
+    }
+    writeHash(true);
+    request();
+    return true;
+  }
+  function closeProject() {
+    if (!projectView) return;
+    projectView = null;
+    if (!selection && !threadView) { card.hidden = true; card.replaceChildren(); }
+    writeHash(true);
+    request();
+  }
   function closeThread() {
     if (!threadView) return;
     threadView = null;
@@ -766,17 +1111,17 @@
   const MOVE_MARK = {};
   let moveData = null, moving = null, strategyData = null, strategizing = null, highlight = null;
   function loadMoves() {
-    if (!moving) moving = Promise.all([loadIndex(), fetch(`moves.json?v=${meta.version}`).then(r => r.json())])
+    if (!moving) moving = Promise.all([loadIndex(), fetch(at(`moves.json?v=${meta.version}`)).then(r => r.json())])
       .then(([, list]) => (moveData = {list, byId: new Map(list.map(a => [a.id, a]))}));
     return moving;
   }
   let districting = null;
   function loadDistricts() {
-    if (!districting) districting = fetch(`districts.json?v=${meta.version}`).then(r => r.json());
+    if (!districting) districting = fetch(at(`districts.json?v=${meta.version}`)).then(r => r.json());
     return districting;
   }
   function loadStrategies() {
-    if (!strategizing) strategizing = Promise.all([loadIndex(), fetch(`strategies.json?v=${meta.version}`).then(r => r.json())])
+    if (!strategizing) strategizing = Promise.all([loadIndex(), fetch(at(`strategies.json?v=${meta.version}`)).then(r => r.json())])
       .then(([, list]) => (strategyData = {list, byId: new Map(list.map(x => [x.id, x]))}));
     return strategizing;
   }
@@ -873,7 +1218,7 @@
   const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').toLowerCase();
   const kindName = k => KIND[k][0].toUpperCase() + KIND[k].slice(1);
   function loadIndex() {
-    if (!indexing) indexing = fetch(`search.json?v=${meta.version}`).then(r => r.json()).then(rows => {
+    if (!indexing) indexing = fetch(at(`search.json?v=${meta.version}`)).then(r => r.json()).then(rows => {
       const byId = new Map(), former = new Map();
       for (const r of rows) {
         const e = {id: r[0], name: r[1], aliases: r[2], kind: r[3], c: r[4], minzoom: r[5], x: r[6], y: r[7], parent: r[8], t: r[10] ?? -1};
@@ -888,12 +1233,12 @@
   }
   const resolve = id => index && (index.byId.has(id) ? id : index.former.get(id));
   function loadRoutes() {
-    if (!routing) routing = fetch(`routes.json?v=${meta.version}`).then(r => r.json());
+    if (!routing) routing = fetch(at(`routes.json?v=${meta.version}`)).then(r => r.json());
     return routing;
   }
   function loadCards(c) {
     const id = continents[c].id;
-    if (!cards.has(id)) cards.set(id, fetch(`cards/${id}.json?v=${meta.version}`).then(r => r.json()));
+    if (!cards.has(id)) cards.set(id, fetch(at(`cards/${id}.json?v=${meta.version}`)).then(r => r.json()));
     return cards.get(id);
   }
   let kidsOf = null;
@@ -926,7 +1271,7 @@
   function hitAt(x, y) {
     for (let i = hits.length - 1; i >= 0; i--) {
       const b = hits[i].b;
-      if (x >= b[0] - 2 && x <= b[2] + 2 && y >= b[1] - 2 && y <= b[3] + 2) return hits[i].id;
+      if (x >= b[0] - 2 && x <= b[2] + 2 && y >= b[1] - 2 && y <= b[3] + 2) return hits[i];
     }
     return null;
   }
@@ -958,6 +1303,7 @@
     if (!e) return false;
     selection = {id, e, shape: null, district: null};
     threadView = null;
+    projectView = null;
     if (!dir.open) renderCard(e, null, focus);
     else markStep();
     if (fly) go(targetFor(e), instant);
@@ -1001,7 +1347,7 @@
   let mathjax = null;
   function loadMathJax() {
     const add = src => new Promise((ok, fail) => document.head.append(el('script', {src, onload: ok, onerror: fail})));
-    const base = '../assets/';
+    const base = at('../assets/');  // from the map's folder, also on the landing page at the site root
     if (!mathjax) mathjax = add(base + 'mathjax-config.js').then(() => add(base + 'vendor/mathjax/tex-svg.js'))
       .then(() => MathJax.startup.promise);
     return mathjax;
@@ -1098,7 +1444,7 @@
           el('strong', {}, highlightButton('move', id, name)), el('p', {textContent: step}),
           el('p', {className: 'meta'}, 'Also in ', ...others.flatMap(([o], i) => i ? [', ', placeButton(o)] : [placeButton(o)])),
           ...(papers.length ? [el('p', {className: 'meta'}, 'In papers: ', ...papers.flatMap(([id, title], i) => {
-            const link = el('a', {href: `../news/papers/${id}/index.html`, textContent: title});
+            const link = el('a', {href: at(`../news/papers/${id}/index.html`), textContent: title});
             return i ? ['; ', link] : [link];
           }))] : [])))));
       nodes.push(proved);
@@ -1119,7 +1465,7 @@
       nodes.push(strategies);
       if (!strategyData) loadStrategies().then(() => { if (selection && selection.e === e) renderCard(e, data, false); });
     }
-    if (data && data.pg) nodes.push(el('p', {className: 'qmap-more'}, el('a', {href: data.pg, textContent: `Read the full page on ${e.name}`})));
+    if (data && data.pg) nodes.push(el('p', {className: 'qmap-more'}, el('a', {href: at(data.pg), textContent: `Read the full page on ${e.name}`})));
     if (data) {
       const kids = data.kids || [];
       const over = (ids, most) => (ids || []).length > most;  // the drawing shows the first few; the full list stays as text
@@ -1138,13 +1484,20 @@
             go(framing([box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad], 6));
           }})));
       }
-      const KIND = {course: 'Course', chapter: 'Chapter', tool: 'Tool', game: 'Game', paper: 'Paper', news: 'News'};
-      const item = r => el('li', {className: 'qmap-item'}, el('a', {href: r.href, textContent: r.label}),
+      const KIND = {course: 'Course', chapter: 'Chapter', tool: 'Tool', game: 'Game', paper: 'Paper', news: 'News', project: 'Project', section: ''};
+      const item = r => el('li', {className: 'qmap-item'}, el('a', {href: at(r.href), textContent: r.label}),
         el('span', {className: 'meta'}, [r.d, KIND[r.k]].filter(Boolean).join(' · ') + (r.at ? ' · in ' : ''), ...(r.at ? [placeButton(r.at)] : [])));
       const list = (title, items, first = 5) => !items || !items.length ? [] : [el('h3', {textContent: title}),
         el('ul', {}, ...items.slice(0, first).map(item)),
         ...(items.length > first ? [el('details', {}, el('summary', {textContent: `${items.length - first} more`}), el('ul', {}, ...items.slice(first).map(item)))] : [])];
-      const pages = [...list('On this site', data.res), ...list('Papers and news', data.pap)];  // paper titles may hold TeX
+      const taught = [];  // with a course chosen: its sections that teach this place or anything inside it
+      const chosen = layers.has('courses') && course && layerData && (layerData.courses || []).find(x => x.id === course);
+      if (chosen) {
+        const here = new Set([e.id, ...inside(e.id)]);
+        for (const [label, href, ids] of chosen.ch) if (ids.some(id => here.has(id))) taught.push({href, label, k: 'section'});
+      }
+      const pages = [...list(chosen ? `In ${chosen.t}` : '', taught, 8), ...list('On this site', data.res),
+        ...list('Research projects', data.prj), ...list('Papers and news', data.pap)];  // paper titles may hold TeX
       nodes.push(...pages);
       if (data.src) nodes.push(el('details', {}, el('summary', {textContent: 'Sources'}), el('ul', {}, ...data.src.map(t => el('li', {textContent: t})))));
       typeset([summary, proved, strategies, ...pages].filter(Boolean));
@@ -1316,8 +1669,11 @@
       const parts = [`@${Math.round(view.x)},${Math.round(view.y)},${+view.z.toFixed(2)}z`];
       if (selection) parts.push('place=' + selection.id);
       else if (threadView) parts.push('thread=' + threadView);
+      else if (projectView) parts.push('project=' + projectView);
       if (highlight) parts.push(`${highlight.kind}=${highlight.id}`);
       if (layers.size) parts.push('layers=' + LAYERS.filter(l => layers.has(l)).join(','));
+      if (layers.has('news') && newsRange !== NEWS_DEFAULT) parts.push('news=' + newsRange);
+      if (layers.has('courses') && course) parts.push('course=' + course);
       if (threadsOn.size) parts.push('threads=' + [...threadsOn].join(','));
       if (dir.open) parts.push(`dir=${dir.from.join(',')}..${dir.to || ''}`);
       const h = '#' + parts.join('&');
@@ -1331,7 +1687,10 @@
       const at = /^@(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)z$/.exec(part);
       if (at) h.view = {x: +at[1], y: +at[2], z: +at[3]};
       else if (part.startsWith('place=')) h.place = decodeURIComponent(part.slice(6));
-      else if (part.startsWith('layers=')) h.layers = part.slice(7).split(',');
+      else if (part.startsWith('layers=')) h.layers = part.slice(7).split(',').flatMap(l => l === 'papers' ? ['news'] : l === 'site' ? ['courses', 'research', 'tools'] : [l]);
+      else if (part.startsWith('course=')) h.course = decodeURIComponent(part.slice(7));
+      else if (part.startsWith('project=')) h.project = decodeURIComponent(part.slice(8));
+      else if (part.startsWith('news=')) h.news = +part.slice(5);
       else if (part.startsWith('threads=')) h.threads = part.slice(8).split(',').filter(Boolean);
       else if (part.startsWith('thread=')) h.thread = decodeURIComponent(part.slice(7));
       else if (part.startsWith('move=')) h.move = decodeURIComponent(part.slice(5));
@@ -1342,6 +1701,8 @@
       }
     }
     if (h.view) { stopMotion(); Object.assign(view, h.view); settle(); request(); }
+    setRange(h.news === undefined ? NEWS_DEFAULT : h.news, false);
+    setCourse(h.course || '', false);
     setLayers(h.layers || [], false);
     setThreads(h.threads || [], false);
     if (h.dir) {
@@ -1352,6 +1713,8 @@
     else if (!h.place && selection) deselect();
     if (!h.place && h.thread && h.thread !== threadView) openThread(h.thread, {fly: !h.view, instant: initial, focus: !initial});
     else if (!h.thread && threadView) closeThread();
+    if (!h.place && !h.thread && h.project && h.project !== projectView) openProject(h.project, {fly: !h.view, instant: initial, focus: !initial});
+    else if (!h.project && projectView) closeProject();
     const want = h.strategy ? ['strategy', h.strategy] : h.move ? ['move', h.move] : null;
     if (String(want) !== String(highlight ? [highlight.kind, highlight.id] : null))
       setHighlight(want && want[0], want && want[1], {fly: !h.view && !h.place, instant: initial, write: false});
@@ -1366,6 +1729,7 @@
     layers: () => [...layers],
     threads: () => [...threadsOn],
     threadView: () => threadView,
+    projectView: () => projectView,
     highlight: () => highlight && `${highlight.kind}:${highlight.id}`,
     highlighted: () => highlight ? [...highlight.topics] : [],
     stations: () => { const out = {}; if (threadData) for (const [id, list] of threadData.at) out[id] = list.map(([t]) => t.id); return out; },

@@ -1,4 +1,4 @@
-/* Quantum map page: the map fills the viewport below the site header. */
+/* Quantum map page: the map fills the viewport; it is the site's landing page and its navigation. */
 .qmap-page { display: flex; flex-direction: column; height: 100dvh; margin: 0; overflow: hidden; }
 .qmap-page main { flex: 1; min-height: 0; display: flex; }
 .qmap { position: relative; flex: 1; min-height: 0; background: var(--blue-wash); font-family: var(--sans); }
@@ -94,8 +94,12 @@
 .qmap-layers label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; clear: both; }
 .qmap-layers p { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 .qmap-swatch { width: 14px; height: 10px; border-radius: 5px; }
-.qmap-swatch[data-layer="site"] { background: var(--blue-strong); }
-.qmap-swatch[data-layer="papers"] { background: var(--warm); }
+.qmap-swatch[data-layer="courses"] { background: var(--blue-strong); }
+.qmap-swatch[data-layer="research"] { background: var(--violet); }
+.qmap-swatch[data-layer="tools"] { background: var(--section-heading); }
+.qmap-swatch[data-layer="news"] { background: var(--warm); }
+.qmap-course-info { font-size: 13px; }
+.qmap-course-info a { color: var(--blue-strong); }
 .qmap-swatch[data-layer="progress"] { background: var(--topic-information); }
 /* Threads (§A6): vivid hues, so a river stands apart from the fields' muted colours in both themes. */
 .qmap { --qmap-thread-1: #e8590c; --qmap-thread-2: #ae3ec9; --qmap-thread-3: #d49b00; --qmap-thread-4: #e03131; --qmap-thread-5: #5c940d; --qmap-thread-6: #0c8599; --qmap-thread-7: #3b5bdb; --qmap-thread-8: #8f5b1f; --qmap-thread-9: #e64980; --qmap-thread-10: #099268; --qmap-thread-11: #495057; --qmap-thread-12: #212529; --qmap-thread-13: #74b816; }
@@ -165,13 +169,66 @@ html[data-theme=dark] .qmap { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7
 .qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
 
 
+/* Site sections at the top right: each opens its layer and a panel with the layer's controls and pages. */
+.qmap-top { position: absolute; z-index: 3; top: 12px; right: 12px; display: flex; gap: 6px; align-items: flex-start; font-family: var(--sans); }
+.qmap-top .qmap-sec > summary { list-style: none; margin: 0; min-height: 0; display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 14px;
+  font: 500 14px var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
+.qmap-top .qmap-sec > summary::-webkit-details-marker { display: none; }
+.qmap-top .qmap-sec > summary::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--qmap-sec-colour); }
+.qmap-top .qmap-sec > summary:hover { background: var(--hover); }
+.qmap-top .qmap-sec > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.qmap-top .qmap-sec[open] > summary { background: var(--qmap-sec-colour); border-color: var(--qmap-sec-colour); color: var(--on-blue); }
+.qmap-top .qmap-sec[open] > summary::before { background: var(--on-blue); }
+.qmap-top .qmap-sec[data-layer="courses"] { --qmap-sec-colour: var(--blue-strong); }
+.qmap-top .qmap-sec[data-layer="news"] { --qmap-sec-colour: var(--warm); }
+.qmap-top .qmap-sec[data-layer="research"] { --qmap-sec-colour: var(--violet); }
+.qmap-top .qmap-sec[data-layer="tools"] { --qmap-sec-colour: var(--section-heading); }
+.qmap-top .qmap-sec > .qmap-secpanel { position: absolute; top: calc(100% + 6px); right: 0; width: min(330px, calc(100vw - 24px)); box-sizing: border-box;
+  max-height: calc(100dvh - 90px); overflow: auto; padding: 12px 14px; font: 13px/1.5 var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; margin: 0; border-left: 1px solid var(--line-strong); }
+.qmap-top .qmap-sec > .qmap-secpanel p { margin: 0 0 8px; color: var(--ink-soft); }
+.qmap-field-inline { display: block; margin: 0 0 8px; }
+.qmap-field-inline select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--field-border); border-radius: 4px; padding: 3px 6px; max-width: 100%; }
+.qmap-top .qmap-sec > .qmap-secpanel .qmap-course-info { margin: 0 0 8px; }
+.qmap-tree-note { margin: 6px 0 4px !important; font-size: 12px; color: var(--muted) !important; }
+.qmap-top .qmap-tree { list-style: none; margin: 0; padding: 0; }
+.qmap-top .qmap-tree-sub { padding-left: 16px; }
+.qmap-top .qmap-tree li { margin: 1px 0; }
+.qmap-top .qmap-tree details > summary { list-style: none; margin: 0; padding: 2px 0; min-height: 0; display: flex; align-items: baseline; font: inherit; color: inherit; cursor: pointer; }
+.qmap-top .qmap-tree details > summary::-webkit-details-marker { display: none; }
+.qmap-top .qmap-tree details > summary::before { content: '▸'; flex: none; width: 12px; color: var(--muted); font-size: 10px; }
+.qmap-top .qmap-tree details[open] > summary::before { content: '▾'; }
+.qmap-top .qmap-tree details > :not(summary) { margin: 0; padding: 0 0 0 16px; border: 0; }
+.qmap-tree-row { display: flex; flex: 1; min-width: 0; align-items: baseline; gap: 6px; }
+.qmap-tree-row > a, .qmap-tree-row > span:not(.qmap-tree-n) { min-width: 0; overflow-wrap: anywhere; }
+.qmap-top .qmap-tree > li > .qmap-tree-row { padding-left: 12px; }
+.qmap-tree-n { min-width: 2.2em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qmap-tree-row a { color: var(--ink); font-weight: 400; text-decoration: none; }
+.qmap-tree-row a:hover { color: var(--blue-strong); text-decoration: underline; }
+.qmap-tree-pin { flex: none; width: 14px; height: 14px; margin: 0; padding: 0; border: 2px solid var(--blue-strong); border-radius: 50%;
+  background: var(--card); cursor: pointer; align-self: center; }
+.qmap-tree-pin:hover, .qmap-tree-pin:focus-visible { background: var(--blue-strong); }
+.qmap-seclinks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0 !important; }
+.qmap-seclinks a, .qmap-course-info a { color: var(--blue-strong); font-weight: 500; }
+.qmap-top .theme-toggle { height: 42px; padding: 0 12px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); cursor: pointer; }
+.qmap-top .theme-toggle .theme-label { display: none; }
+.qmap-top .icon-nav { display: inline-flex; align-items: center; justify-content: center; width: 42px; padding: 0; position: relative; }
+.qmap-top .icon-nav svg { width: 20px; height: 20px; }
+.qmap-top .nav-tooltip { left: auto; right: 0; transform: translateY(-3px); }
+.qmap-top .icon-nav:hover .nav-tooltip, .qmap-top .icon-nav:focus-visible .nav-tooltip { transform: none; }
+.qmap-controls { top: auto; }
+
 /* Narrow screens: search on top, the card as a bottom sheet. */
 @media (max-width: 720px) {
   .qmap-panel { left: 8px; right: 8px; width: auto; top: 8px; bottom: 8px; max-height: none; justify-content: space-between; }
   .qmap-card { max-height: 55%; }
   .qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
   .qmap-directory { max-height: 40%; }
-  .qmap-controls { bottom: auto; top: 60px; right: 8px; }
+  .qmap-top { top: 58px; left: 8px; right: 8px; flex-wrap: wrap; gap: 4px; }
+  .qmap-top .qmap-sec > summary { height: 34px; padding: 0 9px; font-size: 13px; gap: 5px; }
+  .qmap-top .theme-toggle { height: 34px; width: 34px; }
+  .qmap-top .qmap-sec > .qmap-secpanel { left: 0; right: 0; width: auto; top: calc(100% + 4px); max-height: 50dvh; }
+  .qmap-controls { bottom: auto; top: 100px; right: 8px; }
   .qmap-controls .qmap-highlight { bottom: auto; top: 100%; margin: 4px 0 0; }
   .qmap-layers fieldset { bottom: auto; top: 0; }
   .qmap-level { display: none; }
@@ -222,3 +279,6 @@ html[data-theme=dark] .qmap { --qmap-type-area: #cf6872; --qmap-type-method: #00
 .qmap-type-method { fill: var(--qmap-type-method); }
 .qmap-type-object { fill: var(--qmap-type-object); }
 .qmap-type-principle { fill: var(--qmap-type-principle); }
+.qmap-top .qmap-sec[data-layer="courses"] > .qmap-secpanel { width: min(400px, calc(100vw - 24px)); }
+.qmap-card .qmap-field-head { margin: 8px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.qmap-card p.summary + p { margin-top: 10px; }

@@ -55,7 +55,7 @@ def load_pages(root):
     pages = {}
     for path in sorted(Path(root).rglob('*.html')):
         name = path.relative_to(root).as_posix()
-        if EXCLUDED.intersection(name.split('/')): continue
+        if EXCLUDED.intersection(name.split('/')) or any(p.startswith('.') for p in name.split('/')): continue
         page = Page(path.read_text(errors='ignore'))
         if page.document: pages[name] = page
     return pages

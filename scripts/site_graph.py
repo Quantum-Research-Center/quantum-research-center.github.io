@@ -44,6 +44,7 @@ def collect(root, outputs, site_url):
     managed = set(json.loads(manifest.read_text())) if manifest.exists() else set()
     sources = {p.relative_to(root).as_posix(): p.read_text() for p in sorted(root.rglob('*.html'))
                if not EXCLUDED.intersection(p.relative_to(root).parts)
+               and not any(part.startswith('.') for part in p.relative_to(root).parts)  # .cache and other local folders
                and not (p.relative_to(root).as_posix() in managed and p.relative_to(root).as_posix() not in outputs)}
     sources.update({name: text for name, text in outputs.items() if name.endswith('.html')})
     # Include the graph itself without turning its fallback directory into hundreds of edges.

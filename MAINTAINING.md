@@ -46,6 +46,20 @@ tests that the uncommitted changes affect, in about a minute. `node scripts/rend
 pages in headless Chrome at desktop and phone widths in both themes and reports script and MathJax errors, overflow,
 and figure labels that overlap or leave their frame (`--shots DIR` also saves each figure).
 
+`python3 scripts/dashboard.py [--fetch] [--open]` writes a local dashboard to `.cache/dashboard/index.html`,
+which is never committed or deployed. It leads with the organisation drawn on the quantum map: the website's
+fields with their place counts, each project beside the field it works in and outlined by the state of its local
+clone, and the projects outside the map. Below are the daily routines and their last dates, what each project
+still lacks (a description, a `qrc.json` manifest, a projects-page entry), and the content inventory. Until the
+projects carry `qrc.json`, their fields come from the places listed for them in `content/projects.json`, the same
+list the quantum map's research layer draws.
+
+Each course is being given an outline, `education/<course>/outline.md`: its chapters, sections and subsections, a
+heading that teaches a topic ending with that place's `{id}`. Course changes start there. `python3 scripts/course_outline.py
+draft COURSE` writes a first outline from the chapter headings; `check` reports place ids that are not on the map and
+headings that differ between the outline and the chapters. The quantum map's courses layer draws each section that names
+a place as one stop.
+
 `python3 scripts/build.py` alone rebuilds the shared pages and maps, once the other builders have run.
 It refuses to overwrite generated pages that were edited by hand.
 

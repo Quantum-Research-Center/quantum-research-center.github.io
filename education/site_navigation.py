@@ -4,12 +4,13 @@ import posixpath
 
 SECTIONS = (('index.html', 'Home'), ('news/index.html', 'News'),
             ('education/index.html', 'Education'), ('research/index.html', 'Research'),
-            ('quantum-map/index.html', 'Map'), ('tools/index.html', 'Tools'), ('games/index.html', 'Games'))
+            ('tools/index.html', 'Tools'), ('games/index.html', 'Games'))  # Home is the quantum map
 
 
 def site_navigation(source, cls='site-nav', extra=''):
     """Render visible labels and a current section, using paths relative to this page."""
-    active = 'index.html' if source == 'index.html' else source.split('/')[0] + '/index.html'
+    # The landing page is the quantum map, so the map and its place pages belong to Home.
+    active = 'index.html' if source == 'index.html' or source.startswith('quantum-map/') else source.split('/')[0] + '/index.html'
     links = []
     for target, label in SECTIONS:
         href = posixpath.relpath(target, posixpath.dirname(source) or '.')

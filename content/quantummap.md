@@ -429,10 +429,15 @@ Selecting works by clicking a marker or label on the map (clicking open ground c
 
 ### Layers
 
+The map is the site's landing page: `quantum-map/build.py` also writes it to the root `index.html`, the same page with its paths one folder up and `data-base="quantum-map/"`, which `map.js` puts before every data file and link it builds. The map page has no site header: four section buttons at its top right, **Courses**, **News**, **Research** and **Tools**, are its navigation. Each is a disclosure (it works without JavaScript): opening it turns on that layer alone and shows a panel with the layer's controls (the course chooser, the news time range) and links to the section's pages (all courses; news, articles and papers; research questions and projects; tools and games). Closing it turns the layer off. The **Layers** menu keeps only *What I have learned*, the topic types and the threads. Other pages keep the site header, whose Home is the map.
+
+
 Layers are overlays that only add markers to existing places. The **Layers** disclosure above the zoom buttons turns them on and off:
 
-- **On this site** (`site`): courses, chapters, tools and games
-- **Papers and news** (`papers`): the site's paper summaries and news stories
+- **Courses** (`courses`): with *all courses* chosen, the number of stops at each place; with one course chosen (`course=` in the address), the order in which that course teaches the map's places: a dot on each place its outline names, in reading order (chapter, then each section followed by its subsections), and an arrow from each place to the next, with a ring on the first. A place not shown at the current zoom is drawn at its nearest shown ancestor, so zooming in moves the dots from fields and subfields down to the topics; consecutive steps on the same place are one dot, and an arrow between the same two places is drawn once. There are no labels: the map's own names say what each place is. With a course chosen, the Courses panel also shows the course's outline as a tree (from `quantum-map/courses/<id>.json`, written from the outline): chapters fold open to their sections and subsections, each heading links to its place in the chapter, and a dot beside a heading that names a place shows that place on the map. A stop is a section of the course's outline, `education/<course>/outline.md`, that names a place (see `scripts/course_outline.py`); a course without an outline falls back to a stop per chapter, with the places the crosswalk attaches to that chapter.
+- **Research questions and projects** (`research`): the site's research question pages counted at their places, and each project repository on the map drawn as a dashed area around the places it works on, one area per group of nearby places, groups joined by a thin line and the project named over its largest group. A project names its places in `content/projects.json` (`places`) until its own `qrc.json` does; `scope: "other"` keeps a project off the map. The place card lists the projects there. Selecting a project's area or name opens its own card (`project=` in the address): its question and description, links to its site and repository, and the places it works on by field, each of which selects that place; the project's areas are drawn stronger while its card is open.
+- **Tools and games** (`tools`): the tools and games counted at the places they model.
+- **News and papers** (`news`): the site's paper summaries and news stories, drawn as pins that point at their place. A range control (past week, month, three months, year, any time; a month by default, `news=` in the address) keeps only items dated inside it, and each pin is strongest where its newest item is most recent, fading to a third at the far end of the range. `layers.json` gives this layer each place's item dates, newest first, rather than a count. The old name `papers` in an address still opens it.
 - **What I have learned** (`progress`): places the reader marked learned with the card's **Mark as learned** button. The list is kept in `localStorage` (`quantum-map-learned`), so it stays in that browser and is never sent anywhere. Directions offer to add these places to what you know.
 - Later, when their data is attached to places: open problems, companies, conferences
 
@@ -458,7 +463,7 @@ Other threads that are on fade back while one is open. Choosing a station shows 
 
 `/quantum-map/#@31744,18820,8z&place=surface-code&layers=site,papers&dir=born-rule,tensor-product..surface-code`
 
-`layers=` lists the layers that are on, in the order `site, papers, progress`. `threads=` lists the threads that are drawn, and `thread=` names the open thread panel (`place=` takes precedence).
+`layers=` lists the layers that are on, in the order `courses, news, research, tools, progress`; the old names `site` (courses, research and tools) and `papers` (news) still work. `threads=` lists the threads that are drawn, and `thread=` names the open thread panel (`place=` takes precedence).
 
 `dir=` holds what you know (comma-separated) and the destination, either of which may be empty (`dir=..surface-code` is from scratch). It is present while the directions panel is open.
 

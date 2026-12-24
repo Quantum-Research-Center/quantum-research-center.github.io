@@ -197,7 +197,7 @@ class NewsPublishingTests(unittest.TestCase):
             output = {}
             news_articles.render_editorial(root, output, self.book, build.site_logo, build.social_meta, build.json_ld)
             self.assertIn('Our first stories are on the way', output['news/index.html'])
-            self.assertIn('education/index.html', output['index.html'])
+            self.assertNotIn('index.html', output)  # the landing page is the quantum map
             self.assertEqual(ET.fromstring(output['news/articles/feed.xml']).findall('channel/item'), [])
 
     def test_withdrawal_cleanup_preserves_unmanaged_pages(self):

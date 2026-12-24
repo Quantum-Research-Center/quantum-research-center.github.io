@@ -1245,6 +1245,9 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
             errors += [f'crosswalk: {href} names unknown place {x}' for x in ids if x not in m.places]
             if len(set(ids)) != len(ids) or not ids:
                 errors.append(f'crosswalk: {href} needs a list of distinct place ids')
+        projects = root / 'content/projects.json'
+        for p in (json.loads(projects.read_text()).get('projects', []) if projects.is_file() else []):
+            errors += [f'projects.json: {p.get("repo")} names unknown place {x}' for x in p.get('places', []) if x not in m.places]
     return errors
 
 
@@ -1554,7 +1557,7 @@ def page_errors(m, root=None):
 # Layers --------------------------------------------------------------------------------------------------------
 
 LAYER_OF = {'course': 'site', 'chapter': 'site', 'tool': 'site', 'game': 'site', 'page': 'site',
-            'paper': 'papers', 'news': 'papers'}
+            'paper': 'news', 'news': 'news'}
 
 
 def page_key(href):
@@ -1816,6 +1819,7 @@ def preview(m, zoom=None, center=None, width=1600, height=1000):
 # Site output ----------------------------------------------------------------------------------------------------
 
 OUT = ROOT / 'quantum-map'
+SITE_URL = json.loads((ROOT / 'content/research.json').read_text()).get('url', '').rstrip('/')
 KIND_ORDER = list(KINDS)
 # Child depth → zoom, relative to the children's minzoom, at which the borders between their territories appear.
 # Only subfields have drawn borders: a border around every topic turns the map into a Voronoi diagram.
@@ -2221,6 +2225,52 @@ def site_href(href):
     return href if re.match(r'^[a-z]+:', href) else '../' + href.lstrip('/')
 
 
+def course_paths(m, pages, walk, root=ROOT):
+    """The courses layer: each course in catalogue order with its stops in reading order, [label, href, place ids,
+    number]. A course with an outline (education/<course>/outline.md) has a stop per section that names a place; a
+    course without one falls back to a stop per chapter, with the places the crosswalk attaches to it."""
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from course_outline import stops as outline_stops
+    on_map = lambda ids: [pid for pid in ids if pid in m.places and 'pos' in m.places[pid]]
+    out = []
+    for course in json.loads((root / 'content/courses.json').read_text()):
+        folder = Path(course['path']).parent.as_posix() + '/'
+        sections = outline_stops(folder.split('/')[1], root)
+        if sections is not None:
+            rows = [[label, href, on_map(ids), label.split(' ')[0]] for label, href, ids in sections]
+        else:
+            chapters = sorted(k for k in walk if k.startswith(folder) and k != page_key(course['path']))
+            rows = [[re.sub(r' \(.*\)$', '', pages.get(k, {}).get('label') or page_title(k, root)), site_href(k),
+                     on_map(walk[k]), str(i + 1)] for i, k in enumerate(chapters)]
+        rows = [r for r in rows if r[2]]
+        if rows:
+            out.append({'id': folder.split('/')[1], 't': course['title'], 'h': site_href(page_key(course['path'])), 'ch': rows})
+    return out
+
+
+def course_tree(course, root=ROOT):
+    """A course's outline as nested [number, title, href, place ids, children], for the Courses panel's tree."""
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from course_outline import tree
+    return tree(course, root)
+
+
+def projects_on_map(m, root=ROOT):
+    """repository → {id, t: title, h: site address, g: repository address, q: question, d: description, s: place ids}
+    for the projects on the quantum map. Each project names its places in
+    content/projects.json until its own qrc.json does; projects with scope "other" are outside the map."""
+    data = json.loads((root / 'content/projects.json').read_text())
+    site = json.loads((root / 'content/research.json').read_text()).get('url', '').rstrip('/')
+    out = {}
+    for p in data.get('projects', []):
+        ids = [pid for pid in p.get('places', []) if pid in m.places and 'pos' in m.places[pid]]
+        if p.get('scope') != 'other' and ids:
+            out[p['repo']] = {'id': p['repo'], 't': p['title'], 'h': f"{site}/{p['repo']}/",
+                              'g': f"{data.get('org', 'https://github.com/Quantum-Research-Center').rstrip('/')}/{p['repo']}",
+                              'q': p.get('question') or '', 'd': p.get('description') or '', 's': ids}
+    return out
+
+
 def build_index(m, out, pages=None, walk=None):
     """Write search.json (every place, compact), cards/<continent>.json (what a place card shows), routes.json
     (the prerequisite graph that directions search), layers.json (per place, how many site pages and how many
@@ -2229,8 +2279,21 @@ def build_index(m, out, pages=None, walk=None):
     pages = catalogue() if pages is None else pages
     walk = crosswalk() if walk is None else walk
     items = layer_items(m, pages, walk)
-    layers = {'site': {}, 'papers': {}}
+    layers = {'courses': course_paths(m, pages, walk), 'news': {}, 'research': {}, 'tools': {},
+              'projects': list(projects_on_map(m).values())}
+    for key, ids in walk.items():  # research questions and tools, counted at the places they are about
+        layer = 'research' if key.startswith('research/') else 'tools' if pages.get(key, {}).get('kind') in ('tool', 'game') else None
+        for pid in ids if layer else []:
+            if pid in m.places:
+                layers[layer][pid] = layers[layer].get(pid, 0) + 1
+    working = defaultdict(list)
+    for p in projects_on_map(m).values():
+        for pid in p['s']:
+            working[pid].append({'href': p['h'], 'label': p['t'], 'k': 'project'})
     import shutil
+    if (out / 'courses').exists():
+        shutil.rmtree(out / 'courses')
+    (out / 'courses').mkdir(parents=True)
     target = out / 'cards'
     if target.exists():
         shutil.rmtree(target)
@@ -2283,12 +2346,13 @@ def build_index(m, out, pages=None, walk=None):
                 'res': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind']}
                         for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'site'],
                 'pap': [{'href': site_href(i['href']), 'label': i['label'], 'k': i['kind'], 'd': i.get('date', '')}
-                        for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'papers'],
+                        for i in items.get(pid, []) if LAYER_OF[i['kind']] == 'news'],
                 'src': p.get('sources', []), 'arg': args.get(pid, []),
                 'str': [[sid, name, rows] for sid, name, _, rows, _ in strats.get(pid, [])]}
-        for layer, key in (('site', 'res'), ('papers', 'pap')):
-            if card[key]:
-                layers[layer][pid] = len(card[key])
+        if working.get(pid):
+            card['prj'] = working[pid]
+        if card['pap']:  # the news layer filters by date, so it gets each item's date, newest first
+            layers['news'][pid] = sorted((i['d'] for i in card['pap']), reverse=True)
         if p.get('page') and (DATA / 'pages' / f'{pid}.md').is_file():
             card['pg'] = f'places/{pid}.html'
         if p['kind'] in ('continent', 'subfield') or m.children[pid]:
@@ -2299,7 +2363,8 @@ def build_index(m, out, pages=None, walk=None):
     digest = hashlib.sha256()
     for name, data in [('search.json', search), ('routes.json', routes), ('layers.json', layers),
                        ('threads.json', thread_index(m)), ('moves.json', move_index(m)),
-                       ('strategies.json', strategy_index(m)), ('districts.json', districts)] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())]:
+                       ('strategies.json', strategy_index(m)), ('districts.json', districts)] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())] \
+            + [(f'courses/{c["id"]}.json', t) for c in layers['courses'] for t in [course_tree(c['id'])] if t is not None]:
         text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
         (out / name).write_text(text)
         digest.update(name.encode() + text.encode())
@@ -2401,7 +2466,7 @@ def build_place_pages(m, out, items=None):
                  places('Before this', by_name(p.get('prereqs', []))) + places('Where it leads', by_name(leads[pid])) +
                  places('Related', by_name(p.get('related', []))) +
                  pages('On this site', [i for i in own if LAYER_OF[i['kind']] == 'site']) +
-                 pages('Papers and news', [i for i in own if LAYER_OF[i['kind']] == 'papers'][:10]) +
+                 pages('Papers and news', [i for i in own if LAYER_OF[i['kind']] == 'news'][:10]) +
                  '<h2>Sources</h2><ol class="place-sources">' + ''.join(f'<li>{html.escape(x)}</li>' for x in p['sources']) + '</ol>')
         kind = 'Field' if p['kind'] == 'continent' else p['kind'].capitalize()
         summary = html.escape(p['summary'], quote=False)
@@ -2448,19 +2513,35 @@ def build_redirect(root=ROOT):
 def build_page(m, out, index, top, version, nav=True):
     sys.path.insert(0, str(ROOT / 'education'))
     from asset_versions import version_assets
-    from site_logo import site_logo
-    from site_navigation import site_navigation
     meta = {'version': version, 'world': WORLD, 'dataZoom': top, 'maxZoom': MAX_ZOOM, 'kinds': KIND_ORDER, 'types': TOPIC_TYPES,
             'tiles': index, 'continents': [{'id': c['id'], 'name': c['name'], 'colour': c.get('colour', '--ink'),
                                             'pos': c['pos'], 'coast': c['coastline']} for c in m.world]}
     data = json.dumps(meta, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    header = site_logo('news-brand', '../index.html') + site_navigation('quantum-map/index.html') if nav else ''
-    page = ((ROOT / 'quantum-map/template.html.in').read_text().replace('<!-- NAV -->', header)
+    # No site header: the map is the landing page, and its section buttons (template.html.in) are the navigation.
+    page = ((ROOT / 'quantum-map/template.html.in').read_text()
             .replace('<!-- DIRECTORY -->', directory(m)).replace('<!-- THREADS -->', thread_toggles(m))
             
             .replace('<!-- DATA -->', f'<script id="map-data" type="application/json">{data}</script>'))
     (out / 'index.html').write_text('<!-- Generated by quantum-map/build.py; edit template.html.in, map.css and map.js. -->\n'
-                                    + version_assets(page, out))
+                                    + version_assets(page.replace('</title>', f'</title><link rel="canonical" href="{SITE_URL}/">', 1), out))
+    if nav and out == OUT:
+        landing(page, m)
+
+
+def landing(page, m):
+    """The site's landing page is the map itself: the same page as quantum-map/index.html, written at the root with
+    its paths one folder up and data-base telling map.js where its data files are."""
+    from asset_versions import version_assets
+    root = (page.replace('href="../', 'href="').replace('src="../', 'src="')
+            .replace('href="map.css"', 'href="quantum-map/map.css"').replace('src="map.js"', 'src="quantum-map/map.js"')
+            .replace('href="places/', 'href="quantum-map/places/')
+            .replace('<div id="quantum-map" class="qmap">', '<div id="quantum-map" class="qmap" data-base="quantum-map/">')
+            .replace('<title>Quantum map | Quantum Research Center</title>',
+                     f'<title>Quantum Research Center: a map of quantum science</title><link rel="canonical" href="{SITE_URL}/">')
+            .replace('<h1 class="visually-hidden">Quantum map</h1>', '<h1 class="visually-hidden">Quantum Research Center: the quantum map</h1>'))
+    assert 'data-base=' in root and 'quantum-map/map.js' in root, 'the map template changed; update landing()'
+    (ROOT / 'index.html').write_text('<!-- Generated by quantum-map/build.py: the landing page is the quantum map. -->\n'
+                                     + version_assets(root, ROOT))
 
 
 def synthetic(count, seed=1):

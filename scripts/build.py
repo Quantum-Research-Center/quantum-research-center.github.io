@@ -403,7 +403,10 @@ def check_output(output):
             target=os.path.normpath(str(Path(name).parent/url.path)) if url.path else name
             if target not in output and not (ROOT/target).is_file():raise ValueError(f'Broken link: {name} → {ref}')
             if url.fragment and target in pages and url.fragment not in pages[target].ids:raise ValueError('Broken anchor: '+ref)
-    reached=set();pending=['index.html']
+    # The landing page is the quantum map (quantum-map/build.py writes it), so the walk starts from what it links to.
+    landing=ROOT/'index.html'
+    pending=['index.html'] if 'index.html' in pages else [os.path.normpath(urlsplit(r).path) for r in (Page(landing.read_text()).refs if landing.is_file() else []) if urlsplit(r).path and not urlsplit(r).scheme and os.path.normpath(urlsplit(r).path) in pages]
+    reached=set()
     while pending:
         p=pending.pop()
         if p in reached:continue
@@ -413,7 +416,7 @@ def check_output(output):
             if u.scheme or u.netloc:continue
             target=os.path.normpath(str(Path(p).parent/u.path)) if u.path else p
             if target in pages:pending.append(target)
-    if set(pages)-reached-UNLISTED:raise ValueError('Unreachable pages')
+    if set(pages)-reached-UNLISTED:raise ValueError('Unreachable pages: '+', '.join(sorted(set(pages)-reached-UNLISTED)[:12]))
 
 # Fingerprints of the files this build last wrote, so hand edits to generated pages are noticed
 # instead of silently overwritten. Local only (gitignored); a missing manifest disables the guard once.

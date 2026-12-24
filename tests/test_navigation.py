@@ -42,10 +42,10 @@ class NavigationTests(unittest.TestCase):
                                ('research/students/index.html', 'Research'),
                                ('tools/single-qubit.html', 'Tools'),
                                ('games/quantum-2028.html', 'Games'),
-                               ('quantum-map/places/quantum-teleportation.html', 'Map')]:
+                               ('quantum-map/places/quantum-teleportation.html', 'Home')]:
             with self.subTest(source=source):
                 nav = PrimaryNavigation(site_navigation(source)).navs[0]
-                self.assertEqual([a['text'] for a in nav['links']], ['Home', 'News', 'Education', 'Research', 'Map', 'Tools', 'Games'])
+                self.assertEqual([a['text'] for a in nav['links']], ['Home', 'News', 'Education', 'Research', 'Tools', 'Games'])
                 self.assertEqual([a['text'] for a in nav['links'] if 'aria-current' in a], [active])
                 for a in nav['links']:
                     self.assertTrue((ROOT / posixpath.normpath(posixpath.join(posixpath.dirname(source), a['href']))).is_file())
@@ -53,14 +53,14 @@ class NavigationTests(unittest.TestCase):
     def test_all_published_primary_menus_use_the_shared_component(self):
         checked = 0
         for path in ROOT.rglob('*.html'):
-            if {'.git', '_video', 'content', 'source', 'vendor', 'templates', 'tests'} & set(path.relative_to(ROOT).parts):
+            if {'.git', '_video', 'content', 'source', 'vendor', 'templates', 'tests'} & set(path.relative_to(ROOT).parts) or any(p.startswith('.') for p in path.relative_to(ROOT).parts):
                 continue
             for nav in PrimaryNavigation(path.read_text()).navs:
                 checked += 1
                 with self.subTest(page=str(path.relative_to(ROOT))):
                     self.assertIn('primary-nav', nav['attrs'].get('class', '').split())
-                    self.assertEqual([a['text'] for a in nav['links'][:7]], ['Home', 'News', 'Education', 'Research', 'Map', 'Tools', 'Games'])
-                    for a in nav['links'][:7]:
+                    self.assertEqual([a['text'] for a in nav['links'][:6]], ['Home', 'News', 'Education', 'Research', 'Tools', 'Games'])
+                    for a in nav['links'][:6]:
                         self.assertNotIn('icon-nav', a.get('class', ''))
                         self.assertTrue((path.parent / a['href']).is_file())
         self.assertGreater(checked, 100)
