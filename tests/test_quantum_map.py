@@ -747,7 +747,7 @@ class PageTests(unittest.TestCase):
         self.assertEqual(r['selected'], qmap.load().places[r['selected']]['id'])
         self.assertEqual(r['card'], qmap.load().places[r['selected']]['name'])
         self.assertGreaterEqual(r['z'], 5)
-        self.assertTrue(r['hash'].endswith('&place=' + r['selected']), r['hash'])
+        self.assertEqual(r['hash'], '#place=' + r['selected'])  # the address names the place, no coordinates
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')
@@ -756,8 +756,13 @@ class PageTests(unittest.TestCase):
         (place,) = self.browser('--hash', '#place=surface-code', '--eval', wait + 'return [quantumMap.selected(), quantumMap.view()]')
         self.assertEqual(place[0], 'surface-code')
         self.assertGreaterEqual(place[1]['z'], 5)
-        (both,) = self.browser('--hash', '#@40000,20000,3.5z&place=entanglement', '--eval', wait + 'return [quantumMap.selected(), quantumMap.view()]')
-        self.assertEqual(both, ['entanglement', {'x': 40000, 'y': 20000, 'z': 3.5}])
+        # An old address with numbers still opens its view, then names only the place.
+        (both,) = self.browser('--hash', '#@40000,20000,3.5z&place=entanglement', '--eval', wait + 'return [quantumMap.selected(), quantumMap.view(), location.hash]')
+        self.assertEqual(both, ['entanglement', {'x': 40000, 'y': 20000, 'z': 3.5}, '#place=entanglement'])
+        # The view is kept in the history entry, not the address; with nothing chosen the address is bare.
+        (kept,) = self.browser('--eval', wait + '''quantumMap.setView(41000, 21000, 2.5); await new Promise(r => setTimeout(r, 500));
+          return [location.hash, history.state && history.state.view];''')
+        self.assertEqual(kept, ['', {'x': 41000, 'y': 21000, 'z': 2.5}])
         (link,) = self.browser('--eval', wait + '''
           document.querySelector('.qmap-directory a[href="#place=quantum-optics"]').click();
           await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();

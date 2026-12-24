@@ -461,13 +461,15 @@ Other threads that are on fade back while one is open. Choosing a station shows 
 
 ### URL
 
-`/quantum-map/#@31744,18820,8z&place=surface-code&layers=site,papers&dir=born-rule,tensor-product..surface-code`
+`/index.html#place=surface-code&layers=courses,news&dir=born-rule,tensor-product..surface-code`
+
+The address names what is shown, never a position: with nothing chosen it is the bare page. The position and zoom are kept in the history entry (`history.state.view`), so a reload or Back returns to the same view. An old `#@x,y,zz` address still opens that view and is then rewritten without the numbers.
 
 `layers=` lists the layers that are on, in the order `courses, news, research, tools, progress`; the old names `site` (courses, research and tools) and `papers` (news) still work. `threads=` lists the threads that are drawn, and `thread=` names the open thread panel (`place=` takes precedence).
 
 `dir=` holds what you know (comma-separated) and the destination, either of which may be empty (`dir=..surface-code` is from scratch). It is present while the directions panel is open.
 
-The URL is updated with `history.replaceState` as the view settles, not every frame. A `place=` value that is a former id resolves to the current id.
+The address and the history entry are updated with `history.replaceState` as the view settles, not every frame. A `place=` value that is a former id resolves to the current id.
 
 ## A7. Milestones — the foundation build
 

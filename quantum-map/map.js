@@ -1660,13 +1660,14 @@
     dir.open ? closeDirections() : selection && selection.e.kind ? openDirections([], selection.id, {fit: true, focus: 'steps'})
       : openDirections([], null, {focus: 'to'}));
 
-  // The address bar: #@x,y,zz&place=id&dir=known,known..destination. Updated as the view settles;
-  // read on load and on hashchange.
-  let hashTimer = 0, lastHash = '';
+  // The address names what is shown: #place=id&layers=news&dir=known,known..destination, nothing when
+  // nothing is chosen. The position and zoom are kept in the history entry, so a reload or Back returns
+  // to the same view without numbers in the address. An old #@x,y,zz address is still read, then dropped.
+  let hashTimer = 0;
   function writeHash(now) {
     clearTimeout(hashTimer);
     const write = () => {
-      const parts = [`@${Math.round(view.x)},${Math.round(view.y)},${+view.z.toFixed(2)}z`];
+      const parts = [];
       if (selection) parts.push('place=' + selection.id);
       else if (threadView) parts.push('thread=' + threadView);
       else if (projectView) parts.push('project=' + projectView);
@@ -1676,8 +1677,9 @@
       if (layers.has('courses') && course) parts.push('course=' + course);
       if (threadsOn.size) parts.push('threads=' + [...threadsOn].join(','));
       if (dir.open) parts.push(`dir=${dir.from.join(',')}..${dir.to || ''}`);
-      const h = '#' + parts.join('&');
-      if (h !== lastHash) { lastHash = h; history.replaceState(null, '', h); }
+      const h = parts.length ? '#' + parts.join('&') : location.pathname + location.search;
+      const state = {...(history.state || {}), view: {x: Math.round(view.x), y: Math.round(view.y), z: +view.z.toFixed(2)}};
+      history.replaceState(state, '', h);
     };
     if (now) write(); else hashTimer = setTimeout(write, 250);
   }
@@ -1700,6 +1702,8 @@
         h.dir = {from: (from || '').split(',').filter(Boolean), to: to || null};
       }
     }
+    const fromAddress = !!h.view;
+    if (!h.view && history.state && history.state.view) h.view = history.state.view;  // reload or Back; a new link has no state
     if (h.view) { stopMotion(); Object.assign(view, h.view); settle(); request(); }
     setRange(h.news === undefined ? NEWS_DEFAULT : h.news, false);
     setCourse(h.course || '', false);
@@ -1718,6 +1722,7 @@
     const want = h.strategy ? ['strategy', h.strategy] : h.move ? ['move', h.move] : null;
     if (String(want) !== String(highlight ? [highlight.kind, highlight.id] : null))
       setHighlight(want && want[0], want && want[1], {fly: !h.view && !h.place, instant: initial, write: false});
+    if (fromAddress) writeHash(true);  // drop the numbers from an old address
   }
   window.addEventListener('hashchange', () => applyHash(false));
 
