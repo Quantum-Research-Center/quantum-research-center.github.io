@@ -68,15 +68,15 @@ class NavigationTests(unittest.TestCase):
         self.assertGreater(checked, 100)
 
     def test_every_page_opens_with_the_one_site_bar(self):
-        # One bar, styled once (header.site-bar in styles.css), with the only logo on the page. Slide decks
-        # are full-screen presentations with their own controls; redirects have no body.
+        # One bar, styled once (header.site-bar in styles.css), with the only logo on the page; slide decks
+        # included. Redirects have no body.
         checked = 0
         for path in ROOT.rglob('*.html'):
             rel = path.relative_to(ROOT)
             if {'.git', '_site', '_video', 'content', 'source', 'vendor', 'templates', 'tests', 'node_modules'} & set(rel.parts) or any(p.startswith('.') for p in rel.parts):
                 continue
             text = path.read_text(errors='ignore')
-            if 'Site navigation' not in text or 'class="deck"' in text:
+            if 'Site navigation' not in text:
                 continue
             checked += 1
             with self.subTest(page=rel.as_posix()):

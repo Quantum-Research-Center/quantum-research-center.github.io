@@ -26,6 +26,8 @@ Strings use the book's TeX delimiters and macros.
 import html
 import json
 from bs4 import BeautifulSoup
+from site_logo import site_logo
+from site_navigation import COURSE_NAV
 
 e = html.escape
 
@@ -156,8 +158,8 @@ def build(root, metadata, inline_figures):
             templates.append(f'<template id="notes-{index}">' + ''.join(f'<p>{e(p)}</p>' for p in notes[index - 1]) + '</template>')
         options = ''.join(f'<option value="{i}">{i + 1}. {e(h)}</option>' for i, (h, *_) in enumerate(slides))
         page = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · Lecture slides</title><meta name="description" content="Lecture slides for Chapter {number} of Quantum Computing: {e(title)}."><link rel="canonical" href="https://quantumresearch.center/education/computing/{stem}-slides.html"><link rel="icon" href="../../icons/icon.svg"><link rel="stylesheet" href="assets/presentations.css"><script defer src="../../assets/mathjax-config.js"></script><script defer src="../../assets/vendor/mathjax/tex-svg.js"></script><script defer src="assets/presentations.js"></script></head>
-<body class="deck"><a class="skip-link" href="#main">Skip to the slides</a><header class="deck-bar"><a class="deck-back" href="{stem}.html">← Chapter {number:02}: {e(title)}</a><div class="deck-tools"><button id="deck-notes-open" hidden>Notes <kbd>N</kbd></button><button id="deck-fullscreen" hidden>Fullscreen <kbd>F</kbd></button><button id="deck-print" hidden>Print / PDF</button></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} · Lecture slides</title><meta name="description" content="Lecture slides for Chapter {number} of Quantum Computing: {e(title)}."><link rel="canonical" href="https://quantumresearch.center/education/computing/{stem}-slides.html"><link rel="icon" href="../../icons/icon.svg"><script src="../../assets/theme.js"></script><script src="../../navigation.js"></script><link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="assets/presentations.css"><script defer src="../../assets/mathjax-config.js"></script><script defer src="../../assets/vendor/mathjax/tex-svg.js"></script><script defer src="assets/presentations.js"></script></head>
+<body class="deck"><a class="skip-link" href="#main">Skip to the slides</a><header class="site-bar deck-bar">{site_logo('editorial-brand', '../../index.html')}{COURSE_NAV}<div class="reading-tools deck-tools"><a class="deck-back" href="{stem}.html">Chapter {number:02}</a><button id="deck-notes-open" hidden>Notes <kbd>N</kbd></button><button id="deck-fullscreen" hidden>Fullscreen <kbd>F</kbd></button><button id="deck-print" hidden>Print / PDF</button></div></header>
 <main id="main" tabindex="-1"><div id="deck">{''.join(sections)}</div></main>{''.join(templates)}
 <dialog id="deck-notes" aria-labelledby="deck-notes-title"><button id="deck-notes-close" autofocus>Close</button><h2 id="deck-notes-title">Notes</h2><div id="deck-notes-content"></div></dialog>
 <footer class="deck-controls" hidden><select id="slide-select" aria-label="Go to slide">{options}</select><button id="deck-prev" aria-label="Previous">←</button><span id="counter" class="visually-hidden" role="status" aria-live="polite"></span><button id="deck-next" aria-label="Next">→</button></footer><div class="deck-progress" aria-hidden="true"><div id="progress-fill"></div></div></body></html>'''

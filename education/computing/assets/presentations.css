@@ -1,15 +1,18 @@
 /* Lecture decks. Every slide is a 16:9 box sized from the window; all type uses
    container units (cqw), so a slide looks the same on a laptop, a projector, and a PDF page. */
 @font-face{font-family:"Deck Sans";src:local("Inter"),local("Noto Sans"),local("Segoe UI"),local("Helvetica Neue");}
-:root{--ink:#14213d;--muted:#5a6577;--accent:#246593;--quantum:#765391;--good:#347449;--warm:#a64d26;--line:#d8dee8;--paper:#fff;--wash:#f3f6fa;--letterbox:#e9edf3}
+/* The slides keep their own projector palette; the site bar above them keeps the site's. */
+body.deck{--letterbox:#e9edf3}
+html[data-theme=dark] body.deck{--letterbox:#0b0e15}
+.deck :is(main,dialog,.deck-controls,.deck-progress){--ink:#14213d;--muted:#5a6577;--accent:#246593;--quantum:#765391;--good:#347449;--warm:#a64d26;--line:#d8dee8;--paper:#fff;--wash:#f3f6fa}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body.deck{background:var(--letterbox);color:var(--ink);font-family:"Deck Sans",system-ui,sans-serif;overflow:hidden}
-#main{height:100%}
+body.deck{display:flex;flex-direction:column;background:var(--letterbox);color:#14213d;font-family:"Deck Sans",system-ui,sans-serif;line-height:normal;overflow:hidden}
+#main{flex:1;min-height:0;color:var(--ink)}
 #deck{height:100%;display:grid;place-items:center}
 .skip-link{position:fixed;top:-60px;left:12px;z-index:10;background:#fff;color:var(--accent);padding:8px 12px;border:2px solid var(--accent);border-radius:6px}
 .skip-link:focus{top:8px}
-.slide{width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--paper);container-type:inline-size;position:relative;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 30px #14213d14}
+.slide{width:min(100vw,calc((100dvh - var(--bar-h)) * 16 / 9));aspect-ratio:16/9;background:var(--paper);container-type:inline-size;position:relative;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 30px #14213d14}
 .js-ready .slide[hidden]{display:none}
 .slide-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:3.4cqw 5.5cqw .8cqw;font-size:1.75cqw;line-height:1.45}
 .slide h1,.slide h2{font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0 0 1.5cqw}
@@ -110,21 +113,23 @@ body.deck{background:var(--letterbox);color:var(--ink);font-family:"Deck Sans",s
 .takeaway-list li::marker{color:var(--accent);font-weight:700}
 
 /* Chrome: small, out of the way, hidden in fullscreen */
-.deck-bar,.deck-controls{position:fixed;z-index:5;display:flex;align-items:center;gap:8px;font-size:13px;opacity:0;transition:opacity .2s}
-.deck-bar:hover,.deck-controls:hover,.deck-bar:focus-within,.deck-controls:focus-within,body.chrome .deck-bar,body.chrome .deck-controls{opacity:1}
-.deck-bar{top:8px;left:12px;right:12px;justify-content:space-between}
+.deck-controls{position:fixed;z-index:5;display:flex;align-items:center;gap:8px;font-size:13px;opacity:0;transition:opacity .2s}
+.deck-controls:hover,.deck-controls:focus-within,body.chrome .deck-controls{opacity:1}
 .deck-controls{bottom:10px;left:50%;transform:translateX(-50%)}
 .deck-controls[hidden]{display:none}
-.deck-back{color:var(--ink);background:#fffd;padding:6px 10px;border-radius:6px;text-decoration:none}
-.deck-tools{display:flex;gap:6px}
-.deck button,#slide-select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+/* In the site bar: the chapter the deck belongs to, then Notes, Fullscreen and Print as plain text tools. */
+header.site-bar .deck-back{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--muted);text-decoration:none;white-space:nowrap}
+header.site-bar .deck-back:hover{color:var(--blue-strong)}
+header.site-bar .deck-tools button{min-height:44px;padding:0 6px;border:0;background:none;white-space:nowrap}
+.deck :is(main,dialog,.deck-controls) button,#slide-select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
 .deck button:disabled{opacity:.4;cursor:default}
 #slide-select{max-width:260px}
 kbd{font:inherit;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:4px}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .deck-progress{position:fixed;left:0;right:0;bottom:0;height:3px}
 #progress-fill{height:100%;background:var(--accent);width:0;transition:width .2s}
-:fullscreen .deck-bar{display:none}
+:fullscreen{--bar-h:0px}
+:fullscreen header.site-bar{display:none}
 :focus-visible{outline:3px solid #f2a541;outline-offset:2px}
 #deck-notes{max-width:820px;width:calc(100% - 40px);max-height:85vh;border:1px solid var(--line);border-radius:8px;padding:28px 32px;color:var(--ink);font-size:19px;line-height:1.6}
 #deck-notes::backdrop{background:#14213d99}
@@ -147,3 +152,7 @@ body.deck:not(.js-ready) .slide{width:min(96vw,1280px)}
  .js-ready .fragment{opacity:1!important;transform:none!important}
  .deck-bar,.deck-controls,.deck-progress,#deck-notes{display:none!important}
 }
+/* Slides are projected pages: they keep their light palette when the site is dark. */
+html[data-theme=dark] .deck .slide :is(h1,h2,h3,h4,h5,p,li,td,th,figcaption){color:inherit}
+@media(max-width:860px){header.site-bar .deck-tools kbd{display:none}}
+@media(max-width:600px){header.site-bar #deck-print{display:none}}
