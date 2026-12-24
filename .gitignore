@@ -60,5 +60,6 @@ scripts/.generated-manifest.json
 /quantum-map/cards/
 /quantum-map/courses/
 /quantum-map/places/
+/quantum-map/data/
 /.venv-quantum/
 /.cache/

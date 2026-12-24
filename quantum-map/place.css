@@ -39,3 +39,7 @@
 .place-figure .ring { fill: none; stroke: var(--heading); stroke-width: 1.5; }
 .place-figure text.halo { paint-order: stroke; stroke: var(--surface, var(--card)); stroke-width: 4px; stroke-linejoin: round; }
 .place-page mjx-container[jax][display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* data/index.html: the fields of a place in the open dataset. */
+.data-fields { width: 100%; border-collapse: collapse; font: 14px/1.55 var(--sans); }
+.data-fields th, .data-fields td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.data-fields th { width: 9.5em; font-weight: 600; }

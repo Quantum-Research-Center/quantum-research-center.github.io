@@ -679,6 +679,32 @@ class PlacePageTests(unittest.TestCase):
         self.assertNotIn('content/quantum-map/pages/gisin-theorem.md', unwritten)
 
 
+class DatasetTests(unittest.TestCase):
+    def test_the_map_is_published_as_versioned_data_with_stable_ids(self):
+        m = qmap.load()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            version = qmap.build_dataset(m, out)
+            places = json.loads((out / 'data/places.json').read_text())
+            geography = json.loads((out / 'data/geography.json').read_text())
+            former = json.loads((out / 'data/former-ids.json').read_text())
+            doc = (out / 'data/index.html').read_text()
+        ids = {p['id'] for p in places['places']}
+        self.assertEqual(ids, {pid for pid, p in m.places.items() if 'pos' in p})
+        self.assertEqual(places['version'], version)
+        self.assertEqual(places['schema'], qmap.DATASET_SCHEMA)
+        self.assertEqual(set(geography['places']), ids)                       # positions live apart from the graph
+        self.assertFalse(any('pos' in p for p in places['places']))
+        for a, rel, b in places['edges']:
+            self.assertIn(a, ids)
+            self.assertIn(b, m.places)
+            self.assertIn(rel, {'part_of', 'in_area', 'also_in', 'requires', 'related'})
+        for old, new in former['former_ids'].items():
+            self.assertIn(new, ids)
+            self.assertNotIn(old, ids)
+        self.assertIn(version, doc)
+
+
 class PageTests(unittest.TestCase):
     def test_built_page_carries_map_data_and_the_homepage_links_to_it(self):
         page = ROOT / 'index.html'  # the map is the landing page; quantum-map/index.html forwards to it
