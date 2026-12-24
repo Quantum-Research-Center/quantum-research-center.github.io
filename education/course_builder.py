@@ -18,7 +18,7 @@ import chapter_summary
 from course_map import render_chapter_map, render_course_map
 from page_template import fill
 from site_logo import COURSE_LOGO
-from site_navigation import COURSE_NAV
+from site_navigation import COURSE_NAV, course_bits
 from concept_asides import inject_concept_asides, upgrade_predictions
 
 TEMPLATE = Path(__file__).resolve().parent / 'templates/course.html.in'
@@ -65,7 +65,8 @@ def shell(course, stem, title, body):
  css=''.join(f'<link rel="stylesheet" href="{s}">' for s in dict.fromkeys(['../../assets/slides.css','../../assets/classical.css','../../assets/math.css',*(['../shared/topic-map.css'] if stem=='index' or stem in chapter_stems else []),'../shared/book.css','../../styles.css','../shared/learning.css','../course.css',*course.styles]))
  book=f'<script defer src="../shared/book.js" data-key="{esc(course.book_key or course.root.name)}" data-search-prompt="{esc(course.search_prompt)}"></script>'
  js=''.join(f'<script defer src="{s}"></script>' for s in ['../../assets/mathjax-config.js','../../assets/vendor/mathjax/tex-svg.js','assets/search-index.js'])+book+''.join(f'<script defer src="{s}"></script>' for s in course.scripts)
- return fill(TEMPLATE,dict(DESCRIPTION=course.description,TITLE=esc(title),COURSE=course.title,SLUG=course.root.name,PAGE='' if stem=='index' else stem+'.html',CSS=css,JS=js,STEM=stem,COURSE_NAV=COURSE_NAV,NAVIGATION=navigation(course,stem),CREDIT=course.credit,BODY=body,SEARCH_EXAMPLE=course.search_example))
+ logo,crumbs=course_bits(course.root.name,course.title,stem,title)
+ return fill(TEMPLATE,dict(LOGO=logo,CRUMBS=crumbs,DESCRIPTION=course.description,TITLE=esc(title),COURSE=course.title,SLUG=course.root.name,PAGE='' if stem=='index' else stem+'.html',CSS=css,JS=js,STEM=stem,COURSE_NAV=COURSE_NAV,NAVIGATION=navigation(course,stem),CREDIT=course.credit,BODY=body,SEARCH_EXAMPLE=course.search_example))
 
 
 def build(course, *, prepare_manuscript=None):

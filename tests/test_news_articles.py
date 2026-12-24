@@ -42,18 +42,19 @@ class NewsPublishingTests(unittest.TestCase):
             self.assertIn('/news/papers/', link.text)
         self.assertTrue(feed.findtext('channel/link').endswith('/news/papers/'))
         self.assertIn('<h1>Research Papers</h1>', output['news/papers/index.html'])
-        self.assertIn('articles/index.html', output['news/index.html'])  # the forwarder links the article list
+        self.assertIn('articles/index.html', output['news/list.html'])  # the news list links the article list
 
     def test_news_front_opens_the_map_and_lists_stay_reachable(self):
         output = self.render()
         front = output['news/index.html']  # the News layer of the quantum map replaces the news front page
         self.assertIn('url=../index.html#layers=news', front)
         self.assertIn('noindex', front)
-        for link in ('articles/index.html', 'papers/index.html'):
-            self.assertIn(f'href="{link}"', front)
+        self.assertIn('href="list.html"', front)  # and to the news as a plain list
+        for link in ('articles/index.html', 'papers/index.html', 'ai-claims/index.html'):
+            self.assertIn(f'href="{link}"', output['news/list.html'])
         for article in self.articles:
             if article['status'] == 'published':
-                self.assertIn(f'{article["slug"]}/index.html', output['news/articles/index.html'])
+                self.assertIn(f'{article["slug"]}/index.html', output['news/list.html'])
 
     def test_draft_never_leaks_into_public_outputs(self):
         draft = copy.deepcopy(self.articles[0])
@@ -181,7 +182,7 @@ class NewsPublishingTests(unittest.TestCase):
             (root / 'content/games.json').write_text(json.dumps({'intro': 'Games.', 'games': []}))
             output = {}
             news_articles.render_editorial(root, output, self.book, build.site_logo, build.social_meta, build.json_ld)
-            self.assertIn('Our first stories are on the way', output['news/index.html'])
+            self.assertIn('No articles yet', output['news/index.html'])  # the news list, before build.py moves it to news/list.html
             self.assertNotIn('index.html', output)  # the landing page is the quantum map
             self.assertEqual(ET.fromstring(output['news/articles/feed.xml']).findall('channel/item'), [])
 

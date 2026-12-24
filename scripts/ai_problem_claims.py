@@ -101,8 +101,7 @@ def render_claims_page(root, articles, shell):
     if not register:
         return
     header = '''<header class="editorial-intro compact"><p class="eyebrow">Register</p>
-<h1>AI-assisted claims about open problems</h1><p>Resolution claims attributed to AI-assisted work, and problems that remain open. The register is updated as claims, reviews, corrections, and explanations appear.</p>
-<p><a href="../index.html">← Back to the homepage</a></p></header>'''
+<h1>AI-assisted claims about open problems</h1><p>Resolution claims attributed to AI-assisted work, and problems that remain open. The register is updated as claims, reviews, corrections, and explanations appear.</p></header>'''
     shell(PAGE, 'AI-assisted claims about open problems',
           'Resolution claims attributed to AI-assisted work in physics, mathematics, computer science, and'
           ' quantum information, each with its source and a note on what the claim covers.', header + register)

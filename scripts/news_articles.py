@@ -7,11 +7,10 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from news_map import news_map
 from conferences import render_conferences
 from companies import render_companies
 from paper_news import load_papers, long_date, paper_path, tex_traps
-from site_navigation import site_navigation
+from site_navigation import site_navigation, site_crumbs
 from tools import render_tools
 from games import render_games
 from ai_problem_claims import render_claims_home, render_claims_page
@@ -191,7 +190,7 @@ def signal_art():
 def stream_nav(source, active=''):
     return '<nav class="stream-nav" aria-label="News streams">' + ''.join(
         f'<a href="{relative(path, source)}"'+(' aria-current="page"' if key == active else '')+f'>{label}</a>'
-        for key, path, label in [('all', 'news/index.html', 'Overview'), ('articles', 'news/articles/index.html', 'Quantum News'), ('papers', 'news/papers/index.html', 'Research Papers'), ('ai-claims', 'news/ai-claims/index.html', 'AI Claims')]) + '</nav>'
+        for key, path, label in [('all', 'news/list.html', 'All news'), ('articles', 'news/articles/index.html', 'Quantum News'), ('papers', 'news/papers/index.html', 'Research Papers'), ('ai-claims', 'news/ai-claims/index.html', 'AI Claims')]) + '</nav>'
 
 
 def paper_preview(papers, source):
@@ -210,6 +209,8 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
     site_url = book['url']
 
     def shell(source, title, description, body, article=None, assets=''):
+        if 'class="breadcrumbs' not in body:
+            body = site_crumbs(source, title) + body  # every page starts from the map
         up = '../' * source.count('/')
         canonical = site_url + '/' + source.removesuffix('index.html')
         structured = {'@context': 'https://schema.org', '@type': 'WebSite' if source == 'index.html' else 'CollectionPage', 'name': title, 'url': canonical, 'description': description}
@@ -236,15 +237,18 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
     render_claims_page(root, articles, shell)
     render_feed_page(root, articles, papers, shell, stream_nav)
 
-    # The landing page is the quantum map, written by quantum-map/build.py; the news front is the news map.
+    # The News section's plain list (scripts/build.py moves it to news/list.html; news/ opens the map's News layer):
+    # every published article, newest first, then the other streams.
     source = 'news/index.html'
-    body = ('<header class="editorial-intro compact"><p class="eyebrow">Quantum Research Center / News</p>'
-            '<h1>Quantum News</h1></header>') + stream_nav(source, 'all')
-    if published:
-        body += news_map(root, published, article_path, TOPICS)
-    else:
-        body += '<section class="empty-news"><h2>Quantum News</h2><p>Our first stories are on the way. Explore the research papers and courses below.</p></section>'
-    shell(source, 'News', 'Quantum news articles by field and topic on the quantum map.', body)
+    body = ('<header class="editorial-intro compact"><p class="eyebrow">News</p>'
+            '<h1>All news</h1><p>Every article, newest first. The map\'s News layer shows them at the places they are about.</p></header>') + stream_nav(source, 'all')
+    body += ('<ol class="news-list">' + ''.join(
+        f'<li><a href="{esc(relative(article_path(a), source))}">{esc(a["title"])}</a> '
+        f'<span class="news-list-meta">{esc(a["published"])} · {esc(TOPICS.get(a["topic"], a["topic"]))}</span></li>' for a in published)
+        + '</ol>') if published else '<p>No articles yet.</p>'
+    body += ('<p class="news-list-more"><a href="papers/index.html">Research papers</a> · <a href="ai-claims/index.html">AI claims</a>'
+             ' · <a href="articles/index.html">Articles with pictures</a></p>')
+    shell(source, 'All news', 'Every news article in quantum science, newest first, with the research papers and AI claims.', body)
 
     source = 'news/articles/index.html'
     body = '<header class="editorial-intro compact"><p class="eyebrow">News</p><h1>Quantum News</h1><p>Summaries of reported results, appointments, and public programmes in quantum science, with the paper or announcement each one rests on.</p></header>'+stream_nav(source, 'articles')
@@ -262,7 +266,7 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
         source = article_path(article)
         sections = article['sections']
         long_read = len(sections) >= 5
-        body = f'<article class="general-article{" has-toc" if long_read else ""}"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Quantum News</a></li><li><a href="../index.html?topic={article["topic"]}">{esc(TOPICS[article["topic"]])}</a></li></ol></nav>'
+        body = f'<article class="general-article{" has-toc" if long_read else ""}">{site_crumbs(source, article["title"], [(f"news/articles/index.html?topic={article['topic']}", TOPICS[article["topic"]])])}'
         body += f'<header><p class="story-label">{esc(article["format"])}</p><h1>{esc(article["title"])}</h1><p class="article-deck">{esc(article["summary"])}</p>'
         if article.get('banner'):
             body += '<figure class="article-figure article-banner">' + banner_svg(root, article) + '</figure>'

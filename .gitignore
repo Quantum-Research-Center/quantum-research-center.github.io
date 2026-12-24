@@ -32,8 +32,9 @@ scripts/.generated-manifest.json
 /news/articles/feed.xml
 /news/articles/*/index.html
 /education/index.html
-/education/courses.html
-/research/questions.html
+/education/list.html
+/research/list.html
+/news/list.html
 /education/*/*.html
 /education/*/assets/search-index.js
 /education/computing/downloads/

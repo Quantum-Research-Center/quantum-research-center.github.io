@@ -1884,6 +1884,13 @@ def render_tools(root, shell):
     render_two_qubit(root, capture)
     render_three_qubit(root, capture)
     render_majorana(root, capture)
-    shell('tools/index.html', 'Quantum tools',
-          'Interactive models of quantum states, from one qubit on the Bloch sphere to many symmetric qubits as a constellation.',
-          tool_gallery(data, bodies), assets='<link rel="stylesheet" href="tools.css">')
+    # Games belong to the Tools section: they follow the tools on the section's list, each drawn as in its own gallery.
+    from games import game_tile
+    games = json.loads((root / 'content/games.json').read_text()).get('games', [])
+    gallery = ('<section id="games" aria-labelledby="games-title"><h2 id="games-title">Games</h2>'
+               f'<ol class="game-gallery" aria-label="Games">{"".join(game_tile(g, "tools/index.html") for g in games)}</ol>'
+               '<p class="games-footnote">Each game page says which rules follow the physics and which are conventions of the game.</p></section>'
+               if games else '')
+    shell('tools/index.html', 'Quantum tools and games',
+          'Interactive models of quantum states, from one qubit on the Bloch sphere to many symmetric qubits as a constellation, and games played by quantum rules.',
+          tool_gallery(data, bodies) + gallery, assets='<link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="../games/games.css">')

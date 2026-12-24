@@ -36,7 +36,7 @@ class HandbookTests(unittest.TestCase):
     def test_categories_and_keyword_links(self):
         output=builder.render(self.book)
         self.assertNotIn('index.html',output)  # the landing page is the quantum map, written by quantum-map/build.py
-        self.assertIn('href="../index.html#layers=research"',output['education/courses.html'])  # the course list leads to research through the map
+        self.assertIn('href="../index.html#layers=research"',output['education/list.html'])  # the course list leads to research through the map
         for category in self.book['categories']:
             root='research/'+category['id']+'/index.html'
             self.assertIn(root,output)

@@ -3,6 +3,10 @@ import html
 import json
 import re
 from datetime import date
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / 'education'))
+from site_navigation import site_crumbs
 
 # The main list stays this long however many papers accumulate; every paper stays in a monthly archive.
 LATEST_PAPERS = 40
@@ -99,7 +103,7 @@ def map_moves(root, papers):
     titles = {q['id']: q['title'] for q in papers if q.get('status') == 'approved'}
     out = {}
     for a in json.loads(path.read_text()):
-        uses = [('../../../quantum-map/places/'+pid+'.html' if places[pid].get('page') else '../../../quantum-map/index.html#place='+pid, places[pid]['name'], c)
+        uses = [('../../../quantum-map/places/'+pid+'.html' if places[pid].get('page') else '../../../index.html#place='+pid, places[pid]['name'], c)
                 for pid, c, _ in a.get('uses', []) if pid in places]
         cites = a.get('papers', [])
         for pid, k, _, step in cites:
@@ -110,7 +114,7 @@ def map_moves(root, papers):
 def moves_html(moves):
     out = ''
     for mid, name, step, uses, others in moves:
-        out += (f'<div class="paper-reuse"><p class="paper-reuse-label">Same move on the map</p><p><strong><a href="../../../quantum-map/index.html#move={esc(mid)}">{esc(name)}</a>.</strong> {esc(step)}</p><ul>'
+        out += (f'<div class="paper-reuse"><p class="paper-reuse-label">Same move on the map</p><p><strong><a href="../../../index.html#move={esc(mid)}">{esc(name)}</a>.</strong> {esc(step)}</p><ul>'
                 + ''.join(f'<li><a href="{esc(href)}">{esc(label)}</a>: {esc(said)}</li>' for href, label, said in uses + others) + '</ul></div>')
     return out
 
@@ -153,7 +157,7 @@ def paper_page(p, newer, older, moves=None):
     pid = pid_of(p)
     def pager(q, label, rel):
         return f'<a rel="{rel}" href="../{pid_of(q)}/index.html"><small>{label}</small>{esc(q["title"])}</a>' if q else '<span></span>'
-    return (f'<article class="paper-page" data-topic="{p["topic"]}"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Research Papers</a></li><li><a href="../index.html?topic={p["topic"]}">{esc(TOPICS[p["topic"]])}</a></li></ol></nav>'
+    return (f'<article class="paper-page" data-topic="{p["topic"]}">{site_crumbs(paper_path(p), p["title"], [(f"news/papers/index.html?topic={p['topic']}", TOPICS[p["topic"]])])}'
         f'<header class="paper-page-header"><p class="kicker paper-kicker">{esc(TOPICS[p["topic"]])} · {esc(p["kind"])}</p><h1>{esc(p["title"])}</h1><p class="paper-authors">{esc(p["authors"])}</p>{source_line(p)}</header>'
         f'{summary_html(p)}<section id="detail" class="paper-page-section"><h2>The paper in detail</h2>{description_html(p)}</section>'
         f'<section id="methods" class="paper-page-section"><h2>Transferable methods</h2>{methods_html(p, "h3", moves)}</section>'
@@ -218,7 +222,7 @@ def render_news(root, page, outputs, site_url):
     page('news/papers/index.html','Research Papers',news+listing('../',content),[*areas('index.html'),(None,'By month'),*[(f'archive/{m}/index.html',month_label(m+'-01')) for m in months]])
     for i, m in enumerate(months):
         selected = [p for p in approved if p['approved_on'].startswith(m)]
-        header=f'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Research Papers</a></li></ol></nav><header class="title-page"><p class="kicker">Research paper archive</p><h1>{month_label(m+"-01")}</h1><p class="news-stamp">{plural(len(selected), "paper")}</p></header>'
+        header=f'{site_crumbs(f"news/papers/archive/{m}/index.html", month_label(m+"-01"))}<header class="title-page"><p class="kicker">Research paper archive</p><h1>{month_label(m+"-01")}</h1><p class="news-stamp">{plural(len(selected), "paper")}</p></header>'
         pager=''.join(f'<a rel="{rel}" href="../{other}/index.html"><small>{label}</small>{month_label(other+"-01")}</a>' if other else '<span></span>' for other,label,rel in ((months[i-1] if i else None,'← Newer','prev'),(months[i+1] if i+1<len(months) else None,'Older →','next')))
         page(archive_path(m),f'Research papers: {month_label(m+"-01")}',header+filters+listing('../../../',by_month(m, approved, '../../'))+f'<nav class="paper-pager" aria-label="More months">{pager}</nav>',
             [*areas('../../index.html'),(None,'By month'),*[(f'../{other}/index.html',month_label(other+'-01')) for other in months]],

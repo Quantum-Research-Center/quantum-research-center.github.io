@@ -875,3 +875,5 @@ main :is(p,li,dd,td,th,blockquote,figcaption) a:not([class]):not(nav a,.chapter-
 .primary-nav a[data-section=news]{--nav-section:var(--warm)}
 .primary-nav a[data-section=research]{--nav-section:var(--violet)}
 .primary-nav a[data-section=tools]{--nav-section:var(--section-heading)}
+.news-list{list-style:none;padding:0;margin:18px 0}.news-list li{padding:8px 0;border-bottom:1px solid var(--line)}.news-list-meta{display:block;font:13px var(--sans);color:var(--muted)}
+.news-list-more{font:14px var(--sans)}

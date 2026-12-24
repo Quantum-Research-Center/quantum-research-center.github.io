@@ -170,7 +170,13 @@ html[data-theme=dark] .qmap { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7
 
 
 /* Site sections at the top right: each opens its layer and a panel with the layer's controls and pages. */
-.qmap-top { position: absolute; z-index: 3; top: 12px; right: 12px; display: flex; gap: 6px; align-items: flex-start; font-family: var(--sans); }
+/* The page's one bar, as on every page: the logo and Map on the left, the four sections and the theme on the right. */
+.qmap-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 6px 16px;
+  background: var(--paper); border-bottom: 1px solid var(--line); position: relative; z-index: 50; }
+.qmap-bar .site-logo { flex: none; }
+.qmap-top { position: relative; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-family: var(--sans); }
+.qmap-home { display: flex; align-items: center; height: 42px; padding: 0 12px; font: 500 14px var(--sans); color: var(--ink);
+  text-decoration: none; border-bottom: 2px solid var(--blue); }
 .qmap-top .qmap-sec > summary { list-style: none; margin: 0; min-height: 0; display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 14px;
   font: 500 14px var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
 .qmap-top .qmap-sec > summary::-webkit-details-marker { display: none; }
@@ -218,17 +224,27 @@ html[data-theme=dark] .qmap { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7
 .qmap-top .icon-nav:hover .nav-tooltip, .qmap-top .icon-nav:focus-visible .nav-tooltip { transform: none; }
 .qmap-controls { top: auto; }
 
+.qmap-top .qmap-sec[data-layer="courses"] > .qmap-secpanel { width: min(400px, calc(100vw - 24px)); }
+
 /* Narrow screens: search on top, the card as a bottom sheet. */
 @media (max-width: 720px) {
   .qmap-panel { left: 8px; right: 8px; width: auto; top: 8px; bottom: 8px; max-height: none; justify-content: space-between; }
   .qmap-card { max-height: 55%; }
   .qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
   .qmap-directory { max-height: 40%; }
-  .qmap-top { top: 58px; left: 8px; right: 8px; flex-wrap: wrap; gap: 4px; }
+  .qmap-bar { padding: 4px 4px; gap: 3px; flex-wrap: nowrap; }
+  .qmap-top { flex-wrap: nowrap; gap: 3px; }
+  .qmap-top .qmap-sec > summary::before { display: none; }
+  .qmap-top .qmap-sec > summary { padding: 0 6px; }
+  .qmap-top .nav-tooltip { display: none; }
+  .qmap-bar .logo-word { display: none; }
+  .qmap-top { gap: 4px; }
+  .qmap-home { height: 34px; padding: 0 6px; font-size: 13px; }
   .qmap-top .qmap-sec > summary { height: 34px; padding: 0 9px; font-size: 13px; gap: 5px; }
   .qmap-top .theme-toggle { height: 34px; width: 34px; }
-  .qmap-top .qmap-sec > .qmap-secpanel { left: 0; right: 0; width: auto; top: calc(100% + 4px); max-height: 50dvh; }
-  .qmap-controls { bottom: auto; top: 100px; right: 8px; }
+  .qmap-top .qmap-sec > .qmap-secpanel, .qmap-top .qmap-sec[data-layer="courses"] > .qmap-secpanel {
+    position: fixed; left: 8px; right: 8px; top: 52px; width: auto; max-height: 55dvh; }
+  .qmap-controls { bottom: auto; top: 60px; right: 8px; }
   .qmap-controls .qmap-highlight { bottom: auto; top: 100%; margin: 4px 0 0; }
   .qmap-layers fieldset { bottom: auto; top: 0; }
   .qmap-level { display: none; }
@@ -279,6 +295,5 @@ html[data-theme=dark] .qmap { --qmap-type-area: #cf6872; --qmap-type-method: #00
 .qmap-type-method { fill: var(--qmap-type-method); }
 .qmap-type-object { fill: var(--qmap-type-object); }
 .qmap-type-principle { fill: var(--qmap-type-principle); }
-.qmap-top .qmap-sec[data-layer="courses"] > .qmap-secpanel { width: min(400px, calc(100vw - 24px)); }
 .qmap-card .qmap-field-head { margin: 8px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .qmap-card p.summary + p { margin-top: 10px; }

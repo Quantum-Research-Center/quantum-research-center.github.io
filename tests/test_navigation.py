@@ -55,6 +55,8 @@ class NavigationTests(unittest.TestCase):
         for path in ROOT.rglob('*.html'):
             if {'.git', '_video', 'content', 'source', 'vendor', 'templates', 'tests'} & set(path.relative_to(ROOT).parts) or any(p.startswith('.') for p in path.relative_to(ROOT).parts):
                 continue
+            if path.relative_to(ROOT).as_posix() in {'index.html', '_site/index.html'}:
+                continue  # the map's own bar holds its section buttons (test_quantum_map checks it)
             for nav in PrimaryNavigation(path.read_text()).navs:
                 checked += 1
                 with self.subTest(page=str(path.relative_to(ROOT))):

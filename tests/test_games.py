@@ -15,10 +15,11 @@ class GamesTests(unittest.TestCase):
     def test_catalogue_lists_every_game_page(self):
         data = json.loads((ROOT / 'content/games.json').read_text())
         validate(ROOT, data)
-        index = (ROOT / 'games/index.html').read_text()
+        index = (ROOT / 'tools/list.html').read_text()  # games are listed with the tools; games/ forwards there
+        self.assertIn('url=../tools/list.html#games', (ROOT / 'games/index.html').read_text())
         for game in data['games']:
             with self.subTest(game=game['id']):
-                self.assertIn(f'href="{Path(game["href"]).name}"', index)
+                self.assertIn(f'href="../games/{Path(game["href"]).name}"', index)
                 self.assertTrue((ROOT / game['href']).is_file())
 
     def test_validation_rejects_pages_outside_the_section(self):

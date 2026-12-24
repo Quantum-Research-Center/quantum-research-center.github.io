@@ -906,7 +906,7 @@
   }
   const layerBoxes = [...host.querySelectorAll('.qmap-layers input:not([name=thread])')];
   // The site's sections at the top right: opening one shows its layer, alone, and its panel; closing it hides both.
-  const sections = [...host.querySelectorAll('.qmap-sec')];
+  const sections = [...document.querySelectorAll('.qmap-sec')];  // in the page's top bar, above the map
   for (const sec of sections) sec.addEventListener('toggle', () => {
     const layer = sec.dataset.layer;
     if (sec.open === layers.has(layer)) return;

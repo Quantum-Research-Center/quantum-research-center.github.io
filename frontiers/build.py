@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'education'))
-from site_navigation import site_navigation
+from site_navigation import site_navigation, site_crumbs
 from site_logo import site_logo
 from asset_versions import version_assets
 
@@ -146,7 +146,7 @@ def render_map(data):
     payload = json.dumps({'id': data['id'], 'title': data['title'], 'nodes': data['nodes'], 'papers': data['papers'], 'statuses': {k: v[0] for k, v in STATUSES.items()}, 'frontier': sorted(FRONTIER), 'relations': RELATIONS}, ensure_ascii=False).replace('<', '\\u003c')
     html = (head(f'{data["title"]} frontier map', data['lede'], '../../', '<link rel="stylesheet" href="../frontier.css"><script defer src="../frontier.js"></script>')
             + f'<body><a class="skip-link" href="#main">Skip to content</a><header class="news-toolbar">{site_logo("news-brand", "../../index.html")}{site_navigation(source)}</header>'
-            + f'<main id="main" tabindex="-1"><header class="frontier-intro"><div><p class="kicker">Frontier map</p><h1>{escape(data["title"])}</h1><p>{escape(data["lede"])}</p>{deep_links(data)}</div><p class="frontier-count">{len(claims)} claims and questions · {frontier} on the frontier · checked {data["checked"]}</p></header>'
+            + f'<main id="main" tabindex="-1">{site_crumbs(source, data["title"] + " frontier")}<header class="frontier-intro"><div><p class="kicker">Frontier map</p><h1>{escape(data["title"])}</h1><p>{escape(data["lede"])}</p>{deep_links(data)}</div><p class="frontier-count">{len(claims)} claims and questions · {frontier} on the frontier · checked {data["checked"]}</p></header>'
             + '<div class="frontier-workspace"><aside class="frontier-tools" aria-label="Explore the map">'
             + '<label for="search">Find a node</label><input id="search" type="search" placeholder="Try distillable, PPT, AME…" autocomplete="off">'
             + '<label for="view">Show</label><select id="view"><option value="all">Everything</option><option value="frontier">Only the frontier</option><option value="unexplored">Only what I haven’t explored</option></select><p id="view-status" role="status"></p>'
@@ -175,7 +175,7 @@ def render_node(data, n, incoming):
     papers = ''.join(f'<li><a href="{escape(data["papers"][k]["url"], quote=True)}">{escape(data["papers"][k]["title"])}</a>. {escape(data["papers"][k]["authors"])}, {data["papers"][k]["year"]}.</li>' for k in n['sources'])
     html = (head(n['title'], n['statement'], '../../../', '<link rel="stylesheet" href="../../frontier.css">')
             + f'<body><a class="skip-link" href="#main">Skip to content</a><header class="news-toolbar">{site_logo("news-brand", "../../../index.html")}{site_navigation(source)}</header>'
-            + f'<main id="main" tabindex="-1" class="frontier-page"><p class="kicker"><a href="../index.html#{n["id"]}">{escape(data["title"])} map</a> · {kicker}</p><h1>{escape(n["title"])}</h1>{meaning}<p>{escape(n["statement"])}</p>{unknown}'
+            + f'<main id="main" tabindex="-1" class="frontier-page">{site_crumbs(source, n["title"])}<p class="kicker"><a href="../index.html#{n["id"]}">{escape(data["title"])} map</a> · {kicker}</p><h1>{escape(n["title"])}</h1>{meaning}<p>{escape(n["statement"])}</p>{unknown}'
             + f'<h2>Connections</h2><ul>{links}</ul><h2>Sources</h2><ul>{papers}</ul><p class="tool-note">Checked {data["checked"]}.</p></main></body></html>')
     return version_assets(html, ROOT / 'frontiers' / data['id'] / n['id'])
 
@@ -231,7 +231,7 @@ def render_deep_map(parent, deep):
     payload = json.dumps({'id': data['id'], 'title': data['title'], 'nodes': data['nodes'], 'papers': data['papers'], 'statuses': {k: v[0] for k, v in STATUSES.items()}, 'frontier': sorted(FRONTIER), 'relations': RELATIONS, 'glyphs': {k: glyph(k) for k in STATUSES}, 'mapTitles': {n['id']: n['title'] for n in parent['nodes']}}, ensure_ascii=False).replace('<', '\\u003c')
     html = (head(data['title'], data['lede'], '../../../', '<link rel="stylesheet" href="../../frontier.css"><link rel="stylesheet" href="../../deep-map.css"><script defer src="../../deep-map.js"></script>')
             + f'<body><a class="skip-link" href="#main">Skip to content</a><header class="news-toolbar">{site_logo("news-brand", "../../../index.html")}{site_navigation(source)}</header>'
-            + f'<main id="main" tabindex="-1"><header class="frontier-intro"><div><p class="kicker"><a href="../index.html">{escape(parent["title"])} frontier map</a> · Deep map</p><h1>{escape(data["title"])}</h1><p>{escape(data["lede"])}</p></div><p class="frontier-count">{len(claims)} ideas and questions · {frontier} on the frontier · checked {data["checked"]}</p></header>'
+            + f'<main id="main" tabindex="-1">{site_crumbs(source, data["title"])}<header class="frontier-intro"><div><p class="kicker"><a href="../index.html">{escape(parent["title"])} frontier map</a> · Deep map</p><h1>{escape(data["title"])}</h1><p>{escape(data["lede"])}</p></div><p class="frontier-count">{len(claims)} ideas and questions · {frontier} on the frontier · checked {data["checked"]}</p></header>'
             + '<div class="frontier-workspace deep-workspace"><aside class="frontier-tools" aria-label="Explore the map">'
             + '<label for="search">Find an idea</label><input id="search" type="search" placeholder="Try Schmidt, Werner, steering…" autocomplete="off">'
             + '<label for="view">Show</label><select id="view"><option value="all">Everything</option><option value="frontier">Only the frontier</option></select><p id="view-status" role="status"></p>'

@@ -48,9 +48,9 @@ class ResearchPages(unittest.TestCase):
         self.assertEqual(builder.RESEARCH_REDIRECTS['research/quantum-information/channel-capacities/index.html'],'research/quantum-information/channel-capacity/index.html')
     def test_navigation_has_all_four_categories_and_questions(self):
         builder.check_output(self.output)
-        landing=self.output['research/questions.html']  # the questions as a list; research/index.html opens the map
+        landing=self.output['research/list.html']  # the questions as a list; research/index.html opens the map
         for item in builder.records(self.book):
-            self.assertIn(builder.relative(builder.path(item),'research/questions.html'),landing)
+            self.assertIn(builder.relative(builder.path(item),'research/list.html'),landing)
 
 class WorkedMathematics(unittest.TestCase):
     def test_decoherence_purity(self):

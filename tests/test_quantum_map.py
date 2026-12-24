@@ -602,7 +602,7 @@ class ArgumentTests(unittest.TestCase):
         self.assertIn(f'../../../quantum-map/places/{pid}.html', [h for h, _, _ in places])
         page = news.paper_page(next(p for p in data['papers'] if p['id'] == paper), None, None, moves)
         self.assertIn('Same move on the map', page)
-        self.assertIn(f'quantum-map/index.html#move={a["id"]}', page)
+        self.assertIn(f'/index.html#move={a["id"]}', page)
 
 
 class PlacePageTests(unittest.TestCase):
@@ -617,8 +617,8 @@ class PlacePageTests(unittest.TestCase):
                                     '\\[\nx_*y*\n\\]\n\n1. a\n2. b')
         self.assertEqual(problems, [])
         self.assertIn('<h2 id="why">Why \\(a_*b*\\)?</h2>', out)  # TeX is never touched by emphasis
-        self.assertIn('<a href="../index.html#place=bell-states">Bell states</a>', out)
-        self.assertIn('<a href="../index.html#place=bell-states">a pair</a>', out)
+        self.assertIn('<a href="../../index.html#place=bell-states">Bell states</a>', out)  # the map at the site's root
+        self.assertIn('<a href="../../index.html#place=bell-states">a pair</a>', out)
         self.assertIn('<a href="../../education/index.html">a course</a>', out)
         self.assertIn('<strong>bold</strong> and <em>it</em>', out)
         self.assertIn('<ul><li>one two</li><li><code>x</code></li></ul>', out)
@@ -651,7 +651,7 @@ class PlacePageTests(unittest.TestCase):
             self.assertFalse((out / 'places' / 'stale.html').exists())
         self.assertIn('quantum-teleportation', written)
         self.assertIn('<h1>Quantum teleportation</h1>', text)
-        self.assertIn('<a href="../index.html#place=quantum-teleportation">See it on the map</a>', text)
+        self.assertIn('<a href="../../index.html#place=quantum-teleportation">See it on the map</a>', text)
         self.assertIn('tex-svg.js', text)  # the page has math, so it loads MathJax
         self.assertIn('<h2>Before this</h2>', text)
         self.assertIn('<h2>Sources</h2>', text)
@@ -661,7 +661,7 @@ class PlacePageTests(unittest.TestCase):
 
 class PageTests(unittest.TestCase):
     def test_built_page_carries_map_data_and_the_homepage_links_to_it(self):
-        page = ROOT / 'quantum-map/index.html'
+        page = ROOT / 'index.html'  # the map is the landing page; quantum-map/index.html forwards to it
         if not page.is_file():
             self.skipTest('run python3 scripts/build_all.py first')
         text = page.read_text()
@@ -841,7 +841,9 @@ class PageTests(unittest.TestCase):
           sec('research').querySelector('summary').click(); await pause();
           return {header, links, news, research, closed: location.hash};''')
         self.assertFalse(r['header'])  # the map has no site header; its section buttons are the navigation
-        self.assertEqual(r['links'], ['All courses', 'Articles', 'Papers', 'Research questions', 'Projects', 'Tools', 'Games'])
+        self.assertEqual(r['links'], ['All courses', 'All news', 'Articles', 'Papers', 'AI claims', 'AI claims register', 'Research questions',
+                                      'Projects', 'Theorem of the day', 'Students', 'Bibliography', 'Conferences', 'Companies',
+                                      'Entanglement frontier', 'All tools', 'Games'])  # every page of each section
         self.assertIn('layers=news', r['news'])
         self.assertIn('layers=research', r['research']['hash'])
         self.assertNotIn('news', r['research']['hash'].split('layers=')[1])  # opening a section closes the others
@@ -887,7 +889,7 @@ class PageTests(unittest.TestCase):
           const zoomed = quantumMap.badges(); quantumMap.setView(50500, 21500, 9); await quantumMap.idle();
           return {zoomed, deep: quantumMap.badges(), hash: location.hash, boxes: [...document.querySelectorAll('.qmap-layers input:not([name=thread])')].map(b => b.checked),
                   sections: [...document.querySelectorAll('.qmap-sec')].map(d => d.open),
-                  data: await (await fetch('layers.json')).json()};''')
+                  data: await (await fetch('quantum-map/layers.json')).json()};''')
         chapters = {}
         for c in world['data']['courses']:
             for _, _, ids, _ in c['ch']:
@@ -981,7 +983,7 @@ class PageTests(unittest.TestCase):
         self.assertGreater(json.loads(run.stdout.split('eval: ', 1)[1]), 10)
         (more,) = self.browser('--hash', '#place=quantum-teleportation', '--eval',
                                "await new Promise(r => setTimeout(r, 800)); return document.querySelector('.qmap-more a')?.getAttribute('href')")
-        self.assertEqual(more, 'places/quantum-teleportation.html')
+        self.assertEqual(more, 'quantum-map/places/quantum-teleportation.html')  # from the landing map at the root
 
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
@@ -998,7 +1000,7 @@ class PageTests(unittest.TestCase):
                                   "await new Promise(r => setTimeout(r, 1500)); return [location.pathname, window.quantumMap ? quantumMap.selected() : 'no map']")
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             with self.subTest(old=old):
-                self.assertEqual(json.loads(run.stdout.split('eval: ', 1)[1]), ['/quantum-map/index.html', place])
+                self.assertEqual(json.loads(run.stdout.split('eval: ', 1)[1]), ['/index.html', place])  # the old map address reaches the landing map
 
 
 def onion_world():

@@ -18,7 +18,7 @@ UNLISTED = {'news/papers.html', *RESEARCH_REDIRECTS}
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'education'))
-from site_navigation import site_navigation
+from site_navigation import site_navigation, site_crumbs
 from news_articles import render_editorial, stream_nav
 from course_catalog import education_map
 from research_index import research_index
@@ -90,9 +90,7 @@ def render(book):
             '<li><a href="'+relative(path(item),source)+'">'+esc(item['title'])+'<span aria-hidden="true"> ↗</span></a><p>'+esc(item['summary'])+'</p></li>'
             for item in items)+'</ol>'
     def breadcrumbs(item):
-        source=path(item)
-        return '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="'+relative('research/index.html',source)+'">Research</a></li>'+''.join(
-            '<li>'+link(parent,source)+'</li>' for parent in item['_parents'])+'<li><span aria-current="page">'+esc(item['title'])+'</span></li></ol></nav>'
+        return site_crumbs(path(item),item['title'],[(path(parent),parent['title']) for parent in item['_parents']])
     def page(source,title,body,sections,current=None,previous=None,next_item=None,description=None):
         if source.startswith('news/'):
             # News sections are (href, label) links; a None href starts a labelled group.
@@ -104,12 +102,14 @@ def render(book):
             kind='article' if re.fullmatch(r'news/papers/(?:[0-9]{4}\.[0-9]+|quant-ph-[0-9]+)/index\.html',source) else 'website'
             review='<a href="papers.html" aria-current="page">Review &amp; approve</a>' if source=='news/papers.html' else ''
             stream='papers' if source=='news/papers/index.html' or source.startswith('news/papers/archive/') else ''
+            if 'class="breadcrumbs' not in body:body=site_crumbs(source,title)+body
             outputs[source]=fill(TEMPLATES/'news-reader.html.in',dict(TITLE=esc(title),DESCRIPTION=esc(description),CANONICAL=canonical,
                 SOCIAL=social_meta(title,description,canonical,kind),ARTICLE_DATA=article_data(book['url'],papers_by_path.get(source),source,title,description),
                 ROBOTS='<meta name="robots" content="noindex">' if source in UNLISTED else '',UP=up,MATHJAX=mathjax,LOGO=site_logo('news-brand',up+'index.html'),
                 NAVIGATION=site_navigation(source,extra=review),SECTIONS=navigation,STREAM_NAV=stream_nav(source,stream),BODY=body,EMAIL=book['email']))
             return
         prefix=relative('index.html',source).removesuffix('index.html')
+        if 'class="breadcrumbs' not in body:body=site_crumbs(source,title)+body  # every page starts from the map
         pager='<nav class="page-navigation" aria-label="Reading navigation">'
         if previous: pager+=f'<a rel="prev" href="{relative(path(previous),source)}"><small>← Previous</small>{esc(previous["title"])}</a>'
         elif current: pager+=f'<a rel="prev" href="{prefix}research/index.html"><small>← Previous</small>Introduction</a>'
@@ -125,15 +125,11 @@ def render(book):
         sidebar_contents = ('<ul class="contents-list">'+''.join(f'<li class="part-label">{label}</li>'+''.join(f'<li class="chapter"><a href="{esc(relative(course["path"], source))}">{esc(course["title"])}</a></li>' for course in courses if course['level']==level) for level,label in course_levels)+'</ul>' if source=='education/index.html' else toc(source,current))
         if source=='index.html':
             sidebar_contents='<ul class="contents-list"><li class="part-label">Explore the site</li><li class="chapter"><a href="education/index.html">Education</a></li><li class="chapter"><a href="research/index.html">Research</a></li></ul>'
-        if source.startswith('research/') or source=='references/index.html':
-            sidebar_contents+=f'<a class="intro-link" '+('aria-current="page" ' if source==THEOREM_HOME else '')+f'href="{relative(THEOREM_HOME,source)}">Theorem of the Day</a>'
-            sidebar_contents+=f'<a class="intro-link" '+('aria-current="page" ' if source=='research/students/index.html' else '')+f'href="{relative("research/students/index.html",source)}">Students and Contributions</a>'
-            sidebar_contents+=f'<a class="intro-link" '+('aria-current="page" ' if source=='research/projects/index.html' else '')+f'href="{relative("research/projects/index.html",source)}">Projects</a>'
         intro_target='index.html'  if source=='index.html' else ('education/index.html' if source=='education/index.html' else 'research/index.html')
         intro_label='Home' if source=='index.html' else ('Course catalog' if source=='education/index.html' else 'Research introduction')
         section_home = source in {'education/index.html', 'research/index.html'}
         toolbar_title='Quantum Research Center' if source=='index.html' else ('Education' if source=='education/index.html' else 'Quantum Research')
-        toolbar_link=site_logo('toolbar-logo','index.html') if source=='index.html' else (site_logo('editorial-brand',prefix+'index.html') if section_home else f'<a href="{prefix}{intro_target}">{toolbar_title}</a>')
+        toolbar_link=site_logo('editorial-brand',prefix+'index.html')  # every page: the logo, which leads to the map
         landing_nav=site_navigation(source, 'editorial-nav') if section_home else site_nav  # Home / Education / Research sit in the top bar on every page
         font_toggle = '' if section_home else '<button id="font-toggle" type="button" aria-label="Increase text size" aria-pressed="false" hidden>Aa</button>'
         mathjax=(f'<script defer src="{prefix}assets/mathjax-config.js"></script><script defer src="{prefix}assets/vendor/mathjax/tex-svg.js"></script>' if '\\(' in body or '\\[' in body else '')
@@ -179,12 +175,9 @@ def render(book):
         if item['papers']:
             body+='<section id="references"><h2>Selected references</h2>'+bibliography(item['papers'])+'<p class="reference-note">Years refer to first arXiv submission. Publication details are available in the linked records.</p></section>'
             sections.append(('references','Selected references'))
-        parent=item['_parents'][-1] if item['_parents'] else None
-        parent_url=path(parent) if parent else 'research/index.html'
-        body+='<p class="research-parent"><a href="'+relative(parent_url,source)+'">← Back to '+esc(parent['title'] if parent else 'Research')+'</a></p>'
         page(source,item['title'],body,sections,item,entries[index-1] if index else None,entries[index+1] if index+1<len(entries) else None)
     student_source='research/students/index.html'
-    student_body='<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Research</a></li><li><span aria-current="page">Students and contributions</span></li></ol></nav><header class="title-page"><p class="kicker">Research community</p><h1>Students and contributions</h1><p class="subtitle">Student projects and documented contributions across our research areas.</p></header><section id="contributions"><h2>Student contributions</h2>'
+    student_body=site_crumbs(student_source,'Students and contributions')+'<header class="title-page"><p class="kicker">Research community</p><h1>Students and contributions</h1><p class="subtitle">Student projects and documented contributions across our research areas.</p></header><section id="contributions"><h2>Student contributions</h2>'
     students=json.loads((ROOT/'content/student.json').read_text())['students']
     if not students:
         student_body+='<p>Student profiles and contributions will be added here as projects are documented.</p>'
@@ -211,7 +204,7 @@ def render(book):
                 student_body+='<ul class="contribution-outputs">'+''.join('<li><a href="'+student_url(output['url'])+'">'+esc(output['label'])+'</a></li>' for output in contribution['outputs'])+'</ul>'
             student_body+='</li>'
         student_body+='</ul></section>'
-    student_body+='</section><p class="research-parent"><a href="../index.html">← Back to Research</a></p>'
+    student_body+='</section>'
     page(student_source,'Students and contributions',student_body,[('contributions','Student contributions')],
          description='Student projects, papers, and documented contributions to work at the Center.')
     render_projects(json.loads((ROOT/'content/projects.json').read_text()),page)
@@ -238,10 +231,11 @@ def render(book):
 
 # The quantum map is the site's interface: a section's front address opens the map with that section's layer on, and
 # the page that used to stand there moves beside it, in the same folder, as the section's plain list.
-SECTION_FRONTS={'education/index.html':('education/courses.html','courses','Courses'),
-                'research/index.html':('research/questions.html','research','Research'),
+SECTION_FRONTS={'education/index.html':('education/list.html','courses','Courses'),
+                'research/index.html':('research/list.html','research','Research'),
                 'tools/index.html':('tools/list.html','tools','Tools'),
-                'news/index.html':(None,'news','News')}  # news lists its articles and papers at news/articles/ and news/papers/
+                'news/index.html':('news/list.html','news','News'),
+                'games/index.html':(None,'tools','Games')}  # games are listed with the tools, on tools/list.html#games
 UNLISTED|=set(SECTION_FRONTS)  # the old front addresses only forward to the map
 def move_section_fronts(outputs,url):
     for front,(moved,layer,label) in SECTION_FRONTS.items():
@@ -250,19 +244,19 @@ def move_section_fronts(outputs,url):
         if moved:
             old=url+'/'+front.removesuffix('index.html')
             outputs[moved]=page.replace(f'href="{old}"',f'href="{url}/{moved}"').replace(f'content="{old}"',f'content="{url}/{moved}"')
-        target='../index.html#layers='+layer
+        target='../index.html#layers='+layer if moved else '../tools/list.html#games'
         outputs[front]=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{label} | Quantum Research Center</title><meta name="robots" content="noindex"><link rel="canonical" href="{url}/">'
             f'<meta http-equiv="refresh" content="0;url={target}"></head><body><main><h1>{label}</h1>'
-            f'<p>This section is shown on the quantum map. <a href="{target}">Open the map at {label} →</a></p>'
-            +(f'<p><a href="{posixpath.basename(moved)}">{label} as a list</a></p>' if moved else
-              '<p><a href="articles/index.html">Articles</a> · <a href="papers/index.html">Papers</a></p>')+'</main></body></html>')
+            +(f'<p>This section is shown on the quantum map. <a href="{target}">Open the map at {label} →</a></p>'
+              f'<p><a href="{posixpath.basename(moved)}">{label} as a list</a></p>' if moved else
+              f'<p>Games are listed with the tools. <a href="{target}">Open the list →</a></p>')+'</main></body></html>')
 
 THEOREM_HOME='research/theorem-of-the-day/index.html'
 THEOREM_SECTIONS=[('statement','The theorem'),('proof','The proof'),('discovery','New result'),('check','Worked check')]
 def render_projects(book,page):
     """research/projects/index.html: the organization's project repositories, each with its website when it has one."""
-    body=('<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Research</a></li><li><span aria-current="page">Projects</span></li></ol></nav>'
+    body=(site_crumbs('research/projects/index.html','Projects')+
           '<header class="title-page"><p class="kicker">Research projects</p><h1>Projects</h1><p class="subtitle">Interactive maps and guides developed at the Center. Each project lives in its own open repository and is published on this site under its name.</p></header>'
           '<section id="projects"><h2>The projects</h2>')
     for project in book['projects']:
@@ -274,7 +268,7 @@ def render_projects(book,page):
         if project.get('status'):body+='<p class="contribution-meta">'+esc(project['status'])+'</p>'
         links=([('Open the project',f"{book['site']}/{repo}/")] if project.get('website') else [])+[('Repository on GitHub',f"{book['org']}/{repo}")]
         body+='<ul class="contribution-outputs">'+''.join(f'<li><a href="{esc(url)}">{label}</a></li>' for label,url in links)+'</ul></section>'
-    body+='</section><p class="research-parent"><a href="../index.html">← Back to Research</a></p>'
+    body+='</section>'
     page('research/projects/index.html','Projects',body,[('projects','The projects')],
          description='Interactive maps and guides developed at the Quantum Research Center, each with its website and open repository.')
 
@@ -299,8 +293,7 @@ def render_theorems(theorem_book,entries,page):
         return ('<li><a href="'+relative(item['_path'],source)+'">'+esc(item['title'])+'<span aria-hidden="true"> ↗</span></a>'
             '<p class="theorem-meta">'+esc(theorem_date(item['date']))+' · '+esc(item['field'])+'</p><p>'+esc(item['summary'])+'</p>'
             '<p class="theorem-meta">New result: '+esc(item['new_result'])+'</p></li>')
-    crumbs=lambda source,current:('<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="'+relative('research/index.html',source)+'">Research</a></li>'
-        +(f'<li><a href="{relative(THEOREM_HOME,source)}">Theorem of the Day</a></li><li><span aria-current="page">{esc(current)}</span></li>' if current else '<li><span aria-current="page">Theorem of the Day</span></li>')+'</ol></nav>')
+    crumbs=lambda source,current:site_crumbs(source,current or 'Theorem of the Day')
     latest,earlier=entries[0],entries[1:]
     body=(crumbs(THEOREM_HOME,None)+'<header class="title-page"><p class="kicker">Research</p><h1>Theorem of the Day</h1><p class="subtitle">'+esc(theorem_book['summary'])+'</p></header>'
         '<section id="today"><h2>Today’s theorem</h2><ol class="research-question-list">'+card(latest,THEOREM_HOME)+'</ol></section>'
@@ -310,7 +303,6 @@ def render_theorems(theorem_book,entries,page):
     if earlier:
         body+='<section id="archive"><h2>Earlier theorems</h2><ol class="research-question-list">'+''.join(card(item,THEOREM_HOME) for item in earlier)+'</ol></section>'
         sections.append(('archive','Earlier theorems'))
-    body+='<p class="research-parent"><a href="../index.html">← Back to Research</a></p>'
     page(THEOREM_HOME,'Theorem of the Day',body,sections,description=theorem_book['summary'])
     for index,item in enumerate(entries):
         source=item['_path'];manuscript=ROOT/item['manuscript']
@@ -322,7 +314,7 @@ def render_theorems(theorem_book,entries,page):
         pager='<nav class="page-navigation" aria-label="Theorem navigation">'
         pager+=(f'<a rel="prev" href="{relative(entries[index+1]["_path"],source)}"><small>← Earlier</small>{esc(entries[index+1]["title"])}</a>' if index+1<len(entries) else '<span></span>')
         pager+=(f'<a rel="next" href="{relative(entries[index-1]["_path"],source)}"><small>Later →</small>{esc(entries[index-1]["title"])}</a>' if index else '')
-        body+=pager+'</nav><p class="research-parent"><a href="'+relative(THEOREM_HOME,source)+'">← All theorems</a></p>'
+        body+=pager+'</nav>'
         page(source,item['title'],body,THEOREM_SECTIONS+[('references','References')],description=item['summary'])
 
 def interference_hero(phi=0.4):

@@ -103,7 +103,7 @@ def research_index(root, categories, theorem):
     for cat, q, p in questions:
         field = _field(places, p['id']) if p else None
         k = key(cat, q)
-        on_map = f'<a href="../quantum-map/index.html#place={esc(p["id"])}">{esc(p["name"])} on the map</a>' if p else ''
+        on_map = f'<a href="../index.html#place={esc(p["id"])}">{esc(p["name"])} on the map</a>' if p else ''
         panels += (f'<section class="question-panel" id="question-{k}" data-panel="{k}" '
                    f'style="--field:var({field["colour"] if field else "--muted"})" aria-labelledby="qh-{k}">'
                    f'<p class="question-field">{esc(field["name"]) if field else ""}{" · " if field else ""}{esc(RESEARCH_FIELDS.get(cat["id"], cat["title"]))}</p>'

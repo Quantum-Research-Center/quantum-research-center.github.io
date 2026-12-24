@@ -3,4 +3,4 @@
 <body class="editorial graph-page"><a class="skip-link" href="#main">Skip to content</a><header class="toolbar editorial-header">{{LOGO}}{{NAV}}</header>
 <main id="main" tabindex="-1"><div class="graph-heading"><div><p class="eyebrow">Page directory</p><h1>{{SECTION}}</h1><p>{{COUNT}} pages in this section.</p></div><a href="../index.html">Back to the website map</a></div>
 <details class="graph-directory" open><summary>All pages in this section</summary><ul>{{DIRECTORY}}</ul></details></main>
-<footer class="graph-footer"><a href="../../index.html">← Back to home</a></footer></body></html>
+<footer class="graph-footer"><a href="../../index.html">← Back to the map</a></footer></body></html>

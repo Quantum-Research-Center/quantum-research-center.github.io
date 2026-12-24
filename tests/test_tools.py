@@ -67,7 +67,7 @@ class ToolTests(unittest.TestCase):
 
     def test_every_listed_tool_is_published_and_linked(self):
         tools.validate(ROOT, self.data)
-        index = (ROOT / 'tools/list.html').read_text()  # the tools as a list; tools/index.html opens the map
+        index = (ROOT / 'tools/list.html').read_text()  # the tools and games as a list; tools/index.html opens the map
         sitemap = (ROOT / 'sitemap.xml').read_text()
         for tool in self.data['tools']:
             self.assertTrue((ROOT / tool['href']).is_file(), tool['href'])
