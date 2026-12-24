@@ -136,7 +136,7 @@ def render(book):
         outputs[source]=fill(TEMPLATES/'reader.html.in',dict(
             TITLE='Quantum Research Center: quantum science courses, research questions and papers' if source=='index.html' else esc(title)+' | Quantum Research Center',
             DESCRIPTION=esc(description),CANONICAL=canonical,SOCIAL=social_meta(title,description,canonical,'website'),SITE_DATA=site_data(book['url']) if source=='index.html' else '',
-            PREFIX=prefix,MATHJAX=mathjax,LOGO='' if section_home else site_logo('book-brand',prefix+'index.html'),EMAIL=book['email'],
+            PREFIX=prefix,MATHJAX=mathjax,EMAIL=book['email'],
             BODY_CLASS=('landing' if source=='index.html' else 'reader')+(' section-home' if section_home else '')+(' research-question' if current and current.get('manuscript') or source.startswith('research/theorem-of-the-day/') and source!=THEOREM_HOME else ''),
             INTRO_CURRENT='aria-current="page"' if source==intro_target else '',INTRO_TARGET=intro_target,INTRO_LABEL=intro_label,SIDEBAR=sidebar_contents,
             OUTER_BODY='' if section_home else '<div class="book-body">',INNER_BODY='<div class="book-body">' if section_home else '',

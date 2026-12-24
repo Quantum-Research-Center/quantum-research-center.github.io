@@ -17,7 +17,6 @@ import chapter_exercises
 import chapter_summary
 from course_map import render_chapter_map, render_course_map
 from page_template import fill
-from site_logo import COURSE_LOGO
 from site_navigation import COURSE_NAV, course_bits
 from concept_asides import inject_concept_asides, upgrade_predictions
 
@@ -51,7 +50,7 @@ class Course:
 
 
 def navigation(course, current):
- out=COURSE_LOGO+f'<a class="book-home" href="index.html">{esc(course.title)}<span>{esc(course.tagline)}</span></a><a class="nav-introduction" href="index.html">About this course</a>'
+ out=f'<a class="book-home" href="index.html">{esc(course.title)}<span>{esc(course.tagline)}</span></a><a class="nav-introduction" href="index.html">About this course</a>'
  for i,c in enumerate(course.chapters,1):
   stem=c['stem'];active=' open' if stem==current else ''
   out+=f'<details class="nav-chapter"{active}><summary><span>{i:02}</span> {esc(c["title"])}</summary><a class="chapter-start" href="{stem}.html"'+(' aria-current="page"' if stem==current else '')+'>Chapter overview</a>'

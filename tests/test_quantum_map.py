@@ -833,14 +833,14 @@ class PageTests(unittest.TestCase):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
         (r,) = self.browser('--eval', wait + '''
           const sec = name => document.querySelector(`.qmap-sec[data-layer=${name}]`), pause = () => new Promise(r => setTimeout(r, 200));
-          const header = !!document.querySelector('.primary-nav'), links = [...document.querySelectorAll('.qmap-seclinks a')].map(a => a.textContent);
+          const header = !!document.querySelector('header.site-bar > nav.primary-nav.qmap-top'), links = [...document.querySelectorAll('.qmap-seclinks a')].map(a => a.textContent);
           sec('news').querySelector('summary').click(); await pause();
           const news = location.hash;
           sec('research').querySelector('summary').click(); await pause();
           const research = {hash: location.hash, newsOpen: sec('news').open};
           sec('research').querySelector('summary').click(); await pause();
           return {header, links, news, research, closed: location.hash};''')
-        self.assertFalse(r['header'])  # the map has no site header; its section buttons are the navigation
+        self.assertTrue(r['header'])  # the map has the site bar of every page; its sections open panels
         self.assertEqual(r['links'], ['All courses', 'All news', 'Articles', 'Papers', 'AI claims', 'AI claims register', 'Research questions',
                                       'Projects', 'Theorem of the day', 'Students', 'Bibliography', 'Conferences', 'Companies',
                                       'Entanglement frontier', 'All tools', 'Games'])  # every page of each section

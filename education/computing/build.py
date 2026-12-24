@@ -13,7 +13,6 @@ from course_map import render_course_map, render_chapter_map
 from course_explore import build_explore
 import chapter_summary
 from asset_versions import version_pages
-from site_logo import COURSE_LOGO
 from site_navigation import COURSE_NAV, course_bits
 META=json.loads((ROOT/'chapters.json').read_text())
 SUMMARIES=chapter_summary.load(ROOT,{m[0] for m in META})
@@ -27,7 +26,7 @@ def chapter_redirect(previous,target):
   script=f'<script>location.replace({json.dumps(target+".html")}+location.hash.replace(/^#(topic|section)-{old}-/,"#$1-{new}-"));</script>'
  return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter moved</title><link rel="canonical" href="https://quantumresearch.center/education/computing/{target}.html">{script}<meta http-equiv="refresh" content="0;url={target}.html"></head><body><main><h1>Chapter moved</h1><p>The book has been reorganized. <a href="{target}.html">Continue to the revised book</a>.</p></main></body></html>'
 def navigation(current,data):
- pieces=[COURSE_LOGO+'<a class="book-home" href="index.html">Quantum Computing<span>From classical to quantum</span></a><a class="nav-introduction" href="index.html">About this book</a>']
+ pieces=['<a class="book-home" href="index.html">Quantum Computing<span>From classical to quantum</span></a><a class="nav-introduction" href="index.html">About this book</a>']
  for i,(meta,m) in enumerate(zip(META,data)):
   stem,title,*_=meta
   badge = 'A–E' if stem == 'appendices' else ('HW' if stem == 'assignments' else ('EX' if stem == 'exams' else str(i+1).zfill(2)))
@@ -71,7 +70,7 @@ def shell(stem,title,body,data,styles=(),scripts=(),classes=()):
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Quantum computing from classical computation and logic to quantum states, circuits, and algorithms, by Mithilesh Kumar."><title>{esc(title)} · Quantum Computing</title><link rel="icon" href="../../icons/icon.svg"><link rel="canonical" href="https://quantumresearch.center/education/computing/{"" if stem=="index" else stem+".html"}"><script src="../../assets/theme.js"></script><script src="../../navigation.js"></script>{css}{js}</head>
 <body class="ebook {' '.join(classes)}" data-chapter="{stem}"><a class="skip-link" href="#main">Skip to content</a>
-<header class="book-toolbar"><button id="menu-toggle" aria-controls="book-navigation" aria-expanded="false" aria-label="Toggle table of contents">☰ <span>Contents</span></button>{_logo}{COURSE_NAV}<div class="reading-tools"><button id="print-chapter" hidden data-print>Print chapter</button><button id="search-open" aria-label="Search the book">Search <kbd>/</kbd></button><button id="text-smaller" aria-label="Decrease reading text size">A−</button><button id="text-larger" aria-label="Increase reading text size">A+</button></div></header>
+<header class="site-bar book-toolbar"><button id="menu-toggle" aria-controls="book-navigation" aria-expanded="false" aria-label="Toggle table of contents">☰ <span>Contents</span></button>{_logo}{COURSE_NAV}<div class="reading-tools"><button id="print-chapter" hidden data-print>Print chapter</button><button id="search-open" aria-label="Search the book">Search <kbd>/</kbd></button><button id="text-smaller" aria-label="Decrease reading text size">A−</button><button id="text-larger" aria-label="Increase reading text size">A+</button></div></header>
 <aside id="book-navigation" aria-label="Book navigation">{navigation(stem,data)}<p class="nav-credit">Mithilesh Kumar</p></aside><button id="nav-scrim" aria-label="Close contents" hidden></button>
 <main id="main" tabindex="-1">{_crumbs}{body}<footer class="book-footer">Mithilesh Kumar · Quantum Computing <a href="#chapter-top">Back to top ↑</a></footer></main>
 <dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search this book</h2><button id="search-close" aria-label="Close search">Close ×</button></div><label for="book-search">Find a concept, equation, or section</label><input id="book-search" type="search" autocomplete="off" placeholder="Try interference, NAND, or measurement"><p id="search-status" role="status">Search all chapters and appendices.</p><ol id="search-results"></ol></dialog>

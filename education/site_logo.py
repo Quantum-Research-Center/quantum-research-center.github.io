@@ -8,6 +8,3 @@ def site_logo(cls, href):
     return (f'<a class="site-logo {cls}" href="{href}"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">{bars}</svg>'
         '<span class="logo-word"><span class="logo-name">Quantum</span> <span class="logo-sub">Research Center</span></span></a>')
 
-
-# Course pages live in education/<course>/, two levels below the site root.
-COURSE_LOGO = site_logo('course-logo', '../../index.html')

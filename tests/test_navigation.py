@@ -56,7 +56,7 @@ class NavigationTests(unittest.TestCase):
             if {'.git', '_video', 'content', 'source', 'vendor', 'templates', 'tests'} & set(path.relative_to(ROOT).parts) or any(p.startswith('.') for p in path.relative_to(ROOT).parts):
                 continue
             if path.relative_to(ROOT).as_posix() in {'index.html', '_site/index.html'}:
-                continue  # the map's own bar holds its section buttons (test_quantum_map checks it)
+                continue  # the map's sections are panels, not links (test_quantum_map checks them)
             for nav in PrimaryNavigation(path.read_text()).navs:
                 checked += 1
                 with self.subTest(page=str(path.relative_to(ROOT))):
@@ -66,6 +66,23 @@ class NavigationTests(unittest.TestCase):
                         self.assertNotIn('icon-nav', a.get('class', ''))
                         self.assertTrue((path.parent / a['href'].split('#')[0]).is_file())
         self.assertGreater(checked, 100)
+
+    def test_every_page_opens_with_the_one_site_bar(self):
+        # One bar, styled once (header.site-bar in styles.css), with the only logo on the page. Slide decks
+        # are full-screen presentations with their own controls; redirects have no body.
+        checked = 0
+        for path in ROOT.rglob('*.html'):
+            rel = path.relative_to(ROOT)
+            if {'.git', '_site', '_video', 'content', 'source', 'vendor', 'templates', 'tests', 'node_modules'} & set(rel.parts) or any(p.startswith('.') for p in rel.parts):
+                continue
+            text = path.read_text(errors='ignore')
+            if 'Site navigation' not in text or 'class="deck"' in text:
+                continue
+            checked += 1
+            with self.subTest(page=rel.as_posix()):
+                self.assertRegex(text, r'<body[^>]*><a class="skip-link"[^>]*>[^<]*</a>\s*<header class="site-bar[ "]')
+                self.assertEqual(text.count('class="site-logo'), 1)
+        self.assertGreater(checked, 500)
 
 
 if __name__ == '__main__': unittest.main()

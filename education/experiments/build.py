@@ -7,7 +7,6 @@ from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent))
 from site_navigation import COURSE_NAV, course_bits
-from site_logo import COURSE_LOGO
 from asset_versions import version_pages
 from concept_asides import inject_concept_asides
 import chapter_summary
@@ -17,7 +16,7 @@ LABS=json.loads((ROOT/'labs.json').read_text())
 SUMMARIES=chapter_summary.load(ROOT,{c['stem'] for c in CHAPTERS})
 
 def nav(current):
- out=COURSE_LOGO+'<a class="book-home" href="index.html">Quantum Experiments<span>Apparatus, arguments, and evidence</span></a><a class="nav-introduction" href="index.html">About this course</a>'
+ out='<a class="book-home" href="index.html">Quantum Experiments<span>Apparatus, arguments, and evidence</span></a><a class="nav-introduction" href="index.html">About this course</a>'
  part=''
  for i,c in enumerate(CHAPTERS,1):
   if part!=c['part']:part=c['part'];out+=f'<p class="nav-group">{esc(part)}</p>'
@@ -33,7 +32,7 @@ def shell(stem,title,body):
  description=next((c['question'] for c in CHAPTERS if c['stem']==stem),'Laboratory and thought experiments in 24 lessons, with interactive models, worked examples, and solved problems.')
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · Quantum Experiments</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="https://quantumresearch.center/education/experiments/{'' if stem=='index' else stem+'.html'}"><link rel="icon" href="../../icons/icon.svg"><script src="../../assets/theme.js"></script><script src="../../navigation.js"></script>{''.join(f'<link rel="stylesheet" href="{s}">' for s in styles)}{''.join(f'<script defer src="{s}"></script>' for s in scripts)}</head>
-<body class="ebook revised-book" data-chapter="{stem}"><a class="skip-link" href="#main">Skip to content</a><header class="book-toolbar"><button id="menu-toggle" aria-controls="book-navigation" aria-expanded="false" aria-label="Toggle table of contents">☰ <span>Contents</span></button>{_logo}{COURSE_NAV}<div class="reading-tools"><button id="print-chapter" hidden>Print chapter</button><button id="search-open" aria-label="Search the book">Search <kbd>/</kbd></button><button id="text-smaller" aria-label="Decrease reading text size">A−</button><button id="text-larger" aria-label="Increase reading text size">A+</button></div></header><aside id="book-navigation" aria-label="Book navigation">{nav(stem)}<p class="nav-credit">Quantum Research Center</p></aside><button id="nav-scrim" aria-label="Close contents" hidden></button><main id="main" tabindex="-1">{_crumbs}{body}<footer class="book-footer">Quantum Experiments · Quantum Research Center <a href="#chapter-top">Back to top ↑</a></footer></main><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search Quantum Experiments</h2><button id="search-close" aria-label="Close search">Close ×</button></div><label for="book-search">Find an experiment or concept</label><input id="book-search" type="search" placeholder="Try Wigner, interference, or tomography"><p id="search-status" role="status">Search all 24 chapters.</p><ol id="search-results"></ol></dialog></body></html>'''
+<body class="ebook revised-book" data-chapter="{stem}"><a class="skip-link" href="#main">Skip to content</a><header class="site-bar book-toolbar"><button id="menu-toggle" aria-controls="book-navigation" aria-expanded="false" aria-label="Toggle table of contents">☰ <span>Contents</span></button>{_logo}{COURSE_NAV}<div class="reading-tools"><button id="print-chapter" hidden>Print chapter</button><button id="search-open" aria-label="Search the book">Search <kbd>/</kbd></button><button id="text-smaller" aria-label="Decrease reading text size">A−</button><button id="text-larger" aria-label="Increase reading text size">A+</button></div></header><aside id="book-navigation" aria-label="Book navigation">{nav(stem)}<p class="nav-credit">Quantum Research Center</p></aside><button id="nav-scrim" aria-label="Close contents" hidden></button><main id="main" tabindex="-1">{_crumbs}{body}<footer class="book-footer">Quantum Experiments · Quantum Research Center <a href="#chapter-top">Back to top ↑</a></footer></main><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search Quantum Experiments</h2><button id="search-close" aria-label="Close search">Close ×</button></div><label for="book-search">Find an experiment or concept</label><input id="book-search" type="search" placeholder="Try Wigner, interference, or tomography"><p id="search-status" role="status">Search all 24 chapters.</p><ol id="search-results"></ol></dialog></body></html>'''
 
 def lab(c):
  kind=c['kind'];s=LABS[kind]

@@ -38,7 +38,7 @@
   // while the parser adds the toolbar's other controls.
   let toggle;
   const placeToggle = () => {
-    const tools = document.querySelector('.reading-tools, .toolbar, .news-toolbar, .qmap-top');
+    const tools = document.querySelector('header.site-bar') || document.querySelector('.reading-tools, .toolbar, .news-toolbar');  // the bar's last item on every page
     if (!tools) return;
     if (!toggle) {
       toggle = document.createElement('button');

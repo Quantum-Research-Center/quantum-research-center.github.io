@@ -20,8 +20,6 @@
  .ebook #book-navigation .nav-chapter{margin-block:12px}
  .ebook #book-navigation .nav-chapter>summary{padding-block:10px;border-bottom:1px solid var(--line)}
  .ebook #book-navigation a[aria-current]{font-weight:600;box-shadow:inset 3px 0 var(--blue);border-radius:0 6px 6px 0}
- .ebook .book-toolbar .reading-tools button{min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft)}
- .ebook .book-toolbar .reading-tools button:hover{border-color:var(--blue);color:var(--blue-strong)}
  .ebook .book-drawing,.ebook .book-lab{border-radius:0;border-color:var(--line-strong)}
  .ebook .probing-question{padding:18px 20px;background:var(--blue-wash);border:1px solid var(--line);border-radius:0}
  .ebook .probing-question>summary{cursor:pointer;line-height:1.6}
@@ -31,6 +29,4 @@
  .ebook .chapter-pagination a{padding:10px;font-size:12px}
  .ebook .reading-topic>.topic-heading{padding-left:12px}
  .ebook .book-section .book-exposition>p{line-height:1.8}
- .ebook .book-toolbar .reading-tools{gap:3px}
- .ebook .book-toolbar .reading-tools button{padding:6px;min-width:32px}
 }
