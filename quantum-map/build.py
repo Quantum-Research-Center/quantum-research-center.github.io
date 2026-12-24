@@ -2188,7 +2188,7 @@ def thread_index(m):
 
 
 def thread_toggles(m):
-    """The Threads in the Layers menu: a gallery in which each thread is drawn as its own route.
+    """The Threads in the Courses panel: a gallery in which each thread is drawn as its own route.
 
     Each tile is a thumbnail of the whole map with the thread's course drawn through its stations at their map
     positions, so a thread is chosen by the shape of the idea. The tile's checkbox is the toggle; it stays a real,
@@ -2216,7 +2216,7 @@ def thread_toggles(m):
                   f'<svg viewBox="{view}" aria-hidden="true" style="--thread:var(--qmap-thread-{t["colour"]})">'
                   f'<use href="#qmap-thread-base" class="qmap-thread-land"/><g class="qmap-thread-route">{course}{stops}</g></svg>'
                   f'<span>{html.escape(t["name"])}</span></label>')
-    return (f'<p class="qmap-layers-head">Threads</p>{base}<div class="qmap-thread-gallery">{tiles}</div>'
+    return (f'{base}<div class="qmap-thread-gallery">{tiles}</div>'
             '<p>A thread is one deep idea, drawn through every place it shapes. A place card says how each thread appears there.</p>')
 
 

@@ -81,18 +81,10 @@
   border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer;
 }
 
-/* Layers: a disclosure above the zoom buttons; its menu opens to the left. */
-.qmap-layers {
-  position: relative; padding: 7px 10px; font: 13px/1.5 var(--sans); background: var(--card);
-  border: 1px solid var(--line-strong); border-radius: 6px;
-}
-.qmap-layers fieldset {
-  position: absolute; right: calc(100% + 8px); bottom: 0; width: 230px; margin: 0; padding: 10px 14px 12px; font: 14px/1.5 var(--sans);
-  color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px;
-}
-.qmap-layers legend { float: left; width: 100%; margin-bottom: 6px; padding: 0; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.qmap-layers label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; clear: both; }
-.qmap-layers p { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+/* In the Courses panel: what the reader has learned, and the threads, under a disclosure. */
+.qmap-progress { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; cursor: pointer; }
+.qmap-secpanel .qmap-note { margin: 2px 0 6px; font-size: 12px; color: var(--muted); }
+.qmap-threads { margin: 4px 0 8px; }
 .qmap-swatch { width: 14px; height: 10px; border-radius: 5px; }
 .qmap-swatch[data-layer="courses"] { background: var(--blue-strong); }
 .qmap-swatch[data-layer="research"] { background: var(--violet); }
@@ -102,8 +94,8 @@
 .qmap-course-info a { color: var(--blue-strong); }
 .qmap-swatch[data-layer="progress"] { background: var(--topic-information); }
 /* Threads (§A6): vivid hues, so a river stands apart from the fields' muted colours in both themes. */
-.qmap { --qmap-thread-1: #e8590c; --qmap-thread-2: #ae3ec9; --qmap-thread-3: #d49b00; --qmap-thread-4: #e03131; --qmap-thread-5: #5c940d; --qmap-thread-6: #0c8599; --qmap-thread-7: #3b5bdb; --qmap-thread-8: #8f5b1f; --qmap-thread-9: #e64980; --qmap-thread-10: #099268; --qmap-thread-11: #495057; --qmap-thread-12: #212529; --qmap-thread-13: #74b816; }
-html[data-theme=dark] .qmap { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7; --qmap-thread-3: #ffd43b; --qmap-thread-4: #ff8787; --qmap-thread-5: #a9e34b; --qmap-thread-6: #66d9e8; --qmap-thread-7: #91a7ff; --qmap-thread-8: #e0b07a; --qmap-thread-9: #f783ac; --qmap-thread-10: #38d9a9; --qmap-thread-11: #ced4da; --qmap-thread-12: #f1f3f5; --qmap-thread-13: #c0eb75; }
+.qmap, .qmap-bar { --qmap-thread-1: #e8590c; --qmap-thread-2: #ae3ec9; --qmap-thread-3: #d49b00; --qmap-thread-4: #e03131; --qmap-thread-5: #5c940d; --qmap-thread-6: #0c8599; --qmap-thread-7: #3b5bdb; --qmap-thread-8: #8f5b1f; --qmap-thread-9: #e64980; --qmap-thread-10: #099268; --qmap-thread-11: #495057; --qmap-thread-12: #212529; --qmap-thread-13: #74b816; }
+html[data-theme=dark] :is(.qmap, .qmap-bar) { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7; --qmap-thread-3: #ffd43b; --qmap-thread-4: #ff8787; --qmap-thread-5: #a9e34b; --qmap-thread-6: #66d9e8; --qmap-thread-7: #91a7ff; --qmap-thread-8: #e0b07a; --qmap-thread-9: #f783ac; --qmap-thread-10: #38d9a9; --qmap-thread-11: #ced4da; --qmap-thread-12: #f1f3f5; --qmap-thread-13: #c0eb75; }
 .qmap-thread[data-colour="1"] { background: var(--qmap-thread-1); }
 .qmap-thread[data-colour="2"] { background: var(--qmap-thread-2); }
 .qmap-thread[data-colour="3"] { background: var(--qmap-thread-3); }
@@ -117,8 +109,6 @@ html[data-theme=dark] .qmap { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7
 .qmap-thread[data-colour="11"] { background: var(--qmap-thread-11); }
 .qmap-thread[data-colour="12"] { background: var(--qmap-thread-12); }
 .qmap-thread[data-colour="13"] { background: var(--qmap-thread-13); }
-.qmap-layers .qmap-layers-head { margin: 12px 0 4px; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); clear: both; }
-.qmap-layers fieldset { max-height: calc(100dvh - 200px); overflow-y: auto; }
 .qmap-card .qmap-instance { margin: 8px 0 0; }
 .qmap-card .qmap-steps { margin: 4px 0 0; }
 .qmap-card .qmap-steps dt { margin: 6px 0 0; font: 600 12px/1.4 var(--sans); color: var(--muted); }
@@ -227,7 +217,6 @@ header.site-bar .qmap-top:has(.qmap-sec[open]) > a.qmap-home:not(:hover) { color
     position: fixed; left: 8px; right: 8px; top: calc(var(--bar-h) + 4px); width: auto; max-height: 55dvh; }
   .qmap-controls { bottom: auto; top: 60px; right: 8px; }
   .qmap-controls .qmap-highlight { bottom: auto; top: 100%; margin: 4px 0 0; }
-  .qmap-layers fieldset { bottom: auto; top: 0; }
   .qmap-level { display: none; }
 }
 .qmap-controls .qmap-highlight { position: absolute; right: 0; bottom: 100%; margin-bottom: 4px; width: auto; padding: 0 10px; font: 500 13px var(--sans); color: var(--on-blue);
@@ -237,10 +226,9 @@ header.site-bar .qmap-top:has(.qmap-sec[open]) > a.qmap-home:not(:hover) { color
 .qmap-card .qmap-link[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* Threads as a gallery: each tile is the map with the thread's route drawn on it (build.py, thread_toggles). */
-.qmap-layers fieldset { width: min(372px, calc(100vw - 132px)); }
 .qmap-thread-defs { position: absolute; }
 .qmap-thread-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px 8px; margin-top: 4px; }
-.qmap-layers .qmap-thread-tile { display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 0; position: relative; }
+.qmap-thread-tile { display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 0; position: relative; }
 .qmap-thread-tile input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .qmap-thread-tile svg { display: block; width: 100%; height: auto; aspect-ratio: 1; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
 .qmap-thread-land { fill: var(--line); fill-opacity: .5; stroke: var(--line-strong); stroke-width: 1.2; }
@@ -269,7 +257,7 @@ header.site-bar .qmap-top:has(.qmap-sec[open]) > a.qmap-home:not(:hover) { color
    shapes carry the type as well, so it never rests on colour alone. */
 .qmap { --qmap-type-area: #b54247; --qmap-type-method: #00879e; --qmap-type-object: #8b8d00; --qmap-type-principle: #8873d8; }
 html[data-theme=dark] .qmap { --qmap-type-area: #cf6872; --qmap-type-method: #00a4a4; --qmap-type-object: #a8a030; --qmap-type-principle: #948fee; }
-.qmap-types ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.qmap-types ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
 .qmap-types li { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
 .qmap-types svg { width: 14px; height: 14px; flex: none; margin-top: 2px; }
 .qmap-type-area { fill: var(--qmap-type-area); }

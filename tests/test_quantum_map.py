@@ -419,7 +419,7 @@ class ThreadTests(unittest.TestCase):
                 self.assertEqual(reached, set(ids))
                 self.assertEqual(course, qmap.thread_course(m, ids))
 
-    def test_threads_are_built_into_the_index_and_the_layers_menu(self):
+    def test_threads_are_built_into_the_index_and_the_courses_panel(self):
         m = qmap.load()
         with tempfile.TemporaryDirectory() as tmp:
             qmap.build_index(m, Path(tmp))
@@ -430,7 +430,7 @@ class ThreadTests(unittest.TestCase):
         for t in m.threads:
             self.assertIn(f'value="{t["id"]}"', menu)
 
-    def test_strategies_and_moves_live_in_cards_not_in_the_layers_menu(self):
+    def test_strategies_and_moves_live_in_cards_not_in_a_menu(self):
         m = qmap.load()
         with tempfile.TemporaryDirectory() as tmp:
             qmap.build_index(m, Path(tmp))
@@ -938,7 +938,7 @@ class PageTests(unittest.TestCase):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
         (world,) = self.browser('--hash', '#layers=site,papers&news=0', '--eval', wait + '''
           const zoomed = quantumMap.badges(); quantumMap.setView(50500, 21500, 9); await quantumMap.idle();
-          return {zoomed, deep: quantumMap.badges(), hash: location.hash, boxes: [...document.querySelectorAll('.qmap-layers input:not([name=thread])')].map(b => b.checked),
+          return {zoomed, deep: quantumMap.badges(), hash: location.hash, boxes: [...document.querySelectorAll('.qmap-progress input')].map(b => b.checked),
                   sections: [...document.querySelectorAll('.qmap-sec')].map(d => d.open),
                   data: await (await fetch('quantum-map/layers.json')).json()};''')
         chapters = {}
@@ -956,7 +956,7 @@ class PageTests(unittest.TestCase):
         self.assertTrue(all(m.places[pid]['kind'] in ('continent', 'subfield') for pid in world['zoomed']['news']))
         self.assertEqual(world['deep']['news'], total['news'])  # at zoom 9 every place shows
         self.assertIn('layers=courses,news,research,tools&news=0', world['hash'])
-        self.assertEqual(world['boxes'], [False])  # only What I have learned stays in the Layers menu
+        self.assertEqual(world['boxes'], [False])  # What I have learned, in the Courses panel, is off
         self.assertEqual(world['sections'], [True, True, True, True])  # the section buttons show the layers that are on
         (card,) = self.browser('--hash', '#place=quantum-error-correction', '--eval', wait + '''
           const heads = [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent);
@@ -984,13 +984,37 @@ class PageTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')
+    def test_the_courses_panel_holds_progress_and_threads_and_there_is_no_layers_menu(self):
+        wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
+        (r,) = self.browser('--eval', wait + '''
+          const menu = !!document.querySelector('.qmap-layers');
+          const sec = document.querySelector('.qmap-sec[data-layer=courses]');
+          sec.querySelector('summary').click(); await new Promise(r => setTimeout(r, 200));
+          const progress = sec.querySelector('.qmap-progress input');
+          progress.click(); await new Promise(r => setTimeout(r, 200));
+          const both = quantumMap.layers();
+          progress.click(); await new Promise(r => setTimeout(r, 200));
+          const after = quantumMap.layers();
+          const thread = sec.querySelector('.qmap-threads input[name=thread]');
+          thread.click(); await new Promise(r => setTimeout(r, 200));
+          return {menu, both, after, open: sec.open, threads: quantumMap.threads(), first: thread.value,
+                  types: !!document.querySelector('.qmap-directory .qmap-types')};''')
+        self.assertFalse(r['menu'])
+        self.assertEqual(sorted(r['both']), ['courses', 'progress'])  # learned places join the course layer
+        self.assertEqual(r['after'], ['courses'])                     # and leave it open when turned off
+        self.assertTrue(r['open'])
+        self.assertEqual(r['threads'], [r['first']])
+        self.assertTrue(r['types'])                                   # the key to topic types is in the browse panel
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
     def test_threads_draw_as_rivers_and_appear_on_cards_and_their_own_panel(self):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
         m = qmap.load()
         ids = [t['id'] for t in m.threads]
         (drawn,) = self.browser('--hash', '#threads=' + ','.join(ids), '--eval', wait + '''
           return {on: quantumMap.threads(), stations: quantumMap.stations(), hash: location.hash,
-                  boxes: [...document.querySelectorAll('.qmap-layers input[name=thread]')].map(b => b.checked)};''')
+                  boxes: [...document.querySelectorAll('.qmap-threads input[name=thread]')].map(b => b.checked)};''')
         self.assertEqual(drawn['on'], ids)
         self.assertEqual(drawn['boxes'], [True] * len(ids))
         self.assertIn('threads=' + ','.join(ids), drawn['hash'])

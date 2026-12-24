@@ -904,7 +904,7 @@
     if (write) writeHash(true);
     request();
   }
-  const layerBoxes = [...host.querySelectorAll('.qmap-layers input:not([name=thread])')];
+  const layerBoxes = [...document.querySelectorAll('.qmap-progress input')];   // What I have learned, in the Courses panel
   // The site's sections at the top right: opening one shows its layer, alone, and its panel; closing it hides both.
   const sections = [...document.querySelectorAll('.qmap-sec')];  // in the page's top bar, above the map
   for (const sec of sections) sec.addEventListener('toggle', () => {
@@ -913,7 +913,8 @@
     const keep = layers.has('progress') ? ['progress'] : [];
     setLayers(sec.open ? [...keep, layer] : [...layers].filter(l => l !== layer));
   });
-  for (const box of layerBoxes) box.addEventListener('change', () => setLayers(layerBoxes.filter(b => b.checked).map(b => b.value)));
+  for (const box of layerBoxes) box.addEventListener('change', () =>   // turns its own layer on or off, leaving the section's
+    setLayers(box.checked ? [...layers, box.value] : [...layers].filter(l => l !== box.value)));
   function setLearned(id, on) {
     if (on) learned.add(id); else learned.delete(id);
     localStorage.setItem('quantum-map-learned', JSON.stringify([...learned].sort()));
@@ -1001,7 +1002,7 @@
     if (write) writeHash(true);
     request();
   }
-  const threadBoxes = [...host.querySelectorAll('.qmap-layers input[name=thread]')];
+  const threadBoxes = [...document.querySelectorAll('.qmap-threads input[name=thread]')];   // in the Courses panel
   for (const box of threadBoxes) box.addEventListener('change', () => setThreads(threadBoxes.filter(b => b.checked).map(b => b.value)));
   function swatch(t) {
     const n = el('span', {className: 'qmap-swatch qmap-thread', ariaHidden: 'true'});
