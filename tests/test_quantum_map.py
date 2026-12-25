@@ -703,6 +703,10 @@ class DatasetTests(unittest.TestCase):
             self.assertIn(new, ids)
             self.assertNotIn(old, ids)
         self.assertIn(version, doc)
+        for data in (places, geography, former):                             # every file carries its licence
+            self.assertEqual(data['license'], 'https://creativecommons.org/licenses/by/4.0/')
+        self.assertIn('rel="license"', doc)
+        self.assertIn('"@type": "Dataset"', doc)
 
 
 class PageTests(unittest.TestCase):

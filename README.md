@@ -68,4 +68,5 @@ to update its content, see [MAINTAINING.md](MAINTAINING.md).
 
 ## License
 
-[Apache License 2.0](LICENSE).
+The code is under the [Apache License 2.0](LICENSE). The quantum map's dataset, published at
+`/quantum-map/data/`, is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
