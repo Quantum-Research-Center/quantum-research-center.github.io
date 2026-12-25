@@ -779,3 +779,10 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Every source checked against Crossref; author lists confirmed there. `place` gave positions to the 14 only; no existing place moved. Twin-field QKD lies on the outer ring of Quantum communication, five prerequisite steps out.
 - Track L: 2610.35838 (tripartite sources) → Network nonlocality (was Bell inequalities); 2611.20866 (randomized routing) → also Network nonlocality.
 - Checked by eye: the region at z4 around Quantum networks and around Twin-field QKD; the 14 place pages render at 1300 and 390 px with no problems.
+
+## 2026-12-25 — Quantum matter and fields › Quantum chemistry; DMRG
+- Expansion, Quantum chemistry (18 places before): six topics, Basis sets (Boys 1950; Dunning 1989), Møller–Plesset perturbation theory (1934), Multireference methods (CASSCF, Roos, Taylor and Siegbahn 1980), Hückel method (1931), Fermion-to-qubit mappings (Bravyi and Kitaev 2002; Seeley, Richard and Love 2012) and Quantum algorithms for chemistry (Aspuru-Guzik et al. 2005; McArdle et al. 2020; Bauer et al. 2020); two concepts, Electron correlation and Chemical accuracy; and five results: Kohn–Sham equations (1965), Molecular energies by phase estimation, FeMoco resource estimates (Reiher et al. 2017; Lee et al. 2021), No evidence yet of exponential advantage for ground states (Lee et al. 2023) and Vibronic spectra by boson sampling (Huh et al. 2015).
+- Expansion, Many-body physics: Density-matrix renormalization group (White 1992; Chan and Sharma 2011), missing until now although Matrix product states named it.
+- Sources checked against Crossref, the 1931, 1989 and 2015 papers by DOI; the two concepts cite Szabo and Ostlund and Helgaker, Jørgensen and Olsen. `place` gave positions to the 14 only; no existing place moved.
+- Track L: no paper or article is about these places yet.
+- Checked by eye: the region at z4; the 14 place pages render at 1300 and 390 px with no problems.
