@@ -533,6 +533,18 @@
   // The courses layer counts chapters at their places, or, with one course chosen, draws that course as a path.
   const courseBox = document.getElementById('qmap-course');
   let course = '';
+  // The Research panel names every project drawn on the map; choosing one opens its card and frames its places, as
+  // clicking its area does. The line under each name says how many places it works on, and in which fields.
+  function fillProjects() {
+    const list = document.getElementById('qmap-projects');
+    if (!list || !layerData) return;
+    list.replaceChildren(...(layerData.projects || []).map(p => {
+      const fields = [...new Set(p.s.map(id => index.byId.get(id)).filter(Boolean).map(e => continents[e.c].name))];
+      return el('li', {}, el('button', {type: 'button', className: 'qmap-link', textContent: p.t,
+        onclick: () => openProject(p.id, {fly: true})}),
+        el('span', {textContent: `${p.s.length} place${p.s.length === 1 ? '' : 's'} · ${fields.join(', ')}`}));
+    }));
+  }
   function fillCourses() {
     if (!courseBox || courseBox.options.length > 1 || !layerData) return;
     for (const c of layerData.courses || []) courseBox.append(el('option', {value: c.id, textContent: c.t}));
@@ -622,7 +634,7 @@
   const learned = new Set(JSON.parse(localStorage.getItem('quantum-map-learned') || '[]'));
   function loadLayers() {
     if (!layering) layering = Promise.all([loadIndex(), fetch(at(`layers.json?v=${meta.version}`)).then(r => r.json())])
-      .then(([, d]) => { layerData = d; fillCourses(); if (course) setCourse(course, false); rollups.clear(); request(); });
+      .then(([, d]) => { layerData = d; fillCourses(); fillProjects(); if (course) setCourse(course, false); rollups.clear(); request(); });
     return layering;
   }
   function rollup(z) {

@@ -2419,6 +2419,57 @@ def svg_text(text):
     return html.escape(text, quote=False)
 
 
+def projects_figure(m, ref, anchor=lambda repo: '#' + repo):
+    """The projects page's figure: one small map per project on the quantum map, the six fields faint and the
+    project drawn as on the map's research layer, a dashed area round each group of nearby places it works on, the
+    groups joined by a dotted line. The name under each map leads to the project's entry on the page (anchor); each
+    dot links to its place's page (ref). Returns '' when no project is on the map."""
+    projects = list(projects_on_map(m).values())
+    fields = [c['id'] for c in m.world if len(m.places[c['id']].get('coastline') or []) >= 3]
+    if not projects or not fields:
+        return ''
+    pts = [q for f in fields for q in m.places[f]['coastline']]
+    x0, x1 = min(a for a, _ in pts), max(a for a, _ in pts)
+    y0, y1 = min(b for _, b in pts), max(b for _, b in pts)
+    W, pad = 220, 6
+    k = (W - 2 * pad) / max(x1 - x0, 1)
+    H = round((y1 - y0) * k + 2 * pad)
+    at = lambda q: ((q[0] - x0) * k + pad, (q[1] - y0) * k + pad)
+    ground = []
+    for f in fields:
+        colour = field_colour(m, f)
+        d = 'M' + 'L'.join(f'{a:.1f} {b:.1f}' for a, b in map(at, m.places[f]['coastline'])) + 'Z'
+        ground.append(f'<path class="shore" d="{d}" style="fill:{colour};stroke:{colour}"><title>{svg_text(m.places[f]["name"])}</title></path>')
+    tiles = []
+    for p in projects:
+        xy = {x: at(m.places[x]['pos']) for x in p['s']}
+        groups = []   # places closer than 24 px on the tile form one group, as on the map
+        for x, q in xy.items():
+            near = [g for g in groups if any(math.dist(q, xy[y]) < 24 for y in g)]
+            merged = [y for g in near for y in g] + [x]
+            groups = [g for g in groups if g not in near] + [merged]
+        marks, centres = [], []
+        for g in groups:
+            cx = sum(xy[y][0] for y in g) / len(g); cy = sum(xy[y][1] for y in g) / len(g)
+            r = max([math.dist((cx, cy), xy[y]) for y in g] + [0]) + 7
+            centres.append((cx, cy))
+            marks.append(f'<circle class="area" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"/>')
+        if len(centres) > 1:
+            marks.insert(0, '<path class="join" d="M' + 'L'.join(f'{a:.1f} {b:.1f}' for a, b in centres) + '"/>')
+        for x, (a, b) in xy.items():
+            marks.append(f'<a href="{ref(x)}"><title>{svg_text(m.places[x]["name"])}</title>'
+                         f'<circle class="place" cx="{a:.1f}" cy="{b:.1f}" r="2.6"/></a>')
+        fields_of = sorted({m.places[m.continent(x)]['name'] for x in p['s']})
+        tiles.append(f'<figure class="project-tile"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(p["t"])}: '
+                     f'{len(p["s"])} places in {html.escape(", ".join(fields_of))}">' + ''.join(ground + marks) + '</svg>'
+                     f'<figcaption><a href="{anchor(p["id"])}">{svg_text(p["t"])}</a>'
+                     f'<span>{len(p["s"])} place{"s" if len(p["s"]) != 1 else ""} · {svg_text(", ".join(fields_of))}</span></figcaption></figure>')
+    caption = ('Each project on the quantum map, drawn as the map draws it: a dashed area round the places it works on. '
+               'A name leads to the project below; a dot to the place it marks.')
+    return (f'<figure class="projects-figure"><div class="projects-grid">' + ''.join(tiles)
+            + f'</div><figcaption>{caption}</figcaption></figure>')
+
+
 def field_colour(m, pid):
     return f"var({m.places[m.continent(pid)].get('colour', '--ink')})"
 

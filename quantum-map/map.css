@@ -201,8 +201,26 @@ header.site-bar .qmap-top:has(.qmap-sec[open]) > a.qmap-home:not(:hover) { color
 .qmap-tree-pin { flex: none; width: 14px; height: 14px; margin: 0; padding: 0; border: 2px solid var(--blue-strong); border-radius: 50%;
   background: var(--card); cursor: pointer; align-self: center; }
 .qmap-tree-pin:hover, .qmap-tree-pin:focus-visible { background: var(--blue-strong); }
-.qmap-seclinks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0 !important; }
-.qmap-seclinks a, .qmap-course-info a { color: var(--blue-strong); font-weight: 500; }
+.qmap-course-info a { color: var(--blue-strong); font-weight: 500; }
+/* Each section's panel: a key that shows the mark the layer puts on the map, with what it counts; the layer's
+   controls; then the section's pages, one per line with what each holds. Parts are set apart by hairlines. */
+.qmap-top .qmap-sec > .qmap-secpanel { padding: 14px 16px 12px; }
+.qmap-legend { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; }
+.qmap-top .qmap-sec > .qmap-secpanel .qmap-legend p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+.qmap-key { flex: none; margin-top: 1px; overflow: visible; }
+.qmap-key circle, .qmap-key path { fill: var(--qmap-sec-colour); }
+.qmap-key text { font: 700 10px var(--sans); text-anchor: middle; fill: var(--card); }
+.qmap-key circle.area { fill: color-mix(in srgb, var(--qmap-sec-colour) 14%, transparent); stroke: var(--qmap-sec-colour); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+.qmap-top .qmap-sec > .qmap-secpanel .qmap-seclinks { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
+.qmap-seclinks li { display: flex; flex-direction: column; padding: 3px 0; line-height: 1.35; }
+.qmap-seclinks a { color: var(--blue-strong); font-weight: 500; text-decoration: none; }
+.qmap-seclinks a:hover { text-decoration: underline; }
+.qmap-seclinks span, .qmap-projects span { font-size: 12px; color: var(--muted); }
+.qmap-top .qmap-sec > .qmap-secpanel .qmap-sec-sub { margin: 12px 0 4px; padding-top: 10px; border-top: 1px solid var(--line); font: 600 11px/1.4 var(--sans);
+  letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.qmap-projects { list-style: none; margin: 0; padding: 0; }
+.qmap-projects li { display: flex; flex-direction: column; align-items: flex-start; padding: 3px 0; line-height: 1.35; }
+.qmap-projects .qmap-link { font-weight: 500; color: var(--violet); }
 .qmap-controls { top: auto; }
 
 .qmap-top .qmap-sec[data-layer="courses"] > .qmap-secpanel { width: min(400px, calc(100vw - 24px)); }
@@ -266,3 +284,4 @@ html[data-theme=dark] .qmap { --qmap-type-area: #cf6872; --qmap-type-method: #00
 .qmap-type-principle { fill: var(--qmap-type-principle); }
 .qmap-card .qmap-field-head { margin: 8px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .qmap-card p.summary + p { margin-top: 10px; }
+.qmap-top .qmap-sec > .qmap-secpanel .qmap-sec-sub:has(+ .qmap-projects:empty) { display: none; }

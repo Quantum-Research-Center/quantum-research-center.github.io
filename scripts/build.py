@@ -255,22 +255,41 @@ def move_section_fronts(outputs,url):
 THEOREM_HOME='research/theorem-of-the-day/index.html'
 THEOREM_SECTIONS=[('statement','The theorem'),('proof','The proof'),('discovery','New result'),('check','Worked check')]
 def render_projects(book,page):
-    """research/projects/index.html: the organization's project repositories, each with its website when it has one."""
-    body=(site_crumbs('research/projects/index.html','Projects')+
-          '<header class="title-page"><p class="kicker">Research projects</p><h1>Projects</h1><p class="subtitle">Interactive maps and guides developed at the Center. Each project lives in its own open repository and is published on this site under its name.</p></header>'
-          '<section id="projects"><h2>The projects</h2>')
-    for project in book['projects']:
+    """research/projects/index.html: the organization's project repositories. The page leads with where the projects
+    work on the quantum map (quantum-map/build.py, projects_figure), then each project with the places it works on,
+    its website and its repository; projects on no place of the map follow under their own heading."""
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('quantum_map_build',ROOT/'quantum-map/build.py')
+    qmap=importlib.util.module_from_spec(spec);spec.loader.exec_module(qmap)
+    m=qmap.load()
+    place_page=lambda pid:f'../../quantum-map/places/{pid}.html'
+    figure=qmap.projects_figure(m,place_page)
+    on_map=qmap.projects_on_map(m)
+    def entry(project):
         repo=project['repo']
         if not re.fullmatch(r'[A-Za-z0-9._-]+',repo):raise ValueError('Unsupported repository name: '+repo)
-        body+='<section class="research-project"><h3>'+esc(project['title'])+'</h3>'
-        if project.get('question'):body+='<p><strong>Question:</strong> '+esc(project['question'])+'</p>'
-        if project.get('description'):body+='<p>'+esc(project['description'])+'</p>'
-        if project.get('status'):body+='<p class="contribution-meta">'+esc(project['status'])+'</p>'
+        out=f'<section class="research-project" id="{esc(repo)}"><h3>'+esc(project['title'])+'</h3>'
+        if project.get('question'):out+='<p class="project-question">'+esc(project['question'])+'</p>'
+        if project.get('description'):out+='<p>'+esc(project['description'])+'</p>'
+        if repo in on_map:
+            out+=('<p class="project-places"><span class="project-places-head">Works on</span> '+''.join(
+                f'<a href="{place_page(pid)}"><span class="dot" style="background:{qmap.field_colour(m,pid)}"></span>{esc(m.places[pid]["name"])}</a>'
+                for pid in on_map[repo]['s'])+'</p>')
+        if project.get('status'):out+='<p class="contribution-meta">'+esc(project['status'])+'</p>'
         links=([('Open the project',f"{book['site']}/{repo}/")] if project.get('website') else [])+[('Repository on GitHub',f"{book['org']}/{repo}")]
-        body+='<ul class="contribution-outputs">'+''.join(f'<li><a href="{esc(url)}">{label}</a></li>' for label,url in links)+'</ul></section>'
-    body+='</section>'
-    page('research/projects/index.html','Projects',body,[('projects','The projects')],
-         description='Interactive maps and guides developed at the Quantum Research Center, each with its website and open repository.')
+        return out+'<ul class="contribution-outputs">'+''.join(f'<li><a href="{esc(url)}">{label}</a></li>' for label,url in links)+'</ul></section>'
+    mapped=[p for p in book['projects'] if p['repo'] in on_map]
+    other=[p for p in book['projects'] if p['repo'] not in on_map]
+    body=(site_crumbs('research/projects/index.html','Projects')+
+          '<header class="title-page"><p class="kicker">Research projects</p><h1>Projects</h1><p class="subtitle">Interactive maps and guides developed at the Center, each in its own open repository and published on this site under its name.</p></header>'
+          +figure+'<section id="projects"><h2>On the quantum map</h2>'+''.join(entry(p) for p in mapped)+'</section>')
+    sections=[('projects','On the quantum map')]
+    if other:
+        body+=('<section id="other-projects"><h2>Outside the map</h2><p>Projects that work on no place of the quantum map yet, '
+               'or on subjects outside it.</p>'+''.join(entry(p) for p in other)+'</section>')
+        sections.append(('other-projects','Outside the map'))
+    page('research/projects/index.html','Projects',body,sections,
+         description='Interactive maps and guides developed at the Quantum Research Center, shown at the places of the quantum map they work on, each with its website and open repository.')
 
 
 def theorem_date(value):
