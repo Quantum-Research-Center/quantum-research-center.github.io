@@ -27,3 +27,26 @@
  .qp-running .qp-pulse{animation:qp-pulse-ring 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
  .qp-running .qp-flow{animation:qp-flow-dot 1.4s ease-in-out infinite}
 }
+
+/* Interactive random practice generator in Section 1.5. */
+.qp-practice-card{background:#fff;border:1px solid var(--line,#dce3ea);border-radius:6px;padding:14px 16px;font:14px/1.6 var(--sans);color:var(--ink,#272c30)}
+.qp-practice-tag{display:inline-block;font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--accent,#225c66);background:rgba(34,92,102,.1);padding:3px 8px;border-radius:999px;margin-bottom:8px}
+.qp-practice-prompt{margin:0 0 10px;font-size:14.5px}
+.qp-practice-q{margin:0 0 10px;font-weight:600}
+.qp-practice-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0 12px}
+.qp-practice-choices button{text-align:left;padding:8px 11px;border-radius:5px;border:1px solid var(--line,#cbd5d1);background:#f9fbfb;color:var(--ink,#272c30);font:13.5px/1.4 var(--sans);cursor:pointer}
+.qp-practice-choices button:hover{border-color:var(--accent,#225c66)}
+.qp-practice-choices button.is-correct{background:#eaf4ee;border-color:#347449;color:#1e5130!important}
+.qp-practice-choices button.is-wrong{background:#f6ebe3;border-color:#b27142;color:#8a4a20!important}
+.qp-practice-feedback{margin:6px 0 10px;font-weight:600;min-height:1.4em}
+.qp-practice-feedback.ok{color:#2c663f}
+.qp-practice-feedback.no{color:#8a4a20}
+.qp-practice-box{margin:8px 0 0;padding:10px 12px;border-radius:5px;background:#f7f9fa;border-left:3px solid var(--accent,#225c66);font-size:13.5px}
+.qp-practice-box p{margin:4px 0}
+
+/* Interactive clickable dots in Section 1.7 history timeline. */
+.qp-dot-btn{cursor:pointer;outline:none}
+.qp-dot-btn .qp-dot-core{transition:transform .18s ease}
+.qp-dot-btn:hover .qp-dot-core,.qp-dot-btn:focus-visible .qp-dot-core,.qp-dot-btn.is-active .qp-dot-core{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}
+.qp-dot-btn .qp-dot-ring{opacity:0;transition:opacity .18s ease}
+.qp-dot-btn:hover .qp-dot-ring,.qp-dot-btn:focus-visible .qp-dot-ring,.qp-dot-btn.is-active .qp-dot-ring{opacity:1}

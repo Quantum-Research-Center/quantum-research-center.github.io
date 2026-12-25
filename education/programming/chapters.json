@@ -28,10 +28,6 @@
     "title": "A Complete Quantum Program (Hello World)",
     "number": "1.4",
     "subsections": [
-     "1. Ideal circuit",
-     "2. Hardware-specific transpilation",
-     "3. Execute on a simulator or quantum processor",
-     "4. Analyze the results",
      "Practical problems (NISQ: Noisy Intermediate-Scale Quantum)"
     ]
    },
@@ -42,7 +38,8 @@
     "subsections": [
      "A Quantum Die",
      "Two Independent Quantum Dice",
-     "Connected (Entangled) Dice"
+     "Connected (Entangled) Dice",
+     "Practice: Model a System as Quantum"
     ]
    },
    {
