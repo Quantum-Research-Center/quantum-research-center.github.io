@@ -5,24 +5,20 @@
      Check each, move chapter ids onto the sections that teach them, and remove ids from narrative steps. -->
 
 ## 1 Quantum Algorithmic Thinking {quantum-algorithms}
-### 1.1 Defining the Problem
-#### 1.1.1 Inputs, promises, and desired outputs§
-#### 1.1.2 Decision, search, estimation, and sampling§
-### 1.2 Specifying Access
-#### 1.2.1 Classical data, quantum states, and oracles§
-#### 1.2.2 Available operations and hidden preparation costs§
-### 1.3 Designing Interference
-#### 1.3.1 Encoding the property that matters§
-#### 1.3.2 Removing records that prevent cancellation§
-### 1.4 Constructing the Readout
-#### 1.4.1 Distinguishable answers and measurement§
-#### 1.4.2 Success probability, precision, and repetition§
-### 1.5 Establishing an Advantage
-#### 1.5.1 Correctness for a family of inputs§
-#### 1.5.2 Classical baselines and complete resource costs§
-### 1.6 Combining Techniques
-#### 1.6.1 Deutsch’s algorithm as a design case study§
-#### 1.6.2 From reusable constructions to new algorithms§
+### 1.1 Anatomy of a Quantum Algorithm
+#### 1.1.1 The six-stage scheme§
+#### 1.1.2 Elements of quantum computation§
+#### 1.1.3 Universal gate sets§ {universal-gate-sets}
+### 1.2 The Three Coherent Engines
+#### 1.2.1 Structure and symmetry: phases and the Fourier transform§ {quantum-fourier-transform}
+#### 1.2.2 Geometry and amplification: reflections and quantum walks§ {quantum-walks}
+#### 1.2.3 Linear algebra as a circuit: block encodings and polynomial transforms§ {block-encoding}
+### 1.3 Beyond Ideal Circuits: Heuristics and Feedback
+#### 1.3.1 Variational circuits and adaptive measurement§ {variational-quantum-circuits}
+#### 1.3.2 How algorithms are built by composition§
+### 1.4 What Makes a Quantum Advantage Real {quantum-advantage}
+#### 1.4.1 Access contracts, hidden costs, and repetition§
+#### 1.4.2 Input families, promises, and classical baselines§
 
 ## 2 Coherent Computation {reversible-computation}
 ### 2.1 Reversible Evaluation

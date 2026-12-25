@@ -7,74 +7,54 @@
   "sections": [
    {
     "id": "section-1-1",
-    "title": "Contents",
+    "title": "Core Elements of a Programming Language",
     "number": "1.1",
     "subsections": []
    },
    {
     "id": "section-1-2",
-    "title": "Quantum Programming",
+    "title": "Contrasting Classical and Quantum Programming",
     "number": "1.2",
     "subsections": []
    },
    {
     "id": "section-1-3",
-    "title": "Languages",
+    "title": "Quantum Languages and SDKs",
     "number": "1.3",
     "subsections": []
    },
    {
     "id": "section-1-4",
-    "title": "History",
+    "title": "A Complete Quantum Program (Hello World)",
     "number": "1.4",
-    "subsections": []
-   },
-   {
-    "id": "section-1-5",
-    "title": "Structure of Quantum programming",
-    "number": "1.5",
     "subsections": [
+     "1. Ideal circuit",
+     "2. Hardware-specific transpilation",
+     "3. Execute on a simulator or quantum processor",
+     "4. Analyze the results",
      "Practical problems (NISQ: Noisy Intermediate-Scale Quantum)"
     ]
    },
    {
+    "id": "section-1-5",
+    "title": "A Physical Intuition: Quantum Dice",
+    "number": "1.5",
+    "subsections": [
+     "A Quantum Die",
+     "Two Independent Quantum Dice",
+     "Connected (Entangled) Dice"
+    ]
+   },
+   {
     "id": "section-1-6",
-    "title": "Types of applications",
+    "title": "The Four Postulates of Quantum Mechanics",
     "number": "1.6",
     "subsections": []
    },
    {
     "id": "section-1-7",
-    "title": "About the Course",
+    "title": "History, Applications, and Course Roadmap",
     "number": "1.7",
-    "subsections": []
-   },
-   {
-    "id": "section-1-8",
-    "title": "Qiskit",
-    "number": "1.8",
-    "subsections": []
-   },
-   {
-    "id": "section-1-9",
-    "title": "Toy Example",
-    "number": "1.9",
-    "subsections": [
-     "A Quantum die",
-     "Two Quantum Dice",
-     "Connected Dice"
-    ]
-   },
-   {
-    "id": "section-1-10",
-    "title": "Quantum description",
-    "number": "1.10",
-    "subsections": []
-   },
-   {
-    "id": "section-1-11",
-    "title": "Quantum Mechanics",
-    "number": "1.11",
     "subsections": []
    }
   ],

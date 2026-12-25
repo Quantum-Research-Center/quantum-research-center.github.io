@@ -26,6 +26,7 @@ COURSE = Course(book_key='qp', search_prompt='Search the course outline.',
     lesson_note='This chapter reproduces a lecture notebook. Every code cell was run with the pinned versions in TESTING.md, and its output is shown below it; the notebook itself can be downloaded at the top of the chapter.',
     draft_note=' are lecture notebooks with their code outputs.',
     styles=('assets/notebook.css',),
+    scripts=('assets/animations.js',),
 )
 
 if __name__ == '__main__':

@@ -197,6 +197,7 @@
  "Symmetric Trotter formula": "The step e^{−iδA/2}e^{−iδB}e^{−iδA/2}, whose error over r steps is O(t³/r²).",
  "Szegedy walk": "The quantum walk W = R_B R_A built from two reflections determined by a Markov chain’s transition probabilities.",
  "T gate": "The single-qubit gate diag(1, e^{iπ/4}). In many fault-tolerant schemes it is far more expensive than Clifford gates, so T count is a key cost measure.",
+ "Universal gate set": "A fixed family of elementary gates from which any n-qubit unitary can be built exactly (for continuous sets) or approximated to arbitrary precision ε (for finite sets such as Clifford + T).",
  "Threshold search": "Amplified search for an item whose value is below a given threshold, used as a step in minimum finding.",
  "Time–space tradeoff": "Reducing the number of stored intermediate values by recomputing them when needed, at the cost of more gates.",
  "Toffoli count": "The number of Toffoli gates in a circuit, a common cost measure for reversible arithmetic in fault-tolerant settings.",

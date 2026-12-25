@@ -1,8 +1,8 @@
 {
   "01-quantum-algorithmic-thinking": [
-    "Every quantum algorithm begins with a precise specification of the computational problem, the input access model, the target output, and the allowed failure probability \\(\\varepsilon\\).",
-    "Superposition alone does not solve problems; quantum advantage comes from steering amplitudes through unitary transformations so wrong branches cancel by destructive interference while target branches reinforce.",
-    "Honest resource accounting tracks oracle queries, two-qubit gate count, circuit depth, ancilla workspace, and classical pre- or post-processing separately."
+    "Superposition alone is not parallelism: an \\(n\\)-qubit register spans \\(2^n\\) dimensions, but measurement yields only \\(n\\) bits unless phase encoding, uncomputation, and basis rotation concentrate amplitude on the answer.",
+    "Nearly all quantum algorithms compose three coherent engines—Fourier structure (Ch. 2–4), reflection geometry and walks (Ch. 5–6), and block-encoded operator polynomials (Ch. 7–9)—extended by variational heuristics and adaptive measurement (Ch. 10–11).",
+    "A quantum advantage is real only over a scaling input family under an explicit access contract, full resource and repetition accounting, and a fair classical baseline."
   ],
   "02-coherent-computation": [
     "Any classical circuit can be made reversible using Toffoli gates and clean ancilla qubits so that \\(|x,0,0\\rangle \\mapsto |x,w(x),f(x)\\rangle\\) preserves quantum coherence across superpositions.",

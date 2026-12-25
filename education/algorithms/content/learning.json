@@ -1,17 +1,16 @@
 {
  "01-quantum-algorithmic-thinking": {
-  "purpose": "Learn the design process that the whole course follows: state the problem and access, encode the property, engineer interference, construct the readout, prove correctness, and account for resources.",
+  "purpose": "Map the entire landscape of quantum algorithms: why interference is the engine, how Chapters 2–11 organize into composable techniques, and what makes a quantum advantage real.",
   "before": "Use amplitudes, Hadamard gates, reversible oracles \\(U_f\\), measurement probabilities, and global versus relative phase, as developed in Quantum Computing.",
   "outcomes": [
-   "State a computational problem with its input family, promise, output type, and success criterion.",
-   "Distinguish coherent oracle access from classical data and identify which related operations are separate assumptions.",
-   "Derive the output amplitudes of the Deutsch circuit and explain why a target record destroys interference.",
-   "Compute the effect of repetition on decision and estimation tasks.",
-   "Separate a fixed-size query separation from an asymptotic or end-to-end advantage."
+   "Explain why superposition alone is not parallelism and how phase kickback, clean workspace, and basis rotation produce interference.",
+   "Distinguish the course’s three coherent algorithmic engines—Fourier structure, reflection geometry, and block-encoded operator polynomials—and its variational and adaptive frontiers.",
+   "Show how named algorithms (phase estimation, amplitude estimation, QSVT, Shor) arise by composing reusable techniques.",
+   "Audit any claimed quantum speedup for access contracts, data-loading costs, repetition overhead, promises, and classical baselines."
   ],
-  "example": "Deutsch’s problem: decide whether a hidden one-bit function has equal outputs, using one coherent query. The same design is then extended to the n-bit Deutsch–Jozsa family.",
-  "limits": "All gates and oracles are ideal. Query counts exclude oracle construction. The Deutsch–Jozsa separation is exact and worst-case; it disappears against bounded-error classical algorithms.",
-  "next": "the Coherent Computation chapter builds clean coherent subroutines: function evaluations that leave the answer and restore their scratch space, so that temporary records do not block interference.",
+  "example": "Deutsch’s problem as a three-move microcosm of interference, followed by the big-picture map of Chapters 2–11.",
+  "limits": "All gates and oracles are ideal. Query counts exclude oracle construction and data loading. The Deutsch–Jozsa separation holds for exact deterministic queries and vanishes under bounded error.",
+  "next": "the Coherent Computation chapter builds the first pillar: reversible subroutines that compute classical logic and uncompute scratch space cleanly.",
   "exercises": [
    {
     "kind": "Quick check",
@@ -21,7 +20,7 @@
      "For balanced functions, compute the state after the Hadamard."
     ],
     "answer": "For the two constant functions the target is the same on both branches, the input returns to \\(\\ket0\\), and the output 0 is correct with certainty. For the two balanced functions the target records the input, and the outcome is a fair coin. So only the constant functions are handled correctly.",
-    "review": "topic-1-3-2"
+    "review": "topic-1-1-2"
    },
    {
     "kind": "Quick check",
@@ -31,7 +30,7 @@
      "\\((-\\ket0+\\ket1)/\\sqrt2=-\\ket-\\)."
     ],
     "answer": "After the Hadamards the state is \\(\\ket+\\ket-\\). The query multiplies the \\(\\ket0\\) branch by \\((-1)^{1}=-1\\) and leaves the \\(\\ket1\\) branch alone, giving \\(\\frac{-\\ket0+\\ket1}{\\sqrt2}\\ket-=-\\ket-\\ket-\\). The final Hadamard maps \\(\\ket-\\) to \\(\\ket1\\), so the state is \\(-\\ket1\\ket-\\) and the input reads \\(1=d\\) with certainty, as it should for a balanced function. The factor \\(-1=(-1)^{f(0)}\\) multiplies the whole state: it is a global phase and changes no probability, which is why the circuit cannot tell \\(f(x)=1\\oplus x\\) from \\(f(x)=x\\).",
-    "review": "topic-1-3-1"
+    "review": "topic-1-1-2"
    },
    {
     "kind": "Quick check",
@@ -41,7 +40,7 @@
      "For (c), try computing \\(f(x)\\) into a fresh qubit, using it, and computing it again."
     ],
     "answer": "(a) Free: coherent access is exactly the assumption that one use acts linearly on superpositions. (b) Free for this oracle, because \\(U_f^2=I\\), so \\(U_f^{-1}=U_f\\); for a general sealed unitary the inverse would be a separate assumption. (c) Buildable at a price: compute \\(f(x)\\) into a fresh qubit \\(\\ket0\\) with one query, apply a Toffoli gate controlled on the control qubit and that fresh qubit with the real target as its target, then query again to return the fresh qubit to \\(\\ket0\\). The cost is two queries and one extra qubit; it works because this oracle has no troublesome global phase. (d) Not available: no procedure copies an unknown state, so a second copy needs a second preparation and a second query.",
-    "review": "topic-1-2-2"
+    "review": "topic-1-4-1"
    },
    {
     "kind": "Worked problem",
@@ -51,7 +50,7 @@
      "Six inputs contribute +1 and two contribute −1."
     ],
     "answer": "The amplitude is (6 − 2)/8 = 1/2, so the all-zero outcome has probability 1/4. The function is neither constant nor balanced, so it lies outside the promise; the specification requires nothing on it, and the circuit's output carries no guaranteed meaning.",
-    "review": "topic-1-5-1"
+    "review": "topic-1-2-1"
    },
    {
     "kind": "Worked problem",
@@ -61,7 +60,7 @@
      "The sum is \\(4\\) when every term is \\(+1\\) and \\(0\\) when half the terms are \\(-1\\)."
     ],
     "answer": "For \\(f(x)=x_1\\oplus x_2=x\\cdot 11\\), the exponent is \\(x\\cdot(11\\oplus z)\\). When \\(z=11\\) every term is \\(+1\\) and the amplitude is \\(1\\); for any other \\(z\\) the string \\(11\\oplus z\\) is nonzero, exactly half the four inputs give \\(-1\\), and the amplitude is \\(0\\). The circuit outputs \\(11\\) with certainty. For \\(f(x)=1\\oplus x_1\\), the exponent is \\(1+x\\cdot(10\\oplus z)\\), so the outcome \\(10\\) has amplitude \\(-1\\) and all others \\(0\\). Both functions are balanced and both give a nonzero string, as the promise problem requires. But more is true: whenever \\(f(x)=a\\cdot x\\) (possibly complemented), the circuit returns \\(a\\) itself. That observation is the Bernstein–Vazirani algorithm developed in the Phase Encoding chapter.",
-    "review": "topic-1-5-1"
+    "review": "topic-1-2-1"
    },
    {
     "kind": "Worked problem",
@@ -71,7 +70,7 @@
      "Use \\((1-p)^R\\le e^{-pR}\\)."
     ],
     "answer": "With \\(q=3/4\\), \\(\\Pr[\\ge3\\text{ correct}]=\\binom53q^3(1-q)^2+\\binom54q^4(1-q)+q^5=\\frac{270+405+243}{1024}=\\frac{918}{1024}=\\frac{459}{512}\\approx0.896\\). Three runs gave \\(27/32\\approx0.844\\); two more runs cut the failure probability from about \\(0.156\\) to about \\(0.104\\), and further runs keep shrinking it exponentially. For the search, \\(e^{-0.1R}\\le10^{-6}\\) requires \\(R\\ge10\\ln10^6\\approx138.2\\), so \\(139\\) runs suffice (the exact bound \\((0.9)^R\\le10^{-6}\\) gives \\(132\\)). Each run is checked with one extra evaluation of \\(f\\), which belongs in the total cost.",
-    "review": "topic-1-4-2"
+    "review": "topic-1-4-1"
    },
    {
     "kind": "Worked problem",
@@ -81,7 +80,7 @@
      "Every repetition repeats the whole circuit, including its preparation."
     ],
     "answer": "We need \\(R\\ge1/(4\\delta\\epsilon^2)=1/(4\\times0.1\\times0.0004)=6250\\) runs. Each run is a fresh preparation, so the cost is \\(6250\\) queries and \\(6250\\times40=250\\,000\\) further gates, plus classical averaging. Halving the tolerance to \\(0.01\\) multiplies \\(R\\) by four: \\(25\\,000\\) queries and one million gates. The resource statement must therefore say which tolerance and confidence were assumed; quoting the cost of one circuit hides a factor that grows as \\(1/\\epsilon^2\\). (Chebyshev is loose: sharper bounds lower the constant, but not the \\(1/\\epsilon^2\\) dependence.)",
-    "review": "topic-1-4-2"
+    "review": "topic-1-4-1"
    },
    {
     "kind": "Misconception",
@@ -91,7 +90,7 @@
      "With target \\(\\ket0\\), is the joint state a product?"
     ],
     "answer": "The second student. Since \\(U_f\\big(\\sum_x a_x\\ket x\\big)\\ket-=\\big(\\sum_x(-1)^{f(x)}a_x\\ket x\\big)\\otimes\\ket-\\), the target leaves the query in exactly the state it entered, unentangled with the input. It holds no record of \\(f\\) or of the input branch, so it can be reused for any number of later queries; throwing it away is harmless but wasteful. With target \\(\\ket0\\) the state after the query is \\(\\sum_xa_x\\ket x\\ket{f(x)}\\), which is generally entangled: the target is a which-path record. Reusing it would carry that record into the next computation, and discarding it does not undo the damage, because the branches it distinguishes can no longer interfere.",
-    "review": "topic-1-3-2"
+    "review": "topic-1-1-2"
    },
    {
     "kind": "Extension",
@@ -101,7 +100,7 @@
      "The number of runs does not depend on input size."
     ],
     "answer": "We need 0.02R ≥ ln 100 ≈ 4.61, so R = 231 runs suffice by this bound. The count depends only on the advantage and the target confidence, not on the input size. That is why any fixed advantage above 1/2 (often stated as success 2/3) defines the same class of efficiently solvable problems: amplifying to any constant confidence costs only a constant factor.",
-    "review": "topic-1-4-2"
+    "review": "topic-1-4-1"
    },
    {
     "kind": "Extension",
@@ -111,7 +110,7 @@
      "Treat \\(b=0\\) and \\(b=1\\) separately."
     ],
     "answer": "Starting from \\(\\frac{1}{\\sqrt2}\\sum_x\\ket x\\ket{f(x)}\\), the Hadamards give amplitude \\(\\frac{1}{2\\sqrt2}\\big[(-1)^{f(0)b}+(-1)^{a+f(1)b}\\big]\\) for \\((a,b)\\). If \\(b=0\\) this is \\(\\frac{1}{2\\sqrt2}(1+(-1)^a)\\): outcome \\(a=0\\) with probability \\(1/2\\) whatever \\(f\\) is, so nothing is learned. If \\(b=1\\) it is nonzero only when \\(a=f(0)\\oplus f(1)=d\\), with probability \\(1/2\\). So half the time the procedure reports \\(d\\) with certainty and flags that it has done so; the other half it must report “don’t know” and query again. The expected number of queries is \\(2\\), no better than classical. The \\(\\ket-\\) target removes the useless \\(b=0\\) branch by preparing the target in the state that the \\(b=1\\) measurement selected, which is why it succeeds every time.",
-    "review": "topic-1-3-2"
+    "review": "topic-1-1-2"
    }
   ]
  },

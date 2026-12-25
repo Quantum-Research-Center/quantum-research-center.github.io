@@ -2,129 +2,102 @@
  {
   "stem": "01-quantum-algorithmic-thinking",
   "title": "Quantum Algorithmic Thinking",
-  "question": "How do we turn a computational problem into a quantum procedure whose answer can actually be read?",
-  "example": "Revisit Deutsch’s problem as a design exercise: identify the required property, explain why immediate measurement fails, and construct the interference that reveals the answer.",
+  "question": "Where does quantum algorithmic power actually come from, and how do the techniques of this course fit together?",
+  "example": "Deutsch’s problem as a three-move microcosm of interference, then the three coherent engines (Fourier structure, reflection geometry, operator polynomials) and two frontiers (variational and adaptive) that make up the entire course.",
   "prerequisites": "Quantum Computing: amplitudes, circuits, measurement, reversible oracles, and elementary search.",
   "sections": [
    {
     "id": "section-1-1",
     "number": "1.1",
-    "title": "Defining the Problem",
+    "title": "Anatomy of a Quantum Algorithm",
     "topics": [
      {
       "id": "topic-1-1-1",
       "number": "1.1.1",
-      "title": "Inputs, promises, and desired outputs"
+      "title": "The six-stage scheme"
      },
      {
       "id": "topic-1-1-2",
       "number": "1.1.2",
-      "title": "Decision, search, estimation, and sampling"
+      "title": "Elements of quantum computation"
+     },
+     {
+      "id": "topic-1-1-3",
+      "number": "1.1.3",
+      "title": "Universal gate sets"
      }
     ]
    },
    {
     "id": "section-1-2",
     "number": "1.2",
-    "title": "Specifying Access",
+    "title": "The Three Coherent Engines",
     "topics": [
      {
       "id": "topic-1-2-1",
       "number": "1.2.1",
-      "title": "Classical data, quantum states, and oracles"
+      "title": "Structure and symmetry: phases and the Fourier transform"
      },
      {
       "id": "topic-1-2-2",
       "number": "1.2.2",
-      "title": "Available operations and hidden preparation costs"
+      "title": "Geometry and amplification: reflections and quantum walks"
+     },
+     {
+      "id": "topic-1-2-3",
+      "number": "1.2.3",
+      "title": "Linear algebra as a circuit: block encodings and polynomial transforms"
      }
     ]
    },
    {
     "id": "section-1-3",
     "number": "1.3",
-    "title": "Designing Interference",
+    "title": "Beyond Ideal Circuits: Heuristics and Feedback",
     "topics": [
      {
       "id": "topic-1-3-1",
       "number": "1.3.1",
-      "title": "Encoding the property that matters"
+      "title": "Variational circuits and adaptive measurement"
      },
      {
       "id": "topic-1-3-2",
       "number": "1.3.2",
-      "title": "Removing records that prevent cancellation"
+      "title": "How algorithms are built by composition"
      }
     ]
    },
    {
     "id": "section-1-4",
     "number": "1.4",
-    "title": "Constructing the Readout",
+    "title": "What Makes a Quantum Advantage Real",
     "topics": [
      {
       "id": "topic-1-4-1",
       "number": "1.4.1",
-      "title": "Distinguishable answers and measurement"
+      "title": "Access contracts, hidden costs, and repetition"
      },
      {
       "id": "topic-1-4-2",
       "number": "1.4.2",
-      "title": "Success probability, precision, and repetition"
-     }
-    ]
-   },
-   {
-    "id": "section-1-5",
-    "number": "1.5",
-    "title": "Establishing an Advantage",
-    "topics": [
-     {
-      "id": "topic-1-5-1",
-      "number": "1.5.1",
-      "title": "Correctness for a family of inputs"
-     },
-     {
-      "id": "topic-1-5-2",
-      "number": "1.5.2",
-      "title": "Classical baselines and complete resource costs"
-     }
-    ]
-   },
-   {
-    "id": "section-1-6",
-    "number": "1.6",
-    "title": "Combining Techniques",
-    "topics": [
-     {
-      "id": "topic-1-6-1",
-      "number": "1.6.1",
-      "title": "Deutsch’s algorithm as a design case study"
-     },
-     {
-      "id": "topic-1-6-2",
-      "number": "1.6.2",
-      "title": "From reusable constructions to new algorithms"
+      "title": "Input families, promises, and classical baselines"
      }
     ]
    }
   ],
   "status": "draft",
   "development": {
-   "obstacle": "Immediate measurement exposes one value; a target record can prevent interference.",
-   "calculation": "Derive both output amplitudes of the exact Deutsch circuit and verify all four functions.",
-   "application": "Exact one-query decision of the XOR of two function values.",
-   "limits": "A fixed-size query separation is not an asymptotic runtime speedup.",
-   "handoff": "Construct clean coherent subroutines that restore temporary records.",
-   "review_status": "Expanded teaching draft (October 2026): every subsection has worked reasoning, three problems with solutions, and a figure where it clarifies; small examples are checked numerically in checks/chapter_examples.py and checks/worked_examples.py; general theorems are cited."
+   "obstacle": "Exponential Hilbert space with linear readout: superposition stores all values, yet direct measurement reveals only one.",
+   "calculation": "Trace phase kickback, interference, and which-path suppression in Deutsch’s problem and its n-bit extension, then frame the scaling laws of Fourier, reflection, and polynomial engines.",
+   "application": "A complete conceptual map of Chapters 2–11: Fourier structure, reflection geometry, operator polynomials, variational heuristics, and adaptive feedback.",
+   "limits": "Every speedup is conditional on its access contract, data-loading cost, repetition budget, and fair classical baseline.",
+   "handoff": "Chapter 2 builds the first pillar: compiling classical logic into clean, uncomputed coherent subroutines.",
+   "review_status": "Rewritten big-picture overview: 4 sections, 9 topics framing the entire course architecture, with worked problems and checks."
   },
   "opening": [
-   "In Quantum Computing we learned the rules of the game. A state is a list of amplitudes, gates act on it as unitary matrices, and a measurement returns one outcome with probability given by a squared amplitude. With those rules we followed a few algorithms, such as Deutsch’s and Grover’s, step by step.",
-   "Following an algorithm is not the same as designing one. A quantum computer does not try every answer and hand back the best; its final measurement returns a single outcome. Faced with a new problem, which decisions turn it into a circuit whose likely outcome is the answer we want?",
-   "We answer with the smallest case, Deutsch’s problem: does a hidden one-bit function give the same output on both inputs? A claim of speed means nothing until the question is fixed, so we fix it first. The question decides what access to the function we must assume. That access lets us encode the answer in signs and make the signs interfere, and a leftover record would block the interference, so we learn to remove it. The interfering amplitudes must then be read, which forces a choice of measurement and a count of repetitions. Only then can we prove the circuit correct for a whole family of inputs and compare its full cost with the best classical method.",
-   "The same decisions, made with stronger tools, build every algorithm in the rest of the course."
+   "Every quantum algorithm runs the same six-stage scheme: input → unitary → output state → measurement → analysis → inference. Although the unitary acts in \\(2^n\\) dimensions, measurement returns only \\(n\\) classical bits, so superposition alone gives nothing beyond a random sample. Quantum advantage comes from orchestrating global interference inside the unitary, reading it out cleanly, and inferring the answer honestly. This opening chapter lays out that generic scheme, maps the ten composable techniques of Chapters 2–11 onto it, and states what separates a real speedup from an illusion."
   ],
-  "intro": "Every quantum algorithm in this course is built by the same sequence of decisions; Deutsch’s problem shows each one in its simplest form."
+  "intro": "The big picture of quantum algorithm design: why interference is the engine, what the ten technique chapters build, and what makes an advantage real."
  },
  {
   "stem": "02-coherent-computation",

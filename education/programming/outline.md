@@ -5,21 +5,21 @@
      Check each, move chapter ids onto the sections that teach them, and remove ids from narrative steps. -->
 
 ## 1 Introduction {quantum-software-development-kits}
-### 1.1 Contents
-### 1.2 Quantum Programming {quantum-programming-languages}
-### 1.3 Languages {quantum-programming-languages}
-### 1.4 History
-### 1.5 Structure of Quantum programming
-#### 1.5.1 Practical problems (NISQ: Noisy Intermediate-Scale Quantum)
-### 1.6 Types of applications
-### 1.7 About the Course
-### 1.8 Qiskit {qiskit}
-### 1.9 Toy Example
-#### 1.9.1 A Quantum die
-#### 1.9.2 Two Quantum Dice
-#### 1.9.3 Connected Dice
-### 1.10 Quantum description
-### 1.11 Quantum Mechanics {quantum-mechanics}
+### 1.1 Core Elements of a Programming Language
+### 1.2 Contrasting Classical and Quantum Programming {quantum-programming-languages}
+### 1.3 Quantum Languages and SDKs {quantum-programming-languages}
+### 1.4 A Complete Quantum Program (Hello World) {qiskit}
+#### 1.4.1 1. Ideal circuit
+#### 1.4.2 2. Hardware-specific transpilation {qubit-routing}
+#### 1.4.3 3. Execute on a simulator or quantum processor
+#### 1.4.4 4. Analyze the results
+#### 1.4.5 Practical problems (NISQ: Noisy Intermediate-Scale Quantum)
+### 1.5 A Physical Intuition: Quantum Dice
+#### 1.5.1 A Quantum Die
+#### 1.5.2 Two Independent Quantum Dice
+#### 1.5.3 Connected (Entangled) Dice {entanglement}
+### 1.6 The Four Postulates of Quantum Mechanics {quantum-mechanics}
+### 1.7 History, Applications, and Course Roadmap
 
 ## 2 Statevectors {entanglement-measures}
 ### 2.1 Qubit

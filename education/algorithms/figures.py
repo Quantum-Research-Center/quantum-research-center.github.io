@@ -188,7 +188,44 @@ def plane(spec):
   d.text(472,ly+5,label,'small','start',maxwidth=270)
  return d
 
+def scheme(spec):
+ """Generic multi-stage horizontal pipeline diagram with stage groups and optional feedback arc."""
+ stages=spec['stages'];n=len(stages)
+ d=shared.Drawing(dict(spec,kind='table',headers=[s['title'] for s in stages],rows=[[s.get('sub','') for s in stages]]),270)
+ W=760;margin=24;gap=16
+ bw=(W-2*margin-gap*(n-1))/n;bh=74;y0=102
+ q_col='#246593';c_col='#a64d26'
+ # Group brackets above the stages
+ for grp in spec.get('groups',[]):
+  i0,i1,label,tone=grp['from'],grp['to'],grp['label'],grp.get('tone','q')
+  x0=margin+i0*(bw+gap);x1=margin+i1*(bw+gap)+bw
+  col=q_col if tone=='q' else c_col
+  d.parts.append(f'<path d="M{x0:g} {y0-14}V{y0-22}H{x1:g}V{y0-14}" fill="none" stroke="{col}" stroke-width="1.4"/>')
+  d.text((x0+x1)/2,y0-30,label,'small',maxwidth=x1-x0+10)
+ for i,st in enumerate(stages):
+  x=margin+i*(bw+gap)
+  tone=st.get('tone','q')
+  fill='#f3f7fa' if tone=='q' else ('#f7f3fa' if tone=='m' else '#faf6f2')
+  stroke=q_col if tone=='q' else ('#6b4c9a' if tone=='m' else c_col)
+  d.parts.append(f'<rect x="{x:g}" y="{y0}" width="{bw:g}" height="{bh}" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>')
+  d.text(x+bw/2,y0+28,st['title'],'heading',maxwidth=bw-10)
+  if st.get('sub'):
+   d.text(x+bw/2,y0+54,st['sub'],'small',maxwidth=bw-10)
+  if i+1<n:
+   ax1=x+bw+2;ax2=x+bw+gap-2;ay=y0+bh/2
+   d.edge(ax1,ay,ax2,ay,'#476b70')
+ if spec.get('loop'):
+  lp=spec['loop']
+  x_from=margin+lp['from']*(bw+gap)+bw/2
+  x_to=margin+lp['to']*(bw+gap)+bw/2
+  ly=y0+bh+40
+  d.parts.append(f'<path d="M{x_from:g} {y0+bh+2}V{ly}H{x_to:g}V{y0+bh+8}" fill="none" stroke="#6b7885" stroke-width="1.5" stroke-dasharray="5 4"/>')
+  d.parts.append(f'<path d="M{x_to-5:g} {y0+bh+12}L{x_to:g} {y0+bh+3}L{x_to+5:g} {y0+bh+12}" fill="none" stroke="#6b7885" stroke-width="1.5"/>')
+  d.text((x_from+x_to)/2,ly+22,lp['label'],'small',maxwidth=abs(x_from-x_to)+40)
+ return d
+
 def render(spec):
+ if spec['kind']=='scheme':return scheme(spec)
  if spec['kind']=='plane':return plane(spec)
  if spec['kind']=='roots':return roots(spec)
  if spec['kind']=='circuit':return Circuit(spec)

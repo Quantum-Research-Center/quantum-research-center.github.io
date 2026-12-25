@@ -1,80 +1,786 @@
-<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/01-introduction.ipynb" download>01-introduction.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p></div>
-<section class="book-section" id="section-1-1" aria-labelledby="section-1-1-heading"><h2 id="section-1-1-heading">1.1 Contents</h2>
-<ul>
-<li>What is Quantum Programming?</li>
-<li>Practical problems and applications</li>
-<li>About the course</li>
-<li>Quantum mechanics review</li>
-</ul>
+<div class="chapter-opening"><p class="source-note">Notebook: <a href="notebooks/01-introduction.ipynb" download>01-introduction.ipynb</a>. Every code cell on this page was run with the pinned versions in <a href="TESTING.md">TESTING.md</a>, and its output is shown below it.</p><p>Every classical programming language rests on six core elements; quantum physics transforms every single one of them.</p></div>
+<section class="book-section" id="section-1-1" aria-labelledby="section-1-1-heading"><h2 id="section-1-1-heading">1.1 Core Elements of a Programming Language</h2>
+<p>A programming language translates human intent into hardware action through six building blocks: <strong>variables</strong>, <strong>assignment</strong>, <strong>conditionals</strong>, <strong>loops</strong>, <strong>functions</strong>, and <strong>data structures</strong>.</p>
+<figure class="book-drawing" id="fig-classical-elements" data-qp-anim="classical-elements">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Six core elements of a programming language">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Variables</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. Assignment</button>
+<button type="button" role="tab" aria-selected="false" data-tab="2">3. Conditionals</button>
+<button type="button" role="tab" aria-selected="false" data-tab="3">4. Loops</button>
+<button type="button" role="tab" aria-selected="false" data-tab="4">5. Functions</button>
+<button type="button" role="tab" aria-selected="false" data-tab="5">6. Data structures</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-step>Next</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Animated tour of the six core elements of a classical programming language: variables, assignment, conditionals, loops, functions, and data structures. Scroll horizontally on small screens.">
+<svg class="qp-svg" viewBox="0 0 680 218" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ce-title ce-desc">
+<title id="ce-title">Six core elements of a classical programming language</title>
+<desc id="ce-desc">Interactive six-panel diagram showing how classical code uses variables, assignment, conditionals, loops, functions, and data structures on definite memory.</desc>
+<defs>
+<marker id="ce-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent, #225c66)"/>
+</marker>
+</defs>
+
+<!-- Panel 0: Variables -->
+<g data-panel="0">
+<rect x="20" y="20" width="214" height="178" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Code</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="44" y="92" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--accent, #225c66)" font-weight="600">x = 5</text>
+<text x="44" y="124" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">print(x)</text>
+<text x="127" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Named value in memory</text>
+<line x1="234" y1="109" x2="278" y2="109" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#ce-arr)"/>
+<rect x="284" y="20" width="376" height="178" rx="6" fill="rgba(34,92,102,0.05)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="472" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Definite memory slot</text>
+<rect x="314" y="72" width="144" height="54" rx="5" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<text x="386" y="94" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--muted, #6b7175)">x</text>
+<text x="386" y="116" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="15" font-weight="700" fill="var(--ink, #272c30)">0101 (5)</text>
+<g data-beat="0" class="qp-fade">
+<text x="472" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Stores one definite bitstring</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<line x1="458" y1="99" x2="504" y2="99" stroke="#347449" stroke-width="1.6" marker-end="url(#ce-arr)"/>
+<rect x="510" y="76" width="124" height="46" rx="5" fill="#ffffff" stroke="#347449" stroke-width="1.5"/>
+<text x="572" y="104" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="#347449">out: 5</text>
+<text x="472" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#347449">Reading x leaves x untouched</text>
+</g>
+</g>
+
+<!-- Panel 1: Assignment -->
+<g data-panel="1" style="display:none">
+<rect x="20" y="20" width="214" height="178" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Code</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="44" y="92" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="#347449" font-weight="600">y = x</text>
+<text x="44" y="126" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="#b27142" font-weight="600">x = 0</text>
+<text x="127" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Copy &amp; overwrite</text>
+<line x1="234" y1="109" x2="278" y2="109" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#ce-arr)"/>
+<rect x="284" y="20" width="376" height="178" rx="6" fill="rgba(34,92,102,0.05)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="472" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Memory updates</text>
+<g data-beat="0" class="qp-fade">
+<rect x="318" y="76" width="112" height="48" rx="5" fill="#ffffff" stroke="#347449" stroke-width="1.6"/>
+<text x="374" y="105" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13.5" fill="var(--ink, #272c30)">x = 5</text>
+<line x1="430" y1="100" x2="496" y2="100" stroke="#347449" stroke-width="1.8" marker-end="url(#ce-arr)"/>
+<text x="463" y="90" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="#347449">copy</text>
+<rect x="502" y="76" width="112" height="48" rx="5" fill="#ffffff" stroke="#347449" stroke-width="1.6"/>
+<text x="558" y="105" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13.5" fill="#347449">y = 5</text>
+<text x="472" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#347449">y = x duplicates freely</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="318" y="76" width="112" height="48" rx="5" fill="rgba(178,113,66,0.16)" stroke="#b27142" stroke-width="1.8"/>
+<text x="374" y="105" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13.5" font-weight="700" fill="#8a4a20">x = 0</text>
+<rect x="502" y="76" width="112" height="48" rx="5" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.3"/>
+<text x="558" y="105" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13.5" fill="var(--ink, #272c30)">y = 5</text>
+<text x="472" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#8a4a20">x = 0 erases old value irreversibly</text>
+</g>
+</g>
+
+<!-- Panel 2: Conditionals -->
+<g data-panel="2" style="display:none">
+<rect x="20" y="20" width="214" height="178" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Code</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="40" y="88" font-family="var(--mono, ui-monospace, monospace)" font-size="12.5" fill="var(--accent, #225c66)" font-weight="600">if x == 1:</text>
+<text x="54" y="110" font-family="var(--mono, ui-monospace, monospace)" font-size="12.5" fill="var(--ink, #272c30)">run A()</text>
+<text x="40" y="136" font-family="var(--mono, ui-monospace, monospace)" font-size="12.5" fill="var(--muted, #6b7175)">else: run B()</text>
+<text x="127" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Inspect &amp; branch</text>
+<line x1="234" y1="109" x2="278" y2="109" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#ce-arr)"/>
+<rect x="284" y="20" width="376" height="178" rx="6" fill="rgba(34,92,102,0.05)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="472" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Single active path</text>
+<polygon points="364,76 410,104 364,132 318,104" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="364" y="108" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--ink, #272c30)">x==1?</text>
+<g data-beat="0" class="qp-fade">
+<line x1="410" y1="104" x2="496" y2="82" stroke="#347449" stroke-width="2.2" marker-end="url(#ce-arr)"/>
+<line x1="410" y1="104" x2="496" y2="128" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<rect x="502" y="66" width="124" height="32" rx="4" fill="rgba(52,116,73,0.16)" stroke="#347449" stroke-width="1.6"/>
+<text x="564" y="86" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="#347449">run A()</text>
+<rect x="502" y="112" width="124" height="32" rx="4" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<text x="564" y="132" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--muted, #6b7175)">B() skipped</text>
+<text x="472" y="172" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#347449">When x = 1: only branch A executes</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<line x1="410" y1="104" x2="496" y2="82" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<line x1="410" y1="104" x2="496" y2="128" stroke="#b27142" stroke-width="2.2" marker-end="url(#ce-arr)"/>
+<rect x="502" y="66" width="124" height="32" rx="4" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<text x="564" y="86" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--muted, #6b7175)">A() skipped</text>
+<rect x="502" y="112" width="124" height="32" rx="4" fill="rgba(178,113,66,0.16)" stroke="#b27142" stroke-width="1.6"/>
+<text x="564" y="132" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="#8a4a20">run B()</text>
+<text x="472" y="172" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#8a4a20">When x = 0: only branch B executes</text>
+</g>
+</g>
+
+<!-- Panel 3: Loops -->
+<g data-panel="3" style="display:none">
+<rect x="20" y="20" width="214" height="178" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Code</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="38" y="90" font-family="var(--mono, ui-monospace, monospace)" font-size="12.5" fill="var(--accent, #225c66)" font-weight="600">while n &gt; 0:</text>
+<text x="52" y="114" font-family="var(--mono, ui-monospace, monospace)" font-size="12.5" fill="var(--ink, #272c30)">step(n)</text>
+<text x="52" y="136" font-family="var(--mono, ui-monospace, monospace)" font-size="12.5" fill="var(--ink, #272c30)">n = n - 1</text>
+<text x="127" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Runtime repetition</text>
+<line x1="234" y1="109" x2="278" y2="109" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#ce-arr)"/>
+<rect x="284" y="20" width="376" height="178" rx="6" fill="rgba(34,92,102,0.05)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="472" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Repeat until condition stops</text>
+<g data-beat="0" class="qp-fade">
+<rect x="330" y="80" width="116" height="44" rx="5" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<text x="388" y="107" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--accent, #225c66)">n = 2 &gt; 0</text>
+<path d="M 446 92 C 510 66, 560 66, 560 102 C 560 134, 496 134, 452 114" fill="none" stroke="var(--accent, #225c66)" stroke-width="2" marker-end="url(#ce-arr)"/>
+<text x="546" y="106" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="var(--accent, #225c66)">loop</text>
+<text x="472" y="168" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Tests n each pass and repeats</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="330" y="80" width="116" height="44" rx="5" fill="rgba(52,116,73,0.14)" stroke="#347449" stroke-width="1.6"/>
+<text x="388" y="107" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" font-weight="700" fill="#347449">n = 0</text>
+<line x1="446" y1="102" x2="514" y2="102" stroke="#347449" stroke-width="2" marker-end="url(#ce-arr)"/>
+<rect x="520" y="82" width="102" height="40" rx="5" fill="#ffffff" stroke="#347449" stroke-width="1.5"/>
+<text x="571" y="107" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="#347449">Exit loop</text>
+<text x="472" y="168" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#347449">Condition becomes false → exits cleanly</text>
+</g>
+</g>
+
+<!-- Panel 4: Functions -->
+<g data-panel="4" style="display:none">
+<rect x="20" y="20" width="214" height="178" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Code</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="38" y="88" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--accent, #225c66)" font-weight="600">def f(x):</text>
+<text x="50" y="110" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--ink, #272c30)">tmp = x * 2</text>
+<text x="50" y="132" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--ink, #272c30)">return tmp + 1</text>
+<text x="127" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Modular subroutine</text>
+<line x1="234" y1="109" x2="278" y2="109" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#ce-arr)"/>
+<rect x="284" y="20" width="376" height="178" rx="6" fill="rgba(34,92,102,0.05)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="472" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Local scratch discarded on return</text>
+<g data-beat="0" class="qp-fade">
+<rect x="308" y="82" width="76" height="42" rx="4" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<text x="346" y="107" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12.5" fill="var(--ink, #272c30)">x = 3</text>
+<line x1="384" y1="103" x2="416" y2="103" stroke="var(--accent, #225c66)" stroke-width="1.5" marker-end="url(#ce-arr)"/>
+<rect x="422" y="72" width="112" height="62" rx="5" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="478" y="96" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="600" fill="var(--accent, #225c66)">f(3)</text>
+<text x="478" y="118" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="#b27142">tmp = 6</text>
+<text x="472" y="168" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Allocates temporary variable tmp</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="318" y="82" width="108" height="42" rx="4" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-dasharray="4 3"/>
+<text x="372" y="107" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--muted, #6b7175)">tmp freed</text>
+<line x1="426" y1="103" x2="494" y2="103" stroke="#347449" stroke-width="1.8" marker-end="url(#ce-arr)"/>
+<rect x="500" y="82" width="118" height="42" rx="4" fill="rgba(52,116,73,0.14)" stroke="#347449" stroke-width="1.6"/>
+<text x="559" y="107" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" font-weight="700" fill="#347449">return 7</text>
+<text x="472" y="168" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#347449">Caller gets 7; scratch is safely dropped</text>
+</g>
+</g>
+
+<!-- Panel 5: Data structures -->
+<g data-panel="5" style="display:none">
+<rect x="20" y="20" width="214" height="178" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Code</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="36" y="92" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--ink, #272c30)">A = [4, 9, 2, 7]</text>
+<text x="36" y="124" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--accent, #225c66)" font-weight="600">val = A[2]</text>
+<text x="127" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Indexed RAM access</text>
+<line x1="234" y1="109" x2="278" y2="109" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#ce-arr)"/>
+<rect x="284" y="20" width="376" height="178" rx="6" fill="rgba(34,92,102,0.05)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="472" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)" data-qp-math="Array in RAM (\(O(1)\) lookup)">Array in RAM (O(1) lookup)</text>
+<g data-beat="0" class="qp-fade">
+<rect x="336" y="82" width="66" height="44" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<rect x="402" y="82" width="66" height="44" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<rect x="468" y="82" width="66" height="44" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<rect x="534" y="82" width="66" height="44" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<g font-family="var(--mono, ui-monospace, monospace)" font-size="14" fill="var(--ink, #272c30)" text-anchor="middle">
+<text x="369" y="109">4</text><text x="435" y="109">9</text><text x="501" y="109">2</text><text x="567" y="109">7</text>
+</g>
+<g font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)" text-anchor="middle">
+<text x="369" y="74">[0]</text><text x="435" y="74">[1]</text><text x="501" y="74">[2]</text><text x="567" y="74">[3]</text>
+</g>
+<text x="472" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Each cell lives independently in memory</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="336" y="82" width="66" height="44" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<rect x="402" y="82" width="66" height="44" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<rect x="468" y="82" width="66" height="44" fill="rgba(34,92,102,0.22)" stroke="var(--accent, #225c66)" stroke-width="2.2"/>
+<rect x="534" y="82" width="66" height="44" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<g font-family="var(--mono, ui-monospace, monospace)" font-size="14" fill="var(--ink, #272c30)" text-anchor="middle">
+<text x="369" y="109">4</text><text x="435" y="109">9</text><text x="501" y="109" font-weight="700" fill="var(--accent, #225c66)">2</text><text x="567" y="109">7</text>
+</g>
+<g font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)" text-anchor="middle">
+<text x="369" y="74">[0]</text><text x="435" y="74">[1]</text><text x="501" y="74" font-weight="700" fill="var(--accent, #225c66)">[2]</text><text x="567" y="74">[3]</text>
+</g>
+<text x="472" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="var(--accent, #225c66)">Direct read A[2] = 2 without touching A[0..3]</text>
+</g>
+</g>
+</svg>
+</div>
+<p class="qp-anim-status" data-qp-status aria-live="polite">1. Variables: Named memory slots hold one definite bitstring that can be read anytime without disturbing it.</p>
+<figcaption>Classical languages turn hardware into six reliable building blocks: variables, assignment, conditionals, loops, functions, and data structures.</figcaption>
+</figure>
 </section>
-<section class="book-section" id="section-1-2" aria-labelledby="section-1-2-heading"><h2 id="section-1-2-heading">1.2 Quantum Programming</h2>
-<ul>
-<li>Quantum programming is the process of designing sequences of <strong>unitary transformations</strong> (gates) to manipulate the <strong>probability amplitudes</strong> of a quantum system to solve a computational problem.</li>
-<li>Qiskit is a python library, developed by IBM, that can be used to code quantum algorithms which can be <em>run</em> on a quantum computer.</li>
-</ul>
+<section class="book-section" id="section-1-2" aria-labelledby="section-1-2-heading"><h2 id="section-1-2-heading">1.2 Contrasting Classical and Quantum Programming</h2>
+<p>When memory is made of qubits instead of bits, every one of those six elements changes its rules.</p>
+<figure class="book-drawing" id="fig-quantum-contrast" data-qp-anim="quantum-contrast">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Classical versus quantum contrast across six programming elements">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Variables</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. Assignment</button>
+<button type="button" role="tab" aria-selected="false" data-tab="2">3. Conditionals</button>
+<button type="button" role="tab" aria-selected="false" data-tab="3">4. Loops</button>
+<button type="button" role="tab" aria-selected="false" data-tab="4">5. Functions</button>
+<button type="button" role="tab" aria-selected="false" data-tab="5">6. Data structures</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-step>Next</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Animated side-by-side contrast of classical and quantum programming for variables, assignment, conditionals, loops, functions, and data structures. Scroll horizontally on small screens.">
+<svg class="qp-svg" viewBox="0 0 680 236" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qc-title qc-desc">
+<title id="qc-title">Six classical programming elements contrasted with quantum programming</title>
+<desc id="qc-desc">Side-by-side animated comparison across variables, assignment, conditionals, loops, functions, and data structures showing how quantum mechanics transforms each concept.</desc>
+<line x1="340" y1="16" x2="340" y2="220" stroke="var(--line, #c8d2ce)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="168" y="26" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="600" fill="var(--muted, #6b7175)">Classical</text>
+<text x="512" y="26" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" font-weight="600" fill="var(--accent, #225c66)">Quantum</text>
+
+<!-- PANEL 0: Variables -->
+<g data-panel="0">
+<rect x="28" y="44" width="280" height="162" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="168" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Definite bitstring + free read</text>
+<rect x="68" y="94" width="84" height="44" rx="5" fill="rgba(34,92,102,0.1)" stroke="var(--line, #c8d2ce)"/>
+<text x="110" y="121" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">x = 0101</text>
+<text x="172" y="121" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="15" fill="var(--muted, #6b7175)">→</text>
+<rect x="192" y="94" width="76" height="44" rx="5" fill="#f7f9fa" stroke="var(--line, #c8d2ce)"/>
+<text x="230" y="121" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--ink, #272c30)">print: 5</text>
+<text x="168" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Reading never alters x</text>
+
+<rect x="372" y="44" width="280" height="162" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="512" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Qubit amplitudes + collapse</text>
+<g data-beat="0" class="qp-fade">
+<rect x="434" y="98" width="44" height="48" rx="4" fill="rgba(34,92,102,0.45)" stroke="var(--accent, #225c66)"/>
+<rect x="546" y="98" width="44" height="48" rx="4" fill="rgba(34,92,102,0.45)" stroke="var(--accent, #225c66)"/>
+<text x="456" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--ink, #272c30)" data-math="\(\ket{0}\) (50%)">|0⟩ (50%)</text>
+<text x="568" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--ink, #272c30)" data-math="\(\ket{1}\) (50%)">|1⟩ (50%)</text>
+<text x="512" y="188" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--accent, #225c66)">Superposition before reading</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="434" y="84" width="44" height="62" rx="4" fill="#b27142"/>
+<rect x="546" y="142" width="44" height="4" rx="2" fill="var(--line, #c8d2ce)"/>
+<text x="456" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" fill="#8a4a20" data-qp-math="\(\ket{0}\) (100%)">|0⟩ (100%)</text>
+<text x="568" y="164" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">erased</text>
+<text x="512" y="188" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="600" fill="#8a4a20">Measuring collapses state (no print)</text>
+</g>
+</g>
+
+<!-- PANEL 1: Assignment -->
+<g data-panel="1" style="display:none">
+<rect x="28" y="44" width="280" height="162" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="168" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">y = x copies; x = 0 erases</text>
+<rect x="62" y="96" width="76" height="42" rx="5" fill="rgba(52,116,73,0.12)" stroke="#347449"/>
+<text x="100" y="122" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">x = 5</text>
+<text x="168" y="122" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="15" fill="#347449">⇒</text>
+<rect x="198" y="96" width="76" height="42" rx="5" fill="rgba(52,116,73,0.12)" stroke="#347449"/>
+<text x="236" y="122" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="13" fill="var(--ink, #272c30)">y = 5</text>
+<text x="168" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Cloning &amp; overwriting are free</text>
+
+<rect x="372" y="44" width="280" height="162" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="512" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">No-cloning &amp; reversible gates</text>
+<g data-beat="0" class="qp-fade">
+<circle cx="444" cy="120" r="24" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<text x="444" y="125" text-anchor="middle" font-size="13" fill="var(--ink, #272c30)" data-tex="\ket{\psi}">|ψ⟩</text>
+<circle cx="580" cy="120" r="24" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.5"/>
+<text x="580" y="125" text-anchor="middle" font-size="13" fill="var(--muted, #6b7175)" data-tex="\ket{0}">|0⟩</text>
+<text x="512" y="125" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="#b27142">✕ copy</text>
+<text x="512" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="No gate makes \(\ket{\psi}\otimes\ket{\psi}\)">No gate makes |ψ⟩⊗|ψ⟩</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<line x1="468" y1="120" x2="556" y2="120" stroke="#b27142" stroke-width="3" stroke-dasharray="5 3"/>
+<circle cx="444" cy="120" r="24" fill="rgba(178,113,66,0.22)" stroke="#b27142" stroke-width="2"/>
+<circle cx="580" cy="120" r="24" fill="rgba(178,113,66,0.22)" stroke="#b27142" stroke-width="2"/>
+<text x="444" y="125" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--ink, #272c30)">q0</text>
+<text x="580" y="125" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--ink, #272c30)">q1</text>
+<text x="512" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#8a4a20">CNOT entangles; every gate is invertible</text>
+</g>
+</g>
+
+<!-- PANEL 2: Conditionals -->
+<g data-panel="2" style="display:none">
+<rect x="28" y="44" width="280" height="162" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="168" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">if / else takes one branch</text>
+<polygon points="104,96 140,118 104,140 68,118" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.4"/>
+<text x="104" y="122" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--ink, #272c30)">if x</text>
+<line x1="140" y1="118" x2="196" y2="98" stroke="#347449" stroke-width="2"/>
+<line x1="140" y1="118" x2="196" y2="140" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<rect x="198" y="84" width="84" height="28" rx="4" fill="rgba(52,116,73,0.16)" stroke="#347449"/>
+<text x="240" y="102" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="#347449">branch A</text>
+<rect x="198" y="126" width="84" height="28" rx="4" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<text x="240" y="144" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--muted, #6b7175)">skipped</text>
+<text x="168" y="184" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Only one path executes</text>
+
+<rect x="372" y="44" width="280" height="162" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="512" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Controlled gate on superposition</text>
+<g data-beat="0" class="qp-fade">
+<line x1="402" y1="104" x2="622" y2="104" stroke="var(--ink, #272c30)" stroke-width="1.4"/>
+<line x1="402" y1="144" x2="622" y2="144" stroke="var(--ink, #272c30)" stroke-width="1.4"/>
+<circle cx="512" cy="104" r="6" fill="var(--accent, #225c66)"/>
+<line x1="512" y1="104" x2="512" y2="144" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<rect x="494" y="128" width="36" height="32" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<text x="512" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="U">U</text>
+<text x="438" y="95" text-anchor="middle" font-size="11" fill="var(--accent, #225c66)" data-tex="\ket{0}+\ket{1}">|0⟩+|1⟩</text>
+<text x="512" y="184" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="Control is in both \(\ket{0}\) and \(\ket{1}\)">Control is in both |0⟩ and |1⟩</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="396" y="92" width="104" height="44" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)"/>
+<text x="448" y="119" text-anchor="middle" font-size="12" fill="var(--ink, #272c30)" data-tex="\ket{0}\ket{\psi}">|0⟩|ψ⟩</text>
+<text x="512" y="119" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="14" font-weight="700" fill="var(--accent, #225c66)">+</text>
+<rect x="524" y="92" width="104" height="44" rx="4" fill="rgba(34,92,102,0.16)" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<text x="576" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent, #225c66)" data-tex="\ket{1}U\ket{\psi}">|1⟩U|ψ⟩</text>
+<text x="512" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="var(--accent, #225c66)">Both branches interfere coherently</text>
+</g>
+</g>
+
+<!-- PANEL 3: Loops -->
+<g data-panel="3" style="display:none">
+<rect x="28" y="44" width="280" height="162" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="168" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">while loop (1 run)</text>
+<rect x="78" y="96" width="104" height="40" rx="5" fill="#f7f9fa" stroke="var(--line, #c8d2ce)"/>
+<text x="130" y="121" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="var(--ink, #272c30)">while n&gt;0</text>
+<path d="M 182 106 C 234 86, 260 116, 232 134 C 212 146, 194 136, 186 126" fill="none" stroke="var(--muted, #6b7175)" stroke-width="1.8"/>
+<text x="168" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Tests state live, halts once</text>
+
+<rect x="372" y="44" width="280" height="162" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="512" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Unrolled layers + shot loop</text>
+<g data-beat="0" class="qp-fade">
+<line x1="394" y1="118" x2="630" y2="118" stroke="var(--ink, #272c30)" stroke-width="1.3"/>
+<rect x="414" y="98" width="44" height="40" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<rect x="478" y="98" width="44" height="40" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<rect x="542" y="98" width="44" height="40" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<g font-family="var(--mono, ui-monospace, monospace)" font-size="12" font-weight="700" fill="var(--accent, #225c66)" text-anchor="middle">
+<text x="436" y="123">G</text><text x="500" y="123">G</text><text x="564" y="123">G</text>
+</g>
+<text x="512" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="Host stamps \(k\) fixed gate layers">Host stamps k fixed gate layers</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="424" y="94" width="28" height="52" rx="3" fill="var(--accent, #225c66)"/>
+<rect x="466" y="140" width="28" height="6" rx="2" fill="var(--line, #c8d2ce)"/>
+<rect x="508" y="140" width="28" height="6" rx="2" fill="var(--line, #c8d2ce)"/>
+<rect x="550" y="96" width="28" height="50" rx="3" fill="var(--accent, #225c66)"/>
+<g font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" text-anchor="middle">
+<text x="438" y="162" fill="var(--ink, #272c30)">00</text>
+<text x="480" y="162" fill="var(--muted, #6b7175)">01</text>
+<text x="522" y="162" fill="var(--muted, #6b7175)">10</text>
+<text x="564" y="162" fill="var(--ink, #272c30)">11</text>
+</g>
+<text x="512" y="186" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="600" fill="var(--accent, #225c66)">1000s of shots build the histogram</text>
+</g>
+</g>
+
+<!-- PANEL 4: Functions -->
+<g data-panel="4" style="display:none">
+<rect x="28" y="44" width="280" height="162" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="168" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Discard temporary scratch</text>
+<rect x="64" y="96" width="84" height="42" rx="4" fill="#f7f9fa" stroke="var(--line, #c8d2ce)" stroke-dasharray="4 3"/>
+<text x="106" y="122" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--muted, #6b7175)">tmp freed</text>
+<text x="168" y="122" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="14" fill="#347449">→</text>
+<rect x="190" y="96" width="84" height="42" rx="4" fill="rgba(52,116,73,0.14)" stroke="#347449"/>
+<text x="232" y="122" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="#347449">return y</text>
+<text x="168" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Dropped scratch causes no harm</text>
+
+<rect x="372" y="44" width="280" height="162" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="512" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)" data-qp-math="Unitary \(U\) + uncompute \(U^\dagger\)">Unitary U + uncompute U†</text>
+<g data-beat="0" class="qp-fade">
+<rect x="404" y="96" width="64" height="44" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<text x="436" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="U">U</text>
+<line x1="468" y1="118" x2="544" y2="118" stroke="#b27142" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="548" y="98" width="76" height="40" rx="4" fill="rgba(178,113,66,0.16)" stroke="#b27142"/>
+<text x="586" y="122" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="#8a4a20">ancilla?</text>
+<text x="512" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#8a4a20">Dirty ancilla ruins interference</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="394" y="96" width="52" height="42" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="420" y="122" text-anchor="middle" font-size="12.5" fill="var(--accent, #225c66)" data-tex="U">U</text>
+<rect x="462" y="96" width="52" height="42" rx="4" fill="rgba(52,116,73,0.14)" stroke="#347449" stroke-width="1.5"/>
+<text x="488" y="122" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="12" fill="#347449">copy</text>
+<rect x="530" y="96" width="52" height="42" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="556" y="122" text-anchor="middle" font-size="12.5" fill="var(--accent, #225c66)" data-tex="U^\dagger">U†</text>
+<text x="612" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#347449" data-tex="\ket{0}">|0⟩</text>
+<text x="512" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#347449" data-qp-math="Uncomputing \(U^\dagger\) resets ancilla to \(\ket{0}\)">Uncomputing U† resets ancilla to |0⟩</text>
+</g>
+</g>
+
+<!-- PANEL 5: Data structures -->
+<g data-panel="5" style="display:none">
+<rect x="28" y="44" width="280" height="162" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="168" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)" data-qp-math="RAM array (free \(O(1)\) lookup)">RAM array (free O(1) lookup)</text>
+<rect x="64" y="100" width="52" height="38" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<rect x="116" y="100" width="52" height="38" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<rect x="168" y="100" width="52" height="38" fill="rgba(34,92,102,0.18)" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<rect x="220" y="100" width="52" height="38" fill="#ffffff" stroke="var(--line, #c8d2ce)"/>
+<g font-family="var(--mono, ui-monospace, monospace)" font-size="12.5" fill="var(--ink, #272c30)" text-anchor="middle">
+<text x="90" y="124">4</text><text x="142" y="124">9</text><text x="194" y="124" font-weight="700">2</text><text x="246" y="124">7</text>
+</g>
+<text x="168" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Independent, directly addressable</text>
+
+<rect x="372" y="44" width="280" height="162" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="512" y="70" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Amplitude encoding &amp; oracles</text>
+<g data-beat="0" class="qp-fade">
+<rect x="414" y="114" width="34" height="32" rx="3" fill="rgba(34,92,102,0.55)"/>
+<rect x="464" y="92" width="34" height="54" rx="3" fill="rgba(34,92,102,0.85)"/>
+<rect x="514" y="124" width="34" height="22" rx="3" fill="rgba(34,92,102,0.4)"/>
+<rect x="564" y="102" width="34" height="44" rx="3" fill="rgba(34,92,102,0.7)"/>
+<g font-size="10.5" fill="var(--muted, #6b7175)" text-anchor="middle">
+<text x="431" y="162" data-tex="\ket{00}">|00⟩</text><text x="481" y="162" data-tex="\ket{01}">|01⟩</text><text x="531" y="162" data-tex="\ket{10}">|10⟩</text><text x="581" y="162" data-tex="\ket{11}">|11⟩</text>
+</g>
+<text x="512" y="186" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)" data-qp-math="Data lives in \(2^n\) amplitudes (state prep)">Data lives in 2ⁿ amplitudes (state prep)</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="400" y="98" width="72" height="40" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)"/>
+<text x="436" y="122" text-anchor="middle" font-size="11" fill="var(--ink, #272c30)" data-tex="\sum_i \ket{i}\ket{0}" data-max-width="64">Σ|i⟩|0⟩</text>
+<text x="484" y="122" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" fill="var(--accent, #225c66)">→</text>
+<rect x="496" y="94" width="54" height="48" rx="4" fill="rgba(34,92,102,0.18)" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<text x="523" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent, #225c66)" data-tex="O_A">O_A</text>
+<text x="564" y="122" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13" fill="var(--accent, #225c66)">→</text>
+<rect x="574" y="98" width="68" height="40" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)"/>
+<text x="608" y="122" text-anchor="middle" font-size="11" fill="var(--accent, #225c66)" data-tex="\ket{i}\ket{A[i]}" data-max-width="62">|i⟩|A[i]⟩</text>
+<text x="512" y="176" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="var(--accent, #225c66)">Oracle queries data coherently across indices</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption data-qp-status aria-live="polite">1. Variables → Qubits: A classical variable holds one definite bitstring that can be read freely; a quantum register holds \(2^n\) complex amplitudes that collapse when measured.</figcaption>
+</figure>
+
+<blockquote>
+<p><strong>Quantum programming</strong> designs sequences of <strong>unitary gates</strong> to steer <strong>probability amplitudes</strong> so measurement reveals the answer. <strong>Qiskit</strong> is IBM's Python SDK for building, transpiling, and running those circuits.</p>
+</blockquote>
+<aside class="understanding-check"><h4>Quick check</h4><p>Why must a quantum function uncompute its temporary ancilla qubits instead of simply discarding them like a classical local variable?</p><details><summary>Answer</summary><p>A discarded ancilla remains entangled with the main register, acting as a which-path record that suppresses interference in later gates. Applying the inverse \(U^\dagger\) resets it cleanly to \(\ket0\).</p></details></aside>
 </section>
-<section class="book-section" id="section-1-3" aria-labelledby="section-1-3-heading"><h2 id="section-1-3-heading">1.3 Languages</h2>
-<p><a href="https://en.wikipedia.org/wiki/Quantum_programming">#Languages</a></p>
-<h4>Imperative languages</h4>
-<ul>
-<li>Ket : similar to python</li>
-<li>Q#</li>
-<li>Silq</li>
-<li>...</li>
-</ul>
-<h4>Functional languages</h4>
-<ul>
-<li>Quipper : based on Haskell</li>
-<li>QPL</li>
-<li>QML</li>
-<li>...</li>
-</ul>
-<h4>Software Development Kits</h4>
-<ul>
-<li>Qiskit : python (IBM)</li>
-<li>Cirq : python (Google)</li>
-<li>Quantum Development Kit : Q# (Microsoft)</li>
-<li>...</li>
-</ul>
+<section class="book-section" id="section-1-3" aria-labelledby="section-1-3-heading"><h2 id="section-1-3-heading">1.3 Quantum Languages and SDKs</h2>
+<p>Quantum toolchains enforce these rules through three paradigms (<a href="https://en.wikipedia.org/wiki/Quantum_programming">overview</a>). This course uses <strong>Qiskit</strong> in Python and Jupyter notebooks (alongside IBM's visual <strong>Circuit Composer</strong>).</p>
+<figure class="book-drawing" id="fig-language-types" data-qp-anim="language-types">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Types of quantum programming languages">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Imperative</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. Functional</button>
+<button type="button" role="tab" aria-selected="false" data-tab="2">3. Host SDKs</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-step>Next</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Interactive animation of imperative quantum languages, functional linear-type quantum languages, and host SDKs. Scroll horizontally on small screens.">
+<svg class="qp-svg" viewBox="0 0 680 226" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lt-title lt-desc">
+<title id="lt-title">Three paradigms of quantum programming languages</title>
+<desc id="lt-desc">Interactive three-panel diagram visualizing imperative quantum languages with automatic uncomputation, functional languages with linear type checking against cloning, and host SDKs that build and transpile circuits for a QPU.</desc>
+<defs>
+<marker id="lt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent, #225c66)"/>
+</marker>
+</defs>
+
+<!-- PANEL 0: Imperative (Ket, Q#, Silq) -->
+<g data-panel="0">
+<rect x="20" y="20" width="222" height="186" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="131" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Imperative (Ket, Q#, Silq)</text>
+<line x1="34" y1="54" x2="228" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="36" y="84" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--ink, #272c30)">tmp = compute(q)</text>
+<text x="36" y="108" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--ink, #272c30)">phase_kick(tmp)</text>
+<text x="36" y="132" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="#347449" font-weight="600">// auto-uncompute</text>
+<text x="131" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Sequential steps + safe cleanup</text>
+<line x1="242" y1="113" x2="282" y2="113" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#lt-arr)"/>
+<rect x="288" y="20" width="372" height="186" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="474" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Automatic scratch uncomputation</text>
+<g data-beat="0" class="qp-fade">
+<line x1="316" y1="92" x2="628" y2="92" stroke="var(--ink, #272c30)" stroke-width="1.3"/>
+<line x1="316" y1="136" x2="628" y2="136" stroke="var(--ink, #272c30)" stroke-width="1.3"/>
+<text x="308" y="96" text-anchor="end" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--ink, #272c30)">q</text>
+<text x="308" y="140" text-anchor="end" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--muted, #6b7175)">tmp</text>
+<rect x="356" y="76" width="66" height="76" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<text x="389" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="U">U</text>
+<rect x="472" y="116" width="112" height="38" rx="4" fill="#f6ebe3" stroke="#b27142" stroke-width="1.4"/>
+<text x="528" y="139" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="#8a4a20">entangled tmp</text>
+<text x="474" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#8a4a20">Step 1: scratch qubit becomes entangled</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<line x1="316" y1="92" x2="628" y2="92" stroke="var(--ink, #272c30)" stroke-width="1.3"/>
+<line x1="316" y1="136" x2="578" y2="136" stroke="var(--ink, #272c30)" stroke-width="1.3"/>
+<rect x="342" y="76" width="54" height="76" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="369" y="119" text-anchor="middle" font-size="13" fill="var(--accent, #225c66)" data-tex="U">U</text>
+<rect x="422" y="118" width="52" height="34" rx="4" fill="#eaf4ee" stroke="#347449" stroke-width="1.4"/>
+<text x="448" y="139" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="#347449">use</text>
+<rect x="500" y="76" width="54" height="76" rx="4" fill="#eaf4ee" stroke="#347449" stroke-width="1.8"/>
+<text x="527" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#347449" data-tex="U^\dagger">U†</text>
+<text x="602" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#347449" data-tex="\ket{0}">|0⟩</text>
+<text x="474" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#347449" data-qp-math="Step 2: compiler inserts \(U^\dagger\) to reset tmp to \(\ket{0}\)">Step 2: compiler inserts U† to reset tmp to |0⟩</text>
+</g>
+</g>
+
+<!-- PANEL 1: Functional (Quipper, QPL, QML) -->
+<g data-panel="1" style="display:none">
+<rect x="20" y="20" width="222" height="186" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="131" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Functional (Quipper, QPL)</text>
+<line x1="34" y1="54" x2="228" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="36" y="88" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--accent, #225c66)" font-weight="600">f : Qubit ⊸ Qubit</text>
+<text x="36" y="116" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="#b27142">dup q = (q, q)  -- err</text>
+<text x="36" y="142" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="#347449">ok  q = H q     -- ok</text>
+<text x="131" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Linear type system</text>
+<line x1="242" y1="113" x2="282" y2="113" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#lt-arr)"/>
+<rect x="288" y="20" width="372" height="186" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="474" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Compile-time no-cloning check</text>
+<g data-beat="0" class="qp-fade">
+<circle cx="354" cy="112" r="22" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.7"/>
+<text x="354" y="117" text-anchor="middle" font-size="13" fill="var(--ink, #272c30)" data-tex="\ket{\psi}">|ψ⟩</text>
+<line x1="376" y1="106" x2="450" y2="86" stroke="#b27142" stroke-width="1.8" stroke-dasharray="4 3"/>
+<line x1="376" y1="118" x2="450" y2="138" stroke="#b27142" stroke-width="1.8" stroke-dasharray="4 3"/>
+<rect x="456" y="70" width="166" height="84" rx="5" fill="rgba(178,113,66,0.16)" stroke="#b27142" stroke-width="1.8"/>
+<text x="539" y="104" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="700" fill="#8a4a20">✕ Type Error</text>
+<text x="539" y="128" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="#8a4a20">q used twice (cloned)</text>
+<text x="474" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#8a4a20">Compiler blocks duplicating a qubit reference</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<circle cx="354" cy="112" r="22" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.7"/>
+<text x="354" y="117" text-anchor="middle" font-size="13" fill="var(--ink, #272c30)" data-tex="\ket{\psi}">|ψ⟩</text>
+<line x1="376" y1="112" x2="432" y2="112" stroke="#347449" stroke-width="2" marker-end="url(#lt-arr)"/>
+<rect x="438" y="90" width="54" height="44" rx="4" fill="#ffffff" stroke="#347449" stroke-width="1.8"/>
+<text x="465" y="117" text-anchor="middle" font-size="13.5" font-weight="700" fill="#347449" data-tex="H">H</text>
+<line x1="492" y1="112" x2="546" y2="112" stroke="#347449" stroke-width="2" marker-end="url(#lt-arr)"/>
+<circle cx="578" cy="112" r="24" fill="rgba(52,116,73,0.16)" stroke="#347449" stroke-width="1.8"/>
+<text x="578" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#347449" data-tex="H\ket{\psi}">H|ψ⟩</text>
+<text x="474" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#347449">Consumed once → passes linear type check</text>
+</g>
+</g>
+
+<!-- PANEL 2: Host SDKs (Qiskit, Cirq, QDK, PennyLane, Braket) -->
+<g data-panel="2" style="display:none">
+<rect x="20" y="20" width="222" height="186" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="131" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Host SDK (Qiskit, Cirq)</text>
+<line x1="34" y1="54" x2="228" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="36" y="84" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--ink, #272c30)">qc = QuantumCircuit(2)</text>
+<text x="36" y="108" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--accent, #225c66)">qc.h(0); qc.cx(0, 1)</text>
+<text x="36" y="132" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--ink, #272c30)">run(transpile(qc))</text>
+<text x="131" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Classical host builds circuits</text>
+<line x1="242" y1="113" x2="282" y2="113" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#lt-arr)"/>
+<rect x="288" y="20" width="372" height="186" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="474" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Build → Transpile → Execute on QPU</text>
+<g data-beat="0" class="qp-fade">
+<rect x="314" y="76" width="136" height="72" rx="5" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="382" y="96" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="600" fill="var(--ink, #272c30)">Ideal circuit</text>
+<line x1="330" y1="116" x2="434" y2="116" stroke="var(--ink, #272c30)" stroke-width="1.2"/>
+<line x1="330" y1="134" x2="434" y2="134" stroke="var(--ink, #272c30)" stroke-width="1.2"/>
+<rect x="348" y="106" width="22" height="20" rx="3" fill="var(--accent, #225c66)"/>
+<text x="359" y="120" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="#ffffff">H</text>
+<circle cx="402" cy="116" r="4" fill="var(--accent, #225c66)"/>
+<line x1="402" y1="116" x2="402" y2="134" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<circle cx="402" cy="134" r="6" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<line x1="450" y1="112" x2="492" y2="112" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#lt-arr)"/>
+<rect x="498" y="76" width="136" height="72" rx="5" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.4"/>
+<text x="566" y="104" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="var(--ink, #272c30)">Transpiler</text>
+<text x="566" y="126" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)">RZ, SX, CX + layout</text>
+<text x="474" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Step 1: Python assembles &amp; transpiles the circuit</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="314" y="82" width="104" height="58" rx="5" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="366" y="108" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="var(--ink, #272c30)">ISA circuit</text>
+<text x="366" y="126" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--muted, #6b7175)">job submitted</text>
+<line x1="418" y1="111" x2="454" y2="111" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#lt-arr)"/>
+<rect x="460" y="82" width="72" height="58" rx="5" fill="rgba(34,92,102,0.18)" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<text x="496" y="116" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="700" fill="var(--accent, #225c66)">QPU</text>
+<line x1="532" y1="111" x2="564" y2="111" stroke="#347449" stroke-width="1.6" marker-end="url(#lt-arr)"/>
+<rect x="570" y="82" width="72" height="58" rx="5" fill="rgba(52,116,73,0.14)" stroke="#347449" stroke-width="1.5"/>
+<text x="606" y="107" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" font-weight="600" fill="#347449">Counts</text>
+<text x="606" y="125" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="#347449">00 / 11</text>
+<text x="474" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#347449">Step 2: QPU runs shots &amp; returns classical counts</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption data-qp-status aria-live="polite">1. Imperative languages (Ket, Q#, Silq): Keep sequential control flow while adding quantum-safe rules—such as Q# adjoints and Silq’s automatic uncomputation of scratch qubits via \(U^\dagger\) back to \(\ket{0}\).</figcaption>
+</figure>
 </section>
-<section class="book-section" id="section-1-4" aria-labelledby="section-1-4-heading"><h2 id="section-1-4-heading">1.4 History</h2>
-<h4>Theory</h4>
-<ul>
-<li>1980 : Quantum Turing Machine by Paul Benioff</li>
-<li>1982 : Quantum computers for simulation by Richard Feynman</li>
-<li>1985 : Universal quantum computer by David Deutsch</li>
-<li>1989 : Quantum Circuit Model by David Deutsch</li>
-</ul>
-<h4>Algorithms</h4>
-<ul>
-<li>1985 : Deutsch algorithm</li>
-<li>1994 : Quantum Fourier Transform by Peter Shor</li>
-<li>1996 : Quantum Search by Lov Grover</li>
-</ul>
-<h4>Experiments</h4>
-<ul>
-<li>1998 : Deutsch-Jozsa algorithm using NMR by IBM and Oxford</li>
-<li>2001 : Shor's algorithm to factor 15 using NMR by IBM and Stanford</li>
-<li>2007-09 : Transmon qubits at Yale</li>
-<li>2011 : Quantum Annealing by D-Wave</li>
-</ul>
-<h4>Circuit Languages</h4>
-<ul>
-<li>1998 : QCL by Bernhard Ömer</li>
-<li>2013 : Quipper</li>
-<li>2016 : IBM circuit composer </li>
-<li>2017 : OpenQASM by IBM</li>
-</ul>
-<h4>SDKs</h4>
-<ul>
-<li>2017 : Qiskit by IBM, Q# by Microsoft, Forest by Rigetti</li>
-<li>2018 : Cirq by Google, PennyLane by Xanadu</li>
-<li>2020-21 : Braket by Amazon</li>
-</ul>
-</section>
-<section class="book-section" id="section-1-5" aria-labelledby="section-1-5-heading"><h2 id="section-1-5-heading">1.5 Structure of Quantum programming</h2>
-<p><a href="https://quantum.cloud.ibm.com/docs/en/tutorials/hello-world">Hello World</a></p>
-<h4>1. Ideal circuit</h4>
+<section class="book-section" id="section-1-4" aria-labelledby="section-1-4-heading"><h2 id="section-1-4-heading">1.4 A Complete Quantum Program (Hello World)</h2>
+<p>Every Qiskit workflow follows four stages (<a href="https://quantum.cloud.ibm.com/docs/en/tutorials/hello-world">IBM Hello World</a>). Step through the pipeline below, then run each stage in code.</p>
+<figure class="book-drawing" id="fig-qiskit-workflow" data-qp-anim="qiskit-workflow">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-tabs" role="tablist" aria-label="Four stages of a Qiskit workflow">
+<button type="button" role="tab" aria-selected="true" class="is-active" data-tab="0">1. Ideal circuit</button>
+<button type="button" role="tab" aria-selected="false" data-tab="1">2. Transpile</button>
+<button type="button" role="tab" aria-selected="false" data-tab="2">3. Execute</button>
+<button type="button" role="tab" aria-selected="false" data-tab="3">4. Analyze</button>
+</div>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-qp-step>Next</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Interactive animation of the four Qiskit workflow stages: ideal circuit, hardware-specific transpilation, primitive execution, and result analysis. Scroll horizontally on small screens.">
+<svg class="qp-svg" viewBox="0 0 680 226" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qw-title qw-desc">
+<title id="qw-title">Four stages of a Qiskit quantum program</title>
+<desc id="qw-desc">Interactive four-panel diagram animating ideal Bell circuit construction, transpilation to native basis gates and physical layout, Estimator PUB execution over many shots, and analysis of ideal versus noisy Pauli expectation values.</desc>
+<defs>
+<marker id="qw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent, #225c66)"/>
+</marker>
+</defs>
+
+<!-- PANEL 0: 1. Ideal circuit -->
+<g data-panel="0">
+<rect x="20" y="20" width="214" height="186" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Stage 1: Map</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="38" y="88" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--ink, #272c30)">qc = QuantumCircuit(2)</text>
+<text x="38" y="112" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--accent, #225c66)" font-weight="600">qc.h(0)</text>
+<text x="38" y="136" font-family="var(--mono, ui-monospace, monospace)" font-size="11.5" fill="var(--accent, #225c66)" font-weight="600">qc.cx(0, 1)</text>
+<text x="127" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Hardware-agnostic logic</text>
+<line x1="234" y1="113" x2="276" y2="113" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#qw-arr)"/>
+<rect x="282" y="20" width="378" height="186" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="471" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Ideal Bell circuit</text>
+<g data-beat="0" class="qp-fade">
+<line x1="334" y1="94" x2="544" y2="94" stroke="var(--ink, #272c30)" stroke-width="1.4"/>
+<line x1="334" y1="138" x2="544" y2="138" stroke="var(--ink, #272c30)" stroke-width="1.4"/>
+<text x="322" y="98" text-anchor="end" font-size="12" fill="var(--ink, #272c30)" data-tex="\ket{0}">|0⟩</text>
+<text x="322" y="142" text-anchor="end" font-size="12" fill="var(--ink, #272c30)" data-tex="\ket{0}">|0⟩</text>
+<rect x="386" y="76" width="38" height="36" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<text x="405" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent, #225c66)" data-tex="H">H</text>
+<text x="594" y="120" text-anchor="middle" font-size="12" fill="var(--accent, #225c66)" data-tex="\ket{+}\ket{0}">|+⟩|0⟩</text>
+<text x="471" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-math="Step 1: \(H\) puts \(q_0\) in superposition">Step 1: H puts q0 in superposition</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<line x1="334" y1="94" x2="532" y2="94" stroke="var(--ink, #272c30)" stroke-width="1.4"/>
+<line x1="334" y1="138" x2="532" y2="138" stroke="var(--ink, #272c30)" stroke-width="1.4"/>
+<text x="322" y="98" text-anchor="end" font-size="12" fill="var(--ink, #272c30)" data-tex="\ket{0}">|0⟩</text>
+<text x="322" y="142" text-anchor="end" font-size="12" fill="var(--ink, #272c30)" data-tex="\ket{0}">|0⟩</text>
+<rect x="378" y="76" width="36" height="36" rx="4" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<text x="396" y="99" text-anchor="middle" font-size="13" fill="var(--accent, #225c66)" data-tex="H">H</text>
+<circle cx="468" cy="94" r="6" fill="var(--accent, #225c66)"/>
+<line x1="468" y1="94" x2="468" y2="148" stroke="var(--accent, #225c66)" stroke-width="2"/>
+<circle cx="468" cy="138" r="10" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<line x1="458" y1="138" x2="478" y2="138" stroke="var(--accent, #225c66)" stroke-width="1.6"/>
+<text x="592" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#347449" data-tex="\ket{\Phi^+}">|Φ+⟩</text>
+<text x="471" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#347449" data-qp-math="Step 2: CNOT entangles \(\ket{\Phi^+} = (\ket{00}+\ket{11})/\sqrt{2}\)">Step 2: CNOT entangles |Φ+⟩ = (|00⟩+|11⟩)/√2</text>
+</g>
+</g>
+
+<!-- PANEL 1: 2. Transpile -->
+<g data-panel="1" style="display:none">
+<rect x="20" y="20" width="214" height="186" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Stage 2: Optimize</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="36" y="88" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--ink, #272c30)">backend = FakeBelemV2()</text>
+<text x="36" y="112" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--accent, #225c66)" font-weight="600">isa = pm.run(qc)</text>
+<text x="36" y="138" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)">basis: RZ, SX, CX</text>
+<text x="127" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Target-device rules</text>
+<line x1="234" y1="113" x2="276" y2="113" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#qw-arr)"/>
+<rect x="282" y="20" width="378" height="186" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="471" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Native basis gates &amp; layout</text>
+<g data-beat="0" class="qp-fade">
+<line x1="308" y1="112" x2="634" y2="112" stroke="var(--ink, #272c30)" stroke-width="1.3"/>
+<rect x="322" y="94" width="38" height="36" rx="4" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.5"/>
+<text x="341" y="117" text-anchor="middle" font-size="13" fill="var(--muted, #6b7175)" data-tex="H">H</text>
+<text x="386" y="117" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="15" font-weight="700" fill="var(--accent, #225c66)">⇒</text>
+<rect x="412" y="94" width="60" height="36" rx="4" fill="#eaf4ee" stroke="#347449" stroke-width="1.5"/>
+<text x="442" y="116" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="#347449">RZ(π/2)</text>
+<rect x="488" y="94" width="44" height="36" rx="4" fill="#eaf4ee" stroke="#347449" stroke-width="1.5"/>
+<text x="510" y="116" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" font-weight="700" fill="#347449">SX</text>
+<rect x="548" y="94" width="60" height="36" rx="4" fill="#eaf4ee" stroke="#347449" stroke-width="1.5"/>
+<text x="578" y="116" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="#347449">RZ(π/2)</text>
+<text x="471" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)" data-qp-math="Step 1: decompose \(H\) into native basis gates">Step 1: decompose H into native basis gates</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<!-- 5-qubit T-topology coupling map for FakeBelemV2: 0-1-2, 1-3-4 -->
+<line x1="364" y1="88" x2="434" y2="88" stroke="var(--accent, #225c66)" stroke-width="2.6"/>
+<line x1="434" y1="88" x2="504" y2="88" stroke="var(--line, #c8d2ce)" stroke-width="1.8"/>
+<line x1="434" y1="88" x2="434" y2="128" stroke="var(--line, #c8d2ce)" stroke-width="1.8"/>
+<line x1="434" y1="128" x2="434" y2="154" stroke="var(--line, #c8d2ce)" stroke-width="1.8"/>
+<circle cx="364" cy="88" r="14" fill="var(--accent, #225c66)"/>
+<text x="364" y="92" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" font-weight="700" fill="#ffffff">q0</text>
+<circle cx="434" cy="88" r="14" fill="var(--accent, #225c66)"/>
+<text x="434" y="92" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" font-weight="700" fill="#ffffff">q1</text>
+<circle cx="504" cy="88" r="12" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.5"/>
+<text x="504" y="92" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)">2</text>
+<circle cx="434" cy="128" r="12" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.5"/>
+<text x="434" y="132" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)">3</text>
+<circle cx="434" cy="154" r="12" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.5"/>
+<text x="434" y="158" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)">4</text>
+<rect x="536" y="76" width="106" height="62" rx="5" fill="#eaf4ee" stroke="#347449" stroke-width="1.5"/>
+<text x="589" y="102" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="700" fill="#347449">ISA circuit</text>
+<text x="589" y="122" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="#347449">+ layout map</text>
+<text x="471" y="188" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#347449">Step 2: place qubits onto coupled hardware nodes</text>
+</g>
+</g>
+
+<!-- PANEL 2: 3. Execute -->
+<g data-panel="2" style="display:none">
+<rect x="20" y="20" width="214" height="186" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Stage 3: Execute</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="36" y="88" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--ink, #272c30)">obs = [IZ, IX, ZI,</text>
+<text x="36" y="108" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--ink, #272c30)">       XI, ZZ, XX]</text>
+<text x="36" y="136" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--accent, #225c66)" font-weight="600">estimator.run([(isa,obs)])</text>
+<text x="127" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">One PUB submission</text>
+<line x1="234" y1="113" x2="276" y2="113" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#qw-arr)"/>
+<rect x="282" y="20" width="378" height="186" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="471" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Estimator primitive &amp; shots</text>
+<g data-beat="0" class="qp-fade">
+<rect x="308" y="80" width="112" height="62" rx="5" fill="#ffffff" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<text x="364" y="106" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="var(--ink, #272c30)">PUB</text>
+<text x="364" y="126" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)">ISA + 6 obs</text>
+<line x1="420" y1="111" x2="478" y2="111" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#qw-arr)"/>
+<rect x="484" y="76" width="144" height="70" rx="5" fill="rgba(34,92,102,0.16)" stroke="var(--accent, #225c66)" stroke-width="1.8"/>
+<text x="556" y="106" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="700" fill="var(--accent, #225c66)">Backend / QPU</text>
+<text x="556" y="128" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--ink, #272c30)">repeat 1000s shots</text>
+<text x="471" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--muted, #6b7175)">Step 1: run ISA circuit repeatedly across bases</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<rect x="318" y="78" width="306" height="68" rx="5" fill="#ffffff" stroke="#347449" stroke-width="1.6"/>
+<text x="471" y="106" text-anchor="middle" font-size="13" fill="var(--ink, #272c30)" data-tex="\langle \Phi^+ \vert O \vert \Phi^+ \rangle \pm \sigma">⟨Φ+|O|Φ+⟩ ± σ</text>
+<text x="471" y="132" text-anchor="middle" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="#347449">evs &amp; stds returned for all 6 observables</text>
+<text x="471" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#347449">Step 2: aggregate shots into expectation values</text>
+</g>
+</g>
+
+<!-- PANEL 3: 4. Analyze -->
+<g data-panel="3" style="display:none">
+<rect x="20" y="20" width="214" height="186" rx="6" fill="#ffffff" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<text x="127" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Stage 4: Post-process</text>
+<line x1="34" y1="54" x2="220" y2="54" stroke="var(--line, #e2e5e3)"/>
+<text x="36" y="88" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--ink, #272c30)">vals = res.data.evs</text>
+<text x="36" y="112" font-family="var(--mono, ui-monospace, monospace)" font-size="11" fill="var(--ink, #272c30)">plt.plot(obs, vals)</text>
+<text x="36" y="138" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="#347449">ZZ, XX ≈ +1</text>
+<text x="127" y="182" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Classical verification</text>
+<line x1="234" y1="113" x2="276" y2="113" stroke="var(--accent, #225c66)" stroke-width="1.6" marker-end="url(#qw-arr)"/>
+<rect x="282" y="20" width="378" height="186" rx="6" fill="rgba(34,92,102,0.06)" stroke="var(--accent, #225c66)" stroke-width="1.2"/>
+<text x="471" y="44" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="12.5" font-weight="600" fill="var(--ink, #272c30)">Expectation values: ideal vs. noisy</text>
+<!-- Shared axes: y=144 is 0, y=76 is +1 -->
+<line x1="326" y1="144" x2="626" y2="144" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<line x1="326" y1="76" x2="626" y2="76" stroke="var(--line, #c8d2ce)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="318" y="148" text-anchor="end" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)">0</text>
+<text x="318" y="80" text-anchor="end" font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)">+1</text>
+<g font-family="var(--mono, ui-monospace, monospace)" font-size="10.5" fill="var(--muted, #6b7175)" text-anchor="middle">
+<text x="352" y="160">IZ</text><text x="400" y="160">IX</text><text x="448" y="160">ZI</text><text x="496" y="160">XI</text><text x="544" y="160">ZZ</text><text x="592" y="160">XX</text>
+</g>
+<g data-beat="0" class="qp-fade">
+<polyline points="352,144 400,144 448,144 496,144 544,76 592,76" fill="none" stroke="#347449" stroke-width="2.2"/>
+<circle cx="352" cy="144" r="4" fill="#347449"/><circle cx="400" cy="144" r="4" fill="#347449"/>
+<circle cx="448" cy="144" r="4" fill="#347449"/><circle cx="496" cy="144" r="4" fill="#347449"/>
+<circle cx="544" cy="76" r="4.5" fill="#347449"/><circle cx="592" cy="76" r="4.5" fill="#347449"/>
+<text x="471" y="186" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="#347449" data-qp-math="Ideal Bell state: marginals \(= 0\), correlations \(= +1\)">Ideal Bell state: marginals = 0, correlations = +1</text>
+</g>
+<g data-beat="1" class="qp-fade" style="display:none">
+<polyline points="352,144 400,144 448,144 496,144 544,76 592,76" fill="none" stroke="var(--line, #c8d2ce)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polyline points="352,142 400,146 448,141 496,145 544,86 592,89" fill="none" stroke="#b27142" stroke-width="2.4"/>
+<circle cx="352" cy="142" r="4" fill="#b27142"/><circle cx="400" cy="146" r="4" fill="#b27142"/>
+<circle cx="448" cy="141" r="4" fill="#b27142"/><circle cx="496" cy="145" r="4" fill="#b27142"/>
+<circle cx="544" cy="86" r="4.5" fill="#b27142"/><circle cx="592" cy="89" r="4.5" fill="#b27142"/>
+<text x="471" y="186" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" font-weight="600" fill="#8a4a20" data-qp-math="Noisy backend: ZZ, XX damped slightly below \(+1\)">Noisy backend: ZZ, XX damped slightly below +1</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption data-qp-status aria-live="polite">1. Ideal circuit: Map the problem to abstract, hardware-agnostic gates—here H and CNOT prepare the Bell state \(\ket{\Phi^+} = \frac{1}{\sqrt{2}}(\ket{00}+\ket{11})\) without chip constraints.</figcaption>
+</figure>
+<h3>1.4.1 1. Ideal circuit</h3>
+<p>A Hadamard (<code>h</code>) creates superposition on qubit \(0\); <code>cx</code> entangles qubit \(1\) with it.</p>
 <div class="nb-cell"><pre><code class="language-python">from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp
 from qiskit.transpiler import generate_preset_pass_manager
@@ -83,8 +789,9 @@ from qiskit_ibm_runtime.executor_estimator import Estimator
 qc = QuantumCircuit(2)
 qc.h(0)
 qc.cx(0, 1)
-qc.draw(&quot;mpl&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/01-introduction-006-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
-<h4>2. Hardware specific transpilation</h4>
+qc.draw(&quot;mpl&quot;)</code></pre><figure class="nb-figure"><img src="assets/notebooks/01-introduction-005-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<h3>1.4.2 2. Hardware-specific transpilation</h3>
+<p>Transpilation rewrites the ideal circuit into the native basis gates and physical qubit wiring of <code>FakeBelemV2</code> (producing an ISA circuit).</p>
 <div class="nb-cell"><pre><code class="language-python">from qiskit_ibm_runtime.fake_provider import FakeBelemV2
 backend = FakeBelemV2()
 estimator = Estimator(mode=backend)
@@ -93,8 +800,9 @@ estimator = Estimator(mode=backend)
 pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
 isa_circuit = pm.run(qc)
  
-isa_circuit.draw(&quot;mpl&quot;, idle_wires=False)</code></pre><figure class="nb-figure"><img src="assets/notebooks/01-introduction-008-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
-<h4>3. Execute on simulator or quantum processor</h4>
+isa_circuit.draw(&quot;mpl&quot;, idle_wires=False)</code></pre><figure class="nb-figure"><img src="assets/notebooks/01-introduction-007-0.png" alt="Circuit drawn by the code above" loading="lazy"></figure></div>
+<h3>1.4.3 3. Execute on a simulator or quantum processor</h3>
+<p>Map six Pauli observables (<code>IZ</code>, <code>IX</code>, <code>ZI</code>, <code>XI</code>, <code>ZZ</code>, <code>XX</code>) to the transpiled layout and submit one PUB to <code>Estimator</code>.</p>
 <div class="nb-cell"><pre><code class="language-python">observables_labels = [&quot;IZ&quot;, &quot;IX&quot;, &quot;ZI&quot;, &quot;XI&quot;, &quot;ZZ&quot;, &quot;XX&quot;]
 observables = [SparsePauliOp(label) for label in observables_labels]
 mapped_observables = [
@@ -109,11 +817,11 @@ result = job.result()
  
 job_result = job.result()
  
-# This is the result from our single pub, which had six observables,
-# so contains information on all five.
+# This is the result from our single pub, which had six observables.
  
 pub_result = job.result()[0]</code></pre></div>
-<h4>4. Analyze the results</h4>
+<h3>1.4.4 4. Analyze the results</h3>
+<p>Single-qubit marginals (<code>IZ</code>, <code>IX</code>, <code>ZI</code>, <code>XI</code>) sit near \(0\) (each qubit alone looks random), while two-qubit correlations (<code>ZZ</code>, <code>XX</code>) sit near \(+1\)—damped slightly below \(1\) by simulated noise.</p>
 <div class="nb-cell"><pre><code class="language-python"># Plot the result
  
 from matplotlib import pyplot as plt
@@ -124,88 +832,264 @@ errors = pub_result.data.stds
 plt.plot(observables_labels, values, &quot;-o&quot;)
 plt.xlabel(&quot;Observables&quot;)
 plt.ylabel(&quot;Values&quot;)
-plt.show()</code></pre><figure class="nb-figure"><img src="assets/notebooks/01-introduction-012-0.png" alt="Figure produced by the code above" loading="lazy"></figure></div>
-<h3>1.5.1 Practical problems (NISQ: Noisy Intermediate-Scale Quantum)</h3>
+plt.show()</code></pre><figure class="nb-figure"><img src="assets/notebooks/01-introduction-011-0.png" alt="Figure produced by the code above" loading="lazy"></figure></div>
+<h3>1.4.5 Practical problems (NISQ: Noisy Intermediate-Scale Quantum)</h3>
 <ul>
-<li>Topology : Cross-talk</li>
-<li>Decoherence and gate noise</li>
-<li>Measurement error</li>
-<li>Specific basis gate</li>
+<li><strong>Topology &amp; crosstalk:</strong> Limited qubit connectivity adds <code>SWAP</code> gates; neighbor pulses leak.</li>
+<li><strong>Decoherence &amp; gate noise:</strong> States lose phase quickly and gate errors accumulate with depth.</li>
+<li><strong>Measurement error:</strong> Readout can misclassify \(\ket{0}\) and \(\ket{1}\).</li>
+<li><strong>Specific basis gates:</strong> High-level gates must decompose into the chip's native gate set.</li>
 </ul>
 </section>
-<section class="book-section" id="section-1-6" aria-labelledby="section-1-6-heading"><h2 id="section-1-6-heading">1.6 Types of applications</h2>
-<ul>
-<li>Fourier transform based : Shor's factoring</li>
-<li>Amplitude amplification : Grover's search</li>
-<li>Parameterize quantum circuits<ul>
-<li>Simulation</li>
-<li>Optimization</li>
-<li>Machine learning</li>
-</ul>
-</li>
-</ul>
+<section class="book-section" id="section-1-5" aria-labelledby="section-1-5-heading"><h2 id="section-1-5-heading">1.5 A Physical Intuition: Quantum Dice</h2>
+<figure class="book-drawing" id="fig-quantum-dice-grids" data-qp-anim="quantum-dice">
+<div class="qp-anim-bar" hidden>
+<div class="qp-anim-actions">
+<button type="button" data-qp-toggle>Play</button>
+<button type="button" data-dice-roll>Roll &amp; measure Die 2</button>
+</div>
+</div>
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Animated comparison of joint outcome grids for two independent quantum dice and two connected entangled dice. Scroll horizontally on small screens.">
+<svg class="qp-svg" viewBox="0 0 680 286" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig3-title fig3-desc">
+<title id="fig3-title">Independent versus connected (entangled) quantum dice</title>
+<desc id="fig3-desc">Left: a 6 by 6 grid of all 36 outcomes for two independent dice; measuring die 2 leaves all 6 rows of die 1 active. Right: a 6 by 6 grid for two connected dice where only the four diagonal pairs (2,2), (3,3), (4,4), and (5,5) carry amplitude; measuring die 2 collapses both dice to the same face.</desc>
+<text x="160" y="22" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13.5" font-weight="600" fill="var(--ink, #272c30)">Two independent dice (product state)</text>
+<text x="512" y="22" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="13.5" font-weight="600" fill="var(--ink, #272c30)">Connected dice (entangled state)</text>
+<text x="160" y="42" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Die 2 outcome</text>
+<text x="512" y="42" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Die 2 outcome</text>
+<text x="34" y="144" text-anchor="middle" transform="rotate(-90 34 144)" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Die 1 outcome</text>
+<text x="386" y="144" text-anchor="middle" transform="rotate(-90 386 144)" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">Die 1 outcome</text>
+<text x="90" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">1</text>
+<text x="66" y="80" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">1</text>
+<text x="118" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">2</text>
+<text x="66" y="108" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">2</text>
+<text x="146" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">3</text>
+<text x="66" y="136" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">3</text>
+<text x="174" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">4</text>
+<text x="66" y="164" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">4</text>
+<text x="202" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">5</text>
+<text x="66" y="192" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">5</text>
+<text x="230" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">6</text>
+<text x="66" y="220" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">6</text>
+<rect data-ind-cell data-row="0" data-col="0" x="76" y="62" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="0" data-col="1" x="104" y="62" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="0" data-col="2" x="132" y="62" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="0" data-col="3" x="160" y="62" width="28" height="28" fill="rgba(34,92,102,0.48)" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<rect data-ind-cell data-row="0" data-col="4" x="188" y="62" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="0" data-col="5" x="216" y="62" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="1" data-col="0" x="76" y="90" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="1" data-col="1" x="104" y="90" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="1" data-col="2" x="132" y="90" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="1" data-col="3" x="160" y="90" width="28" height="28" fill="rgba(34,92,102,0.48)" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<rect data-ind-cell data-row="1" data-col="4" x="188" y="90" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="1" data-col="5" x="216" y="90" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="2" data-col="0" x="76" y="118" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="2" data-col="1" x="104" y="118" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="2" data-col="2" x="132" y="118" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="2" data-col="3" x="160" y="118" width="28" height="28" fill="rgba(34,92,102,0.48)" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<rect data-ind-cell data-row="2" data-col="4" x="188" y="118" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="2" data-col="5" x="216" y="118" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="3" data-col="0" x="76" y="146" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="3" data-col="1" x="104" y="146" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="3" data-col="2" x="132" y="146" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="3" data-col="3" x="160" y="146" width="28" height="28" fill="rgba(34,92,102,0.48)" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<rect data-ind-cell data-row="3" data-col="4" x="188" y="146" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="3" data-col="5" x="216" y="146" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="4" data-col="0" x="76" y="174" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="4" data-col="1" x="104" y="174" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="4" data-col="2" x="132" y="174" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="4" data-col="3" x="160" y="174" width="28" height="28" fill="rgba(34,92,102,0.48)" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<rect data-ind-cell data-row="4" data-col="4" x="188" y="174" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="4" data-col="5" x="216" y="174" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="5" data-col="0" x="76" y="202" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="5" data-col="1" x="104" y="202" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="5" data-col="2" x="132" y="202" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="5" data-col="3" x="160" y="202" width="28" height="28" fill="rgba(34,92,102,0.48)" stroke="var(--accent, #225c66)" stroke-width="1.5"/>
+<rect data-ind-cell data-row="5" data-col="4" x="188" y="202" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-cell data-row="5" data-col="5" x="216" y="202" width="28" height="28" fill="rgba(34,92,102,0.13)" stroke="var(--line, #c8d2ce)" stroke-width="0.9"/>
+<rect data-ind-colbox x="160" y="62" width="28" height="168" fill="none" stroke="var(--accent, #225c66)" stroke-width="2.2"/>
+<text data-ind-label x="160" y="250" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--ink, #272c30)">Die 2 = 4: Die 1 still spans 1–6</text>
+<text x="160" y="268" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)" data-math="All 36 cells have amplitude \(1/6\) (factorable)">All 36 cells have amplitude 1/6 (factorable)</text>
+<text x="442" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">1</text>
+<text x="418" y="80" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">1</text>
+<text x="470" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">2</text>
+<text x="418" y="108" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">2</text>
+<text x="498" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">3</text>
+<text x="418" y="136" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">3</text>
+<text x="526" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">4</text>
+<text x="418" y="164" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">4</text>
+<text x="554" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">5</text>
+<text x="418" y="192" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">5</text>
+<text x="582" y="56" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">6</text>
+<text x="418" y="220" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)">6</text>
+<rect x="428" y="62" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="456" y="62" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="484" y="62" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="512" y="62" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="540" y="62" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="568" y="62" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="428" y="90" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect data-ent-cell data-row="1" data-col="1" x="456" y="90" width="28" height="28" fill="rgba(178,113,66,0.28)" stroke="#b27142" stroke-width="1.2"/>
+<rect x="484" y="90" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="512" y="90" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="540" y="90" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="568" y="90" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="428" y="118" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="456" y="118" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect data-ent-cell data-row="2" data-col="2" x="484" y="118" width="28" height="28" fill="rgba(178,113,66,0.28)" stroke="#b27142" stroke-width="1.2"/>
+<rect x="512" y="118" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="540" y="118" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="568" y="118" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="428" y="146" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="456" y="146" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="484" y="146" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect data-ent-cell data-row="3" data-col="3" x="512" y="146" width="28" height="28" fill="rgba(178,113,66,0.78)" stroke="#8a4a20" stroke-width="2.2"/>
+<rect x="540" y="146" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="568" y="146" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="428" y="174" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="456" y="174" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="484" y="174" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="512" y="174" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect data-ent-cell data-row="4" data-col="4" x="540" y="174" width="28" height="28" fill="rgba(178,113,66,0.28)" stroke="#b27142" stroke-width="1.2"/>
+<rect x="568" y="174" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="428" y="202" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="456" y="202" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="484" y="202" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="512" y="202" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="540" y="202" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<rect x="568" y="202" width="28" height="28" fill="#ffffff" stroke="var(--line, #e2e5e3)" stroke-width="0.8"/>
+<text data-ent-label x="512" y="250" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11.5" fill="var(--ink, #272c30)">Die 2 = 4: Die 1 collapses to 4</text>
+<text x="512" y="268" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)" data-math="Only 4 diagonal cells have amplitude \(1/2\) (not factorable)">Only 4 diagonal cells have amplitude 1/2 (not factorable)</text>
+</svg>
+</div>
+<p class="qp-anim-status" data-qp-status aria-live="polite">Die 2 landed on \(\ket{4}\). Independent Die 1 stays uncollapsed; connected Die 1 immediately locks to \(\ket{44}\).</p>
+<figcaption>Product states fill a rectangle; entangled states live on a diagonal that collapses both dice together.</figcaption>
+</figure>
+<h3>1.5.1 A Quantum Die</h3>
+<p>A landed die occupies one of six face states \(\ket{1}, \ket{2}, \dots, \ket{6}\). Before landing, it is in an equal superposition:
+\[\ket{\psi} = \frac{1}{\sqrt{6}}\left(\ket{1} + \ket{2} + \ket{3} + \ket{4} + \ket{5} + \ket{6}\right),\]
+collapsing to any face with probability \(\frac{1}{6}\) on measurement.</p>
+<h3>1.5.2 Two Independent Quantum Dice</h3>
+<p>Two independent dice span \(36\) joint states \(\ket{11}, \dots, \ket{66}\) as a tensor product:
+\[\ket{\psi} = \frac{1}{\sqrt{6}}\left(\ket{1} + \cdots + \ket{6}\right) \otimes \frac{1}{\sqrt{6}}\left(\ket{1} + \cdots + \ket{6}\right).\]
+If Die 2 lands on \(\ket{4}\), Die 1 remains completely uncollapsed:
+\[\ket{\phi} = \frac{1}{\sqrt{6}}\left(\ket{1} + \cdots + \ket{6}\right) \otimes \ket{4}.\]</p>
+<h3>1.5.3 Connected (Entangled) Dice</h3>
+<p>Glue the two dice at face \(1\) (with \(6\) opposite) and roll horizontally. Only four matching pairs are possible:
+\[\ket{\psi} = \frac{1}{2}\left(\ket{22} + \ket{33} + \ket{44} + \ket{55}\right).\]
+If Die 2 lands on \(\ket{4}\), Die 1 collapses immediately to \(\ket{4}\)—the joint state becomes \(\ket{\phi} = \ket{44}\). Because \(\ket{\psi}\) cannot be factored as \(\ket{\psi_1}\otimes\ket{\psi_2}\), the pair is <strong>entangled</strong>.</p>
 </section>
-<section class="book-section" id="section-1-7" aria-labelledby="section-1-7-heading"><h2 id="section-1-7-heading">1.7 About the Course</h2>
-<ul>
-<li>Review Quantum Mechanics (Dirac notation)</li>
-<li>Qiskit</li>
-<li>Projects</li>
-</ul>
+<section class="book-section" id="section-1-6" aria-labelledby="section-1-6-heading"><h2 id="section-1-6-heading">1.6 The Four Postulates of Quantum Mechanics</h2>
+<table>
+<thead>
+<tr>
+<th>Quantum die</th>
+<th>Formal quantum mechanics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Die state</td>
+<td>Unit vector in \(6\)-D Hilbert space \(\mathcal{H}\)</td>
+</tr>
+<tr>
+<td>Rolling the die</td>
+<td>Unitary operator \(U\) (\(U^\dagger U = I\))</td>
+</tr>
+<tr>
+<td>Face</td>
+<td>Observable (Hermitian operator)</td>
+</tr>
+<tr>
+<td>Landing &amp; reading</td>
+<td>Projective measurement</td>
+</tr>
+<tr>
+<td>Pair of dice</td>
+<td>Tensor product \(\mathcal{H}_1 \otimes \mathcal{H}_2\)</td>
+</tr>
+</tbody>
+</table>
+<h4>Postulate 1 — State space</h4>
+<p>An isolated system's state is a <strong>unit vector</strong> in a Hilbert space \(\mathcal{H}\) <em>(replaces classical variables &amp; RAM arrays)</em>.</p>
+<h4>Postulate 2 — Evolution</h4>
+<p>Isolated evolution is a <strong>unitary operator</strong> \(U\) <em>(replaces assignment &amp; forces reversible functions/uncomputation)</em>.</p>
+<h4>Postulate 3 — Measurement</h4>
+<p>Measuring an observable projects onto an eigenspace with probability \(|\text{amplitude}|^2\) <em>(breaks mid-circuit inspection &amp; requires shot loops)</em>.</p>
+<h4>Postulate 4 — Composite systems</h4>
+<p>Combined systems live in the <strong>tensor product</strong> \(\mathcal{H}_1 \otimes \mathcal{H}_2\) <em>(enables coherent controlled conditionals &amp; entangled data)</em>.</p>
 </section>
-<section class="book-section" id="section-1-8" aria-labelledby="section-1-8-heading"><h2 id="section-1-8-heading">1.8 Qiskit</h2>
+<section class="book-section" id="section-1-7" aria-labelledby="section-1-7-heading"><h2 id="section-1-7-heading">1.7 History, Applications, and Course Roadmap</h2>
+<figure class="book-drawing" id="fig-quantum-programming-history">
+<div class="drawing-scroll" role="region" tabindex="0" aria-label="Timeline of quantum computing and programming from 1980 to 2021 across theory, algorithms, experiments, circuit languages, and SDKs. Scroll horizontally on small screens.">
+<svg viewBox="0 0 680 286" width="100%" style="max-width:680px;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig2-title fig2-desc">
+<title id="fig2-title">Milestones in quantum computing and programming (1980–2021)</title>
+<desc id="fig2-desc">Five parallel tracks from 1980 to 2021: Theory (Benioff 1980, Feynman 1982, Deutsch 1985 and 1989), Algorithms (Deutsch 1985, Shor 1994, Grover 1996), Experiments (NMR 1998 and 2001, Transmon 2007–09, D-Wave 2011), Circuit Languages (QCL 1998, Quipper 2013, Composer 2016, OpenQASM 2017), and SDKs (Qiskit/Q#/Forest 2017, Cirq/PennyLane 2018, Braket 2020–21).</desc>
+<g stroke="var(--line, #e2e5e3)" stroke-width="1">
+<line x1="136" y1="22" x2="136" y2="254"/>
+<line x1="258" y1="22" x2="258" y2="254"/>
+<line x1="380" y1="22" x2="380" y2="254"/>
+<line x1="502" y1="22" x2="502" y2="254"/>
+<line x1="624" y1="22" x2="624" y2="254"/>
+</g>
+<g font-family="var(--sans, system-ui, sans-serif)" font-size="11" fill="var(--muted, #6b7175)" text-anchor="middle">
+<text x="136" y="272">1980</text>
+<text x="258" y="272">1990</text>
+<text x="380" y="272">2000</text>
+<text x="502" y="272">2010</text>
+<text x="624" y="272">2020</text>
+</g>
+<text x="118" y="46" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">Theory</text>
+<line x1="136" y1="42" x2="652" y2="42" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<circle cx="136" cy="42" r="4" fill="var(--accent, #225c66)"/>
+<text x="136" y="30" text-anchor="start" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">1980 Benioff</text>
+<circle cx="160" cy="42" r="4" fill="var(--accent, #225c66)"/>
+<text x="160" y="59" text-anchor="start" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">1982 Feynman</text>
+<circle cx="197" cy="42" r="4" fill="var(--accent, #225c66)"/>
+<circle cx="246" cy="42" r="4" fill="var(--accent, #225c66)"/>
+<text x="222" y="30" text-anchor="start" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">1985 / 89 Deutsch</text>
+<text x="118" y="94" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">Algorithms</text>
+<line x1="136" y1="90" x2="652" y2="90" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<circle cx="197" cy="90" r="4" fill="#347449"/>
+<text x="197" y="78" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">1985 Deutsch</text>
+<circle cx="307" cy="90" r="4" fill="#347449"/>
+<text x="307" y="78" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">1994 Shor</text>
+<circle cx="331" cy="90" r="4" fill="#347449"/>
+<text x="331" y="107" text-anchor="start" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">1996 Grover</text>
+<text x="118" y="142" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">Experiments</text>
+<line x1="136" y1="138" x2="652" y2="138" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<circle cx="356" cy="138" r="4" fill="#b27142"/>
+<circle cx="392" cy="138" r="4" fill="#b27142"/>
+<text x="374" y="126" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">1998 / 01 NMR</text>
+<circle cx="478" cy="138" r="4" fill="#b27142"/>
+<text x="478" y="126" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">2007–09 Transmon</text>
+<circle cx="514" cy="138" r="4" fill="#b27142"/>
+<text x="514" y="155" text-anchor="start" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">2011 D-Wave</text>
+<text x="118" y="190" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">Languages</text>
+<line x1="136" y1="186" x2="652" y2="186" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<circle cx="356" cy="186" r="4" fill="#6a5acd"/>
+<text x="356" y="174" text-anchor="middle" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">1998 QCL</text>
+<circle cx="539" cy="186" r="4" fill="#6a5acd"/>
+<text x="539" y="174" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">2013 Quipper</text>
+<circle cx="575" cy="186" r="4" fill="#6a5acd"/>
+<text x="575" y="203" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">2016 Composer</text>
+<circle cx="587" cy="186" r="4" fill="#6a5acd"/>
+<text x="593" y="174" text-anchor="start" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">2017 OpenQASM</text>
+<text x="118" y="238" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="12" font-weight="600" fill="var(--ink, #272c30)">SDKs</text>
+<line x1="136" y1="234" x2="652" y2="234" stroke="var(--line, #c8d2ce)" stroke-width="1.2"/>
+<circle cx="587" cy="234" r="4" fill="var(--accent, #225c66)"/>
+<text x="580" y="222" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">2017 Qiskit, Q#, Forest</text>
+<circle cx="600" cy="234" r="4" fill="var(--accent, #225c66)"/>
+<text x="596" y="251" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">2018 Cirq, PennyLane</text>
+<circle cx="630" cy="234" r="4" fill="var(--accent, #225c66)"/>
+<text x="668" y="222" text-anchor="end" font-family="var(--sans, system-ui, sans-serif)" font-size="10.5" fill="var(--ink, #272c30)">2020–21 Braket</text>
+</svg>
+</div>
+<figcaption>Foundational models (1980–1989) preceded landmark algorithms (1985–1996), laboratory qubits (1998–2011), and modern quantum languages and SDKs (1998–2021).</figcaption>
+</figure>
+
 <ul>
-<li>Circuit composer</li>
-<li>Python</li>
-<li>Jupyter notebook</li>
-<li>SDK</li>
-</ul>
-</section>
-<section class="book-section" id="section-1-9" aria-labelledby="section-1-9-heading"><h2 id="section-1-9-heading">1.9 Toy Example</h2>
-<h3>1.9.1 A Quantum die</h3>
-<ul>
-<li>A die has 6 faces. When a rolled die lands, the top face can be 1, 2, 3, 4, 5 or 6.</li>
-<li>We say that a landed die can be in one of the face states \(\ket{1},\ket{2},\dots,\ket{6}\).</li>
-<li>The state of the die before it has landed will be written as \[\ket{\psi}=\frac{1}{\sqrt{6}}\left(\ket{1} + \ket{2} + \ket{3} + \ket{4} + \ket{5} + \ket{6}\right)\]</li>
-<li>When it lands, with probability \(\frac{1}{6}\), the state collapses to one of the face states.</li>
-</ul>
-<h3>1.9.2 Two Quantum Dice</h3>
-<ul>
-<li>Imagine rolling two quantum dice. There are 36 possible outcomes \[\{1,2,3,4, 5, 6\}\times \{1,2,3,4, 5, 6\}\]</li>
-<li>We say that landed dice are in one of the face states \(\ket{11}, \ket{12},\dots \ket{66}\).</li>
-<li>The state of the dice before they have landed will be written as \[\ket{\psi}=\frac{1}{\sqrt{6}}\left(\ket{1} + \ket{2} + \cdots + \ket{6}\right)\otimes\frac{1}{\sqrt{6}}\left(\ket{1} + \ket{2} + \cdots + \ket{6}\right)\]</li>
-<li>At this point, we can allow either both to land or only one to land. Say the second one landed and the outcome was \(\ket{4}\). Then the state will be \[\ket{\phi} = \frac{1}{\sqrt{6}}\left(\ket{1} + \ket{2} + \cdots + \ket{6}\right)\otimes \ket{4}\]</li>
-</ul>
-<h3>1.9.3 Connected Dice</h3>
-<ul>
-<li>Now suppose the two dice are glued together at faces with value 1 with the same orientation of other faces. (Assume 6 is at opposite end and we only roll horizontally).</li>
-<li>In such a case, the state of un-rolled dice will be written as \[\ket{\psi} = \frac{1}{2}\left(\ket{22} + \ket{33} + \ket{44} + \ket{55} \right)\]</li>
-<li>At this point, if 2nd die is allowed to land, and outcome is say \(\ket{4}\), then the 1st one also lands in \(\ket{4}\), i.e. the final states becomes \[\ket{\phi} = \ket{44}\]</li>
-<li>Notice that \(\ket{\psi}\) can not be expressed as \(\ket{\psi_1}\otimes\ket{\psi_2}\).</li>
-</ul>
-</section>
-<section class="book-section" id="section-1-10" aria-labelledby="section-1-10-heading"><h2 id="section-1-10-heading">1.10 Quantum description</h2>
-<ul>
-<li>State of a quantum die lie in a Hilbert space \(\mathcal{H}\) of dimension 6.</li>
-<li>Face is an observable.</li>
-<li>Measurement is the process of letting the die land and read the outcome.</li>
-<li>Evolution is process of rolling the die.</li>
-</ul>
-</section>
-<section class="book-section" id="section-1-11" aria-labelledby="section-1-11-heading"><h2 id="section-1-11-heading">1.11 Quantum Mechanics</h2>
-<h4>Postulate 1</h4>
-<ul>
-<li>At any time, the state of an isolated system is described by a unit vector in a Hilbert space.</li>
-</ul>
-<h4>Postulate 2</h4>
-<ul>
-<li>Evolution of the state of an isolated system is determined by a (time evolution) unitary operator. </li>
-</ul>
-<h4>Postulate 3</h4>
-<ul>
-<li>Measurement of an observable projects the state to one of the eigenspaces of the observable with probability given by the modulus square of the corresponding component.</li>
-</ul>
-<h4>Postulate 4</h4>
-<ul>
-<li>The Hilbert spaces of two systems are provided by the tensor product of Hilbert spaces of individual systems.</li>
+<li><strong>Algorithmic families:</strong> Fourier-transform methods (Shor's factoring, phase estimation, Ch. 10–13); amplitude amplification (Grover's search, Ch. 9); parameterized circuits (simulation, optimization, QML, Ch. 15–18).</li>
+<li><strong>Course arc:</strong> <strong>Foundations &amp; circuits</strong> (Ch. 1–6) \(\to\) <strong>Core algorithms</strong> (Ch. 7–13) \(\to\) <strong>Transpilation, noise, runtime &amp; projects</strong> (Ch. 14–18).</li>
 </ul>
 </section>

@@ -8,3 +8,22 @@
 .ebook .book-section .nb-note{font:13px/1.5 var(--sans);color:var(--muted)}
 .ebook .book-section table{border-collapse:collapse;margin:10px 0;font-size:14px}
 .ebook .book-section th,.ebook .book-section td{border:1px solid var(--line-strong);padding:4px 8px;text-align:left;vertical-align:top}
+
+/* Animated conceptual figures in lecture chapters. */
+.qp-anim-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font:13px/1.3 var(--sans)}
+.qp-anim-tabs,.qp-anim-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qp-anim-bar button{font:500 12.5px/1.25 var(--sans);padding:5px 10px;border-radius:4px;border:1px solid var(--line,#cbd5d1);background:#fff;color:var(--ink,#272c30);cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.qp-anim-bar button:hover{border-color:var(--accent,#225c66);color:var(--accent,#225c66)}
+.qp-anim-bar button.is-active{background:var(--accent,#225c66);border-color:var(--accent,#225c66);color:#fff!important}
+.qp-anim-status{margin:10px 0 0;padding:7px 11px;border-radius:4px;background:#fff;border:1px solid var(--line,#dce3ea);font:13px/1.5 var(--sans);color:var(--ink,#272c30);min-height:1.5em}
+.qp-svg .qp-fade{transition:opacity .35s ease,transform .35s ease}
+.qp-svg .qp-node{transition:opacity .3s ease}
+@media (prefers-reduced-motion: reduce){
+ .qp-svg .qp-fade,.qp-svg .qp-node{transition:none}
+}
+@keyframes qp-pulse-ring{0%,100%{opacity:.25;transform:scale(.96)}50%{opacity:.95;transform:scale(1.04)}}
+@keyframes qp-flow-dot{0%{opacity:0;transform:translateY(-8px)}20%,80%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion: no-preference){
+ .qp-running .qp-pulse{animation:qp-pulse-ring 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ .qp-running .qp-flow{animation:qp-flow-dot 1.4s ease-in-out infinite}
+}

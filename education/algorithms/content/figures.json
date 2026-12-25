@@ -1,4 +1,168 @@
 {
+ "generic-scheme": {
+  "kind": "scheme",
+  "title": "Generic scheme of a quantum algorithm",
+  "caption": "Every quantum algorithm maps an input into a quantum state, evolves it unitarily, measures the output state into classical samples, and applies classical analysis to infer the answer—often across \\(R\\) independent runs.",
+  "groups": [
+   {"from": 0, "to": 2, "label": "Quantum evolution", "tone": "q"},
+   {"from": 3, "to": 5, "label": "Readout and classical inference", "tone": "c"}
+  ],
+  "stages": [
+   {"title": "Input", "sub": "\\(\\ket{0^n}\\), data", "tone": "q"},
+   {"title": "Unitary", "sub": "\\(U\\)", "tone": "q"},
+   {"title": "Output", "sub": "\\(\\ket{\\psi}\\)", "tone": "q"},
+   {"title": "Measure", "sub": "\\(x \\sim |\\psi_x|^2\\)", "tone": "m"},
+   {"title": "Analysis", "sub": "post-process", "tone": "c"},
+   {"title": "Inference", "sub": "answer", "tone": "c"}
+  ],
+  "loop": {"from": 4, "to": 0, "label": "\\(R\\) independent runs (or adaptive feedback)"}
+ },
+ "task-types": {
+  "kind": "table",
+  "title": "Computational tasks by output type",
+  "caption": "Each output type fixes what measurement and classical analysis must deliver, and how correctness is judged.",
+  "headers": [
+   "Task",
+   "Required output",
+   "Verification / criterion"
+  ],
+  "rows": [
+   [
+    "Decision",
+    "One bit (yes / no)",
+    "Correct with probability \\(\\ge 1-\\delta\\)"
+   ],
+   [
+    "Search",
+    "Witness \\(x\\) with \\(f(x)=1\\)",
+    "Checkable in one evaluation of \\(f\\)"
+   ],
+   [
+    "Estimation",
+    "Number \\(\\tilde{p}\\) near \\(p\\)",
+    "\\(|\\tilde{p}-p|\\le\\epsilon\\) with probability \\(\\ge 1-\\delta\\)"
+   ],
+   [
+    "Sampling",
+    "Random string \\(x\\)",
+    "Distribution close to target \\(q(x)\\)"
+   ],
+   [
+    "Quantum state",
+    "State \\(\\sum_x v_x\\ket{x}\\)",
+    "Fidelity to target; not a classical list"
+   ]
+  ]
+ },
+ "comp-elements": {
+  "kind": "circuit",
+  "title": "Three foundational elements of quantum computation",
+  "caption": "Top: coherent oracle query creates a superposition of all pairs \\((x,f(x))\\). Middle: target \\(\\ket{-}\\) kicks \\(f(x)\\) into a phase without leaving a record. Bottom: a controlled unitary kicks an eigenphase \\(e^{i\\phi}\\) onto the control qubit.",
+  "circuits": [
+   {
+    "label": "1. Quantum parallelism and bit oracle",
+    "inputs": [
+     "\\(\\ket{0^n}\\)",
+     "\\(\\ket{0}\\)"
+    ],
+    "outputs": [
+     "\\(\\sum_x \\ket{x}\\)",
+     "\\(\\ket{f(x)}\\)"
+    ],
+    "bundles": [0],
+    "steps": [
+     [
+      {"label": "\\(H^{\\otimes n}\\)", "wires": [0]}
+     ],
+     [
+      {"label": "\\(U_f\\)", "wires": [0, 1]}
+     ]
+    ]
+   },
+   {
+    "label": "2. Phase oracle via phase kickback",
+    "inputs": [
+     "\\(\\ket{x}\\)",
+     "\\(\\ket{-}\\)"
+    ],
+    "outputs": [
+     "\\((-1)^{f(x)}\\ket{x}\\)",
+     "\\(\\ket{-}\\)"
+    ],
+    "steps": [
+     [
+      {"label": "\\(U_f\\)", "wires": [0, 1]}
+     ]
+    ]
+   },
+   {
+    "label": "3. Controlled unitary on an eigenstate \\(U\\ket{u}=e^{i\\phi}\\ket{u}\\)",
+    "inputs": [
+     "\\(\\ket{0}\\)",
+     "\\(\\ket{u}\\)"
+    ],
+    "outputs": [
+     "\\(\\ket{0}+e^{i\\phi}\\ket{1}\\)",
+     "\\(\\ket{u}\\)"
+    ],
+    "steps": [
+     [
+      {"label": "H", "wires": [0]}
+     ],
+     [
+      {"kind": "ctrl", "controls": [0], "label": "\\(U\\)", "wires": [1]}
+     ]
+    ]
+   }
+  ]
+ },
+ "universal-gates": {
+  "kind": "table",
+  "title": "Standard universal gate sets",
+  "caption": "An abstract unitary \\(U\\) becomes an algorithm only when compiled into a fixed elementary gate set. Fault-tolerant architectures separate cheap Clifford gates from costly non-Clifford gates such as \\(T\\).",
+  "headers": [
+   "Gate set",
+   "Kind of universality",
+   "Role in algorithm accounting"
+  ],
+  "rows": [
+   [
+    "All single-qubit gates + CNOT",
+    "Exact",
+    "Ideal circuit design and textbook decompositions"
+   ],
+   [
+    "\\(\\{H, S, \\text{CNOT}, T\\}\\) (Clifford + \\(T\\))",
+    "Approximate (finite)",
+    "Fault-tolerant standard; \\(T\\)-count and \\(T\\)-depth dominate cost"
+   ],
+   [
+    "\\(\\{H, \\text{Toffoli}\\}\\)",
+    "Approximate (real unitaries)",
+    "Reversible classical logic plus real interference"
+   ],
+   [
+    "Hardware native (e.g., \\(R_z, \\sqrt{X}, \\text{CZ}\\))",
+    "Continuous",
+    "Near-term compilation; two-qubit gate count and depth dominate"
+   ]
+  ]
+ },
+ "qsvt-pipeline": {
+  "kind": "scheme",
+  "title": "Spectral processing via block encodings and QSVT",
+  "caption": "Chapters 7–9 embed a non-unitary operator \\(A\\) inside a unitary \\(U\\), reshape its singular values by a degree-\\(d\\) polynomial \\(P\\), and unify linear systems, spectral filtering, and Hamiltonian simulation.",
+  "groups": [
+   {"from": 0, "to": 1, "label": "Chapter 7 · Embed", "tone": "q"},
+   {"from": 2, "to": 3, "label": "Chapters 8–9 · Transform", "tone": "c"}
+  ],
+  "stages": [
+   {"title": "Matrix", "sub": "\\(A\\) (non-unitary)", "tone": "q"},
+   {"title": "Block encode", "sub": "\\(U\\) with \\(A/\\alpha\\)", "tone": "q"},
+   {"title": "QSVT", "sub": "\\(P(A/\\alpha)\\)", "tone": "m"},
+   {"title": "Application", "sub": "\\(A^{-1},\\, e^{-iHt}\\)", "tone": "c"}
+  ]
+ },
  "deutsch-family": {
   "kind": "table",
   "title": "The complete input family for Deutsch’s problem",
