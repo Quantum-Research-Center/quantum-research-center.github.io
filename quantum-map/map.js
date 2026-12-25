@@ -1171,13 +1171,24 @@
     if (list.length) loadMathJax().then(() => MathJax.typesetPromise(list)).catch(() => {});
   }
 
-  // The route: its roads in the route colour (dashed where they leave something you already know), and a map of
-  // place id → {e, n, r} for the numbered step markers (n = 0 marks a known place the route starts from).
+  // The route: its roads in the route colour (dashed where they leave something you already know), each with an
+  // arrowhead where it reaches the step that needs it, and one midway on a long road, so the direction of reading
+  // shows without the numbers; and a map of place id → {e, n, r} for the numbered step markers (n = 0 marks a known
+  // place the route starts from).
   function drawRoute() {
     const marks = new Map();
     if (!dir.open || !dir.steps.length || !index) return marks;
-    ctx.strokeStyle = palette.route;
+    const last = dir.steps[dir.steps.length - 1];
+    ctx.strokeStyle = ctx.fillStyle = palette.route;
     ctx.lineCap = 'round';
+    const head = (x, y, ux, uy, size) => {   // a filled arrowhead with its tip at (x, y), pointing along (ux, uy)
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - ux * size - uy * size * 0.55, y - uy * size + ux * size * 0.55);
+      ctx.lineTo(x - ux * size + uy * size * 0.55, y - uy * size - ux * size * 0.55);
+      ctx.closePath();
+      ctx.fill();
+    };
     for (const [a, b, known] of dir.edges) {
       const p = index.byId.get(a), q = index.byId.get(b);
       ctx.beginPath();
@@ -1186,8 +1197,25 @@
       ctx.lineWidth = known ? 2 : 3.5;
       ctx.setLineDash(known ? [5, 5] : []);
       ctx.stroke();
+      // Screen points of the curve; its tangent at t is 2(1−t)(C−P0) + 2t(P2−C).
+      const [cx, cy] = control(p.x, p.y, q.x, q.y);
+      const x0 = sx(p.x), y0 = sy(p.y), x1 = sx(cx), y1 = sy(cy), x2 = sx(q.x), y2 = sy(q.y);
+      const at = t => [(1 - t) ** 2 * x0 + 2 * t * (1 - t) * x1 + t * t * x2, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * y1 + t * t * y2];
+      const dirAt = t => {
+        const dx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1), dy = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1), d = Math.hypot(dx, dy) || 1;
+        return [dx / d, dy / d];
+      };
+      const length = Math.hypot(x2 - x0, y2 - y0), r = b === last ? 11 : 9, size = known ? 8 : 10;
+      if (length < r + size + 14) continue;      // too short on screen to carry an arrow
+      ctx.setLineDash([]);
+      ctx.globalAlpha = known ? 0.7 : 0.95;
+      let t = 1;                                 // step back along the curve until clear of the target's marker
+      while (t > 0.5 && Math.hypot(at(t)[0] - x2, at(t)[1] - y2) < r + 3) t -= 0.01;
+      head(...at(t), ...dirAt(t), size);
+      if (length > 220) head(...at(0.55), ...dirAt(0.55), size);
     }
     ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
     ctx.lineCap = 'butt';
     for (const id of dir.from) marks.set(id, {e: index.byId.get(id), n: 0, r: 6});
     dir.steps.forEach((id, i) => marks.set(id, {e: index.byId.get(id), n: i + 1, r: i === dir.steps.length - 1 ? 11 : 9}));
