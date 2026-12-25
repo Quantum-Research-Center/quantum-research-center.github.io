@@ -108,7 +108,7 @@
 #### 6.3.2 Phase gap and spectral gap§
 ### 6.4 Walk Algorithms
 #### 6.4.1 Searching with a walk§
-#### 6.4.2 Element distinctness§
+#### 6.4.2 Element distinctness§ {element-distinctness-walk}
 #### 6.4.3 Exponential speedups and limits§
 
 ## 7 Operator Embedding
@@ -135,7 +135,7 @@
 #### 8.1.3 Parity and boundedness§
 ### 8.2 Spectral Transformations
 #### 8.2.1 Acting on eigenvalues§
-#### 8.2.2 Qubitization§
+#### 8.2.2 Qubitization§ {qubitization}
 #### 8.2.3 Singular value transformation§ {quantum-singular-value-transformation}
 ### 8.3 Algorithm Construction
 #### 8.3.1 Filters and projectors§

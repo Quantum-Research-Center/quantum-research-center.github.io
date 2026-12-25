@@ -252,9 +252,15 @@
         "The block of a signal-processing circuit, as a function of the signal \\(x\\).",
         "With \\(d\\) uses of the signal it is a polynomial of degree \\(d\\) with definite parity.",
         "Every bounded polynomial of that kind is attainable, so the cost of a task is the degree of the polynomial that approximates it."
+      ],
+      [
+        "heisenberg-limit",
+        "The final state of the probes and any ancillas after \\(N\\) uses of the phase shift \\(e^{-i\\phi\\hat n}\\), where \\(\\hat n\\) has eigenvalues 0 and 1 for each use, as a function of \\(\\phi\\).",
+        "However the uses are arranged, in parallel on entangled probes or in sequence with controls between them, each amplitude is a trigonometric polynomial in \\(\\phi\\) of degree at most \\(N\\) (van Dam et al. 2007).",
+        "Bernstein's inequality bounds the derivative of a unit vector of such polynomials by \\(N\\), so phases closer than about \\(1/N\\) give nearly the same state and cannot be told apart: the Heisenberg limit. Here the input is a physical parameter, and the degree bounds precision rather than queries."
       ]
     ],
-    "breaks": "The method sees only the input–output function, so it cannot use structure in how the input is stored, and for some problems polynomials give weak bounds that the adversary method beats. In parameter shifts and signal processing the same degree count is a tool for algorithms rather than a limit."
+    "breaks": "The method sees only the input–output function, so it cannot use structure in how the input is stored, and for some problems polynomials give weak bounds that the adversary method beats. In parameter shifts and signal processing the same degree count is a tool for algorithms rather than a limit. In metrology the polynomial is in a continuous phase, and the bound holds only for noiseless uses: noise lowers the attainable precision further, which the degree count does not see."
   },
   {
     "id": "dual-certificate",

@@ -2391,6 +2391,26 @@ def directory(m):
 
 ROW = 30   # the height of one name in a place page's figure
 
+# Advance widths, in em, of the figures' system-ui sans as measured in Chrome on Linux (one of the wider system
+# faces), regular and semibold; other characters count as an average lowercase letter. Used to keep names in frame.
+_EM = {False: dict(zip('abcdefghijklmnopqrstuvwxyz', [.56, .62, .48, .62, .56, .34, .62, .62, .26, .26, .53, .26, .94,
+                                                      .62, .61, .62, .62, .41, .48, .36, .62, .51, .79, .53, .51, .47])),
+       True: dict(zip('abcdefghijklmnopqrstuvwxyz', [.6, .63, .51, .63, .59, .39, .63, .66, .31, .31, .62, .31, .98,
+                                                     .66, .62, .63, .63, .45, .5, .43, .66, .57, .86, .58, .57, .49]))}
+for _b, _caps in ((False, [.64, .65, .61, .73, .56, .52, .73, .74, .34, .27, .62, .52, .91, .76, .78, .61, .78, .62, .55,
+                           .57, .73, .6, .93, .59, .57, .57]),
+                  (True, [.69, .67, .62, .74, .56, .55, .72, .77, .39, .33, .66, .57, .94, .81, .8, .63, .8, .66, .55,
+                          .6, .76, .65, .97, .67, .62, .58])):
+    _EM[_b].update(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', _caps))
+    _EM[_b].update({c: .57 for c in '0123456789+'}, **{' ': .26, '.': .28, ',': .28, ':': .28, ';': .28, "'": .25,
+                    '’': .2, '(': .32, ')': .32, '-': .32, '–': .5, '—': 1, '/': .39, '&': .74, '…': .8})
+
+
+def text_width(s, size, bold=False):
+    """The width of s set at size px in a place page's figure, with 4 % to spare for wider system faces."""
+    em = _EM[bold]
+    return 1.04 * size * sum(em.get(c, em.get(c.lower(), .58)) for c in s)
+
 
 def svg_text(text):
     return html.escape(text, quote=False)
@@ -2484,8 +2504,8 @@ def locator_figure(m, pid, ref):
         a, b = at(x)
         name = m.places[x]['name']
         short = name if len(name) <= 28 else name[:26] + '…'
-        w = len(short) * size * .55
         here = x == pid
+        w = text_width(short, size, bold=here)   # the place's own name is semibold
         spots = [('start', a + 12, b), ('end', a - 12, b)] + ([('middle', a, b - 16), ('middle', a, b + 22)] if here else [])
         for anchor, tx, ty in spots:
             x0 = tx if anchor == 'start' else tx - w if anchor == 'end' else tx - w / 2
@@ -2564,7 +2584,7 @@ def field_figure(m, pid, ref):
     for x in sorted(subs, key=lambda x: m.places[x]['pos'][1]):
         a, b = at(m.places[x]['pos'])
         name = m.places[x]['name']
-        w = len(name) * size * .56
+        w = text_width(name, size, bold=True)
         spots = [(a - w / 2, b - 10), (a - w / 2, b + 6 + size), (a + 10, b + size * .35), (a - 10 - w, b + size * .35)]
         spots += [(tx, b + d * (size + 3)) for d in (-2, 2, -3, 3, -4, 4) for tx in (a - w / 2, a + 10, a - 10 - w)]
         chosen = None

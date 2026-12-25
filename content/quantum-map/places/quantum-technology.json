@@ -465,11 +465,11 @@
     "pos": [19636, 20027],
     "summary": "The ultimate scaling of measurement precision with the resources used: an error falling as \\(1/N\\) with \\(N\\) probes or total probing time, compared with \\(1/\\sqrt N\\) for independent probes. Entangled states such as GHZ states, or NOON states of light, reach it in principle (Bollinger et al. 1996). In the presence of most kinds of noise, however, the advantage shrinks asymptotically to a constant factor (Escher et al. 2011; Demkowicz-Dobrzański, Kołodyński and Guţă 2012), unless error correction can remove the noise without removing the signal.",
     "prereqs": ["ghz-states", "standard-quantum-limit"],
-    "sources": ["J. J. Bollinger, W. M. Itano, D. J. Wineland and D. J. Heinzen, Optimal frequency measurements with maximally correlated states, Physical Review A 54, R4649 (1996)", "V. Giovannetti, S. Lloyd and L. Maccone, Advances in quantum metrology, Nature Photonics 5, 222 (2011)", "B. M. Escher, R. L. de Matos Filho and L. Davidovich, General framework for estimating the ultimate precision limit in noisy quantum-enhanced metrology, Nature Physics 7, 406 (2011)", "R. Demkowicz-Dobrzański, J. Kołodyński and M. Guţă, The elusive Heisenberg limit in quantum-enhanced metrology, Nature Communications 3, 1063 (2012)"],
+    "sources": ["J. J. Bollinger, W. M. Itano, D. J. Wineland and D. J. Heinzen, Optimal frequency measurements with maximally correlated states, Physical Review A 54, R4649 (1996)", "V. Giovannetti, S. Lloyd and L. Maccone, Advances in quantum metrology, Nature Photonics 5, 222 (2011)", "B. M. Escher, R. L. de Matos Filho and L. Davidovich, General framework for estimating the ultimate precision limit in noisy quantum-enhanced metrology, Nature Physics 7, 406 (2011)", "R. Demkowicz-Dobrzański, J. Kołodyński and M. Guţă, The elusive Heisenberg limit in quantum-enhanced metrology, Nature Communications 3, 1063 (2012)", "W. van Dam, G. M. D’Ariano, A. Ekert, C. Macchiavello and M. Mosca, Optimal quantum circuits for general phase estimation, Physical Review Letters 98, 090501 (2007)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-25"
   },
   {
     "id": "atomic-clocks",
