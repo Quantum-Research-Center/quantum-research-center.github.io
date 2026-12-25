@@ -792,3 +792,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Every source checked against Crossref. `place` gave positions to the 14 only; no existing place moved.
 - Track L: 2610.31500, on how Markovian errors enter benchmarking decays, → Randomized benchmarking (was Random circuit sampling).
 - Checked by eye: the region at z4; the 14 place pages render at 1300 and 390 px in both themes with no problems.
+
+## 2026-12-25 — Quantum communication › Communication platforms
+- Expansion (10 places before): five topics, Quantum hacking (Xu et al. 2020), Entangled photon sources, Superconducting nanowire single-photon detectors (Gol'tsman et al. 2001), Integrated quantum photonics (Wang et al. 2020) and QKD networks (trusted nodes; Peev et al. 2009); and nine results: Photon-number-splitting attack (Brassard et al. 2000), Trojan-horse attack (Gisin et al. 2006), Polarisation-entangled pairs from crossed cones (Kwiat et al. 1995), 98 % detection efficiency at 1550 nm (Reddy et al. 2020), Near-optimal quantum-dot photon sources (Somaschi et al. 2016), A space-to-ground QKD network (Chen et al. 2021), QKD over 421 km of fibre (Boaron et al. 2018), and the Micius results Entanglement over 1,200 km (Yin et al. 2017) and Satellite-to-ground QKD (Liao et al. 2017), the first results under the satellite topics.
+- Every source checked against Crossref, four by DOI. `place` gave positions to the 14 only; no existing place moved.
+- Track L: 2610.37296 (a bound on information leakage, side channels included) → also Quantum hacking; the SC26 quantum-safe network article → QKD networks and Post-quantum cryptography (was QKD and Optical fiber links).
+- Checked by eye: the region at z4; the 14 place pages render at 1300 and 390 px in both themes with no problems.
