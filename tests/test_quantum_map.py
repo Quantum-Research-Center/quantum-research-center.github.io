@@ -351,6 +351,9 @@ class IndexTests(unittest.TestCase):
         pages = {'p/1.html': {'label': 'New results on alpha 3 and ABC', 'kind': 'paper'},
                  'p/2.html': {'label': 'Nothing here', 'kind': 'paper'}}
         self.assertEqual(qmap.suggest_links(m, pages, {'p/1.html': ['alpha-3']}), [('p/1.html', 'alpha-0', 'ABC')])
+        chapters = {'education/c/02.html': {'label': 'Second steps (ABC)', 'kind': 'chapter'},   # the course's name
+                    'news/papers/2/index.html': {'label': 'Second steps (ABC)', 'kind': 'paper'}}
+        self.assertEqual(qmap.suggest_links(m, chapters, {}), [('news/papers/2/index.html', 'alpha-0', 'ABC')])
         self.assertEqual(qmap.page_key('/news/papers/1/'), 'news/papers/1/index.html')
         self.assertEqual(qmap.page_key('education/x/01.html#s2'), 'education/x/01.html')
 

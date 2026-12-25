@@ -771,4 +771,4 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Sources checked against Crossref; the three that are not there were checked at their own archives (arXiv 2409.17595 and 2505.15917; ePrint 2024/555). The two December cultivation papers are cited with their authors from the site's paper records. `place` gave positions to the 13 only; no existing place moved.
 - Track L: 2611.22035 → Magic-state cultivation (was Magic states) and 2611.24852 → Magic-state cultivation (was Magic-state distillation); the two RSA-2048 Toffoli-count papers → RSA-2048 resource estimates (was Resource estimation); the ML-KEM attack article → also Lattice problems.
 - Checked by eye: both regions at z4, and Quantum cryptography at z5 in the dark theme; the 13 place pages render at 1300 and 390 px with no problems.
-- Next: `suggest-links` could skip a course's own name in its chapter titles.
+- `suggest-links` no longer matches a course's own name, which every chapter label carries in brackets: 274 suggestions become 217, all of them broad title words left for review.

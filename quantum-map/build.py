@@ -1637,7 +1637,10 @@ def suggest_links(m, pages, walk):
                          re.I)
     found = []
     for key, info in sorted(pages.items()):
-        for hit in dict.fromkeys(pattern.findall(info['label'])):
+        label = info['label']
+        if key.startswith('education/'):              # a chapter's label ends with its course's name in brackets
+            label = re.sub(r'\s*\([^()]*\)\s*$', '', label)
+        for hit in dict.fromkeys(pattern.findall(label)):
             pid = names.get(hit) or names.get(hit.lower())
             if pid and pid not in walk.get(key, []):
                 found.append((key, pid, hit))
