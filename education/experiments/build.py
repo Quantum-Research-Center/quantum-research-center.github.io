@@ -6,7 +6,9 @@ import json,sys
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent))
+from types import SimpleNamespace
 from site_navigation import COURSE_NAV, course_bits
+from course_landing_map import render_course_landing_map
 from asset_versions import version_pages
 from concept_asides import inject_concept_asides
 import chapter_summary
@@ -77,14 +79,19 @@ def main():
   links=(f'<a rel="prev" href="{prev["stem"]}.html">← {esc(prev["title"])}</a>' if prev else '<a href="index.html">← Course overview</a>')+(f'<a rel="next" href="{nxt["stem"]}.html">{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html">Course overview →</a>')
   body+='<nav class="chapter-pagination" aria-label="Chapter navigation">'+links+'</nav>'
   (ROOT/f'{c["stem"]}.html').write_text(shell(c['stem'],c['title'],body))
- body='''<header class="chapter-header book-cover" id="chapter-top"><p class="book-kicker">Quantum Experiments · Quantum Research Center</p><h1>Quantum Experiments</h1><p class="chapter-subtitle">See the apparatus. Follow the argument. Question the evidence.</p><p class="chapter-intro">From individual detector clicks to Wigner’s friend, learn how laboratory experiments and thought experiments constrain our explanations of the quantum world.</p><a class="start-reading" href="01-evidence.html">Begin the course →</a><a id="resume-reading" hidden>Continue reading →</a><div class="qe-cover-stat"><span><strong>24</strong> interactive models</span><span><strong>72</strong> solved problems</span><span><strong>1</strong> reproducible capstone</span></div></header><section class="book-section" id="approach"><h2>How to use this course</h2><p>Begin with basic algebra, waves, and probability. Chapters 1–12 introduce amplitudes and experimental reasoning in context; the later chapters use two-component vectors, simple matrices, and tensor products, explained through examples. Optional sensing derivations use elementary differentiation. Quantum Foundations and Interpretations of Quantum Mechanics offer deeper mathematical and philosophical treatments.</p><p>Every chapter develops a question, an apparatus or thought scenario, a quantitative prediction, and the limits of the inference. Each includes an interactive visualization, a worked example, three problems with hints and solutions, and sources. Read sequentially or follow an experiment from the contents below.</p><p>The visualizations are idealized teaching models. Detector clicks and the downloadable capstone scan are labelled synthetic; they are not laboratory measurements. Thought scenarios explicitly separate controlled quantum memories from human observers. No interpretation is presented as experimentally selected by the animation.</p><p>Use Play for a parameter sweep or a sequence of synthetic trials. Pause to inspect a state, Step to advance without continuous motion, and Reset to return to the initial setup. Nothing autoplays. Controls work with a keyboard, values are available in tables, and the static explanations remain readable without JavaScript or a network connection.</p><p>This is a complete first teaching edition, with developed lessons throughout. The capstone asks you to report a reproducible result with uncertainty and limitations. Advanced results are identified by their assumptions and linked sources; the course does not claim full proofs of every general theorem.</p></section>'''
- for part in dict.fromkeys(c['part'] for c in CHAPTERS):
-  body+=f'<section class="book-section qe-part"><h2>{esc(part)}</h2><ol class="qe-chapters">'
-  for c in CHAPTERS:
-   if c['part']!=part:continue
-   body+=f'<li><a href="{c["stem"]}.html"><span class="qe-chapter-number">{c["stem"][:2]}</span><span><strong>{esc(c["title"])}</strong><small>{esc(c["question"])}</small></span><span aria-hidden="true">↗</span></a></li>'
-  body+='</ol></section>'
- (ROOT/'index.html').write_text(shell('index','Quantum Experiments',body))
+ landing_course=SimpleNamespace(
+  root=ROOT,
+  title='Quantum Experiments',
+  subtitle='See the apparatus. Follow the argument. Question the evidence.',
+  about='From individual detector clicks to Wigner’s friend, learn how laboratory experiments and thought experiments constrain our explanations of the quantum world across 24 interactive models, 72 solved problems, and 1 reproducible capstone.',
+  prerequisites='Begin with basic algebra, waves, and probability. Chapters 1–12 introduce amplitudes and experimental reasoning in context; the later chapters use two-component vectors, simple matrices, and tensor products, explained through examples. <a href="../foundations/index.html">Quantum Foundations</a> and <a href="../interpretations/index.html">Interpretations of Quantum Mechanics</a> offer deeper mathematical and philosophical treatments.',
+  extra='<p>Every chapter develops a question, an apparatus or thought scenario, a quantitative prediction, and the limits of the inference. Each includes an interactive visualization, a worked example, three problems with hints and solutions, and sources.</p><p>The visualizations are idealized teaching models. Detector clicks and the downloadable capstone scan are labelled synthetic; they are not laboratory measurements. Thought scenarios explicitly separate controlled quantum memories from human observers. No interpretation is presented as experimentally selected by the animation.</p>',
+  description='Laboratory and thought experiments in 24 lessons, with interactive models, worked examples, and solved problems.',
+  credit='Quantum Research Center',
+  book_key='qe',
+  landing_map=dict(),
+ )
+ (ROOT/'index.html').write_text(render_course_landing_map(landing_course,CHAPTERS,len(CHAPTERS)))
  (ROOT/'assets/search-index.js').write_text('window.BOOK_SEARCH = '+json.dumps(search,ensure_ascii=False)+';\n')
  version_pages(ROOT)
  print(f'Built Quantum Experiments: {len(CHAPTERS)} developed chapters, 24 interactive models, 72 solved problems.')

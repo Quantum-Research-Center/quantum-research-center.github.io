@@ -9,7 +9,9 @@ import presentations
 ROOT=Path(__file__).resolve().parent
 import sys
 sys.path.insert(0,str(ROOT.parent))
+from types import SimpleNamespace
 from course_map import render_course_map, render_chapter_map
+from course_landing_map import render_course_landing_map
 from course_explore import build_explore
 import chapter_summary
 from asset_versions import version_pages
@@ -172,10 +174,23 @@ def main():
   links='<a rel="prev" href="exams.html"><small>Return to</small>Exams overview ←</a><a rel="next" href="exams.html"><small>Course overview</small>Exams index →</a>'
   exam_body=f'<nav class="chapter-pagination chapter-pagination-top" aria-label="Chapter navigation, top of page">{links}</nav>{exam_header}{exam_guide}{str(exam_soup)}<nav class="chapter-pagination" aria-label="Chapter navigation">{links}</nav>'
   (ROOT/f'{exam_stem}.html').write_text(shell(exam_stem,exam_manifest['title'],exam_body,data,exam_manifest.get('styles',[]),exam_manifest.get('scripts',[]),exam_manifest.get('classes',['revised-book'])))
- intro='''<header class="chapter-header book-cover" id="chapter-top"><p class="book-kicker">Quantum Computing · Mithilesh Kumar</p><h1>Quantum Computing</h1><p class="chapter-subtitle">From classical to quantum</p><p class="chapter-intro">What changes when computation follows the rules of quantum mechanics? This book builds the answer from the ground up: from mechanical reasoning and classical machines to quantum states, circuits, and algorithms.</p><a class="start-reading" href="01-logic-computability.html">Begin reading <span aria-hidden="true">→</span></a><a id="resume-reading" hidden>Continue where you left off →</a></header>
-<section class="book-about"><h2>Prerequisites and approach</h2><p>You do not need a previous course in quantum mechanics, computer science, or linear algebra. The mathematics is introduced as it is used, with examples you can work through by hand.</p><p>We begin with ordinary computation: how a machine follows rules, and what it means to reverse a calculation. From there, we study quantum states and the operations that change them. Small examples carry much of the explanation. Follow each calculation, try the problems, and use the interactive figures to check your predictions.</p></section>
-'''+course_map(data)+'''<section class="book-about"><h2>How to use this book</h2><p>Read the chapters in order for a continuous path through the subject, or use the expandable contents to revisit a topic. Search works throughout the book. The text-size controls adjust the reading view, and each section has a permanent link.</p><p>Diagrams, equations, and interactive experiments are included with the book. Use Print chapter for a reading copy, or download the complete offline edition. The <a href="study-guide.html">study guide</a> explains the exercises, reader controls, and sources; the <a href="glossary.html">glossary</a> collects key definitions. Interactive figures print their current state.</p><p>The <a href="explore.html">map and slides</a> show the whole book as a graph of chapters and sections, with a short slide deck for each that you can step through or present full screen.</p></section>'''
- (ROOT/'index.html').write_text(shell('index','Introduction',intro,data,styles=['../shared/topic-map.css']))
+ landing_chapters=[dict(manifest,stem=meta[0],title=meta[1],question=meta[2]) for meta,manifest in zip(META,data)]
+ landing_course=SimpleNamespace(
+  root=ROOT,
+  title='Quantum Computing',
+  subtitle='From classical to quantum',
+  about='What changes when computation follows the rules of quantum mechanics? This book builds the answer from the ground up: from mechanical reasoning and classical machines to quantum states, circuits, and algorithms.',
+  prerequisites='You do not need a previous course in quantum mechanics, computer science, or linear algebra. The mathematics is introduced as it is used, with examples you can work through by hand.',
+  extra='<p>We begin with ordinary computation: how a machine follows rules, and what it means to reverse a calculation. From there, we study quantum states and the operations that change them. Small examples carry much of the explanation. Follow each calculation, try the problems, and use the interactive figures to check your predictions.</p><p>The <a href="study-guide.html">study guide</a> explains the exercises, reader controls, and sources; the <a href="glossary.html">glossary</a> collects key definitions; <a href="notation.html">notation</a> and <a href="revisions.html">revisions</a> document conventions and updates; and the <a href="explore.html">map and slides</a> present the book as slide decks.</p>',
+  description='Quantum computing from classical computation and logic to quantum states, circuits, and algorithms, by Mithilesh Kumar.',
+  credit='Mithilesh Kumar',
+  book_key='qc',
+  landing_map=dict(
+   colour='--blue',
+   actions=[('Map and slides', 'explore.html'), ('Study guide', 'study-guide.html'), ('Glossary', 'glossary.html')],
+  ),
+ )
+ (ROOT/'index.html').write_text(render_course_landing_map(landing_course,landing_chapters,len(landing_chapters)))
  legacy={'00-landscape':'index','01-classical-computation':'01-logic-computability','02-quantum-mechanics':'04-states-measurement','03-quantum-computation':'07-queries-phase-kickback','04-quantum-circuits':'08-circuits-universality','05-amplitude-amplification':'09-amplitude-amplification','06-black-box-model':'07-queries-phase-kickback','07-amplitude-amplification':'09-amplitude-amplification','08-circuits-universality':'08-circuits-universality'}
  legacy.update({'05-composite-systems': '06-composite-systems', '06-queries-phase-kickback': '07-queries-phase-kickback', '07-circuits-universality': '08-circuits-universality', '08-amplitude-amplification': '09-amplitude-amplification', '09-complexity-advantage': '10-complexity-advantage'})
  for previous,target in legacy.items():

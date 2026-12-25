@@ -48,6 +48,10 @@ COURSE = Course(book_key='tg',
     guide=METHOD_GUIDE,
     styles=('assets/tensors.css',),
     scripts=('assets/tensors.js',),
+    landing_map=dict(
+        colour='--topic-information',
+        actions=[('Map and slides', 'explore.html')],
+    ),
 )
 
 

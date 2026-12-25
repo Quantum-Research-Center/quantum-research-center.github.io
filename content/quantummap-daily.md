@@ -182,7 +182,7 @@ The "Next" line is what the following session starts from.
 ## B10. Never
 
 - Move existing places as a side effect, or regenerate positions outside a recorded re-survey (§B8).
-- Commit generated files (tiles, `index.html`, place pages, `search.json`).
+- Commit generated files (tiles, `index.html`, place pages, `search/`).
 - Write placeholder or invented summaries, or cite a source you have not checked.
 - Put notation in names, or detail deeper than the breadth-first gate allows (§A8).
 - Add a decorative effect: shadows, gradients, or animation beyond the functional map motion of §A6.

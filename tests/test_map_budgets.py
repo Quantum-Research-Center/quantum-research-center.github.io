@@ -29,9 +29,10 @@ if 'quantum_map_build' not in sys.modules:
 KB = 1024
 START_GZ = 250 * KB         # everything the landing page loads before the map shows (2026-12-24: 133 KB)
 DATA_FILE_GZ = 200 * KB     # any one data file fetched later, such as a field's cards (largest: 98 KB)
-# search.json holds every place's names, so search can match accents, aliases and former ids at once; it is fetched
-# when a reader first searches. It is 40 KB today and 280 KB at 20,000 places, so it has its own limit, and it is
-# the first file to split (by field, or by the first letters of names) as the map passes about 14,000 places.
+# search/<field>.json together hold every place's names and positions, so search can match accents, aliases and
+# former ids at once; all are fetched when a reader first searches or selects. Each file is under DATA_FILE_GZ;
+# together they are 40 KB today and about 280 KB at 20,000 places. Past this, search needs a different index
+# (by the first letters of names, which gives up matching inside a word).
 SEARCH_GZ = 320 * KB
 SYNTHETIC_PLACES = 20000
 SYNTHETIC_PAGE_GZ = 250 * KB  # the page of the 20,000-place map (104 KB)
@@ -72,12 +73,14 @@ class BuiltMapBudgets(unittest.TestCase):
                              + ', '.join(f'{f} {s // KB} KB' for f, s in sorted(sizes.items(), key=lambda x: -x[1])))
 
     def test_each_file_fetched_later(self):
-        files = sorted(list((ROOT / 'quantum-map').glob('*.json')) + list((ROOT / 'quantum-map/cards').glob('*.json')))
+        files = sorted(list((ROOT / 'quantum-map').glob('*.json')) + list((ROOT / 'quantum-map/cards').glob('*.json'))
+                       + list((ROOT / 'quantum-map/search').glob('*.json')))
         self.assertTrue(files)
         for f in files:
             with self.subTest(file=f.relative_to(ROOT).as_posix()):
-                limit = SEARCH_GZ if f.name == 'search.json' else DATA_FILE_GZ
-                self.assertLessEqual(gz(f), limit, f'{f.name} is {gz(f) // KB} KB (gzip); split it')
+                self.assertLessEqual(gz(f), DATA_FILE_GZ, f'{f.name} is {gz(f) // KB} KB (gzip); split it')
+        search = sum(gz(f) for f in (ROOT / 'quantum-map/search').glob('*.json'))
+        self.assertLessEqual(search, SEARCH_GZ, f'the first search loads {search // KB} KB (gzip)')
 
     @unittest.skipUnless(has_browser(), 'needs Node and Chrome')
     def test_frames_while_zooming(self):
@@ -110,9 +113,10 @@ class SyntheticMapBudgets(unittest.TestCase):
         for f in sorted((self.root / 'quantum-map').glob('**/*.json')):
             if 'tiles' in f.parts:
                 continue
-            with self.subTest(file=f.name):
-                limit = SEARCH_GZ if f.name == 'search.json' else DATA_FILE_GZ
-                self.assertLessEqual(gz(f), limit, f'{f.name} is {gz(f) // KB} KB (gzip) at {SYNTHETIC_PLACES} places')
+            with self.subTest(file=f.relative_to(self.root).as_posix()):
+                self.assertLessEqual(gz(f), DATA_FILE_GZ, f'{f.name} is {gz(f) // KB} KB (gzip) at {SYNTHETIC_PLACES} places')
+        search = sum(gz(f) for f in (self.root / 'quantum-map/search').glob('*.json'))
+        self.assertLessEqual(search, SEARCH_GZ, f'the first search loads {search // KB} KB (gzip) at {SYNTHETIC_PLACES} places')
 
     @unittest.skipUnless(has_browser(), 'needs Node and Chrome')
     def test_frames_while_zooming(self):

@@ -211,9 +211,10 @@ async function interact(send, evaluate) {
   await send('Emulation.setTouchEmulationEnabled', {enabled: false});
   // Click a place to select it, Esc to close; click open sea to clear.
   // Look the place up rather than hard-coding where it stands: a re-survey (§B8) moves it.
-  const [sx, sy] = await evaluate("fetch((document.getElementById('quantum-map').dataset.base || '') + 'search.json').then(r => r.json()).then(rows => rows.find(r => r[0] === 'surface-code').slice(6, 8))");
+const registry = "Promise.all(Object.keys(JSON.parse(document.getElementById('map-data').textContent).search).map(c => fetch((document.getElementById('quantum-map').dataset.base || '') + 'search/' + c + '.json').then(r => r.json()))).then(parts => parts.flat())";
+  const [sx, sy] = await evaluate(registry + ".then(rows => rows.find(r => r[0] === 'surface-code').slice(6, 8))");
   await evaluate(`quantumMap.setView(${sx}, ${sy}, 5); quantumMap.idle()`);
-  await evaluate("fetch((document.getElementById('quantum-map').dataset.base || '') + 'search.json').then(() => document.getElementById('qmap-q').dispatchEvent(new Event('focus')))");
+  await evaluate(registry + ".then(() => document.getElementById('qmap-q').dispatchEvent(new Event('focus')))");
   await sleep(300);
   const pt = await evaluate("quantumMap.screenOf('surface-code')");
   await mouse('mousePressed', box[0] + pt[0], box[1] + pt[1]); await mouse('mouseReleased', box[0] + pt[0], box[1] + pt[1]);

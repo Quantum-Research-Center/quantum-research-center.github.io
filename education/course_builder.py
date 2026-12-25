@@ -16,6 +16,7 @@ from asset_versions import version_pages
 import chapter_exercises
 import chapter_summary
 from course_map import render_chapter_map, render_course_map
+from course_landing_map import render_course_landing_map
 from page_template import fill
 from site_navigation import COURSE_NAV, course_bits
 from concept_asides import inject_concept_asides, upgrade_predictions
@@ -46,6 +47,7 @@ class Course:
     search_prompt: str = 'Search the course.'
     styles: tuple = ()
     scripts: tuple = ()
+    landing_map: dict | None = None  # Optional Quantum-Map-style interactive landing page config
     prepare: Callable = lambda: None  # Runs first; generates or verifies this course's assets.
 
 
@@ -106,10 +108,7 @@ def build(course, *, prepare_manuscript=None):
   links=(f'<a rel="prev" href="{prev["stem"]}.html"><small>Previous chapter</small>{esc(prev["title"])} ←</a>' if prev else '<a href="index.html"><small>Course overview</small>← Introduction</a>')+(f'<a rel="next" href="{nxt["stem"]}.html"><small>Next chapter</small>{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html"><small>Return to</small>Course contents →</a>')
   body='<nav class="chapter-pagination chapter-pagination-top" aria-label="Chapter navigation, top of page">'+links+'</nav>'+body+'<nav class="chapter-pagination" aria-label="Chapter navigation">'+links+'</nav>'
   (root/f'{stem}.html').write_text(shell(course,stem,c['title'],body))
- body=f'''<header class="chapter-header book-cover" id="chapter-top"><p class="book-kicker">{esc(course.title)} · {esc(course.credit)}</p><h1>{course.title}</h1><p class="chapter-subtitle">{course.subtitle}</p><p class="chapter-intro">{course.about}</p><a class="start-reading" href="{chapters[0]["stem"]}.html">Begin reading <span aria-hidden="true">→</span></a><a id="resume-reading" hidden>Continue where you left off →</a></header>
-<section class="book-about"><h2>Prerequisites and approach</h2><p>{course.prerequisites}</p><p>{drafts} of {len(chapters)} chapters{course.draft_note}</p>{course.extra}</section>
-{render_course_map(course.title,chapters)}'''
- (root/'index.html').write_text(shell(course,'index',course.title,body))
+ (root/'index.html').write_text(render_course_landing_map(course,chapters,drafts))
  (root/'assets').mkdir(parents=True,exist_ok=True)
  (root/'assets/search-index.js').write_text('window.BOOK_SEARCH = '+json.dumps(search,ensure_ascii=False)+';\n')
  version_pages(root)

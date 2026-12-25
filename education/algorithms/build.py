@@ -24,7 +24,9 @@ from figures import plain
 ROOT=Path(__file__).resolve().parent
 import sys
 sys.path.insert(0,str(ROOT.parent))
+from types import SimpleNamespace
 from course_map import render_course_map, render_chapter_map
+from course_landing_map import render_course_landing_map
 import chapter_summary
 import chapter_banners
 from asset_versions import version_pages
@@ -210,10 +212,30 @@ def main():
   links=(f'<a rel="prev" href="{prev["stem"]}.html"><small>Previous chapter</small>{esc(prev["title"])} ←</a>' if prev else '<a href="index.html"><small>Course overview</small>← Introduction</a>')+(f'<a rel="next" href="{nxt["stem"]}.html"><small>Next chapter</small>{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html"><small>Return to</small>Course contents →</a>')
   body='<nav class="chapter-pagination chapter-pagination-top" aria-label="Chapter navigation, top of page">'+links+'</nav>'+header+guide(stem)+str(soup)+chapter_summary.render(SUMMARIES.get(stem))+exercises(stem,c['title'],index)+'<nav class="chapter-pagination" aria-label="Chapter navigation">'+links+'</nav>'
   (ROOT/f'{stem}.html').write_text(shell(stem,c['title'],body))
- intro=f'''<header class="chapter-header book-cover" id="chapter-top"><p class="book-kicker">{COURSE} · Mithilesh Kumar</p><h1>{COURSE}</h1><p class="chapter-subtitle">From computational techniques to complete algorithms</p><p class="chapter-intro">A quantum algorithm is not a superposition followed by hope. It is a construction: specify what the input gives you, encode the property you need into amplitudes or phases, arrange interference so that the property becomes a measurement outcome, and account for every resource. This course builds that craft one technique at a time.</p><a class="start-reading" href="{CHAPTERS[0]["stem"]}.html">Begin reading <span aria-hidden="true">→</span></a><a id="resume-reading" hidden>Continue where you left off →</a></header>
-<section class="book-about"><h2>Prerequisites and approach</h2><p>The course continues <a href="../computing/index.html">Quantum Computing</a>. It assumes amplitudes, unitary circuits, measurement, reversible oracles, phase kickback, and amplitude amplification as developed there, but no further mathematics or physics. Norms, spectra, Hamiltonians, singular values, and polynomial approximation are built from worked examples at the point where an algorithm needs them.</p><p>The chapters are organized by technique rather than by famous algorithm. Named algorithms such as Bernstein–Vazirani, phase estimation, Shor’s factoring, amplitude estimation, element distinctness, quantum signal processing, Trotter simulation, the variational eigensolver, QAOA, and measurement-based computation appear as applications or compositions of those techniques. Each technique is carried from a small circuit you can verify by hand to a statement about general input sizes, with its assumptions, costs, and limits.</p></section>
-{render_course_map(COURSE,CHAPTERS)}<section class="book-about"><h2>How to use this course</h2><p>Each subsection develops one step of an argument, lists the terms it defines, often includes a circuit or plot, and ends with three problems: a check of the central idea, a calculation applying it, and a challenge that probes a limit or a tempting mistake. Every problem has a worked solution behind “Show solution”. Each chapter opens with a reading guide and closes with exercises that have hints.</p><p>Small examples motivate general results; they do not prove them. When a chapter relies on a theorem whose proof lies beyond it, the text says so and links to the source. The <a href="study-guide.html">study guide</a> suggests routes through the material and the <a href="glossary.html">glossary</a> collects definitions.</p></section>'''
- (ROOT/'index.html').write_text(shell('index','Introduction',intro))
+ landing_course=SimpleNamespace(
+  root=ROOT,
+  title=COURSE,
+  subtitle='From computational techniques to complete algorithms',
+  about='A quantum algorithm is not a superposition followed by hope. It is a construction: specify what the input gives you, encode the property you need into amplitudes or phases, arrange interference so that the property becomes a measurement outcome, and account for every resource. This course builds that craft one technique at a time.',
+  prerequisites='The course continues <a href="../computing/index.html">Quantum Computing</a>. It assumes amplitudes, unitary circuits, measurement, reversible oracles, phase kickback, and amplitude amplification as developed there, but no further mathematics or physics. Norms, spectra, Hamiltonians, singular values, and polynomial approximation are built from worked examples at the point where an algorithm needs them.',
+  extra='<p>The chapters are organized by technique rather than by famous algorithm. Named algorithms such as Bernstein–Vazirani, phase estimation, Shor’s factoring, amplitude estimation, element distinctness, quantum signal processing, Trotter simulation, the variational eigensolver, QAOA, and measurement-based computation appear as applications or compositions of those techniques.</p><p>Each subsection develops one step of an argument, lists the terms it defines, often includes a circuit or plot, and ends with three problems with worked solutions. The <a href="study-guide.html">study guide</a> suggests routes through the material and the <a href="glossary.html">glossary</a> collects definitions.</p>',
+  description='Quantum algorithms developed through coherent computation, phase encoding, Fourier methods, quantum walks, and operator transformations, by Mithilesh Kumar.',
+  credit='Mithilesh Kumar',
+  book_key='qa',
+  landing_map=dict(
+   colour='--blue',
+   actions=[('Study guide', 'study-guide.html'), ('Glossary', 'glossary.html')],
+   links=[
+    ('02-coherent-computation', '03-phase-encoding'),
+    ('03-phase-encoding', '04-fourier-phase'),
+    ('04-fourier-phase', '05-reflections-amplification'),
+    ('05-reflections-amplification', '06-quantum-walks'),
+    ('07-block-encoding', '08-polynomial-transformations'),
+    ('08-polynomial-transformations', '09-hamiltonian-simulation'),
+   ],
+  ),
+ )
+ (ROOT/'index.html').write_text(render_course_landing_map(landing_course,CHAPTERS,len(CHAPTERS)))
  # Glossary
  entries=''
  for term in sorted(GLOSSARY,key=str.lower):

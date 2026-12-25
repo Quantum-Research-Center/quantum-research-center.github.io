@@ -292,11 +292,14 @@ class IndexTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             qmap.build_index(m, out)
-            search = json.loads((out / 'search.json').read_text())
+            search = [r for f in sorted((out / 'search').glob('*.json')) for r in json.loads(f.read_text())]
+            shards = {f.stem for f in (out / 'search').glob('*.json')}
             cards = json.loads((out / 'cards/land.json').read_text())
             routes = json.loads((out / 'routes.json').read_text())
         self.assertEqual(routes, {'pre': {'alpha-1': ['alpha-0']}, 'effort': {'alpha-1': 2.5}})
         self.assertEqual({r[0] for r in search}, set(m.places))
+        self.assertEqual(shards, {m.continent(pid) for pid in m.places})   # one registry file per field
+        self.assertFalse((out / 'search.json').exists())
         self.assertEqual(cards['alpha-0']['lead'], ['alpha-1'])  # the reverse of prerequisites
         self.assertEqual(cards['alpha-1']['res'][0]['href'], '../education/index.html')
         self.assertIn('t', cards['alpha'])  # subfields carry their territory for the selection outline

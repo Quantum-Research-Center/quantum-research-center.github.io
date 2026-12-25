@@ -57,6 +57,43 @@ COURSE = Course(book_key='qm',
     draft_note=' are written as drafts: definitions, worked examples, statements with proofs, interactive figures and solved problems.',
     styles=('assets/qubit.css',),
     scripts=('assets/qubit.js',),
+    landing_map=dict(
+        parts=[
+            dict(
+                id='linear-algebra',
+                title='Part I · Linear Algebra',
+                colour='--blue',
+                chapters=['01-complex-vectors', '02-inner-products', '03-operators', '04-spectral'],
+            ),
+            dict(
+                id='quantum-mechanics',
+                title='Part II · Quantum Mechanics of Qubits',
+                colour='--violet',
+                chapters=['05-qubit-states', '06-measurement', '07-dynamics', '08-composite', '09-density', '10-operations'],
+            ),
+        ],
+        positions={
+            '01-complex-vectors': (210, 210),
+            '02-inner-products':  (220, 490),
+            '03-operators':       (515, 480),
+            '04-spectral':        (525, 205),
+            '05-qubit-states':    (910, 205),
+            '06-measurement':     (1210, 190),
+            '07-dynamics':        (1510, 210),
+            '08-composite':       (1500, 490),
+            '09-density':         (1200, 500),
+            '10-operations':      (915, 485),
+        },
+        links=[
+            ('02-inner-products', '05-qubit-states'),
+            ('04-spectral', '06-measurement'),
+            ('04-spectral', '07-dynamics'),
+            ('05-qubit-states', '07-dynamics'),
+            ('05-qubit-states', '08-composite'),
+            ('06-measurement', '09-density'),
+            ('04-spectral', '10-operations'),
+        ],
+    ),
 )
 
 if __name__ == '__main__':

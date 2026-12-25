@@ -1219,8 +1219,11 @@
   const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').toLowerCase();
   const kindName = k => KIND[k][0].toUpperCase() + KIND[k].slice(1);
   function loadIndex() {
-    if (!indexing) indexing = fetch(at(`search.json?v=${meta.version}`)).then(r => r.json()).then(rows => {
+    // The registry of every place, one file per field (each with its own hash, so unchanged fields stay cached).
+    if (!indexing) indexing = Promise.all(Object.entries(meta.search || {}).map(([c, v]) =>
+      fetch(at(`search/${c}.json?v=${v}`)).then(r => r.json()))).then(parts => {
       const byId = new Map(), former = new Map();
+      const rows = parts.flat().sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);   // one order, as before the split
       for (const r of rows) {
         const e = {id: r[0], name: r[1], aliases: r[2], kind: r[3], c: r[4], minzoom: r[5], x: r[6], y: r[7], parent: r[8], t: r[10] ?? -1};
         e.keys = [e.name, ...e.aliases].map(norm);

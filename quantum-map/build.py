@@ -2272,7 +2272,7 @@ def projects_on_map(m, root=ROOT):
 
 
 def build_index(m, out, pages=None, walk=None):
-    """Write search.json (every place, compact), cards/<continent>.json (what a place card shows), routes.json
+    """Write search/<continent>.json (every place of a field, compact), cards/<continent>.json (what a place card shows), routes.json
     (the prerequisite graph that directions search), layers.json (per place, how many site pages and how many
     papers and news stories are about it), threads.json (the threads and their courses), moves.json (the proof
     moves and the results they decide) and strategies.json (the proof strategies and their theorems); return a hash."""
@@ -2332,11 +2332,11 @@ def build_index(m, out, pages=None, walk=None):
         return root
     args = argument_links(m)
     strats = strategy_links(m)
-    search, cards = [], defaultdict(dict)
+    search, cards = defaultdict(list), defaultdict(dict)
     for pid, p in sorted(m.places.items()):
         if 'pos' not in p:
             continue
-        search.append([pid, p['name'], p.get('aliases', []), KIND_ORDER.index(p['kind']), continent[m.continent(pid)],
+        search[m.continent(pid)].append([pid, p['name'], p.get('aliases', []), KIND_ORDER.index(p['kind']), continent[m.continent(pid)],
                        p['minzoom'], *p['pos'], p.get('parent'), p.get('former_ids', []),
                        TOPIC_TYPES.index(p['type']) if 'type' in p else -1])
         card = {'s': p.get('summary', ''), 'st': p['status'], 'pre': p.get('prereqs', []), 'lead': by_name(leads[pid]),
@@ -2359,8 +2359,17 @@ def build_index(m, out, pages=None, walk=None):
         cards[m.continent(pid)][pid] = {k: v for k, v in card.items() if v}
     routes = {'pre': {pid: p['prereqs'] for pid, p in sorted(m.places.items()) if p.get('prereqs')},
               'effort': {pid: p['effort'] for pid, p in sorted(m.places.items()) if p.get('effort', 1) != 1}}
+    # The place registry is split by field, so no one file grows with the whole map and a field that did not change
+    # stays cached (build_page gives each its own hash). The map fetches all of them together on first use.
+    import shutil
+    for old in (out / 'search.json', out / 'search'):
+        if old.is_dir():
+            shutil.rmtree(old)
+        elif old.exists():
+            old.unlink()
+    (out / 'search').mkdir(parents=True)
     digest = hashlib.sha256()
-    for name, data in [('search.json', search), ('routes.json', routes), ('layers.json', layers),
+    for name, data in [(f'search/{c}.json', rows) for c, rows in sorted(search.items())] + [('routes.json', routes), ('layers.json', layers),
                        ('threads.json', thread_index(m)), ('moves.json', move_index(m)),
                        ('strategies.json', strategy_index(m)), ('districts.json', districts)] + [(f'cards/{c}.json', v) for c, v in sorted(cards.items())] \
             + [(f'courses/{c["id"]}.json', t) for c in layers['courses'] for t in [course_tree(c['id'])] if t is not None]:
@@ -2880,7 +2889,8 @@ def build_page(m, out, index, top, version, nav=True):
     from asset_versions import version_assets
     meta = {'version': version, 'world': WORLD, 'dataZoom': top, 'maxZoom': MAX_ZOOM, 'kinds': KIND_ORDER, 'types': TOPIC_TYPES,
             'tiles': index, 'continents': [{'id': c['id'], 'name': c['name'], 'colour': c.get('colour', '--ink'),
-                                            'pos': c['pos'], 'coast': c['coastline']} for c in m.world]}
+                                            'pos': c['pos'], 'coast': c['coastline']} for c in m.world],
+            'search': {f.stem: hashlib.sha256(f.read_bytes()).hexdigest()[:8] for f in sorted((out / 'search').glob('*.json'))}}
     data = json.dumps(meta, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     # No site header: the map is the landing page, and its section buttons (template.html.in) are the navigation.
     from site_logo import site_logo

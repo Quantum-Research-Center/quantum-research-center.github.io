@@ -7,7 +7,9 @@ from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parent
 import sys
 sys.path.insert(0,str(ROOT.parent))
+from types import SimpleNamespace
 from course_map import render_course_map, render_chapter_map
+from course_landing_map import render_course_landing_map
 from asset_versions import version_pages
 from site_navigation import COURSE_NAV, course_bits
 from concept_asides import inject_concept_asides, upgrade_predictions
@@ -18,7 +20,7 @@ LEARNING=json.loads((ROOT/'content/learning.json').read_text())
 EXERCISES=chapter_exercises.load(ROOT)
 SUMMARIES=chapter_summary.load(ROOT,{c['stem'] for c in CHAPTERS})
 def navigation(current,data):
- out='<a class="book-home" href="index.html">Quantum Information<span>States, resources, and communication</span></a><a class="nav-introduction" href="index.html">About this course</a><a href="index.html#topic-map-heading">Course map</a>'
+ out='<a class="book-home" href="index.html">Quantum Information<span>States, resources, and communication</span></a><a class="nav-introduction" href="index.html">About this course</a>'
  for i,c in enumerate(CHAPTERS,1):
   stem=c['stem'];active=' open' if stem==current else ''
   out+=f'<details class="nav-chapter"{active}><summary><span>{i:02}</span> {esc(c["title"])}</summary><a class="chapter-start" href="{stem}.html"'+(' aria-current="page"' if stem==current else '')+'>Chapter overview</a>'
@@ -83,10 +85,21 @@ def main():
   links=(f'<a rel="prev" href="{prev["stem"]}.html"><small>Previous chapter</small>{esc(prev["title"])} ←</a>' if prev else '<a href="index.html"><small>Course overview</small>← Introduction</a>')+(f'<a rel="next" href="{nxt["stem"]}.html"><small>Next chapter</small>{esc(nxt["title"])} →</a>' if nxt else '<a href="index.html"><small>Return to</small>Course contents →</a>')
   body='<nav class="chapter-pagination chapter-pagination-top" aria-label="Chapter navigation, top of page">'+links+'</nav>'+body+'<nav class="chapter-pagination" aria-label="Chapter navigation">'+links+'</nav>'
   (ROOT/f'{stem}.html').write_text(shell(stem,c['title'],body,[],styles=c.get('styles',()),classes=['revised-book']))
- body=f'''<header class="chapter-header book-cover" id="chapter-top"><p class="book-kicker">{COURSE_TITLE} · Mithilesh Kumar</p><h1>{COURSE_TITLE}</h1><p class="chapter-subtitle">{COURSE_SUBTITLE}</p><p class="chapter-intro">{COURSE_ABOUT}</p><a class="start-reading" href="{CHAPTERS[0]["stem"]}.html">Begin reading <span aria-hidden="true">→</span></a><a id="resume-reading" hidden>Continue where you left off →</a></header>
-<section class="book-about"><h2>Prerequisites and approach</h2><p>{COURSE_PREREQUISITES}</p><p>{drafts} of {len(CHAPTERS)} chapters contain draft lessons with worked examples and solved problems. These are teaching manuscripts in development; advanced results are stated with their assumptions and sources where a full proof lies beyond the course.</p>{COURSE_EXTRA}</section>
-{render_course_map(COURSE_TITLE,CHAPTERS)}'''
- (ROOT/'index.html').write_text(shell('index',COURSE_TITLE,body,[],classes=['revised-book']))
+ landing_course=SimpleNamespace(
+  root=ROOT,
+  title=COURSE_TITLE,
+  subtitle=COURSE_SUBTITLE,
+  about=COURSE_ABOUT,
+  prerequisites=COURSE_PREREQUISITES,
+  extra=COURSE_EXTRA,
+  description='Quantum information: states, measurements, entanglement, entropy, error correction, and quantum communication, by Mithilesh Kumar.',
+  credit='Mithilesh Kumar',
+  book_key='qi',
+  guide=(('Starting point', 'prerequisites'), ('Keep in view', 'example')),
+  draft_note=' contain draft lessons with worked examples and solved problems. These are teaching manuscripts in development; advanced results are stated with their assumptions and sources where a full proof lies beyond the course.',
+  landing_map=dict(colour='--topic-information'),
+ )
+ (ROOT/'index.html').write_text(render_course_landing_map(landing_course,CHAPTERS,drafts))
  (ROOT/'assets/search-index.js').write_text('window.BOOK_SEARCH = '+json.dumps(search,ensure_ascii=False)+';\n')
  version_pages(ROOT)
  print(f'Built {COURSE_TITLE}: {drafts} draft lessons, {len(CHAPTERS)-drafts} outlines.')

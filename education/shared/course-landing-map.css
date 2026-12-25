@@ -1,0 +1,188 @@
+/* Course landing page modeled on the Quantum Map (quantum-map/map.css):
+   full-viewport interactive map of parts, chapters, sections and subsections,
+   with floating search, detail card, collapsible directory, and zoom controls. */
+.cmap-page { display: flex; flex-direction: column; height: 100dvh; margin: 0; overflow: hidden; }
+.cmap-page main { flex: 1; min-height: 0; display: flex; position: relative; }
+.cmap { position: relative; flex: 1; min-height: 0; background: var(--paper); font-family: var(--sans); }
+.cmap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.cmap canvas.dragging { cursor: grabbing; }
+.cmap canvas.is-hover { cursor: pointer; }
+.cmap canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+/* Bottom-right zoom controls, identical to .qmap-controls. */
+.cmap-controls { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
+.cmap-controls button {
+  min-width: 36px; height: 36px; padding: 0 10px; font: 500 18px/1 var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer;
+}
+.cmap-controls button[data-action="fit"],
+.cmap-controls button[data-action="links"] { font-size: 12px; }
+.cmap-controls button[aria-pressed="true"] {
+  color: var(--on-blue); background: var(--blue-strong); border-color: var(--blue-strong);
+}
+.cmap-controls button:hover { background: var(--hover); }
+.cmap-controls button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* Bottom-left zoom-level badge, identical to .qmap-level. */
+.cmap-level {
+  position: absolute; left: 16px; bottom: 16px; margin: 0; padding: 4px 10px; font: 12px/1.4 var(--sans);
+  color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+  pointer-events: none; z-index: 3;
+}
+
+/* Floating left panel: search, active card, and directory (mirrors .qmap-panel). */
+.cmap-panel {
+  position: absolute; top: 12px; left: 12px; width: 372px; max-height: calc(100% - 62px);
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none; z-index: 4;
+}
+.cmap-panel > * { pointer-events: auto; }
+
+.cmap-search { position: relative; display: flex; gap: 6px; }
+.cmap-search input {
+  flex: 1; min-width: 0; box-sizing: border-box; height: 42px; padding: 0 14px; font: 14.5px var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px;
+}
+.cmap-search input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.cmap-overview-btn {
+  flex-shrink: 0; height: 42px; padding: 0 12px; font: 500 13px var(--sans); color: var(--blue-strong);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer;
+}
+.cmap-overview-btn:hover { background: var(--hover); }
+.cmap-overview-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+.cmap-results {
+  position: absolute; z-index: 6; top: 46px; left: 0; right: 0; margin: 0; padding: 4px 0; list-style: none;
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; max-height: 55vh; overflow: auto;
+}
+.cmap-results li { padding: 7px 14px; cursor: pointer; }
+.cmap-results li[aria-selected="true"], .cmap-results li:hover { background: var(--hover); }
+.cmap-results .name { display: block; font: 600 13.5px/1.35 var(--sans); color: var(--heading); }
+.cmap-results .where { display: block; font: 12px/1.4 var(--sans); color: var(--muted); }
+.cmap-results .empty { color: var(--muted); cursor: default; }
+
+/* Card (mirrors .qmap-card). */
+.cmap-card {
+  position: relative; overflow: auto; min-height: 0; padding: 16px 18px 18px;
+  font: 14px/1.55 var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px;
+}
+.cmap-card[hidden] { display: none; }
+.cmap-card .site-crumbs { margin: 0 28px 8px 0; padding: 0; font-size: 12px; }
+.cmap-card .site-crumbs ol { margin: 0; padding: 0; }
+.cmap-card h1, .cmap-card h2 {
+  margin: 2px 30px 4px 0; font: 400 24px/1.25 Georgia, 'Times New Roman', serif; color: var(--heading);
+}
+.cmap-card h3 {
+  margin: 15px 0 6px; font: 600 11.5px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+}
+.cmap-card .cmap-kicker {
+  margin: 0 30px 4px 0; font: 600 11.5px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+}
+.cmap-card .cmap-subtitle { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.cmap-card .cmap-summary { margin: 0 0 12px; color: var(--ink); line-height: 1.55; }
+.cmap-card a { color: var(--blue-strong); text-decoration: none; }
+.cmap-card a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.cmap-close {
+  position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; font: 20px/1 var(--sans); color: var(--muted);
+  background: none; border: 0; border-radius: 6px; cursor: pointer;
+}
+.cmap-close:hover { background: var(--hover); color: var(--ink); }
+.cmap-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* Primary & secondary actions inside cards. */
+.cmap-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; align-items: center; }
+.cmap-btn-primary {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  font: 600 13.5px/1.3 var(--sans); color: var(--on-blue) !important; background: var(--blue-strong);
+  border: 1px solid var(--blue-strong); border-radius: 6px; text-decoration: none !important; cursor: pointer;
+}
+.cmap-btn-primary:hover { filter: brightness(1.08); }
+.cmap-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+  font: 500 13px/1.3 var(--sans); color: var(--blue-strong); background: var(--card);
+  border: 1px solid var(--line-strong); border-radius: 6px; text-decoration: none !important; cursor: pointer;
+}
+.cmap-btn:hover { background: var(--hover); }
+.cmap-btn:focus-visible, .cmap-btn-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.cmap-btn[hidden] { display: none; }
+
+/* Breadcrumb trail inside chapter/section cards. */
+.cmap-trail { margin: 0 30px 4px 0; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.cmap-link { padding: 0; font: inherit; color: var(--blue-strong); background: none; border: 0; cursor: pointer; text-align: left; }
+.cmap-link:hover { text-decoration: underline; }
+.cmap-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* Lists inside chapter/section cards. */
+.cmap-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.cmap-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
+.cmap-list li:last-child { border-bottom: 0; }
+.cmap-list .cmap-num { font: 600 12px/1.4 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.cmap-list .cmap-item-main { display: flex; align-items: baseline; min-width: 0; flex: 1; }
+.cmap-list .cmap-open-link { flex: none; font: 500 12px/1.4 var(--sans); color: var(--blue-strong); white-space: nowrap; }
+
+.cmap-guide { margin: 4px 0 0; font-size: 13px; line-height: 1.5; }
+.cmap-guide p { margin: 0 0 6px; }
+.cmap-guide strong { color: var(--heading); }
+
+.cmap-chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cmap-chips a {
+  display: inline-block; padding: 3px 9px; font: 500 12px/1.35 var(--sans); color: var(--ink);
+  background: var(--blue-wash); border: 1px solid var(--line); border-radius: 999px; text-decoration: none;
+}
+.cmap-chips a:hover { border-color: var(--blue-strong); color: var(--blue-strong); }
+
+.cmap-card details { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.cmap-card details summary { cursor: pointer; font: 600 12.5px/1.4 var(--sans); color: var(--heading); }
+.cmap-card details p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+
+.cmap-step-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* Collapsible course directory (mirrors .qmap-directory). */
+.cmap-directory {
+  padding: 8px 14px; font: 13px/1.5 var(--sans); background: var(--card);
+  border: 1px solid var(--line-strong); border-radius: 8px; overflow: auto; min-height: 0; flex-shrink: 0; max-height: 46vh;
+}
+.cmap-directory > summary { cursor: pointer; font-weight: 500; color: var(--heading); }
+.cmap-card:not([hidden]) ~ .cmap-directory { display: none; }
+.cmap-dir-part { margin: 10px 0 4px; font: 600 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cmap-tree { list-style: none; margin: 0; padding: 0; }
+.cmap-tree li { margin: 2px 0; }
+.cmap-tree-row { display: flex; align-items: baseline; gap: 6px; }
+.cmap-tree-n { min-width: 1.9em; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+.cmap-tree-row a { flex: 1; min-width: 0; color: var(--ink); text-decoration: none; }
+.cmap-tree-row a:hover { color: var(--blue-strong); text-decoration: underline; }
+.cmap-tree-pin {
+  flex: none; width: 13px; height: 13px; margin: 0; padding: 0; border: 2px solid var(--blue-strong); border-radius: 50%;
+  background: var(--card); cursor: pointer; align-self: center;
+}
+.cmap-tree-pin:hover, .cmap-tree-pin:focus-visible { background: var(--blue-strong); }
+.cmap-tree details > summary {
+  list-style: none; display: flex; align-items: baseline; gap: 6px; cursor: pointer; padding: 2px 0;
+}
+.cmap-tree details > summary::-webkit-details-marker { display: none; }
+.cmap-tree details > summary::before { content: '▸'; flex: none; width: 10px; color: var(--muted); font-size: 10px; }
+.cmap-tree details[open] > summary::before { content: '▾'; }
+.cmap-tree-sub { list-style: none; margin: 2px 0 6px; padding-left: 18px; }
+.cmap-tree-sub a { font-size: 12.5px; color: var(--ink-soft); }
+
+.cmap-legend {
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px;
+}
+.cmap-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.cmap-legend-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--swatch, var(--blue-strong)); display: inline-block; }
+.cmap-legend-line { width: 16px; height: 0; border-top: 2px solid var(--blue-strong); display: inline-block; }
+.cmap-legend-line.is-dashed { border-top-style: dashed; border-top-color: var(--muted); }
+
+/* No-JS fallback: show overview card and directory cleanly in flow. */
+.cmap-noscript { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* Mobile: search on top, card as bottom sheet (identical to quantum-map/map.css). */
+@media (max-width: 720px) {
+  .cmap-panel { left: 8px; right: 8px; width: auto; top: 8px; bottom: 8px; max-height: none; justify-content: space-between; }
+  .cmap-card { max-height: 58%; }
+  .cmap-directory { max-height: 44%; }
+  .cmap-controls { bottom: auto; top: 60px; right: 8px; }
+  .cmap-level { display: none; }
+}

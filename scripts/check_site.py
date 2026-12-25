@@ -11,7 +11,7 @@ from site_graph import EXCLUDED
 
 ROOT = Path(__file__).resolve().parents[1]
 # These scripts read the URL fragment to select a node, so their fragments are routes rather than element ids.
-HASH_ROUTERS = {'map.js', 'frontier.js', 'deep-map.js'}
+HASH_ROUTERS = {'map.js', 'frontier.js', 'deep-map.js', 'course-landing-map.js'}
 
 
 class Page(HTMLParser):

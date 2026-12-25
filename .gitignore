@@ -50,7 +50,7 @@ scripts/.generated-manifest.json
 /scripts/editorial/.env
 /quantum-map/index.html
 /quantum-map/tiles/
-/quantum-map/search.json
+/quantum-map/search/
 /quantum-map/routes.json
 /quantum-map/layers.json
 /quantum-map/threads.json

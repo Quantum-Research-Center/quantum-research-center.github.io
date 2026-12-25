@@ -742,3 +742,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Every place on the map (1139, the six fields included) now has a page, generated from the map data; the 13 written pages add their bodies as before. Each page leads with a figure: the place's roads read downwards, or, with no roads, the place among the places of its region at their map positions. `places/index.html` lists every place by field and subfield, linked from the map's directory.
 - Formatting only: seven summaries had inline formulas wider than a phone (Araki–Lieb inequality, Bell inequalities, Fawzi–Renner recovery, GKLS theorem, hypothesis-testing relative entropy, Lindblad equation, Petz recovery map); each formula is now display math. The entropy line of the spectral theorem page likewise. No wording changed; no place moved.
 - The map's address names what is shown (`#place=…`, `#layers=…`) and keeps the position in the history entry; old `#@x,y,zz` addresses still work.
+
+## 2026-12-25 — Field figures; the place registry split by field; the dataset's licence
+- The six field pages lead with the field as the map draws it: the coastline, every place in the field at its position, and the subfields named, each a link.
+- `search.json` is now `search/<continent>.json`, one file per field, each named in the page with its own hash so that an unchanged field stays cached; the map fetches all six together and merges them, so search, selection and layers behave as before. The budget now limits each file (200 KB gzip) and their sum, what the first search loads (320 KB). No place moved.
+- The dataset in `quantum-map/data/` is released under CC BY 4.0; each file names the licence and a credit line.
