@@ -667,6 +667,7 @@ class PlacePageTests(unittest.TestCase):
             roads = (out / 'places' / 'born-rule.html').read_text()      # has prerequisites and places after it
             alone = (out / 'places' / 'gisin-theorem.html').read_text()  # no roads: drawn among its region
             unwritten = (out / 'places' / 'gisin-theorem.html').read_text()
+            fields = {pid: (out / 'places' / f'{pid}.html').read_text() for pid, p in m.places.items() if p['kind'] == 'continent'}
         placed = {pid for pid, p in m.places.items() if 'pos' in p}
         self.assertEqual(set(written), placed)
         for pid in placed:
@@ -677,6 +678,12 @@ class PlacePageTests(unittest.TestCase):
         self.assertIn('class="ring"', alone)
         self.assertIn('<figcaption id="fig-gisin-theorem">', alone)
         self.assertNotIn('content/quantum-map/pages/gisin-theorem.md', unwritten)
+        for pid, page in fields.items():                                  # a field is drawn with its subfields named
+            self.assertIn('class="place-figure field-figure"', page)
+            self.assertIn('class="shore"', page)
+            for sub in m.children.get(pid, []):
+                if 'pos' in m.places[sub]:
+                    self.assertIn(f'<a href="{sub}.html"><text class="sub', page)
 
 
 class DatasetTests(unittest.TestCase):

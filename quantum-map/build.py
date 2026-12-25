@@ -2518,10 +2518,72 @@ def locator_figure(m, pid, ref):
             f'<figcaption id="fig-{pid}">{caption}</figcaption></figure>')
 
 
+def field_figure(m, pid, ref):
+    """A field page's figure: the field's coastline as the map draws it, every place in the field as a dot at its
+    position, and the subfields named at theirs. Each subfield name is a link to its page; each dot to its place."""
+    coast = m.places[pid].get('coastline') or []
+    subs = [x for x in m.children.get(pid, []) if 'pos' in m.places[x]]
+    if len(coast) < 3 or not subs:
+        return ''
+    inside, todo = [], list(m.children.get(pid, []))
+    while todo:
+        x = todo.pop()
+        todo.extend(m.children.get(x, []))
+        if 'pos' in m.places[x] and x not in subs:
+            inside.append(x)
+    pts = coast + [m.places[x]['pos'] for x in subs + inside]
+    x0, x1 = min(a for a, _ in pts), max(a for a, _ in pts)
+    y0, y1 = min(b for _, b in pts), max(b for _, b in pts)
+    W, pad = 420, 14
+    k = (W - 2 * pad) / max(x1 - x0, 1)
+    H = round(min((y1 - y0) * k + 2 * pad, 1.1 * W))
+    k = min(k, (H - 2 * pad) / max(y1 - y0, 1))
+    ox, oy = (W - (x1 - x0) * k) / 2 - x0 * k, (H - (y1 - y0) * k) / 2 - y0 * k
+    at = lambda q: (q[0] * k + ox, q[1] * k + oy)
+    colour = field_colour(m, pid)
+    shore = 'M' + 'L'.join(f'{a:.1f} {b:.1f}' for a, b in map(at, coast)) + 'Z'
+    marks = [f'<path class="shore" d="{shore}" style="fill:{colour};stroke:{colour}"/>']
+    for x in sorted(inside):
+        a, b = at(m.places[x]['pos'])
+        marks.append(f'<a href="{ref(x)}"><title>{svg_text(m.places[x]["name"])}</title>'
+                     f'<circle class="spot" cx="{a:.1f}" cy="{b:.1f}" r="2.2" style="fill:{colour}"/></a>')
+    # Subfield names, each on a backing so the dots beneath do not cut it: centred above their dot where they meet
+    # no name already set and stay in the frame; else below or beside it, then a row or more away; at last kept in the frame.
+    size, names, dots = 13, [], []
+    labels = [(a - 6, b - 6, a + 6, b + 6) for a, b in (at(m.places[x]['pos']) for x in subs)]   # names avoid these
+    overlap = lambda p, q: not (p[2] < q[0] or p[0] > q[2] or p[3] < q[1] or p[1] > q[3])
+    for x in sorted(subs, key=lambda x: m.places[x]['pos'][1]):
+        a, b = at(m.places[x]['pos'])
+        name = m.places[x]['name']
+        w = len(name) * size * .56
+        spots = [(a - w / 2, b - 10), (a - w / 2, b + 6 + size), (a + 10, b + size * .35), (a - 10 - w, b + size * .35)]
+        spots += [(tx, b + d * (size + 3)) for d in (-2, 2, -3, 3, -4, 4) for tx in (a - w / 2, a + 10, a - 10 - w)]
+        chosen = None
+        for tx, ty in spots:
+            box = (tx, ty - size * .8, tx + w, ty + size * .3)
+            if box[0] >= 2 and box[2] <= W - 2 and box[1] >= 2 and box[3] <= H - 2 and not any(overlap(box, c) for c in labels):
+                chosen = (tx, ty, box)
+                break
+        if chosen is None:
+            tx = max(4, min(a - w / 2, W - 4 - w))
+            ty = max(size + 2, min(b - 10, H - 4))
+            chosen = (tx, ty, (tx, ty - size * .8, tx + w, ty + size * .3))
+        labels.append(chosen[2])
+        dots.append(f'<a href="{ref(x)}"><title>{svg_text(name)}</title>'
+                    f'<circle class="sub" cx="{a:.1f}" cy="{b:.1f}" r="5" style="fill:{colour}"/></a>')
+        names.append(f'<a href="{ref(x)}"><text class="sub halo" x="{chosen[0]:.0f}" y="{chosen[1]:.0f}">{svg_text(name)}</text></a>')
+    field = html.escape(m.places[pid]['name'])
+    caption = (f'{field} as the map draws it: its {len(subs)} subfields, named, and the {len(inside)} places within them'
+               ' as dots at their positions. Each name and dot is a link to its place.')
+    return (f'<figure class="place-figure field-figure"><svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="group" aria-labelledby="fig-{pid}">'
+            f'{"".join(marks + dots + names)}</svg><figcaption id="fig-{pid}">{caption}</figcaption></figure>')
+
+
 def build_place_pages(m, out, items=None):
     """Write places/<id>.html for every place on the map, and places/index.html listing them all, removing pages
-    of places that are gone. Returns the ids written. Each page leads with a figure drawn from the map (its roads,
-    or its region); a place with page: true adds its written body from content/quantum-map/pages/<id>.md. The
+    of places that are gone. Returns the ids written. Each page leads with a figure drawn from the map (a field
+    with its subfields, a place with its roads or its region); a place with page: true adds its written body from
+    content/quantum-map/pages/<id>.md. The
     builder adds the breadcrumb, the summary as the standfirst, links back to the map, and the lists of what the
     place needs, leads to, contains and links to on the site."""
     import shutil
@@ -2561,7 +2623,10 @@ def build_place_pages(m, out, items=None):
                              [(f'quantum-map/places/{a}.html' if 'pos' in m.places[a] else f'index.html#place={a}', m.places[a]['name'])
                               for a in reversed(m.ancestors(pid))])
         before, after = by_name(p.get('prereqs', [])), by_name(leads[pid])
-        figure = roads_figure(m, pid, before, after, ref) if before or after else locator_figure(m, pid, ref)
+        if p['kind'] == 'continent':
+            figure = field_figure(m, pid, ref)
+        else:
+            figure = roads_figure(m, pid, before, after, ref) if before or after else locator_figure(m, pid, ref)
 
         def places(title, xs):
             if not xs:

@@ -14,7 +14,8 @@
 .place-steps dt { margin: 8px 0 0; font-weight: 600; color: var(--muted); }
 .place-steps dd { margin: 0; }
 /* The figure each place page leads with, drawn by quantum-map/build.py from the map: the place on its roads
-   (what it needs above, what needs it below) or, with no roads, among the places of its region. */
+   (what it needs above, what needs it below), with no roads among the places of its region, or for a field its
+   coastline, places and named subfields. */
 .place-figure { margin: 28px 0 8px; }
 .place-figure svg { display: block; width: 100%; max-width: 360px; height: auto; overflow: visible; font: 14px/1 var(--sans); }
 .place-figure text { fill: var(--ink); }
@@ -37,6 +38,11 @@
 .place-tree { padding-left: 14px; }
 .place-tree > li > a { font-weight: 600; }
 .place-figure .ring { fill: none; stroke: var(--heading); stroke-width: 1.5; }
+.place-figure.field-figure svg { max-width: 520px; }
+.place-figure .shore { fill-opacity: .08; stroke-opacity: .55; stroke-width: 1.5; }
+.place-figure .spot { fill-opacity: .55; }
+.place-figure circle.sub { stroke: var(--paper); stroke-width: 2; }
+.place-figure a text.sub { font-size: 13px; font-weight: 600; }
 .place-figure text.halo { paint-order: stroke; stroke: var(--surface, var(--card)); stroke-width: 4px; stroke-linejoin: round; }
 .place-page mjx-container[jax][display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 /* data/index.html: the fields of a place in the open dataset. */
