@@ -786,3 +786,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Sources checked against Crossref, the 1931, 1989 and 2015 papers by DOI; the two concepts cite Szabo and Ostlund and Helgaker, Jørgensen and Olsen. `place` gave positions to the 14 only; no existing place moved.
 - Track L: no paper or article is about these places yet.
 - Checked by eye: the region at z4; the 14 place pages render at 1300 and 390 px with no problems.
+
+## 2026-12-25 — Quantum information › Characterization and benchmarking
+- Expansion (16 places before): five topics, Hamiltonian learning, Pauli noise learning (Flammia and Wallman 2020), Randomized compiling (Wallman and Emerson 2016), Cross-entropy benchmarking (Boixo et al. 2018; Arute et al. 2019) and Randomized measurements (Elben et al. 2023); one concept, Quantum volume (Cross et al. 2019); and eight results: Learning a Hamiltonian from its thermal state (Anshu et al. 2021), Heisenberg-limited Hamiltonian learning (Huang, Tong, Fang and Su 2023), Cycle benchmarking (Erhard et al. 2019), The learnability of Pauli noise (Chen et al. 2023), Interleaved randomized benchmarking (Magesan et al. 2012), Rényi entropy from randomized measurements (Brydges et al. 2019), Gates below a rigorous threshold (Blume-Kohout et al. 2017, under Gate set tomography) and Volumetric benchmarks (Proctor et al. 2022, under Quantum volume).
+- Every source checked against Crossref. `place` gave positions to the 14 only; no existing place moved.
+- Track L: 2610.31500, on how Markovian errors enter benchmarking decays, → Randomized benchmarking (was Random circuit sampling).
+- Checked by eye: the region at z4; the 14 place pages render at 1300 and 390 px in both themes with no problems.

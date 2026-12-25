@@ -244,7 +244,7 @@
   "news/papers/2610.31187/index.html": ["entanglement-witnesses"],
   "news/papers/2610.31230/index.html": ["time-crystals", "dephasing"],
   "news/papers/2610.31249/index.html": ["quantum-metrology"],
-  "news/papers/2610.31500/index.html": ["random-circuit-sampling"],
+  "news/papers/2610.31500/index.html": ["randomized-benchmarking"],
   "news/papers/2610.31501/index.html": ["entanglement-distillation"],
   "news/papers/2610.31515/index.html": ["hamiltonian-simulation"],
   "news/papers/2610.31571/index.html": ["thermal-states"],
