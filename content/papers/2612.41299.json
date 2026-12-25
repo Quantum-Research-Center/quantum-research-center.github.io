@@ -1,0 +1,47 @@
+{
+  "id": "2612.41299",
+  "topic": "computing",
+  "title": "A Superquadratic Quantum Speedup in the Random Oracle Model",
+  "authors": "Andrew M. Childs, Amin Shiraz Gilani",
+  "submitted": "2026-12-24",
+  "version": "v1",
+  "kind": "Theory (AI-assisted)",
+  "problem": "On a uniformly random input, Grover-type speedups mostly disappear, and Aaronson and Ambainis conjectured, now proved, that any \\(T\\)-query quantum algorithm can be classically simulated on most inputs with polynomially many queries. The best known simulation uses \\(O(T^5)\\) queries, and the tribes function shows that \\(\\Omega(T^2)\\) can be necessary. Whether a quadratic overhead always suffices was open.",
+  "result": "Andrew Childs and Amin Shiraz Gilani construct Boolean functions computed by \\(T\\)-query quantum algorithms on most random inputs for which every classical algorithm needs \\(\\Omega(T^{2+\\delta})\\) queries in expectation, for an absolute constant \\(\\delta>0\\), even to achieve a fixed advantage over guessing. They also show that classical simulation, evaluation on most inputs and partial functions on a constant fraction of inputs share the same optimal separation exponent.",
+  "significance": "Typical-case quantum speedups for unstructured random inputs can exceed the quadratic speedup of search. The exponent of classical simulation in the random oracle model is now known to lie strictly between 2 and 5. The construction shows how to make a block of random bits hard to rule out classically while keeping its quantum cost constant, and how composition turns a constant-factor gain into a gain in the exponent.",
+  "limitations": "\\(\\delta\\) is a small unspecified constant; a refined analysis by GPT Astra 6.3, cited by the authors but not verified by them, suggests \\(\\delta=4\\times10^{-5}\\). The functions are query-complexity constructions with no known application. The optimal exponent remains open, as does whether a superquadratic separation is possible with a constant number of query rounds. The authors state that GPT Astra 6 found the original construction and GPT Astra 6.2 helped simplify it; Arunachalam independently obtained a superquadratic separation.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 25 December 2026: the AI statement, Section 1 (results and technical overview) and the statements of Sections 2–3. Checked that a classical reader rules out a tribes block after fewer than two queries in expectation, independently of its length, which is the reason the gate needs a different accepted set, and checked the composition exponent \\((cq^2)^d=(q^d)^{2+\\log_qc}\\). The proofs in Section 3 and Appendix A were not checked line by line.",
+  "verified_on": "2026-12-25",
+  "methods_source_section": "Section 1.2 and Sections 3.1–3.3",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "In the random oracle model the input is a uniformly random string \\(x\\in\\{0,1\\}^N\\), and a quantum algorithm is compared with a classical one on the same random input, allowing either to fail on a small fraction of inputs. Worst-case speedups can vanish here: always answering 1 decides whether a random string contains a 1 with error \\(2^{-N}\\). The tribes function, an OR of ANDs of blocks sized so that both answers are equally likely, restores a quadratic gap: \\(O(\\sqrt n)\\) quantum queries against \\(\\Omega(n)\\) classical ones.",
+    "The question is whether \\(O(T^2)\\) classical queries always suffice to simulate a \\(T\\)-query quantum algorithm on most random inputs, for fixed error parameters. Upper bounds had come down from \\(O(T^6)\\) to \\(O(T^5)\\); no function beyond quadratic was known.",
+    "The construction modifies tribes: a block is accepted if it belongs to a fixed set \\(C\\) of \\(m\\) balanced strings chosen so that every pattern on fewer than \\(\\ell\\) positions occurs in nearly its uniform share of \\(C\\). A classical reader then learns almost nothing about membership from a few bits of a block, so it needs \\(\\Omega(\\ell n)\\) queries per gate, while a dual adversary bound keeps the quantum cost at \\(O(\\sqrt n)\\). Composing the gate with itself \\(d\\) times multiplies the quantum cost by \\(O(\\sqrt n)\\) and the classical cost by \\(c\\,n\\) with \\(c>1\\) at each level, which gives the exponent \\(2+\\log_qc\\).",
+    "An XOR lemma removes the small bias of the composed function so that the lower bound holds for any fixed advantage, and reductions in an appendix show that the three ways of posing the question have the same optimal exponent. The exponent itself, between \\(2+\\delta\\) and 5, is open."
+  ],
+  "methods": [
+    {
+      "technique": "A pattern-balanced accepted set and a martingale bound",
+      "explanation": "The accepted set \\(C\\) is chosen so that any answers on fewer than \\(\\ell\\) positions leave the probability of membership nearly unchanged. Because the conditional probability of membership is a martingale, the expected absolute change it can undergo is bounded by the number of queries, so a classical algorithm needs many queries per block to gain any advantage.",
+      "math": [
+        "A uniform block lies in \\(C\\) with probability \\(p=|C|2^{-m}\\), and \\(n=\\Theta(1/p)\\) blocks make both gate outputs about equally likely. If at least a \\(2^{-s}(1-s/\\ell)\\) fraction of \\(C\\) agrees with any answers at \\(s<\\ell\\) distinct positions, then after those answers \\[\\Pr[\\text{block}\\in C\\mid\\text{answers}]\\ge\\frac{|C|2^{-s}(1-s/\\ell)}{2^{m-s}}=p\\Big(1-\\frac s\\ell\\Big),\\] for any adaptively chosen positions. Random balanced strings, \\(m\\) of them, have this property with high probability for large \\(m\\).",
+        "Averaging the conditional membership probability over all executions returns \\(p\\), so its expected increase equals its expected decrease; since each query can lower it by at most \\(p/\\ell\\), the expected absolute change is at most \\((2p/\\ell)\\) times the expected number of queries to the block. A block matters to the gate only when all others lie outside \\(C\\), so summing over blocks, improving on the best constant guess by a fixed amount requires \\(\\Omega(\\ell/p)=\\Omega(\\ell n)\\) queries.",
+        "Editorial note on why tribes itself fails here: with \\(C=\\{1^m\\}\\), a reader stops at the first 0 and spends \\(\\sum_{k<m}2^{-k}<2\\) queries per block in expectation whatever \\(m\\) is. Spreading \\(C\\) over many balanced strings is what prevents a single answer from ruling a block out."
+      ],
+      "transfer": "To make a predicate hard to refute from partial information under a product distribution, choose its accepting set as an approximate design: every short pattern appears with nearly uniform frequency. Then the martingale property of conditional probabilities converts any advantage into a lower bound on queries."
+    },
+    {
+      "technique": "Composed dual adversary vectors with a shared coordinate",
+      "explanation": "The quantum upper bound is proved with the dual adversary method: vectors for each input position whose inner products across inputs with different outputs sum to one. A single coordinate shared by all strings of \\(C\\) does most of the work, small corrections fix the rest, and the vectors compose across levels before being converted into an algorithm once at the root.",
+      "math": [
+        "For inputs \\(x,y\\) with different outputs the adversary vectors must satisfy \\(\\sum_{i:x_i\\ne y_i}\\langle v_{x,i},v_{y,i}\\rangle=1\\), and the cost on \\(x\\) is \\(\\sum_i\\|v_{x,i}\\|^2\\). For block membership, give every \\(x\\in C\\) a shared coordinate contributing \\(2/m\\) at each position where it differs from \\(y\\notin C\\). A balanced \\(x\\) and a uniform \\(y\\) differ in \\(m/2+O(\\sqrt m)\\) positions, so the shared sum is \\(1+O(1/\\sqrt m)\\), and a correction spread over the differing positions costs \\(O(1/m)\\) per string, \\(O(1)\\) over all of \\(C\\).",
+        "For the gate, inputs with output 1 use only the first block in \\(C\\) (expected cost \\(O(1)\\)) and inputs with output 0 use all \\(n\\) blocks (cost \\(O(n)\\)). Scaling the two sides by a common factor and its inverse preserves the inner products and balances the costs at their geometric mean, \\(q=O(\\sqrt n)\\), independently of \\(\\ell\\).",
+        "Composition multiplies expected costs level by level because sibling subtrees depend on disjoint input bits. At depth \\(d\\) the expected cost at the root is at most \\(q^d\\), Markov's inequality makes it \\(O(q^d)\\) on most inputs, and the classical bound grows as \\((cq^2)^d\\), so \\[\\frac{\\log(\\text{classical})}{\\log(\\text{quantum})}\\to2+\\log_qc>2.\\]"
+      ],
+      "transfer": "When a quantum upper bound must survive composition with typical-case error, carry adversary vectors through the composition and convert to an algorithm only at the top; balancing the costs of the two output classes by rescaling gives the geometric mean of their sizes."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-25"
+}

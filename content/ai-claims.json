@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-23",
+  "reviewed_on": "2026-12-25",
   "claims": [
     {
       "id": "openai-astra-lattice-standard-model",
@@ -2804,6 +2804,66 @@
       ],
       "paper": "2612.37243",
       "reviewed_on": "2026-12-23"
+    },
+    {
+      "id": "werner-povm-locality-zhang-et-al",
+      "date": "2026-12-24",
+      "field": "Physics (quantum foundations)",
+      "problem": "Whether general measurements (POVMs) can reveal Bell nonlocality in two-qubit Werner states that are local for all projective measurements",
+      "known_since": "Barrett gave a POVM local model for Werner states up to visibility 5/12 in 2002, later raised to 1/2; Acín, Gisin and Toner fixed the projective threshold at \\(1/K_G(3)\\) in 2006, and whether POVMs lower it has been open since.",
+      "claimant": "Yujie Zhang (Waterloo and Perimeter Institute), Allen Zang, Xinyi Bai, Yixiong Chen",
+      "ai": "ChatGPT 6 Astra, 6.2 Astra and 6.3 Astra: the authors write that AI “played a substantial role in developing the proof, particularly the analytic geometric criterion (Lemma 3) and the computer-assisted verification (Lemma 4)”; Claude Opus 5.5 was used to check the proofs and the code",
+      "claim": "Proof that a two-qubit Werner state admits a local hidden-variable model for arbitrary POVMs on both sides exactly when \\(v\\le1/K_G(3)\\), the projective threshold",
+      "verification": "unverified",
+      "summary": "The preprint lifts any projective local model to one-sided POVMs by a quadratic decoding of three simultaneous responses, then covers the two-sided case with simulable pseudo-POVMs: analytically for nearly collinear witnesses and by 2,645 pseudo-POVMs over 4,848 boxes checked in exact rational arithmetic. No formal or peer-reviewed verification is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.41286, AI disclosure",
+          "url": "https://arxiv.org/abs/2612.41286"
+        }
+      ],
+      "paper": "2612.41286",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "id": "i3322-qutrits-falconi-claude",
+      "date": "2026-12-24",
+      "field": "Physics (Bell inequalities)",
+      "problem": "The maximum of the \\(I_{3322}\\) Bell inequality in local dimensions three and four",
+      "known_since": "Pauwels proved the qubit maximum \\(1/4\\) in 2026 and wrote that exact thresholds for local dimension three and higher “remain open”; earlier semidefinite bounds for qutrits were numerical only.",
+      "claimant": "Maurizio Falconi",
+      "ai": "Claude (Anthropic): “The proofs, the programs and a first version of this text were produced by the AI system Claude (Anthropic), working from a research brief written by the author, who directed the work”; the author checked the arguments by hand and ran the verifiers",
+      "claim": "Proof that the maximum is \\(1/4\\) in local dimensions three and four, so a value above \\(1/4\\) certifies Schmidt number at least five; classification of the qutrit maximizers",
+      "verification": "unverified",
+      "summary": "The preprint bounds the Bell operator through Jordan blocks and Cauchy–Schwarz with free multipliers, settles the tight point with a trigonometric identity, and covers the rest with certificates of 904 and 8,989 boxes checked by a program in exact arithmetic. It also gives a rational strategy in dimension twelve above \\(1/4\\). No formal or peer-reviewed verification is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.40716, Acknowledgments and use of AI",
+          "url": "https://arxiv.org/abs/2612.40716"
+        }
+      ],
+      "paper": "2612.40716",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "id": "superquadratic-random-oracle-childs-gilani",
+      "date": "2026-12-24",
+      "field": "Computer science (quantum query complexity)",
+      "problem": "Whether classical simulation of quantum query algorithms on random inputs can always be done with quadratic query overhead",
+      "known_since": "Aaronson and Ambainis conjectured polynomial simulation in 2009, proved since; the tribes function shows a quadratic gap is necessary, and whether a larger one exists was open, with the best upper bound \\(O(T^5)\\).",
+      "claimant": "Andrew M. Childs and Amin Shiraz Gilani (University of Maryland)",
+      "ai": "GPT Astra 6 and 6.2: asked whether a superquadratic speedup is possible, GPT Astra 6 “found a construction achieving such a speedup”; the authors then simplified it with GPT Astra 6.2’s help",
+      "claim": "A Boolean function with a \\(T\\)-query quantum algorithm on most random inputs that needs \\(\\Omega(T^{2+\\delta})\\) classical queries, for an absolute constant \\(\\delta>0\\)",
+      "verification": "unverified",
+      "summary": "The preprint composes a tribes-like gate whose accepted blocks form a pattern-balanced set of strings, keeping the quantum cost at \\(O(\\sqrt n)\\) per level by dual adversary vectors while the classical cost grows by more than \\(n\\). The authors cite an unverified GPT Astra 6.3 estimate \\(\\delta=4\\times10^{-5}\\); Arunachalam independently obtained a superquadratic separation. No formal or peer-reviewed verification is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.41299, AI statement",
+          "url": "https://arxiv.org/abs/2612.41299"
+        }
+      ],
+      "paper": "2612.41299",
+      "reviewed_on": "2026-12-25"
     }
   ]
 }

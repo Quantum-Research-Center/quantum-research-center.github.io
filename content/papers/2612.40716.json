@@ -1,0 +1,46 @@
+{
+  "id": "2612.40716",
+  "topic": "foundations",
+  "title": "The maximum of the \\(I_{3322}\\) Bell inequality up to local dimension four is \\(1/4\\)",
+  "authors": "Maurizio Falconi",
+  "submitted": "2026-12-24",
+  "version": "v1",
+  "kind": "Theory and computer-assisted proof (AI-assisted)",
+  "problem": "\\(I_{3322}\\), with three two-outcome measurements per party, is the simplest bipartite Bell inequality after CHSH. Two qubits reach \\(1/4\\) (local bound \\(0\\)); values above \\(1/4\\) are known only in local dimension twelve and higher, and the supremum \\(\\approx0.2508754\\) is attained by no finite-dimensional strategy. Pauwels proved that the maximum \\(\\beta_k\\) over local dimension at most \\(k\\) is \\(1/4\\) for qubits and left \\(k\\ge3\\) open.",
+  "result": "Maurizio Falconi proves \\(\\beta_3=\\beta_4=1/4\\), so a value above \\(1/4\\) certifies Schmidt number at least five. The qutrit maximizers are exactly the known one-parameter family on a maximally entangled pair of qubits. A rational strategy in dimension twelve exceeds \\(1/4+6\\times10^{-5}\\), so the first dimension where \\(1/4\\) is beaten lies between 5 and 12.",
+  "significance": "It turns a long-standing numerical observation (no qutrit strategy beats two qubits) into a theorem, with an exact dimension witness: \\(I_{3322}>1/4\\) rules out states of Schmidt number up to four, not only local dimensions up to four. The bound in arbitrary dimension when the first two measurements of a party are close (\\(\\|B_1-B_2\\|\\le0.6196\\)) shows how far a better strategy has to move from the qubit one, whose value is \\(1/2\\).",
+  "limitations": "The proofs for \\(k=3\\) and \\(k=4\\) rest on box certificates checked by a program in exact arithmetic (904 and 8989 boxes), and the author states that the proofs, programs and a first draft were produced by Claude from the author's research brief and checked by the author. The method does not extend to \\(k=5\\), so \\(\\beta_k\\) for \\(5\\le k\\le11\\) is open, as are closed chains.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 25 December 2026: Sections 1–4 (setting, lower bound, the Cauchy–Schwarz bound and the two-parameter inequality), the statements of Sections 6–9 and the statement on the use of AI. Checked numerically that the two-qubit strategy of Eq. (2) gives \\(1/4\\), that \\(V(a,b)\\le5/4\\) on a fine grid with its maximum at \\(a=b=\\sqrt3/2\\), and that a seesaw search over projective qutrit strategies from 40 random starts never exceeds \\(1/4\\). The box certificates were not rerun.",
+  "verified_on": "2026-12-25",
+  "methods_source_section": "Sections 4.2–4.4",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "In the normalization used here, local hidden-variable models give \\(I_{3322}\\le0\\) and two qubits give \\(1/4\\). Pál and Vértesi found numerically that larger values need local dimension twelve or more and approach \\(I^*\\approx0.2508754\\); Pauwels and Coladangelo proved in 2026 that \\(I^*\\) is the supremum and is not attained in finite dimension. What happens dimension by dimension was open beyond qubits, although semidefinite relaxations gave \\(0.25\\) for qutrits to seven digits.",
+    "The paper fixes one dimension at a time. Let \\(\\beta_k\\) be the maximum over strategies with both local dimensions at most \\(k\\). The question is whether \\(\\beta_3\\) and \\(\\beta_4\\) exceed the qubit value, which decides whether \\(I_{3322}\\) can serve as a witness that excludes three- and four-level systems.",
+    "The proof writes the Bell operator in variables \\(Z,X,W\\) built from the projectors, decomposes each party's first two projectors with Jordan's lemma into two-dimensional blocks, and bounds the cross terms with the Cauchy–Schwarz inequality. The result is a bound by the largest entry of a small table that depends on the Jordan angles and on one free multiplier per block. In dimension three each party has at most one block, and the multipliers can always be chosen so that every entry is at most \\(5/4\\), which is the statement \\(I_{3322}\\le1/4\\). In dimension four one matrix element of a third observable is kept, and a further certificate completes the proof.",
+    "The equality cases identify all qutrit maximizers, and an exact certificate shows that open chains with at most eleven Schmidt coefficients stay below \\(1/4-10^{-4}\\). The smallest dimension beating \\(1/4\\) is between 5 and 12; the argument does not reach 5, and chains that close into a cycle, to which the qubit strategy belongs, are not covered."
+  ],
+  "methods": [
+    {
+      "technique": "Jordan blocks and Cauchy–Schwarz with free multipliers",
+      "explanation": "In the Jordan basis of the first two projectors, the terms without third measurements are diagonal and can be read off; the two terms containing the third measurements couple only the two vectors of each block and are bounded by Cauchy–Schwarz. A multiplier per block distributes the bound between the two vectors.",
+      "math": [
+        "Put \\(Z_A=A_1+A_2-I\\), \\(X_A=A_2-A_1\\), \\(W_A=2A_3-I\\) and the same for Bob. Substituting into the inequality gives \\[1+I_{3322}=\\langle Z_AZ_B\\rangle+\\tfrac12\\langle Z_A\\rangle-\\tfrac12\\langle Z_B\\rangle+\\tfrac12\\langle X_AW_B\\rangle+\\tfrac12\\langle W_AX_B\\rangle,\\] with \\(Z_A^2+X_A^2=I\\) and \\(Z_AX_A+X_AZ_A=0\\). These relations give a basis of eigenvectors of \\(Z_A\\) in which \\(X_A\\) pairs \\(e_i\\) (eigenvalue \\(a\\)) with \\(e_{i'}\\) (eigenvalue \\(-a\\)) as \\(X_Ae_i=s_ae_{i'}\\), \\(s_a=\\sqrt{1-a^2}\\): Jordan's lemma.",
+        "Write the state as \\(\\sum_ie_i\\otimes\\varphi_i\\) with \\(\\|\\varphi_i\\|^2=R_i\\). Then \\(\\langle X_AW_B\\rangle\\) collects \\(2s_a\\operatorname{Re}\\langle\\varphi_i|W_B\\varphi_{i'}\\rangle\\) over pairs, and \\(\\|W_B\\|\\le1\\) with Cauchy–Schwarz bounds each by \\(2s_a\\sqrt{R_iR_{i'}}\\le s_a(tR_i+R_{i'}/t)\\) for any \\(t>0\\). With \\(p_{ij}=|\\langle e_i\\otimes f_j|\\psi\\rangle|^2\\) this yields \\[1+I_{3322}\\le\\max_{i,j}\\big[w(u_i,v_j)+\\alpha_i+\\gamma_j\\big],\\qquad w(u,v)=uv+\\tfrac12(u-v),\\] with weights \\(\\alpha_i=s_at/2\\) or \\(s_a/(2t)\\) on the two vectors of a block and \\((1-|u_i|)/2\\) on one-dimensional blocks.",
+        "In \\(\\mathbb C^3\\) each party has at most one block, so the table has 25 entries in two angle parameters \\(a,b\\) and two multipliers. Its key entries reduce, with \\(t=r\\) chosen from \\(a,b\\), to \\[V(a,b)=ab+\\tfrac12\\sqrt{(s_a+s_b)^2+(a-b)^2}=\\tfrac54-\\Big(\\sin\\tfrac{\\mu+\\nu}{2}-\\tfrac12\\Big)^2-\\sin^2\\tfrac{\\mu-\\nu}{2}\\] for \\(a=\\cos\\mu\\), \\(b=\\cos\\nu\\), which is at most \\(5/4\\) with equality only at the qubit angles \\(\\mu=\\nu=\\pi/6\\). Because the bound is tight there, interval arithmetic alone cannot close it; this identity handles the tight point and an exact box certificate the rest."
+      ],
+      "transfer": "For a Bell expression in two-outcome projective measurements, rewrite it with the Jordan decomposition and bound only the terms that mix blocks; the free multipliers of the arithmetic–geometric step turn a dimension-dependent operator problem into a finite table, whose maximum can then be certified, with a closed-form identity at any point where the bound is tight."
+    },
+    {
+      "technique": "Exact box certificates around a tight point",
+      "explanation": "Away from the point where the inequality is tight, the square of Jordan angles is split recursively into boxes, and on each box explicit rational multipliers are shown to keep all 25 entries below \\(5/4\\) by bounds checked in exact rational arithmetic.",
+      "math": [
+        "For each box \\(Q\\subseteq[0,1]^2\\) of angle parameters the certificate stores rational multipliers \\(t,r\\). Each entry \\(w(u,v)+\\alpha+\\gamma\\) is monotone or has bounded derivatives in \\(a\\) and \\(b\\), so it is bounded on \\(Q\\) by its values at corners plus derivative bounds, all evaluated with exact rationals; square roots such as \\(s_a\\) are enclosed between rationals. A program checks that the boxes cover the square and that every entry is at most \\(5/4\\) on each box.",
+        "Near \\(a=b=\\sqrt3/2\\) the two critical entries both equal \\(5/4\\) at \\(t=r=1\\), and \\((t+r)(1/t+1/r)\\ge4\\) shows no other multipliers work there, so no finite box can contain the point with strict inequalities. The two cells that become tight are settled for all boxes near it by the identity for \\(V(a,b)\\) with \\(t=r=\\tau(a,b)\\), \\(\\tau=\\sqrt{1+z^2}-z\\), \\(z=(a-b)/(s_a+s_b)\\)."
+      ],
+      "transfer": "When a computer-assisted inequality proof is tight at an isolated point, isolate that point with an analytic identity that holds on a neighbourhood and certify only the complement by exact interval boxes; otherwise the subdivision never terminates."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-25"
+}

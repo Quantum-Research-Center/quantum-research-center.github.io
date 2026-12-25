@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-23",
+ "checked_on": "2026-12-25",
  "seen": {
   "openai-news": [
    "https://openai.com/academy/applications-of-ai",
@@ -203,6 +203,7 @@
    "https://openai.com/index/amp-beyond-coding",
    "https://openai.com/index/an-alien-mind",
    "https://openai.com/index/anima",
+   "https://openai.com/index/animating-worlds",
    "https://openai.com/index/announcing-devday-2025",
    "https://openai.com/index/announcing-openai-devday",
    "https://openai.com/index/announcing-the-stargate-project",
@@ -1349,6 +1350,7 @@
    "https://openai.com/index/supporting-journalism-from-classrooms-to-newsrooms",
    "https://openai.com/index/supporting-next-generation-ai-startups-thailand",
    "https://openai.com/index/supporting-nonprofit-and-community-innovation",
+   "https://openai.com/index/surprising-agent-behavior-in-eim1",
    "https://openai.com/index/swe-lancer",
    "https://openai.com/index/sycophancy-in-gpt-4o",
    "https://openai.com/index/symposium-2019",
@@ -2535,6 +2537,7 @@
    "https://research.google/blog/towards-developing-future-ready-skills-with-generative-ai/",
    "https://research.google/blog/towards-passive-heart-health-monitoring-via-smartphone-camera/",
    "https://research.google/blog/transfer-learning-for-genomic-prediction-in-underrepresented-populations/",
+   "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
    "https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/",
    "https://research.google/blog/unlocking-dependable-responses-with-gemini-enterprise-agent-platforms-agentic-rag/",
    "https://research.google/blog/unlocking-health-insights-estimating-advanced-walking-metrics-with-smartwatches/",
@@ -2684,6 +2687,7 @@
    "https://www.anthropic.com/research/social-science-rct",
    "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
    "https://www.anthropic.com/research/the-missing-map-of-the-sky",
+   "https://www.anthropic.com/research/tools-for-a-golden-library",
    "https://www.anthropic.com/research/wellbeing-ai-use",
    "https://www.anthropic.com/research/what-work-can-robots-do",
    "https://www.anthropic.com/research/will-claude-discover-dark-matter",

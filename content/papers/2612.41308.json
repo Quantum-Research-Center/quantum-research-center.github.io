@@ -1,0 +1,46 @@
+{
+  "id": "2612.41308",
+  "topic": "information",
+  "title": "Conditional Entanglement of Mutual Information is Dimension-Independent Faithful",
+  "authors": "Dong Yang",
+  "submitted": "2026-12-24",
+  "version": "v1",
+  "kind": "Theory: entanglement measure",
+  "problem": "An entanglement measure is faithful if it vanishes only on separable states; quantitatively, it should bound the distance to the separable states without a factor depending on the local dimensions. For the conditional entanglement of mutual information \\(E_I\\), faithfulness was known, but Lancien and Winter asked whether a dimension-independent square-root bound holds in the full trace norm.",
+  "result": "Dong Yang proves \\(E_I(\\rho)\\ge T^2/\\ln2\\) in bits, where \\(T\\) is half the trace distance from \\(\\rho\\) to the separable states, with a constant that is optimal uniformly in dimension. More strongly, \\(2E_I\\) is at least the measured relative entropy of entanglement with unrestricted measurements, and the factor \\(1/2\\) is also sharp.",
+  "significance": "Bounds through locally restricted measurements typically lose a dimension factor when converted to trace distance; this one does not. \\(E_I\\) becomes a dimension-free tool for verification with unentangled proofs: it bounds the acceptance of repeated product tests by the total entanglement of the inputs, and completes the entanglement-measure route of Aaronson and coauthors from many unentangled witnesses to two.",
+  "limitations": "The measure is defined by an infimum over extensions of unbounded dimension and is not known to be computable in general; exact values are obtained only on the antisymmetric state and on an interval of Werner states (\\(p\\ge p_d\\)). The sharpness of the constants is shown in the limit of large dimension. Whether a weak additivity conjecture for entanglement of formation holds is untouched.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 25 December 2026: Sections 1–5 in full and the statements of Sections 6–8. Checked numerically that \\(\\tfrac12\\log\\frac{2d}{d-1}=\\tfrac12D_{\\mathrm{bin}}(1\\|q_d)\\) for several \\(d\\), that the optimizer \\(z\\) equals \\((d+2)/(d-2)\\) exactly at \\(p=p_d\\), that a random search over product tests approaches but does not exceed the two-copy norm of Eq. (5.4) for \\(d=3\\), and the limit \\(D_{\\mathrm{bin}}(\\tfrac12+x\\|\\tfrac12)/(2x^2)\\to1/\\ln2\\).",
+  "verified_on": "2026-12-25",
+  "methods_source_section": "Sections 3, 4 and 5",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "The conditional entanglement of mutual information, introduced by Yang, Horodecki and Wang, is \\[E_I(\\rho_{AB})=\\tfrac12\\inf_{\\omega_{ACBD}}\\big[I(AC:BD)_\\omega-I(C:D)_\\omega\\big],\\] the infimum over all extensions to auxiliary systems \\(C\\) at Alice and \\(D\\) at Bob. It is zero on separable states, equals the entropy of entanglement on pure states, and is superadditive. Subtracting \\(I(C:D)\\) is what makes it an entanglement measure, and also what makes it hard to bound from below, since that term can be arbitrarily large.",
+    "The question is a quantitative one: does a small value of \\(E_I\\) force the state to be close to separable in trace distance, with a constant that does not depend on the local dimensions? Earlier bounds went through separable or local measurements and so lost dimension factors in the conversion.",
+    "The main theorem gives the chain \\(2E_I(\\rho)\\ge\\inf_\\sigma D_M(\\rho\\|\\sigma)\\ge\\frac{2}{\\ln2}T(\\rho)^2\\), where \\(D_M\\) optimizes over all POVMs. The proof bounds the first term of \\(E_I\\) with a test operator on many copies of \\(AB\\) together with a test on the auxiliary systems that exactly recovers the subtracted \\(I(C:D)\\). The key input is a weighted Hilbert–Schmidt inequality, proved with a trace identity for completely positive maps and Nilsson's tensor-power theorem for two-copy product tests.",
+    "On Werner states \\(W_p\\) in dimension \\(d\\), \\(E_I\\) is computed exactly for \\(p\\ge p_d=(d-1)(d+2)^2/(2d^3)\\), including \\(E_I(\\alpha_d)=\\tfrac12\\log\\frac{2d}{d-1}\\) for the antisymmetric state; as \\(d\\to\\infty\\) these values show both constants are optimal, and the ratio of \\(E_I\\) to squashed entanglement on \\(\\alpha_d\\) grows as \\((\\ln2)d/4\\). The value of \\(E_I(W_p)\\) for \\(1/2<p<p_d\\) is open."
+  ],
+  "methods": [
+    {
+      "technique": "A logarithmic test inequality that keeps the auxiliary term",
+      "explanation": "The relative entropy in \\(E_I\\) is bounded below by a variational formula with a test operator. Choosing the test as a product of a test on many copies of \\(AB\\) and a test on the auxiliary systems tuned to recover \\(I(C:D)\\), the auxiliary contributions cancel in the limit and only a two-copy norm of the \\(AB\\) test remains.",
+      "math": [
+        "Write \\[\\Delta(\\omega)=I(AC:BD)-I(C:D)=D(\\omega\\|\\theta)-D(\\eta\\|\\zeta),\\] with \\(\\theta=\\omega_{AC}\\otimes\\omega_{BD}\\), \\(\\eta=\\omega_{CD}\\), \\(\\zeta=\\omega_C\\otimes\\omega_D\\). The variational principle gives, for any positive test \\(H\\), \\[D(\\omega\\|\\theta)\\ge2\\operatorname{tr}\\omega\\log H-2\\log\\mathcal N_\\theta(H),\\qquad\\mathcal N_\\theta(H)=\\|\\theta^{1/4}H\\theta^{1/4}\\|_2,\\] using \\(\\operatorname{tr}2^{\\log\\theta+2\\log H}\\le\\mathcal N_\\theta(H)^2\\), proved by majorization through exterior powers.",
+        "Take \\(H=X^{\\otimes n}\\otimes Y_n\\). The weighted inequality \\(\\mathcal N_\\theta(X\\otimes Y)\\le g(X)\\,\\mathcal N_\\zeta(Y)\\), with \\(g(X)^2\\) the largest expectation of \\(X\\otimes\\bar X\\) on product vectors across the doubled cut, splits the norm. Choosing \\(Y_n=\\hat\\eta_n^{1/2}\\zeta_n^{-1/2}\\), with \\(\\hat\\eta_n\\) the pinching of \\(\\eta^{\\otimes n}\\) in the eigenspaces of \\(\\zeta^{\\otimes n}\\), gives \\(\\mathcal N_{\\zeta_n}(Y_n)=1\\) and recovers \\(nD(\\eta\\|\\zeta)\\) up to \\(\\log(n+1)^{d_Cd_D}\\), which vanishes after dividing by \\(n\\). The result is \\(\\tfrac12\\Delta(\\omega)\\ge\\operatorname{tr}\\rho\\log X-\\log g(X)\\) for every extension.",
+        "With \\(X=\\sqrt H\\) and \\(g(\\sqrt H)^2\\le h(H)=\\max_{\\sigma\\ \\mathrm{sep}}\\operatorname{tr}H\\sigma\\), a minimax step (Sion's theorem) turns the supremum over \\(H\\) into \\(\\inf_\\sigma D_M(\\rho\\|\\sigma)\\). Measuring the positive part of \\(\\rho-\\sigma\\) and Pinsker's inequality \\(D_{\\mathrm{bin}}(p\\|q)\\ge2(p-q)^2/\\ln2\\) give the trace-distance bound."
+      ],
+      "transfer": "To lower-bound a difference of relative entropies, use a product test whose second factor is the pinched optimal test for the subtracted term; the pinching costs only a polynomial number of eigenvalue classes, which disappears per copy, so the subtraction is recovered exactly in the limit."
+    },
+    {
+      "technique": "Exact values on Werner states from the two-copy norm",
+      "explanation": "For Werner states the general bound is evaluated with tests of the form \\(P_++zP_-\\), whose two-copy norm has a closed form, and compared with the trivial extension. The two coincide above a threshold \\(p_d\\), which gives exact values and, as \\(d\\) grows, the sharpness of both constants.",
+      "math": [
+        "Let \\(P_\\pm=(I\\pm F)/2\\) with \\(F\\) the swap, \\(q_d=\\operatorname{tr}P_-/d^2=(d-1)/(2d)\\), and \\(W_p\\) the Werner state with antisymmetric weight \\(p\\). For \\(z\\ge1\\), \\[g(P_++zP_-)^2=\\max\\Big\\{\\tfrac{(1+z)^2}{4},\\ 1-q_d+q_dz^2\\Big\\},\\] the first branch from orthogonal rank-one projectors and the second from maximally mixed ones. The test bound gives \\(2E_I\\ge2p\\log z-\\log g^2\\); for \\(z\\ge(d+2)/(d-2)\\) the second branch applies, and the optimal \\(z=\\sqrt{p(1-q_d)/(q_d(1-p))}\\) lies there exactly when \\(p\\ge p_d\\), giving \\(2E_I\\ge D_{\\mathrm{bin}}(p\\|q_d)\\).",
+        "The trivial extension has both marginals maximally mixed and \\(I/d^2=W_{q_d}\\), so \\(2E_I\\le D_{\\mathrm{bin}}(p\\|q_d)\\): equality for \\(p_d\\le p\\le1\\), and \\(E_I(\\alpha_d)=\\tfrac12\\log(1/q_d)=\\tfrac12\\log\\frac{2d}{d-1}\\). As \\(d\\to\\infty\\), \\(q_d\\to1/2\\) while \\(T(W_p)=p-\\tfrac12\\) and \\(\\inf D_M=D_{\\mathrm{bin}}(p\\|\\tfrac12)\\) do not depend on \\(d\\), so \\[\\lim_{x\\to0}\\lim_{d\\to\\infty}\\frac{E_I(W_{1/2+x})}{T(W_{1/2+x})^2}=\\frac1{\\ln2},\\] which shows the constant cannot be improved."
+      ],
+      "transfer": "For a symmetric family of states, restrict the variational test to the commutant of the symmetry, where the relevant product-state norms reduce to a one-parameter optimization, and compare with the obvious feasible point; where the two meet, the measure is computed exactly."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-25"
+}

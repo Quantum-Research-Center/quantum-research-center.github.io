@@ -1,0 +1,45 @@
+{
+  "id": "2612.40447",
+  "topic": "computing",
+  "title": "Non-Interactive Classical Verification of Quantum Computation in the Plain Model",
+  "authors": "Zhili Chen, Bin Cheng, Zhan Yu",
+  "submitted": "2026-12-24",
+  "version": "v1",
+  "kind": "Theory: verification protocol",
+  "problem": "Mahadev showed in 2018 that a classical verifier can check any polynomial-time quantum (BQP) computation by exchanging four classical messages with one quantum prover, assuming learning with errors (LWE) is hard. Non-interactive versions were known only with a random oracle or with indistinguishability obfuscation; whether a single message from the prover suffices in the plain model under standard assumptions was open.",
+  "result": "Zhili Chen, Bin Cheng and Zhan Yu give such a protocol, assuming that LWE with polynomial modulus is subexponentially hard for quantum computers. The verifier publishes a key before the circuit and input are chosen; the prover returns the answer and a classical proof in one message, checked offline with the secret key, with negligible completeness and adaptive soundness errors.",
+  "significance": "A quantum computer can now attach to its output a classical proof that a classical party checks later, with no further interaction, trusted third party or random oracle. The prover need not keep quantum coherence while waiting for a challenge. The hidden Pauli measurement protocol, and the notion of a pseudo-state that need only be nonnegative on stabilizer states, may be useful elsewhere in quantum cryptography.",
+  "limitations": "Verification is designated: the secret key is needed, and reusing a key for many claims is safe only if the verifier keeps its decisions private. The assumption is subexponential rather than standard polynomial LWE. The overheads are polynomial but large: many copies of a history state with auxiliary registers per trial, and an energy gap that is only inverse polynomial. No implementation or concrete parameters are given.",
+  "summary_basis": "Reviewed the v1 arXiv HTML on 25 December 2026: Section 1 (results, technical overview, related work) and the statements of Sections 3–5. Checked numerically the two examples of Section 1.2: the pseudo-state \\((I+X+Y)/2\\) is nonnegative on all stabilizer projectors yet gives the propagation projector of a \\(\\pi/8\\) gate the expectation \\((1-\\sqrt2)/2\\), and the assignment \\(m_{Z_1}=m_{Z_2}=1\\), \\(m_{Z_1Z_2}=-1\\) would give \\(\\ketbra{11}{11}\\) the value \\(-1/2\\). The soundness proof was not checked line by line.",
+  "verified_on": "2026-12-25",
+  "methods_source_section": "Sections 1.1–1.2, 3.1 and 5.1",
+  "methods_basis": "The derivations follow the cited sections unless marked editorial. The transfer suggestions are editorial.",
+  "description": [
+    "A classical user who delegates a computation to an untrusted quantum server, or a physicist who wants to trust a quantum simulation that no classical computer can repeat, needs a way to check the result. Classical verification of quantum computation asks for an efficient classical verifier who exchanges classical messages with one efficient quantum prover. Mahadev's protocol needs four messages; with a random oracle, Fiat–Shamir reduces this to one prover message after an instance-independent key.",
+    "The paper asks whether one message suffices in the plain model, from standard assumptions. Some verifier message is unavoidable, since otherwise a nonuniform prover could hard-wire a false proof, so the target is a public key published before the computation is fixed, followed by a single classical message from the prover.",
+    "The protocol encodes the claim \"circuit \\(C\\) outputs \\(b\\) on input \\(z\\)\" in the energy of a Feynman–Kitaev history state of a fixed universal circuit, so that only the input penalties depend on the claim, and only through signs. The verifier can therefore sample, at key generation, which Pauli terms will be measured, hide them inside LWE-based keys, and compute the target signs once the claim arrives. The prover measures hidden Pauli observables on fresh copies of the history state and sends the encoded outcomes.",
+    "Soundness without a challenge rests on a weaker consistency guarantee: for any efficient prover, the expected decoded outcomes agree with the Pauli expectations of a pseudo-state, nonnegative on stabilizer states but not necessarily a quantum state. Extra tests on auxiliary registers make every pseudo-state of a false claim have high energy. Public verifiability and the removal of the subexponential assumption remain open."
+  ],
+  "methods": [
+    {
+      "technique": "Instance-independent Hamiltonian terms",
+      "explanation": "The verifier must choose the measured terms before it knows the computation. Using a universal circuit for each input length makes all propagation terms identical across claims, and the input penalties differ only in the signs of two Pauli coefficients per input bit, so the terms can be sampled at setup and their target signs computed later.",
+      "math": [
+        "Write the claim Hamiltonian as \\(S_x=\\sum_ka_k(x)P_k\\). The energy test samples \\(k\\) with probability \\(|a_k(x)|/\\sum_j|a_j(x)|\\) and accepts if measuring \\(P_k\\) gives \\(-\\operatorname{sgn}a_k(x)\\); its acceptance probability is affine and decreasing in \\(\\operatorname{tr}(S_x\\rho)\\). If the \\(P_k\\) and \\(|a_k|\\) do not depend on \\(x\\), the sampling can happen before \\(x\\) is known.",
+        "For a fixed universal circuit that checks \\(x=\\langle C,z,b\\rangle\\), the propagation and clock terms are the same for every claim of padded length \\(n\\). The input penalty on qubit \\(j\\) is a fixed clock projector times \\((I-Z_j)/2\\) if \\(x_j=0\\) or \\((I+Z_j)/2\\) if \\(x_j=1\\): flipping \\(x_j\\) reverses the signs of two Pauli terms and leaves all magnitudes unchanged. Sampling with \\(x=0^n\\) at setup and fixing signs later therefore gives exactly the energy test for the true \\(x\\)."
+      ],
+      "transfer": "When a verifier must commit to its tests before an instance exists, push all instance dependence into signs or phases of a fixed operator family, for instance by verifying a universal machine on the instance as input; then randomness can be drawn in advance and hidden."
+    },
+    {
+      "technique": "Pseudo-states and auxiliary tests that bound negative energy",
+      "explanation": "Hidden measurements only guarantee that the decoded averages are those of an operator nonnegative on stabilizer states. Such an operator can give a non-stabilizer projector negative expectation, which could cancel the penalty for a false claim. Tests on auxiliary registers prepared in the conjugated range vectors of each propagation projector, combined through Bell projections, limit that cancellation.",
+      "math": [
+        "A pseudo-state \\(\\tau\\) need only satisfy \\(\\operatorname{tr}(\\tau Q)\\ge0\\) for stabilizer projectors \\(Q\\). The operator \\(\\tau=(I+X+Y)/2\\) does: its values on \\((I\\pm X)/2\\), \\((I\\pm Y)/2\\), \\((I\\pm Z)/2\\) are \\(1,0,1,0,\\tfrac12,\\tfrac12\\). But the propagation term of a \\(\\pi/8\\) gate projects onto \\((\\ket0-e^{i\\pi/4}\\ket1)/\\sqrt2\\), and \\[\\operatorname{tr}\\Big(\\tau\\,\\tfrac12\\begin{pmatrix}1&-e^{-i\\pi/4}\\\\-e^{i\\pi/4}&1\\end{pmatrix}\\Big)=\\frac{1-\\sqrt2}{2}<0.\\] Consistency with a pseudo-state is still enough to forbid outright contradictions such as \\(m_{Z_1}=m_{Z_2}=1\\), \\(m_{Z_1Z_2}=-1\\), which would give \\(\\ketbra{11}{11}\\) the value \\(-1/2\\).",
+        "For each vector \\(\\ket u\\) in the range of a propagation projector the prover prepares \\(M\\) copies of its complex conjugate \\(\\ket{\\bar u}\\), and the verifier adds the term \\(I-\\ketbra{\\bar u}{\\bar u}\\). The Bell projector \\(\\ket\\Phi=d^{-1/2}\\sum_j\\ket{jj}\\), a stabilizer projector, satisfies \\(\\langle\\Phi|(\\ket\\psi\\otimes\\ket{\\bar u})=d^{-1/2}\\langle u|\\psi\\rangle\\), so the pseudo-state's nonnegativity on it transfers to \\(\\ketbra uu\\) on the history register up to an error \\(\\varepsilon_u\\) controlled by the auxiliary energy. Weighting the auxiliary test by \\(2wd\\) contributes \\(w\\varepsilon_u^2\\) against a loss of at most \\(\\varepsilon_u\\), and \\(w\\varepsilon^2-\\varepsilon\\ge-1/(4w)\\), so large \\(w\\) and then large \\(M\\) make the total cancellation small."
+      ],
+      "transfer": "If a cryptographic reduction yields only a relaxation of quantum states (here, positivity on stabilizer states), add cheap tests whose stabilizer-positive combinations reproduce the missing positivity on the operators that matter, and weight them so that a quadratic penalty dominates any linear gain."
+    }
+  ],
+  "status": "approved",
+  "approved_on": "2026-12-25"
+}
