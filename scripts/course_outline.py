@@ -192,9 +192,10 @@ def draft(course, root=ROOT):
 
 
 def check(course=None, root=ROOT):
-    """Problems: ids not on the map, and headings that differ between the outline and the chapter pages."""
+    """Problems: ids not on the map, and headings that differ between the outline and the chapter pages.
+    course is one course name, a list of them, or None for every course with an outline."""
     known, problems = places(root), []
-    courses = [course] if course else sorted(p.parent.name for p in (root / 'education').glob('*/outline.md'))
+    courses = [course] if isinstance(course, str) else list(course) if course else sorted(p.parent.name for p in (root / 'education').glob('*/outline.md'))
     for name in courses:
         path = outline_path(name, root)
         if not path.is_file():
@@ -225,7 +226,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('draft').add_argument('course')
-    sub.add_parser('check').add_argument('course', nargs='?')
+    sub.add_parser('check').add_argument('course', nargs='*')
     args = parser.parse_args()
     if args.command == 'draft':
         draft(args.course)

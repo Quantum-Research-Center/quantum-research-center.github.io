@@ -80,6 +80,10 @@ def plan(paths):
     if all_courses or courses:
         args = [] if all_courses else [a for c in sorted(courses) for a in ('--course', c)]
         steps.append(('Course checks ' + ('(all)' if all_courses else ', '.join(sorted(courses))), ['python3', str(COURSE_CHECKS.relative_to(ROOT)), *args]))
+        # A chapter rewrite that changes its headings must change the course's outline.md with it.
+        outlined = sorted(c for c in courses if (ROOT/f'education/{c}/outline.md').exists())
+        if all_courses or outlined:
+            steps.append(('Outlines match their chapters', ['python3', 'scripts/course_outline.py', 'check', *([] if all_courses else outlined)]))
     if everything:
         steps.append(('Tests (all: shared build code changed)', ['python3', '-m', 'unittest', 'discover', '-s', 'tests']))
     elif tests:

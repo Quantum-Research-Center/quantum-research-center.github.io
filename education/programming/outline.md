@@ -8,16 +8,13 @@
 ### 1.1 Core Elements of a Programming Language
 ### 1.2 Contrasting Classical and Quantum Programming {quantum-programming-languages}
 ### 1.3 Quantum Languages and SDKs {quantum-programming-languages}
-### 1.4 A Complete Quantum Program (Hello World) {qiskit}
-#### 1.4.1 1. Ideal circuit
-#### 1.4.2 2. Hardware-specific transpilation {qubit-routing}
-#### 1.4.3 3. Execute on a simulator or quantum processor
-#### 1.4.4 4. Analyze the results
-#### 1.4.5 Practical problems (NISQ: Noisy Intermediate-Scale Quantum)
+### 1.4 A Complete Quantum Program (Hello World) {qiskit, qubit-routing}
+#### 1.4.1 Practical problems (NISQ: Noisy Intermediate-Scale Quantum)
 ### 1.5 A Physical Intuition: Quantum Dice
 #### 1.5.1 A Quantum Die
 #### 1.5.2 Two Independent Quantum Dice
 #### 1.5.3 Connected (Entangled) Dice {entanglement}
+#### 1.5.4 Practice: Model a System as Quantum
 ### 1.6 The Four Postulates of Quantum Mechanics {quantum-mechanics}
 ### 1.7 History, Applications, and Course Roadmap
 
