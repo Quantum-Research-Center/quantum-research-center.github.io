@@ -285,3 +285,4 @@ html[data-theme=dark] .qmap { --qmap-type-area: #cf6872; --qmap-type-method: #00
 .qmap-card .qmap-field-head { margin: 8px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .qmap-card p.summary + p { margin-top: 10px; }
 .qmap-top .qmap-sec > .qmap-secpanel .qmap-sec-sub:has(+ .qmap-projects:empty) { display: none; }
+.qmap-card .qmap-assumes { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }

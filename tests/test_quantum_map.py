@@ -140,6 +140,24 @@ class ValidationTests(unittest.TestCase):
         m.places['alpha-2']['prereqs'] = ['alpha-0']
         self.assertTrue(any('prerequisite cycle' in e for e in qmap.check(m)))
 
+    def test_every_result_has_a_standing_and_only_results_do(self):
+        m = placed()
+        for p in (m.places['alpha-0'], m.places['alpha-1']):   # two topics turned into results
+            p['kind'] = 'result'
+            del p['type']
+        m.places['alpha-1']['standing'] = 'conditional'          # conditional without what it assumes
+        m.places['alpha-2']['standing'] = 'proved'               # a topic with a standing
+        errors = qmap.check(m)
+        self.assertTrue(any(e.startswith('alpha-0: a result needs a standing') for e in errors), errors)
+        self.assertTrue(any(e.startswith('alpha-1: a conditional result names what it assumes') for e in errors), errors)
+        self.assertTrue(any(e.startswith('alpha-2: only results have a standing') for e in errors), errors)
+        m.places['alpha-0']['standing'] = 'proved'
+        m.places['alpha-1']['assumes'] = 'that factoring is classically hard'
+        del m.places['alpha-2']['standing']
+        self.assertFalse(any('standing' in e or 'assumes' in e for e in qmap.check(m)))
+        real = qmap.load()
+        self.assertTrue(all(p.get('standing') in qmap.STANDINGS for p in real.places.values() if p['kind'] == 'result'))
+
     def test_every_topic_has_a_type_and_only_topics_do(self):
         m = placed()
         del m.places['alpha-0']['type']

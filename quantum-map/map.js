@@ -1459,7 +1459,8 @@
     }
     const also = e.aliases.length ? ` · also called ${e.aliases.join(', ')}` : '';
     const typed = e.t >= 0 ? ` · ${TYPE_NAME[meta.types[e.t]].toLowerCase()}` : '';
-    nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + typed + also}));
+    const standing = data && data.sd ? ` · ${data.sd}` : '';   // how settled a result is (§A4 Theorems)
+    nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + standing + typed + also}));
     const hood = data && neighbourhood(e, data);
     if (hood) nodes.push(hood);
     if (e.kind) {
@@ -1479,6 +1480,7 @@
     else if (data.s) summary.textContent = data.s;
     else { summary.textContent = 'Not yet described.'; summary.classList.add('missing'); }
     nodes.push(summary);
+    if (data && data.as) nodes.push(el('p', {className: 'qmap-assumes', textContent: `Assumes ${data.as}.`}));
     if (data && data.th.length) nodes.push(el('h3', {textContent: 'Threads through here'}),
       el('ul', {}, ...data.th.map(([t, how]) => stationItem(threadButton(t), how))));
     let proved = null;  // the proof moves that decide a result here, and the other places they decide results in

@@ -42,7 +42,7 @@ If anything fails before you change anything, stop and fix it, or report it. Do 
 1. **Survey the region.** Use two or three authoritative overviews, such as the standard textbook chapter or a recent review. List the region's natural subdivisions at the next level only.
 2. **Prevent duplicates.** Run `python3 quantum-map/build.py find <term>` for every candidate, including its aliases. If a place already exists elsewhere, add an `also_in` instead of a duplicate.
 3. **Decide what is a place.** A place is something a learner could look up and be taught as a unit: it has a name in the literature and a definable content. A heading, a single equation, a notation or a person is not a place. People and institutions belong in layers.
-4. **Write the entries.** Leave out `pos`. Fill in `kind`, `parent`, `aliases` and `sources`. Write a `summary` (§B6) for as many as you can do well. The rest stay stubs: an honest stub is better than a weak summary.
+4. **Write the entries.** Leave out `pos`. Fill in `kind`, `parent`, `aliases` and `sources`, and for every result its `standing` (with `assumes` when it is conditional), judged from the sources as §A4 Places says. Write a `summary` (§B6) for as many as you can do well. The rest stay stubs: an honest stub is better than a weak summary.
 5. **Add roads.** For each new place, add `prereqs` where they are clear. A prerequisite is something needed to understand it, not merely related to it. Update existing places whose `prereqs` or `related` should now include the new ones.
 6. **Place them.**
    ```sh

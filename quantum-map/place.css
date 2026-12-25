@@ -49,3 +49,4 @@
 .data-fields { width: 100%; border-collapse: collapse; font: 14px/1.55 var(--sans); }
 .data-fields th, .data-fields td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .data-fields th { width: 9.5em; font-weight: 600; }
+.place-page .place-assumes { margin-top: 8px; font: 15px/1.5 var(--sans); color: var(--ink-soft); }

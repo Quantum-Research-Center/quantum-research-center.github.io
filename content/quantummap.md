@@ -165,6 +165,18 @@ Field rules:
 - **`resources`** — pages on this site about the place. Only links that resolve (`check_site.py` will tell you).
 - **`page`** — `true` once `content/quantum-map/pages/<id>.md` exists: the place's page then carries that written body. Every place on the map has a generated page either way.
 - **`sources`** — at least one authoritative reference (textbook, review, original paper) for any place with a summary. Wikipedia may help you find a source, but is not one.
+- **`standing`** — results only, and required on every result: how settled its claim is (roadmap R1, decided 2026-12-25). One of:
+
+| standing | means | its sources must include |
+|---|---|---|
+| `proved` | a proof the field accepts | a refereed paper or a standard text that gives the proof; a classic preprint counts only beside a refereed source that restates it |
+| `conditional` | proved, assuming an unproved conjecture | as for `proved`; the conjecture is named in **`assumes`**, a phrase that completes "Assumes …" |
+| `demonstrated` | shown by experiment or by a published numerical study | the refereed report of the experiment or study |
+| `announced` | a preprint or claim not yet refereed or independently checked | the preprint or announcement |
+| `conjectured` | stated but neither proved nor confirmed: a conjecture, or a proposed model awaiting test | where it was stated |
+| `refuted` | claimed, then disproved or withdrawn | the claim and its refutation or withdrawal |
+
+  A theorem later confirmed by experiment stays `proved`; `demonstrated` is for results whose claim is the observation or the computation itself. Premises of an argument (locality in Bell's theorem, the assumptions of Frauchiger–Renner) are part of its statement, not a `conditional`. The card's kind line and the place page show the standing; a conditional result also says what it assumes. When a preprint is refereed, or a conjecture proved, change the standing and its sources together.
 - **`children_complete`** — `true` when the place's children at the next level are judged complete enough that its depth is well represented (§B3).
 - **`status`** — the place's maturity, which the builder also checks:
 
@@ -239,7 +251,7 @@ Prerequisites and related links connect terms: to read about the Born rule you n
 
 ### Theorems (places of kind `result`)
 
-Prerequisite roads connect topics, and threads and moves connect ideas, but the results that make a field non-trivial are what a researcher compares. Every topic that has well-known theorems holds them as places of kind `result` inside it: the statement in the summary, in the site voice and with MathJax where it is clearer, the authors and year, and the original paper or a standard text in `sources`. A topic that is itself a theorem (Gleason's theorem, the Eastin–Knill theorem, the adiabatic theorem) is not duplicated; it stands for the theorem. Only established results go in, never conjectures dressed as theorems; a famous open conjecture (Zauner's) may be a result place if its summary says it is open and what is proved.
+Prerequisite roads connect topics, and threads and moves connect ideas, but the results that make a field non-trivial are what a researcher compares. Every topic that has well-known theorems holds them as places of kind `result` inside it: the statement in the summary, in the site voice and with MathJax where it is clearer, the authors and year, and the original paper or a standard text in `sources`. A topic that is itself a theorem (Gleason's theorem, the Eastin–Knill theorem, the adiabatic theorem) is not duplicated; it stands for the theorem. Every result carries a `standing` (above), so a conjecture or a preprint is never mistaken for a theorem: a famous open conjecture (Zauner's) may be a result place, with standing `conjectured` and a summary that says what is proved.
 
 ### Strategies (`strategies.json`, an array)
 
@@ -522,7 +534,7 @@ Status on 2026-12-25: 1,226 places (613 topics, 523 results, 21 concepts); every
 
 | Phase | Aim | Main work | Exit test | Needs the site owner |
 |---|---|---|---|---|
-| R1 Status | Say how settled each place is, before the map grows further, so every new place is labelled as it is added. | A `standing` field for results and topics, kept apart from the survey `status` (described, paged), with a small vocabulary (for example: established, cited, announced, conjectured, open, refuted), shown on cards, place pages and in the dataset; `check` requires it on every result; existing results labelled in batches, each against its sources. | Every result has a standing, and `check` enforces it. | The labels and what each requires. |
+| R1 Standing (done 2026-12-25) | Say how settled each result is, before the map grows further, so every new result is labelled as it is added. | Decided: six standings for results only (§A4 Places, `standing`), not for topics, which are subjects rather than claims. All 523 results labelled against their sources: 486 proved, 23 demonstrated, 7 conditional (each naming its assumption), 6 conjectured, 1 announced; three classics that cited only a preprint gained a refereed source. Shown on cards, place pages and in the dataset. | Every result has a standing, and `check` enforces it. | Decided: six labels, results only. |
 | R2 Coverage | Every subfield holds its main parts. | Expansion batches (daily procedure §B3) on the thinnest subfields first (`report` lists them); a subfield is marked `children_complete` when its topics match the chapters of a standard graduate text or major review, named in its sources. Crowded territories (`report`, over 90 % full) get their new places a zoom later rather than moved. | All 37 subfields `children_complete`; none under 25 places. | Agreement on the reference text per field. |
 | R3 Connection | Nearness and cross-links mean something. | Prerequisites where topics still stand far from what they build on; proof moves beyond Quantum mechanics, where all 8 now sit, and strategy instances in the fields with fewest (Communication 2, Technology 3); one re-survey (daily procedure §B8) once coverage settles. Threads need no push: every field already has at least 17 through it. (Results carry no roads by design; they are reached from their topic's card.) | Learning neighbours above 60 % of topics (44 % at the last survey); proof moves in every field, at least three in each; strategy instances in every field, at least four in each. | Approving the re-survey, which moves every place. |
 | R4 Teaching | Courses and places go hand in hand. | Each redesigned course's `outline.md` tags its sections with the places they teach; every place a course teaches carries the course on its card; directions can be followed as a reading order through course sections. | Every course has an outline, and at least 80 % of its sections name a place. | The order in which courses are redesigned. |

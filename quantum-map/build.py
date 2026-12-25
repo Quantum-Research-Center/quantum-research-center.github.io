@@ -36,9 +36,18 @@ SEA_CHANNEL = 1500  # least distance between a coastline and the world's edge
 KINDS = {'continent': 0, 'subfield': 2, 'topic': 4, 'concept': 6, 'result': 8, 'algorithm': 8, 'protocol': 8,
          'code': 8, 'experiment': 8, 'platform': 8, 'detail': 10}
 STATUSES = ['stub', 'described', 'connected', 'linked', 'paged']
+# How settled a result is (§A4 Theorems, roadmap R1); every result has one, and only results do.
+STANDINGS = {
+    'proved': 'proved: a published proof, refereed or in a standard text',
+    'conditional': 'proved assuming a named conjecture, recorded in assumes',
+    'demonstrated': 'shown by experiment or by a published numerical study',
+    'announced': 'a preprint or claim not yet refereed or independently checked',
+    'conjectured': 'stated but neither proved nor confirmed: a conjecture, or a proposed model awaiting test',
+    'refuted': 'claimed, then disproved or withdrawn',
+}
 TOPIC_TYPES = ['area', 'method', 'object', 'principle']   # what a topic is (§A2); drawn as the marker's colour and shape
 KEYS = ['id', 'name', 'aliases', 'kind', 'type', 'area', 'parent', 'also_in', 'minzoom', 'pos', 'colour', 'coastline', 'summary',
-        'prereqs', 'related', 'effort', 'resources', 'page', 'sources', 'notes', 'children_complete', 'status',
+        'standing', 'assumes', 'prereqs', 'related', 'effort', 'resources', 'page', 'sources', 'notes', 'children_complete', 'status',
         'former_ids', 'added', 'updated']
 LISTS = ['aliases', 'also_in', 'prereqs', 'related', 'resources', 'sources', 'former_ids']
 ID = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
@@ -1138,6 +1147,12 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
             continue
         if status not in STATUSES:
             errors.append(f'{where} unknown status {status}')
+        if kind == 'result' and place.get('standing') not in STANDINGS:
+            errors.append(f'{where} a result needs a standing, one of {", ".join(STANDINGS)}')
+        elif kind != 'result' and ('standing' in place or 'assumes' in place):
+            errors.append(f'{where} only results have a standing')
+        if (place.get('standing') == 'conditional') != bool(place.get('assumes')):
+            errors.append(f'{where} a conditional result names what it assumes in assumes, and only a conditional one')
         if kind == 'topic' and place.get('type') not in TOPIC_TYPES:
             errors.append(f'{where} a topic needs a type, one of {", ".join(TOPIC_TYPES)}')
         elif kind != 'topic' and 'type' in place:
@@ -2342,7 +2357,7 @@ def build_index(m, out, pages=None, walk=None):
         search[m.continent(pid)].append([pid, p['name'], p.get('aliases', []), KIND_ORDER.index(p['kind']), continent[m.continent(pid)],
                        p['minzoom'], *p['pos'], p.get('parent'), p.get('former_ids', []),
                        TOPIC_TYPES.index(p['type']) if 'type' in p else -1])
-        card = {'s': p.get('summary', ''), 'st': p['status'], 'pre': p.get('prereqs', []), 'lead': by_name(leads[pid]),
+        card = {'s': p.get('summary', ''), 'st': p['status'], 'sd': p.get('standing'), 'as': p.get('assumes'), 'pre': p.get('prereqs', []), 'lead': by_name(leads[pid]),
                 'rel': p.get('related', []), 'also': p.get('also_in', []), 'kids': by_name(m.children[pid]),
                 'ar': p.get('area', ''), 'mem': by_name(members[pid]),
                 'dist': district(pid) if p['kind'] == 'topic' else None,   # the area whose district is drawn
@@ -2764,7 +2779,11 @@ def build_place_pages(m, out, items=None):
                  ('<h2>Sources</h2><ol class="place-sources">' + ''.join(f'<li>{html.escape(x)}</li>' for x in p['sources']) + '</ol>'
                   if p.get('sources') else ''))
         kind = 'Field' if p['kind'] == 'continent' else p['kind'].capitalize()
+        if p.get('standing'):
+            kind += f' · {p["standing"]}'
         summary = html.escape(p['summary'], quote=False)
+        if p.get('assumes'):   # what a conditional result rests on, said where its claim is
+            summary += f'</p><p class="place-assumes">Assumes {html.escape(p["assumes"], quote=False)}.'
         text = body + summary + extra
         mathjax = (f'<script defer src="{up}assets/mathjax-config.js"></script>'
                    f'<script defer src="{up}assets/vendor/mathjax/tex-svg.js"></script>'
@@ -2859,6 +2878,9 @@ def build_dataset(m, out, root=ROOT):
                 entry[key] = xs
                 edges.extend([pid, rel, x] for x in xs)
         entry['summary'] = p.get('summary', '')
+        for key in ('standing', 'assumes'):
+            if p.get(key):
+                entry[key] = p[key]
         entry['sources'] = p.get('sources', [])
         entry['status'] = p.get('status', 'stub')
         entry['written_page'] = bool(p.get('page'))
@@ -2906,6 +2928,7 @@ def build_dataset(m, out, root=ROOT):
         ('related', 'Places closely connected without one coming first (relation <code>related</code>).'),
         ('summary', 'One paragraph stating what the place is, with its key result and attribution. Mathematics is TeX between <code>\\(</code> <code>\\)</code> or <code>\\[</code> <code>\\]</code>; the macros <code>\\ket</code>, <code>\\bra</code>, <code>\\braket</code>, <code>\\ketbra</code> and <code>\\tr</code> are those of the site.'),
         ('sources', 'The references the summary rests on.'),
+        ('standing', 'For a result, how settled it is: <code>proved</code> (a published proof, refereed or in a standard text), <code>conditional</code> (proved assuming a named conjecture, given in <code>assumes</code>), <code>demonstrated</code> (shown by experiment or a published numerical study), <code>announced</code> (a preprint or claim not yet refereed or checked), <code>conjectured</code> (stated but neither proved nor confirmed) or <code>refuted</code> (claimed, then disproved or withdrawn).'),
         ('status', 'How far the map has surveyed the place: <code>described</code> (summary and sources) or <code>paged</code> (with a written page). It says nothing about whether the claim is established.'),
         ('written_page', 'Whether the place page carries a written explanation beyond the generated one.'),
         ('page, map', 'The place page, and the map opened at the place.'),
