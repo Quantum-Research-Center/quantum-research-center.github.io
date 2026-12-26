@@ -56,6 +56,7 @@
       dark: document.documentElement.dataset.theme === 'dark', land: continents.map(c => v(c.colour)),
       family: getComputedStyle(host).fontFamily || 'system-ui, sans-serif',
       type: (meta.types || []).map(t => getComputedStyle(host).getPropertyValue(`--qmap-type-${t}`).trim() || '#888'),
+      path: getComputedStyle(host).getPropertyValue('--qmap-path').trim() || '#e0560b',
       thread: Array.from({length: 14}, (_, i) => i).map(i => getComputedStyle(host).getPropertyValue(`--qmap-thread-${i}`).trim() || '#888'),
     };
     widths.clear();
@@ -591,7 +592,14 @@
     if (write) writeHash(true);
     request();
   }
-  if (courseBox) courseBox.addEventListener('change', () => { setCourse(courseBox.value); if (course && !layers.has('courses')) setLayers([...(layers.has('progress') ? ['progress'] : []), 'courses']); });
+  if (courseBox) courseBox.addEventListener('change', () => {
+    setCourse(courseBox.value);
+    if (course && !layers.has('courses')) setLayers([...(layers.has('progress') ? ['progress'] : []), 'courses']);
+    // Frame the whole path beside the open panels, so the course is seen from its first place to its last.
+    const c = course && (layerData.courses || []).find(x => x.id === course);
+    const pts = c && index ? c.ch.flatMap(([, , ids]) => ids).map(id => index.byId.get(id)).filter(Boolean) : [];
+    if (pts.length) go(framing([Math.min(...pts.map(q => q.x)), Math.min(...pts.map(q => q.y)), Math.max(...pts.map(q => q.x)), Math.max(...pts.map(q => q.y))], 6));
+  });
   function courseSource() {  // [place id, chapters there]
     const n = new Map();
     for (const c of layerData.courses || []) for (const [, , ids] of c.ch) for (const id of ids) n.set(id, (n.get(id) || 0) + 1);
@@ -729,55 +737,84 @@
   }
   const treeData = new Map();
   function drawCourseTree(c, tree, z) {
-    // The chosen course as the order in which it teaches the map's places: a dot on each place its outline names,
-    // in reading order (chapter, then its sections, each followed by its subsections), and an arrow from each place to
-    // the next. A place not shown at this zoom is drawn at its nearest shown ancestor, so zooming in moves the dots
-    // from fields and subfields down to the topics; consecutive steps that land on the same place are one dot, and an
-    // arrow between the same two places is drawn once. No labels: the map's own names say what each place is.
-    const seq = [];
-    const step = id => {
-      const e = shown(id, z);
-      if (e && seq[seq.length - 1] !== e) seq.push(e);
-    };
+    // The chosen course as a learning path: the places its chapters reach, in the order the course first reaches
+    // them, joined by a curved arrow from each to the next. A chapter's stop is the place most of its headings teach,
+    // taken at this zoom (a place not shown is drawn at its nearest shown ancestor), so zoomed out the path runs
+    // through fields and subfields and zoomed in through topics. A chapter that returns to a place already on the
+    // path adds no arrow: the path only shows where the course goes next that is new, so it never doubles back. The
+    // chapters' other places are small rings. No labels: the map's own names say what each place is, and the panel
+    // lists the chapters in order.
+    const chapters = [];
     for (const [, , , ids, sections] of tree) {
-      ids.forEach(step);
+      const count = new Map(), order = [];
+      const add = id => {
+        const e = shown(id, z);
+        if (!e) return;
+        if (!count.has(e)) order.push(e);
+        count.set(e, (count.get(e) || 0) + 1);
+      };
+      ids.forEach(add);
       for (const [, , , sids, subs] of sections) {
-        sids.forEach(step);
-        for (const [, , , uids] of subs) uids.forEach(step);
+        sids.forEach(add);
+        for (const [, , , uids] of subs) uids.forEach(add);
       }
+      if (!order.length) continue;
+      const stop = order.reduce((m, e) => count.get(e) > count.get(m) ? e : m, order[0]);
+      chapters.push({stop, rest: order.filter(e => e !== stop)});
     }
-    if (!seq.length) return;
-    const R = 5, head = 7, seen = new Set();
-    ctx.strokeStyle = ctx.fillStyle = palette.layer.courses;
+    if (!chapters.length) return;
+    const path = [];  // each place once, where the course first reaches it
+    for (const ch of chapters) if (!path.includes(ch.stop)) path.push(ch.stop);
+    const stops = new Set(path), colour = palette.path, R = 7, head = 12;
+    ctx.strokeStyle = ctx.fillStyle = colour;
+    ctx.lineCap = ctx.lineJoin = 'round';
+    // The chapters' other places: small rings beneath the path.
+    ctx.globalAlpha = 0.85;
     ctx.lineWidth = 2;
-    ctx.lineCap = 'round';
-    for (let i = 1; i < seq.length; i++) {
-      const a = seq[i - 1], b = seq[i], key = a.id + '>' + b.id;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const x1 = sx(a.x), y1 = sy(a.y), x2 = sx(b.x), y2 = sy(b.y), d = Math.hypot(x2 - x1, y2 - y1);
-      if (d < 2 * R + head) continue;
-      const ux = (x2 - x1) / d, uy = (y2 - y1) / d, ex = x2 - ux * (R + 2), ey = y2 - uy * (R + 2);
-      ctx.globalAlpha = 0.6;
-      ctx.beginPath(); ctx.moveTo(x1 + ux * (R + 1), y1 + uy * (R + 1)); ctx.lineTo(ex - ux * head * 0.6, ey - uy * head * 0.6); ctx.stroke();
-      ctx.globalAlpha = 0.85;
-      ctx.beginPath(); ctx.moveTo(ex, ey);
-      ctx.lineTo(ex - ux * head - uy * head * 0.55, ey - uy * head + ux * head * 0.55);
-      ctx.lineTo(ex - ux * head + uy * head * 0.55, ey - uy * head - ux * head * 0.55);
+    const rings = new Set();
+    for (const {rest} of chapters) for (const e of rest) {
+      if (stops.has(e) || rings.has(e)) continue;
+      rings.add(e);
+      const x = sx(e.x), y = sy(e.y);
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, 2 * Math.PI); ctx.fillStyle = palette.card; ctx.fill(); ctx.stroke();
+      hits.push({id: e.id, b: [x - 6, y - 6, x + 6, y + 6]});
+    }
+    ctx.fillStyle = colour;
+    // The path: from each stop to the next, a curve bent to the left of travel with an arrowhead at its end.
+    ctx.globalAlpha = 0.95;
+    ctx.lineWidth = 4.5;
+    for (let i = 1; i < path.length; i++) {
+      const x1 = sx(path[i - 1].x), y1 = sy(path[i - 1].y), x2 = sx(path[i].x), y2 = sy(path[i].y);
+      const d = Math.hypot(x2 - x1, y2 - y1);
+      if (d < 2 * R + head + 4) continue;
+      const bend = Math.min(0.18 * d, 60), cx = (x1 + x2) / 2 + (y2 - y1) / d * bend, cy = (y1 + y2) / 2 - (x2 - x1) / d * bend;
+      // Step back along the curve until clear of the target stop, and aim the head along the curve there.
+      let tEnd = 1, px = x2, py = y2;
+      const at = s => [(1 - s) * (1 - s) * x1 + 2 * (1 - s) * s * cx + s * s * x2, (1 - s) * (1 - s) * y1 + 2 * (1 - s) * s * cy + s * s * y2];
+      while (tEnd > 0.5 && Math.hypot(px - x2, py - y2) < R + 3) { tEnd -= 0.01; [px, py] = at(tEnd); }
+      const [qx, qy] = at(tEnd - 0.04), ud = Math.hypot(px - qx, py - qy) || 1, ux = (px - qx) / ud, uy = (py - qy) / ud;
+      ctx.beginPath(); ctx.moveTo(x1, y1);
+      const steps = 24;
+      for (let k = 1; k <= steps; k++) { const [x, y] = at(tEnd * k / steps); ctx.lineTo(x - (k === steps ? ux * head * 0.7 : 0), y - (k === steps ? uy * head * 0.7 : 0)); }
+      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px, py);
+      ctx.lineTo(px - ux * head - uy * head * 0.5, py - uy * head + ux * head * 0.5);
+      ctx.lineTo(px - ux * head + uy * head * 0.5, py - uy * head - ux * head * 0.5);
       ctx.closePath(); ctx.fill();
     }
+    // The stops: a filled dot each, a ring round where the course starts and a square round where it ends.
     ctx.globalAlpha = 1;
-    const first = seq[0];
-    for (const e of new Set(seq)) {
+    for (const e of stops) {
       const x = sx(e.x), y = sy(e.y);
       ctx.beginPath(); ctx.arc(x, y, R, 0, 2 * Math.PI);
-      ctx.fillStyle = palette.layer.courses; ctx.fill();
-      if (e === first) {  // where the course starts: a ring round its first place
-        ctx.beginPath(); ctx.arc(x, y, R + 4, 0, 2 * Math.PI);
-        ctx.lineWidth = 2; ctx.strokeStyle = palette.layer.courses; ctx.stroke();
-      }
+      ctx.fillStyle = colour; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = palette.card; ctx.stroke();
       hits.push({id: e.id, b: [x - R - 3, y - R - 3, x + R + 3, y + R + 3]});  // no claim: the place's name still shows
     }
+    ctx.lineWidth = 3; ctx.strokeStyle = colour;
+    const s0 = path[0], s1 = path[path.length - 1];
+    ctx.beginPath(); ctx.arc(sx(s0.x), sy(s0.y), R + 4, 0, 2 * Math.PI); ctx.stroke();
+    if (s1 !== s0) { const x = sx(s1.x), y = sy(s1.y), h = R + 4; ctx.strokeRect(x - h, y - h, 2 * h, 2 * h); }
   }
   function drawProjects(claim, free) {
     // Each project as a dashed area around the places it works on, named at its top.
@@ -1325,12 +1362,17 @@
     const p = open.getBoundingClientRect(), c = canvas.getBoundingClientRect();
     return W < 720 ? [0, Math.max(0, c.bottom - p.top)] : [p.right - c.left, 0];
   }
+  function sectionCover() {  // on a wide screen, the map hidden on the right by an open section panel, in px
+    const open = W >= 720 && document.querySelector('details.qmap-sec[open] .qmap-secpanel');
+    if (!open) return 0;
+    return Math.max(0, canvas.getBoundingClientRect().right - open.getBoundingClientRect().left);
+  }
   function framing(box, most) {  // the view that shows a world box [x0, y0, x1, y1] in the uncovered part of the map
-    const [left, bottom] = covered();
-    const z = clamp(Math.log2(Math.min((W - left) / ((box[2] - box[0]) * 1.15 || 1), (H - bottom) / ((box[3] - box[1]) * 1.15 || 1)) * 256),
+    const [left, bottom] = covered(), right = sectionCover();
+    const z = clamp(Math.log2(Math.min((W - left - right) / ((box[2] - box[0]) * 1.15 || 1), (H - bottom) / ((box[3] - box[1]) * 1.15 || 1)) * 256),
       minZoom, Math.min(most, MAX_ZOOM));
     const s = 2 ** z / 256;
-    return {x: (box[0] + box[2]) / 2 - left / 2 / s, y: (box[1] + box[3]) / 2 + bottom / 2 / s, z};
+    return {x: (box[0] + box[2]) / 2 - (left - right) / 2 / s, y: (box[1] + box[3]) / 2 + bottom / 2 / s, z};
   }
   function targetFor(e) {
     if (e.kind === 0) return framing(continents[e.c].box, MAX_ZOOM);

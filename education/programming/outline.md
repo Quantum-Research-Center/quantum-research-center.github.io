@@ -61,7 +61,7 @@
 #### 3.3.1 CNOT gate {controlled-not-gate}
 #### 3.3.2 Controlled Gate
 #### 3.3.3 SWAP gate {swap-gate}
-### 3.4 Universality {renormalization}
+### 3.4 Universality {universal-gate-sets}
 ### 3.5 Mapping input to states
 ### 3.6 Utilizing superposition
 

@@ -275,6 +275,9 @@ header.site-bar .qmap-top:has(.qmap-sec[open]) > a.qmap-home:not(:hover) { color
    shapes carry the type as well, so it never rests on colour alone. */
 .qmap { --qmap-type-area: #b54247; --qmap-type-method: #00879e; --qmap-type-object: #8b8d00; --qmap-type-principle: #8873d8; }
 html[data-theme=dark] .qmap { --qmap-type-area: #cf6872; --qmap-type-method: #00a4a4; --qmap-type-object: #a8a030; --qmap-type-principle: #948fee; }
+/* A chosen course's learning path: an orange no field, layer or route uses, so the path stands out on every field. */
+.qmap { --qmap-path: #e0560b; }
+html[data-theme=dark] .qmap { --qmap-path: #ffa04d; }
 .qmap-types ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
 .qmap-types li { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
 .qmap-types svg { width: 14px; height: 14px; flex: none; margin-top: 2px; }
