@@ -85,10 +85,10 @@ def plan(paths):
         if all_courses or outlined:
             steps.append(('Outlines match their chapters', ['python3', 'scripts/course_outline.py', 'check', *([] if all_courses else outlined)]))
     if everything:
-        steps.append(('Tests (all: shared build code changed)', ['python3', '-m', 'unittest', 'discover', '-s', 'tests']))
+        steps.append(('Tests (all: shared build code changed)', ['python3', 'scripts/run_tests.py']))
     elif tests:
         existing = sorted(t for t in tests if (ROOT/f'tests/test_{t}.py').exists())
-        steps.append(('Tests ' + ' '.join(existing), ['python3', '-m', 'unittest', *(f'tests.test_{t}' for t in existing)]))
+        steps.append(('Tests ' + ' '.join(existing), ['python3', 'scripts/run_tests.py', *(f'tests.test_{t}' for t in existing)]))
     return steps
 
 

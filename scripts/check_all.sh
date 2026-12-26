@@ -10,6 +10,16 @@ cd "$(git rev-parse --show-toplevel)"
 # git runs pre-push hooks with GIT_DIR and friends set; the tests start git commands of their own.
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
 
+# A tree that already passed (with nothing uncommitted) is not checked again: a remote with two push
+# URLs runs this hook once per URL, and a retried push would otherwise repeat the whole run.
+stamp="$(git rev-parse --git-path check_all.passed)"
+tree=$(git rev-parse 'HEAD^{tree}')
+clean() { [ -z "$(git status --porcelain)" ]; }
+if clean && [ "$(cat "$stamp" 2>/dev/null)" = "$tree" ]; then
+    echo "Already checked: this commit passed every check."
+    exit 0
+fi
+
 log=$(mktemp)
 before=$(mktemp)
 trap 'rm -f "$log" "$before"' EXIT
@@ -32,4 +42,7 @@ step "Build output stays out of the repository" sh -c "git status --porcelain | 
 step "Links resolve and every page is reachable" python3 scripts/check_site.py
 step "The published copy is complete" python3 scripts/check_site.py _site
 step "Course reader quality checks" python3 education/checks/check_courses.py
-step "Tests" python3 -m unittest discover -s tests
+step "Tests" python3 scripts/run_tests.py
+
+# Remember the pass only when the checked files were exactly the commit.
+if clean; then echo "$tree" >"$stamp"; fi
