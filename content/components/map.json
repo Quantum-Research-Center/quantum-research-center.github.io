@@ -1,0 +1,7382 @@
+{
+ "contract": 1,
+ "component": "map",
+ "mount": "map",
+ "title": "Map",
+ "front": "index.html",
+ "pages": [
+  {
+   "href": "index.html",
+   "title": "Quantum map",
+   "kind": "map"
+  },
+  {
+   "href": "places/index.html",
+   "title": "Every place",
+   "kind": "list"
+  },
+  {
+   "href": "data/index.html",
+   "title": "The map as data",
+   "kind": "page"
+  },
+  {
+   "href": "places/1d-gapped-ground-states-polytime.html",
+   "title": "Polynomial-time algorithm for 1D gapped ground states",
+   "kind": "place",
+   "id": "1d-gapped-ground-states-polytime"
+  },
+  {
+   "href": "places/aaronson-arkhipov-hardness.html",
+   "title": "Hardness of boson sampling",
+   "kind": "place",
+   "id": "aaronson-arkhipov-hardness"
+  },
+  {
+   "href": "places/aaronson-shi-collision.html",
+   "title": "Collision lower bound",
+   "kind": "place",
+   "id": "aaronson-shi-collision"
+  },
+  {
+   "href": "places/abelian-hsp-theorem.html",
+   "title": "Abelian hidden subgroup problem",
+   "kind": "place",
+   "id": "abelian-hsp-theorem"
+  },
+  {
+   "href": "places/absence-of-plateaus-implies-simulability.html",
+   "title": "No plateau, then classically simulable",
+   "kind": "place",
+   "id": "absence-of-plateaus-implies-simulability"
+  },
+  {
+   "href": "places/addition-of-angular-momenta.html",
+   "title": "Addition of angular momenta",
+   "kind": "place",
+   "id": "addition-of-angular-momenta"
+  },
+  {
+   "href": "places/adiabatic-circuit-equivalence.html",
+   "title": "Adiabatic computing is equivalent to circuits",
+   "kind": "place",
+   "id": "adiabatic-circuit-equivalence"
+  },
+  {
+   "href": "places/adiabatic-quantum-computing.html",
+   "title": "Adiabatic quantum computing",
+   "kind": "place",
+   "id": "adiabatic-quantum-computing"
+  },
+  {
+   "href": "places/adiabatic-theorem.html",
+   "title": "Adiabatic theorem",
+   "kind": "place",
+   "id": "adiabatic-theorem"
+  },
+  {
+   "href": "places/adjoint-operator.html",
+   "title": "Adjoint",
+   "kind": "place",
+   "id": "adjoint-operator"
+  },
+  {
+   "href": "places/ads-cft-correspondence.html",
+   "title": "AdS/CFT correspondence",
+   "kind": "place",
+   "id": "ads-cft-correspondence"
+  },
+  {
+   "href": "places/adversary-method-tight.html",
+   "title": "Adversary bound is tight",
+   "kind": "place",
+   "id": "adversary-method-tight"
+  },
+  {
+   "href": "places/aharonov-ben-or-threshold.html",
+   "title": "Threshold theorem by concatenation",
+   "kind": "place",
+   "id": "aharonov-ben-or-threshold"
+  },
+  {
+   "href": "places/aharonov-bohm-effect.html",
+   "title": "Aharonov–Bohm effect",
+   "kind": "place",
+   "id": "aharonov-bohm-effect"
+  },
+  {
+   "href": "places/algorithmic-cooling.html",
+   "title": "Algorithmic cooling",
+   "kind": "place",
+   "id": "algorithmic-cooling"
+  },
+  {
+   "href": "places/algorithmic-cooling-limit.html",
+   "title": "Limit of heat-bath algorithmic cooling",
+   "kind": "place",
+   "id": "algorithmic-cooling-limit"
+  },
+  {
+   "href": "places/all-photonic-quantum-repeaters.html",
+   "title": "All-photonic quantum repeaters",
+   "kind": "place",
+   "id": "all-photonic-quantum-repeaters"
+  },
+  {
+   "href": "places/almheiri-dong-harlow.html",
+   "title": "Bulk reconstruction as error correction",
+   "kind": "place",
+   "id": "almheiri-dong-harlow"
+  },
+  {
+   "href": "places/amplitude-amplification.html",
+   "title": "Amplitude amplification",
+   "kind": "place",
+   "id": "amplitude-amplification"
+  },
+  {
+   "href": "places/amplitude-amplification-theorem.html",
+   "title": "Amplitude amplification",
+   "kind": "place",
+   "id": "amplitude-amplification-theorem"
+  },
+  {
+   "href": "places/amplitude-damping.html",
+   "title": "Amplitude damping",
+   "kind": "place",
+   "id": "amplitude-damping"
+  },
+  {
+   "href": "places/amplitude-estimation.html",
+   "title": "Amplitude estimation",
+   "kind": "place",
+   "id": "amplitude-estimation"
+  },
+  {
+   "href": "places/amplitude-estimation-theorem.html",
+   "title": "Quadratic speed-up for Monte Carlo",
+   "kind": "place",
+   "id": "amplitude-estimation-theorem"
+  },
+  {
+   "href": "places/amps-argument.html",
+   "title": "AMPS argument",
+   "kind": "place",
+   "id": "amps-argument"
+  },
+  {
+   "href": "places/analog-quantum-computing.html",
+   "title": "Analog quantum computing",
+   "kind": "place",
+   "id": "analog-quantum-computing"
+  },
+  {
+   "href": "places/anderson-localization.html",
+   "title": "Anderson localization",
+   "kind": "place",
+   "id": "anderson-localization"
+  },
+  {
+   "href": "places/anderson-theorem.html",
+   "title": "Anderson's theorem",
+   "kind": "place",
+   "id": "anderson-theorem"
+  },
+  {
+   "href": "places/angular-momentum.html",
+   "title": "Angular momentum",
+   "kind": "place",
+   "id": "angular-momentum"
+  },
+  {
+   "href": "places/angular-momentum-spectrum.html",
+   "title": "Angular momentum spectrum",
+   "kind": "place",
+   "id": "angular-momentum-spectrum"
+  },
+  {
+   "href": "places/anomalous-magnetic-moment.html",
+   "title": "Schwinger's correction to the electron moment",
+   "kind": "place",
+   "id": "anomalous-magnetic-moment"
+  },
+  {
+   "href": "places/anomaly-cancellation.html",
+   "title": "Gauge anomaly cancellation",
+   "kind": "place",
+   "id": "anomaly-cancellation"
+  },
+  {
+   "href": "places/anyons.html",
+   "title": "Anyons",
+   "kind": "place",
+   "id": "anyons"
+  },
+  {
+   "href": "places/approximate-quantum-error-correction.html",
+   "title": "Approximate quantum error correction",
+   "kind": "place",
+   "id": "approximate-quantum-error-correction"
+  },
+  {
+   "href": "places/approximation-methods.html",
+   "title": "Approximation methods",
+   "kind": "place",
+   "id": "approximation-methods"
+  },
+  {
+   "href": "places/araki-lieb-inequality.html",
+   "title": "Araki–Lieb triangle inequality",
+   "kind": "place",
+   "id": "araki-lieb-inequality"
+  },
+  {
+   "href": "places/area-law.html",
+   "title": "Area law",
+   "kind": "place",
+   "id": "area-law"
+  },
+  {
+   "href": "places/arnon-friedman-di-security.html",
+   "title": "Device-independent security by entropy accumulation",
+   "kind": "place",
+   "id": "arnon-friedman-di-security"
+  },
+  {
+   "href": "places/asymmetry.html",
+   "title": "Asymmetry",
+   "kind": "place",
+   "id": "asymmetry"
+  },
+  {
+   "href": "places/asymptotic-freedom.html",
+   "title": "Asymptotic freedom",
+   "kind": "place",
+   "id": "asymptotic-freedom"
+  },
+  {
+   "href": "places/asymptotic-tensor-rank.html",
+   "title": "Asymptotic tensor rank",
+   "kind": "place",
+   "id": "asymptotic-tensor-rank"
+  },
+  {
+   "href": "places/atom-array-rearrangement.html",
+   "title": "Atom array rearrangement",
+   "kind": "place",
+   "id": "atom-array-rearrangement"
+  },
+  {
+   "href": "places/atom-interferometry.html",
+   "title": "Atom interferometry",
+   "kind": "place",
+   "id": "atom-interferometry"
+  },
+  {
+   "href": "places/atomic-clocks.html",
+   "title": "Atomic clocks",
+   "kind": "place",
+   "id": "atomic-clocks"
+  },
+  {
+   "href": "places/atomic-frequency-comb-memory.html",
+   "title": "Atomic frequency comb memory",
+   "kind": "place",
+   "id": "atomic-frequency-comb-memory"
+  },
+  {
+   "href": "places/autonomous-quantum-error-correction.html",
+   "title": "Autonomous quantum error correction",
+   "kind": "place",
+   "id": "autonomous-quantum-error-correction"
+  },
+  {
+   "href": "places/bacon-shor-gauge.html",
+   "title": "Bacon–Shor code",
+   "kind": "place",
+   "id": "bacon-shor-gauge"
+  },
+  {
+   "href": "places/baker-campbell-hausdorff-formula.html",
+   "title": "Baker–Campbell–Hausdorff formula",
+   "kind": "place",
+   "id": "baker-campbell-hausdorff-formula"
+  },
+  {
+   "href": "places/band-theory.html",
+   "title": "Band theory",
+   "kind": "place",
+   "id": "band-theory"
+  },
+  {
+   "href": "places/barren-plateaus.html",
+   "title": "Barren plateaus",
+   "kind": "place",
+   "id": "barren-plateaus"
+  },
+  {
+   "href": "places/basis-and-dimension.html",
+   "title": "Bases and dimension",
+   "kind": "place",
+   "id": "basis-and-dimension"
+  },
+  {
+   "href": "places/basis-sets.html",
+   "title": "Basis sets",
+   "kind": "place",
+   "id": "basis-sets"
+  },
+  {
+   "href": "places/baumgratz-coherence-measures.html",
+   "title": "Coherence measures",
+   "kind": "place",
+   "id": "baumgratz-coherence-measures"
+  },
+  {
+   "href": "places/bb84-protocol.html",
+   "title": "BB84 protocol",
+   "kind": "place",
+   "id": "bb84-protocol"
+  },
+  {
+   "href": "places/bbbv-lower-bound.html",
+   "title": "Optimality of Grover search",
+   "kind": "place",
+   "id": "bbbv-lower-bound"
+  },
+  {
+   "href": "places/bcf-position-verification-no-go.html",
+   "title": "No unconditionally secure position verification",
+   "kind": "place",
+   "id": "bcf-position-verification-no-go"
+  },
+  {
+   "href": "places/bcs-bec-crossover.html",
+   "title": "BCS–BEC crossover",
+   "kind": "place",
+   "id": "bcs-bec-crossover"
+  },
+  {
+   "href": "places/bcs-gap-equation.html",
+   "title": "BCS gap equation",
+   "kind": "place",
+   "id": "bcs-gap-equation"
+  },
+  {
+   "href": "places/bcs-theory.html",
+   "title": "BCS theory",
+   "kind": "place",
+   "id": "bcs-theory"
+  },
+  {
+   "href": "places/beam-splitter-unitarity.html",
+   "title": "Beam splitters create entanglement only from nonclassical light",
+   "kind": "place",
+   "id": "beam-splitter-unitarity"
+  },
+  {
+   "href": "places/beam-splitters.html",
+   "title": "Beam splitters",
+   "kind": "place",
+   "id": "beam-splitters"
+  },
+  {
+   "href": "places/bekenstein-hawking-entropy.html",
+   "title": "Bekenstein–Hawking entropy",
+   "kind": "place",
+   "id": "bekenstein-hawking-entropy"
+  },
+  {
+   "href": "places/bell-inequalities.html",
+   "title": "Bell inequalities",
+   "kind": "place",
+   "id": "bell-inequalities"
+  },
+  {
+   "href": "places/bell-states.html",
+   "title": "Bell states",
+   "kind": "place",
+   "id": "bell-states"
+  },
+  {
+   "href": "places/bells-theorem.html",
+   "title": "Bell's theorem",
+   "kind": "place",
+   "id": "bells-theorem"
+  },
+  {
+   "href": "places/below-threshold-experiment.html",
+   "title": "Below-threshold surface-code memory",
+   "kind": "place",
+   "id": "below-threshold-experiment"
+  },
+  {
+   "href": "places/bennett-reversible-simulation.html",
+   "title": "Bennett's reversible simulation",
+   "kind": "place",
+   "id": "bennett-reversible-simulation"
+  },
+  {
+   "href": "places/bennett-shor-ea-capacity.html",
+   "title": "Entanglement-assisted capacity",
+   "kind": "place",
+   "id": "bennett-shor-ea-capacity"
+  },
+  {
+   "href": "places/bernstein-vazirani-recursive.html",
+   "title": "Bernstein–Vazirani algorithm",
+   "kind": "place",
+   "id": "bernstein-vazirani-recursive"
+  },
+  {
+   "href": "places/berry-phase.html",
+   "title": "Berry phase",
+   "kind": "place",
+   "id": "berry-phase"
+  },
+  {
+   "href": "places/bethe-ansatz.html",
+   "title": "Bethe ansatz",
+   "kind": "place",
+   "id": "bethe-ansatz"
+  },
+  {
+   "href": "places/bfnv-average-case-hardness.html",
+   "title": "Average-case hardness of random circuits",
+   "kind": "place",
+   "id": "bfnv-average-case-hardness"
+  },
+  {
+   "href": "places/bgk-shallow-separation.html",
+   "title": "Shallow circuits beat shallow classical circuits",
+   "kind": "place",
+   "id": "bgk-shallow-separation"
+  },
+  {
+   "href": "places/bgs-conjecture.html",
+   "title": "Bohigas–Giannoni–Schmit conjecture",
+   "kind": "place",
+   "id": "bgs-conjecture"
+  },
+  {
+   "href": "places/bhm-stability.html",
+   "title": "Stability of topological order",
+   "kind": "place",
+   "id": "bhm-stability"
+  },
+  {
+   "href": "places/binomial-codes.html",
+   "title": "Binomial codes",
+   "kind": "place",
+   "id": "binomial-codes"
+  },
+  {
+   "href": "places/bipartite-entanglement.html",
+   "title": "Bipartite entanglement",
+   "kind": "place",
+   "id": "bipartite-entanglement"
+  },
+  {
+   "href": "places/bisognano-wichmann.html",
+   "title": "Bisognano–Wichmann theorem",
+   "kind": "place",
+   "id": "bisognano-wichmann"
+  },
+  {
+   "href": "places/bivariate-bicycle-codes.html",
+   "title": "Bivariate bicycle codes",
+   "kind": "place",
+   "id": "bivariate-bicycle-codes"
+  },
+  {
+   "href": "places/black-hole-information-problem.html",
+   "title": "Black-hole information problem",
+   "kind": "place",
+   "id": "black-hole-information-problem"
+  },
+  {
+   "href": "places/blind-quantum-computing.html",
+   "title": "Blind quantum computing",
+   "kind": "place",
+   "id": "blind-quantum-computing"
+  },
+  {
+   "href": "places/bloch-ball-convexity.html",
+   "title": "Qubit states fill the Bloch ball",
+   "kind": "place",
+   "id": "bloch-ball-convexity"
+  },
+  {
+   "href": "places/bloch-equations.html",
+   "title": "Bloch equations",
+   "kind": "place",
+   "id": "bloch-equations"
+  },
+  {
+   "href": "places/bloch-oscillations.html",
+   "title": "Bloch oscillations",
+   "kind": "place",
+   "id": "bloch-oscillations"
+  },
+  {
+   "href": "places/bloch-sphere.html",
+   "title": "Bloch sphere",
+   "kind": "place",
+   "id": "bloch-sphere"
+  },
+  {
+   "href": "places/bloch-theorem.html",
+   "title": "Bloch theorem",
+   "kind": "place",
+   "id": "bloch-theorem"
+  },
+  {
+   "href": "places/block-encoding.html",
+   "title": "Block encoding",
+   "kind": "place",
+   "id": "block-encoding"
+  },
+  {
+   "href": "places/bmv-witness.html",
+   "title": "Entanglement witnesses quantum gravity",
+   "kind": "place",
+   "id": "bmv-witness"
+  },
+  {
+   "href": "places/bogoliubov-spectrum.html",
+   "title": "Bogoliubov spectrum",
+   "kind": "place",
+   "id": "bogoliubov-spectrum"
+  },
+  {
+   "href": "places/bohmian-mechanics.html",
+   "title": "Bohmian mechanics",
+   "kind": "place",
+   "id": "bohmian-mechanics"
+  },
+  {
+   "href": "places/bohr-sommerfeld-quantization.html",
+   "title": "Bohr–Sommerfeld rule with the Maslov correction",
+   "kind": "place",
+   "id": "bohr-sommerfeld-quantization"
+  },
+  {
+   "href": "places/born-approximation.html",
+   "title": "Born approximation",
+   "kind": "place",
+   "id": "born-approximation"
+  },
+  {
+   "href": "places/born-cross-section-fourier.html",
+   "title": "Born amplitude is a Fourier transform",
+   "kind": "place",
+   "id": "born-cross-section-fourier"
+  },
+  {
+   "href": "places/born-rule.html",
+   "title": "Born rule",
+   "kind": "place",
+   "id": "born-rule"
+  },
+  {
+   "href": "places/bornoppenheimer-approximation.html",
+   "title": "Born–Oppenheimer approximation",
+   "kind": "place",
+   "id": "bornoppenheimer-approximation"
+  },
+  {
+   "href": "places/boseeinstein-condensation.html",
+   "title": "Bose–Einstein condensation",
+   "kind": "place",
+   "id": "boseeinstein-condensation"
+  },
+  {
+   "href": "places/boson-sampling.html",
+   "title": "Boson sampling",
+   "kind": "place",
+   "id": "boson-sampling"
+  },
+  {
+   "href": "places/bosonic-codes.html",
+   "title": "Bosonic codes",
+   "kind": "place",
+   "id": "bosonic-codes"
+  },
+  {
+   "href": "places/bosonization.html",
+   "title": "Bosonization",
+   "kind": "place",
+   "id": "bosonization"
+  },
+  {
+   "href": "places/bosons.html",
+   "title": "Bosons",
+   "kind": "place",
+   "id": "bosons"
+  },
+  {
+   "href": "places/bound-entanglement.html",
+   "title": "Bound entanglement",
+   "kind": "place",
+   "id": "bound-entanglement"
+  },
+  {
+   "href": "places/bound-state-in-one-dimension.html",
+   "title": "Every attractive well in one dimension binds",
+   "kind": "place",
+   "id": "bound-state-in-one-dimension"
+  },
+  {
+   "href": "places/bousso-covariant-bound.html",
+   "title": "Covariant entropy bound",
+   "kind": "place",
+   "id": "bousso-covariant-bound"
+  },
+  {
+   "href": "places/bp-osd-decoder.html",
+   "title": "BP+OSD decoder",
+   "kind": "place",
+   "id": "bp-osd-decoder"
+  },
+  {
+   "href": "places/bphz-theorem.html",
+   "title": "BPHZ theorem",
+   "kind": "place",
+   "id": "bphz-theorem"
+  },
+  {
+   "href": "places/bpt-bound.html",
+   "title": "Bravyi–Poulin–Terhal bound",
+   "kind": "place",
+   "id": "bpt-bound"
+  },
+  {
+   "href": "places/bqp.html",
+   "title": "BQP",
+   "kind": "place",
+   "id": "bqp"
+  },
+  {
+   "href": "places/bqp-in-pp.html",
+   "title": "BQP is contained in PP",
+   "kind": "place",
+   "id": "bqp-in-pp"
+  },
+  {
+   "href": "places/braginsky-sql.html",
+   "title": "Standard quantum limit for position monitoring",
+   "kind": "place",
+   "id": "braginsky-sql"
+  },
+  {
+   "href": "places/braunstein-caves-theorem.html",
+   "title": "Braunstein–Caves theorem",
+   "kind": "place",
+   "id": "braunstein-caves-theorem"
+  },
+  {
+   "href": "places/bravyi-haah-distillation.html",
+   "title": "Distillation overhead",
+   "kind": "place",
+   "id": "bravyi-haah-distillation"
+  },
+  {
+   "href": "places/bravyi-hastings-verstraete-entanglement.html",
+   "title": "Entanglement grows at most linearly",
+   "kind": "place",
+   "id": "bravyi-hastings-verstraete-entanglement"
+  },
+  {
+   "href": "places/bravyi-kitaev-magic-states.html",
+   "title": "Universality from magic-state injection",
+   "kind": "place",
+   "id": "bravyi-kitaev-magic-states"
+  },
+  {
+   "href": "places/bravyi-koenig-theorem.html",
+   "title": "Bravyi–König theorem",
+   "kind": "place",
+   "id": "bravyi-koenig-theorem"
+  },
+  {
+   "href": "places/break-even.html",
+   "title": "Break-even",
+   "kind": "place",
+   "id": "break-even"
+  },
+  {
+   "href": "places/briegel-repeater.html",
+   "title": "Repeaters beat exponential loss",
+   "kind": "place",
+   "id": "briegel-repeater"
+  },
+  {
+   "href": "places/brillouin-theorem.html",
+   "title": "Brillouin's theorem",
+   "kind": "place",
+   "id": "brillouin-theorem"
+  },
+  {
+   "href": "places/bulk-boundary-correspondence.html",
+   "title": "Bulk–boundary correspondence",
+   "kind": "place",
+   "id": "bulk-boundary-correspondence"
+  },
+  {
+   "href": "places/calabi-yau-compactification.html",
+   "title": "Calabi–Yau compactification",
+   "kind": "place",
+   "id": "calabi-yau-compactification"
+  },
+  {
+   "href": "places/calabrese-cardy-entanglement.html",
+   "title": "Logarithmic entanglement at criticality",
+   "kind": "place",
+   "id": "calabrese-cardy-entanglement"
+  },
+  {
+   "href": "places/caldeira-leggett-decoherence.html",
+   "title": "Caldeira–Leggett decoherence rate",
+   "kind": "place",
+   "id": "caldeira-leggett-decoherence"
+  },
+  {
+   "href": "places/canonical-quantization.html",
+   "title": "Canonical quantization",
+   "kind": "place",
+   "id": "canonical-quantization"
+  },
+  {
+   "href": "places/canonical-systems.html",
+   "title": "Canonical systems",
+   "kind": "place",
+   "id": "canonical-systems"
+  },
+  {
+   "href": "places/canonical-typicality.html",
+   "title": "Canonical typicality",
+   "kind": "place",
+   "id": "canonical-typicality"
+  },
+  {
+   "href": "places/carleman-dissipative-odes.html",
+   "title": "Carleman linearisation of dissipative equations",
+   "kind": "place",
+   "id": "carleman-dissipative-odes"
+  },
+  {
+   "href": "places/carnot-bound-quantum.html",
+   "title": "Carnot efficiency bounds quantum engines",
+   "kind": "place",
+   "id": "carnot-bound-quantum"
+  },
+  {
+   "href": "places/casimir-effect.html",
+   "title": "Casimir effect",
+   "kind": "place",
+   "id": "casimir-effect"
+  },
+  {
+   "href": "places/casimir-force.html",
+   "title": "Casimir force",
+   "kind": "place",
+   "id": "casimir-force"
+  },
+  {
+   "href": "places/castryck-decru-sidh.html",
+   "title": "Castryck–Decru attack on SIDH",
+   "kind": "place",
+   "id": "castryck-decru-sidh"
+  },
+  {
+   "href": "places/cat-bit-flip-suppression.html",
+   "title": "Exponential bit-flip suppression in cat qubits",
+   "kind": "place",
+   "id": "cat-bit-flip-suppression"
+  },
+  {
+   "href": "places/cat-codes.html",
+   "title": "Cat codes",
+   "kind": "place",
+   "id": "cat-codes"
+  },
+  {
+   "href": "places/catalysis.html",
+   "title": "Catalysis",
+   "kind": "place",
+   "id": "catalysis"
+  },
+  {
+   "href": "places/cauchy-schwarz-inequality.html",
+   "title": "Cauchy–Schwarz inequality",
+   "kind": "place",
+   "id": "cauchy-schwarz-inequality"
+  },
+  {
+   "href": "places/caves-squeezed-interferometry.html",
+   "title": "Squeezed light improves interferometers",
+   "kind": "place",
+   "id": "caves-squeezed-interferometry"
+  },
+  {
+   "href": "places/cavity-qed.html",
+   "title": "Cavity QED",
+   "kind": "place",
+   "id": "cavity-qed"
+  },
+  {
+   "href": "places/central-charge.html",
+   "title": "Central charge",
+   "kind": "place",
+   "id": "central-charge"
+  },
+  {
+   "href": "places/certified-deletion.html",
+   "title": "Certified deletion",
+   "kind": "place",
+   "id": "certified-deletion"
+  },
+  {
+   "href": "places/certified-deletion-compiler.html",
+   "title": "Certified deletion for any encryption",
+   "kind": "place",
+   "id": "certified-deletion-compiler"
+  },
+  {
+   "href": "places/change-of-basis.html",
+   "title": "Change of basis",
+   "kind": "place",
+   "id": "change-of-basis"
+  },
+  {
+   "href": "places/characterization-and-benchmarking.html",
+   "title": "Characterization and benchmarking",
+   "kind": "place",
+   "id": "characterization-and-benchmarking"
+  },
+  {
+   "href": "places/chemical-accuracy.html",
+   "title": "Chemical accuracy",
+   "kind": "place",
+   "id": "chemical-accuracy"
+  },
+  {
+   "href": "places/chemistry-exponential-advantage-evidence.html",
+   "title": "No evidence yet of exponential advantage for ground states",
+   "kind": "place",
+   "id": "chemistry-exponential-advantage-evidence"
+  },
+  {
+   "href": "places/chen-kastoryano-gilyen-gibbs.html",
+   "title": "Efficient quantum Gibbs samplers",
+   "kind": "place",
+   "id": "chen-kastoryano-gilyen-gibbs"
+  },
+  {
+   "href": "places/chern-number-quantization.html",
+   "title": "Chern numbers are integers",
+   "kind": "place",
+   "id": "chern-number-quantization"
+  },
+  {
+   "href": "places/chiral-symmetry-breaking.html",
+   "title": "Chiral symmetry breaking",
+   "kind": "place",
+   "id": "chiral-symmetry-breaking"
+  },
+  {
+   "href": "places/choi-theorem.html",
+   "title": "Choi's theorem",
+   "kind": "place",
+   "id": "choi-theorem"
+  },
+  {
+   "href": "places/choijamiolkowski-isomorphism.html",
+   "title": "Choi–Jamiołkowski isomorphism",
+   "kind": "place",
+   "id": "choijamiolkowski-isomorphism"
+  },
+  {
+   "href": "places/cirac-zoller-gate.html",
+   "title": "Cirac–Zoller gate",
+   "kind": "place",
+   "id": "cirac-zoller-gate"
+  },
+  {
+   "href": "places/circuit-description-languages.html",
+   "title": "Circuit description languages",
+   "kind": "place",
+   "id": "circuit-description-languages"
+  },
+  {
+   "href": "places/circuit-equivalence-checking.html",
+   "title": "Circuit equivalence checking",
+   "kind": "place",
+   "id": "circuit-equivalence-checking"
+  },
+  {
+   "href": "places/circuit-optimization.html",
+   "title": "Circuit optimization",
+   "kind": "place",
+   "id": "circuit-optimization"
+  },
+  {
+   "href": "places/circuit-qed.html",
+   "title": "Circuit QED",
+   "kind": "place",
+   "id": "circuit-qed"
+  },
+  {
+   "href": "places/circuit-synthesis.html",
+   "title": "Circuit synthesis",
+   "kind": "place",
+   "id": "circuit-synthesis"
+  },
+  {
+   "href": "places/cirq.html",
+   "title": "Cirq",
+   "kind": "place",
+   "id": "cirq"
+  },
+  {
+   "href": "places/ckw-inequality.html",
+   "title": "Coffman–Kundu–Wootters inequality",
+   "kind": "place",
+   "id": "ckw-inequality"
+  },
+  {
+   "href": "places/classical-limit.html",
+   "title": "Classical limit",
+   "kind": "place",
+   "id": "classical-limit"
+  },
+  {
+   "href": "places/classical-linear-codes.html",
+   "title": "Classical linear codes",
+   "kind": "place",
+   "id": "classical-linear-codes"
+  },
+  {
+   "href": "places/classical-shadows.html",
+   "title": "Classical shadows",
+   "kind": "place",
+   "id": "classical-shadows"
+  },
+  {
+   "href": "places/classical-simulation.html",
+   "title": "Classical simulation",
+   "kind": "place",
+   "id": "classical-simulation"
+  },
+  {
+   "href": "places/clebsch-gordan-decomposition.html",
+   "title": "Clebsch–Gordan decomposition",
+   "kind": "place",
+   "id": "clebsch-gordan-decomposition"
+  },
+  {
+   "href": "places/cleve-gottesman-lo-threshold.html",
+   "title": "Quantum threshold secret sharing",
+   "kind": "place",
+   "id": "cleve-gottesman-lo-threshold"
+  },
+  {
+   "href": "places/clifford-group.html",
+   "title": "Clifford group",
+   "kind": "place",
+   "id": "clifford-group"
+  },
+  {
+   "href": "places/clifford-group-3-design.html",
+   "title": "Clifford group is a unitary 3-design",
+   "kind": "place",
+   "id": "clifford-group-3-design"
+  },
+  {
+   "href": "places/clifford-plus-t-universality.html",
+   "title": "Clifford plus T is universal",
+   "kind": "place",
+   "id": "clifford-plus-t-universality"
+  },
+  {
+   "href": "places/cluster-state-universality.html",
+   "title": "Universality of the cluster state",
+   "kind": "place",
+   "id": "cluster-state-universality"
+  },
+  {
+   "href": "places/code-based-cryptography.html",
+   "title": "Code-based cryptography",
+   "kind": "place",
+   "id": "code-based-cryptography"
+  },
+  {
+   "href": "places/code-deformation.html",
+   "title": "Code deformation",
+   "kind": "place",
+   "id": "code-deformation"
+  },
+  {
+   "href": "places/code-distance.html",
+   "title": "Code distance",
+   "kind": "place",
+   "id": "code-distance"
+  },
+  {
+   "href": "places/code-switching.html",
+   "title": "Code switching",
+   "kind": "place",
+   "id": "code-switching"
+  },
+  {
+   "href": "places/coherence.html",
+   "title": "Coherence",
+   "kind": "place",
+   "id": "coherence"
+  },
+  {
+   "href": "places/coherence-as-a-resource.html",
+   "title": "Coherence as a resource",
+   "kind": "place",
+   "id": "coherence-as-a-resource"
+  },
+  {
+   "href": "places/coherence-distillation.html",
+   "title": "Coherence distillation",
+   "kind": "place",
+   "id": "coherence-distillation"
+  },
+  {
+   "href": "places/coherent-control.html",
+   "title": "Coherent control",
+   "kind": "place",
+   "id": "coherent-control"
+  },
+  {
+   "href": "places/coherent-information.html",
+   "title": "Coherent information",
+   "kind": "place",
+   "id": "coherent-information"
+  },
+  {
+   "href": "places/coherent-states.html",
+   "title": "Coherent states",
+   "kind": "place",
+   "id": "coherent-states"
+  },
+  {
+   "href": "places/colbeck-randomness-expansion.html",
+   "title": "Device-independent randomness",
+   "kind": "place",
+   "id": "colbeck-randomness-expansion"
+  },
+  {
+   "href": "places/coleman-mandula.html",
+   "title": "Coleman–Mandula theorem",
+   "kind": "place",
+   "id": "coleman-mandula"
+  },
+  {
+   "href": "places/collective-charging-advantage.html",
+   "title": "Collective charging speed-up",
+   "kind": "place",
+   "id": "collective-charging-advantage"
+  },
+  {
+   "href": "places/color-code-transversal-clifford.html",
+   "title": "Transversal Clifford gates of the 2D color code",
+   "kind": "place",
+   "id": "color-code-transversal-clifford"
+  },
+  {
+   "href": "places/color-codes.html",
+   "title": "Color codes",
+   "kind": "place",
+   "id": "color-codes"
+  },
+  {
+   "href": "places/comb-self-referencing.html",
+   "title": "f-to-2f self-referencing",
+   "kind": "place",
+   "id": "comb-self-referencing"
+  },
+  {
+   "href": "places/communication-platforms.html",
+   "title": "Communication platforms",
+   "kind": "place",
+   "id": "communication-platforms"
+  },
+  {
+   "href": "places/commutators.html",
+   "title": "Commutators",
+   "kind": "place",
+   "id": "commutators"
+  },
+  {
+   "href": "places/compatible-observables.html",
+   "title": "Compatible observables",
+   "kind": "place",
+   "id": "compatible-observables"
+  },
+  {
+   "href": "places/complementarity.html",
+   "title": "Complementarity",
+   "kind": "place",
+   "id": "complementarity"
+  },
+  {
+   "href": "places/completely-positive-maps.html",
+   "title": "Completely positive maps",
+   "kind": "place",
+   "id": "completely-positive-maps"
+  },
+  {
+   "href": "places/complex-numbers.html",
+   "title": "Complex numbers",
+   "kind": "place",
+   "id": "complex-numbers"
+  },
+  {
+   "href": "places/compressed-sensing-tomography.html",
+   "title": "Compressed-sensing tomography",
+   "kind": "place",
+   "id": "compressed-sensing-tomography"
+  },
+  {
+   "href": "places/computational-models.html",
+   "title": "Computational models",
+   "kind": "place",
+   "id": "computational-models"
+  },
+  {
+   "href": "places/concatenated-codes.html",
+   "title": "Concatenated codes",
+   "kind": "place",
+   "id": "concatenated-codes"
+  },
+  {
+   "href": "places/condensed-matter.html",
+   "title": "Condensed matter",
+   "kind": "place",
+   "id": "condensed-matter"
+  },
+  {
+   "href": "places/conditional-quantum-entropy.html",
+   "title": "Conditional quantum entropy",
+   "kind": "place",
+   "id": "conditional-quantum-entropy"
+  },
+  {
+   "href": "places/conference-key-agreement.html",
+   "title": "Quantum conference key agreement",
+   "kind": "place",
+   "id": "conference-key-agreement"
+  },
+  {
+   "href": "places/configuration-interaction.html",
+   "title": "Configuration interaction",
+   "kind": "place",
+   "id": "configuration-interaction"
+  },
+  {
+   "href": "places/conformal-bootstrap.html",
+   "title": "Conformal bootstrap",
+   "kind": "place",
+   "id": "conformal-bootstrap"
+  },
+  {
+   "href": "places/conformal-field-theory.html",
+   "title": "Conformal field theory",
+   "kind": "place",
+   "id": "conformal-field-theory"
+  },
+  {
+   "href": "places/conical-intersections.html",
+   "title": "Conical intersections",
+   "kind": "place",
+   "id": "conical-intersections"
+  },
+  {
+   "href": "places/consistent-histories.html",
+   "title": "Consistent histories",
+   "kind": "place",
+   "id": "consistent-histories"
+  },
+  {
+   "href": "places/constant-overhead-fault-tolerance.html",
+   "title": "Constant-overhead fault tolerance",
+   "kind": "place",
+   "id": "constant-overhead-fault-tolerance"
+  },
+  {
+   "href": "places/contextuality.html",
+   "title": "Contextuality",
+   "kind": "place",
+   "id": "contextuality"
+  },
+  {
+   "href": "places/continuous-measurement.html",
+   "title": "Continuous measurement",
+   "kind": "place",
+   "id": "continuous-measurement"
+  },
+  {
+   "href": "places/continuous-time-quantum-walks.html",
+   "title": "Continuous-time quantum walks",
+   "kind": "place",
+   "id": "continuous-time-quantum-walks"
+  },
+  {
+   "href": "places/continuous-variable-cluster-states.html",
+   "title": "Continuous-variable cluster states",
+   "kind": "place",
+   "id": "continuous-variable-cluster-states"
+  },
+  {
+   "href": "places/continuous-variable-qkd.html",
+   "title": "Continuous-variable QKD",
+   "kind": "place",
+   "id": "continuous-variable-qkd"
+  },
+  {
+   "href": "places/continuous-variable-quantum-computing.html",
+   "title": "Continuous-variable quantum computing",
+   "kind": "place",
+   "id": "continuous-variable-quantum-computing"
+  },
+  {
+   "href": "places/controllability-lie-rank.html",
+   "title": "Lie-algebra controllability criterion",
+   "kind": "place",
+   "id": "controllability-lie-rank"
+  },
+  {
+   "href": "places/controlled-not-gate.html",
+   "title": "Controlled-NOT gate",
+   "kind": "place",
+   "id": "controlled-not-gate"
+  },
+  {
+   "href": "places/controlled-unitaries.html",
+   "title": "Controlled unitaries",
+   "kind": "place",
+   "id": "controlled-unitaries"
+  },
+  {
+   "href": "places/controlled-z-gate.html",
+   "title": "Controlled-Z gate",
+   "kind": "place",
+   "id": "controlled-z-gate"
+  },
+  {
+   "href": "places/cooper-instability.html",
+   "title": "Cooper instability",
+   "kind": "place",
+   "id": "cooper-instability"
+  },
+  {
+   "href": "places/cooper-pairs.html",
+   "title": "Cooper pairs",
+   "kind": "place",
+   "id": "cooper-pairs"
+  },
+  {
+   "href": "places/copenhagen-interpretation.html",
+   "title": "Copenhagen interpretation",
+   "kind": "place",
+   "id": "copenhagen-interpretation"
+  },
+  {
+   "href": "places/coset-states.html",
+   "title": "Coset states",
+   "kind": "place",
+   "id": "coset-states"
+  },
+  {
+   "href": "places/cosmological-constant-problem.html",
+   "title": "Cosmological constant problem",
+   "kind": "place",
+   "id": "cosmological-constant-problem"
+  },
+  {
+   "href": "places/coulomb-blockade.html",
+   "title": "Coulomb blockade",
+   "kind": "place",
+   "id": "coulomb-blockade"
+  },
+  {
+   "href": "places/coupled-cluster.html",
+   "title": "Coupled cluster",
+   "kind": "place",
+   "id": "coupled-cluster"
+  },
+  {
+   "href": "places/courant-fischer-minimax.html",
+   "title": "Courant–Fischer min-max theorem",
+   "kind": "place",
+   "id": "courant-fischer-minimax"
+  },
+  {
+   "href": "places/covariant-codes-approximate.html",
+   "title": "Approximate Eastin–Knill",
+   "kind": "place",
+   "id": "covariant-codes-approximate"
+  },
+  {
+   "href": "places/cow-experiment.html",
+   "title": "Gravity-induced quantum phase",
+   "kind": "place",
+   "id": "cow-experiment"
+  },
+  {
+   "href": "places/cpt-theorem.html",
+   "title": "CPT theorem",
+   "kind": "place",
+   "id": "cpt-theorem"
+  },
+  {
+   "href": "places/creation-and-annihilation-operators.html",
+   "title": "Creation and annihilation operators",
+   "kind": "place",
+   "id": "creation-and-annihilation-operators"
+  },
+  {
+   "href": "places/crooks-fluctuation-theorem.html",
+   "title": "Crooks fluctuation theorem",
+   "kind": "place",
+   "id": "crooks-fluctuation-theorem"
+  },
+  {
+   "href": "places/cross-entropy-benchmarking.html",
+   "title": "Cross-entropy benchmarking",
+   "kind": "place",
+   "id": "cross-entropy-benchmarking"
+  },
+  {
+   "href": "places/cross-resonance-gate.html",
+   "title": "Cross-resonance gate",
+   "kind": "place",
+   "id": "cross-resonance-gate"
+  },
+  {
+   "href": "places/css-codes.html",
+   "title": "CSS codes",
+   "kind": "place",
+   "id": "css-codes"
+  },
+  {
+   "href": "places/css-construction.html",
+   "title": "CSS construction",
+   "kind": "place",
+   "id": "css-construction"
+  },
+  {
+   "href": "places/cubic-phase-gate.html",
+   "title": "Cubic phase gate",
+   "kind": "place",
+   "id": "cubic-phase-gate"
+  },
+  {
+   "href": "places/cuda-q.html",
+   "title": "CUDA-Q",
+   "kind": "place",
+   "id": "cuda-q"
+  },
+  {
+   "href": "places/cycle-benchmarking.html",
+   "title": "Cycle benchmarking",
+   "kind": "place",
+   "id": "cycle-benchmarking"
+  },
+  {
+   "href": "places/d-branes.html",
+   "title": "D-branes",
+   "kind": "place",
+   "id": "d-branes"
+  },
+  {
+   "href": "places/dark-state-polaritons.html",
+   "title": "Dark-state polaritons and stopped light",
+   "kind": "place",
+   "id": "dark-state-polaritons"
+  },
+  {
+   "href": "places/data-processing-inequality.html",
+   "title": "Data-processing inequality",
+   "kind": "place",
+   "id": "data-processing-inequality"
+  },
+  {
+   "href": "places/davies-weak-coupling-limit.html",
+   "title": "Davies weak-coupling limit",
+   "kind": "place",
+   "id": "davies-weak-coupling-limit"
+  },
+  {
+   "href": "places/debye-t3-law.html",
+   "title": "Debye T-cubed law",
+   "kind": "place",
+   "id": "debye-t3-law"
+  },
+  {
+   "href": "places/decoded-quantum-interferometry.html",
+   "title": "Decoded quantum interferometry",
+   "kind": "place",
+   "id": "decoded-quantum-interferometry"
+  },
+  {
+   "href": "places/decoding.html",
+   "title": "Decoding",
+   "kind": "place",
+   "id": "decoding"
+  },
+  {
+   "href": "places/decoherence.html",
+   "title": "Decoherence",
+   "kind": "place",
+   "id": "decoherence"
+  },
+  {
+   "href": "places/decoherence-free-subspaces.html",
+   "title": "Decoherence-free subspaces",
+   "kind": "place",
+   "id": "decoherence-free-subspaces"
+  },
+  {
+   "href": "places/decoupling-theorem.html",
+   "title": "Appelquist–Carazzone decoupling",
+   "kind": "place",
+   "id": "decoupling-theorem"
+  },
+  {
+   "href": "places/decoy-state-protocols.html",
+   "title": "Decoy-state protocols",
+   "kind": "place",
+   "id": "decoy-state-protocols"
+  },
+  {
+   "href": "places/decoy-state-theorem.html",
+   "title": "Decoy-state method",
+   "kind": "place",
+   "id": "decoy-state-theorem"
+  },
+  {
+   "href": "places/degenerate-codes.html",
+   "title": "Degenerate codes",
+   "kind": "place",
+   "id": "degenerate-codes"
+  },
+  {
+   "href": "places/degradable-channel-additivity.html",
+   "title": "Degradable channels have single-letter quantum capacity",
+   "kind": "place",
+   "id": "degradable-channel-additivity"
+  },
+  {
+   "href": "places/density-functional-theory.html",
+   "title": "Density functional theory",
+   "kind": "place",
+   "id": "density-functional-theory"
+  },
+  {
+   "href": "places/density-matrix-renormalization-group.html",
+   "title": "Density-matrix renormalization group",
+   "kind": "place",
+   "id": "density-matrix-renormalization-group"
+  },
+  {
+   "href": "places/density-operator.html",
+   "title": "Density operator",
+   "kind": "place",
+   "id": "density-operator"
+  },
+  {
+   "href": "places/dephasing.html",
+   "title": "Dephasing",
+   "kind": "place",
+   "id": "dephasing"
+  },
+  {
+   "href": "places/dephasing-channel.html",
+   "title": "Dephasing channel",
+   "kind": "place",
+   "id": "dephasing-channel"
+  },
+  {
+   "href": "places/depolarizing-channel.html",
+   "title": "Depolarizing channel",
+   "kind": "place",
+   "id": "depolarizing-channel"
+  },
+  {
+   "href": "places/dequantization.html",
+   "title": "Dequantization",
+   "kind": "place",
+   "id": "dequantization"
+  },
+  {
+   "href": "places/detector-blinding-attack.html",
+   "title": "Detector blinding attacks",
+   "kind": "place",
+   "id": "detector-blinding-attack"
+  },
+  {
+   "href": "places/determinant.html",
+   "title": "Determinant",
+   "kind": "place",
+   "id": "determinant"
+  },
+  {
+   "href": "places/deutsch-jozsa-separation.html",
+   "title": "Deutsch–Jozsa separation",
+   "kind": "place",
+   "id": "deutsch-jozsa-separation"
+  },
+  {
+   "href": "places/deutsch-universal-quantum-computer.html",
+   "title": "Universal quantum Turing machine",
+   "kind": "place",
+   "id": "deutsch-universal-quantum-computer"
+  },
+  {
+   "href": "places/deutsch-wallace-decision-theory.html",
+   "title": "Deutsch–Wallace theorem",
+   "kind": "place",
+   "id": "deutsch-wallace-decision-theory"
+  },
+  {
+   "href": "places/deutschjozsa-algorithm.html",
+   "title": "Deutsch–Jozsa algorithm",
+   "kind": "place",
+   "id": "deutschjozsa-algorithm"
+  },
+  {
+   "href": "places/devetak-winter-rate.html",
+   "title": "Devetak–Winter key rate",
+   "kind": "place",
+   "id": "devetak-winter-rate"
+  },
+  {
+   "href": "places/device-independent-certification.html",
+   "title": "Device-independent certification",
+   "kind": "place",
+   "id": "device-independent-certification"
+  },
+  {
+   "href": "places/device-independent-qkd.html",
+   "title": "Device-independent QKD",
+   "kind": "place",
+   "id": "device-independent-qkd"
+  },
+  {
+   "href": "places/device-independent-randomness.html",
+   "title": "Device-independent randomness",
+   "kind": "place",
+   "id": "device-independent-randomness"
+  },
+  {
+   "href": "places/diamond-norm.html",
+   "title": "Diamond norm",
+   "kind": "place",
+   "id": "diamond-norm"
+  },
+  {
+   "href": "places/diamond-norm-sdp.html",
+   "title": "Diamond norm is a semidefinite program",
+   "kind": "place",
+   "id": "diamond-norm-sdp"
+  },
+  {
+   "href": "places/diamond-nv-centers.html",
+   "title": "Diamond NV centers",
+   "kind": "place",
+   "id": "diamond-nv-centers"
+  },
+  {
+   "href": "places/digital-analog-quantum-computing.html",
+   "title": "Digital-analog quantum computing",
+   "kind": "place",
+   "id": "digital-analog-quantum-computing"
+  },
+  {
+   "href": "places/dimensional-regularization.html",
+   "title": "Dimensional regularization",
+   "kind": "place",
+   "id": "dimensional-regularization"
+  },
+  {
+   "href": "places/dirac-notation.html",
+   "title": "Dirac notation",
+   "kind": "place",
+   "id": "dirac-notation"
+  },
+  {
+   "href": "places/direct-fidelity-estimation.html",
+   "title": "Direct fidelity estimation",
+   "kind": "place",
+   "id": "direct-fidelity-estimation"
+  },
+  {
+   "href": "places/discrete-time-quantum-walks.html",
+   "title": "Discrete-time quantum walks",
+   "kind": "place",
+   "id": "discrete-time-quantum-walks"
+  },
+  {
+   "href": "places/dispersive-readout.html",
+   "title": "Dispersive shift",
+   "kind": "place",
+   "id": "dispersive-readout"
+  },
+  {
+   "href": "places/dissipation.html",
+   "title": "Dissipation",
+   "kind": "place",
+   "id": "dissipation"
+  },
+  {
+   "href": "places/distributed-quantum-computing.html",
+   "title": "Distributed quantum computing",
+   "kind": "place",
+   "id": "distributed-quantum-computing"
+  },
+  {
+   "href": "places/distributed-quantum-sensing.html",
+   "title": "Distributed quantum sensing",
+   "kind": "place",
+   "id": "distributed-quantum-sensing"
+  },
+  {
+   "href": "places/dlcz-protocol.html",
+   "title": "DLCZ protocol",
+   "kind": "place",
+   "id": "dlcz-protocol"
+  },
+  {
+   "href": "places/dmft-infinite-dimensions.html",
+   "title": "DMFT is exact in infinite dimensions",
+   "kind": "place",
+   "id": "dmft-infinite-dimensions"
+  },
+  {
+   "href": "places/doppler-limit.html",
+   "title": "Doppler cooling limit",
+   "kind": "place",
+   "id": "doppler-limit"
+  },
+  {
+   "href": "places/double-slit-experiment.html",
+   "title": "Double-slit experiment",
+   "kind": "place",
+   "id": "double-slit-experiment"
+  },
+  {
+   "href": "places/dqi-optimal-polynomial-intersection.html",
+   "title": "Optimal polynomial intersection",
+   "kind": "place",
+   "id": "dqi-optimal-polynomial-intersection"
+  },
+  {
+   "href": "places/dual-rail-encoding.html",
+   "title": "Dual-rail encoding",
+   "kind": "place",
+   "id": "dual-rail-encoding"
+  },
+  {
+   "href": "places/dur-vidal-cirac-slocc.html",
+   "title": "Two kinds of three-qubit entanglement",
+   "kind": "place",
+   "id": "dur-vidal-cirac-slocc"
+  },
+  {
+   "href": "places/dynamic-circuits.html",
+   "title": "Dynamic circuits",
+   "kind": "place",
+   "id": "dynamic-circuits"
+  },
+  {
+   "href": "places/dynamical-decoupling.html",
+   "title": "Dynamical decoupling",
+   "kind": "place",
+   "id": "dynamical-decoupling"
+  },
+  {
+   "href": "places/dynamical-mean-field-theory.html",
+   "title": "Dynamical mean-field theory",
+   "kind": "place",
+   "id": "dynamical-mean-field-theory"
+  },
+  {
+   "href": "places/dynamics.html",
+   "title": "Dynamics",
+   "kind": "place",
+   "id": "dynamics"
+  },
+  {
+   "href": "places/dyson-series.html",
+   "title": "Dyson series",
+   "kind": "place",
+   "id": "dyson-series"
+  },
+  {
+   "href": "places/dyson-threefold-way.html",
+   "title": "Dyson's threefold way",
+   "kind": "place",
+   "id": "dyson-threefold-way"
+  },
+  {
+   "href": "places/e91-protocol.html",
+   "title": "E91 protocol",
+   "kind": "place",
+   "id": "e91-protocol"
+  },
+  {
+   "href": "places/eastin-knill-theorem.html",
+   "title": "Eastin–Knill theorem",
+   "kind": "place",
+   "id": "eastin-knill-theorem"
+  },
+  {
+   "href": "places/ect-challenge.html",
+   "title": "Quantum challenge to the extended Church–Turing thesis",
+   "kind": "place",
+   "id": "ect-challenge"
+  },
+  {
+   "href": "places/effect-algebras.html",
+   "title": "Effect algebras",
+   "kind": "place",
+   "id": "effect-algebras"
+  },
+  {
+   "href": "places/effective-field-theory.html",
+   "title": "Effective field theory",
+   "kind": "place",
+   "id": "effective-field-theory"
+  },
+  {
+   "href": "places/egorov-theorem.html",
+   "title": "Egorov's theorem",
+   "kind": "place",
+   "id": "egorov-theorem"
+  },
+  {
+   "href": "places/ehrenfest-theorem.html",
+   "title": "Ehrenfest theorem",
+   "kind": "place",
+   "id": "ehrenfest-theorem"
+  },
+  {
+   "href": "places/eigenstate-thermalization.html",
+   "title": "Eigenstate thermalization",
+   "kind": "place",
+   "id": "eigenstate-thermalization"
+  },
+  {
+   "href": "places/eigenvalues-and-eigenvectors.html",
+   "title": "Eigenvalues and eigenvectors",
+   "kind": "place",
+   "id": "eigenvalues-and-eigenvectors"
+  },
+  {
+   "href": "places/electric-dipole-spin-resonance.html",
+   "title": "Electric dipole spin resonance",
+   "kind": "place",
+   "id": "electric-dipole-spin-resonance"
+  },
+  {
+   "href": "places/electro-optic-transduction.html",
+   "title": "Electro-optic transduction",
+   "kind": "place",
+   "id": "electro-optic-transduction"
+  },
+  {
+   "href": "places/electromagnetically-induced-transparency.html",
+   "title": "Electromagnetically induced transparency",
+   "kind": "place",
+   "id": "electromagnetically-induced-transparency"
+  },
+  {
+   "href": "places/electron-correlation.html",
+   "title": "Electron correlation",
+   "kind": "place",
+   "id": "electron-correlation"
+  },
+  {
+   "href": "places/electronic-structure.html",
+   "title": "Electronic structure",
+   "kind": "place",
+   "id": "electronic-structure"
+  },
+  {
+   "href": "places/element-distinctness-walk.html",
+   "title": "Ambainis’s element distinctness algorithm",
+   "kind": "place",
+   "id": "element-distinctness-walk"
+  },
+  {
+   "href": "places/elitzur-theorem.html",
+   "title": "Elitzur's theorem",
+   "kind": "place",
+   "id": "elitzur-theorem"
+  },
+  {
+   "href": "places/elitzur-vaidman-bomb-tester.html",
+   "title": "Elitzur–Vaidman bomb tester",
+   "kind": "place",
+   "id": "elitzur-vaidman-bomb-tester"
+  },
+  {
+   "href": "places/englert-wave-particle-duality.html",
+   "title": "Englert–Greenberger–Yasin duality relation",
+   "kind": "place",
+   "id": "englert-wave-particle-duality"
+  },
+  {
+   "href": "places/entangled-photon-sources.html",
+   "title": "Entangled photon sources",
+   "kind": "place",
+   "id": "entangled-photon-sources"
+  },
+  {
+   "href": "places/entanglement.html",
+   "title": "Entanglement",
+   "kind": "place",
+   "id": "entanglement"
+  },
+  {
+   "href": "places/entanglement-breaking-channels.html",
+   "title": "Entanglement-breaking channels",
+   "kind": "place",
+   "id": "entanglement-breaking-channels"
+  },
+  {
+   "href": "places/entanglement-breaking-measure-prepare.html",
+   "title": "Entanglement breaking is measure and prepare",
+   "kind": "place",
+   "id": "entanglement-breaking-measure-prepare"
+  },
+  {
+   "href": "places/entanglement-cost-theorem.html",
+   "title": "Entanglement cost is regularized formation",
+   "kind": "place",
+   "id": "entanglement-cost-theorem"
+  },
+  {
+   "href": "places/entanglement-dilution.html",
+   "title": "Entanglement dilution",
+   "kind": "place",
+   "id": "entanglement-dilution"
+  },
+  {
+   "href": "places/entanglement-distillation.html",
+   "title": "Entanglement distillation",
+   "kind": "place",
+   "id": "entanglement-distillation"
+  },
+  {
+   "href": "places/entanglement-distribution.html",
+   "title": "Entanglement distribution",
+   "kind": "place",
+   "id": "entanglement-distribution"
+  },
+  {
+   "href": "places/entanglement-entropy.html",
+   "title": "Entanglement entropy",
+   "kind": "place",
+   "id": "entanglement-entropy"
+  },
+  {
+   "href": "places/entanglement-measures.html",
+   "title": "Entanglement measures",
+   "kind": "place",
+   "id": "entanglement-measures"
+  },
+  {
+   "href": "places/entanglement-percolation.html",
+   "title": "Entanglement percolation",
+   "kind": "place",
+   "id": "entanglement-percolation"
+  },
+  {
+   "href": "places/entanglement-swapping.html",
+   "title": "Entanglement swapping",
+   "kind": "place",
+   "id": "entanglement-swapping"
+  },
+  {
+   "href": "places/entanglement-witnesses.html",
+   "title": "Entanglement witnesses",
+   "kind": "place",
+   "id": "entanglement-witnesses"
+  },
+  {
+   "href": "places/entropy-inequalities.html",
+   "title": "Entropy inequalities",
+   "kind": "place",
+   "id": "entropy-inequalities"
+  },
+  {
+   "href": "places/epr-argument.html",
+   "title": "EPR argument",
+   "kind": "place",
+   "id": "epr-argument"
+  },
+  {
+   "href": "places/epr-paradox.html",
+   "title": "EPR paradox",
+   "kind": "place",
+   "id": "epr-paradox"
+  },
+  {
+   "href": "places/equilibration-on-average.html",
+   "title": "Equilibration on average",
+   "kind": "place",
+   "id": "equilibration-on-average"
+  },
+  {
+   "href": "places/equivariance-quantum-equilibrium.html",
+   "title": "Equivariance of the Born distribution",
+   "kind": "place",
+   "id": "equivariance-quantum-equilibrium"
+  },
+  {
+   "href": "places/erasure-conversion.html",
+   "title": "Erasure conversion",
+   "kind": "place",
+   "id": "erasure-conversion"
+  },
+  {
+   "href": "places/ergotropy.html",
+   "title": "Ergotropy",
+   "kind": "place",
+   "id": "ergotropy"
+  },
+  {
+   "href": "places/eth-ansatz.html",
+   "title": "ETH ansatz",
+   "kind": "place",
+   "id": "eth-ansatz"
+  },
+  {
+   "href": "places/ettinger-hoyer-knill-query.html",
+   "title": "Polynomial queries for every hidden subgroup",
+   "kind": "place",
+   "id": "ettinger-hoyer-knill-query"
+  },
+  {
+   "href": "places/exponential-clustering.html",
+   "title": "Gap implies exponential clustering",
+   "kind": "place",
+   "id": "exponential-clustering"
+  },
+  {
+   "href": "places/extended-church-turing-thesis.html",
+   "title": "Extended Church–Turing thesis",
+   "kind": "place",
+   "id": "extended-church-turing-thesis"
+  },
+  {
+   "href": "places/fannes-audenaert-inequality.html",
+   "title": "Fannes–Audenaert continuity bound",
+   "kind": "place",
+   "id": "fannes-audenaert-inequality"
+  },
+  {
+   "href": "places/fault-tolerance.html",
+   "title": "Fault tolerance",
+   "kind": "place",
+   "id": "fault-tolerance"
+  },
+  {
+   "href": "places/fault-tolerant-gates.html",
+   "title": "Fault-tolerant gates",
+   "kind": "place",
+   "id": "fault-tolerant-gates"
+  },
+  {
+   "href": "places/fawzi-renner-recovery.html",
+   "title": "Recoverability from small conditional mutual information",
+   "kind": "place",
+   "id": "fawzi-renner-recovery"
+  },
+  {
+   "href": "places/feedback-control.html",
+   "title": "Feedback control",
+   "kind": "place",
+   "id": "feedback-control"
+  },
+  {
+   "href": "places/femoco-resource-estimates.html",
+   "title": "FeMoco resource estimates",
+   "kind": "place",
+   "id": "femoco-resource-estimates"
+  },
+  {
+   "href": "places/fermi-gases.html",
+   "title": "Fermi gases",
+   "kind": "place",
+   "id": "fermi-gases"
+  },
+  {
+   "href": "places/fermi-liquid-theory.html",
+   "title": "Fermi liquid theory",
+   "kind": "place",
+   "id": "fermi-liquid-theory"
+  },
+  {
+   "href": "places/fermion-to-qubit-mappings.html",
+   "title": "Fermion-to-qubit mappings",
+   "kind": "place",
+   "id": "fermion-to-qubit-mappings"
+  },
+  {
+   "href": "places/fermions.html",
+   "title": "Fermions",
+   "kind": "place",
+   "id": "fermions"
+  },
+  {
+   "href": "places/fermis-golden-rule.html",
+   "title": "Fermi’s golden rule",
+   "kind": "place",
+   "id": "fermis-golden-rule"
+  },
+  {
+   "href": "places/feynman-diagrams.html",
+   "title": "Feynman diagrams",
+   "kind": "place",
+   "id": "feynman-diagrams"
+  },
+  {
+   "href": "places/feynman-kac-formula.html",
+   "title": "Feynman–Kac formula",
+   "kind": "place",
+   "id": "feynman-kac-formula"
+  },
+  {
+   "href": "places/feynman-kitaev-clock.html",
+   "title": "Feynman–Kitaev clock",
+   "kind": "place",
+   "id": "feynman-kitaev-clock"
+  },
+  {
+   "href": "places/fibonacci-anyons-universal.html",
+   "title": "Fibonacci anyons are universal",
+   "kind": "place",
+   "id": "fibonacci-anyons-universal"
+  },
+  {
+   "href": "places/fidelity.html",
+   "title": "Fidelity",
+   "kind": "place",
+   "id": "fidelity"
+  },
+  {
+   "href": "places/filter-function-formalism.html",
+   "title": "Filter-function formula",
+   "kind": "place",
+   "id": "filter-function-formalism"
+  },
+  {
+   "href": "places/fine-theorem.html",
+   "title": "Fine's theorem",
+   "kind": "place",
+   "id": "fine-theorem"
+  },
+  {
+   "href": "places/firewall-paradox.html",
+   "title": "Firewall paradox",
+   "kind": "place",
+   "id": "firewall-paradox"
+  },
+  {
+   "href": "places/five-qubit-code.html",
+   "title": "Five-qubit code",
+   "kind": "place",
+   "id": "five-qubit-code"
+  },
+  {
+   "href": "places/flag-qubits.html",
+   "title": "Flag qubits",
+   "kind": "place",
+   "id": "flag-qubits"
+  },
+  {
+   "href": "places/floquet-codes.html",
+   "title": "Floquet codes",
+   "kind": "place",
+   "id": "floquet-codes"
+  },
+  {
+   "href": "places/floquet-engineering.html",
+   "title": "Floquet engineering",
+   "kind": "place",
+   "id": "floquet-engineering"
+  },
+  {
+   "href": "places/floquet-theorem.html",
+   "title": "Floquet's theorem and effective Hamiltonians",
+   "kind": "place",
+   "id": "floquet-theorem"
+  },
+  {
+   "href": "places/fluctuation-dissipation-theorem.html",
+   "title": "Fluctuation–dissipation theorem",
+   "kind": "place",
+   "id": "fluctuation-dissipation-theorem"
+  },
+  {
+   "href": "places/fluctuation-theorems.html",
+   "title": "Fluctuation theorems",
+   "kind": "place",
+   "id": "fluctuation-theorems"
+  },
+  {
+   "href": "places/flux-quantization.html",
+   "title": "Flux quantization",
+   "kind": "place",
+   "id": "flux-quantization"
+  },
+  {
+   "href": "places/fock-space.html",
+   "title": "Fock space",
+   "kind": "place",
+   "id": "fock-space"
+  },
+  {
+   "href": "places/fock-states.html",
+   "title": "Fock states",
+   "kind": "place",
+   "id": "fock-states"
+  },
+  {
+   "href": "places/foundations-and-interpretations.html",
+   "title": "Foundations",
+   "kind": "place",
+   "id": "foundations-and-interpretations"
+  },
+  {
+   "href": "places/four-dimensional-toric-code.html",
+   "title": "Four-dimensional toric code",
+   "kind": "place",
+   "id": "four-dimensional-toric-code"
+  },
+  {
+   "href": "places/fractionalization.html",
+   "title": "Fractionalization",
+   "kind": "place",
+   "id": "fractionalization"
+  },
+  {
+   "href": "places/frauchiger-renner-no-go.html",
+   "title": "Frauchiger–Renner theorem",
+   "kind": "place",
+   "id": "frauchiger-renner-no-go"
+  },
+  {
+   "href": "places/free-space-quantum-links.html",
+   "title": "Free-space quantum links",
+   "kind": "place",
+   "id": "free-space-quantum-links"
+  },
+  {
+   "href": "places/fubini-study-geometry.html",
+   "title": "Fubini–Study metric",
+   "kind": "place",
+   "id": "fubini-study-geometry"
+  },
+  {
+   "href": "places/fuchs-van-de-graaf-inequalities.html",
+   "title": "Fuchs–van de Graaf inequalities",
+   "kind": "place",
+   "id": "fuchs-van-de-graaf-inequalities"
+  },
+  {
+   "href": "places/fusion-based-quantum-computing.html",
+   "title": "Fusion-based quantum computing",
+   "kind": "place",
+   "id": "fusion-based-quantum-computing"
+  },
+  {
+   "href": "places/gamow-tunnelling-factor.html",
+   "title": "Gamow's alpha-decay law",
+   "kind": "place",
+   "id": "gamow-tunnelling-factor"
+  },
+  {
+   "href": "places/gap-undecidable.html",
+   "title": "Undecidability of the spectral gap",
+   "kind": "place",
+   "id": "gap-undecidable"
+  },
+  {
+   "href": "places/gate-count-lower-bound.html",
+   "title": "Most unitaries need exponentially many gates",
+   "kind": "place",
+   "id": "gate-count-lower-bound"
+  },
+  {
+   "href": "places/gate-decomposition.html",
+   "title": "Gate decomposition",
+   "kind": "place",
+   "id": "gate-decomposition"
+  },
+  {
+   "href": "places/gate-set-tomography.html",
+   "title": "Gate-set tomography",
+   "kind": "place",
+   "id": "gate-set-tomography"
+  },
+  {
+   "href": "places/gate-teleportation-choi.html",
+   "title": "Channel simulation by teleportation",
+   "kind": "place",
+   "id": "gate-teleportation-choi"
+  },
+  {
+   "href": "places/gauge-symmetry.html",
+   "title": "Gauge symmetry",
+   "kind": "place",
+   "id": "gauge-symmetry"
+  },
+  {
+   "href": "places/gaussian-ensembles.html",
+   "title": "Gaussian ensembles",
+   "kind": "place",
+   "id": "gaussian-ensembles"
+  },
+  {
+   "href": "places/gaussian-optimality-cvqkd.html",
+   "title": "Optimality of Gaussian attacks",
+   "kind": "place",
+   "id": "gaussian-optimality-cvqkd"
+  },
+  {
+   "href": "places/gaussian-simulability.html",
+   "title": "Gaussian operations are classically simulable",
+   "kind": "place",
+   "id": "gaussian-simulability"
+  },
+  {
+   "href": "places/gaussian-states.html",
+   "title": "Gaussian states",
+   "kind": "place",
+   "id": "gaussian-states"
+  },
+  {
+   "href": "places/gell-mann-hartle-decoherence-functional.html",
+   "title": "Consistency condition",
+   "kind": "place",
+   "id": "gell-mann-hartle-decoherence-functional"
+  },
+  {
+   "href": "places/gell-mann-low-theorem.html",
+   "title": "Gell-Mann–Low theorem",
+   "kind": "place",
+   "id": "gell-mann-low-theorem"
+  },
+  {
+   "href": "places/generalized-pauli-constraints.html",
+   "title": "Generalised Pauli constraints",
+   "kind": "place",
+   "id": "generalized-pauli-constraints"
+  },
+  {
+   "href": "places/generalized-probabilistic-theories.html",
+   "title": "Generalized probabilistic theories",
+   "kind": "place",
+   "id": "generalized-probabilistic-theories"
+  },
+  {
+   "href": "places/generalized-second-law.html",
+   "title": "Generalized second law",
+   "kind": "place",
+   "id": "generalized-second-law"
+  },
+  {
+   "href": "places/ghost-imaging.html",
+   "title": "Ghost imaging",
+   "kind": "place",
+   "id": "ghost-imaging"
+  },
+  {
+   "href": "places/ghz-states.html",
+   "title": "GHZ states",
+   "kind": "place",
+   "id": "ghz-states"
+  },
+  {
+   "href": "places/ghz-theorem.html",
+   "title": "GHZ theorem",
+   "kind": "place",
+   "id": "ghz-theorem"
+  },
+  {
+   "href": "places/gibbs-preserving-maps.html",
+   "title": "Gibbs-preserving maps",
+   "kind": "place",
+   "id": "gibbs-preserving-maps"
+  },
+  {
+   "href": "places/gibbs-variational-principle.html",
+   "title": "Gibbs variational principle",
+   "kind": "place",
+   "id": "gibbs-variational-principle"
+  },
+  {
+   "href": "places/ginzburg-criterion.html",
+   "title": "Ginzburg criterion",
+   "kind": "place",
+   "id": "ginzburg-criterion"
+  },
+  {
+   "href": "places/gisin-nonlinear-signalling.html",
+   "title": "Nonlinear evolution permits signalling",
+   "kind": "place",
+   "id": "gisin-nonlinear-signalling"
+  },
+  {
+   "href": "places/gisin-theorem.html",
+   "title": "Every pure entangled state violates a Bell inequality",
+   "kind": "place",
+   "id": "gisin-theorem"
+  },
+  {
+   "href": "places/gkls-theorem.html",
+   "title": "GKSL theorem",
+   "kind": "place",
+   "id": "gkls-theorem"
+  },
+  {
+   "href": "places/gkp-codes.html",
+   "title": "GKP codes",
+   "kind": "place",
+   "id": "gkp-codes"
+  },
+  {
+   "href": "places/gkp-displacement-correction.html",
+   "title": "GKP code corrects small shifts",
+   "kind": "place",
+   "id": "gkp-displacement-correction"
+  },
+  {
+   "href": "places/glauber-sudarshan-p.html",
+   "title": "Glauber–Sudarshan representation",
+   "kind": "place",
+   "id": "glauber-sudarshan-p"
+  },
+  {
+   "href": "places/gleasons-theorem.html",
+   "title": "Gleason's theorem",
+   "kind": "place",
+   "id": "gleasons-theorem"
+  },
+  {
+   "href": "places/gllp-security.html",
+   "title": "GLLP security with imperfect devices",
+   "kind": "place",
+   "id": "gllp-security"
+  },
+  {
+   "href": "places/glued-trees-speedup.html",
+   "title": "Exponential speed-up by quantum walk",
+   "kind": "place",
+   "id": "glued-trees-speedup"
+  },
+  {
+   "href": "places/gnvw-index.html",
+   "title": "Index of one-dimensional QCA",
+   "kind": "place",
+   "id": "gnvw-index"
+  },
+  {
+   "href": "places/golden-rule-rate.html",
+   "title": "Golden-rule transition rate",
+   "kind": "place",
+   "id": "golden-rule-rate"
+  },
+  {
+   "href": "places/goldstone-theorem.html",
+   "title": "Goldstone's theorem",
+   "kind": "place",
+   "id": "goldstone-theorem"
+  },
+  {
+   "href": "places/good-qldpc-codes.html",
+   "title": "Good quantum LDPC codes",
+   "kind": "place",
+   "id": "good-qldpc-codes"
+  },
+  {
+   "href": "places/good-quantum-codes-exist.html",
+   "title": "Good quantum codes exist",
+   "kind": "place",
+   "id": "good-quantum-codes-exist"
+  },
+  {
+   "href": "places/gottesman-chuang-gate-teleportation.html",
+   "title": "Gate teleportation",
+   "kind": "place",
+   "id": "gottesman-chuang-gate-teleportation"
+  },
+  {
+   "href": "places/gottesman-chuang-signatures.html",
+   "title": "Quantum one-time signatures",
+   "kind": "place",
+   "id": "gottesman-chuang-signatures"
+  },
+  {
+   "href": "places/gottesman-knill-theorem.html",
+   "title": "Gottesman–Knill theorem",
+   "kind": "place",
+   "id": "gottesman-knill-theorem"
+  },
+  {
+   "href": "places/gram-schmidt-process.html",
+   "title": "Gram–Schmidt process",
+   "kind": "place",
+   "id": "gram-schmidt-process"
+  },
+  {
+   "href": "places/graph-states.html",
+   "title": "Graph states",
+   "kind": "place",
+   "id": "graph-states"
+  },
+  {
+   "href": "places/gravitationally-mediated-entanglement.html",
+   "title": "Gravitationally mediated entanglement",
+   "kind": "place",
+   "id": "gravitationally-mediated-entanglement"
+  },
+  {
+   "href": "places/gravity-gradiometry.html",
+   "title": "Gravity gradiometry",
+   "kind": "place",
+   "id": "gravity-gradiometry"
+  },
+  {
+   "href": "places/grover-search-theorem.html",
+   "title": "Grover search",
+   "kind": "place",
+   "id": "grover-search-theorem"
+  },
+  {
+   "href": "places/grovers-algorithm.html",
+   "title": "Grover’s algorithm",
+   "kind": "place",
+   "id": "grovers-algorithm"
+  },
+  {
+   "href": "places/grw-collapse.html",
+   "title": "GRW spontaneous localization",
+   "kind": "place",
+   "id": "grw-collapse"
+  },
+  {
+   "href": "places/gst-below-threshold.html",
+   "title": "Gates below a rigorous threshold",
+   "kind": "place",
+   "id": "gst-below-threshold"
+  },
+  {
+   "href": "places/gurvits-separability-np-hard.html",
+   "title": "Separability is NP-hard",
+   "kind": "place",
+   "id": "gurvits-separability-np-hard"
+  },
+  {
+   "href": "places/haag-theorem.html",
+   "title": "Haag's theorem",
+   "kind": "place",
+   "id": "haag-theorem"
+  },
+  {
+   "href": "places/haah-local-simulation.html",
+   "title": "Simulating lattice dynamics in nearly linear volume–time",
+   "kind": "place",
+   "id": "haah-local-simulation"
+  },
+  {
+   "href": "places/haahs-cubic-code.html",
+   "title": "Haah's cubic code",
+   "kind": "place",
+   "id": "haahs-cubic-code"
+  },
+  {
+   "href": "places/hadamard-gate.html",
+   "title": "Hadamard gate",
+   "kind": "place",
+   "id": "hadamard-gate"
+  },
+  {
+   "href": "places/hahn-spin-echo.html",
+   "title": "Spin echo",
+   "kind": "place",
+   "id": "hahn-spin-echo"
+  },
+  {
+   "href": "places/haldane-conjecture.html",
+   "title": "Haldane gap",
+   "kind": "place",
+   "id": "haldane-conjecture"
+  },
+  {
+   "href": "places/hallgren-pell.html",
+   "title": "Hallgren’s algorithm for Pell’s equation",
+   "kind": "place",
+   "id": "hallgren-pell"
+  },
+  {
+   "href": "places/hamiltonian.html",
+   "title": "Hamiltonian",
+   "kind": "place",
+   "id": "hamiltonian"
+  },
+  {
+   "href": "places/hamiltonian-learning.html",
+   "title": "Hamiltonian learning",
+   "kind": "place",
+   "id": "hamiltonian-learning"
+  },
+  {
+   "href": "places/hamiltonian-simulation.html",
+   "title": "Hamiltonian simulation",
+   "kind": "place",
+   "id": "hamiltonian-simulation"
+  },
+  {
+   "href": "places/hardware-platforms.html",
+   "title": "Hardware platforms",
+   "kind": "place",
+   "id": "hardware-platforms"
+  },
+  {
+   "href": "places/hardy-five-axioms.html",
+   "title": "Hardy's reconstruction",
+   "kind": "place",
+   "id": "hardy-five-axioms"
+  },
+  {
+   "href": "places/hardy-littlewood-polya.html",
+   "title": "Hardy–Littlewood–Pólya theorem",
+   "kind": "place",
+   "id": "hardy-littlewood-polya"
+  },
+  {
+   "href": "places/hartreefock-method.html",
+   "title": "Hartree–Fock method",
+   "kind": "place",
+   "id": "hartreefock-method"
+  },
+  {
+   "href": "places/hash-based-signatures.html",
+   "title": "Hash-based signatures",
+   "kind": "place",
+   "id": "hash-based-signatures"
+  },
+  {
+   "href": "places/hashing-bound.html",
+   "title": "Hashing bound",
+   "kind": "place",
+   "id": "hashing-bound"
+  },
+  {
+   "href": "places/hastings-1d-area-law.html",
+   "title": "Hastings' area law in one dimension",
+   "kind": "place",
+   "id": "hastings-1d-area-law"
+  },
+  {
+   "href": "places/hastings-superadditivity.html",
+   "title": "Hastings' counterexample to additivity",
+   "kind": "place",
+   "id": "hastings-superadditivity"
+  },
+  {
+   "href": "places/hawking-radiation.html",
+   "title": "Hawking radiation",
+   "kind": "place",
+   "id": "hawking-radiation"
+  },
+  {
+   "href": "places/hawking-temperature.html",
+   "title": "Hawking temperature",
+   "kind": "place",
+   "id": "hawking-temperature"
+  },
+  {
+   "href": "places/hayden-preskill-mirror.html",
+   "title": "Hayden–Preskill decoding",
+   "kind": "place",
+   "id": "hayden-preskill-mirror"
+  },
+  {
+   "href": "places/hbt-antibunching.html",
+   "title": "Antibunching certifies single photons",
+   "kind": "place",
+   "id": "hbt-antibunching"
+  },
+  {
+   "href": "places/heavy-hex-code.html",
+   "title": "Heavy-hexagon code",
+   "kind": "place",
+   "id": "heavy-hex-code"
+  },
+  {
+   "href": "places/heisenberg-equation-of-motion.html",
+   "title": "Heisenberg equation of motion",
+   "kind": "place",
+   "id": "heisenberg-equation-of-motion"
+  },
+  {
+   "href": "places/heisenberg-limit.html",
+   "title": "Heisenberg limit",
+   "kind": "place",
+   "id": "heisenberg-limit"
+  },
+  {
+   "href": "places/heisenberg-limited-hamiltonian-learning.html",
+   "title": "Heisenberg-limited Hamiltonian learning",
+   "kind": "place",
+   "id": "heisenberg-limited-hamiltonian-learning"
+  },
+  {
+   "href": "places/heisenberg-model.html",
+   "title": "Heisenberg model",
+   "kind": "place",
+   "id": "heisenberg-model"
+  },
+  {
+   "href": "places/heisenberg-picture.html",
+   "title": "Heisenberg picture",
+   "kind": "place",
+   "id": "heisenberg-picture"
+  },
+  {
+   "href": "places/heisenberg-scaling-noon.html",
+   "title": "Heisenberg scaling with entangled probes",
+   "kind": "place",
+   "id": "heisenberg-scaling-noon"
+  },
+  {
+   "href": "places/hellmann-feynman-theorem.html",
+   "title": "Hellmann–Feynman theorem",
+   "kind": "place",
+   "id": "hellmann-feynman-theorem"
+  },
+  {
+   "href": "places/helstrom-holevo-bound.html",
+   "title": "Helstrom–Holevo bound",
+   "kind": "place",
+   "id": "helstrom-holevo-bound"
+  },
+  {
+   "href": "places/heralded-entanglement-generation.html",
+   "title": "Heralded entanglement generation",
+   "kind": "place",
+   "id": "heralded-entanglement-generation"
+  },
+  {
+   "href": "places/hermitian-operators.html",
+   "title": "Hermitian operators",
+   "kind": "place",
+   "id": "hermitian-operators"
+  },
+  {
+   "href": "places/hhl-algorithm.html",
+   "title": "HHL algorithm",
+   "kind": "place",
+   "id": "hhl-algorithm"
+  },
+  {
+   "href": "places/hhl-theorem.html",
+   "title": "HHL linear-system algorithm",
+   "kind": "place",
+   "id": "hhl-theorem"
+  },
+  {
+   "href": "places/hidden-shift-problem.html",
+   "title": "Hidden shift problem",
+   "kind": "place",
+   "id": "hidden-shift-problem"
+  },
+  {
+   "href": "places/hidden-subgroup-problem.html",
+   "title": "Hidden subgroup problem",
+   "kind": "place",
+   "id": "hidden-subgroup-problem"
+  },
+  {
+   "href": "places/higgs-mechanism.html",
+   "title": "Higgs mechanism",
+   "kind": "place",
+   "id": "higgs-mechanism"
+  },
+  {
+   "href": "places/hilbert-space.html",
+   "title": "Hilbert space",
+   "kind": "place",
+   "id": "hilbert-space"
+  },
+  {
+   "href": "places/history-state-construction.html",
+   "title": "Feynman–Kitaev history state",
+   "kind": "place",
+   "id": "history-state-construction"
+  },
+  {
+   "href": "places/hohenberg-kohn-theorem.html",
+   "title": "Hohenberg–Kohn theorems",
+   "kind": "place",
+   "id": "hohenberg-kohn-theorem"
+  },
+  {
+   "href": "places/holevo-bound.html",
+   "title": "Holevo bound",
+   "kind": "place",
+   "id": "holevo-bound"
+  },
+  {
+   "href": "places/holographic-codes.html",
+   "title": "Holographic codes",
+   "kind": "place",
+   "id": "holographic-codes"
+  },
+  {
+   "href": "places/holographic-principle.html",
+   "title": "Holographic principle",
+   "kind": "place",
+   "id": "holographic-principle"
+  },
+  {
+   "href": "places/holonomic-quantum-computation.html",
+   "title": "Holonomic quantum computation",
+   "kind": "place",
+   "id": "holonomic-quantum-computation"
+  },
+  {
+   "href": "places/holonomic-universality.html",
+   "title": "Holonomies are universal",
+   "kind": "place",
+   "id": "holonomic-universality"
+  },
+  {
+   "href": "places/hom-dip.html",
+   "title": "Hong–Ou–Mandel dip",
+   "kind": "place",
+   "id": "hom-dip"
+  },
+  {
+   "href": "places/homodyne-detection.html",
+   "title": "Homodyne detection",
+   "kind": "place",
+   "id": "homodyne-detection"
+  },
+  {
+   "href": "places/honeycomb-code.html",
+   "title": "Honeycomb code",
+   "kind": "place",
+   "id": "honeycomb-code"
+  },
+  {
+   "href": "places/hongoumandel-effect.html",
+   "title": "Hong–Ou–Mandel effect",
+   "kind": "place",
+   "id": "hongoumandel-effect"
+  },
+  {
+   "href": "places/hsw-theorem.html",
+   "title": "Holevo–Schumacher–Westmoreland theorem",
+   "kind": "place",
+   "id": "hsw-theorem"
+  },
+  {
+   "href": "places/huang-learning-advantage.html",
+   "title": "Exponential advantage in learning from experiments",
+   "kind": "place",
+   "id": "huang-learning-advantage"
+  },
+  {
+   "href": "places/huang-sensitivity.html",
+   "title": "Sensitivity theorem",
+   "kind": "place",
+   "id": "huang-sensitivity"
+  },
+  {
+   "href": "places/hubbard-model.html",
+   "title": "Hubbard model",
+   "kind": "place",
+   "id": "hubbard-model"
+  },
+  {
+   "href": "places/huckel-method.html",
+   "title": "Hückel method",
+   "kind": "place",
+   "id": "huckel-method"
+  },
+  {
+   "href": "places/hudson-theorem.html",
+   "title": "Hudson's theorem",
+   "kind": "place",
+   "id": "hudson-theorem"
+  },
+  {
+   "href": "places/hybrid-algorithms.html",
+   "title": "Hybrid algorithms",
+   "kind": "place",
+   "id": "hybrid-algorithms"
+  },
+  {
+   "href": "places/hydrogen-atom.html",
+   "title": "Hydrogen atom",
+   "kind": "place",
+   "id": "hydrogen-atom"
+  },
+  {
+   "href": "places/hydrogen-so4-degeneracy.html",
+   "title": "Hidden SO(4) symmetry of hydrogen",
+   "kind": "place",
+   "id": "hydrogen-so4-degeneracy"
+  },
+  {
+   "href": "places/hypergraph-product-codes.html",
+   "title": "Hypergraph product codes",
+   "kind": "place",
+   "id": "hypergraph-product-codes"
+  },
+  {
+   "href": "places/hypothesis-testing-relative-entropy.html",
+   "title": "Hypothesis-testing relative entropy",
+   "kind": "place",
+   "id": "hypothesis-testing-relative-entropy"
+  },
+  {
+   "href": "places/identical-particles.html",
+   "title": "Identical particles",
+   "kind": "place",
+   "id": "identical-particles"
+  },
+  {
+   "href": "places/imbrie-mbl-proof.html",
+   "title": "Many-body localization in one dimension",
+   "kind": "place",
+   "id": "imbrie-mbl-proof"
+  },
+  {
+   "href": "places/incoherent-operations.html",
+   "title": "Incoherent operations",
+   "kind": "place",
+   "id": "incoherent-operations"
+  },
+  {
+   "href": "places/indefinite-causal-order.html",
+   "title": "Indefinite causal order",
+   "kind": "place",
+   "id": "indefinite-causal-order"
+  },
+  {
+   "href": "places/information-causality.html",
+   "title": "Information causality",
+   "kind": "place",
+   "id": "information-causality"
+  },
+  {
+   "href": "places/information-disturbance-tradeoff.html",
+   "title": "Information gain implies disturbance",
+   "kind": "place",
+   "id": "information-disturbance-tradeoff"
+  },
+  {
+   "href": "places/information-measures.html",
+   "title": "Information measures",
+   "kind": "place",
+   "id": "information-measures"
+  },
+  {
+   "href": "places/information-protocols.html",
+   "title": "Information protocols",
+   "kind": "place",
+   "id": "information-protocols"
+  },
+  {
+   "href": "places/informational-derivation-of-quantum-theory.html",
+   "title": "Informational derivation of quantum theory",
+   "kind": "place",
+   "id": "informational-derivation-of-quantum-theory"
+  },
+  {
+   "href": "places/inner-product.html",
+   "title": "Inner product",
+   "kind": "place",
+   "id": "inner-product"
+  },
+  {
+   "href": "places/integrated-quantum-photonics.html",
+   "title": "Integrated quantum photonics",
+   "kind": "place",
+   "id": "integrated-quantum-photonics"
+  },
+  {
+   "href": "places/interaction-free-measurement.html",
+   "title": "Interaction-free measurement",
+   "kind": "place",
+   "id": "interaction-free-measurement"
+  },
+  {
+   "href": "places/interaction-picture.html",
+   "title": "Interaction picture",
+   "kind": "place",
+   "id": "interaction-picture"
+  },
+  {
+   "href": "places/interleaved-randomized-benchmarking.html",
+   "title": "Interleaved randomized benchmarking",
+   "kind": "place",
+   "id": "interleaved-randomized-benchmarking"
+  },
+  {
+   "href": "places/interpretations.html",
+   "title": "Interpretations",
+   "kind": "place",
+   "id": "interpretations"
+  },
+  {
+   "href": "places/ising-model.html",
+   "title": "Ising model",
+   "kind": "place",
+   "id": "ising-model"
+  },
+  {
+   "href": "places/island-formula.html",
+   "title": "Island formula",
+   "kind": "place",
+   "id": "island-formula"
+  },
+  {
+   "href": "places/isogeny-based-cryptography.html",
+   "title": "Isogeny-based cryptography",
+   "kind": "place",
+   "id": "isogeny-based-cryptography"
+  },
+  {
+   "href": "places/jarzynski-equality.html",
+   "title": "Jarzynski equality",
+   "kind": "place",
+   "id": "jarzynski-equality"
+  },
+  {
+   "href": "places/jaynes-cummings-model.html",
+   "title": "Jaynes–Cummings model",
+   "kind": "place",
+   "id": "jaynes-cummings-model"
+  },
+  {
+   "href": "places/jonathan-plenio-catalysis.html",
+   "title": "Entanglement catalysis",
+   "kind": "place",
+   "id": "jonathan-plenio-catalysis"
+  },
+  {
+   "href": "places/jones-polynomial-algorithm.html",
+   "title": "Approximating the Jones polynomial",
+   "kind": "place",
+   "id": "jones-polynomial-algorithm"
+  },
+  {
+   "href": "places/jordan-wigner-transformation.html",
+   "title": "Jordan–Wigner transformation",
+   "kind": "place",
+   "id": "jordan-wigner-transformation"
+  },
+  {
+   "href": "places/josephson-effect.html",
+   "title": "Josephson effect",
+   "kind": "place",
+   "id": "josephson-effect"
+  },
+  {
+   "href": "places/josephson-parametric-amplifiers.html",
+   "title": "Josephson parametric amplifiers",
+   "kind": "place",
+   "id": "josephson-parametric-amplifiers"
+  },
+  {
+   "href": "places/josephson-relations.html",
+   "title": "Josephson relations",
+   "kind": "place",
+   "id": "josephson-relations"
+  },
+  {
+   "href": "places/kane-mele-z2.html",
+   "title": "Z2 invariant of time-reversal-invariant insulators",
+   "kind": "place",
+   "id": "kane-mele-z2"
+  },
+  {
+   "href": "places/kato-cusp-condition.html",
+   "title": "Kato cusp condition",
+   "kind": "place",
+   "id": "kato-cusp-condition"
+  },
+  {
+   "href": "places/kato-perturbation-convergence.html",
+   "title": "Convergence of perturbation series",
+   "kind": "place",
+   "id": "kato-perturbation-convergence"
+  },
+  {
+   "href": "places/kato-rellich-theorem.html",
+   "title": "Kato–Rellich theorem",
+   "kind": "place",
+   "id": "kato-rellich-theorem"
+  },
+  {
+   "href": "places/kernel-and-range.html",
+   "title": "Kernel and range",
+   "kind": "place",
+   "id": "kernel-and-range"
+  },
+  {
+   "href": "places/kernel-exponential-concentration.html",
+   "title": "Exponential concentration of quantum kernels",
+   "kind": "place",
+   "id": "kernel-exponential-concentration"
+  },
+  {
+   "href": "places/kesten-critical-probability.html",
+   "title": "Kesten's theorem",
+   "kind": "place",
+   "id": "kesten-critical-probability"
+  },
+  {
+   "href": "places/kibble-zurek-scaling.html",
+   "title": "Kibble–Zurek mechanism",
+   "kind": "place",
+   "id": "kibble-zurek-scaling"
+  },
+  {
+   "href": "places/king-depolarizing-additivity.html",
+   "title": "Capacity of the depolarizing channel",
+   "kind": "place",
+   "id": "king-depolarizing-additivity"
+  },
+  {
+   "href": "places/kitaev-chain.html",
+   "title": "Kitaev chain",
+   "kind": "place",
+   "id": "kitaev-chain"
+  },
+  {
+   "href": "places/kitaev-honeycomb.html",
+   "title": "Kitaev's honeycomb model",
+   "kind": "place",
+   "id": "kitaev-honeycomb"
+  },
+  {
+   "href": "places/kitaev-honeycomb-model.html",
+   "title": "Kitaev honeycomb model",
+   "kind": "place",
+   "id": "kitaev-honeycomb-model"
+  },
+  {
+   "href": "places/kitaev-local-hamiltonian-qma-complete.html",
+   "title": "Local Hamiltonian is QMA-complete",
+   "kind": "place",
+   "id": "kitaev-local-hamiltonian-qma-complete"
+  },
+  {
+   "href": "places/kitaev-phase-estimation.html",
+   "title": "Phase estimation accuracy",
+   "kind": "place",
+   "id": "kitaev-phase-estimation"
+  },
+  {
+   "href": "places/kitaev-preskill-topological-entropy.html",
+   "title": "Topological entanglement entropy",
+   "kind": "place",
+   "id": "kitaev-preskill-topological-entropy"
+  },
+  {
+   "href": "places/klein-inequality.html",
+   "title": "Klein's inequality",
+   "kind": "place",
+   "id": "klein-inequality"
+  },
+  {
+   "href": "places/klm-scheme.html",
+   "title": "KLM theorem",
+   "kind": "place",
+   "id": "klm-scheme"
+  },
+  {
+   "href": "places/knill-laflamme-conditions.html",
+   "title": "Knill–Laflamme conditions",
+   "kind": "place",
+   "id": "knill-laflamme-conditions"
+  },
+  {
+   "href": "places/knill-laflamme-theorem.html",
+   "title": "Knill–Laflamme theorem",
+   "kind": "place",
+   "id": "knill-laflamme-theorem"
+  },
+  {
+   "href": "places/knill-postselected-threshold.html",
+   "title": "Knill’s postselected threshold",
+   "kind": "place",
+   "id": "knill-postselected-threshold"
+  },
+  {
+   "href": "places/kochenspecker-theorem.html",
+   "title": "Kochen–Specker theorem",
+   "kind": "place",
+   "id": "kochenspecker-theorem"
+  },
+  {
+   "href": "places/kogut-susskind-hamiltonian.html",
+   "title": "Kogut–Susskind Hamiltonian",
+   "kind": "place",
+   "id": "kogut-susskind-hamiltonian"
+  },
+  {
+   "href": "places/kohn-sham-equations.html",
+   "title": "Kohn–Sham equations",
+   "kind": "place",
+   "id": "kohn-sham-equations"
+  },
+  {
+   "href": "places/kohn-wannier-localization.html",
+   "title": "Exponentially localized Wannier functions",
+   "kind": "place",
+   "id": "kohn-wannier-localization"
+  },
+  {
+   "href": "places/koopmans-theorem.html",
+   "title": "Koopmans' theorem",
+   "kind": "place",
+   "id": "koopmans-theorem"
+  },
+  {
+   "href": "places/kosterlitz-thouless.html",
+   "title": "Berezinskii–Kosterlitz–Thouless transition",
+   "kind": "place",
+   "id": "kosterlitz-thouless"
+  },
+  {
+   "href": "places/kramers-theorem.html",
+   "title": "Kramers' theorem",
+   "kind": "place",
+   "id": "kramers-theorem"
+  },
+  {
+   "href": "places/kramers-wannier-duality.html",
+   "title": "Kramers–Wannier duality",
+   "kind": "place",
+   "id": "kramers-wannier-duality"
+  },
+  {
+   "href": "places/kraus-freedom.html",
+   "title": "Unitary freedom in the Kraus representation",
+   "kind": "place",
+   "id": "kraus-freedom"
+  },
+  {
+   "href": "places/kraus-operators.html",
+   "title": "Kraus operators",
+   "kind": "place",
+   "id": "kraus-operators"
+  },
+  {
+   "href": "places/kuperberg-dihedral.html",
+   "title": "Kuperberg's dihedral algorithm",
+   "kind": "place",
+   "id": "kuperberg-dihedral"
+  },
+  {
+   "href": "places/kwiat-polarization-source.html",
+   "title": "Polarisation-entangled pairs from crossed cones",
+   "kind": "place",
+   "id": "kwiat-polarization-source"
+  },
+  {
+   "href": "places/landau-criterion.html",
+   "title": "Landau's criterion",
+   "kind": "place",
+   "id": "landau-criterion"
+  },
+  {
+   "href": "places/landau-parameters.html",
+   "title": "Landau parameters",
+   "kind": "place",
+   "id": "landau-parameters"
+  },
+  {
+   "href": "places/landau-quasiparticle-lifetime.html",
+   "title": "Quasiparticle lifetime in a Fermi liquid",
+   "kind": "place",
+   "id": "landau-quasiparticle-lifetime"
+  },
+  {
+   "href": "places/landau-theory-of-phase-transitions.html",
+   "title": "Landau theory of phase transitions",
+   "kind": "place",
+   "id": "landau-theory-of-phase-transitions"
+  },
+  {
+   "href": "places/landau-zener-transitions.html",
+   "title": "Landau–Zener transitions",
+   "kind": "place",
+   "id": "landau-zener-transitions"
+  },
+  {
+   "href": "places/landauer-principle.html",
+   "title": "Landauer principle",
+   "kind": "place",
+   "id": "landauer-principle"
+  },
+  {
+   "href": "places/laser.html",
+   "title": "Laser",
+   "kind": "place",
+   "id": "laser"
+  },
+  {
+   "href": "places/laser-cooling.html",
+   "title": "Laser cooling",
+   "kind": "place",
+   "id": "laser-cooling"
+  },
+  {
+   "href": "places/lattice-gauge-theory.html",
+   "title": "Lattice gauge theory",
+   "kind": "place",
+   "id": "lattice-gauge-theory"
+  },
+  {
+   "href": "places/lattice-problems.html",
+   "title": "Lattice problems",
+   "kind": "place",
+   "id": "lattice-problems"
+  },
+  {
+   "href": "places/lattice-qcd.html",
+   "title": "Lattice QCD",
+   "kind": "place",
+   "id": "lattice-qcd"
+  },
+  {
+   "href": "places/lattice-surgery.html",
+   "title": "Lattice surgery",
+   "kind": "place",
+   "id": "lattice-surgery"
+  },
+  {
+   "href": "places/lattice-surgery-cnot.html",
+   "title": "CNOT by lattice surgery",
+   "kind": "place",
+   "id": "lattice-surgery-cnot"
+  },
+  {
+   "href": "places/laughlin-gauge-argument.html",
+   "title": "Laughlin's gauge argument",
+   "kind": "place",
+   "id": "laughlin-gauge-argument"
+  },
+  {
+   "href": "places/laughlin-wavefunction.html",
+   "title": "Laughlin wavefunction",
+   "kind": "place",
+   "id": "laughlin-wavefunction"
+  },
+  {
+   "href": "places/lcu-lemma.html",
+   "title": "Linear combination of unitaries",
+   "kind": "place",
+   "id": "lcu-lemma"
+  },
+  {
+   "href": "places/leakage.html",
+   "title": "Leakage",
+   "kind": "place",
+   "id": "leakage"
+  },
+  {
+   "href": "places/learning-from-gibbs-states.html",
+   "title": "Learning a Hamiltonian from its thermal state",
+   "kind": "place",
+   "id": "learning-from-gibbs-states"
+  },
+  {
+   "href": "places/leftover-hash-lemma.html",
+   "title": "Leftover hash lemma against quantum adversaries",
+   "kind": "place",
+   "id": "leftover-hash-lemma"
+  },
+  {
+   "href": "places/leggett-garg-inequalities.html",
+   "title": "Leggett–Garg inequalities",
+   "kind": "place",
+   "id": "leggett-garg-inequalities"
+  },
+  {
+   "href": "places/leggett-garg-inequality.html",
+   "title": "Leggett–Garg inequality",
+   "kind": "place",
+   "id": "leggett-garg-inequality"
+  },
+  {
+   "href": "places/level-spacing-statistics.html",
+   "title": "Level spacing statistics",
+   "kind": "place",
+   "id": "level-spacing-statistics"
+  },
+  {
+   "href": "places/levinson-theorem.html",
+   "title": "Levinson's theorem",
+   "kind": "place",
+   "id": "levinson-theorem"
+  },
+  {
+   "href": "places/levitated-optomechanics.html",
+   "title": "Levitated optomechanics",
+   "kind": "place",
+   "id": "levitated-optomechanics"
+  },
+  {
+   "href": "places/lieb-concavity-theorem.html",
+   "title": "Lieb's concavity theorem",
+   "kind": "place",
+   "id": "lieb-concavity-theorem"
+  },
+  {
+   "href": "places/lieb-ferrimagnetism-theorem.html",
+   "title": "Lieb's theorem for the Hubbard model",
+   "kind": "place",
+   "id": "lieb-ferrimagnetism-theorem"
+  },
+  {
+   "href": "places/lieb-robinson-bounds.html",
+   "title": "Lieb–Robinson bounds",
+   "kind": "place",
+   "id": "lieb-robinson-bounds"
+  },
+  {
+   "href": "places/lieb-robinson-theorem.html",
+   "title": "Lieb–Robinson theorem",
+   "kind": "place",
+   "id": "lieb-robinson-theorem"
+  },
+  {
+   "href": "places/lieb-schultz-mattis-theorem.html",
+   "title": "Lieb–Schultz–Mattis theorem",
+   "kind": "place",
+   "id": "lieb-schultz-mattis-theorem"
+  },
+  {
+   "href": "places/lieb-thirring-inequality.html",
+   "title": "Lieb–Thirring inequality",
+   "kind": "place",
+   "id": "lieb-thirring-inequality"
+  },
+  {
+   "href": "places/lieb-wu-1d-hubbard.html",
+   "title": "Exact solution of the 1D Hubbard model",
+   "kind": "place",
+   "id": "lieb-wu-1d-hubbard"
+  },
+  {
+   "href": "places/lifted-product-codes.html",
+   "title": "Lifted product codes",
+   "kind": "place",
+   "id": "lifted-product-codes"
+  },
+  {
+   "href": "places/lindblad-equation.html",
+   "title": "Lindblad equation",
+   "kind": "place",
+   "id": "lindblad-equation"
+  },
+  {
+   "href": "places/linear-odes-polylog-precision.html",
+   "title": "Linear differential equations with polylogarithmic precision cost",
+   "kind": "place",
+   "id": "linear-odes-polylog-precision"
+  },
+  {
+   "href": "places/linear-operators.html",
+   "title": "Linear operators",
+   "kind": "place",
+   "id": "linear-operators"
+  },
+  {
+   "href": "places/linear-optical-bell-measurement.html",
+   "title": "Linear-optical Bell measurement",
+   "kind": "place",
+   "id": "linear-optical-bell-measurement"
+  },
+  {
+   "href": "places/linear-optical-quantum-computing.html",
+   "title": "Linear optical quantum computing",
+   "kind": "place",
+   "id": "linear-optical-quantum-computing"
+  },
+  {
+   "href": "places/linear-types-for-qubits.html",
+   "title": "Linear types for qubits",
+   "kind": "place",
+   "id": "linear-types-for-qubits"
+  },
+  {
+   "href": "places/linked-cluster-theorem.html",
+   "title": "Linked-cluster theorem",
+   "kind": "place",
+   "id": "linked-cluster-theorem"
+  },
+  {
+   "href": "places/litinski-distillation-cost.html",
+   "title": "Distillation is cheaper than assumed",
+   "kind": "place",
+   "id": "litinski-distillation-cost"
+  },
+  {
+   "href": "places/lloyd-local-simulation.html",
+   "title": "Efficient simulation of local Hamiltonians",
+   "kind": "place",
+   "id": "lloyd-local-simulation"
+  },
+  {
+   "href": "places/lloyd-quantum-illumination.html",
+   "title": "Quantum illumination advantage",
+   "kind": "place",
+   "id": "lloyd-quantum-illumination"
+  },
+  {
+   "href": "places/local-complementation-theorem.html",
+   "title": "Stabilizer states are graph states",
+   "kind": "place",
+   "id": "local-complementation-theorem"
+  },
+  {
+   "href": "places/local-operations-and-classical-communication.html",
+   "title": "Local operations and classical communication",
+   "kind": "place",
+   "id": "local-operations-and-classical-communication"
+  },
+  {
+   "href": "places/local-tomography.html",
+   "title": "Local tomography",
+   "kind": "place",
+   "id": "local-tomography"
+  },
+  {
+   "href": "places/locc-bennett-nonlocality-without-entanglement.html",
+   "title": "Nonlocality without entanglement",
+   "kind": "place",
+   "id": "locc-bennett-nonlocality-without-entanglement"
+  },
+  {
+   "href": "places/logical-operators.html",
+   "title": "Logical operators",
+   "kind": "place",
+   "id": "logical-operators"
+  },
+  {
+   "href": "places/logical-qubits.html",
+   "title": "Logical qubits",
+   "kind": "place",
+   "id": "logical-qubits"
+  },
+  {
+   "href": "places/loop-quantum-gravity.html",
+   "title": "Loop quantum gravity",
+   "kind": "place",
+   "id": "loop-quantum-gravity"
+  },
+  {
+   "href": "places/loss-divincenzo-exchange-gate.html",
+   "title": "Loss–DiVincenzo exchange gate",
+   "kind": "place",
+   "id": "loss-divincenzo-exchange-gate"
+  },
+  {
+   "href": "places/lqg-area-spectrum.html",
+   "title": "Discrete area spectrum",
+   "kind": "place",
+   "id": "lqg-area-spectrum"
+  },
+  {
+   "href": "places/lsd-theorem.html",
+   "title": "Lloyd–Shor–Devetak theorem",
+   "kind": "place",
+   "id": "lsd-theorem"
+  },
+  {
+   "href": "places/lsm-hastings-oshikawa.html",
+   "title": "Spin liquids from Lieb–Schultz–Mattis",
+   "kind": "place",
+   "id": "lsm-hastings-oshikawa"
+  },
+  {
+   "href": "places/lsz-reduction.html",
+   "title": "LSZ reduction formula",
+   "kind": "place",
+   "id": "lsz-reduction"
+  },
+  {
+   "href": "places/luttinger-liquid-theorem.html",
+   "title": "Luttinger liquids",
+   "kind": "place",
+   "id": "luttinger-liquid-theorem"
+  },
+  {
+   "href": "places/luttinger-theorem.html",
+   "title": "Luttinger's theorem",
+   "kind": "place",
+   "id": "luttinger-theorem"
+  },
+  {
+   "href": "places/maassen-uffink-entropic-uncertainty.html",
+   "title": "Maassen–Uffink entropic uncertainty relation",
+   "kind": "place",
+   "id": "maassen-uffink-entropic-uncertainty"
+  },
+  {
+   "href": "places/magic-state-cultivation.html",
+   "title": "Magic-state cultivation",
+   "kind": "place",
+   "id": "magic-state-cultivation"
+  },
+  {
+   "href": "places/magic-state-distillation.html",
+   "title": "Magic-state distillation",
+   "kind": "place",
+   "id": "magic-state-distillation"
+  },
+  {
+   "href": "places/magic-states.html",
+   "title": "Magic states",
+   "kind": "place",
+   "id": "magic-states"
+  },
+  {
+   "href": "places/mahadev-classical-verification.html",
+   "title": "Classical verification of quantum computation",
+   "kind": "place",
+   "id": "mahadev-classical-verification"
+  },
+  {
+   "href": "places/majorana-braiding-clifford.html",
+   "title": "Majorana braiding gives Clifford gates only",
+   "kind": "place",
+   "id": "majorana-braiding-clifford"
+  },
+  {
+   "href": "places/majorana-nanowires.html",
+   "title": "Majorana nanowires",
+   "kind": "place",
+   "id": "majorana-nanowires"
+  },
+  {
+   "href": "places/majorana-zero-modes.html",
+   "title": "Majorana zero modes",
+   "kind": "place",
+   "id": "majorana-zero-modes"
+  },
+  {
+   "href": "places/majorization.html",
+   "title": "Majorization",
+   "kind": "place",
+   "id": "majorization"
+  },
+  {
+   "href": "places/maldacena-conjecture.html",
+   "title": "Maldacena's conjecture",
+   "kind": "place",
+   "id": "maldacena-conjecture"
+  },
+  {
+   "href": "places/mandelstam-tamm-bound.html",
+   "title": "Mandelstam–Tamm bound",
+   "kind": "place",
+   "id": "mandelstam-tamm-bound"
+  },
+  {
+   "href": "places/many-body-localization.html",
+   "title": "Many-body localization",
+   "kind": "place",
+   "id": "many-body-localization"
+  },
+  {
+   "href": "places/many-body-physics.html",
+   "title": "Many-body physics",
+   "kind": "place",
+   "id": "many-body-physics"
+  },
+  {
+   "href": "places/many-worlds-interpretation.html",
+   "title": "Many-worlds interpretation",
+   "kind": "place",
+   "id": "many-worlds-interpretation"
+  },
+  {
+   "href": "places/margolus-levitin-bound.html",
+   "title": "Margolus–Levitin bound",
+   "kind": "place",
+   "id": "margolus-levitin-bound"
+  },
+  {
+   "href": "places/markov-shi-treewidth.html",
+   "title": "Simulation by tensor contraction",
+   "kind": "place",
+   "id": "markov-shi-treewidth"
+  },
+  {
+   "href": "places/markovian-dynamics.html",
+   "title": "Markovian dynamics",
+   "kind": "place",
+   "id": "markovian-dynamics"
+  },
+  {
+   "href": "places/markovianity-np-hard.html",
+   "title": "Deciding Markovianity is NP-hard",
+   "kind": "place",
+   "id": "markovianity-np-hard"
+  },
+  {
+   "href": "places/marriott-watrous-amplification.html",
+   "title": "In-place error reduction for QMA",
+   "kind": "place",
+   "id": "marriott-watrous-amplification"
+  },
+  {
+   "href": "places/marvian-spekkens-asymmetry.html",
+   "title": "Asymmetry constrains symmetric dynamics",
+   "kind": "place",
+   "id": "marvian-spekkens-asymmetry"
+  },
+  {
+   "href": "places/master-equations.html",
+   "title": "Master equations",
+   "kind": "place",
+   "id": "master-equations"
+  },
+  {
+   "href": "places/mathematical-foundations.html",
+   "title": "Mathematical foundations",
+   "kind": "place",
+   "id": "mathematical-foundations"
+  },
+  {
+   "href": "places/matrix-product-states.html",
+   "title": "Matrix product states",
+   "kind": "place",
+   "id": "matrix-product-states"
+  },
+  {
+   "href": "places/matrix-representation.html",
+   "title": "Matrix representation of operators",
+   "kind": "place",
+   "id": "matrix-representation"
+  },
+  {
+   "href": "places/max-entropy.html",
+   "title": "Max-entropy",
+   "kind": "place",
+   "id": "max-entropy"
+  },
+  {
+   "href": "places/maxwells-demon.html",
+   "title": "Maxwell's demon",
+   "kind": "place",
+   "id": "maxwells-demon"
+  },
+  {
+   "href": "places/mayers-lo-chau-bit-commitment.html",
+   "title": "No unconditionally secure bit commitment",
+   "kind": "place",
+   "id": "mayers-lo-chau-bit-commitment"
+  },
+  {
+   "href": "places/mcclean-barren-plateau.html",
+   "title": "Barren plateau theorem",
+   "kind": "place",
+   "id": "mcclean-barren-plateau"
+  },
+  {
+   "href": "places/mdi-qkd-theorem.html",
+   "title": "MDI-QKD removes detector attacks",
+   "kind": "place",
+   "id": "mdi-qkd-theorem"
+  },
+  {
+   "href": "places/measurement.html",
+   "title": "Measurement",
+   "kind": "place",
+   "id": "measurement"
+  },
+  {
+   "href": "places/measurement-backaction.html",
+   "title": "Measurement backaction",
+   "kind": "place",
+   "id": "measurement-backaction"
+  },
+  {
+   "href": "places/measurement-based-computation.html",
+   "title": "Measurement-based computation",
+   "kind": "place",
+   "id": "measurement-based-computation"
+  },
+  {
+   "href": "places/measurement-device-independent-qkd.html",
+   "title": "Measurement-device-independent QKD",
+   "kind": "place",
+   "id": "measurement-device-independent-qkd"
+  },
+  {
+   "href": "places/measurement-independence-relaxation.html",
+   "title": "Cost of relaxing measurement independence",
+   "kind": "place",
+   "id": "measurement-independence-relaxation"
+  },
+  {
+   "href": "places/measurement-induced-phase-transitions.html",
+   "title": "Measurement-induced phase transitions",
+   "kind": "place",
+   "id": "measurement-induced-phase-transitions"
+  },
+  {
+   "href": "places/measurement-problem.html",
+   "title": "Measurement problem",
+   "kind": "place",
+   "id": "measurement-problem"
+  },
+  {
+   "href": "places/memory-enhanced-communication.html",
+   "title": "Memory-enhanced quantum communication",
+   "kind": "place",
+   "id": "memory-enhanced-communication"
+  },
+  {
+   "href": "places/mermin-inequality.html",
+   "title": "Mermin inequality",
+   "kind": "place",
+   "id": "mermin-inequality"
+  },
+  {
+   "href": "places/mermin-wagner-theorem.html",
+   "title": "Mermin–Wagner theorem",
+   "kind": "place",
+   "id": "mermin-wagner-theorem"
+  },
+  {
+   "href": "places/metropolitan-memory-entanglement.html",
+   "title": "Memory entanglement over deployed fibre",
+   "kind": "place",
+   "id": "metropolitan-memory-entanglement"
+  },
+  {
+   "href": "places/micius-entanglement-1200-km.html",
+   "title": "Entanglement over 1,200 km from a satellite",
+   "kind": "place",
+   "id": "micius-entanglement-1200-km"
+  },
+  {
+   "href": "places/micius-qkd.html",
+   "title": "Satellite-to-ground QKD",
+   "kind": "place",
+   "id": "micius-qkd"
+  },
+  {
+   "href": "places/min-entropy.html",
+   "title": "Min-entropy",
+   "kind": "place",
+   "id": "min-entropy"
+  },
+  {
+   "href": "places/min-entropy-guessing.html",
+   "title": "Min-entropy is guessing probability",
+   "kind": "place",
+   "id": "min-entropy-guessing"
+  },
+  {
+   "href": "places/min-max-entropy-duality.html",
+   "title": "Duality of min- and max-entropy",
+   "kind": "place",
+   "id": "min-max-entropy-duality"
+  },
+  {
+   "href": "places/minimum-error-discrimination.html",
+   "title": "Minimum-error discrimination",
+   "kind": "place",
+   "id": "minimum-error-discrimination"
+  },
+  {
+   "href": "places/mip-star-re.html",
+   "title": "MIP* = RE",
+   "kind": "place",
+   "id": "mip-star-re"
+  },
+  {
+   "href": "places/mipt-entanglement-transition.html",
+   "title": "Measurement-induced entanglement transition",
+   "kind": "place",
+   "id": "mipt-entanglement-transition"
+  },
+  {
+   "href": "places/misra-sudarshan-zeno-theorem.html",
+   "title": "Misra–Sudarshan theorem",
+   "kind": "place",
+   "id": "misra-sudarshan-zeno-theorem"
+  },
+  {
+   "href": "places/mitigation-exponential-cost.html",
+   "title": "Error mitigation costs exponentially in depth",
+   "kind": "place",
+   "id": "mitigation-exponential-cost"
+  },
+  {
+   "href": "places/mixed-state-ensemble-ambiguity.html",
+   "title": "Schrödinger–HJW theorem",
+   "kind": "place",
+   "id": "mixed-state-ensemble-ambiguity"
+  },
+  {
+   "href": "places/mixed-states.html",
+   "title": "Mixed states",
+   "kind": "place",
+   "id": "mixed-states"
+  },
+  {
+   "href": "places/ml-dsa.html",
+   "title": "ML-DSA",
+   "kind": "place",
+   "id": "ml-dsa"
+  },
+  {
+   "href": "places/ml-kem.html",
+   "title": "ML-KEM",
+   "kind": "place",
+   "id": "ml-kem"
+  },
+  {
+   "href": "places/molecular-orbitals.html",
+   "title": "Molecular orbitals",
+   "kind": "place",
+   "id": "molecular-orbitals"
+  },
+  {
+   "href": "places/moller-plesset-perturbation-theory.html",
+   "title": "Møller–Plesset perturbation theory",
+   "kind": "place",
+   "id": "moller-plesset-perturbation-theory"
+  },
+  {
+   "href": "places/molmer-sorensen-gate.html",
+   "title": "Mølmer–Sørensen gate",
+   "kind": "place",
+   "id": "molmer-sorensen-gate"
+  },
+  {
+   "href": "places/monogamy-of-entanglement.html",
+   "title": "Monogamy of entanglement",
+   "kind": "place",
+   "id": "monogamy-of-entanglement"
+  },
+  {
+   "href": "places/monogamy-of-entanglement-games.html",
+   "title": "Monogamy-of-entanglement games",
+   "kind": "place",
+   "id": "monogamy-of-entanglement-games"
+  },
+  {
+   "href": "places/mps-approximation-from-entropy.html",
+   "title": "MPS approximation from Rényi entropy",
+   "kind": "place",
+   "id": "mps-approximation-from-entropy"
+  },
+  {
+   "href": "places/mss-chaos-bound.html",
+   "title": "Bound on chaos",
+   "kind": "place",
+   "id": "mss-chaos-bound"
+  },
+  {
+   "href": "places/mub-prime-power-construction.html",
+   "title": "Complete sets of mutually unbiased bases",
+   "kind": "place",
+   "id": "mub-prime-power-construction"
+  },
+  {
+   "href": "places/multipartite-entanglement.html",
+   "title": "Multipartite entanglement",
+   "kind": "place",
+   "id": "multipartite-entanglement"
+  },
+  {
+   "href": "places/multireference-methods.html",
+   "title": "Multireference methods",
+   "kind": "place",
+   "id": "multireference-methods"
+  },
+  {
+   "href": "places/mutual-information-correlation-bound.html",
+   "title": "Mutual information bounds correlations",
+   "kind": "place",
+   "id": "mutual-information-correlation-bound"
+  },
+  {
+   "href": "places/mutually-unbiased-bases.html",
+   "title": "Mutually unbiased bases",
+   "kind": "place",
+   "id": "mutually-unbiased-bases"
+  },
+  {
+   "href": "places/mwpm-decoder.html",
+   "title": "Matching decoder for the surface code",
+   "kind": "place",
+   "id": "mwpm-decoder"
+  },
+  {
+   "href": "places/n-representability-qma-complete.html",
+   "title": "N-representability is QMA-complete",
+   "kind": "place",
+   "id": "n-representability-qma-complete"
+  },
+  {
+   "href": "places/naimark-dilation-theorem.html",
+   "title": "Naimark's dilation theorem",
+   "kind": "place",
+   "id": "naimark-dilation-theorem"
+  },
+  {
+   "href": "places/nakajima-zwanzig-equation.html",
+   "title": "Nakajima–Zwanzig equation",
+   "kind": "place",
+   "id": "nakajima-zwanzig-equation"
+  },
+  {
+   "href": "places/nand-tree-evaluation.html",
+   "title": "NAND-tree evaluation",
+   "kind": "place",
+   "id": "nand-tree-evaluation"
+  },
+  {
+   "href": "places/nayak-bound.html",
+   "title": "Nayak's bound",
+   "kind": "place",
+   "id": "nayak-bound"
+  },
+  {
+   "href": "places/negative-conditional-entropy-merging.html",
+   "title": "Negative conditional entropy",
+   "kind": "place",
+   "id": "negative-conditional-entropy-merging"
+  },
+  {
+   "href": "places/network-capacity-bounds.html",
+   "title": "Capacities of quantum networks",
+   "kind": "place",
+   "id": "network-capacity-bounds"
+  },
+  {
+   "href": "places/network-nonlocality.html",
+   "title": "Network nonlocality",
+   "kind": "place",
+   "id": "network-nonlocality"
+  },
+  {
+   "href": "places/network-routing.html",
+   "title": "Network routing",
+   "kind": "place",
+   "id": "network-routing"
+  },
+  {
+   "href": "places/neural-network-decoders.html",
+   "title": "Neural-network decoders",
+   "kind": "place",
+   "id": "neural-network-decoders"
+  },
+  {
+   "href": "places/neural-network-quantum-states.html",
+   "title": "Neural-network quantum states",
+   "kind": "place",
+   "id": "neural-network-quantum-states"
+  },
+  {
+   "href": "places/neutral-atom-qubits.html",
+   "title": "Neutral-atom qubits",
+   "kind": "place",
+   "id": "neutral-atom-qubits"
+  },
+  {
+   "href": "places/neutron-interferometry.html",
+   "title": "Neutron interferometry",
+   "kind": "place",
+   "id": "neutron-interferometry"
+  },
+  {
+   "href": "places/nielsen-majorization-theorem.html",
+   "title": "Nielsen's majorization theorem",
+   "kind": "place",
+   "id": "nielsen-majorization-theorem"
+  },
+  {
+   "href": "places/nielsen-ninomiya-theorem.html",
+   "title": "Nielsen–Ninomiya theorem",
+   "kind": "place",
+   "id": "nielsen-ninomiya-theorem"
+  },
+  {
+   "href": "places/nlts-theorem.html",
+   "title": "NLTS theorem",
+   "kind": "place",
+   "id": "nlts-theorem"
+  },
+  {
+   "href": "places/no-2d-self-correction.html",
+   "title": "No self-correcting stabilizer memory in two dimensions",
+   "kind": "place",
+   "id": "no-2d-self-correction"
+  },
+  {
+   "href": "places/no-broadcasting-theorem.html",
+   "title": "No-broadcasting theorem",
+   "kind": "place",
+   "id": "no-broadcasting-theorem"
+  },
+  {
+   "href": "places/no-cloning-theorem.html",
+   "title": "No-cloning theorem",
+   "kind": "place",
+   "id": "no-cloning-theorem"
+  },
+  {
+   "href": "places/no-communication-theorem.html",
+   "title": "No-communication theorem",
+   "kind": "place",
+   "id": "no-communication-theorem"
+  },
+  {
+   "href": "places/no-control-unknown-unitary.html",
+   "title": "No controlled version of an unknown unitary",
+   "kind": "place",
+   "id": "no-control-unknown-unitary"
+  },
+  {
+   "href": "places/no-fast-forwarding.html",
+   "title": "No fast-forwarding",
+   "kind": "place",
+   "id": "no-fast-forwarding"
+  },
+  {
+   "href": "places/no-hiding-theorem.html",
+   "title": "No-hiding theorem",
+   "kind": "place",
+   "id": "no-hiding-theorem"
+  },
+  {
+   "href": "places/no-masking-theorem.html",
+   "title": "No-masking theorem",
+   "kind": "place",
+   "id": "no-masking-theorem"
+  },
+  {
+   "href": "places/no-signalling-principle.html",
+   "title": "No-signalling principle",
+   "kind": "place",
+   "id": "no-signalling-principle"
+  },
+  {
+   "href": "places/no-universal-copy-protection.html",
+   "title": "No copy protection for every unlearnable class",
+   "kind": "place",
+   "id": "no-universal-copy-protection"
+  },
+  {
+   "href": "places/noethers-theorem.html",
+   "title": "Noether's theorem",
+   "kind": "place",
+   "id": "noethers-theorem"
+  },
+  {
+   "href": "places/noise-kills-heisenberg.html",
+   "title": "Noise restores shot-noise scaling",
+   "kind": "place",
+   "id": "noise-kills-heisenberg"
+  },
+  {
+   "href": "places/noise-models-for-error-correction.html",
+   "title": "Noise models for error correction",
+   "kind": "place",
+   "id": "noise-models-for-error-correction"
+  },
+  {
+   "href": "places/non-fermi-liquids.html",
+   "title": "Non-Fermi liquids",
+   "kind": "place",
+   "id": "non-fermi-liquids"
+  },
+  {
+   "href": "places/non-markovian-dynamics.html",
+   "title": "Non-Markovian dynamics",
+   "kind": "place",
+   "id": "non-markovian-dynamics"
+  },
+  {
+   "href": "places/nonlinear-quantum-mechanics.html",
+   "title": "Nonlinear quantum mechanics",
+   "kind": "place",
+   "id": "nonlinear-quantum-mechanics"
+  },
+  {
+   "href": "places/nonlocal-games.html",
+   "title": "Nonlocal games",
+   "kind": "place",
+   "id": "nonlocal-games"
+  },
+  {
+   "href": "places/nonlocal-gate-one-ebit.html",
+   "title": "Nonlocal CNOT with one ebit",
+   "kind": "place",
+   "id": "nonlocal-gate-one-ebit"
+  },
+  {
+   "href": "places/npa-hierarchy.html",
+   "title": "NPA hierarchy",
+   "kind": "place",
+   "id": "npa-hierarchy"
+  },
+  {
+   "href": "places/nuclear-magnetic-resonance.html",
+   "title": "Nuclear magnetic resonance",
+   "kind": "place",
+   "id": "nuclear-magnetic-resonance"
+  },
+  {
+   "href": "places/nv-optical-spin-readout.html",
+   "title": "Optical spin readout and initialization",
+   "kind": "place",
+   "id": "nv-optical-spin-readout"
+  },
+  {
+   "href": "places/objective-collapse.html",
+   "title": "Objective collapse",
+   "kind": "place",
+   "id": "objective-collapse"
+  },
+  {
+   "href": "places/oblivious-amplitude-amplification.html",
+   "title": "Oblivious amplitude amplification",
+   "kind": "place",
+   "id": "oblivious-amplitude-amplification"
+  },
+  {
+   "href": "places/observables.html",
+   "title": "Observables",
+   "kind": "place",
+   "id": "observables"
+  },
+  {
+   "href": "places/one-shot-signatures.html",
+   "title": "One-shot signatures",
+   "kind": "place",
+   "id": "one-shot-signatures"
+  },
+  {
+   "href": "places/one-shot-signatures-standard-model.html",
+   "title": "One-shot signatures from obfuscation and LWE",
+   "kind": "place",
+   "id": "one-shot-signatures-standard-model"
+  },
+  {
+   "href": "places/onsager-solution.html",
+   "title": "Onsager's solution",
+   "kind": "place",
+   "id": "onsager-solution"
+  },
+  {
+   "href": "places/open-quantum-systems.html",
+   "title": "Open quantum systems",
+   "kind": "place",
+   "id": "open-quantum-systems"
+  },
+  {
+   "href": "places/openqasm.html",
+   "title": "OpenQASM",
+   "kind": "place",
+   "id": "openqasm"
+  },
+  {
+   "href": "places/operator-product-expansion.html",
+   "title": "Operator product expansion",
+   "kind": "place",
+   "id": "operator-product-expansion"
+  },
+  {
+   "href": "places/optical-fiber-links.html",
+   "title": "Optical fiber links",
+   "kind": "place",
+   "id": "optical-fiber-links"
+  },
+  {
+   "href": "places/optical-frequency-combs.html",
+   "title": "Optical frequency combs",
+   "kind": "place",
+   "id": "optical-frequency-combs"
+  },
+  {
+   "href": "places/optical-interferometry.html",
+   "title": "Optical interferometry",
+   "kind": "place",
+   "id": "optical-interferometry"
+  },
+  {
+   "href": "places/optical-lattice-quantum-simulation.html",
+   "title": "Optical-lattice quantum simulation",
+   "kind": "place",
+   "id": "optical-lattice-quantum-simulation"
+  },
+  {
+   "href": "places/optical-pumping.html",
+   "title": "Optical pumping",
+   "kind": "place",
+   "id": "optical-pumping"
+  },
+  {
+   "href": "places/optical-theorem.html",
+   "title": "Optical theorem",
+   "kind": "place",
+   "id": "optical-theorem"
+  },
+  {
+   "href": "places/optical-tweezers.html",
+   "title": "Optical tweezers",
+   "kind": "place",
+   "id": "optical-tweezers"
+  },
+  {
+   "href": "places/optimal-control.html",
+   "title": "Optimal control",
+   "kind": "place",
+   "id": "optimal-control"
+  },
+  {
+   "href": "places/optimal-decoding-hard.html",
+   "title": "Optimal decoding is #P-hard",
+   "kind": "place",
+   "id": "optimal-decoding-hard"
+  },
+  {
+   "href": "places/optimal-linear-systems.html",
+   "title": "Optimal linear-system solver",
+   "kind": "place",
+   "id": "optimal-linear-systems"
+  },
+  {
+   "href": "places/optimal-universal-cloning.html",
+   "title": "Optimal universal cloning",
+   "kind": "place",
+   "id": "optimal-universal-cloning"
+  },
+  {
+   "href": "places/optomechanical-ground-state-cooling.html",
+   "title": "Resolved-sideband cooling limit",
+   "kind": "place",
+   "id": "optomechanical-ground-state-cooling"
+  },
+  {
+   "href": "places/optomechanical-transduction.html",
+   "title": "Optomechanical transduction",
+   "kind": "place",
+   "id": "optomechanical-transduction"
+  },
+  {
+   "href": "places/optomechanically-induced-transparency.html",
+   "title": "Optomechanically induced transparency",
+   "kind": "place",
+   "id": "optomechanically-induced-transparency"
+  },
+  {
+   "href": "places/optomechanics.html",
+   "title": "Optomechanics",
+   "kind": "place",
+   "id": "optomechanics"
+  },
+  {
+   "href": "places/orchestrated-objective-reduction.html",
+   "title": "Orchestrated objective reduction",
+   "kind": "place",
+   "id": "orchestrated-objective-reduction"
+  },
+  {
+   "href": "places/orthodox-theory-blockade.html",
+   "title": "Coulomb blockade condition",
+   "kind": "place",
+   "id": "orthodox-theory-blockade"
+  },
+  {
+   "href": "places/orthomodular-lattices.html",
+   "title": "Orthomodular lattices",
+   "kind": "place",
+   "id": "orthomodular-lattices"
+  },
+  {
+   "href": "places/orthonormal-bases.html",
+   "title": "Orthonormal bases",
+   "kind": "place",
+   "id": "orthonormal-bases"
+  },
+  {
+   "href": "places/oscillator-ladder-spectrum.html",
+   "title": "Oscillator spectrum from the ladder operators",
+   "kind": "place",
+   "id": "oscillator-ladder-spectrum"
+  },
+  {
+   "href": "places/osterwalder-schrader.html",
+   "title": "Osterwalder–Schrader reconstruction",
+   "kind": "place",
+   "id": "osterwalder-schrader"
+  },
+  {
+   "href": "places/outer-product.html",
+   "title": "Outer product",
+   "kind": "place",
+   "id": "outer-product"
+  },
+  {
+   "href": "places/ozawa-error-disturbance.html",
+   "title": "Ozawa error–disturbance relation",
+   "kind": "place",
+   "id": "ozawa-error-disturbance"
+  },
+  {
+   "href": "places/ozawa-measurement-model-theorem.html",
+   "title": "Every instrument has a measurement model",
+   "kind": "place",
+   "id": "ozawa-measurement-model-theorem"
+  },
+  {
+   "href": "places/paetznick-reichardt-gauge-fixing.html",
+   "title": "Universality by gauge fixing",
+   "kind": "place",
+   "id": "paetznick-reichardt-gauge-fixing"
+  },
+  {
+   "href": "places/page-curve.html",
+   "title": "Page curve",
+   "kind": "place",
+   "id": "page-curve"
+  },
+  {
+   "href": "places/page-geilker-test.html",
+   "title": "Semiclassical gravity fails for superpositions",
+   "kind": "place",
+   "id": "page-geilker-test"
+  },
+  {
+   "href": "places/page-theorem.html",
+   "title": "Page's theorem",
+   "kind": "place",
+   "id": "page-theorem"
+  },
+  {
+   "href": "places/page-wootters-mechanism.html",
+   "title": "Page–Wootters mechanism",
+   "kind": "place",
+   "id": "page-wootters-mechanism"
+  },
+  {
+   "href": "places/parameter-shift-rule.html",
+   "title": "Parameter-shift rule",
+   "kind": "place",
+   "id": "parameter-shift-rule"
+  },
+  {
+   "href": "places/parameter-shift-theorem.html",
+   "title": "Parameter-shift rule",
+   "kind": "place",
+   "id": "parameter-shift-theorem"
+  },
+  {
+   "href": "places/particle-in-a-box.html",
+   "title": "Particle in a box",
+   "kind": "place",
+   "id": "particle-in-a-box"
+  },
+  {
+   "href": "places/passive-states.html",
+   "title": "Passive states",
+   "kind": "place",
+   "id": "passive-states"
+  },
+  {
+   "href": "places/passivity-complete-passivity.html",
+   "title": "Passivity of Gibbs states",
+   "kind": "place",
+   "id": "passivity-complete-passivity"
+  },
+  {
+   "href": "places/path-integral-quantization.html",
+   "title": "Path-integral quantization",
+   "kind": "place",
+   "id": "path-integral-quantization"
+  },
+  {
+   "href": "places/path-integrals.html",
+   "title": "Path integrals",
+   "kind": "place",
+   "id": "path-integrals"
+  },
+  {
+   "href": "places/paul-traps.html",
+   "title": "Paul traps",
+   "kind": "place",
+   "id": "paul-traps"
+  },
+  {
+   "href": "places/pauli-exclusion-principle.html",
+   "title": "Pauli exclusion principle",
+   "kind": "place",
+   "id": "pauli-exclusion-principle"
+  },
+  {
+   "href": "places/pauli-gates.html",
+   "title": "Pauli gates",
+   "kind": "place",
+   "id": "pauli-gates"
+  },
+  {
+   "href": "places/pauli-noise-learnability.html",
+   "title": "The learnability of Pauli noise",
+   "kind": "place",
+   "id": "pauli-noise-learnability"
+  },
+  {
+   "href": "places/pauli-noise-learning.html",
+   "title": "Pauli noise learning",
+   "kind": "place",
+   "id": "pauli-noise-learning"
+  },
+  {
+   "href": "places/pbr-theorem.html",
+   "title": "PBR theorem",
+   "kind": "place",
+   "id": "pbr-theorem"
+  },
+  {
+   "href": "places/pec-quasiprobability.html",
+   "title": "Probabilistic error cancellation",
+   "kind": "place",
+   "id": "pec-quasiprobability"
+  },
+  {
+   "href": "places/peierls-argument.html",
+   "title": "Peierls argument",
+   "kind": "place",
+   "id": "peierls-argument"
+  },
+  {
+   "href": "places/pennylane.html",
+   "title": "PennyLane",
+   "kind": "place",
+   "id": "pennylane"
+  },
+  {
+   "href": "places/penrose-onsager-criterion.html",
+   "title": "Penrose–Onsager criterion",
+   "kind": "place",
+   "id": "penrose-onsager-criterion"
+  },
+  {
+   "href": "places/peps-contraction-hardness.html",
+   "title": "Contracting PEPS is #P-hard",
+   "kind": "place",
+   "id": "peps-contraction-hardness"
+  },
+  {
+   "href": "places/perarnau-llobet-no-go-work.html",
+   "title": "No work observable",
+   "kind": "place",
+   "id": "perarnau-llobet-no-go-work"
+  },
+  {
+   "href": "places/percolation.html",
+   "title": "Percolation",
+   "kind": "place",
+   "id": "percolation"
+  },
+  {
+   "href": "places/peres-horodecki-criterion.html",
+   "title": "Peres–Horodecki criterion",
+   "kind": "place",
+   "id": "peres-horodecki-criterion"
+  },
+  {
+   "href": "places/periodic-table-topological.html",
+   "title": "Periodic table of topological insulators",
+   "kind": "place",
+   "id": "periodic-table-topological"
+  },
+  {
+   "href": "places/perron-frobenius-theorem.html",
+   "title": "Perron–Frobenius theorem",
+   "kind": "place",
+   "id": "perron-frobenius-theorem"
+  },
+  {
+   "href": "places/perturbation-theory.html",
+   "title": "Perturbation theory",
+   "kind": "place",
+   "id": "perturbation-theory"
+  },
+  {
+   "href": "places/petz-recovery-map.html",
+   "title": "Petz recovery map",
+   "kind": "place",
+   "id": "petz-recovery-map"
+  },
+  {
+   "href": "places/petz-sufficiency-theorem.html",
+   "title": "Petz's sufficiency theorem",
+   "kind": "place",
+   "id": "petz-sufficiency-theorem"
+  },
+  {
+   "href": "places/phase-estimation.html",
+   "title": "Phase estimation",
+   "kind": "place",
+   "id": "phase-estimation"
+  },
+  {
+   "href": "places/phase-estimation-molecular-energies.html",
+   "title": "Molecular energies by phase estimation",
+   "kind": "place",
+   "id": "phase-estimation-molecular-energies"
+  },
+  {
+   "href": "places/phase-gate.html",
+   "title": "Phase gate",
+   "kind": "place",
+   "id": "phase-gate"
+  },
+  {
+   "href": "places/phonons.html",
+   "title": "Phonons",
+   "kind": "place",
+   "id": "phonons"
+  },
+  {
+   "href": "places/photon-blockade.html",
+   "title": "Photon blockade",
+   "kind": "place",
+   "id": "photon-blockade"
+  },
+  {
+   "href": "places/photon-number-splitting-attack.html",
+   "title": "Photon-number-splitting attack",
+   "kind": "place",
+   "id": "photon-number-splitting-attack"
+  },
+  {
+   "href": "places/photonic-interconnects.html",
+   "title": "Photonic interconnects",
+   "kind": "place",
+   "id": "photonic-interconnects"
+  },
+  {
+   "href": "places/photonic-qubits.html",
+   "title": "Photonic qubits",
+   "kind": "place",
+   "id": "photonic-qubits"
+  },
+  {
+   "href": "places/photons.html",
+   "title": "Photons",
+   "kind": "place",
+   "id": "photons"
+  },
+  {
+   "href": "places/photosynthetic-energy-transfer.html",
+   "title": "Photosynthetic energy transfer",
+   "kind": "place",
+   "id": "photosynthetic-energy-transfer"
+  },
+  {
+   "href": "places/piron-representation-theorem.html",
+   "title": "Piron's representation theorem",
+   "kind": "place",
+   "id": "piron-representation-theorem"
+  },
+  {
+   "href": "places/plob-bound.html",
+   "title": "PLOB repeaterless bound",
+   "kind": "place",
+   "id": "plob-bound"
+  },
+  {
+   "href": "places/pointer-states-einselection.html",
+   "title": "Einselection of pointer states",
+   "kind": "place",
+   "id": "pointer-states-einselection"
+  },
+  {
+   "href": "places/polaritons.html",
+   "title": "Polaritons",
+   "kind": "place",
+   "id": "polaritons"
+  },
+  {
+   "href": "places/polarization-encoding.html",
+   "title": "Polarization encoding",
+   "kind": "place",
+   "id": "polarization-encoding"
+  },
+  {
+   "href": "places/polygon-inequalities.html",
+   "title": "Polygon inequalities for qubit marginals",
+   "kind": "place",
+   "id": "polygon-inequalities"
+  },
+  {
+   "href": "places/polynomial-method.html",
+   "title": "Polynomial method",
+   "kind": "place",
+   "id": "polynomial-method"
+  },
+  {
+   "href": "places/post-quantum-cryptography.html",
+   "title": "Post-quantum cryptography",
+   "kind": "place",
+   "id": "post-quantum-cryptography"
+  },
+  {
+   "href": "places/postselection-technique.html",
+   "title": "Post-selection technique",
+   "kind": "place",
+   "id": "postselection-technique"
+  },
+  {
+   "href": "places/potential-barriers.html",
+   "title": "Potential barriers",
+   "kind": "place",
+   "id": "potential-barriers"
+  },
+  {
+   "href": "places/povms.html",
+   "title": "POVMs",
+   "kind": "place",
+   "id": "povms"
+  },
+  {
+   "href": "places/poyatos-cirac-zoller-engineering.html",
+   "title": "Engineered reservoirs prepare states",
+   "kind": "place",
+   "id": "poyatos-cirac-zoller-engineering"
+  },
+  {
+   "href": "places/ppt-states-undistillable.html",
+   "title": "PPT states cannot be distilled",
+   "kind": "place",
+   "id": "ppt-states-undistillable"
+  },
+  {
+   "href": "places/pr-box-no-signalling.html",
+   "title": "Popescu–Rohrlich boxes",
+   "kind": "place",
+   "id": "pr-box-no-signalling"
+  },
+  {
+   "href": "places/pretty-good-measurement.html",
+   "title": "Pretty good measurement",
+   "kind": "place",
+   "id": "pretty-good-measurement"
+  },
+  {
+   "href": "places/principle-of-deferred-measurement.html",
+   "title": "Deferred measurement principle",
+   "kind": "place",
+   "id": "principle-of-deferred-measurement"
+  },
+  {
+   "href": "places/probabilistic-error-cancellation.html",
+   "title": "Probabilistic error cancellation",
+   "kind": "place",
+   "id": "probabilistic-error-cancellation"
+  },
+  {
+   "href": "places/probability-amplitudes.html",
+   "title": "Probability amplitudes",
+   "kind": "place",
+   "id": "probability-amplitudes"
+  },
+  {
+   "href": "places/product-formulas.html",
+   "title": "Product formulas",
+   "kind": "place",
+   "id": "product-formulas"
+  },
+  {
+   "href": "places/programming-and-compilation.html",
+   "title": "Programming and compilation",
+   "kind": "place",
+   "id": "programming-and-compilation"
+  },
+  {
+   "href": "places/projective-measurement.html",
+   "title": "Projective measurement",
+   "kind": "place",
+   "id": "projective-measurement"
+  },
+  {
+   "href": "places/projectors.html",
+   "title": "Projectors",
+   "kind": "place",
+   "id": "projectors"
+  },
+  {
+   "href": "places/proofs-of-quantumness.html",
+   "title": "Proofs of quantumness",
+   "kind": "place",
+   "id": "proofs-of-quantumness"
+  },
+  {
+   "href": "places/propagators.html",
+   "title": "Propagators",
+   "kind": "place",
+   "id": "propagators"
+  },
+  {
+   "href": "places/pseudorandom-quantum-states.html",
+   "title": "Pseudorandom quantum states",
+   "kind": "place",
+   "id": "pseudorandom-quantum-states"
+  },
+  {
+   "href": "places/pseudorandom-states-from-owf.html",
+   "title": "Pseudorandom states from one-way functions",
+   "kind": "place",
+   "id": "pseudorandom-states-from-owf"
+  },
+  {
+   "href": "places/public-key-quantum-money.html",
+   "title": "Public-key quantum money",
+   "kind": "place",
+   "id": "public-key-quantum-money"
+  },
+  {
+   "href": "places/pulse-shaping.html",
+   "title": "Pulse shaping",
+   "kind": "place",
+   "id": "pulse-shaping"
+  },
+  {
+   "href": "places/purcell-effect.html",
+   "title": "Purcell effect",
+   "kind": "place",
+   "id": "purcell-effect"
+  },
+  {
+   "href": "places/pure-states.html",
+   "title": "Pure states",
+   "kind": "place",
+   "id": "pure-states"
+  },
+  {
+   "href": "places/purification.html",
+   "title": "Purification",
+   "kind": "place",
+   "id": "purification"
+  },
+  {
+   "href": "places/purification-uniqueness.html",
+   "title": "Purifications are unique up to a local isometry",
+   "kind": "place",
+   "id": "purification-uniqueness"
+  },
+  {
+   "href": "places/purity.html",
+   "title": "Purity",
+   "kind": "place",
+   "id": "purity"
+  },
+  {
+   "href": "places/q-sharp.html",
+   "title": "Q#",
+   "kind": "place",
+   "id": "q-sharp"
+  },
+  {
+   "href": "places/qac0.html",
+   "title": "QAC0",
+   "kind": "place",
+   "id": "qac0"
+  },
+  {
+   "href": "places/qaoa-adiabatic-limit.html",
+   "title": "QAOA reaches the optimum as depth grows",
+   "kind": "place",
+   "id": "qaoa-adiabatic-limit"
+  },
+  {
+   "href": "places/qca-classification-2d-3d.html",
+   "title": "Quantum cellular automata in two and three dimensions",
+   "kind": "place",
+   "id": "qca-classification-2d-3d"
+  },
+  {
+   "href": "places/qccd-architecture.html",
+   "title": "QCCD architecture",
+   "kind": "place",
+   "id": "qccd-architecture"
+  },
+  {
+   "href": "places/qcl.html",
+   "title": "QCL",
+   "kind": "place",
+   "id": "qcl"
+  },
+  {
+   "href": "places/qfi-entanglement-witness.html",
+   "title": "Fisher information witnesses entanglement",
+   "kind": "place",
+   "id": "qfi-entanglement-witness"
+  },
+  {
+   "href": "places/qft-circuit-size.html",
+   "title": "Quantum Fourier transform circuit",
+   "kind": "place",
+   "id": "qft-circuit-size"
+  },
+  {
+   "href": "places/qiskit.html",
+   "title": "Qiskit",
+   "kind": "place",
+   "id": "qiskit"
+  },
+  {
+   "href": "places/qkd-421-km-fibre.html",
+   "title": "QKD over 421 km of fibre",
+   "kind": "place",
+   "id": "qkd-421-km-fibre"
+  },
+  {
+   "href": "places/qkd-networks.html",
+   "title": "QKD networks",
+   "kind": "place",
+   "id": "qkd-networks"
+  },
+  {
+   "href": "places/qma.html",
+   "title": "QMA",
+   "kind": "place",
+   "id": "qma"
+  },
+  {
+   "href": "places/qnc0.html",
+   "title": "QNC0",
+   "kind": "place",
+   "id": "qnc0"
+  },
+  {
+   "href": "places/qnd-condition.html",
+   "title": "QND condition",
+   "kind": "place",
+   "id": "qnd-condition"
+  },
+  {
+   "href": "places/qram-model.html",
+   "title": "QRAM model",
+   "kind": "place",
+   "id": "qram-model"
+  },
+  {
+   "href": "places/qsp-polynomial-theorem.html",
+   "title": "Quantum signal processing theorem",
+   "kind": "place",
+   "id": "qsp-polynomial-theorem"
+  },
+  {
+   "href": "places/qsvt-theorem.html",
+   "title": "Quantum singular value transformation",
+   "kind": "place",
+   "id": "qsvt-theorem"
+  },
+  {
+   "href": "places/quantum-absorption-refrigerators.html",
+   "title": "Quantum absorption refrigerators",
+   "kind": "place",
+   "id": "quantum-absorption-refrigerators"
+  },
+  {
+   "href": "places/quantum-advantage.html",
+   "title": "Quantum advantage",
+   "kind": "place",
+   "id": "quantum-advantage"
+  },
+  {
+   "href": "places/quantum-aep.html",
+   "title": "Quantum asymptotic equipartition property",
+   "kind": "place",
+   "id": "quantum-aep"
+  },
+  {
+   "href": "places/quantum-algorithms.html",
+   "title": "Quantum algorithms",
+   "kind": "place",
+   "id": "quantum-algorithms"
+  },
+  {
+   "href": "places/quantum-algorithms-for-chemistry.html",
+   "title": "Quantum algorithms for chemistry",
+   "kind": "place",
+   "id": "quantum-algorithms-for-chemistry"
+  },
+  {
+   "href": "places/quantum-algorithms-for-differential-equations.html",
+   "title": "Quantum algorithms for differential equations",
+   "kind": "place",
+   "id": "quantum-algorithms-for-differential-equations"
+  },
+  {
+   "href": "places/quantum-annealing.html",
+   "title": "Quantum annealing",
+   "kind": "place",
+   "id": "quantum-annealing"
+  },
+  {
+   "href": "places/quantum-approximate-optimization-algorithm.html",
+   "title": "Quantum approximate optimization algorithm",
+   "kind": "place",
+   "id": "quantum-approximate-optimization-algorithm"
+  },
+  {
+   "href": "places/quantum-arithmetic.html",
+   "title": "Quantum arithmetic",
+   "kind": "place",
+   "id": "quantum-arithmetic"
+  },
+  {
+   "href": "places/quantum-batteries.html",
+   "title": "Quantum batteries",
+   "kind": "place",
+   "id": "quantum-batteries"
+  },
+  {
+   "href": "places/quantum-bayesianism.html",
+   "title": "Quantum Bayesianism",
+   "kind": "place",
+   "id": "quantum-bayesianism"
+  },
+  {
+   "href": "places/quantum-cellular-automata.html",
+   "title": "Quantum cellular automata",
+   "kind": "place",
+   "id": "quantum-cellular-automata"
+  },
+  {
+   "href": "places/quantum-certification.html",
+   "title": "Quantum certification",
+   "kind": "place",
+   "id": "quantum-certification"
+  },
+  {
+   "href": "places/quantum-channel-capacity.html",
+   "title": "Quantum channel capacity",
+   "kind": "place",
+   "id": "quantum-channel-capacity"
+  },
+  {
+   "href": "places/quantum-channels.html",
+   "title": "Quantum channels",
+   "kind": "place",
+   "id": "quantum-channels"
+  },
+  {
+   "href": "places/quantum-chemistry.html",
+   "title": "Quantum chemistry",
+   "kind": "place",
+   "id": "quantum-chemistry"
+  },
+  {
+   "href": "places/quantum-chernoff-bound.html",
+   "title": "Quantum Chernoff bound",
+   "kind": "place",
+   "id": "quantum-chernoff-bound"
+  },
+  {
+   "href": "places/quantum-chromodynamics.html",
+   "title": "Quantum chromodynamics",
+   "kind": "place",
+   "id": "quantum-chromodynamics"
+  },
+  {
+   "href": "places/quantum-circuits.html",
+   "title": "Quantum circuits",
+   "kind": "place",
+   "id": "quantum-circuits"
+  },
+  {
+   "href": "places/quantum-classical-mapping.html",
+   "title": "Quantum–classical mapping",
+   "kind": "place",
+   "id": "quantum-classical-mapping"
+  },
+  {
+   "href": "places/quantum-clock-network.html",
+   "title": "A quantum network of clocks",
+   "kind": "place",
+   "id": "quantum-clock-network"
+  },
+  {
+   "href": "places/quantum-communication-complexity.html",
+   "title": "Quantum communication complexity",
+   "kind": "place",
+   "id": "quantum-communication-complexity"
+  },
+  {
+   "href": "places/quantum-complexity-theory.html",
+   "title": "Quantum complexity theory",
+   "kind": "place",
+   "id": "quantum-complexity-theory"
+  },
+  {
+   "href": "places/quantum-compression.html",
+   "title": "Quantum compression",
+   "kind": "place",
+   "id": "quantum-compression"
+  },
+  {
+   "href": "places/quantum-control.html",
+   "title": "Quantum control",
+   "kind": "place",
+   "id": "quantum-control"
+  },
+  {
+   "href": "places/quantum-control-flow.html",
+   "title": "Quantum control flow",
+   "kind": "place",
+   "id": "quantum-control-flow"
+  },
+  {
+   "href": "places/quantum-copy-protection.html",
+   "title": "Quantum copy protection",
+   "kind": "place",
+   "id": "quantum-copy-protection"
+  },
+  {
+   "href": "places/quantum-cramerrao-bound.html",
+   "title": "Quantum Cramér–Rao bound",
+   "kind": "place",
+   "id": "quantum-cramerrao-bound"
+  },
+  {
+   "href": "places/quantum-criticality.html",
+   "title": "Quantum criticality",
+   "kind": "place",
+   "id": "quantum-criticality"
+  },
+  {
+   "href": "places/quantum-cryptography.html",
+   "title": "Quantum cryptography",
+   "kind": "place",
+   "id": "quantum-cryptography"
+  },
+  {
+   "href": "places/quantum-darwinism.html",
+   "title": "Quantum Darwinism",
+   "kind": "place",
+   "id": "quantum-darwinism"
+  },
+  {
+   "href": "places/quantum-de-finetti-theorem.html",
+   "title": "Quantum de Finetti theorem",
+   "kind": "place",
+   "id": "quantum-de-finetti-theorem"
+  },
+  {
+   "href": "places/quantum-digital-signatures.html",
+   "title": "Quantum digital signatures",
+   "kind": "place",
+   "id": "quantum-digital-signatures"
+  },
+  {
+   "href": "places/quantum-dot-single-photons.html",
+   "title": "Near-optimal quantum-dot photon sources",
+   "kind": "place",
+   "id": "quantum-dot-single-photons"
+  },
+  {
+   "href": "places/quantum-dots.html",
+   "title": "Quantum dots",
+   "kind": "place",
+   "id": "quantum-dots"
+  },
+  {
+   "href": "places/quantum-electrodynamics.html",
+   "title": "Quantum electrodynamics",
+   "kind": "place",
+   "id": "quantum-electrodynamics"
+  },
+  {
+   "href": "places/quantum-error-correction.html",
+   "title": "Quantum error correction",
+   "kind": "place",
+   "id": "quantum-error-correction"
+  },
+  {
+   "href": "places/quantum-error-mitigation.html",
+   "title": "Quantum error mitigation",
+   "kind": "place",
+   "id": "quantum-error-mitigation"
+  },
+  {
+   "href": "places/quantum-field-theory.html",
+   "title": "Quantum field theory",
+   "kind": "place",
+   "id": "quantum-field-theory"
+  },
+  {
+   "href": "places/quantum-fields.html",
+   "title": "Quantum fields",
+   "kind": "place",
+   "id": "quantum-fields"
+  },
+  {
+   "href": "places/quantum-fisher-information.html",
+   "title": "Quantum Fisher information",
+   "kind": "place",
+   "id": "quantum-fisher-information"
+  },
+  {
+   "href": "places/quantum-fourier-transform.html",
+   "title": "Quantum Fourier transform",
+   "kind": "place",
+   "id": "quantum-fourier-transform"
+  },
+  {
+   "href": "places/quantum-frequency-conversion.html",
+   "title": "Quantum frequency conversion",
+   "kind": "place",
+   "id": "quantum-frequency-conversion"
+  },
+  {
+   "href": "places/quantum-functionals.html",
+   "title": "Quantum functionals",
+   "kind": "place",
+   "id": "quantum-functionals"
+  },
+  {
+   "href": "places/quantum-gates.html",
+   "title": "Quantum gates",
+   "kind": "place",
+   "id": "quantum-gates"
+  },
+  {
+   "href": "places/quantum-gibbs-sampling.html",
+   "title": "Quantum Gibbs sampling",
+   "kind": "place",
+   "id": "quantum-gibbs-sampling"
+  },
+  {
+   "href": "places/quantum-gravimetry.html",
+   "title": "Quantum gravimetry",
+   "kind": "place",
+   "id": "quantum-gravimetry"
+  },
+  {
+   "href": "places/quantum-gravity.html",
+   "title": "Quantum gravity",
+   "kind": "place",
+   "id": "quantum-gravity"
+  },
+  {
+   "href": "places/quantum-hacking.html",
+   "title": "Quantum hacking",
+   "kind": "place",
+   "id": "quantum-hacking"
+  },
+  {
+   "href": "places/quantum-hall-effect.html",
+   "title": "Quantum Hall effect",
+   "kind": "place",
+   "id": "quantum-hall-effect"
+  },
+  {
+   "href": "places/quantum-hamming-bound.html",
+   "title": "Quantum Hamming bound",
+   "kind": "place",
+   "id": "quantum-hamming-bound"
+  },
+  {
+   "href": "places/quantum-harmonic-oscillator.html",
+   "title": "Quantum harmonic oscillator",
+   "kind": "place",
+   "id": "quantum-harmonic-oscillator"
+  },
+  {
+   "href": "places/quantum-heat-engines.html",
+   "title": "Quantum heat engines",
+   "kind": "place",
+   "id": "quantum-heat-engines"
+  },
+  {
+   "href": "places/quantum-hoare-logic.html",
+   "title": "Quantum Hoare logic",
+   "kind": "place",
+   "id": "quantum-hoare-logic"
+  },
+  {
+   "href": "places/quantum-hypothesis-testing.html",
+   "title": "Quantum hypothesis testing",
+   "kind": "place",
+   "id": "quantum-hypothesis-testing"
+  },
+  {
+   "href": "places/quantum-illumination.html",
+   "title": "Quantum illumination",
+   "kind": "place",
+   "id": "quantum-illumination"
+  },
+  {
+   "href": "places/quantum-imaging.html",
+   "title": "Quantum imaging",
+   "kind": "place",
+   "id": "quantum-imaging"
+  },
+  {
+   "href": "places/quantum-instruments.html",
+   "title": "Quantum instruments",
+   "kind": "place",
+   "id": "quantum-instruments"
+  },
+  {
+   "href": "places/quantum-intermediate-representations.html",
+   "title": "Quantum intermediate representations",
+   "kind": "place",
+   "id": "quantum-intermediate-representations"
+  },
+  {
+   "href": "places/quantum-internet.html",
+   "title": "Quantum internet",
+   "kind": "place",
+   "id": "quantum-internet"
+  },
+  {
+   "href": "places/quantum-kernels.html",
+   "title": "Quantum kernels",
+   "kind": "place",
+   "id": "quantum-kernels"
+  },
+  {
+   "href": "places/quantum-key-distribution.html",
+   "title": "Quantum key distribution",
+   "kind": "place",
+   "id": "quantum-key-distribution"
+  },
+  {
+   "href": "places/quantum-lambda-calculus.html",
+   "title": "Quantum lambda calculus",
+   "kind": "place",
+   "id": "quantum-lambda-calculus"
+  },
+  {
+   "href": "places/quantum-ldpc-codes.html",
+   "title": "Quantum LDPC codes",
+   "kind": "place",
+   "id": "quantum-ldpc-codes"
+  },
+  {
+   "href": "places/quantum-lightning.html",
+   "title": "Quantum lightning",
+   "kind": "place",
+   "id": "quantum-lightning"
+  },
+  {
+   "href": "places/quantum-logic.html",
+   "title": "Quantum logic",
+   "kind": "place",
+   "id": "quantum-logic"
+  },
+  {
+   "href": "places/quantum-machine-learning.html",
+   "title": "Quantum machine learning",
+   "kind": "place",
+   "id": "quantum-machine-learning"
+  },
+  {
+   "href": "places/quantum-magnetometry.html",
+   "title": "Quantum magnetometry",
+   "kind": "place",
+   "id": "quantum-magnetometry"
+  },
+  {
+   "href": "places/quantum-marginal-problem.html",
+   "title": "Quantum marginal problem",
+   "kind": "place",
+   "id": "quantum-marginal-problem"
+  },
+  {
+   "href": "places/quantum-masking.html",
+   "title": "Masking of quantum information",
+   "kind": "place",
+   "id": "quantum-masking"
+  },
+  {
+   "href": "places/quantum-memories.html",
+   "title": "Quantum memories",
+   "kind": "place",
+   "id": "quantum-memories"
+  },
+  {
+   "href": "places/quantum-metrology.html",
+   "title": "Quantum metrology",
+   "kind": "place",
+   "id": "quantum-metrology"
+  },
+  {
+   "href": "places/quantum-mind.html",
+   "title": "Quantum mind",
+   "kind": "place",
+   "id": "quantum-mind"
+  },
+  {
+   "href": "places/quantum-money.html",
+   "title": "Quantum money",
+   "kind": "place",
+   "id": "quantum-money"
+  },
+  {
+   "href": "places/quantum-monte-carlo.html",
+   "title": "Quantum Monte Carlo",
+   "kind": "place",
+   "id": "quantum-monte-carlo"
+  },
+  {
+   "href": "places/quantum-mutual-information.html",
+   "title": "Quantum mutual information",
+   "kind": "place",
+   "id": "quantum-mutual-information"
+  },
+  {
+   "href": "places/quantum-network-stack.html",
+   "title": "Quantum network stack",
+   "kind": "place",
+   "id": "quantum-network-stack"
+  },
+  {
+   "href": "places/quantum-networks.html",
+   "title": "Quantum networks",
+   "kind": "place",
+   "id": "quantum-networks"
+  },
+  {
+   "href": "places/quantum-neural-networks.html",
+   "title": "Quantum neural networks",
+   "kind": "place",
+   "id": "quantum-neural-networks"
+  },
+  {
+   "href": "places/quantum-nondemolition-measurement.html",
+   "title": "Quantum non-demolition measurement",
+   "kind": "place",
+   "id": "quantum-nondemolition-measurement"
+  },
+  {
+   "href": "places/quantum-optics.html",
+   "title": "Quantum optics",
+   "kind": "place",
+   "id": "quantum-optics"
+  },
+  {
+   "href": "places/quantum-otto-cycle.html",
+   "title": "Quantum Otto cycle",
+   "kind": "place",
+   "id": "quantum-otto-cycle"
+  },
+  {
+   "href": "places/quantum-pcp-conjecture.html",
+   "title": "Quantum PCP conjecture",
+   "kind": "place",
+   "id": "quantum-pcp-conjecture"
+  },
+  {
+   "href": "places/quantum-phase-transitions.html",
+   "title": "Quantum phase transitions",
+   "kind": "place",
+   "id": "quantum-phase-transitions"
+  },
+  {
+   "href": "places/quantum-position-verification.html",
+   "title": "Quantum position verification",
+   "kind": "place",
+   "id": "quantum-position-verification"
+  },
+  {
+   "href": "places/quantum-process-tomography.html",
+   "title": "Quantum process tomography",
+   "kind": "place",
+   "id": "quantum-process-tomography"
+  },
+  {
+   "href": "places/quantum-programming-languages.html",
+   "title": "Quantum programming languages",
+   "kind": "place",
+   "id": "quantum-programming-languages"
+  },
+  {
+   "href": "places/quantum-query-complexity.html",
+   "title": "Quantum query complexity",
+   "kind": "place",
+   "id": "quantum-query-complexity"
+  },
+  {
+   "href": "places/quantum-random-access-codes.html",
+   "title": "Quantum random access codes",
+   "kind": "place",
+   "id": "quantum-random-access-codes"
+  },
+  {
+   "href": "places/quantum-randomness.html",
+   "title": "Quantum randomness",
+   "kind": "place",
+   "id": "quantum-randomness"
+  },
+  {
+   "href": "places/quantum-reed-muller-code.html",
+   "title": "Quantum Reed–Muller code",
+   "kind": "place",
+   "id": "quantum-reed-muller-code"
+  },
+  {
+   "href": "places/quantum-reference-frame-transformations.html",
+   "title": "Quantum reference frame transformations",
+   "kind": "place",
+   "id": "quantum-reference-frame-transformations"
+  },
+  {
+   "href": "places/quantum-reference-frames.html",
+   "title": "Quantum reference frames",
+   "kind": "place",
+   "id": "quantum-reference-frames"
+  },
+  {
+   "href": "places/quantum-relative-entropy.html",
+   "title": "Quantum relative entropy",
+   "kind": "place",
+   "id": "quantum-relative-entropy"
+  },
+  {
+   "href": "places/quantum-repeaters.html",
+   "title": "Quantum repeaters",
+   "kind": "place",
+   "id": "quantum-repeaters"
+  },
+  {
+   "href": "places/quantum-secret-sharing.html",
+   "title": "Quantum secret sharing",
+   "kind": "place",
+   "id": "quantum-secret-sharing"
+  },
+  {
+   "href": "places/quantum-sensing.html",
+   "title": "Quantum sensing",
+   "kind": "place",
+   "id": "quantum-sensing"
+  },
+  {
+   "href": "places/quantum-signal-processing.html",
+   "title": "Quantum signal processing",
+   "kind": "place",
+   "id": "quantum-signal-processing"
+  },
+  {
+   "href": "places/quantum-simulation-of-gauge-theories.html",
+   "title": "Quantum simulation of gauge theories",
+   "kind": "place",
+   "id": "quantum-simulation-of-gauge-theories"
+  },
+  {
+   "href": "places/quantum-singleton-bound.html",
+   "title": "Quantum Singleton bound",
+   "kind": "place",
+   "id": "quantum-singleton-bound"
+  },
+  {
+   "href": "places/quantum-singular-value-transformation.html",
+   "title": "Quantum singular value transformation",
+   "kind": "place",
+   "id": "quantum-singular-value-transformation"
+  },
+  {
+   "href": "places/quantum-software-development-kits.html",
+   "title": "Quantum software development kits",
+   "kind": "place",
+   "id": "quantum-software-development-kits"
+  },
+  {
+   "href": "places/quantum-speed-limits.html",
+   "title": "Quantum speed limits",
+   "kind": "place",
+   "id": "quantum-speed-limits"
+  },
+  {
+   "href": "places/quantum-state-discrimination.html",
+   "title": "Quantum state discrimination",
+   "kind": "place",
+   "id": "quantum-state-discrimination"
+  },
+  {
+   "href": "places/quantum-state-tomography.html",
+   "title": "Quantum state tomography",
+   "kind": "place",
+   "id": "quantum-state-tomography"
+  },
+  {
+   "href": "places/quantum-states.html",
+   "title": "Quantum states",
+   "kind": "place",
+   "id": "quantum-states"
+  },
+  {
+   "href": "places/quantum-steering.html",
+   "title": "Quantum steering",
+   "kind": "place",
+   "id": "quantum-steering"
+  },
+  {
+   "href": "places/quantum-stein-lemma.html",
+   "title": "Quantum Stein's lemma",
+   "kind": "place",
+   "id": "quantum-stein-lemma"
+  },
+  {
+   "href": "places/quantum-steins-lemma.html",
+   "title": "Quantum Stein's lemma",
+   "kind": "place",
+   "id": "quantum-steins-lemma"
+  },
+  {
+   "href": "places/quantum-supermaps.html",
+   "title": "Quantum supermaps",
+   "kind": "place",
+   "id": "quantum-supermaps"
+  },
+  {
+   "href": "places/quantum-switch-advantage.html",
+   "title": "Causal inequalities and the quantum switch",
+   "kind": "place",
+   "id": "quantum-switch-advantage"
+  },
+  {
+   "href": "places/quantum-tanner-codes.html",
+   "title": "Quantum Tanner codes",
+   "kind": "place",
+   "id": "quantum-tanner-codes"
+  },
+  {
+   "href": "places/quantum-teleportation.html",
+   "title": "Quantum teleportation",
+   "kind": "place",
+   "id": "quantum-teleportation"
+  },
+  {
+   "href": "places/quantum-thermodynamic-resources.html",
+   "title": "Quantum thermodynamic resources",
+   "kind": "place",
+   "id": "quantum-thermodynamic-resources"
+  },
+  {
+   "href": "places/quantum-thermodynamics.html",
+   "title": "Quantum thermodynamics",
+   "kind": "place",
+   "id": "quantum-thermodynamics"
+  },
+  {
+   "href": "places/quantum-trajectories.html",
+   "title": "Quantum trajectories",
+   "kind": "place",
+   "id": "quantum-trajectories"
+  },
+  {
+   "href": "places/quantum-transduction.html",
+   "title": "Quantum transduction",
+   "kind": "place",
+   "id": "quantum-transduction"
+  },
+  {
+   "href": "places/quantum-tunneling.html",
+   "title": "Quantum tunneling",
+   "kind": "place",
+   "id": "quantum-tunneling"
+  },
+  {
+   "href": "places/quantum-verification.html",
+   "title": "Quantum verification",
+   "kind": "place",
+   "id": "quantum-verification"
+  },
+  {
+   "href": "places/quantum-volume.html",
+   "title": "Quantum volume",
+   "kind": "place",
+   "id": "quantum-volume"
+  },
+  {
+   "href": "places/quantum-walk-search.html",
+   "title": "Quantum walk search",
+   "kind": "place",
+   "id": "quantum-walk-search"
+  },
+  {
+   "href": "places/quantum-walks.html",
+   "title": "Quantum walks",
+   "kind": "place",
+   "id": "quantum-walks"
+  },
+  {
+   "href": "places/quantum-work.html",
+   "title": "Quantum work",
+   "kind": "place",
+   "id": "quantum-work"
+  },
+  {
+   "href": "places/quantum-zeno-effect.html",
+   "title": "Quantum Zeno effect",
+   "kind": "place",
+   "id": "quantum-zeno-effect"
+  },
+  {
+   "href": "places/quark-confinement.html",
+   "title": "Quark confinement",
+   "kind": "place",
+   "id": "quark-confinement"
+  },
+  {
+   "href": "places/quasi-adiabatic-continuation.html",
+   "title": "Phases as equivalence under quasi-adiabatic continuation",
+   "kind": "place",
+   "id": "quasi-adiabatic-continuation"
+  },
+  {
+   "href": "places/quasiparticles.html",
+   "title": "Quasiparticles",
+   "kind": "place",
+   "id": "quasiparticles"
+  },
+  {
+   "href": "places/qubit-routing.html",
+   "title": "Qubit routing",
+   "kind": "place",
+   "id": "qubit-routing"
+  },
+  {
+   "href": "places/qubitization.html",
+   "title": "Qubitization",
+   "kind": "place",
+   "id": "qubitization"
+  },
+  {
+   "href": "places/qubits.html",
+   "title": "Qubits",
+   "kind": "place",
+   "id": "qubits"
+  },
+  {
+   "href": "places/qudits.html",
+   "title": "Qudits",
+   "kind": "place",
+   "id": "qudits"
+  },
+  {
+   "href": "places/quil.html",
+   "title": "Quil",
+   "kind": "place",
+   "id": "quil"
+  },
+  {
+   "href": "places/quipper.html",
+   "title": "Quipper",
+   "kind": "place",
+   "id": "quipper"
+  },
+  {
+   "href": "places/qwire.html",
+   "title": "QWIRE",
+   "kind": "place",
+   "id": "qwire"
+  },
+  {
+   "href": "places/rabitz-trap-free-landscapes.html",
+   "title": "Trap-free control landscapes",
+   "kind": "place",
+   "id": "rabitz-trap-free-landscapes"
+  },
+  {
+   "href": "places/radical-pair-mechanism.html",
+   "title": "Radical pair mechanism",
+   "kind": "place",
+   "id": "radical-pair-mechanism"
+  },
+  {
+   "href": "places/random-circuit-sampling.html",
+   "title": "Random circuit sampling",
+   "kind": "place",
+   "id": "random-circuit-sampling"
+  },
+  {
+   "href": "places/random-circuits-designs.html",
+   "title": "Random circuits form approximate designs",
+   "kind": "place",
+   "id": "random-circuits-designs"
+  },
+  {
+   "href": "places/random-matrix-theory.html",
+   "title": "Random matrix theory",
+   "kind": "place",
+   "id": "random-matrix-theory"
+  },
+  {
+   "href": "places/randomized-benchmarking.html",
+   "title": "Randomized benchmarking",
+   "kind": "place",
+   "id": "randomized-benchmarking"
+  },
+  {
+   "href": "places/randomized-compiling.html",
+   "title": "Randomized compiling",
+   "kind": "place",
+   "id": "randomized-compiling"
+  },
+  {
+   "href": "places/randomized-measurements.html",
+   "title": "Randomized measurements",
+   "kind": "place",
+   "id": "randomized-measurements"
+  },
+  {
+   "href": "places/randomness-extractors.html",
+   "title": "Randomness extractors",
+   "kind": "place",
+   "id": "randomness-extractors"
+  },
+  {
+   "href": "places/rare-earth-doped-crystals.html",
+   "title": "Rare-earth-doped crystals",
+   "kind": "place",
+   "id": "rare-earth-doped-crystals"
+  },
+  {
+   "href": "places/raussendorf-harrington-goyal.html",
+   "title": "Topological fault tolerance in cluster states",
+   "kind": "place",
+   "id": "raussendorf-harrington-goyal"
+  },
+  {
+   "href": "places/rayleigh-ritz-upper-bound.html",
+   "title": "Rayleigh–Ritz bound",
+   "kind": "place",
+   "id": "rayleigh-ritz-upper-bound"
+  },
+  {
+   "href": "places/raz-exponential-separation.html",
+   "title": "Exponential separation in communication",
+   "kind": "place",
+   "id": "raz-exponential-separation"
+  },
+  {
+   "href": "places/raz-tal-oracle.html",
+   "title": "Oracle separation of BQP and PH",
+   "kind": "place",
+   "id": "raz-tal-oracle"
+  },
+  {
+   "href": "places/razborov-disjointness.html",
+   "title": "Quantum disjointness",
+   "kind": "place",
+   "id": "razborov-disjointness"
+  },
+  {
+   "href": "places/rb-exponential-decay.html",
+   "title": "Randomized benchmarking decay",
+   "kind": "place",
+   "id": "rb-exponential-decay"
+  },
+  {
+   "href": "places/real-quantum-theory-falsifiable.html",
+   "title": "Real quantum theory can be falsified",
+   "kind": "place",
+   "id": "real-quantum-theory-falsifiable"
+  },
+  {
+   "href": "places/reck-zeilinger-decomposition.html",
+   "title": "Any interferometer from beam splitters",
+   "kind": "place",
+   "id": "reck-zeilinger-decomposition"
+  },
+  {
+   "href": "places/reconstructions-of-quantum-theory.html",
+   "title": "Reconstructions of quantum theory",
+   "kind": "place",
+   "id": "reconstructions-of-quantum-theory"
+  },
+  {
+   "href": "places/reeb-wolf-landauer.html",
+   "title": "Landauer bound as an equality",
+   "kind": "place",
+   "id": "reeb-wolf-landauer"
+  },
+  {
+   "href": "places/reeh-schlieder-theorem.html",
+   "title": "Reeh–Schlieder theorem",
+   "kind": "place",
+   "id": "reeh-schlieder-theorem"
+  },
+  {
+   "href": "places/regev-factoring.html",
+   "title": "Regev's multidimensional factoring",
+   "kind": "place",
+   "id": "regev-factoring"
+  },
+  {
+   "href": "places/regev-lwe.html",
+   "title": "Learning with errors",
+   "kind": "place",
+   "id": "regev-lwe"
+  },
+  {
+   "href": "places/relational-quantum-mechanics.html",
+   "title": "Relational quantum mechanics",
+   "kind": "place",
+   "id": "relational-quantum-mechanics"
+  },
+  {
+   "href": "places/relaxation.html",
+   "title": "Relaxation",
+   "kind": "place",
+   "id": "relaxation"
+  },
+  {
+   "href": "places/renormalization.html",
+   "title": "Renormalization",
+   "kind": "place",
+   "id": "renormalization"
+  },
+  {
+   "href": "places/renyi-entropies.html",
+   "title": "Rényi entropies",
+   "kind": "place",
+   "id": "renyi-entropies"
+  },
+  {
+   "href": "places/renyi-entropy-randomized-measurements.html",
+   "title": "Rényi entropy from randomized measurements",
+   "kind": "place",
+   "id": "renyi-entropy-randomized-measurements"
+  },
+  {
+   "href": "places/repeater-generations.html",
+   "title": "Three generations of quantum repeaters",
+   "kind": "place",
+   "id": "repeater-generations"
+  },
+  {
+   "href": "places/repetition-code.html",
+   "title": "Repetition code",
+   "kind": "place",
+   "id": "repetition-code"
+  },
+  {
+   "href": "places/reservoir-engineering.html",
+   "title": "Reservoir engineering",
+   "kind": "place",
+   "id": "reservoir-engineering"
+  },
+  {
+   "href": "places/resonating-valence-bond-states.html",
+   "title": "Resonating valence bond states",
+   "kind": "place",
+   "id": "resonating-valence-bond-states"
+  },
+  {
+   "href": "places/resource-estimation.html",
+   "title": "Resource estimation",
+   "kind": "place",
+   "id": "resource-estimation"
+  },
+  {
+   "href": "places/resource-theories.html",
+   "title": "Resource theories",
+   "kind": "place",
+   "id": "resource-theories"
+  },
+  {
+   "href": "places/reversible-computation.html",
+   "title": "Reversible computation",
+   "kind": "place",
+   "id": "reversible-computation"
+  },
+  {
+   "href": "places/richardson-extrapolation-mitigation.html",
+   "title": "Zero-noise extrapolation",
+   "kind": "place",
+   "id": "richardson-extrapolation-mitigation"
+  },
+  {
+   "href": "places/riesz-representation-theorem.html",
+   "title": "Riesz representation theorem",
+   "kind": "place",
+   "id": "riesz-representation-theorem"
+  },
+  {
+   "href": "places/robertson-uncertainty-relation.html",
+   "title": "Robertson uncertainty relation",
+   "kind": "place",
+   "id": "robertson-uncertainty-relation"
+  },
+  {
+   "href": "places/ross-selinger-optimal-synthesis.html",
+   "title": "Optimal single-qubit synthesis",
+   "kind": "place",
+   "id": "ross-selinger-optimal-synthesis"
+  },
+  {
+   "href": "places/rotation-gates.html",
+   "title": "Rotation gates",
+   "kind": "place",
+   "id": "rotation-gates"
+  },
+  {
+   "href": "places/rsa-2048-resource-estimates.html",
+   "title": "RSA-2048 resource estimates",
+   "kind": "place",
+   "id": "rsa-2048-resource-estimates"
+  },
+  {
+   "href": "places/rt-formula.html",
+   "title": "Ryu–Takayanagi formula",
+   "kind": "place",
+   "id": "rt-formula"
+  },
+  {
+   "href": "places/running-coupling.html",
+   "title": "Running coupling",
+   "kind": "place",
+   "id": "running-coupling"
+  },
+  {
+   "href": "places/rydberg-blockade-gate.html",
+   "title": "Rydberg blockade gate",
+   "kind": "place",
+   "id": "rydberg-blockade-gate"
+  },
+  {
+   "href": "places/rydberg-states.html",
+   "title": "Rydberg states",
+   "kind": "place",
+   "id": "rydberg-states"
+  },
+  {
+   "href": "places/ryu-takayanagi-formula.html",
+   "title": "Ryu–Takayanagi formula",
+   "kind": "place",
+   "id": "ryu-takayanagi-formula"
+  },
+  {
+   "href": "places/sagawa-ueda-feedback.html",
+   "title": "Sagawa–Ueda relation",
+   "kind": "place",
+   "id": "sagawa-ueda-feedback"
+  },
+  {
+   "href": "places/sandwiched-renyi-data-processing.html",
+   "title": "Data processing for sandwiched Rényi divergences",
+   "kind": "place",
+   "id": "sandwiched-renyi-data-processing"
+  },
+  {
+   "href": "places/satellite-entanglement-distribution.html",
+   "title": "Satellite entanglement distribution",
+   "kind": "place",
+   "id": "satellite-entanglement-distribution"
+  },
+  {
+   "href": "places/satellite-qkd.html",
+   "title": "Satellite QKD",
+   "kind": "place",
+   "id": "satellite-qkd"
+  },
+  {
+   "href": "places/satellite-quantum-communication.html",
+   "title": "Satellite quantum communication",
+   "kind": "place",
+   "id": "satellite-quantum-communication"
+  },
+  {
+   "href": "places/scanning-tunnelling-microscope.html",
+   "title": "Scanning tunnelling microscope",
+   "kind": "place",
+   "id": "scanning-tunnelling-microscope"
+  },
+  {
+   "href": "places/scattering-theory.html",
+   "title": "Scattering theory",
+   "kind": "place",
+   "id": "scattering-theory"
+  },
+  {
+   "href": "places/schawlow-townes-linewidth.html",
+   "title": "Schawlow–Townes linewidth",
+   "kind": "place",
+   "id": "schawlow-townes-linewidth"
+  },
+  {
+   "href": "places/schmidt-decomposition.html",
+   "title": "Schmidt decomposition",
+   "kind": "place",
+   "id": "schmidt-decomposition"
+  },
+  {
+   "href": "places/schmidt-decomposition-theorem.html",
+   "title": "Schmidt decomposition theorem",
+   "kind": "place",
+   "id": "schmidt-decomposition-theorem"
+  },
+  {
+   "href": "places/schmidt-rank-and-separability.html",
+   "title": "Product states are rank one",
+   "kind": "place",
+   "id": "schmidt-rank-and-separability"
+  },
+  {
+   "href": "places/schrieffer-wolff-transformation.html",
+   "title": "Schrieffer–Wolff transformation",
+   "kind": "place",
+   "id": "schrieffer-wolff-transformation"
+  },
+  {
+   "href": "places/schrodinger-equation.html",
+   "title": "Schrödinger equation",
+   "kind": "place",
+   "id": "schrodinger-equation"
+  },
+  {
+   "href": "places/schrodinger-picture.html",
+   "title": "Schrödinger picture",
+   "kind": "place",
+   "id": "schrodinger-picture"
+  },
+  {
+   "href": "places/schumacher-compression-theorem.html",
+   "title": "Schumacher's compression theorem",
+   "kind": "place",
+   "id": "schumacher-compression-theorem"
+  },
+  {
+   "href": "places/schur-horn-theorem.html",
+   "title": "Schur–Horn theorem",
+   "kind": "place",
+   "id": "schur-horn-theorem"
+  },
+  {
+   "href": "places/scrambling.html",
+   "title": "Scrambling",
+   "kind": "place",
+   "id": "scrambling"
+  },
+  {
+   "href": "places/second-quantization.html",
+   "title": "Second quantization",
+   "kind": "place",
+   "id": "second-quantization"
+  },
+  {
+   "href": "places/secure-software-leasing.html",
+   "title": "Secure software leasing",
+   "kind": "place",
+   "id": "secure-software-leasing"
+  },
+  {
+   "href": "places/self-correcting-quantum-memory.html",
+   "title": "Self-correcting quantum memory",
+   "kind": "place",
+   "id": "self-correcting-quantum-memory"
+  },
+  {
+   "href": "places/self-testing-singlet.html",
+   "title": "Self-testing of the singlet",
+   "kind": "place",
+   "id": "self-testing-singlet"
+  },
+  {
+   "href": "places/semiclassical-gravity.html",
+   "title": "Semiclassical gravity",
+   "kind": "place",
+   "id": "semiclassical-gravity"
+  },
+  {
+   "href": "places/semiconductor-spin-qubits.html",
+   "title": "Semiconductor spin qubits",
+   "kind": "place",
+   "id": "semiconductor-spin-qubits"
+  },
+  {
+   "href": "places/shadow-tomography-bound.html",
+   "title": "Classical shadows",
+   "kind": "place",
+   "id": "shadow-tomography-bound"
+  },
+  {
+   "href": "places/shallow-quantum-circuits.html",
+   "title": "Shallow quantum circuits",
+   "kind": "place",
+   "id": "shallow-quantum-circuits"
+  },
+  {
+   "href": "places/shifted-legendre-symbol.html",
+   "title": "Shifted Legendre symbol problem",
+   "kind": "place",
+   "id": "shifted-legendre-symbol"
+  },
+  {
+   "href": "places/shor-code.html",
+   "title": "Shor code",
+   "kind": "place",
+   "id": "shor-code"
+  },
+  {
+   "href": "places/shor-factoring-theorem.html",
+   "title": "Factoring and discrete logarithm in polynomial time",
+   "kind": "place",
+   "id": "shor-factoring-theorem"
+  },
+  {
+   "href": "places/shor-preskill-security.html",
+   "title": "Shor–Preskill security proof",
+   "kind": "place",
+   "id": "shor-preskill-security"
+  },
+  {
+   "href": "places/shors-algorithm.html",
+   "title": "Shor’s algorithm",
+   "kind": "place",
+   "id": "shors-algorithm"
+  },
+  {
+   "href": "places/sic-povms.html",
+   "title": "SIC-POVMs",
+   "kind": "place",
+   "id": "sic-povms"
+  },
+  {
+   "href": "places/sideband-cooling.html",
+   "title": "Sideband cooling",
+   "kind": "place",
+   "id": "sideband-cooling"
+  },
+  {
+   "href": "places/sideband-cooling-limit.html",
+   "title": "Resolved-sideband cooling limit",
+   "kind": "place",
+   "id": "sideband-cooling-limit"
+  },
+  {
+   "href": "places/sign-problem-np-hard.html",
+   "title": "The sign problem is NP-hard",
+   "kind": "place",
+   "id": "sign-problem-np-hard"
+  },
+  {
+   "href": "places/silq.html",
+   "title": "Silq",
+   "kind": "place",
+   "id": "silq"
+  },
+  {
+   "href": "places/simon-exponential-separation.html",
+   "title": "Simon's exponential separation",
+   "kind": "place",
+   "id": "simon-exponential-separation"
+  },
+  {
+   "href": "places/simons-algorithm.html",
+   "title": "Simon’s algorithm",
+   "kind": "place",
+   "id": "simons-algorithm"
+  },
+  {
+   "href": "places/simultaneous-diagonalization.html",
+   "title": "Commuting operators share an eigenbasis",
+   "kind": "place",
+   "id": "simultaneous-diagonalization"
+  },
+  {
+   "href": "places/single-click-heralding.html",
+   "title": "Single-photon heralding",
+   "kind": "place",
+   "id": "single-click-heralding"
+  },
+  {
+   "href": "places/single-photon-detectors.html",
+   "title": "Single-photon detectors",
+   "kind": "place",
+   "id": "single-photon-detectors"
+  },
+  {
+   "href": "places/single-photon-sources.html",
+   "title": "Single-photon sources",
+   "kind": "place",
+   "id": "single-photon-sources"
+  },
+  {
+   "href": "places/single-shot-error-correction.html",
+   "title": "Single-shot error correction",
+   "kind": "place",
+   "id": "single-shot-error-correction"
+  },
+  {
+   "href": "places/singular-value-decomposition.html",
+   "title": "Singular value decomposition",
+   "kind": "place",
+   "id": "singular-value-decomposition"
+  },
+  {
+   "href": "places/snspd-98-efficiency.html",
+   "title": "98 % detection efficiency at 1550 nm",
+   "kind": "place",
+   "id": "snspd-98-efficiency"
+  },
+  {
+   "href": "places/solers-theorem.html",
+   "title": "Solèr's theorem",
+   "kind": "place",
+   "id": "solers-theorem"
+  },
+  {
+   "href": "places/solovay-kitaev-theorem.html",
+   "title": "Solovay–Kitaev theorem",
+   "kind": "place",
+   "id": "solovay-kitaev-theorem"
+  },
+  {
+   "href": "places/space-ground-qkd-network.html",
+   "title": "A space-to-ground QKD network",
+   "kind": "place",
+   "id": "space-ground-qkd-network"
+  },
+  {
+   "href": "places/spectral-form-factor.html",
+   "title": "Spectral form factor",
+   "kind": "place",
+   "id": "spectral-form-factor"
+  },
+  {
+   "href": "places/spectral-gap.html",
+   "title": "Spectral gap",
+   "kind": "place",
+   "id": "spectral-gap"
+  },
+  {
+   "href": "places/spectral-theorem.html",
+   "title": "Spectral theorem",
+   "kind": "place",
+   "id": "spectral-theorem"
+  },
+  {
+   "href": "places/spectral-theorem-unbounded-operators.html",
+   "title": "Spectral theorem for self-adjoint operators",
+   "kind": "place",
+   "id": "spectral-theorem-unbounded-operators"
+  },
+  {
+   "href": "places/spectrum-broadcast-structure.html",
+   "title": "Spectrum broadcast structure",
+   "kind": "place",
+   "id": "spectrum-broadcast-structure"
+  },
+  {
+   "href": "places/spekkens-preparation-contextuality.html",
+   "title": "Contextuality as a classicality test",
+   "kind": "place",
+   "id": "spekkens-preparation-contextuality"
+  },
+  {
+   "href": "places/spin.html",
+   "title": "Spin",
+   "kind": "place",
+   "id": "spin"
+  },
+  {
+   "href": "places/spin-foams.html",
+   "title": "Spin foams",
+   "kind": "place",
+   "id": "spin-foams"
+  },
+  {
+   "href": "places/spin-liquids.html",
+   "title": "Spin liquids",
+   "kind": "place",
+   "id": "spin-liquids"
+  },
+  {
+   "href": "places/spin-networks.html",
+   "title": "Spin networks",
+   "kind": "place",
+   "id": "spin-networks"
+  },
+  {
+   "href": "places/spin-orbit-coupling.html",
+   "title": "Spin–orbit coupling",
+   "kind": "place",
+   "id": "spin-orbit-coupling"
+  },
+  {
+   "href": "places/spin-photon-interfaces.html",
+   "title": "Spin–photon interfaces",
+   "kind": "place",
+   "id": "spin-photon-interfaces"
+  },
+  {
+   "href": "places/spin-projection-noise-limit.html",
+   "title": "Spin-projection noise limit",
+   "kind": "place",
+   "id": "spin-projection-noise-limit"
+  },
+  {
+   "href": "places/spin-squeezing.html",
+   "title": "Spin squeezing",
+   "kind": "place",
+   "id": "spin-squeezing"
+  },
+  {
+   "href": "places/spin-statistics-theorem.html",
+   "title": "Spin–statistics theorem",
+   "kind": "place",
+   "id": "spin-statistics-theorem"
+  },
+  {
+   "href": "places/spinor-4pi-rotation.html",
+   "title": "Spinors change sign under 2π rotation",
+   "kind": "place",
+   "id": "spinor-4pi-rotation"
+  },
+  {
+   "href": "places/spontaneous-parametric-down-conversion.html",
+   "title": "Spontaneous parametric down-conversion",
+   "kind": "place",
+   "id": "spontaneous-parametric-down-conversion"
+  },
+  {
+   "href": "places/spontaneous-symmetry-breaking.html",
+   "title": "Spontaneous symmetry breaking",
+   "kind": "place",
+   "id": "spontaneous-symmetry-breaking"
+  },
+  {
+   "href": "places/spt-classification-1d.html",
+   "title": "Classification of 1D gapped phases",
+   "kind": "place",
+   "id": "spt-classification-1d"
+  },
+  {
+   "href": "places/squeezed-states.html",
+   "title": "Squeezed states",
+   "kind": "place",
+   "id": "squeezed-states"
+  },
+  {
+   "href": "places/stability-of-matter.html",
+   "title": "Stability of matter",
+   "kind": "place",
+   "id": "stability-of-matter"
+  },
+  {
+   "href": "places/stabilizer-codes.html",
+   "title": "Stabilizer codes",
+   "kind": "place",
+   "id": "stabilizer-codes"
+  },
+  {
+   "href": "places/stabilizer-rank-simulation.html",
+   "title": "Stabilizer-rank simulation",
+   "kind": "place",
+   "id": "stabilizer-rank-simulation"
+  },
+  {
+   "href": "places/stabilizer-simulation.html",
+   "title": "Stabilizer simulation",
+   "kind": "place",
+   "id": "stabilizer-simulation"
+  },
+  {
+   "href": "places/standard-model.html",
+   "title": "Standard Model",
+   "kind": "place",
+   "id": "standard-model"
+  },
+  {
+   "href": "places/standard-quantum-limit.html",
+   "title": "Standard quantum limit",
+   "kind": "place",
+   "id": "standard-quantum-limit"
+  },
+  {
+   "href": "places/state-merging.html",
+   "title": "State merging",
+   "kind": "place",
+   "id": "state-merging"
+  },
+  {
+   "href": "places/state-merging-theorem.html",
+   "title": "State merging theorem",
+   "kind": "place",
+   "id": "state-merging-theorem"
+  },
+  {
+   "href": "places/state-preparation.html",
+   "title": "State preparation",
+   "kind": "place",
+   "id": "state-preparation"
+  },
+  {
+   "href": "places/state-vectors.html",
+   "title": "State vectors",
+   "kind": "place",
+   "id": "state-vectors"
+  },
+  {
+   "href": "places/steane-code.html",
+   "title": "Steane code",
+   "kind": "place",
+   "id": "steane-code"
+  },
+  {
+   "href": "places/steering-hierarchy.html",
+   "title": "Steering lies between entanglement and nonlocality",
+   "kind": "place",
+   "id": "steering-hierarchy"
+  },
+  {
+   "href": "places/stern-gerlach-experiment.html",
+   "title": "Stern–Gerlach experiment",
+   "kind": "place",
+   "id": "stern-gerlach-experiment"
+  },
+  {
+   "href": "places/stinespring-dilation.html",
+   "title": "Stinespring dilation",
+   "kind": "place",
+   "id": "stinespring-dilation"
+  },
+  {
+   "href": "places/stinespring-theorem.html",
+   "title": "Stinespring's dilation theorem",
+   "kind": "place",
+   "id": "stinespring-theorem"
+  },
+  {
+   "href": "places/stone-von-neumann-theorem.html",
+   "title": "Stone–von Neumann theorem",
+   "kind": "place",
+   "id": "stone-von-neumann-theorem"
+  },
+  {
+   "href": "places/stones-theorem.html",
+   "title": "Stone's theorem on one-parameter unitary groups",
+   "kind": "place",
+   "id": "stones-theorem"
+  },
+  {
+   "href": "places/stoquastic-hamiltonians.html",
+   "title": "Stoquastic Hamiltonians",
+   "kind": "place",
+   "id": "stoquastic-hamiltonians"
+  },
+  {
+   "href": "places/strassen-spectral-theorem.html",
+   "title": "Strassen's spectral theorem",
+   "kind": "place",
+   "id": "strassen-spectral-theorem"
+  },
+  {
+   "href": "places/string-critical-dimension.html",
+   "title": "Critical dimension of string theory",
+   "kind": "place",
+   "id": "string-critical-dimension"
+  },
+  {
+   "href": "places/string-dualities.html",
+   "title": "String dualities",
+   "kind": "place",
+   "id": "string-dualities"
+  },
+  {
+   "href": "places/string-theory.html",
+   "title": "String theory",
+   "kind": "place",
+   "id": "string-theory"
+  },
+  {
+   "href": "places/strominger-vafa-counting.html",
+   "title": "Strominger–Vafa microstate counting",
+   "kind": "place",
+   "id": "strominger-vafa-counting"
+  },
+  {
+   "href": "places/strong-subadditivity.html",
+   "title": "Strong subadditivity",
+   "kind": "place",
+   "id": "strong-subadditivity"
+  },
+  {
+   "href": "places/sub-shot-noise-imaging.html",
+   "title": "Sub-shot-noise imaging",
+   "kind": "place",
+   "id": "sub-shot-noise-imaging"
+  },
+  {
+   "href": "places/subsystem-codes.html",
+   "title": "Subsystem codes",
+   "kind": "place",
+   "id": "subsystem-codes"
+  },
+  {
+   "href": "places/superactivation.html",
+   "title": "Superactivation of quantum capacity",
+   "kind": "place",
+   "id": "superactivation"
+  },
+  {
+   "href": "places/superconducting-nanowire-detectors.html",
+   "title": "Superconducting nanowire single-photon detectors",
+   "kind": "place",
+   "id": "superconducting-nanowire-detectors"
+  },
+  {
+   "href": "places/superconducting-qubits.html",
+   "title": "Superconducting qubits",
+   "kind": "place",
+   "id": "superconducting-qubits"
+  },
+  {
+   "href": "places/superconductivity.html",
+   "title": "Superconductivity",
+   "kind": "place",
+   "id": "superconductivity"
+  },
+  {
+   "href": "places/superdense-coding.html",
+   "title": "Superdense coding",
+   "kind": "place",
+   "id": "superdense-coding"
+  },
+  {
+   "href": "places/superdense-coding-optimality.html",
+   "title": "Two bits per qubit, and no more",
+   "kind": "place",
+   "id": "superdense-coding-optimality"
+  },
+  {
+   "href": "places/superdeterminism.html",
+   "title": "Superdeterminism",
+   "kind": "place",
+   "id": "superdeterminism"
+  },
+  {
+   "href": "places/superexchange-from-hubbard.html",
+   "title": "Superexchange from the Hubbard model",
+   "kind": "place",
+   "id": "superexchange-from-hubbard"
+  },
+  {
+   "href": "places/superfluidity.html",
+   "title": "Superfluidity",
+   "kind": "place",
+   "id": "superfluidity"
+  },
+  {
+   "href": "places/supermap-realisation-theorem.html",
+   "title": "Every supermap is a circuit with a memory",
+   "kind": "place",
+   "id": "supermap-realisation-theorem"
+  },
+  {
+   "href": "places/superposition.html",
+   "title": "Superposition",
+   "kind": "place",
+   "id": "superposition"
+  },
+  {
+   "href": "places/superselection-rules.html",
+   "title": "Superselection rules",
+   "kind": "place",
+   "id": "superselection-rules"
+  },
+  {
+   "href": "places/surface-code.html",
+   "title": "Surface code",
+   "kind": "place",
+   "id": "surface-code"
+  },
+  {
+   "href": "places/surface-code-threshold.html",
+   "title": "Surface-code threshold",
+   "kind": "place",
+   "id": "surface-code-threshold"
+  },
+  {
+   "href": "places/swap-gate.html",
+   "title": "SWAP gate",
+   "kind": "place",
+   "id": "swap-gate"
+  },
+  {
+   "href": "places/swap-test-purity.html",
+   "title": "Purity from two copies",
+   "kind": "place",
+   "id": "swap-test-purity"
+  },
+  {
+   "href": "places/symmetrization-postulate-superselection.html",
+   "title": "Only symmetric and antisymmetric states in three dimensions",
+   "kind": "place",
+   "id": "symmetrization-postulate-superselection"
+  },
+  {
+   "href": "places/syndrome-measurement.html",
+   "title": "Syndrome measurement",
+   "kind": "place",
+   "id": "syndrome-measurement"
+  },
+  {
+   "href": "places/systemenvironment-coupling.html",
+   "title": "System–environment coupling",
+   "kind": "place",
+   "id": "systemenvironment-coupling"
+  },
+  {
+   "href": "places/szegedy-walk-speedup.html",
+   "title": "Szegedy's quadratic speed-up of hitting times",
+   "kind": "place",
+   "id": "szegedy-walk-speedup"
+  },
+  {
+   "href": "places/t-gate.html",
+   "title": "T gate",
+   "kind": "place",
+   "id": "t-gate"
+  },
+  {
+   "href": "places/t2-less-than-2t1.html",
+   "title": "Dephasing time is at most twice the relaxation time",
+   "kind": "place",
+   "id": "t2-less-than-2t1"
+  },
+  {
+   "href": "places/tang-dequantization.html",
+   "title": "Tang's dequantized recommendation",
+   "kind": "place",
+   "id": "tang-dequantization"
+  },
+  {
+   "href": "places/teleportation-protocol-bennett.html",
+   "title": "Teleportation protocol",
+   "kind": "place",
+   "id": "teleportation-protocol-bennett"
+  },
+  {
+   "href": "places/tensor-network-decoder.html",
+   "title": "Tensor-network decoder",
+   "kind": "place",
+   "id": "tensor-network-decoder"
+  },
+  {
+   "href": "places/tensor-network-simulation.html",
+   "title": "Tensor-network simulation",
+   "kind": "place",
+   "id": "tensor-network-simulation"
+  },
+  {
+   "href": "places/tensor-product.html",
+   "title": "Tensor product",
+   "kind": "place",
+   "id": "tensor-product"
+  },
+  {
+   "href": "places/tersoff-hamann.html",
+   "title": "Tersoff–Hamann theory",
+   "kind": "place",
+   "id": "tersoff-hamann"
+  },
+  {
+   "href": "places/tfkw-bb84-monogamy-game.html",
+   "title": "Monogamy game for BB84 states",
+   "kind": "place",
+   "id": "tfkw-bb84-monogamy-game"
+  },
+  {
+   "href": "places/thermal-operations.html",
+   "title": "Thermal operations",
+   "kind": "place",
+   "id": "thermal-operations"
+  },
+  {
+   "href": "places/thermal-states.html",
+   "title": "Thermal states",
+   "kind": "place",
+   "id": "thermal-states"
+  },
+  {
+   "href": "places/thermalization.html",
+   "title": "Thermalization",
+   "kind": "place",
+   "id": "thermalization"
+  },
+  {
+   "href": "places/thermo-majorization-second-laws.html",
+   "title": "Many second laws",
+   "kind": "place",
+   "id": "thermo-majorization-second-laws"
+  },
+  {
+   "href": "places/thooft-renormalizability.html",
+   "title": "Renormalizability of gauge theories",
+   "kind": "place",
+   "id": "thooft-renormalizability"
+  },
+  {
+   "href": "places/three-node-network.html",
+   "title": "A three-node quantum network",
+   "kind": "place",
+   "id": "three-node-network"
+  },
+  {
+   "href": "places/threshold-theorem.html",
+   "title": "Threshold theorem",
+   "kind": "place",
+   "id": "threshold-theorem"
+  },
+  {
+   "href": "places/time-bin-encoding.html",
+   "title": "Time-bin encoding",
+   "kind": "place",
+   "id": "time-bin-encoding"
+  },
+  {
+   "href": "places/time-crystals.html",
+   "title": "Time crystals",
+   "kind": "place",
+   "id": "time-crystals"
+  },
+  {
+   "href": "places/time-evolution.html",
+   "title": "Time evolution",
+   "kind": "place",
+   "id": "time-evolution"
+  },
+  {
+   "href": "places/tket.html",
+   "title": "tket",
+   "kind": "place",
+   "id": "tket"
+  },
+  {
+   "href": "places/toffoli-gate.html",
+   "title": "Toffoli gate",
+   "kind": "place",
+   "id": "toffoli-gate"
+  },
+  {
+   "href": "places/toffoli-hadamard-universal.html",
+   "title": "Toffoli and Hadamard are universal",
+   "kind": "place",
+   "id": "toffoli-hadamard-universal"
+  },
+  {
+   "href": "places/tomography-sample-complexity.html",
+   "title": "Sample complexity of tomography",
+   "kind": "place",
+   "id": "tomography-sample-complexity"
+  },
+  {
+   "href": "places/topological-gap-protocol.html",
+   "title": "Topological gap protocol",
+   "kind": "place",
+   "id": "topological-gap-protocol"
+  },
+  {
+   "href": "places/topological-insulators.html",
+   "title": "Topological insulators",
+   "kind": "place",
+   "id": "topological-insulators"
+  },
+  {
+   "href": "places/topological-order.html",
+   "title": "Topological order",
+   "kind": "place",
+   "id": "topological-order"
+  },
+  {
+   "href": "places/topological-quantum-computing.html",
+   "title": "Topological quantum computing",
+   "kind": "place",
+   "id": "topological-quantum-computing"
+  },
+  {
+   "href": "places/topological-qubits.html",
+   "title": "Topological qubits",
+   "kind": "place",
+   "id": "topological-qubits"
+  },
+  {
+   "href": "places/toric-code.html",
+   "title": "Toric code",
+   "kind": "place",
+   "id": "toric-code"
+  },
+  {
+   "href": "places/toric-code-degeneracy.html",
+   "title": "Topological ground-state degeneracy",
+   "kind": "place",
+   "id": "toric-code-degeneracy"
+  },
+  {
+   "href": "places/trace.html",
+   "title": "Trace",
+   "kind": "place",
+   "id": "trace"
+  },
+  {
+   "href": "places/trace-distance.html",
+   "title": "Trace distance",
+   "kind": "place",
+   "id": "trace-distance"
+  },
+  {
+   "href": "places/trace-preserving-maps.html",
+   "title": "Trace-preserving maps",
+   "kind": "place",
+   "id": "trace-preserving-maps"
+  },
+  {
+   "href": "places/transduction-capacity.html",
+   "title": "Quantum capacity of a lossy transducer",
+   "kind": "place",
+   "id": "transduction-capacity"
+  },
+  {
+   "href": "places/transmon-charge-dispersion.html",
+   "title": "Transmon charge insensitivity",
+   "kind": "place",
+   "id": "transmon-charge-dispersion"
+  },
+  {
+   "href": "places/transpose-not-completely-positive.html",
+   "title": "Positive but not completely positive maps",
+   "kind": "place",
+   "id": "transpose-not-completely-positive"
+  },
+  {
+   "href": "places/transversal-gates.html",
+   "title": "Transversal gates",
+   "kind": "place",
+   "id": "transversal-gates"
+  },
+  {
+   "href": "places/transverse-field-ising-solution.html",
+   "title": "Exact solution of the transverse-field Ising chain",
+   "kind": "place",
+   "id": "transverse-field-ising-solution"
+  },
+  {
+   "href": "places/trapped-ion-qubits.html",
+   "title": "Trapped-ion qubits",
+   "kind": "place",
+   "id": "trapped-ion-qubits"
+  },
+  {
+   "href": "places/trojan-horse-attack.html",
+   "title": "Trojan-horse attack",
+   "kind": "place",
+   "id": "trojan-horse-attack"
+  },
+  {
+   "href": "places/trotter-error-commutator-scaling.html",
+   "title": "Commutator scaling of Trotter error",
+   "kind": "place",
+   "id": "trotter-error-commutator-scaling"
+  },
+  {
+   "href": "places/trotter-product-formula.html",
+   "title": "Lie–Trotter product formula",
+   "kind": "place",
+   "id": "trotter-product-formula"
+  },
+  {
+   "href": "places/truncated-ci-size-inconsistency.html",
+   "title": "Size inconsistency of truncated CI",
+   "kind": "place",
+   "id": "truncated-ci-size-inconsistency"
+  },
+  {
+   "href": "places/tsirelsons-bound.html",
+   "title": "Tsirelson's bound",
+   "kind": "place",
+   "id": "tsirelsons-bound"
+  },
+  {
+   "href": "places/twin-field-qkd.html",
+   "title": "Twin-field QKD",
+   "kind": "place",
+   "id": "twin-field-qkd"
+  },
+  {
+   "href": "places/two-qubit-gates-universal.html",
+   "title": "Two-qubit gates are universal",
+   "kind": "place",
+   "id": "two-qubit-gates-universal"
+  },
+  {
+   "href": "places/two-qubit-kak.html",
+   "title": "Every two-qubit gate needs at most three CNOTs",
+   "kind": "place",
+   "id": "two-qubit-kak"
+  },
+  {
+   "href": "places/ubqc-theorem.html",
+   "title": "Universal blind quantum computation",
+   "kind": "place",
+   "id": "ubqc-theorem"
+  },
+  {
+   "href": "places/uhlmann-theorem.html",
+   "title": "Uhlmann's theorem",
+   "kind": "place",
+   "id": "uhlmann-theorem"
+  },
+  {
+   "href": "places/unambiguous-discrimination-ivanovic.html",
+   "title": "Unambiguous discrimination limit",
+   "kind": "place",
+   "id": "unambiguous-discrimination-ivanovic"
+  },
+  {
+   "href": "places/unambiguous-state-discrimination.html",
+   "title": "Unambiguous state discrimination",
+   "kind": "place",
+   "id": "unambiguous-state-discrimination"
+  },
+  {
+   "href": "places/uncertainty-relations.html",
+   "title": "Uncertainty relations",
+   "kind": "place",
+   "id": "uncertainty-relations"
+  },
+  {
+   "href": "places/unclonable-cryptography.html",
+   "title": "Unclonable cryptography",
+   "kind": "place",
+   "id": "unclonable-cryptography"
+  },
+  {
+   "href": "places/unclonable-encryption.html",
+   "title": "Unclonable encryption",
+   "kind": "place",
+   "id": "unclonable-encryption"
+  },
+  {
+   "href": "places/uncomputation.html",
+   "title": "Uncomputation",
+   "kind": "place",
+   "id": "uncomputation"
+  },
+  {
+   "href": "places/union-find-decoder.html",
+   "title": "Union-find decoder",
+   "kind": "place",
+   "id": "union-find-decoder"
+  },
+  {
+   "href": "places/unitary-conjugation-supermap.html",
+   "title": "Conjugating an unknown unitary",
+   "kind": "place",
+   "id": "unitary-conjugation-supermap"
+  },
+  {
+   "href": "places/unitary-designs.html",
+   "title": "Unitary designs",
+   "kind": "place",
+   "id": "unitary-designs"
+  },
+  {
+   "href": "places/unitary-operators.html",
+   "title": "Unitary operators",
+   "kind": "place",
+   "id": "unitary-operators"
+  },
+  {
+   "href": "places/universal-functional-qma-hard.html",
+   "title": "The universal functional is QMA-hard",
+   "kind": "place",
+   "id": "universal-functional-qma-hard"
+  },
+  {
+   "href": "places/universal-gate-sets.html",
+   "title": "Universal gate sets",
+   "kind": "place",
+   "id": "universal-gate-sets"
+  },
+  {
+   "href": "places/universal-hamiltonians.html",
+   "title": "Universal quantum Hamiltonians",
+   "kind": "place",
+   "id": "universal-hamiltonians"
+  },
+  {
+   "href": "places/universal-recovery-maps.html",
+   "title": "Universal recovery maps",
+   "kind": "place",
+   "id": "universal-recovery-maps"
+  },
+  {
+   "href": "places/unravelling-theorem.html",
+   "title": "Unravellings of a master equation",
+   "kind": "place",
+   "id": "unravelling-theorem"
+  },
+  {
+   "href": "places/unruh-effect.html",
+   "title": "Unruh effect",
+   "kind": "place",
+   "id": "unruh-effect"
+  },
+  {
+   "href": "places/vacuum-fluctuations.html",
+   "title": "Vacuum fluctuations",
+   "kind": "place",
+   "id": "vacuum-fluctuations"
+  },
+  {
+   "href": "places/vacuum-rabi-splitting.html",
+   "title": "Vacuum Rabi oscillations",
+   "kind": "place",
+   "id": "vacuum-rabi-splitting"
+  },
+  {
+   "href": "places/valiant-matchgates.html",
+   "title": "Matchgates are classically simulable",
+   "kind": "place",
+   "id": "valiant-matchgates"
+  },
+  {
+   "href": "places/valley-splitting.html",
+   "title": "Valley splitting",
+   "kind": "place",
+   "id": "valley-splitting"
+  },
+  {
+   "href": "places/variational-principle.html",
+   "title": "Variational principle",
+   "kind": "place",
+   "id": "variational-principle"
+  },
+  {
+   "href": "places/variational-quantum-circuits.html",
+   "title": "Variational quantum circuits",
+   "kind": "place",
+   "id": "variational-quantum-circuits"
+  },
+  {
+   "href": "places/variational-quantum-eigensolver.html",
+   "title": "Variational quantum eigensolver",
+   "kind": "place",
+   "id": "variational-quantum-eigensolver"
+  },
+  {
+   "href": "places/vector-spaces.html",
+   "title": "Vector spaces",
+   "kind": "place",
+   "id": "vector-spaces"
+  },
+  {
+   "href": "places/veitch-positive-wigner-simulation.html",
+   "title": "Positive Wigner functions are classically simulable",
+   "kind": "place",
+   "id": "veitch-positive-wigner-simulation"
+  },
+  {
+   "href": "places/vibronic-spectra-boson-sampling.html",
+   "title": "Vibronic spectra by boson sampling",
+   "kind": "place",
+   "id": "vibronic-spectra-boson-sampling"
+  },
+  {
+   "href": "places/vidal-low-entanglement-simulation.html",
+   "title": "Low entanglement means easy simulation",
+   "kind": "place",
+   "id": "vidal-low-entanglement-simulation"
+  },
+  {
+   "href": "places/vidal-monotones.html",
+   "title": "Uniqueness of entanglement entropy for pure states",
+   "kind": "place",
+   "id": "vidal-monotones"
+  },
+  {
+   "href": "places/virial-theorem-quantum.html",
+   "title": "Quantum virial theorem",
+   "kind": "place",
+   "id": "virial-theorem-quantum"
+  },
+  {
+   "href": "places/vogel-risken-tomography.html",
+   "title": "Optical homodyne tomography",
+   "kind": "place",
+   "id": "vogel-risken-tomography"
+  },
+  {
+   "href": "places/volumetric-benchmarks.html",
+   "title": "Volumetric benchmarks",
+   "kind": "place",
+   "id": "volumetric-benchmarks"
+  },
+  {
+   "href": "places/von-neumann-entropy.html",
+   "title": "Von Neumann entropy",
+   "kind": "place",
+   "id": "von-neumann-entropy"
+  },
+  {
+   "href": "places/von-neumann-wigner-interpretation.html",
+   "title": "Consciousness causes collapse",
+   "kind": "place",
+   "id": "von-neumann-wigner-interpretation"
+  },
+  {
+   "href": "places/von-neumann-wigner-noncrossing.html",
+   "title": "Von Neumann–Wigner noncrossing rule",
+   "kind": "place",
+   "id": "von-neumann-wigner-noncrossing"
+  },
+  {
+   "href": "places/w-states.html",
+   "title": "W states",
+   "kind": "place",
+   "id": "w-states"
+  },
+  {
+   "href": "places/ward-takahashi-identity.html",
+   "title": "Ward–Takahashi identity",
+   "kind": "place",
+   "id": "ward-takahashi-identity"
+  },
+  {
+   "href": "places/watanabe-oshikawa-no-go.html",
+   "title": "No equilibrium time crystals",
+   "kind": "place",
+   "id": "watanabe-oshikawa-no-go"
+  },
+  {
+   "href": "places/wavefunction.html",
+   "title": "Wavefunction",
+   "kind": "place",
+   "id": "wavefunction"
+  },
+  {
+   "href": "places/weak-measurement.html",
+   "title": "Weak measurement",
+   "kind": "place",
+   "id": "weak-measurement"
+  },
+  {
+   "href": "places/weak-value-amplification.html",
+   "title": "Weak values",
+   "kind": "place",
+   "id": "weak-value-amplification"
+  },
+  {
+   "href": "places/weinberg-no-go-adjustment.html",
+   "title": "Weinberg's no-go for self-adjustment",
+   "kind": "place",
+   "id": "weinberg-no-go-adjustment"
+  },
+  {
+   "href": "places/weyl-law.html",
+   "title": "Weyl's law",
+   "kind": "place",
+   "id": "weyl-law"
+  },
+  {
+   "href": "places/wick-theorem.html",
+   "title": "Wick's theorem",
+   "kind": "place",
+   "id": "wick-theorem"
+  },
+  {
+   "href": "places/wielandt-wintner-theorem.html",
+   "title": "Canonical commutators need infinite dimensions",
+   "kind": "place",
+   "id": "wielandt-wintner-theorem"
+  },
+  {
+   "href": "places/wiesner-no-cloning-money.html",
+   "title": "Unforgeable quantum money",
+   "kind": "place",
+   "id": "wiesner-no-cloning-money"
+  },
+  {
+   "href": "places/wigner-araki-yanase-theorem.html",
+   "title": "Wigner–Araki–Yanase theorem",
+   "kind": "place",
+   "id": "wigner-araki-yanase-theorem"
+  },
+  {
+   "href": "places/wigner-eckart-theorem.html",
+   "title": "Wigner–Eckart theorem",
+   "kind": "place",
+   "id": "wigner-eckart-theorem"
+  },
+  {
+   "href": "places/wigner-negativity.html",
+   "title": "Wigner negativity",
+   "kind": "place",
+   "id": "wigner-negativity"
+  },
+  {
+   "href": "places/wigner-semicircle.html",
+   "title": "Wigner semicircle law",
+   "kind": "place",
+   "id": "wigner-semicircle"
+  },
+  {
+   "href": "places/wigners-friend.html",
+   "title": "Wigner's friend",
+   "kind": "place",
+   "id": "wigners-friend"
+  },
+  {
+   "href": "places/wigners-theorem.html",
+   "title": "Wigner's theorem",
+   "kind": "place",
+   "id": "wigners-theorem"
+  },
+  {
+   "href": "places/wilson-confinement-strong-coupling.html",
+   "title": "Confinement at strong coupling",
+   "kind": "place",
+   "id": "wilson-confinement-strong-coupling"
+  },
+  {
+   "href": "places/wilson-loops.html",
+   "title": "Wilson loops",
+   "kind": "place",
+   "id": "wilson-loops"
+  },
+  {
+   "href": "places/wilson-rg-fixed-points.html",
+   "title": "Wilson's renormalization group",
+   "kind": "place",
+   "id": "wilson-rg-fixed-points"
+  },
+  {
+   "href": "places/wineland-squeezing-parameter.html",
+   "title": "Wineland squeezing parameter",
+   "kind": "place",
+   "id": "wineland-squeezing-parameter"
+  },
+  {
+   "href": "places/wiseman-milburn-feedback.html",
+   "title": "Markovian feedback master equation",
+   "kind": "place",
+   "id": "wiseman-milburn-feedback"
+  },
+  {
+   "href": "places/witness-theorem-horodecki.html",
+   "title": "Every entangled state has a witness",
+   "kind": "place",
+   "id": "witness-theorem-horodecki"
+  },
+  {
+   "href": "places/wkb-approximation.html",
+   "title": "WKB approximation",
+   "kind": "place",
+   "id": "wkb-approximation"
+  },
+  {
+   "href": "places/wootters-concurrence.html",
+   "title": "Wootters' formula",
+   "kind": "place",
+   "id": "wootters-concurrence"
+  },
+  {
+   "href": "places/xzzx-surface-code.html",
+   "title": "XZZX surface code",
+   "kind": "place",
+   "id": "xzzx-surface-code"
+  },
+  {
+   "href": "places/zamolodchikov-c-theorem.html",
+   "title": "Zamolodchikov's c-theorem",
+   "kind": "place",
+   "id": "zamolodchikov-c-theorem"
+  },
+  {
+   "href": "places/zauners-conjecture.html",
+   "title": "Zauner's conjecture",
+   "kind": "place",
+   "id": "zauners-conjecture"
+  },
+  {
+   "href": "places/zero-noise-extrapolation.html",
+   "title": "Zero-noise extrapolation",
+   "kind": "place",
+   "id": "zero-noise-extrapolation"
+  },
+  {
+   "href": "places/zx-calculus.html",
+   "title": "ZX-calculus",
+   "kind": "place",
+   "id": "zx-calculus"
+  }
+ ],
+ "files": [
+  "data/former-ids.json",
+  "data/geography.json",
+  "data/places.json",
+  "moves.json"
+ ],
+ "fields": [
+  {
+   "id": "quantum-mechanics",
+   "name": "Quantum mechanics",
+   "colour": "--violet"
+  },
+  {
+   "id": "quantum-computing",
+   "name": "Quantum computing",
+   "colour": "--blue"
+  },
+  {
+   "id": "quantum-information",
+   "name": "Quantum information",
+   "colour": "--topic-information"
+  },
+  {
+   "id": "quantum-communication",
+   "name": "Quantum communication",
+   "colour": "--section-heading"
+  },
+  {
+   "id": "quantum-matter-and-fields",
+   "name": "Quantum matter and fields",
+   "colour": "--warm"
+  },
+  {
+   "id": "quantum-technology",
+   "name": "Quantum technology",
+   "colour": "--subsection-heading"
+  }
+ ]
+}

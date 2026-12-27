@@ -56,11 +56,11 @@ Public repositories of the organization appear under the same domain, at
 
 | Part | Sources | Published at |
 |---|---|---|
-| Home | the quantum map: `content/quantum-map/`, `quantum-map/` | `/` |
+| Landing page, frame, directories | `scripts/landing.py`, `scripts/site_shell.py`, `content/companies.json`, `content/conferences.json` | `/`, `/companies/`, `/conferences/` |
 | News | the [`news`](https://github.com/Quantum-Research-Center/news) repository; the site keeps its manifest in `content/components/news.json` | `/news/` |
 | Courses | the [`education`](https://github.com/Quantum-Research-Center/education) repository; the site keeps its manifest in `content/components/education.json` | `/education/` |
 | Research | the [`research`](https://github.com/Quantum-Research-Center/research) repository; the site keeps its manifest in `content/components/research.json` | `/research/` |
-| Quantum map | `content/quantum-map/`, `quantum-map/` | `/quantum-map/` |
+| Quantum map | the [`map`](https://github.com/Quantum-Research-Center/map) repository; the site keeps its manifest in `content/components/map.json` | `/map/` (until 2026-12-27 `/quantum-map/`, which forwards) |
 | Tools and games | the [`software`](https://github.com/Quantum-Research-Center/software) repository; the site keeps its manifest in `content/components/software.json` | `/software/` |
 | Directories | `content/companies.json`, `content/conferences.json` | `/companies/`, `/conferences/` |
 
@@ -70,4 +70,4 @@ to update its content, see [MAINTAINING.md](MAINTAINING.md).
 ## License
 
 The code is under the [Apache License 2.0](LICENSE). The quantum map's dataset, published at
-`/quantum-map/data/`, is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+`/map/data/` by the `map` repository, is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -56,6 +56,12 @@ def collect(root, outputs, site_url):
         section = name.split('/')[0] if '/' in name else 'home'
         nodes.append({'id': name, 'title': page.title.split(' | Quantum Research Center')[0].strip() or name,
                       'section': section, 'url': '../' + name})
+    # The pages of the component repositories (the map, courses, news, research, tools), from their manifests; their
+    # links to one another are not read, since their pages are built in their own repositories.
+    import components
+    known = {node['id'] for node in nodes}
+    nodes += [{'id': key, 'title': p['title'], 'section': key.split('/')[0], 'url': '../' + key}
+              for key, p in sorted(components.pages(root).items()) if key not in known]
     edges = {}
     for source, page in pages.items():
         for href, navigation in page.links:

@@ -49,6 +49,7 @@ def forward_to_components(outputs,url):
         href=esc(relative(new,old))
         outputs[old]=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>Page moved | Quantum Research Center</title><meta name="robots" content="noindex"><link rel="canonical" href="{esc(url+"/"+new.removesuffix("index.html"))}">'
+            f'<script>location.replace({json.dumps(html.unescape(href))} + location.hash);</script>'  # keep a map view or an anchor
             f'<meta http-equiv="refresh" content="0;url={href}"></head><body><main><h1>This page has moved</h1>'
             f'<p><a href="{href}">Continue to its new address →</a></p></main></body></html>')
 
@@ -140,9 +141,8 @@ def check_output(output):
             target=os.path.normpath(str(Path(name).parent/url.path)) if url.path else name
             if target not in output and target not in served and not (ROOT/target).is_file():raise ValueError(f'Broken link: {name} → {ref}')
             if url.fragment and target in pages and url.fragment not in pages[target].ids:raise ValueError('Broken anchor: '+ref)
-    # The landing page is the quantum map (quantum-map/build.py writes it), so the walk starts from what it links to.
-    landing=ROOT/'index.html'
-    pending=['index.html'] if 'index.html' in pages else [os.path.normpath(urlsplit(r).path) for r in (Page(landing.read_text()).refs if landing.is_file() else []) if urlsplit(r).path and not urlsplit(r).scheme and os.path.normpath(urlsplit(r).path) in pages]
+    # Every page is reached from the landing page (scripts/landing.py).
+    pending=['index.html']
     reached=set()
     while pending:
         p=pending.pop()

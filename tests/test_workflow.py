@@ -15,7 +15,7 @@ class CheckChangedTests(unittest.TestCase):
     def test_a_component_manifest_runs_the_tests_that_read_it(self):
         names = self.names(['content/components/education.json'])
         self.assertFalse([n for n in names if n.startswith('Course checks')])  # the courses check themselves, in their repository
-        self.assertIn('Tests accessibility navigation quantum_map site_graph theme', names)
+        self.assertIn('Tests accessibility navigation site_graph theme', names)
 
     def test_a_company_runs_its_own_tests(self):
         steps = dict(check_changed.plan(['content/companies.json']))
@@ -27,7 +27,7 @@ class CheckChangedTests(unittest.TestCase):
         self.assertIn('Tests (all: shared build code changed)', self.names(['scripts/build.py']))
 
     def test_a_procedure_document_needs_only_the_build(self):
-        self.assertEqual(len(self.names(['content/quantummap-daily.md'])), 3)  # the build, the links, the map's tests
+        self.assertEqual(len(self.names(['MAINTAINING.md'])), 2)  # the build and the links
 
 
 if __name__ == '__main__':

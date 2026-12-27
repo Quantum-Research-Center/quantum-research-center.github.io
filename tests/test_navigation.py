@@ -47,16 +47,16 @@ class PrimaryNavigation(HTMLParser):
 
 class NavigationTests(unittest.TestCase):
     def test_nested_pages_highlight_the_section_and_resolve_links(self):
-        for source, active in [('index.html', 'Map'), ('news/articles/example/index.html', 'News'),
+        for source, active in [('index.html', None), ('news/articles/example/index.html', 'News'),
                                ('education/computing/01-example.html', 'Courses'),
                                ('research/students/index.html', 'Research'),
                                ('software/tools/single-qubit.html', 'Tools'),
                                ('software/games/quantum-2028.html', 'Tools'),
-                               ('quantum-map/places/quantum-teleportation.html', 'Map')]:
+                               ('map/places/quantum-teleportation.html', 'Map')]:
             with self.subTest(source=source):
                 nav = PrimaryNavigation(site_navigation(source)).navs[0]
                 self.assertEqual([a['text'] for a in nav['links']], ['Map', 'Courses', 'News', 'Research', 'Tools'])
-                self.assertEqual([a['text'] for a in nav['links'] if 'aria-current' in a], [active])
+                self.assertEqual([a['text'] for a in nav['links'] if 'aria-current' in a], [active] if active else [])  # the landing page is in no section
                 for a in nav['links']:
                     self.assertTrue(resolves(posixpath.join(posixpath.dirname(source), a['href'].split('#')[0])), a['href'])
 
@@ -75,7 +75,7 @@ class NavigationTests(unittest.TestCase):
                     for a in nav['links'][:5]:
                         self.assertNotIn('icon-nav', a.get('class', ''))
                         self.assertTrue(resolves(posixpath.join(path.parent.relative_to(ROOT).as_posix(), a['href'].split('#')[0])), a['href'])
-        self.assertGreater(checked, 100)
+        self.assertGreater(checked, 20)  # the site's own pages; each component repository checks its own
 
     def test_every_page_opens_with_the_one_site_bar(self):
         # One bar, styled once (header.site-bar in styles.css), with the only logo on the page; slide decks
@@ -92,7 +92,7 @@ class NavigationTests(unittest.TestCase):
             with self.subTest(page=rel.as_posix()):
                 self.assertRegex(text, r'<body[^>]*><a class="skip-link"[^>]*>[^<]*</a>\s*<header class="site-bar[ "]')
                 self.assertEqual(text.count('class="site-logo'), 1)
-        self.assertGreater(checked, 500)
+        self.assertGreater(checked, 20)  # the site's own pages; each component repository checks its own
 
 
 if __name__ == '__main__': unittest.main()

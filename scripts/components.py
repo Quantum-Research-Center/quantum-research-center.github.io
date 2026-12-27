@@ -28,9 +28,13 @@ COMPONENTS = {'software': {'mount': 'software', 'moved': {'tools/': 'tools/', 'g
                            'fronts': ('tools/index.html', 'tools/list.html', 'games/index.html')},
               'education': {'mount': 'education'},  # served at the address the courses always had
               'research': {'mount': 'research', 'moved': {'references/': 'references/'}},  # the bibliography moved under research/
-              'news': {'mount': 'news', 'moved': {'ai-problem-claims/': 'ai-problem-claims/'}}}  # the AI claims register moved under news/
+              'news': {'mount': 'news', 'moved': {'ai-problem-claims/': 'ai-problem-claims/'}},  # the AI claims register moved under news/
+              # The map moved from /quantum-map/ (and from the site's home page) to /map/; its old pages forward, keeping the
+              # view and selection in the address. The dataset's JSON files cannot forward.
+              'map': {'mount': 'map', 'moved': {'quantum-map/places/': 'places/', 'quantum-map/data/': 'data/'},
+                      'fronts': ('quantum-map/index.html',)}}
 CONTRACT = 1
-KINDS = {'list', 'tool', 'game', 'course', 'chapter', 'page', 'category', 'question', 'theorem', 'news', 'paper'}
+KINDS = {'list', 'tool', 'game', 'course', 'chapter', 'page', 'category', 'question', 'theorem', 'news', 'paper', 'map', 'place'}
 
 
 def manifests(root=ROOT):
@@ -91,12 +95,14 @@ def problems(manifest, name, places):
 
 
 def map_places(root=ROOT):
-    """The ids of the map's places, the six fields (content/quantum-map/world.json) included."""
-    ids = {w['id'] for w in json.loads((root / 'content/quantum-map/world.json').read_text())}
-    for path in (root / 'content/quantum-map/places').glob('*.json'):
-        data = json.loads(path.read_text())
-        ids |= {p['id'] for p in (data if isinstance(data, list) else data.get('places', []))}
-    return ids
+    """The ids of the map's places and of its six fields, from the map repository's manifest."""
+    m = manifests(root).get('map', {})
+    return {f['id'] for f in m.get('fields', [])} | {p['id'] for p in m.get('pages', []) if p.get('kind') == 'place'}
+
+
+def fields(root=ROOT):
+    """The six fields of the quantum map, each with its name and the CSS variable of its colour (the map's manifest)."""
+    return manifests(root).get('map', {}).get('fields', [])
 
 
 def fetch(name):
@@ -109,7 +115,9 @@ def fetch(name):
         with urllib.request.urlopen(request, timeout=30) as reply:
             text = reply.read().decode()
     manifest = json.loads(text)
-    found = problems(manifest, name, map_places())
+    # The map's manifest is checked against its own places; every other manifest against the map's.
+    own = {f['id'] for f in manifest.get('fields', [])} | {p['id'] for p in manifest['pages'] if p.get('kind') == 'place'}
+    found = problems(manifest, name, own if name == 'map' else map_places())
     if found:
         sys.exit('\n'.join(found))
     COPIES.mkdir(exist_ok=True)

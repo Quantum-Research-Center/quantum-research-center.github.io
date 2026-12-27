@@ -27,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT.parent / 'news'  # the news repository's checkout, beside this one
+MAP = ROOT.parent / 'map'  # the map repository's checkout
 OUT = ROOT / '.cache' / 'dashboard'
 CACHE = OUT / 'github.json'
 ORG = 'Quantum-Research-Center'
@@ -127,7 +128,7 @@ def routines():
     papers = [load(f, {}) for f in glob.glob(str(NEWS / 'content/papers/*.json')) if not f.endswith('_collection.json')]
     approved = newest(p.get('approved_on') for p in papers)
     articles = [load(f, {}) for f in glob.glob(str(NEWS / 'content/news-articles/*.json'))]
-    log = (ROOT / 'content/quantum-map/LOG.md').read_text() if (ROOT / 'content/quantum-map/LOG.md').exists() else ''
+    log = (MAP / 'content/LOG.md').read_text() if (MAP / 'content/LOG.md').exists() else ''
     inbox = load(ROOT / 'content/arxiv-inbox.json', {})
     return [
         ('Papers approved', approved, f"{sum(p.get('approved_on') == approved for p in papers)} that day", 1),
@@ -141,7 +142,7 @@ def routines():
 
 def content():
     places = []
-    for f in glob.glob(str(ROOT / 'content/quantum-map/places/*.json')):
+    for f in glob.glob(str(MAP / 'content/places/*.json')):
         data = load(f, [])
         places += data if isinstance(data, list) else []
     status = {}
@@ -151,7 +152,7 @@ def content():
     courses = {Path(c).parent.name: len(glob.glob(c + '/*.html'))
                for c in sorted(glob.glob(str(ROOT.parent / 'education/*/content')))}
     catalog = {c.get('slug') or c.get('id') or c.get('title') for c in (load(ROOT.parent / 'education/courses.json', []) or [])}
-    world = load(ROOT / 'content/quantum-map/world.json', []) or []
+    world = load(MAP / 'content/world.json', []) or []
     parent = {p['id']: p.get('parent') for p in world + places if isinstance(p, dict) and 'id' in p}
 
     def field(i):
@@ -249,10 +250,10 @@ def place_fields():
     """place id -> the field (continent) it lies in."""
     if not _PLACE_FIELDS:
         places = []
-        for f in glob.glob(str(ROOT / 'content/quantum-map/places/*.json')):
+        for f in glob.glob(str(MAP / 'content/places/*.json')):
             data = load(f, [])
             places += data if isinstance(data, list) else []
-        world = load(ROOT / 'content/quantum-map/world.json', []) or []
+        world = load(MAP / 'content/world.json', []) or []
         parent = {p['id']: p.get('parent') for p in world + places if isinstance(p, dict) and 'id' in p}
         for pid in parent:
             i = pid
@@ -265,7 +266,7 @@ def place_fields():
 
 
 def continents():
-    world = load(ROOT / 'content/quantum-map/world.json', []) or []
+    world = load(MAP / 'content/world.json', []) or []
     found = [c for c in world if isinstance(c, dict) and not c.get('parent')]
     found.sort(key=lambda c: FIELD_ORDER.index(c['id']) if c['id'] in FIELD_ORDER else len(FIELD_ORDER))
     for i, c in enumerate(found):

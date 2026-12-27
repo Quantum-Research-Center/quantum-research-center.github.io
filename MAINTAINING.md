@@ -10,9 +10,8 @@ Recurring updates follow written procedures, which an AI assistant can follow as
 - The news procedures live in the `news` repository: `content/PAPERS.md` (curating research papers, from fetching
   arXiv to approval), `content/NEWS.md` (general-audience articles, the AI claims feed and the register of claims
   about open problems), `content/DAILY-UPDATE.md` (the daily news update) and `content/VIDEO.md` (narrated article videos).
-- [content/quantummap.md](content/quantummap.md): the design of the quantum map, and
-  [content/quantummap-daily.md](content/quantummap-daily.md): its daily growth procedure; its log is
-  `content/quantum-map/LOG.md`.
+- The quantum map lives in the `map` repository: `content/quantummap.md` (its design), `content/quantummap-daily.md`
+  (its daily growth procedure) and `content/LOG.md` (its log).
 - [conferences/README.md](conferences/README.md) and [companies/README.md](companies/README.md): the two
   directories and how their entries are verified.
 - [AGENTS.md](AGENTS.md): writing standards for all pages, and the rules for maths, site maps and figures.
@@ -113,7 +112,7 @@ named links and buttons, labelled form fields, unique ids, zoom allowed), and
 ## Shared templates
 
 Content is separate from presentation: `scripts/site_shell.py` renders the site's own framed pages (companies,
-conferences) and publishes the frame, `quantum-map/build.py` renders the map and its place pages, and each component
+conferences) and the landing page and publishes the frame, the map repository renders the map and its place pages, and each component
 repository renders its own pages inside the frame. The site's builders use `scripts/site_navigation.py`; the component repositories take the same bar from `assets/shell.json`
 for **Home · News · Education · Research · Tools**, including relative links and the active
 section. `navigation.js` decorates utility buttons only; primary links retain their

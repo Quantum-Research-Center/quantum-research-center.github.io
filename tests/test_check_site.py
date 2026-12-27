@@ -67,7 +67,7 @@ class BuildOrder(unittest.TestCase):
     def test_shared_build_runs_last_and_every_section_runs(self):
         order = build_all.builders(ROOT)
         self.assertEqual(order[-1], 'scripts/build.py')
-        for builder in ('frontiers/build.py', 'quantum-map/build.py'):
+        for builder in ('frontiers/build.py',):
             self.assertIn(builder, order)
         self.assertEqual(len(order), len(set(order)))
 

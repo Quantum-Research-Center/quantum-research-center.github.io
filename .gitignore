@@ -19,7 +19,9 @@ scripts/.generated-manifest.json
 /education
 /research
 /news
-/map/index.html
+/map
+# The map's old address, where the site writes forwarding pages to /map/.
+/quantum-map/
 /website-map/index.html
 /website-map/data.js
 /website-map/sections/
@@ -34,18 +36,5 @@ scripts/.generated-manifest.json
 
 # Private editorial working files from before the news moved to its own repository (never published).
 /content/.production/
-/quantum-map/index.html
-/quantum-map/tiles/
-/quantum-map/search/
-/quantum-map/routes.json
-/quantum-map/layers.json
-/quantum-map/threads.json
-/quantum-map/moves.json
-/quantum-map/strategies.json
-/quantum-map/districts.json
-/quantum-map/cards/
-/quantum-map/courses/
-/quantum-map/places/
-/quantum-map/data/
 /.venv-quantum/
 /.cache/

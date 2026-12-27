@@ -1,5 +1,5 @@
-"""The site's page frame: the head, bar and footer of every page, the pages the site still builds in it (companies and
-conferences), and assets/shell.json, the same frame published for the component repositories.
+"""The site's page frame: the head, bar and footer of every page, the pages the site still builds in it (the landing
+page, companies and conferences), and assets/shell.json, the same frame published for the component repositories.
 
 A component repository (scripts/components.py) builds its pages inside the frame it reads from assets/shell.json
 (contract 1): {root} stands where a page puts the path up to the site's root, and every shared script and stylesheet
@@ -13,12 +13,17 @@ from pathlib import Path
 from companies import render_companies
 from conferences import render_conferences
 from site_navigation import SECTIONS, site_crumbs, site_navigation
+import components
 
 RSS_NEWS = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" '
             'stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>')
 RSS_PAPERS = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" '
               'stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M14 3l4 4v4M14 3v4h4"/>'
               '<circle cx="14.5" cy="19.5" r="1.2" fill="currentColor" stroke="none"/><path d="M14 15.5a4.5 4.5 0 0 1 4.5 4.5M14 12a8 8 0 0 1 8 8"/></svg>')
+
+
+# The landing page's footer also leads to the site's two maps of itself.
+LANDING_FOOTER = '<a href="website-map/index.html">Website map</a><a href="frontiers/entanglement/index.html">Entanglement frontier map</a>'
 
 
 def esc(value):
@@ -86,24 +91,27 @@ def render_site(root, outputs, book, site_logo, social_meta, json_ld):
             f'<title>{esc(title)} | Quantum Research Center</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{canonical}">'
             f'{social_meta(title, description, canonical, "website")}{json_ld(structured)}{head_tags(up)}{mathjax}{assets}{refinements(up)}</head>\n'
             f'<body class="editorial">{bar(up, site_navigation(source, "editorial-nav"), site_logo)}<main id="main" tabindex="-1" class="editorial-main">{body}</main>'
-            f'{footer(up, book["email"])}</body></html>')
+            f'{footer(up, book["email"], LANDING_FOOTER if source == "index.html" else "")}</body></html>')
 
     render_conferences(root, shell)
     render_companies(root, shell)
+    # The landing page: the five parts of the site, from the components' manifests (scripts/landing.py).
+    from landing import landing_body
+    shell('index.html', 'Quantum Research Center', 'A map of quantum science, with courses, news, research questions and interactive models.',
+          '<nav class="breadcrumbs" hidden></nav>' + landing_body(root), assets='<link rel="stylesheet" href="assets/landing.css">')
 
     # The frame a component repository puts round its pages, with {root} where a page puts the path up to the site's root.
     root_nav = site_navigation('component/index.html', 'editorial-nav').replace('href="../', 'href="{root}')
-    world = Path(root) / 'content/quantum-map/world.json'
     outputs['assets/shell.json'] = json.dumps({
         'contract': 1, 'site': {'name': 'Quantum Research Center', 'url': site_url, 'email': book['email']},
         'head': stamp_assets(root, head_tags('{root}')), 'refinements': stamp_assets(root, refinements('{root}')),
         'mathjax': stamp_assets(root, mathjax_tags('{root}')), 'bar': bar('{root}', root_nav, site_logo), 'footer': footer('{root}', book['email']),
-        'map': '{root}index.html',
+        'map': '{root}map/index.html',
         # The pieces for pages with a bar of their own (a course's toolbar has its menu button between logo and links).
         'logo': site_logo('{cls}', '{root}index.html'), 'nav': root_nav,
         'sections': [[layer, label] for layer, label, _ in SECTIONS],
-        # The six fields of the quantum map, the site's shared frame for colour: id, name and the colour's CSS variable.
-        'fields': [{'id': w['id'], 'name': w['name'], 'colour': w['colour']}
-                   for w in (json.loads(world.read_text()) if world.is_file() else []) if w.get('kind') == 'continent'],
+        # The six fields of the quantum map, the site's shared frame for colour: id, name and the colour's CSS variable
+        # (from the map repository's manifest).
+        'fields': components.fields(root),
         # Content versions of the site's shared scripts and stylesheets, for pages that link them by path.
         'versions': shared_versions(root)}, indent=1, ensure_ascii=False) + '\n'
