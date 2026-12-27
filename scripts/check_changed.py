@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check only what the uncommitted changes can affect, with one line of output per step.
 
-The site is always rebuilt and its links checked, since every page is build output. Course checks run for
-the courses that changed, and unit tests for the modules whose sources changed (see TESTS); a change to the
-shared build machinery runs every test. Use it while working; `sh scripts/check_all.sh` stays the full gate
+The site is always rebuilt and its links checked, since every page is build output; unit tests run for the
+modules whose sources changed (see TESTS), and a change to the shared build machinery runs every test. The
+courses, tools and games have their own checks in their own repositories. Use it while working; `sh scripts/check_all.sh` stays the full gate
 before a push.
 
   python3 scripts/check_changed.py               uncommitted changes, including new files
@@ -44,10 +44,9 @@ TESTS = [
     (r'^tests/test_(\w+)\.py$', None),  # a changed test runs itself
 ]
 # Shared machinery: a change here can break any page, so every test runs.
-EVERYTHING = r'^assets/|^scripts/(build|build_all|check_site|homepage|course_catalog)\.py$|^scripts/templates/|^education/course_builder\.py$|^styles\.css$|^tests/(__init__|helpers)'
+EVERYTHING = r'^assets/|^scripts/(build|build_all|check_site|homepage|news_articles)\.py$|^scripts/templates/|^styles\.css$|^tests/(__init__|helpers)'
 PAGE_TESTS = 'accessibility navigation theme'
 PAGES = r'\.(html|html\.in|js|css|json|py)$'
-COURSE_CHECKS = ROOT/'education/checks/check_courses.py'
 
 
 def changed(since):
@@ -62,26 +61,15 @@ def changed(since):
 
 
 def plan(paths):
-    courses_known = re.findall(r"'([a-z-]+)'", re.search(r'COURSES=\(([^)]*)\)', COURSE_CHECKS.read_text())[1])
-    tests, courses, all_courses, everything = set(), set(), False, False
+    tests, everything = set(), False
     for path in paths:
         if re.search(EVERYTHING, path): everything = True
         for pattern, modules in TESTS:
             m = re.search(pattern, path)
             if m: tests.update((modules or m[1]).split())
         if re.search(PAGES, path) and not path.startswith('tests/'): tests.update(PAGE_TESTS.split())
-        m = re.match(r'education/([^/]+)/', path)
-        if m and m[1] in courses_known: courses.add(m[1])
-        if re.match(r'education/(checks/|shared/|computing/assets/|course_builder\.py|course\.css)', path): all_courses = True
     steps = [('Build the site', ['python3', 'scripts/build_all.py']),
              ('Links resolve and every page is reachable', ['python3', 'scripts/check_site.py'])]
-    if all_courses or courses:
-        args = [] if all_courses else [a for c in sorted(courses) for a in ('--course', c)]
-        steps.append(('Course checks ' + ('(all)' if all_courses else ', '.join(sorted(courses))), ['python3', str(COURSE_CHECKS.relative_to(ROOT)), *args]))
-        # A chapter rewrite that changes its headings must change the course's outline.md with it.
-        outlined = sorted(c for c in courses if (ROOT/f'education/{c}/outline.md').exists())
-        if all_courses or outlined:
-            steps.append(('Outlines match their chapters', ['python3', 'scripts/course_outline.py', 'check', *([] if all_courses else outlined)]))
     if everything:
         steps.append(('Tests (all: shared build code changed)', ['python3', 'scripts/run_tests.py']))
     elif tests:

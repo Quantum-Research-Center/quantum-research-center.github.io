@@ -146,9 +146,10 @@ def content():
     status = {}
     for p in places:
         status[p.get('status', '?')] = status.get(p.get('status', '?'), 0) + 1
+    # The courses live in the education repository; its checkout sits beside this one.
     courses = {Path(c).parent.name: len(glob.glob(c + '/*.html'))
-               for c in sorted(glob.glob(str(ROOT / 'education/*/content')))}
-    catalog = {c.get('slug') or c.get('id') or c.get('title') for c in (load(ROOT / 'content/courses.json', []) or [])}
+               for c in sorted(glob.glob(str(ROOT.parent / 'education/*/content')))}
+    catalog = {c.get('slug') or c.get('id') or c.get('title') for c in (load(ROOT.parent / 'education/courses.json', []) or [])}
     world = load(ROOT / 'content/quantum-map/world.json', []) or []
     parent = {p['id']: p.get('parent') for p in world + places if isinstance(p, dict) and 'id' in p}
 

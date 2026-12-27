@@ -19,7 +19,7 @@ Recurring updates follow written procedures, which an AI assistant can follow as
 - [conferences/README.md](conferences/README.md) and [companies/README.md](companies/README.md): the two
   directories and how their entries are verified.
 - [AGENTS.md](AGENTS.md): writing standards for all pages, and the rules for maths, site maps and figures.
-  Each course has its own `AGENTS.md` or `README.md` under `education/<course>/`.
+  The courses live in the `education` repository; each has its own `AGENTS.md` or `README.md` there.
 
 ## Editorial automation
 
@@ -54,9 +54,9 @@ still lacks (a description, a `qrc.json` manifest, a projects-page entry), and t
 projects carry `qrc.json`, their fields come from the places listed for them in `content/projects.json`, the same
 list the quantum map's research layer draws.
 
-Each course is being given an outline, `education/<course>/outline.md`: its chapters, sections and subsections, a
-heading that teaches a topic ending with that place's `{id}`. Course changes start there. `python3 scripts/course_outline.py
-draft COURSE` writes a first outline from the chapter headings; `check` reports place ids that are not on the map and
+Each course is being given an outline, `<course>/outline.md` in the `education` repository: its chapters, sections and subsections, a
+heading that teaches a topic ending with that place's `{id}`. Course changes start there. `python3 course_outline.py
+draft COURSE` (in that repository) writes a first outline from the chapter headings; `check` reports place ids that are not on the map and
 headings that differ between the outline and the chapters. The quantum map's courses layer draws each section that names
 a place as one stop.
 
@@ -74,7 +74,7 @@ Refresh it with `python3 scripts/components.py fetch` after the component change
 component inside the site, run `python3 scripts/components.py link`, which links the checkout beside this one in as its
 folder (git-ignored). The site's old addresses for moved pages forward to their new ones (`COMPONENTS` in
 `scripts/components.py`). Push the site before a component that needs a new frame, since the component's build reads
-the live `assets/shell.json`. Course chapters under `education/<course>/` have their own `build.py`; most of those only describe the course and call `education/course_builder.py`, while `algorithms`, `computing`, `experiments` and `information` have layouts of their own. News curation is
+the live `assets/shell.json`. The courses are in the `education` repository, served at `/education/` (see its README): each course has its own `build.py`, and the outlines reach the map's courses layer through that repository's manifest. News curation is
 described in `content/PAPERS.md`. General-audience articles and homepage selection are described in
 `content/NEWS.md`.
 
@@ -120,7 +120,7 @@ named links and buttons, labelled form fields, unique ids, zoom allowed), and
 
 Content is separate from presentation: `scripts/build.py` renders research pages,
 `scripts/news_articles.py` renders the homepage and public articles, and the course
-builders render their reader layouts, from the templates in `scripts/templates/` and `education/templates/`. All three use `education/site_navigation.py`
+builders (in the `education` repository) render their reader layouts, from the templates in `scripts/templates/` and that repository's `templates/`. The site's builders use `scripts/site_navigation.py`; the component repositories take the same bar from `assets/shell.json`
 for **Home · News · Education · Research · Tools**, including relative links and the active
 section. `navigation.js` decorates utility buttons only; primary links retain their
 visible labels with or without JavaScript.

@@ -17,10 +17,9 @@ RESEARCH_REDIRECTS = json.loads((Path(__file__).resolve().parents[1]/'content/re
 UNLISTED = {'news/papers.html', *RESEARCH_REDIRECTS}
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT/'education'))
+sys.path.insert(0, str(ROOT/'scripts'))
 from site_navigation import site_navigation, site_crumbs
 from news_articles import render_editorial, stream_nav
-from course_catalog import education_map
 from research_index import research_index
 from site_graph import render_site_graph
 import components
@@ -52,8 +51,6 @@ def records(book):
 def render(book):
     ASSET_DIGESTS.clear()
     papers_by_path={paper_path(paper):paper for paper in load_papers(ROOT)['papers']}
-    courses=json.loads((ROOT/'content/courses.json').read_text())
-    course_levels=(('basics','Basics'),('advanced','Advanced'))
     entries = records(book)
     ids = [path(i) for i in entries]
     if len(ids) != len(set(ids)): raise ValueError('Duplicate topic ID')
@@ -123,7 +120,7 @@ def render(book):
         if source=='index.html': description='Explore quantum science through courses, interactive lessons, research overviews, and selected literature.'
         canonical=book['url']+'/'+source.removesuffix('index.html')
         site_nav=site_navigation(source)
-        sidebar_contents = ('<ul class="contents-list">'+''.join(f'<li class="part-label">{label}</li>'+''.join(f'<li class="chapter"><a href="{esc(relative(course["path"], source))}">{esc(course["title"])}</a></li>' for course in courses if course['level']==level) for level,label in course_levels)+'</ul>' if source=='education/index.html' else toc(source,current))
+        sidebar_contents = toc(source,current)
         if source=='index.html':
             sidebar_contents='<ul class="contents-list"><li class="part-label">Explore the site</li><li class="chapter"><a href="education/index.html">Education</a></li><li class="chapter"><a href="research/index.html">Research</a></li></ul>'
         intro_target='index.html'  if source=='index.html' else ('education/index.html' if source=='education/index.html' else 'research/index.html')
@@ -150,8 +147,6 @@ def render(book):
          description='Research questions in quantum science, each pinned to the part of the map it concerns and developed as a model, a worked calculation, and an account of what is established and what is not.')
     render_news(ROOT, page, outputs, book['url'])
     article_dates = render_editorial(ROOT, outputs, book, site_logo, social_meta, json_ld)
-    education=education_map(ROOT,courses)
-    page('education/index.html','Education',education,[('course-map','Course map'),('course-panels','Selected course'),('all-courses','All courses')])
     for index,item in enumerate(entries):
         source=path(item)
         is_question=bool(item.get('manuscript'))
@@ -234,8 +229,7 @@ def render(book):
 
 # The quantum map is the site's interface: a section's front address opens the map with that section's layer on, and
 # the page that used to stand there moves beside it, in the same folder, as the section's plain list.
-SECTION_FRONTS={'education/index.html':('education/list.html','courses','Courses'),
-                'research/index.html':('research/list.html','research','Research'),
+SECTION_FRONTS={'research/index.html':('research/list.html','research','Research'),
                 'news/index.html':('news/list.html','news','News')}
 UNLISTED|=set(SECTION_FRONTS)  # the old front addresses only forward to the map
 def move_section_fronts(outputs,url):

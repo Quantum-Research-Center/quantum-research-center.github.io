@@ -25,9 +25,10 @@ SITE = 'https://quantumresearch.center'
 # 'moved': the site's old folders whose pages now live in the component, each with the component folder that holds
 # them now; 'fronts': the site's old list pages, which now forward to the component's front page.
 COMPONENTS = {'software': {'mount': 'software', 'moved': {'tools/': 'tools/', 'games/': 'games/'},
-                           'fronts': ('tools/index.html', 'tools/list.html', 'games/index.html')}}
+                           'fronts': ('tools/index.html', 'tools/list.html', 'games/index.html')},
+              'education': {'mount': 'education'}}  # served at the address the courses always had
 CONTRACT = 1
-KINDS = {'list', 'tool', 'game'}
+KINDS = {'list', 'tool', 'game', 'course', 'chapter', 'page'}
 
 
 def manifests(root=ROOT):
@@ -79,7 +80,8 @@ def problems(manifest, name, places):
 
 
 def map_places(root=ROOT):
-    ids = set()
+    """The ids of the map's places, the six fields (content/quantum-map/world.json) included."""
+    ids = {w['id'] for w in json.loads((root / 'content/quantum-map/world.json').read_text())}
     for path in (root / 'content/quantum-map/places').glob('*.json'):
         data = json.loads(path.read_text())
         ids |= {p['id'] for p in (data if isinstance(data, list) else data.get('places', []))}
@@ -113,7 +115,7 @@ def link(name):
     elif mount.exists():
         sys.exit(f'{mount.relative_to(ROOT)} exists and is not a link; the site must not hold a folder of that name')
     mount.symlink_to(Path('..') / name)
-    print(f'{mount.relative_to(ROOT)}/ -> ../{name} (build it there with python3 build.py)')
+    print(f'{mount.relative_to(ROOT)}/ -> ../{name} (build it in that checkout)')
 
 
 def main():

@@ -57,7 +57,7 @@ Public repositories of the organization appear under the same domain, at
 | Part | Sources | Published at |
 |---|---|---|
 | Home and news | `content/news-articles/`, `content/papers/`, `content/ai-claims.json`, `scripts/` | `/`, `/news/` |
-| Courses | `education/<course>/` | `/education/` |
+| Courses | the [`education`](https://github.com/Quantum-Research-Center/education) repository; the site keeps its manifest in `content/components/education.json` | `/education/` |
 | Research | `content/research/`, `content/research.json` | `/research/` |
 | Quantum map | `content/quantum-map/`, `quantum-map/` | `/quantum-map/` |
 | Tools and games | the [`software`](https://github.com/Quantum-Research-Center/software) repository; the site keeps its manifest in `content/components/software.json` | `/software/` |

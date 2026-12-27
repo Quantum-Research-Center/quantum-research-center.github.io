@@ -15,7 +15,9 @@ PRIVATE_ANYWHERE = {'__pycache__', 'content', 'templates', 'build.py'}
 
 
 def builders(root):
-    found = {path.relative_to(root).as_posix() for pattern in ('education/*/build.py', '*/build.py') for path in root.glob(pattern)}
+    # A component repository linked in for a preview (scripts/components.py link) builds itself, in its own checkout.
+    found = {path.relative_to(root).as_posix() for path in root.glob('*/build.py')
+             if not (root / path.relative_to(root).parts[0]).is_symlink()}
     return sorted(found - {FINAL}) + [FINAL]
 
 
@@ -28,8 +30,7 @@ def build(root):
 
 def private(path):
     parts = path.parts
-    return (parts[0] in PRIVATE_ROOT or PRIVATE_ANYWHERE.intersection(parts) or path.suffix == '.in'
-            or (parts[0] == 'education' and (len(parts) == 2 and path.suffix == '.py' or parts[1] == 'checks')))
+    return parts[0] in PRIVATE_ROOT or bool(PRIVATE_ANYWHERE.intersection(parts)) or path.suffix == '.in'
 
 
 def publish(root, target):

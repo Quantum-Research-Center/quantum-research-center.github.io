@@ -1595,26 +1595,27 @@ def catalogue(root=ROOT):
         if d.get('status') == 'published' and d.get('slug'):
             items[f'news/articles/{d["slug"]}/index.html'] = {'label': d['title'], 'kind': 'news',
                                                               'date': d.get('published', '')}
-    for course in json.loads((root / 'content/courses.json').read_text()):
-        items[page_key(course['path'])] = {'label': course['title'] + ' (course)', 'kind': 'course'}
-        chapters = root / Path(course['path']).parent / 'chapters.json'
-        if chapters.is_file():
-            for ch in json.loads(chapters.read_text()):
-                if isinstance(ch, dict) and ch.get('stem') and ch.get('title'):
-                    items[f'{Path(course["path"]).parent.as_posix()}/{ch["stem"]}.html'] = {
-                        'label': f'{ch["title"]} ({course["title"]})', 'kind': 'chapter'}
-    for key, p in component_pages(root).items():  # tools and games, from the software repository's manifest
-        if p['kind'] != 'list':
-            items[key] = {'label': p['title'], 'kind': p['kind']}
+    titles = {f'{m["mount"]}/{c["id"]}/': c['title'] for m in component_manifests(root) for c in m.get('courses', [])}
+    for key, p in component_pages(root).items():  # courses, tools and games, from the component repositories' manifests
+        if p['kind'] == 'list' or (p['kind'] == 'page' and not p.get('places')):
+            continue  # a course's other pages (slides, glossary) only when they are attached to a place
+        course = next((title for folder, title in titles.items() if key.startswith(folder)), None)
+        label = (p['title'] + ' (course)' if p['kind'] == 'course' else
+                 f'{p["title"]} ({course})' if p['kind'] in ('chapter', 'page') and course else p['title'])
+        items[key] = {'label': label, 'kind': p['kind']}
     return items
+
+
+def component_manifests(root=ROOT):
+    """The site's copies of the component repositories' manifests (scripts/components.py)."""
+    return [json.loads(path.read_text()) for path in sorted((root / 'content/components').glob('*.json'))]
 
 
 def component_pages(root=ROOT):
     """The pages of the component repositories (scripts/components.py), keyed by site path, from the site's copies
     of their manifests."""
     out = {}
-    for path in sorted((root / 'content/components').glob('*.json')):
-        m = json.loads(path.read_text())
+    for m in component_manifests(root):
         out.update({f'{m["mount"]}/{p["href"]}': p for p in m['pages']})
     return out
 
@@ -2259,32 +2260,31 @@ def site_href(href):
 
 def course_paths(m, pages, walk, root=ROOT):
     """The courses layer: each course in catalogue order with its stops in reading order, [label, href, place ids,
-    number]. A course with an outline (education/<course>/outline.md) has a stop per section that names a place; a
-    course without one falls back to a stop per chapter, with the places the crosswalk attaches to it."""
-    sys.path.insert(0, str(ROOT / 'scripts'))
-    from course_outline import stops as outline_stops
+    number]. The courses live in the education repository; its manifest gives each course's stops: a stop per section
+    of its outline that names a place, or, for a course without an outline, a stop per chapter with its places."""
     on_map = lambda ids: [pid for pid in ids if pid in m.places and 'pos' in m.places[pid]]
     out = []
-    for course in json.loads((root / 'content/courses.json').read_text()):
-        folder = Path(course['path']).parent.as_posix() + '/'
-        sections = outline_stops(folder.split('/')[1], root)
-        if sections is not None:
-            rows = [[label, href, on_map(ids), label.split(' ')[0]] for label, href, ids in sections]
-        else:
-            chapters = sorted(k for k in walk if k.startswith(folder) and k != page_key(course['path']))
-            rows = [[re.sub(r' \(.*\)$', '', pages.get(k, {}).get('label') or page_title(k, root)), site_href(k),
-                     on_map(walk[k]), str(i + 1)] for i, k in enumerate(chapters)]
-        rows = [r for r in rows if r[2]]
-        if rows:
-            out.append({'id': folder.split('/')[1], 't': course['title'], 'h': site_href(page_key(course['path'])), 'ch': rows})
+    for manifest in component_manifests(root):
+        mount = manifest['mount']
+        for course in manifest.get('courses', []):
+            rows = [[label, site_href(f'{mount}/{href}') if href else '', on_map(ids), label.split(' ')[0]]
+                    for label, href, ids in course['stops']]
+            rows = [r for r in rows if r[2]]
+            if rows:
+                out.append({'id': course['id'], 't': course['title'], 'h': site_href(f'{mount}/{course["path"]}'), 'ch': rows})
     return out
 
 
 def course_tree(course, root=ROOT):
-    """A course's outline as nested [number, title, href, place ids, children], for the Courses panel's tree."""
-    sys.path.insert(0, str(ROOT / 'scripts'))
-    from course_outline import tree
-    return tree(course, root)
+    """A course's outline as nested [number, title, href, place ids, children], for the Courses panel's tree, with
+    links from /quantum-map/; None for a course without an outline."""
+    for manifest in component_manifests(root):
+        for c in manifest.get('courses', []):
+            if c['id'] == course and c.get('tree') is not None:
+                fix = lambda nodes: [[n, title, site_href(f'{manifest["mount"]}/{href}') if href else '', ids, fix(kids)]
+                                     for n, title, href, ids, kids in nodes]
+                return fix(c['tree'])
+    return None
 
 
 def projects_on_map(m, root=ROOT):
@@ -2699,7 +2699,7 @@ def build_place_pages(m, out, items=None):
     builder adds the breadcrumb, the summary as the standfirst, links back to the map, and the lists of what the
     place needs, leads to, contains and links to on the site."""
     import shutil
-    sys.path.insert(0, str(ROOT / 'education'))
+    sys.path.insert(0, str(ROOT / 'scripts'))
     from asset_versions import version_assets
     from site_logo import site_logo
     from site_navigation import site_navigation, site_crumbs
@@ -2831,7 +2831,7 @@ def build_place_pages(m, out, items=None):
 def build_place_index(m, target, base, site):
     """places/index.html: every place on the map as a tree, field › subfield › … , each a link to its page. It is
     the map's text alternative, and how a reader or a crawler reaches every place page without the map's script."""
-    sys.path.insert(0, str(ROOT / 'education'))
+    sys.path.insert(0, str(ROOT / 'scripts'))
     from asset_versions import version_assets
     from site_logo import site_logo
     from site_navigation import site_navigation, site_crumbs
@@ -2866,7 +2866,7 @@ def build_dataset(m, out, root=ROOT):
     relate, with no positions), geography.json (where the map draws each place), former-ids.json (the old ids that
     still resolve) and index.html (what the files hold). Every place keeps its id for good; a renamed place keeps
     its old id in former_ids. The version is the date of the newest change and a digest of the contents."""
-    sys.path.insert(0, str(ROOT / 'education'))
+    sys.path.insert(0, str(ROOT / 'scripts'))
     from asset_versions import version_assets
     from site_logo import site_logo
     from site_navigation import site_navigation, site_crumbs
@@ -2996,7 +2996,7 @@ def build_redirect(root=ROOT):
 
 
 def build_page(m, out, index, top, version, nav=True):
-    sys.path.insert(0, str(ROOT / 'education'))
+    sys.path.insert(0, str(ROOT / 'scripts'))
     from asset_versions import version_assets
     meta = {'version': version, 'world': WORLD, 'dataZoom': top, 'maxZoom': MAX_ZOOM, 'kinds': KIND_ORDER, 'types': TOPIC_TYPES,
             'tiles': index, 'continents': [{'id': c['id'], 'name': c['name'], 'colour': c.get('colour', '--ink'),

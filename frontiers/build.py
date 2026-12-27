@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'education'))
+sys.path.insert(0, str(ROOT / 'scripts'))
 from site_navigation import site_navigation, site_crumbs
 from site_logo import site_logo
 from asset_versions import version_assets

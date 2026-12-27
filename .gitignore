@@ -14,8 +14,9 @@ scripts/.generated-manifest.json
 /tools/*.html
 /games/*.html
 /assets/shell.json
-# A component repository linked in for a local preview (python3 scripts/components.py link).
+# Component repositories linked in for a local preview (python3 scripts/components.py link).
 /software
+/education
 /map/index.html
 /website-map/index.html
 /website-map/data.js
@@ -34,13 +35,8 @@ scripts/.generated-manifest.json
 /news/articles/index.html
 /news/articles/feed.xml
 /news/articles/*/index.html
-/education/index.html
-/education/list.html
 /research/list.html
 /news/list.html
-/education/*/*.html
-/education/*/assets/search-index.js
-/education/computing/downloads/
 
 # Build scratch
 /_site/

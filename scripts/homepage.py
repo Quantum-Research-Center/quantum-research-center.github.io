@@ -198,13 +198,17 @@ def _field_data(root, approved, paper_path):
         return i if i in places and places[i].get('kind') == 'continent' else None
 
     crosswalk = _json.loads((qm / 'crosswalk.json').read_text())
+    # The courses' pages, with their places, come from the education repository's manifest (scripts/components.py).
+    edu = root / 'content/components/education.json'
+    edu = _json.loads(edu.read_text()) if edu.is_file() else {'pages': [], 'courses': []}
+    crosswalk.update({f'education/{p["href"]}': p['places'] for p in edu['pages'] if p.get('places')})
     votes = {}
     for page, ids in crosswalk.items():
         parts = page.split('/')
         if parts[0] == 'education' and len(parts) > 2:
             votes.setdefault('/'.join(parts[:2]), _Counter()).update(field(i) for i in ids)
     courses = {}
-    for c in _json.loads((root / 'content/courses.json').read_text()):
+    for c in ({'title': c['title'], 'path': f'education/{c["path"]}'} for c in edu['courses']):
         tally = votes.get('/'.join(c['path'].split('/')[:2]))
         if tally:
             courses.setdefault(tally.most_common(1)[0][0], []).append(c)

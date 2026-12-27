@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-sys.path.insert(0, str(ROOT / 'education'))
+sys.path.insert(0, str(ROOT / 'scripts'))
 import ai_claims
 from news_articles import stream_nav
 from paper_news import load_papers

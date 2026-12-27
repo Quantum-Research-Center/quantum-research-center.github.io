@@ -19,7 +19,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'education'))
+sys.path.insert(0, str(ROOT / 'scripts'))
 CONFIG = ROOT / 'scripts/editorial/config.json'
 WORK = ROOT / 'content/.production'
 

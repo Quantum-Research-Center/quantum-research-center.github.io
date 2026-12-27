@@ -11,7 +11,7 @@ import unittest
 from urllib.parse import urlsplit, parse_qs
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'education'))
+sys.path.insert(0,str(ROOT/'scripts'))
 from asset_versions import version_assets, version_pages
 
 class Assets(HTMLParser):

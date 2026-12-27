@@ -5,7 +5,7 @@ import re
 from datetime import date
 import sys as _sys
 from pathlib import Path as _Path
-_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / 'education'))
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
 from site_navigation import site_crumbs
 
 # The main list stays this long however many papers accumulate; every paper stays in a monthly archive.

@@ -65,10 +65,10 @@ class CheckChangedTests(unittest.TestCase):
     def names(self, paths):
         return [name for name, _ in check_changed.plan(paths)]
 
-    def test_a_course_manuscript_checks_only_that_course_and_page_tests(self):
-        names = self.names(['education/qubit-mechanics/content/05-qubit-states.html'])
-        self.assertIn('Course checks qubit-mechanics', names)
-        self.assertIn('Tests accessibility navigation theme', names)
+    def test_a_component_manifest_runs_the_tests_that_read_it(self):
+        names = self.names(['content/components/education.json'])
+        self.assertFalse([n for n in names if n.startswith('Course checks')])  # the courses check themselves, in their repository
+        self.assertIn('Tests accessibility navigation quantum_map site_graph theme', names)
 
     def test_a_paper_runs_the_news_tests(self):
         steps = dict(check_changed.plan(['content/papers/2612.00001.json']))

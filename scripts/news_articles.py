@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from conferences import render_conferences
 from companies import render_companies
 from paper_news import load_papers, long_date, paper_path, tex_traps
-from site_navigation import site_navigation, site_crumbs
+from site_navigation import SECTIONS, site_navigation, site_crumbs
 from ai_problem_claims import render_claims_home, render_claims_page
 from ai_claims import render_feed_page, render_feed_preview
 
@@ -26,6 +26,16 @@ def esc(value):
 
 def relative(target, source):
     return os.path.relpath(target, Path(source).parent).replace(os.sep, '/')
+
+
+def shared_versions(root):
+    """path -> content hash of every shared script and stylesheet a component may link: the root ones and assets/."""
+    import hashlib
+    root = Path(root)
+    files = [root / n for n in ('styles.css', 'navigation.js', 'script.js', 'figure-panels.js', 'diagrams.js', 'hero.js')]
+    files += sorted(p for p in (root / 'assets').rglob('*') if p.suffix in ('.css', '.js'))
+    files += sorted(p for p in (root / 'news').glob('*') if p.suffix in ('.css', '.js'))
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()[:10] for p in files if p.is_file()}
 
 
 def stamp_assets(root, text):
@@ -261,7 +271,16 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
         'contract': 1, 'site': {'name': 'Quantum Research Center', 'url': site_url, 'email': book['email']},
         'head': stamp_assets(root, head_tags('{root}')), 'refinements': stamp_assets(root, '<link rel="stylesheet" href="{root}news/refinements.css">'),
         'mathjax': stamp_assets(root, mathjax_tags('{root}')), 'bar': bar('{root}', root_nav), 'footer': footer('{root}'),
-        'map': '{root}index.html'}, indent=1, ensure_ascii=False) + '\n'
+        'map': '{root}index.html',
+        # The pieces for pages with a bar of their own (a course's toolbar has its menu button between logo and links).
+        'logo': site_logo('{cls}', '{root}index.html'), 'nav': root_nav,
+        'sections': [[layer, label] for layer, label, _ in SECTIONS],
+        # The six fields of the quantum map, the site's shared frame for colour: id, name and the colour's CSS variable.
+        'fields': [{'id': w['id'], 'name': w['name'], 'colour': w['colour']}
+                   for w in (json.loads((root / 'content/quantum-map/world.json').read_text()) if (root / 'content/quantum-map/world.json').is_file() else [])
+                   if w.get('kind') == 'continent'],
+        # Content versions of the site's shared scripts and stylesheets, for pages that link them by path.
+        'versions': shared_versions(root)}, indent=1, ensure_ascii=False) + '\n'
 
     render_conferences(root, shell)
     render_companies(root, shell)
