@@ -51,8 +51,8 @@ which is never committed or deployed. It leads with the organisation drawn on th
 fields with their place counts, each project beside the field it works in and outlined by the state of its local
 clone, and the projects outside the map. Below are the daily routines and their last dates, what each project
 still lacks (a description, a `qrc.json` manifest, a projects-page entry), and the content inventory. Until the
-projects carry `qrc.json`, their fields come from the places listed for them in `content/projects.json`, the same
-list the quantum map's research layer draws.
+projects carry `qrc.json`, their fields come from the places listed for them in the research repository's
+`projects.json`, the same list the quantum map's research layer draws (through that repository's manifest).
 
 Each course is being given an outline, `<course>/outline.md` in the `education` repository: its chapters, sections and subsections, a
 heading that teaches a topic ending with that place's `{id}`. Course changes start there. `python3 course_outline.py

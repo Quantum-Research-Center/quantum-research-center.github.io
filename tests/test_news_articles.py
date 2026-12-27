@@ -18,7 +18,7 @@ import paper_news
 
 class NewsPublishingTests(unittest.TestCase):
     def setUp(self):
-        self.book = json.loads((ROOT / 'content/research.json').read_text())
+        self.book = json.loads((ROOT / 'content/site.json').read_text())
         self.articles = news_articles.load_articles(ROOT)
         self.config = json.loads((ROOT / 'content/news.json').read_text())
         self.papers = paper_news.load_papers(ROOT)['papers']
@@ -221,7 +221,7 @@ class NewsPublishingTests(unittest.TestCase):
             root = Path(directory)
             (root / 'content').mkdir()
             paper_news.save_papers(root, {'papers': self.papers})
-            (root / 'content/research.json').write_text(json.dumps(self.book))
+            (root / 'content/site.json').write_text(json.dumps(self.book))
             paper = next(p for p in self.papers if p['status'] == 'approved')
             output = {'index.html': 'fresh home', 'news/index.html': 'fresh hub',
                       'news/papers/index.html': 'fresh papers', 'news/articles/index.html': 'fresh articles',

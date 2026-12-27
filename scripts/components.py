@@ -26,9 +26,10 @@ SITE = 'https://quantumresearch.center'
 # them now; 'fronts': the site's old list pages, which now forward to the component's front page.
 COMPONENTS = {'software': {'mount': 'software', 'moved': {'tools/': 'tools/', 'games/': 'games/'},
                            'fronts': ('tools/index.html', 'tools/list.html', 'games/index.html')},
-              'education': {'mount': 'education'}}  # served at the address the courses always had
+              'education': {'mount': 'education'},  # served at the address the courses always had
+              'research': {'mount': 'research', 'moved': {'references/': 'references/'}}}  # the bibliography moved under research/
 CONTRACT = 1
-KINDS = {'list', 'tool', 'game', 'course', 'chapter', 'page'}
+KINDS = {'list', 'tool', 'game', 'course', 'chapter', 'page', 'category', 'question', 'theorem'}
 
 
 def manifests(root=ROOT):

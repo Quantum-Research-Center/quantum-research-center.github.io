@@ -5,7 +5,7 @@ from html import escape
 from math import cos, sin, sqrt
 
 from homepage import _map_svg
-from research_index import _field, _places
+from field_places import _field, _places
 
 LABELS = {
     'alice-bob-rsa-2048-cat-qubits': 'Cat-code RSA',

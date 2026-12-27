@@ -1260,9 +1260,6 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
             errors += [f'crosswalk: {href} names unknown place {x}' for x in ids if x not in m.places]
             if len(set(ids)) != len(ids) or not ids:
                 errors.append(f'crosswalk: {href} needs a list of distinct place ids')
-        projects = root / 'content/projects.json'
-        for p in (json.loads(projects.read_text()).get('projects', []) if projects.is_file() else []):
-            errors += [f'projects.json: {p.get("repo")} names unknown place {x}' for x in p.get('places', []) if x not in m.places]
     return errors
 
 
@@ -1602,7 +1599,8 @@ def catalogue(root=ROOT):
         course = next((title for folder, title in titles.items() if key.startswith(folder)), None)
         label = (p['title'] + ' (course)' if p['kind'] == 'course' else
                  f'{p["title"]} ({course})' if p['kind'] in ('chapter', 'page') and course else p['title'])
-        items[key] = {'label': label, 'kind': p['kind']}
+        # A research question, category or theorem is a page of the site on a place's card, as it always was.
+        items[key] = {'label': label, 'kind': p['kind'] if p['kind'] in LAYER_OF else 'page'}
     return items
 
 
@@ -1852,7 +1850,7 @@ def preview(m, zoom=None, center=None, width=1600, height=1000):
 # Site output ----------------------------------------------------------------------------------------------------
 
 OUT = ROOT / 'quantum-map'
-SITE_URL = json.loads((ROOT / 'content/research.json').read_text()).get('url', '').rstrip('/')
+SITE_URL = json.loads((ROOT / 'content/site.json').read_text()).get('url', '').rstrip('/')
 KIND_ORDER = list(KINDS)
 # Child depth → zoom, relative to the children's minzoom, at which the borders between their territories appear.
 # Only subfields have drawn borders: a border around every topic turns the map into a Voronoi diagram.
@@ -2289,17 +2287,15 @@ def course_tree(course, root=ROOT):
 
 def projects_on_map(m, root=ROOT):
     """repository → {id, t: title, h: site address, g: repository address, q: question, d: description, s: place ids}
-    for the projects on the quantum map. Each project names its places in
-    content/projects.json until its own qrc.json does; projects with scope "other" are outside the map."""
-    data = json.loads((root / 'content/projects.json').read_text())
-    site = json.loads((root / 'content/research.json').read_text()).get('url', '').rstrip('/')
+    for the projects on the quantum map. The projects are listed by the research repository's manifest (its
+    projects.json); a project on no place of the map, or outside it, is not drawn."""
     out = {}
-    for p in data.get('projects', []):
-        ids = [pid for pid in p.get('places', []) if pid in m.places and 'pos' in m.places[pid]]
-        if p.get('scope') != 'other' and ids:
-            out[p['repo']] = {'id': p['repo'], 't': p['title'], 'h': f"{site}/{p['repo']}/",
-                              'g': f"{data.get('org', 'https://github.com/Quantum-Research-Center').rstrip('/')}/{p['repo']}",
-                              'q': p.get('question') or '', 'd': p.get('description') or '', 's': ids}
+    for manifest in component_manifests(root):
+        for p in manifest.get('projects', []):
+            ids = [pid for pid in p.get('places', []) if pid in m.places and 'pos' in m.places[pid]]
+            if ids:
+                out[p['id']] = {'id': p['id'], 't': p['title'], 'h': p['site'], 'g': p['repository'],
+                                'q': p.get('question') or '', 'd': p.get('description') or '', 's': ids}
     return out
 
 
@@ -2446,57 +2442,6 @@ def text_width(s, size, bold=False):
 
 def svg_text(text):
     return html.escape(text, quote=False)
-
-
-def projects_figure(m, ref, anchor=lambda repo: '#' + repo):
-    """The projects page's figure: one small map per project on the quantum map, the six fields faint and the
-    project drawn as on the map's research layer, a dashed area round each group of nearby places it works on, the
-    groups joined by a dotted line. The name under each map leads to the project's entry on the page (anchor); each
-    dot links to its place's page (ref). Returns '' when no project is on the map."""
-    projects = list(projects_on_map(m).values())
-    fields = [c['id'] for c in m.world if len(m.places[c['id']].get('coastline') or []) >= 3]
-    if not projects or not fields:
-        return ''
-    pts = [q for f in fields for q in m.places[f]['coastline']]
-    x0, x1 = min(a for a, _ in pts), max(a for a, _ in pts)
-    y0, y1 = min(b for _, b in pts), max(b for _, b in pts)
-    W, pad = 220, 6
-    k = (W - 2 * pad) / max(x1 - x0, 1)
-    H = round((y1 - y0) * k + 2 * pad)
-    at = lambda q: ((q[0] - x0) * k + pad, (q[1] - y0) * k + pad)
-    ground = []
-    for f in fields:
-        colour = field_colour(m, f)
-        d = 'M' + 'L'.join(f'{a:.1f} {b:.1f}' for a, b in map(at, m.places[f]['coastline'])) + 'Z'
-        ground.append(f'<path class="shore" d="{d}" style="fill:{colour};stroke:{colour}"><title>{svg_text(m.places[f]["name"])}</title></path>')
-    tiles = []
-    for p in projects:
-        xy = {x: at(m.places[x]['pos']) for x in p['s']}
-        groups = []   # places closer than 24 px on the tile form one group, as on the map
-        for x, q in xy.items():
-            near = [g for g in groups if any(math.dist(q, xy[y]) < 24 for y in g)]
-            merged = [y for g in near for y in g] + [x]
-            groups = [g for g in groups if g not in near] + [merged]
-        marks, centres = [], []
-        for g in groups:
-            cx = sum(xy[y][0] for y in g) / len(g); cy = sum(xy[y][1] for y in g) / len(g)
-            r = max([math.dist((cx, cy), xy[y]) for y in g] + [0]) + 7
-            centres.append((cx, cy))
-            marks.append(f'<circle class="area" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"/>')
-        if len(centres) > 1:
-            marks.insert(0, '<path class="join" d="M' + 'L'.join(f'{a:.1f} {b:.1f}' for a, b in centres) + '"/>')
-        for x, (a, b) in xy.items():
-            marks.append(f'<a href="{ref(x)}"><title>{svg_text(m.places[x]["name"])}</title>'
-                         f'<circle class="place" cx="{a:.1f}" cy="{b:.1f}" r="2.6"/></a>')
-        fields_of = sorted({m.places[m.continent(x)]['name'] for x in p['s']})
-        tiles.append(f'<figure class="project-tile"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(p["t"])}: '
-                     f'{len(p["s"])} places in {html.escape(", ".join(fields_of))}">' + ''.join(ground + marks) + '</svg>'
-                     f'<figcaption><a href="{anchor(p["id"])}">{svg_text(p["t"])}</a>'
-                     f'<span>{len(p["s"])} place{"s" if len(p["s"]) != 1 else ""} · {svg_text(", ".join(fields_of))}</span></figcaption></figure>')
-    caption = ('Each project on the quantum map, drawn as the map draws it: a dashed area round the places it works on. '
-               'A name leads to the project below; a dot to the place it marks.')
-    return (f'<figure class="projects-figure"><div class="projects-grid">' + ''.join(tiles)
-            + f'</div><figcaption>{caption}</figcaption></figure>')
 
 
 def field_colour(m, pid):
@@ -2711,7 +2656,7 @@ def build_place_pages(m, out, items=None):
         return []
     target.mkdir(parents=True)
     items = layer_items(m, catalogue(), crosswalk()) if items is None else items
-    site = json.loads((ROOT / 'content/research.json').read_text())
+    site = json.loads((ROOT / 'content/site.json').read_text())
     base = site.get('url', '').rstrip('/') + '/'
     leads = defaultdict(list)
     for pid, place in m.places.items():
@@ -2870,7 +2815,7 @@ def build_dataset(m, out, root=ROOT):
     from asset_versions import version_assets
     from site_logo import site_logo
     from site_navigation import site_navigation, site_crumbs
-    site = json.loads((root / 'content/research.json').read_text())
+    site = json.loads((root / 'content/site.json').read_text())
     base = site.get('url', '').rstrip('/') + '/'
     placed = [pid for pid, p in sorted(m.places.items()) if 'pos' in p]
     fields = [c['id'] for c in m.world]
@@ -2979,7 +2924,7 @@ def build_dataset(m, out, root=ROOT):
 def build_redirect(root=ROOT):
     """The old mind-map at /map/ was retired at M6: map/index.html now forwards to the quantum map, turning its topic
     links (/map/#topic-id) into place links. Its renamed topic ids are kept in former_ids, which the map resolves."""
-    site = json.loads((root / 'content/research.json').read_text())
+    site = json.loads((root / 'content/site.json').read_text())
     canonical = site.get('url', '').rstrip('/') + '/quantum-map/'
     page = ('<!doctype html><!-- Generated by quantum-map/build.py: the old /map/ forwards to the quantum map. -->\n'
             '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'

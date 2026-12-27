@@ -213,13 +213,14 @@ def _field_data(root, approved, paper_path):
         if tally:
             courses.setdefault(tally.most_common(1)[0][0], []).append(c)
 
-    research = {}
-    for cat in _json.loads((root / 'content/research.json').read_text())['categories']:
-        fid = _RESEARCH.get(cat['id'])
-        for q in cat.get('children', []):
-            path = f"research/{cat['id']}/{q['id']}/index.html"
-            if fid and (root / path).exists():
-                research.setdefault(fid, []).append((q['title'], path))
+    research = {}  # the research questions, from the research repository's manifest (scripts/components.py)
+    res = root / 'content/components/research.json'
+    for p in (_json.loads(res.read_text())['pages'] if res.is_file() else []):
+        fid = _RESEARCH.get(p['href'].split('/')[0])
+        if fid and p['kind'] == 'question':
+            research.setdefault(fid, []).append((p['title'], f'research/{p["href"]}'))
+        if p.get('places'):
+            crosswalk[f'research/{p["href"]}'] = p['places']
 
     papers = {}
     for p in approved:

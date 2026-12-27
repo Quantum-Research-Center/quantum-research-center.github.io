@@ -227,9 +227,9 @@ FIELD_ORDER = ['quantum-mechanics', 'quantum-information', 'quantum-computing', 
 
 def fields_of(name, clone):
     """'off' for a project outside the quantum map, else the map fields its places lie in: from its qrc.json when it
-    has one, otherwise from content/projects.json (scope and places), which the quantum map reads too."""
+    has one, otherwise from projects.json in the research repository beside this one (scope and places), which the quantum map reads too."""
     manifest = load(clone / 'qrc.json', {}) if clone else {}
-    entry = next((p for p in (load(ROOT / 'content/projects.json', {}) or {}).get('projects', []) if p.get('repo') == name), {})
+    entry = next((p for p in (load(ROOT.parent / 'research/projects.json', {}) or {}).get('projects', []) if p.get('repo') == name), {})
     if (manifest if isinstance(manifest, dict) else {}).get('scope', entry.get('scope')) == 'other':
         return 'off'
     if isinstance(manifest, dict) and manifest.get('fields'):
@@ -440,7 +440,7 @@ def places_bar(data):
 
 
 def render(repos, listed_at, clones, states, fetch):
-    projects = {p.get('repo'): p for p in (load(ROOT / 'content/projects.json', {}) or {}).get('projects', [])}
+    projects = {p.get('repo'): p for p in (load(ROOT.parent / 'research/projects.json', {}) or {}).get('projects', [])}
     names = sorted({r['name'] for r in repos} | set(clones), key=lambda n: (n != MAIN, n.lower()))
     by_name = {r['name']: r for r in repos}
     data = content()

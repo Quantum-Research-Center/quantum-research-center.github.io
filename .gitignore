@@ -17,13 +17,13 @@ scripts/.generated-manifest.json
 # Component repositories linked in for a local preview (python3 scripts/components.py link).
 /software
 /education
+/research
 /map/index.html
 /website-map/index.html
 /website-map/data.js
 /website-map/sections/
 /frontiers/*/index.html
 /frontiers/*/*/index.html
-/research/**/index.html
 /news/index.html
 /news/papers.html
 /news/index.json
@@ -35,7 +35,6 @@ scripts/.generated-manifest.json
 /news/articles/index.html
 /news/articles/feed.xml
 /news/articles/*/index.html
-/research/list.html
 /news/list.html
 
 # Build scratch

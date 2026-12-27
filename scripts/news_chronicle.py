@@ -11,7 +11,7 @@ import os
 from datetime import date, timedelta
 from pathlib import Path
 
-from research_index import _places, _field
+from field_places import _places, _field
 
 WEEKS = 12
 LABEL_W = 200          # lane names, SVG units

@@ -11,7 +11,7 @@ import posixpath
 SECTIONS = (('', 'Map', ('quantum-map',)), ('courses', 'Courses', ('education',)), ('news', 'News', ('news', 'ai-problem-claims')),
             ('research', 'Research', ('research', 'references', 'companies', 'conferences', 'frontiers')), ('tools', 'Tools', ('tools', 'games', 'software')))
 # Sections served from their own repository: the section's link opens the repository's front page (see qrc.md).
-FRONTS = {'courses': 'education/index.html', 'tools': 'software/index.html'}
+FRONTS = {'courses': 'education/index.html', 'research': 'research/index.html', 'tools': 'software/index.html'}
 
 
 def site_navigation(source, cls='site-nav', extra=''):
@@ -33,8 +33,6 @@ def site_navigation(source, cls='site-nav', extra=''):
 # Lists a page can sit under inside its section, named in the breadcrumb on the way down to it.
 LISTS = {'news/list.html': 'All news', 'news/articles/index.html': 'Articles',
          'news/papers/index.html': 'Papers', 'news/ai-claims/index.html': 'AI claims',
-         'research/list.html': 'Research questions', 'research/theorem-of-the-day/index.html': 'Theorem of the day',
-         'research/projects/index.html': 'Projects', 'research/students/index.html': 'Students',
          'frontiers/entanglement/index.html': 'Entanglement frontier'}
 
 

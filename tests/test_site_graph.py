@@ -78,7 +78,7 @@ class SiteGraphTests(unittest.TestCase):
         from xml.etree import ElementTree as ET
         import build
         graph = published_graph()
-        site = json.loads((ROOT / 'content/research.json').read_text())['url']
+        site = json.loads((ROOT / 'content/site.json').read_text())['url']
         expected = {site + '/' + node['id'].removesuffix('index.html') for node in graph['nodes'] if node['id'] not in build.UNLISTED}
         expected |= {site + '/' + page.removesuffix('index.html') for page in build.components.pages()}  # the component repositories' pages
         actual = {node.text for node in ET.parse(ROOT / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}

@@ -34,7 +34,7 @@ def approve(ids):
     validate(data)
     try:
         save_papers(ROOT, data)
-        output = build.render(json.loads((ROOT / 'content/research.json').read_text()))
+        output = build.render(json.loads((ROOT / 'content/site.json').read_text()))
         build.check_output(output)
         # Approval also refreshes the homepage’s latest research papers.
         for name in [n for n in output if n.startswith('news/') or n in ('index.html', 'sitemap.xml')]:

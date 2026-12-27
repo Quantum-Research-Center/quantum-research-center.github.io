@@ -1,0 +1,348 @@
+{
+ "contract": 1,
+ "component": "research",
+ "mount": "research",
+ "title": "Research",
+ "front": "index.html",
+ "pages": [
+  {
+   "href": "foundations-of-quantum-mechanics/classical-emergence/index.html",
+   "title": "How does a classical world emerge?",
+   "kind": "question",
+   "places": [
+    "decoherence"
+   ]
+  },
+  {
+   "href": "foundations-of-quantum-mechanics/composite-quantum-systems/index.html",
+   "title": "Why are composite systems described by tensor products?",
+   "kind": "question",
+   "places": [
+    "tensor-product"
+   ]
+  },
+  {
+   "href": "foundations-of-quantum-mechanics/gravity-and-quantum-theory/index.html",
+   "title": "How can gravity and quantum theory be tested together?",
+   "kind": "question",
+   "places": [
+    "gravitationally-mediated-entanglement",
+    "bmv-witness"
+   ]
+  },
+  {
+   "href": "foundations-of-quantum-mechanics/index.html",
+   "title": "Foundations of Quantum Mechanics",
+   "kind": "category"
+  },
+  {
+   "href": "foundations-of-quantum-mechanics/measurement-outcomes/index.html",
+   "title": "Why does a measurement have one outcome?",
+   "kind": "question",
+   "places": [
+    "measurement-problem",
+    "decoherence"
+   ]
+  },
+  {
+   "href": "foundations-of-quantum-mechanics/quantum-correlations/index.html",
+   "title": "Why are quantum correlations limited?",
+   "kind": "question",
+   "places": [
+    "tsirelsons-bound",
+    "bell-inequalities"
+   ]
+  },
+  {
+   "href": "index.html",
+   "title": "Research",
+   "kind": "list"
+  },
+  {
+   "href": "projects/index.html",
+   "title": "Projects",
+   "kind": "page"
+  },
+  {
+   "href": "quantum-computation/computational-power/index.html",
+   "title": "What can quantum computers compute efficiently?",
+   "kind": "question",
+   "places": [
+    "bqp"
+   ]
+  },
+  {
+   "href": "quantum-computation/fault-tolerant-resources/index.html",
+   "title": "What does reliable quantum computation cost?",
+   "kind": "question",
+   "places": [
+    "threshold-theorem"
+   ]
+  },
+  {
+   "href": "quantum-computation/index.html",
+   "title": "Quantum Computation",
+   "kind": "category"
+  },
+  {
+   "href": "quantum-computation/simulation-and-prediction/index.html",
+   "title": "When does simulating quantum matter become useful?",
+   "kind": "question",
+   "places": [
+    "hamiltonian-simulation"
+   ]
+  },
+  {
+   "href": "quantum-information/channel-capacity/index.html",
+   "title": "How much quantum information can noise transmit?",
+   "kind": "question",
+   "places": [
+    "quantum-channel-capacity"
+   ]
+  },
+  {
+   "href": "quantum-information/entanglement-conversion/index.html",
+   "title": "Is entanglement a reversible resource?",
+   "kind": "question",
+   "places": [
+    "entanglement-distillation",
+    "entanglement-dilution"
+   ]
+  },
+  {
+   "href": "quantum-information/index.html",
+   "title": "Quantum Information",
+   "kind": "category"
+  },
+  {
+   "href": "quantum-information/recoverable-information/index.html",
+   "title": "When is lost quantum information recoverable?",
+   "kind": "question",
+   "places": [
+    "petz-recovery-map",
+    "knill-laflamme-conditions"
+   ]
+  },
+  {
+   "href": "quantum-information/three-particle-states/index.html",
+   "title": "What can three particles share that two cannot?",
+   "kind": "question",
+   "places": [
+    "multipartite-entanglement",
+    "ghz-states"
+   ]
+  },
+  {
+   "href": "quantum-technology/index.html",
+   "title": "Quantum Technology",
+   "kind": "category"
+  },
+  {
+   "href": "quantum-technology/quantum-network-limits/index.html",
+   "title": "Can quantum networks overcome distance and loss?",
+   "kind": "question",
+   "places": [
+    "quantum-repeaters"
+   ]
+  },
+  {
+   "href": "quantum-technology/scalable-quantum-control/index.html",
+   "title": "Can quantum devices remain controllable as they grow?",
+   "kind": "question",
+   "places": [
+    "coherent-control"
+   ]
+  },
+  {
+   "href": "quantum-technology/sensing-under-noise/index.html",
+   "title": "When does entanglement improve a measurement?",
+   "kind": "question",
+   "places": [
+    "heisenberg-limit"
+   ]
+  },
+  {
+   "href": "references/index.html",
+   "title": "Bibliography",
+   "kind": "page"
+  },
+  {
+   "href": "students/index.html",
+   "title": "Students and contributions",
+   "kind": "page"
+  },
+  {
+   "href": "theorem-of-the-day/index.html",
+   "title": "Theorem of the Day",
+   "kind": "page"
+  },
+  {
+   "href": "theorem-of-the-day/no-cloning/index.html",
+   "title": "The no-cloning theorem",
+   "kind": "theorem"
+  }
+ ],
+ "projects": [
+  {
+   "id": "impossibilities",
+   "title": "No-go atlas",
+   "question": "Which tasks does quantum theory forbid, and how firmly is each limit established?",
+   "description": "An interactive map of impossibility results in quantum computing, quantum information and generalised probabilistic theories, from no-cloning and Bell's theorem to quantum bit commitment and the computability of channel capacity. Each result is marked as established, partly settled, conjectured, open or refuted.",
+   "places": [
+    "no-cloning-theorem",
+    "optimal-universal-cloning",
+    "no-broadcasting-theorem",
+    "no-signalling-principle",
+    "bells-theorem",
+    "tsirelsons-bound",
+    "kochenspecker-theorem",
+    "pbr-theorem",
+    "frauchiger-renner-no-go",
+    "bcf-position-verification-no-go",
+    "wiesner-no-cloning-money",
+    "no-2d-self-correction"
+   ],
+   "site": "https://quantumresearch.center/impossibilities/",
+   "repository": "https://github.com/Quantum-Research-Center/impossibilities",
+   "status": ""
+  },
+  {
+   "id": "quantumexperiments",
+   "title": "Quantum experiments",
+   "question": "How are experiments that build entangled photonic states represented, designed by computers, and bounded by theory?",
+   "description": "A map of the claims in this field, each linked to the publications behind it and marked as settled, partly settled or open.",
+   "places": [
+    "photonic-qubits",
+    "ghz-states",
+    "graph-states",
+    "hongoumandel-effect",
+    "entanglement-swapping"
+   ],
+   "site": "https://quantumresearch.center/quantumexperiments/",
+   "repository": "https://github.com/Quantum-Research-Center/quantumexperiments",
+   "status": ""
+  },
+  {
+   "id": "foundations",
+   "title": "Quantum foundations",
+   "question": "",
+   "description": "A map of the mathematical foundations of quantum information, from inner products and distances to the assumptions behind quantum mechanics.",
+   "places": [
+    "hilbert-space",
+    "inner-product",
+    "state-vectors",
+    "observables",
+    "born-rule",
+    "tensor-product",
+    "time-evolution"
+   ],
+   "site": "https://quantumresearch.center/foundations/",
+   "repository": "https://github.com/Quantum-Research-Center/foundations",
+   "status": ""
+  },
+  {
+   "id": "teleportation",
+   "title": "Quantum teleportation",
+   "question": "",
+   "description": "A map of teleportation protocols, the experiments that implement them and the benchmarks used to judge how well they transfer a quantum state.",
+   "places": [
+    "quantum-teleportation",
+    "teleportation-protocol-bennett",
+    "gottesman-chuang-gate-teleportation",
+    "entanglement-swapping"
+   ],
+   "site": "https://quantumresearch.center/teleportation/",
+   "repository": "https://github.com/Quantum-Research-Center/teleportation",
+   "status": ""
+  },
+  {
+   "id": "superconducting",
+   "title": "Superconductivity",
+   "question": "",
+   "description": "A map of theories of superconductivity, the search for new materials and the limits on their performance.",
+   "places": [
+    "superconductivity",
+    "bcs-theory",
+    "josephson-effect",
+    "superconducting-qubits"
+   ],
+   "site": "https://quantumresearch.center/superconducting/",
+   "repository": "https://github.com/Quantum-Research-Center/superconducting",
+   "status": ""
+  },
+  {
+   "id": "consciousness",
+   "title": "Consciousness and quantum mechanics",
+   "question": "",
+   "description": "A research map of the role of observers in quantum measurement and proposed links between quantum mechanics and consciousness.",
+   "places": [
+    "quantum-mind",
+    "von-neumann-wigner-interpretation",
+    "measurement-problem"
+   ],
+   "site": "https://quantumresearch.center/consciousness/",
+   "repository": "https://github.com/Quantum-Research-Center/consciousness",
+   "status": ""
+  },
+  {
+   "id": "agents",
+   "title": "Agents",
+   "question": "",
+   "description": "A directory of research on artificial agents, including mathematical reasoning, collaboration between agents and evaluation methods.",
+   "places": [],
+   "site": "https://quantumresearch.center/agents/",
+   "repository": "https://github.com/Quantum-Research-Center/agents",
+   "status": ""
+  },
+  {
+   "id": "asteroid",
+   "title": "Asteroid research",
+   "question": "How are small bodies observed, modelled and interpreted?",
+   "description": "A structured guide by Mithilesh Kumar and Upasana Rai, with a searchable web edition generated from the book manuscript.",
+   "places": [],
+   "site": "https://quantumresearch.center/asteroid/",
+   "repository": "https://github.com/Quantum-Research-Center/asteroid",
+   "status": ""
+  },
+  {
+   "id": "types",
+   "title": "Type theory",
+   "question": "",
+   "description": "",
+   "places": [],
+   "site": "https://quantumresearch.center/types/",
+   "repository": "https://github.com/Quantum-Research-Center/types",
+   "status": ""
+  },
+  {
+   "id": "kets",
+   "title": "Kets",
+   "question": "",
+   "description": "",
+   "places": [],
+   "site": "https://quantumresearch.center/kets/",
+   "repository": "https://github.com/Quantum-Research-Center/kets",
+   "status": "In preparation"
+  },
+  {
+   "id": "unitary",
+   "title": "Unitary",
+   "question": "",
+   "description": "",
+   "places": [],
+   "site": "https://quantumresearch.center/unitary/",
+   "repository": "https://github.com/Quantum-Research-Center/unitary",
+   "status": "In preparation"
+  },
+  {
+   "id": "quantum-research-center.github.io",
+   "title": "Quantum Research Center website",
+   "question": "",
+   "description": "Source files and build scripts for this website, including the quantum map, courses, research pages and news archive.",
+   "places": [],
+   "site": "https://quantumresearch.center/quantum-research-center.github.io/",
+   "repository": "https://github.com/Quantum-Research-Center/quantum-research-center.github.io",
+   "status": ""
+  }
+ ]
+}

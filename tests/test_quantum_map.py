@@ -378,7 +378,8 @@ class IndexTests(unittest.TestCase):
     def test_catalogue_lists_published_papers_stories_chapters_tools_and_games(self):
         pages = qmap.catalogue()
         kinds = {info['kind'] for info in pages.values()}
-        self.assertEqual(kinds, {'paper', 'news', 'course', 'chapter', 'tool', 'game'})
+        self.assertEqual(kinds, {'paper', 'news', 'course', 'chapter', 'tool', 'game', 'page'})  # page: research questions
+        self.assertEqual(pages['research/foundations-of-quantum-mechanics/classical-emergence/index.html']['kind'], 'page')
         self.assertIn('education/error-correction/07-surface-codes.html', pages)
         self.assertTrue(all(info.get('date') for info in pages.values() if info['kind'] in ('paper', 'news')))
 
