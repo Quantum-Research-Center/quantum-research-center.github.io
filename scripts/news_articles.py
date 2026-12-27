@@ -11,8 +11,6 @@ from conferences import render_conferences
 from companies import render_companies
 from paper_news import load_papers, long_date, paper_path, tex_traps
 from site_navigation import site_navigation, site_crumbs
-from tools import render_tools
-from games import render_games
 from ai_problem_claims import render_claims_home, render_claims_page
 from ai_claims import render_feed_page, render_feed_preview
 
@@ -28,6 +26,15 @@ def esc(value):
 
 def relative(target, source):
     return os.path.relpath(target, Path(source).parent).replace(os.sep, '/')
+
+
+def stamp_assets(root, text):
+    """Add ?v=<content hash> to each {root}-relative script and stylesheet, as scripts/build.py does for pages."""
+    import hashlib
+    def stamp(m):
+        target = Path(root) / m.group(2)
+        return f'{m.group(1)}="{{root}}{m.group(2)}?v={hashlib.sha256(target.read_bytes()).hexdigest()[:10]}"' if target.is_file() else m.group(0)
+    return re.sub(r'(href|src)="\{root\}([^"?#]+\.(?:css|js))"', stamp, text)
 
 
 def article_path(article):
@@ -219,21 +226,45 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
         nav = site_navigation(source, 'editorial-nav')
         website_map = '<a href="website-map/index.html">Website map</a><a href="frontiers/entanglement/index.html">Entanglement frontier map</a>' if source == 'index.html' else ''
         # Article text may contain TeX (\(...\) inline, \[...\] displayed); load MathJax only where it is used.
-        mathjax = (f'<script defer src="{up}assets/mathjax-config.js"></script>'
-                   f'<script defer src="{up}assets/vendor/mathjax/tex-svg.js"></script>') if '\\(' in body or '\\[' in body else ''
-        rss_news = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>'
-        rss_papers = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M14 3l4 4v4M14 3v4h4"/><circle cx="14.5" cy="19.5" r="1.2" fill="currentColor" stroke="none"/><path d="M14 15.5a4.5 4.5 0 0 1 4.5 4.5M14 12a8 8 0 0 1 8 8"/></svg>'
+        mathjax = mathjax_tags(up) if '\\(' in body or '\\[' in body else ''
         assets += f'<link rel="stylesheet" href="{up}news/refinements.css">'
         if source == "index.html":
             assets += '<link rel="stylesheet" href="news/homepage.css"><script defer src="figure-panels.js"></script>'
         outputs[source] = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | Quantum Research Center</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{canonical}">{social_meta(title, description, canonical, 'article' if article else 'website')}{json_ld(structured)}<link rel="icon" href="{up}icons/icon.svg"><link rel="alternate" type="application/rss+xml" title="Quantum News" href="{up}news/articles/feed.xml"><link rel="alternate" type="application/rss+xml" title="Research Papers" href="{up}news/feed.xml"><script src="{up}assets/theme.js"></script><script src="{up}navigation.js"></script><link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}news/editorial.css"><script defer src="{up}news/articles.js"></script>{mathjax}{assets}</head>
-<body class="editorial"><a class="skip-link" href="#main">Skip to content</a><header class="site-bar toolbar editorial-header">{site_logo('editorial-brand',up+'index.html')}{nav}</header><main id="main" tabindex="-1" class="editorial-main">{body}</main><footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>News, learning, and inquiry into quantum science.</p></div><nav aria-label="Footer">{website_map}<a href="{up}conferences/index.html">Conferences</a><a href="{up}companies/index.html">Companies</a><a href="{up}references/index.html">Bibliography</a><a href="mailto:{book['email']}">Contact</a><a class="footer-icon" href="{up}news/articles/feed.xml" aria-label="Quantum News RSS" title="Quantum News RSS">{rss_news}</a><a class="footer-icon" href="{up}news/feed.xml" aria-label="Research Papers RSS" title="Research Papers RSS">{rss_papers}</a></nav></footer></body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | Quantum Research Center</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{canonical}">{social_meta(title, description, canonical, 'article' if article else 'website')}{json_ld(structured)}{head_tags(up)}{mathjax}{assets}</head>
+<body class="editorial">{bar(up, nav)}<main id="main" tabindex="-1" class="editorial-main">{body}</main>{footer(up, website_map)}</body></html>'''
+
+    def head_tags(up):  # what every page loads before its own assets
+        return (f'<link rel="icon" href="{up}icons/icon.svg"><link rel="alternate" type="application/rss+xml" title="Quantum News" href="{up}news/articles/feed.xml">'
+                f'<link rel="alternate" type="application/rss+xml" title="Research Papers" href="{up}news/feed.xml"><script src="{up}assets/theme.js"></script>'
+                f'<script src="{up}navigation.js"></script><link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}news/editorial.css">'
+                f'<script defer src="{up}news/articles.js"></script>')
+
+    def mathjax_tags(up):
+        return f'<script defer src="{up}assets/mathjax-config.js"></script><script defer src="{up}assets/vendor/mathjax/tex-svg.js"></script>'
+
+    def bar(up, nav):
+        return f'<a class="skip-link" href="#main">Skip to content</a><header class="site-bar toolbar editorial-header">{site_logo("editorial-brand", up + "index.html")}{nav}</header>'
+
+    def footer(up, extra=''):
+        rss_news = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>'
+        rss_papers = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M14 3l4 4v4M14 3v4h4"/><circle cx="14.5" cy="19.5" r="1.2" fill="currentColor" stroke="none"/><path d="M14 15.5a4.5 4.5 0 0 1 4.5 4.5M14 12a8 8 0 0 1 8 8"/></svg>'
+        return (f'<footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>News, learning, and inquiry into quantum science.</p></div><nav aria-label="Footer">{extra}'
+                f'<a href="{up}conferences/index.html">Conferences</a><a href="{up}companies/index.html">Companies</a><a href="{up}references/index.html">Bibliography</a>'
+                f'<a href="mailto:{book["email"]}">Contact</a><a class="footer-icon" href="{up}news/articles/feed.xml" aria-label="Quantum News RSS" title="Quantum News RSS">{rss_news}</a>'
+                f'<a class="footer-icon" href="{up}news/feed.xml" aria-label="Research Papers RSS" title="Research Papers RSS">{rss_papers}</a></nav></footer>')
+
+    # The frame a component repository puts round its pages (see scripts/components.py): the same head, bar and footer,
+    # with {root} where a page puts the path up to the site's root, and every script and stylesheet stamped with its version.
+    root_nav = site_navigation('component/index.html', 'editorial-nav').replace('href="../', 'href="{root}')
+    outputs['assets/shell.json'] = json.dumps({
+        'contract': 1, 'site': {'name': 'Quantum Research Center', 'url': site_url, 'email': book['email']},
+        'head': stamp_assets(root, head_tags('{root}')), 'refinements': stamp_assets(root, '<link rel="stylesheet" href="{root}news/refinements.css">'),
+        'mathjax': stamp_assets(root, mathjax_tags('{root}')), 'bar': bar('{root}', root_nav), 'footer': footer('{root}'),
+        'map': '{root}index.html'}, indent=1, ensure_ascii=False) + '\n'
 
     render_conferences(root, shell)
     render_companies(root, shell)
-    render_tools(root, shell)
-    render_games(root, shell)
     render_claims_page(root, articles, shell)
     render_feed_page(root, articles, papers, shell, stream_nav)
 

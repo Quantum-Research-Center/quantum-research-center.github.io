@@ -23,6 +23,7 @@ from news_articles import render_editorial, stream_nav
 from course_catalog import education_map
 from research_index import research_index
 from site_graph import render_site_graph
+import components
 from site_logo import site_logo  # noqa: E402  (shared with the course builds)
 from page_template import fill
 TEMPLATES=ROOT/'scripts/templates'
@@ -213,9 +214,11 @@ def render(book):
     page('references/index.html','Bibliography','<p class="kicker">Reference material</p><h1>Bibliography</h1><p class="lead">Papers cited across the research questions, with links to the sources.</p><section id="papers"><h2>Research papers and reviews</h2>'+bibliography(used)+'</section>',[('papers','Papers and reviews')],
          description='Papers cited across the research questions, with links to journals and preprint servers.')
     move_section_fronts(outputs, book['url'])
+    forward_to_components(outputs, book['url'])
     # One public-page inventory drives both maps, including standalone and nested pages.
     graph = render_site_graph(ROOT, outputs, book['url'], site_logo, site_navigation)
-    listed = [node['id'] for node in graph['nodes'] if node['id'] not in UNLISTED]
+    listed = [node['id'] for node in graph['nodes'] if node['id'] not in UNLISTED and node['id'] not in components.forwards()]
+    listed += list(components.pages())  # the component repositories' pages are part of the site
     approved={name:paper['approved_on'] for name,paper in papers_by_path.items() if paper.get('approved_on')}
     approved.update(article_dates)
     outputs['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+book['url']+'/'+p.removesuffix('index.html')+'</loc>'+(f'<lastmod>{approved[p]}</lastmod>' if p in approved else '')+'</url>' for p in dict.fromkeys(listed))+'</urlset>\n'
@@ -233,9 +236,7 @@ def render(book):
 # the page that used to stand there moves beside it, in the same folder, as the section's plain list.
 SECTION_FRONTS={'education/index.html':('education/list.html','courses','Courses'),
                 'research/index.html':('research/list.html','research','Research'),
-                'tools/index.html':('tools/list.html','tools','Tools'),
-                'news/index.html':('news/list.html','news','News'),
-                'games/index.html':(None,'tools','Games')}  # games are listed with the tools, on tools/list.html#games
+                'news/index.html':('news/list.html','news','News')}
 UNLISTED|=set(SECTION_FRONTS)  # the old front addresses only forward to the map
 def move_section_fronts(outputs,url):
     for front,(moved,layer,label) in SECTION_FRONTS.items():
@@ -244,13 +245,22 @@ def move_section_fronts(outputs,url):
         if moved:
             old=url+'/'+front.removesuffix('index.html')
             outputs[moved]=page.replace(f'href="{old}"',f'href="{url}/{moved}"').replace(f'content="{old}"',f'content="{url}/{moved}"')
-        target='../index.html#layers='+layer if moved else '../tools/list.html#games'
+        target='../index.html#layers='+layer
         outputs[front]=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{label} | Quantum Research Center</title><meta name="robots" content="noindex"><link rel="canonical" href="{url}/">'
             f'<meta http-equiv="refresh" content="0;url={target}"></head><body><main><h1>{label}</h1>'
-            +(f'<p>This section is shown on the quantum map. <a href="{target}">Open the map at {label} →</a></p>'
-              f'<p><a href="{posixpath.basename(moved)}">{label} as a list</a></p>' if moved else
-              f'<p>Games are listed with the tools. <a href="{target}">Open the list →</a></p>')+'</main></body></html>')
+            +f'<p>This section is shown on the quantum map. <a href="{target}">Open the map at {label} →</a></p>'
+              f'<p><a href="{posixpath.basename(moved)}">{label} as a list</a></p></main></body></html>')
+
+def forward_to_components(outputs,url):
+    # Pages that moved to a component repository (scripts/components.py): the old address forwards to the new one.
+    for old,new in components.forwards().items():
+        if old in outputs:raise ValueError('A page that moved to a component is still built here: '+old)
+        href=esc(relative(new,old))
+        outputs[old]=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>Page moved | Quantum Research Center</title><meta name="robots" content="noindex"><link rel="canonical" href="{esc(url+"/"+new.removesuffix("index.html"))}">'
+            f'<meta http-equiv="refresh" content="0;url={href}"></head><body><main><h1>This page has moved</h1>'
+            f'<p><a href="{href}">Continue to its new address →</a></p></main></body></html>')
 
 THEOREM_HOME='research/theorem-of-the-day/index.html'
 THEOREM_SECTIONS=[('statement','The theorem'),('proof','The proof'),('discovery','New result'),('check','Worked check')]
@@ -430,13 +440,14 @@ class Page(HTMLParser):
             self.refs.extend('#'+v for v in attrs.get(key,'').split())
 def check_output(output):
     pages={p:Page(s) for p,s in output.items() if p.endswith('.html')}
+    served=components.pages()  # pages of the component repositories, as their manifests list them
     for name,page in pages.items():
         if page.headings!=1 or len(page.ids)!=len(set(page.ids)):raise ValueError('Invalid headings or IDs: '+name)
         for ref in page.refs:
             url=urlsplit(ref)
             if url.scheme or url.netloc:continue
             target=os.path.normpath(str(Path(name).parent/url.path)) if url.path else name
-            if target not in output and not (ROOT/target).is_file():raise ValueError(f'Broken link: {name} → {ref}')
+            if target not in output and target not in served and not (ROOT/target).is_file():raise ValueError(f'Broken link: {name} → {ref}')
             if url.fragment and target in pages and url.fragment not in pages[target].ids:raise ValueError('Broken anchor: '+ref)
     # The landing page is the quantum map (quantum-map/build.py writes it), so the walk starts from what it links to.
     landing=ROOT/'index.html'
@@ -451,7 +462,8 @@ def check_output(output):
             if u.scheme or u.netloc:continue
             target=os.path.normpath(str(Path(p).parent/u.path)) if u.path else p
             if target in pages:pending.append(target)
-    if set(pages)-reached-UNLISTED:raise ValueError('Unreachable pages: '+', '.join(sorted(set(pages)-reached-UNLISTED)[:12]))
+    unreached=set(pages)-reached-UNLISTED-set(components.forwards())  # an old address that forwards is not linked
+    if unreached:raise ValueError('Unreachable pages: '+', '.join(sorted(unreached)[:12]))
 
 # Fingerprints of the files this build last wrote, so hand edits to generated pages are noticed
 # instead of silently overwritten. Local only (gitignored); a missing manifest disables the guard once.

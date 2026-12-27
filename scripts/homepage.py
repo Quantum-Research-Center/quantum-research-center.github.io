@@ -144,7 +144,7 @@ def opening():
 <p id="mzi-status-desc">At <strong>φ = 0°</strong>, destructive interference completely extinguishes detection at D₁: every single photon emerges at D₀.</p>
 <p>Each photon enters in superposition, travels both arms simultaneously, and interferes with itself at the second beam splitter. Blocking an arm destroys the superposition, yielding an equal 50 / 50 distribution at both detectors regardless of φ.</p>
 <div class="mzi-fig-links">
-<a href="tools/single-qubit.html">Single-qubit state visualizer →</a>
+<a href="software/tools/single-qubit.html">Single-qubit state visualizer →</a>
 <a href="research/foundations-of-quantum-mechanics/composite-quantum-systems/index.html">Why composite systems use tensor products →</a>
 </div>
 </figcaption>
@@ -153,7 +153,7 @@ def opening():
 <div class="home-section-heading"><p class="eyebrow">Choose a direction</p><h2 id="home-learning-title">A place to begin.<br>A way to go deeper.</h2></div>
 <div class="home-paths">
 <a href="education/computing/index.html"><span class="home-path-number">01</span><div><h3>Learn the foundations</h3><p>A guided course from classical computation to quantum algorithms, with worked examples along the way.</p></div><span aria-hidden="true">↗</span></a>
-<a href="tools/index.html"><span class="home-path-number">02</span><div><h3>Put an idea to the test</h3><p>Change a quantum state, apply an operation, and connect the picture to the calculation.</p></div><span aria-hidden="true">↗</span></a>
+<a href="software/index.html"><span class="home-path-number">02</span><div><h3>Put an idea to the test</h3><p>Change a quantum state, apply an operation, and connect the picture to the calculation.</p></div><span aria-hidden="true">↗</span></a>
 <a href="research/index.html"><span class="home-path-number">03</span><div><h3>Follow an open question</h3><p>Explore research through its assumptions, mathematical models, and unanswered questions.</p></div><span aria-hidden="true">↗</span></a>
 </div></section>
 <div class="section-top home-current"><div><p class="eyebrow">From the field</p><h2>Discoveries &amp; perspectives</h2></div><a href="news/index.html">Visit the news desk ↗</a></div>'''

@@ -60,7 +60,7 @@ Public repositories of the organization appear under the same domain, at
 | Courses | `education/<course>/` | `/education/` |
 | Research | `content/research/`, `content/research.json` | `/research/` |
 | Quantum map | `content/quantum-map/`, `quantum-map/` | `/quantum-map/` |
-| Tools and games | `content/tools.json`, `content/games.json`, `tools/`, `games/` | `/tools/`, `/games/` |
+| Tools and games | the [`software`](https://github.com/Quantum-Research-Center/software) repository; the site keeps its manifest in `content/components/software.json` | `/software/` |
 | Directories | `content/companies.json`, `content/conferences.json` | `/companies/`, `/conferences/` |
 
 The repository holds sources only; every page is generated from them. To build, check or publish the site, or

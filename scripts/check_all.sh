@@ -41,6 +41,7 @@ step "Build the site" python3 scripts/build_all.py --publish _site
 step "Build output stays out of the repository" sh -c "git status --porcelain | diff '$before' -"
 step "Links resolve and every page is reachable" python3 scripts/check_site.py
 step "The published copy is complete" python3 scripts/check_site.py _site
+step "Component manifests name only places on the map" python3 scripts/components.py check
 step "Course reader quality checks" python3 education/checks/check_courses.py
 step "Tests" python3 scripts/run_tests.py
 

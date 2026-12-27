@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from site_graph import EXCLUDED
+import components
 
 ROOT = Path(__file__).resolve().parents[1]
 # These scripts read the URL fragment to select a node, so their fragments are routes rather than element ids.
@@ -65,7 +66,14 @@ def problems(root):
     root = Path(root)
     pages = load_pages(root)
     found = []
+    # A page served by a component repository (scripts/components.py) exists when its manifest lists it; a local
+    # link to the checkout (components.py link) is not looked into, so the check is the same with or without one.
+    served = components.pages(ROOT)
+    mounts = {m['mount'] for m in components.manifests(ROOT).values()}
+    pages = {name: page for name, page in pages.items() if name.split('/')[0] not in mounts}
     def exists(target):
+        if target.split('/')[0] in mounts:
+            return target in served
         return target in pages or (root / target).is_file() or (root / target / 'index.html').is_file()
     for name, page in pages.items():
         for reference in dict.fromkeys(page.links + page.resources):

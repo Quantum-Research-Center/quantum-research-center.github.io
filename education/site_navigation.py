@@ -1,14 +1,17 @@
 """Primary site navigation shared by the site, editorial, and course templates.
 
-The quantum map is the site's interface, so every page leads back to it: "Map" opens it, and each section opens it
-with that section's layer on, as the map's own section buttons do. A page inside a section marks that section.
+"Map" opens the quantum map. A section still shown on the map opens it with that section's layer on, as the map's
+own section buttons do; a section that has moved to its own repository (FRONTS) opens that repository's front page.
+A page inside a section marks that section.
 """
 from html import escape
 import posixpath
 
 # (layer, label, the folders whose pages belong to it); the first entry is the map itself.
 SECTIONS = (('', 'Map', ('quantum-map',)), ('courses', 'Courses', ('education',)), ('news', 'News', ('news', 'ai-problem-claims')),
-            ('research', 'Research', ('research', 'references', 'companies', 'conferences', 'frontiers')), ('tools', 'Tools', ('tools', 'games')))
+            ('research', 'Research', ('research', 'references', 'companies', 'conferences', 'frontiers')), ('tools', 'Tools', ('tools', 'games', 'software')))
+# Sections served from their own repository: the section's link opens the repository's front page (see qrc.md).
+FRONTS = {'tools': 'software/index.html'}
 
 
 def site_navigation(source, cls='site-nav', extra=''):
@@ -17,7 +20,7 @@ def site_navigation(source, cls='site-nav', extra=''):
     folder = source.split('/')[0] if '/' in source else ''
     links = []
     for layer, label, folders in SECTIONS:
-        href = home + (f'#layers={layer}' if layer else '')
+        href = posixpath.relpath(FRONTS[layer], posixpath.dirname(source) or '.') if layer in FRONTS else home + (f'#layers={layer}' if layer else '')
         current = ''
         if (source == 'index.html' and not layer) or folder in folders:
             current = ' aria-current="' + ('page' if source == 'index.html' and not layer else 'location') + '"'
@@ -32,7 +35,7 @@ COURSE_NAV = site_navigation('education/course/index.html')
 LISTS = {'education/list.html': 'All courses', 'news/list.html': 'All news', 'news/articles/index.html': 'Articles',
          'news/papers/index.html': 'Papers', 'news/ai-claims/index.html': 'AI claims',
          'research/list.html': 'Research questions', 'research/theorem-of-the-day/index.html': 'Theorem of the day',
-         'research/projects/index.html': 'Projects', 'research/students/index.html': 'Students', 'tools/list.html': 'Tools and games',
+         'research/projects/index.html': 'Projects', 'research/students/index.html': 'Students',
          'frontiers/entanglement/index.html': 'Entanglement frontier'}
 
 
@@ -50,7 +53,7 @@ def site_crumbs(source, title, middle=()):
     items = [(home, 'Map')]
     section = section_of(source)
     if section:
-        items.append((f'{home}#layers={section[0]}', section[1]))
+        items.append((rel(FRONTS[section[0]]) if section[0] in FRONTS else f'{home}#layers={section[0]}', section[1]))
     # The lists the page sits under; the section's general list (education/list.html, …) only when no more specific
     # list holds the page and the page is not a list itself.
     parts, found = source.split('/'), []

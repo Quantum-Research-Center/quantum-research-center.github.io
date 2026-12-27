@@ -178,7 +178,6 @@
   "education/tensor-geometry/08-arithmetic.html": ["asymptotic-tensor-rank"],
   "education/tensor-geometry/09-entanglement-transformations.html": ["multipartite-entanglement"],
   "education/tensor-geometry/index.html": ["asymptotic-tensor-rank"],
-  "games/quantum-2028.html": ["hongoumandel-effect", "superposition"],
   "news/articles/alice-bob-rsa-2048-cat-qubits/index.html": ["cat-codes", "shors-algorithm", "resource-estimation"],
   "news/articles/anthropic-lattice-quantum-algorithms/index.html": ["lattice-problems", "ml-kem"],
   "news/articles/atom-computing-355-million-series-d/index.html": ["neutral-atom-qubits"],
@@ -610,9 +609,5 @@
   "research/quantum-information/three-particle-states/index.html": ["multipartite-entanglement", "ghz-states"],
   "research/quantum-technology/quantum-network-limits/index.html": ["quantum-repeaters"],
   "research/quantum-technology/scalable-quantum-control/index.html": ["coherent-control"],
-  "research/quantum-technology/sensing-under-noise/index.html": ["heisenberg-limit"],
-  "tools/majorana.html": ["spin"],
-  "tools/single-qubit.html": ["bloch-sphere"],
-  "tools/three-qubit.html": ["ghz-states", "w-states"],
-  "tools/two-qubit.html": ["bipartite-entanglement"]
+  "research/quantum-technology/sensing-under-noise/index.html": ["heisenberg-limit"]
 }

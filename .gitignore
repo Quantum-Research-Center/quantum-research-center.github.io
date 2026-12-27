@@ -13,6 +13,9 @@ scripts/.generated-manifest.json
 /references/index.html
 /tools/*.html
 /games/*.html
+/assets/shell.json
+# A component repository linked in for a local preview (python3 scripts/components.py link).
+/software
 /map/index.html
 /website-map/index.html
 /website-map/data.js

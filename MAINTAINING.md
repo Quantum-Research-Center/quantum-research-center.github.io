@@ -66,10 +66,15 @@ It refuses to overwrite generated pages that were edited by hand.
 Paper entries live in `content/papers/`, one file each. The paper list shows the latest 40; every paper also
 appears in a monthly archive at `news/papers/archive/<YYYY-MM>/`, and the list's search covers all of them.
 
-The Tools section is rendered by `scripts/tools.py` from `content/tools.json`; its interactive
-models live beside the pages in `tools/` (`single-qubit.js` and `two-qubit.js`, both styled by
-`tools.css`). Each model reuses the Bloch-sphere geometry that `tools.py` computes, so the drawing
-without JavaScript matches the one the script then maintains. Course chapters under `education/<course>/` have their own `build.py`; most of those only describe the course and call `education/course_builder.py`, while `algorithms`, `computing`, `experiments` and `information` have layouts of their own. News curation is
+The tools and games live in their own repository, `software`, served at `/software/` (see its README).
+Components in their own repositories join the site through two files. The site publishes its frame, `assets/shell.json`,
+which holds the bar, footer, stylesheets and MathJax, written by `scripts/news_articles.py`. Each component publishes
+`qrc.json`, its pages and the map places each is about. The site keeps a copy of each manifest in `content/components/`.
+Refresh it with `python3 scripts/components.py fetch` after the component changes its pages or places. To preview a
+component inside the site, run `python3 scripts/components.py link`, which links the checkout beside this one in as its
+folder (git-ignored). The site's old addresses for moved pages forward to their new ones (`COMPONENTS` in
+`scripts/components.py`). Push the site before a component that needs a new frame, since the component's build reads
+the live `assets/shell.json`. Course chapters under `education/<course>/` have their own `build.py`; most of those only describe the course and call `education/course_builder.py`, while `algorithms`, `computing`, `experiments` and `information` have layouts of their own. News curation is
 described in `content/PAPERS.md`. General-audience articles and homepage selection are described in
 `content/NEWS.md`.
 

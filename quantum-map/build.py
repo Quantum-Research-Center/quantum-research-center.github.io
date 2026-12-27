@@ -1603,15 +1603,29 @@ def catalogue(root=ROOT):
                 if isinstance(ch, dict) and ch.get('stem') and ch.get('title'):
                     items[f'{Path(course["path"]).parent.as_posix()}/{ch["stem"]}.html'] = {
                         'label': f'{ch["title"]} ({course["title"]})', 'kind': 'chapter'}
-    for name, key, kind in (('tools', 'tools', 'tool'), ('games', 'games', 'game')):
-        for d in json.loads((root / f'content/{name}.json').read_text()).get(key, []):
-            items[page_key(d['href'])] = {'label': d['title'], 'kind': kind}
+    for key, p in component_pages(root).items():  # tools and games, from the software repository's manifest
+        if p['kind'] != 'list':
+            items[key] = {'label': p['title'], 'kind': p['kind']}
     return items
 
 
+def component_pages(root=ROOT):
+    """The pages of the component repositories (scripts/components.py), keyed by site path, from the site's copies
+    of their manifests."""
+    out = {}
+    for path in sorted((root / 'content/components').glob('*.json')):
+        m = json.loads(path.read_text())
+        out.update({f'{m["mount"]}/{p["href"]}': p for p in m['pages']})
+    return out
+
+
 def crosswalk(data=DATA):
+    """page -> the places it is about: the crosswalk for the site's own pages, the manifests for the components' pages."""
     path = data / 'crosswalk.json'
-    return {page_key(href): ids for href, ids in (json.loads(path.read_text()) if path.is_file() else {}).items()}
+    walk = {page_key(href): ids for href, ids in (json.loads(path.read_text()) if path.is_file() else {}).items()}
+    if data == DATA:
+        walk.update({key: p['places'] for key, p in component_pages().items() if p.get('places')})
+    return walk
 
 
 def page_title(key, root=ROOT):

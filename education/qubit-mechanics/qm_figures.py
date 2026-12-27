@@ -9,23 +9,68 @@ values of the controls are the state drawn here.
 postulates and examples share one counter per chapter (Definition 2.1, Theorem 2.2, Example 2.3); figures have
 their own (Figure 2.1). A link <a data-ref href="#id"></a> with no text is filled with the number of its target.
 
-The Bloch sphere is drawn with the camera of the Tools section (scripts/tools.py), so every sphere on the site has
-the same orientation; the camera basis is emitted on the <svg> as data-basis for the script.
+The Bloch sphere is drawn with the same camera as the single-qubit tool (scripts/tools.py in the software
+repository), so the course's spheres and the tool's have the same orientation; the camera basis is emitted on the
+<svg> as data-basis for the script. The few camera functions are copied below, since the tools now live in their own
+repository; keep AZIMUTH and ELEVATION equal to the tool's.
 """
 from html import escape
-import importlib.util
 import math
 from pathlib import Path
 
-import sys
 
 from bs4 import BeautifulSoup
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))  # tools.py imports its neighbours
-_spec = importlib.util.spec_from_file_location('site_tools', Path(__file__).resolve().parents[2] / 'scripts/tools.py')
-_tools = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_tools)
-RIGHT, UP, FORWARD = _tools.RIGHT, _tools.UP, _tools.FORWARD
+# The camera of the single-qubit tool: azimuth and elevation in degrees, an orthographic view looking down at the sphere.
+AZIMUTH, ELEVATION = 32.0, 17.0
+
+
+def camera_basis():
+    """Right, up and forward unit vectors of the camera."""
+    azimuth, elevation = math.radians(AZIMUTH), math.radians(ELEVATION)
+    forward = (-math.cos(elevation) * math.sin(azimuth), math.cos(elevation) * math.cos(azimuth), -math.sin(elevation))
+    length = math.hypot(forward[1], -forward[0])
+    right = (forward[1] / length, -forward[0] / length, 0.0)
+    up = (right[1] * forward[2] - right[2] * forward[1], right[2] * forward[0] - right[0] * forward[2],
+          right[0] * forward[1] - right[1] * forward[0])
+    return right, up, forward
+
+
+RIGHT, UP, FORWARD = camera_basis()
+
+
+def _project(point, center, radius):
+    x, y, z = point
+    return (center[0] + radius * (x * RIGHT[0] + y * RIGHT[1] + z * RIGHT[2]),
+            center[1] - radius * (x * UP[0] + y * UP[1] + z * UP[2]))
+
+
+def _facing(point):
+    """True when a point on the sphere is on the hemisphere turned towards the camera."""
+    return sum(a * b for a, b in zip(point, FORWARD)) < 0
+
+
+def _arcs(point_at, center, radius, steps=180):
+    """Split a closed 3D curve into the runs in front of, or behind, the sphere: [(visible, svg path)]."""
+    samples = []
+    for index in range(steps):
+        point = point_at(2 * math.pi * index / steps)
+        samples.append((_project(point, center, radius), _facing(point)))
+    start = next((index for index in range(steps) if samples[index][1] != samples[index - 1][1]), 0)
+    ordered = samples[start:] + samples[:start]
+    runs = []
+    for index, sample in enumerate(ordered):
+        if runs and runs[-1][0] == sample[1]:
+            runs[-1][1].append(index)
+        else:
+            runs.append([sample[1], [index]])
+    total = len(ordered)
+    paths = []
+    for visible, indices in runs:
+        points = [ordered[index % total][0] for index in range(indices[0] - 1, indices[-1] + 2)]
+        paths.append((visible, 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in points)))
+    return paths
+
 
 KINDS = ('Definition', 'Theorem', 'Lemma', 'Proposition', 'Corollary', 'Postulate', 'Example')
 
@@ -139,11 +184,11 @@ def push(pt, origin, dist):
 # ---------- Bloch sphere ----------
 
 def bproj(p, c, r):
-    return _tools.project(p, c, r)
+    return _project(p, c, r)
 
 
 def front(p):
-    return _tools.facing(p)
+    return _facing(p)
 
 
 def bloch_base(c, r, labels=True):
@@ -152,7 +197,7 @@ def bloch_base(c, r, labels=True):
               lambda t: (math.sin(t), 0.0, math.cos(t)),
               lambda t: (0.0, math.sin(t), math.cos(t))]
     for i, curve in enumerate(curves):
-        for visible, path in _tools.arcs(curve, center=c, radius=r):
+        for visible, path in _arcs(curve, c, r):
             grid += f'<path class="qm-sphere-line{"" if visible else " is-behind"}{" qm-equator" if i == 0 else ""}" d="{path}"/>'
     axes = ''
     names = (((0, 0, 1), r'\ket0'), ((0, 0, -1), r'\ket1'), ((1, 0, 0), r'\ket+'),

@@ -1,0 +1,61 @@
+{
+ "contract": 1,
+ "component": "software",
+ "mount": "software",
+ "title": "Tools",
+ "front": "index.html",
+ "pages": [
+  {
+   "href": "index.html",
+   "title": "Tools and games",
+   "kind": "list"
+  },
+  {
+   "href": "tools/single-qubit.html",
+   "title": "Single-qubit state visualizer",
+   "kind": "tool",
+   "summary": "Point a qubit state on the Bloch sphere by dragging or by setting its two angles. Aim the axis of any unitary with the green axis handle, apply the named gates or a gate you build from that axis, angle and phase, measure the qubit, and read the amplitudes behind the picture.",
+   "places": [
+    "bloch-sphere"
+   ]
+  },
+  {
+   "href": "tools/two-qubit.html",
+   "title": "Two-qubit state visualizer",
+   "kind": "tool",
+   "summary": "Every vector of a two-qubit state in one complex plane: four amplitude arrows at their true lengths and angles over a heat map of the concurrence, plus the needle that measures entanglement. The same state is redrawn in Schmidt form on one Bloch sphere, where the first qubit's basis is unit length and the second qubit's vectors carry the branch amplitudes as their lengths. Stretch and turn the arrows by hand, press Normalize to restore the weights, and build a Bell state with CNOT.",
+   "places": [
+    "bipartite-entanglement"
+   ]
+  },
+  {
+   "href": "tools/three-qubit.html",
+   "title": "Three-qubit state visualizer",
+   "kind": "tool",
+   "summary": "Eight amplitude arrows in one complex plane, plus the relative-state view: choose a reference qubit and the state splits into two two-qubit branches, one for each value of that qubit. Each branch is drawn in its own Schmidt bases, so one Bloch sphere carries a plane per branch, and the branch probability sets its opacity. Where the planes cross they name one shared basis; drag the sphere to orbit it.",
+   "places": [
+    "ghz-states",
+    "w-states"
+   ]
+  },
+  {
+   "href": "tools/majorana.html",
+   "title": "Majorana constellation explorer",
+   "kind": "tool",
+   "summary": "A symmetric state of many qubits drawn as one point per spin on one Bloch sphere. Drag the stars, or prepare a cat, coherent, Dicke or single-excitation state, and read the amplitudes, the collective spin and the geometric measure of entanglement. The page states exactly which states the picture can and cannot describe.",
+   "places": [
+    "spin"
+   ]
+  },
+  {
+   "href": "games/quantum-2028.html",
+   "title": "Quantum 2028",
+   "kind": "game",
+   "summary": "Slide numbered tiles and merge equal ones, but a merged tile lands in both of its cells at once, as two identical photons do at a beam splitter. Observe it to find out where it is, rejoin its halves to place it yourself, and use tiles of opposite sign to cancel each other.",
+   "places": [
+    "hongoumandel-effect",
+    "superposition"
+   ]
+  }
+ ]
+}

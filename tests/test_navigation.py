@@ -7,7 +7,17 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'education'))
+sys.path.insert(0, str(ROOT / 'scripts'))
 from site_navigation import site_navigation
+import components
+
+SERVED = set(components.pages())  # pages of the component repositories, served beside the site
+
+
+def resolves(path):
+    """A link target is a file of the site or a page a component repository serves."""
+    rel = posixpath.normpath(path)
+    return (ROOT / rel).is_file() or rel.removeprefix('_site/') in SERVED  # the published copy in _site/ included
 
 
 class PrimaryNavigation(HTMLParser):
@@ -40,15 +50,15 @@ class NavigationTests(unittest.TestCase):
         for source, active in [('index.html', 'Map'), ('news/articles/example/index.html', 'News'),
                                ('education/computing/01-example.html', 'Courses'),
                                ('research/students/index.html', 'Research'),
-                               ('tools/single-qubit.html', 'Tools'),
-                               ('games/quantum-2028.html', 'Tools'),
+                               ('software/tools/single-qubit.html', 'Tools'),
+                               ('software/games/quantum-2028.html', 'Tools'),
                                ('quantum-map/places/quantum-teleportation.html', 'Map')]:
             with self.subTest(source=source):
                 nav = PrimaryNavigation(site_navigation(source)).navs[0]
                 self.assertEqual([a['text'] for a in nav['links']], ['Map', 'Courses', 'News', 'Research', 'Tools'])
                 self.assertEqual([a['text'] for a in nav['links'] if 'aria-current' in a], [active])
                 for a in nav['links']:
-                    self.assertTrue((ROOT / posixpath.normpath(posixpath.join(posixpath.dirname(source), a['href'].split('#')[0]))).is_file())
+                    self.assertTrue(resolves(posixpath.join(posixpath.dirname(source), a['href'].split('#')[0])), a['href'])
 
     def test_all_published_primary_menus_use_the_shared_component(self):
         checked = 0
@@ -64,7 +74,7 @@ class NavigationTests(unittest.TestCase):
                     self.assertEqual([a['text'] for a in nav['links'][:5]], ['Map', 'Courses', 'News', 'Research', 'Tools'])
                     for a in nav['links'][:5]:
                         self.assertNotIn('icon-nav', a.get('class', ''))
-                        self.assertTrue((path.parent / a['href'].split('#')[0]).is_file())
+                        self.assertTrue(resolves(posixpath.join(path.parent.relative_to(ROOT).as_posix(), a['href'].split('#')[0])), a['href'])
         self.assertGreater(checked, 100)
 
     def test_every_page_opens_with_the_one_site_bar(self):
