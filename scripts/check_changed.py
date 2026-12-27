@@ -27,7 +27,7 @@ TESTS = [
     (r'frontiers/', 'frontiers'),
     (r'navigation\.js|scripts/site_navigation\.py', 'navigation'),
     (r'content/components/|scripts/components\.py', 'navigation site_graph'),
-    (r'scripts/landing\.py|assets/landing\.css', 'build'),
+    (r'scripts/(landing|phenomena)\.py|assets/landing\.css', 'build'),
     (r'scripts/project_sites\.py', 'project_sites'),
     (r'content/site\.json', 'build'),
     (r'scripts/site_graph\.py|website-map/', 'site_graph'),
@@ -36,7 +36,7 @@ TESTS = [
     (r'^tests/test_(\w+)\.py$', None),  # a changed test runs itself
 ]
 # Shared machinery: a change here can break any page, so every test runs.
-EVERYTHING = r'^assets/|^scripts/(build|build_all|check_site|homepage|site_shell)\.py$|^scripts/templates/|^styles\.css$|^tests/(__init__|helpers)'
+EVERYTHING = r'^assets/|^scripts/(build|build_all|check_site|site_shell|components|site_navigation)\.py$|^styles\.css$|^tests/(__init__|helpers)'
 PAGE_TESTS = 'accessibility navigation theme'
 PAGES = r'\.(html|html\.in|js|css|json|py)$'
 

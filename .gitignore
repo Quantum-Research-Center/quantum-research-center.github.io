@@ -7,34 +7,31 @@ scripts/.generated-manifest.json
 /index.html
 /sitemap.xml
 /robots.txt
-/companies/index.html
-/ai-problem-claims/index.html
-/conferences/index.html
-/references/index.html
-/tools/*.html
-/games/*.html
 /assets/shell.json
-# Component repositories linked in for a local preview (python3 scripts/components.py link).
-/software
-/education
-/research
-/news
-/map
-# The map's old address, where the site writes forwarding pages to /map/.
-/quantum-map/
+/companies/index.html
+/conferences/index.html
 /website-map/index.html
 /website-map/data.js
 /website-map/sections/
 /frontiers/*/index.html
 /frontiers/*/*/index.html
 
-# Build scratch
+# Forwarding pages the build writes at addresses whose pages moved to a component repository
+# (scripts/components.py: COMPONENTS, moved and fronts).
+/quantum-map/
+/references/index.html
+/ai-problem-claims/index.html
+/tools/*.html
+/games/*.html
+
+# Component repositories linked in for a local preview (python3 scripts/components.py link).
+/software
+/education
+/research
+/news
+/map
+
+# Build scratch and local tools
 /_site/
-
-# Article videos: speech, frames, voices and MP4s from scripts/videos.py (see content/VIDEO.md).
-/_video/
-
-# Private editorial working files from before the news moved to its own repository (never published).
-/content/.production/
 /.venv-quantum/
 /.cache/

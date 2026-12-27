@@ -18,8 +18,6 @@ jobs:
         with:
           python-version: "3.13"
       - name: Build the site
-        run: |
-          python3 -m pip install -r requirements.txt
-          python3 scripts/build_all.py
+        run: python3 scripts/build_all.py
       - name: Check external links
         run: python3 scripts/check_links.py

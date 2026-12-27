@@ -1,9 +1,9 @@
 # Quantum Research Center
 
-The source of [quantumresearch.center](https://quantumresearch.center), an educational and research website on
-quantum computing and quantum information. It combines courses written as textbooks with interactive figures,
-research questions developed from first principles, a curated stream of new papers and news, and reference tools
-such as a map of the field and directories of companies and conferences.
+The hub of [quantumresearch.center](https://quantumresearch.center), an educational and research website on
+quantum science. The website has five parts, each built and served from its own repository: the quantum map, the
+courses, the news, research, and the tools and games. This repository holds what joins them: the landing page, the
+shared frame and styles every page uses, the directories of companies and conferences, and the website map.
 
 ## What is on the website
 
@@ -17,10 +17,11 @@ such as a map of the field and directories of companies and conferences.
 - *AI claims*: a dated feed of claims that an AI system solved or substantially solved a known problem, with
   what each claim says, who checked it and how, and a register of such claims about major open problems.
 
-**Education.** Thirteen self-paced courses, written as textbooks with worked examples, exercises with solutions
-and interactive experiments.
+**Education.** Self-paced courses, written as textbooks with worked examples, exercises with solutions and
+interactive experiments. Qubit Mechanics is the entry course; every other course builds on it.
 
-- *Basics*: Quantum Computing, Quantum Algorithms, Quantum Programming, Quantum Information and Quantum Hardware.
+- *Basics*: Qubit Mechanics, Quantum Computing, Quantum Algorithms, Quantum Programming, Quantum Information and
+  Quantum Hardware.
 - *Advanced*: Quantum Foundations, Quantum Information Theory, Quantum Error Correction, Quantum Cryptography,
   Interpretations of Quantum Mechanics, Quantum Mechanics, Consciousness, and Intelligence, Quantum Experiments,
   and Tensor Geometry and Entanglement.
@@ -32,6 +33,10 @@ information and quantum technologies), each developed as a model, a worked calcu
 established and what is not. The section also holds a bibliography, Theorem of the Day (a theorem with a complete
 proof and a new result derived from it), people and their contributions, student projects, and the Center's
 projects.
+
+**Landing page.** Six figures, one phenomenon from each field of the quantum map, each computed from its physics:
+two-slit interference built up one particle at a time, Grover search, the Bell correlation, BB84, Bose–Einstein
+condensation and Ramsey fringes. Below them, the latest news, the courses, research questions and tools.
 
 **Quantum map.** A zoomable map of quantum science, from fields and subfields down to topics and well-known
 theorems. Prerequisites are drawn as roads with directions between topics, recurring ideas are drawn as threads

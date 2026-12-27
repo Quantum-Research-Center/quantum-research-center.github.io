@@ -33,7 +33,7 @@ def esc(value):
 def shared_versions(root):
     """path -> content hash of every shared script and stylesheet a component may link: the root ones and assets/."""
     root = Path(root)
-    files = [root / n for n in ('styles.css', 'navigation.js', 'script.js', 'figure-panels.js', 'diagrams.js', 'hero.js')]
+    files = [root / n for n in ('styles.css', 'navigation.js', 'figure-panels.js', 'diagrams.js')]
     files += sorted(p for p in (root / 'assets').rglob('*') if p.suffix in ('.css', '.js'))
     return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()[:10] for p in files if p.is_file()}
 
@@ -112,6 +112,6 @@ def render_site(root, outputs, book, site_logo, social_meta, json_ld):
         'sections': [[layer, label] for layer, label, _ in SECTIONS],
         # The six fields of the quantum map, the site's shared frame for colour: id, name and the colour's CSS variable
         # (from the map repository's manifest).
-        'fields': components.fields(root),
+        'fields': [{k: f[k] for k in ('id', 'name', 'colour')} for f in components.fields(root)],
         # Content versions of the site's shared scripts and stylesheets, for pages that link them by path.
         'versions': shared_versions(root)}, indent=1, ensure_ascii=False) + '\n'

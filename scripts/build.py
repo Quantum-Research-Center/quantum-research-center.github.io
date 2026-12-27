@@ -5,7 +5,6 @@ import hashlib
 import html
 import json
 import os
-import posixpath
 import re
 import sys
 from pathlib import Path
@@ -16,7 +15,7 @@ UNLISTED = set()
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
-from site_navigation import site_navigation, site_crumbs
+from site_navigation import site_navigation
 from site_shell import render_site
 from site_graph import render_site_graph
 import components
@@ -52,41 +51,6 @@ def forward_to_components(outputs,url):
             f'<script>location.replace({json.dumps(html.unescape(href))} + location.hash);</script>'  # keep a map view or an anchor
             f'<meta http-equiv="refresh" content="0;url={href}"></head><body><main><h1>This page has moved</h1>'
             f'<p><a href="{href}">Continue to its new address →</a></p></main></body></html>')
-
-def interference_hero(phi=0.4):
-    # The landing figure: two-path interference drawn as a transition diagram, as in the book.
-    # 0 --H--> (0,1) --phase on 1--> --H--> outputs. hero.js redraws the dynamic parts as phi moves;
-    # this static drawing (phi in units of pi) is what readers without JavaScript see.
-    import math
-    X,Y,R=(44,102,160,218),(96,204),13
-    a=math.pi*phi
-    def arrow(x1,y1,x2,y2,cls,amp):
-        dx,dy=x2-x1,y2-y1;n=math.hypot(dx,dy);ux,uy=dx/n,dy/n
-        return f'<line class="{cls}" x1="{x1+ux*(R+3):.1f}" y1="{y1+uy*(R+3):.1f}" x2="{x2-ux*(R+5):.1f}" y2="{y2-uy*(R+5):.1f}" stroke-width="{1+3.2*amp:.2f}" marker-end="url(#hx-head-{cls[3:]})"/>'
-    def node(x,y,prob,ident=''):
-        return f'<circle class="hx-node" cx="{x}" cy="{y}" r="{R}"/><circle class="hx-fill"{ident} cx="{x}" cy="{y}" r="{R*math.sqrt(prob):.2f}"/>'
-    def dial(k):
-        cx,cy=304,Y[k];theta=a+math.pi*k
-        bx,by=cx+19,cy;vx,vy=bx+19*math.cos(theta),by-19*math.sin(theta);prob=((vx-cx)**2+(vy-cy)**2)/1444
-        return (f'<circle class="hx-unit" cx="{cx}" cy="{cy}" r="38"/><line class="hx-blue" id="hx-b{k}" x1="{cx}" y1="{cy}" x2="{bx}" y2="{by}"/>'
-                f'<line class="hx-violet" id="hx-v{k}" x1="{bx}" y1="{by}" x2="{vx:.2f}" y2="{vy:.2f}"/><line class="hx-sum" id="hx-r{k}" x1="{cx}" y1="{cy}" x2="{vx:.2f}" y2="{vy:.2f}"/>'
-                f'<circle class="hx-tip" id="hx-t{k}" cx="{vx:.2f}" cy="{vy:.2f}" r="3"/><text class="hx-prob" id="hx-p{k}" x="{cx}" y="{cy+54}">P = {prob:.2f}</text>')
-    p0=math.cos(a/2)**2
-    s=1/math.sqrt(2)
-    svg=('<svg viewBox="0 0 360 276" role="img" aria-labelledby="hx-title hx-desc"><title id="hx-title">Two paths interfering</title>'
-         f'<desc id="hx-desc">The computation starts in configuration 0. A Hadamard step splits it into 0 and 1, the path through 1 gains a phase, and a second Hadamard step recombines them. Each outcome receives one arrow from each path; its probability is the squared length of their sum. At phase {phi:.2f} pi the probability of 0 is {p0:.2f}.</desc>'
-         '<defs>'+''.join(f'<marker id="hx-head-{c}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="hx-{c}-head" d="M0 0L8 4L0 8z"/></marker>' for c in ('blue','violet'))+'</defs>'
-         '<g class="hx-labels"><text x="8" y="'+str(Y[0]+5)+'">|0⟩</text><text x="8" y="'+str(Y[1]+5)+'">|1⟩</text>'
-         f'<text class="hx-step" x="{(X[0]+X[1])/2:.0f}" y="262">H</text><text class="hx-step" x="{(X[1]+X[2])/2:.0f}" y="262">phase φ</text><text class="hx-step" x="{(X[2]+X[3])/2:.0f}" y="262">H</text><text class="hx-step" x="304" y="44">sum of paths</text></g>'
-         +arrow(X[0],Y[0],X[1],Y[0],'hx-blue',s)+arrow(X[0],Y[0],X[1],Y[1],'hx-violet',s)
-         +arrow(X[1],Y[0],X[2],Y[0],'hx-blue',s)+arrow(X[1],Y[1],X[2],Y[1],'hx-violet',s)
-         +arrow(X[2],Y[0],X[3],Y[0],'hx-blue',.5)+arrow(X[2],Y[0],X[3],Y[1],'hx-blue',.5)+arrow(X[2],Y[1],X[3],Y[0],'hx-violet',.5)+arrow(X[2],Y[1],X[3],Y[1],'hx-violet',.5)
-         +f'<g class="hx-phase"><circle cx="{(X[1]+X[2])/2}" cy="{Y[1]-22}" r="9"/><line id="hx-hand" x1="{(X[1]+X[2])/2}" y1="{Y[1]-22}" x2="{(X[1]+X[2])/2+8*math.cos(a):.2f}" y2="{Y[1]-22-8*math.sin(a):.2f}"/></g>'
-         +node(X[0],Y[0],1)+node(X[0],Y[1],0)+node(X[1],Y[0],.5)+node(X[1],Y[1],.5)+node(X[2],Y[0],.5)+node(X[2],Y[1],.5)
-         +node(X[3],Y[0],p0,' id="hx-o0"')+node(X[3],Y[1],1-p0,' id="hx-o1"')+dial(0)+dial(1)+'</svg>')
-    return (f'<figure class="hero-visual interference-hero">{svg}<div class="hx-control"><label for="hx-phase">Phase φ</label>'
-            f'<input id="hx-phase" type="range" min="0" max="200" step="1" value="{round(phi*100)}"><output id="hx-value" for="hx-phase">{phi:.2f}π</output></div>'
-            '<figcaption>Two paths, one outcome</figcaption><button type="button" data-motion hidden>Pause motion</button></figure><script defer src="hero.js"></script>')
 
 def json_ld(data):
     # Structured data for search engines; '</' is escaped so the JSON cannot close the script element.

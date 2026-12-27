@@ -3,129 +3,119 @@
 This document is for people who edit, build and publish the Quantum Research Center website. The
 [README](README.md) describes the website itself.
 
-## Content procedures
+## The repositories
 
-Recurring updates follow written procedures, which an AI assistant can follow as well as a person:
+The website is built from six repositories of the Quantum-Research-Center organization, checked out side by side:
 
-- The news procedures live in the `news` repository: `content/PAPERS.md` (curating research papers, from fetching
-  arXiv to approval), `content/NEWS.md` (general-audience articles, the AI claims feed and the register of claims
-  about open problems), `content/DAILY-UPDATE.md` (the daily news update) and `content/VIDEO.md` (narrated article videos).
-- The quantum map lives in the `map` repository: `content/quantummap.md` (its design), `content/quantummap-daily.md`
-  (its daily growth procedure) and `content/LOG.md` (its log).
-- [conferences/README.md](conferences/README.md) and [companies/README.md](companies/README.md): the two
-  directories and how their entries are verified.
-- [AGENTS.md](AGENTS.md): writing standards for all pages, and the rules for maths, site maps and figures.
-  The courses live in the `education` repository; each has its own `AGENTS.md` or `README.md` there.
+| Repository | What it builds | Served at |
+|---|---|---|
+| `quantum-research-center.github.io` (this one) | the landing page, the frame and shared styles, companies, conferences, the entanglement frontier, the website map, the sitemap, forwarding pages | `/` |
+| `map` | the quantum map, its place pages and its open dataset | `/map/` |
+| `education` | the courses and their front page | `/education/` |
+| `news` | articles, selected papers, the AI claims, the feeds | `/news/` |
+| `research` | research questions, Theorem of the Day, projects, students, the bibliography | `/research/` |
+| `software` | the tools and games | `/software/` |
 
-## Editorial automation
+Each part's README says how to build, test and preview it, and where its procedures are:
+- the daily news update: `content/DAILY-UPDATE.md` in `news`;
+- the map's daily growth: `content/quantummap-daily.md` in `map`;
+- each course's notes: `AGENTS.md` or `README.md` in `education`.
 
-The optional [daily editorial pipeline](scripts/editorial/README.md) prepares
-a sourced article, narrated slide video and X draft, with version-specific
-editor approval and resumable publication. It is separate from the daily paper
-curation routine. Credentials and a production scheduler must be configured
-before live automation can run.
+[AGENTS.md](AGENTS.md) holds the writing standards and the rules for maths and figures that every part follows.
+The two directories are described in [companies/README.md](companies/README.md) and
+[conferences/README.md](conferences/README.md).
 
-## Editing and building
+## How the parts join
 
-The repository holds sources only. Every public page is generated from them, is ignored by git, and has to be
-built once after cloning. Edit the sources, then rebuild and check:
+The parts share published files and nothing else:
+
+- **The frame**, `assets/shell.json`, written by `scripts/site_shell.py`: the bar and its links, the footer, the
+  MathJax tags, the six fields of the map with their colours, and the content versions of the shared scripts and
+  stylesheets. Every part builds its pages inside it, reading it from this checkout beside it, or from the live site.
+- **The manifests**, each part's `qrc.json`: its pages, the places of the map each one concerns, and part-specific data
+  (the courses' outlines, the projects, the papers' methods, the map's fields and places). This repository keeps a
+  copy of each in `content/components/` and reads only the copies (`scripts/components.py`):
+  - the landing page and the sitemap;
+  - the link checks, and which places a page may name;
+  - the forwarding pages for addresses that moved.
+
+  The deploy refreshes the copies from the live parts before every build. Locally, `python3 scripts/components.py
+  fetch` refreshes them from the checkouts beside this one.
+- **The map's data**, `map/data/places.json` and `map/moves.json`, which the other parts read for their place links
+  and proof moves.
+
+To see a part inside the site, run `python3 scripts/components.py link NAME` (or without a name for all). That links
+the checkout beside this one in as its folder (git-ignored), so a local server at this checkout's root serves every
+part. The browser checks below need those links.
+
+A change to the frame reaches the parts at their next build: each part's Pages workflow runs on every push and once a
+day. Push this repository before a part that needs a new frame.
+
+## Editing, building and checking
+
+The site needs only Python 3 and its standard library (Node and Chrome for the browser checks):
 
 ```sh
-python3 -m pip install -r requirements.txt
-python3 scripts/build_all.py        # build everything; discovers every <section>/build.py
-python3 scripts/check_site.py       # every local link and anchor resolves and every page is reachable
-python3 -m unittest discover -s tests
+python3 scripts/build_all.py        # the frontier and the site's own pages, frame, landing page and maps
+python3 scripts/check_site.py       # every local link and anchor resolves, every page is reachable
+python3 scripts/run_tests.py        # every test, in parallel
 ```
 
-While editing, `python3 scripts/check_changed.py` runs the build, the link check, and only the course checks and
-tests that the uncommitted changes affect, in about a minute. `node scripts/render_check.mjs PAGE.html ...` renders
-pages in headless Chrome at desktop and phone widths in both themes and reports script and MathJax errors, overflow,
-and figure labels that overlap or leave their frame (`--shots DIR` also saves each figure).
+While editing, `python3 scripts/check_changed.py` runs the build, the link check and only the tests the uncommitted
+changes affect. `node scripts/render_check.mjs PAGE.html ...` renders pages in headless Chrome at desktop and phone
+widths in both themes, and reports script and MathJax errors, overflow, and figure labels that overlap or leave their
+frame. With the parts linked in, it renders their pages too.
 
-`python3 scripts/dashboard.py [--fetch] [--open]` writes a local dashboard to `.cache/dashboard/index.html`,
-which is never committed or deployed. It leads with the organisation drawn on the quantum map: the website's
-fields with their place counts, each project beside the field it works in and outlined by the state of its local
-clone, and the projects outside the map. Below are the daily routines and their last dates, what each project
-still lacks (a description, a `qrc.json` manifest, a projects-page entry), and the content inventory. Until the
-projects carry `qrc.json`, their fields come from the places listed for them in the research repository's
-`projects.json`, the same list the quantum map's research layer draws (through that repository's manifest).
+Run every check with `sh scripts/check_all.sh` before pushing; install it once as the pre-push hook
+(`ln -s ../../scripts/check_all.sh .git/hooks/pre-push`). It skips a commit that already passed. GitHub Actions only
+builds and deploys (`.github/workflows/checks.yml`): every push to `main`, and an hourly run, publishes a fresh build
+to GitHub Pages, whose source must be **GitHub Actions**. External links are checked weekly
+(`.github/workflows/links.yml`; locally `python3 scripts/check_links.py`).
 
-Each course is being given an outline, `<course>/outline.md` in the `education` repository: its chapters, sections and subsections, a
-heading that teaches a topic ending with that place's `{id}`. Course changes start there. `python3 course_outline.py
-draft COURSE` (in that repository) writes a first outline from the chapter headings; `check` reports place ids that are not on the map and
-headings that differ between the outline and the chapters. The quantum map's courses layer draws each section that names
-a place as one stop.
+`python3 scripts/dashboard.py [--fetch] [--open]` writes a local dashboard of the organization to
+`.cache/dashboard/index.html`, never committed or deployed. It reads the map, news and research checkouts beside this one.
 
-`python3 scripts/build.py` alone rebuilds the shared pages and maps, once the other builders have run.
-It refuses to overwrite generated pages that were edited by hand.
+## Moving a page to a part, or adding a part
 
-The tools and games live in their own repository, `software`, served at `/software/` (see its README).
-Components in their own repositories join the site through two files. The site publishes its frame, `assets/shell.json`,
-which holds the bar, footer, stylesheets and MathJax, written by `scripts/site_shell.py`. Each component publishes
-`qrc.json`, its pages and the map places each is about. The site keeps a copy of each manifest in `content/components/`.
-Refresh it with `python3 scripts/components.py fetch` after the component changes its pages or places; the deploy
-workflow does so before every build, so the live site follows what each component publishes. To preview a
-component inside the site, run `python3 scripts/components.py link`, which links the checkout beside this one in as its
-folder (git-ignored). The site's old addresses for moved pages forward to their new ones (`COMPONENTS` in
-`scripts/components.py`). Push the site before a component that needs a new frame, since the component's build reads
-the live `assets/shell.json`. The courses are in the `education` repository, served at `/education/` (see its README): each course has its own `build.py`, and the outlines reach the map's courses layer through that repository's manifest. Research is in the `research` repository and news in the `news` repository, each served at its old address
-(see their READMEs).
+A part joins in four steps:
+1. Register it in `COMPONENTS` in `scripts/components.py`, with the folder it is served under. Its old addresses go
+   in `moved` and `fronts`, so the site writes a forwarding page for each.
+2. Fetch its manifest.
+3. Add its folder to `.gitignore`, for the local link.
+4. Give its section a front in `FRONTS` in `scripts/site_navigation.py`.
 
-Run every check and test with `sh scripts/check_all.sh` before pushing; install it once as the pre-push hook
-(`ln -s ../../scripts/check_all.sh .git/hooks/pre-push`) so a failing push never leaves the machine. GitHub Actions
-only builds and deploys (`.github/workflows/checks.yml`): every push to `main` publishes a fresh build to GitHub
-Pages, which must have **GitHub Actions** as its
-source. Sources such as `content/` and `scripts/` are not published. It also checks external links weekly (`.github/workflows/links.yml`; run locally with `python3 scripts/check_links.py`).
+The part publishes with its own Pages workflow (Source: **GitHub Actions**).
 
-## Organization project websites
+## The organization's other repositories
 
-The organization site owns `quantumresearch.center`, and every public repository of the organization appears at
-`https://quantumresearch.center/<repository-name>/`, in one of two ways:
+Every public repository of the organization appears at `https://quantumresearch.center/<repository-name>/`:
 
-- **Published by the main site (no setup).** Each deploy, and an hourly scheduled run, copies every other public
-  repository into the site under its name (`scripts/project_sites.py`): its files as they are when it has an
-  `index.html` at the top, otherwise a page made from its README with a link to the repository. Pushes to a
-  project therefore appear within the hour, or at once by running the workflow by hand from the Actions tab.
-- **Published by the project itself.** A repository with GitHub Pages enabled (for example one that needs a
-  build step, like `impossibilities`) is left alone: GitHub serves its own Pages site at the same address.
-  Select **GitHub Actions** as its Pages source, deploy its built output with a Pages workflow, and leave its
-  custom domain unset. See
-  [GitHub's custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories).
+- **Published by itself:** a repository with GitHub Pages enabled serves its own site at that address. All six above
+  do; set **GitHub Actions** as the Pages source, and leave the custom domain unset (see
+  [GitHub's documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories)).
+- **Published by this site:** every other public repository is copied in at each deploy (`scripts/project_sites.py`).
+  It appears as is when it has an `index.html` at its top, otherwise as a page made from its README.
 
-Either way, use relative asset and navigation links, or root-relative ones that include `/<repository-name>/`;
-plain root-relative paths such as `/assets/` point to the main website instead of the project. Private,
-archived and forked repositories are not published, and a repository named like a section of the main site
-(`education`, `research`, `tools`, ...) is skipped so it cannot replace that section.
+Use relative links in a project's pages, or root-relative ones that include `/<repository-name>/`. Private, archived
+and forked repositories are not published, and a name that clashes with a folder of this site is skipped.
 
 ## Styles and accessibility
 
 `styles.css` is loaded by every page and owns the design tokens (`:root`, with dark-mode values under
 `html[data-theme=dark]`). Use `var(--ink)`, `var(--muted)`, `var(--line)`, `var(--blue)` and the other tokens
-instead of hex colours, including in course stylesheets, so both themes and the high-contrast settings keep
-working. Its last section holds the shared accessibility rules (focus ring, underlined prose links, reduced
-motion, `prefers-contrast`, Windows high-contrast mode).
+instead of hex colours, including in the parts' stylesheets, so both themes and the high-contrast settings keep
+working. Its last section holds the shared accessibility rules (focus ring, underlined prose links, reduced motion,
+`prefers-contrast`, Windows high-contrast mode). `assets/editorial.css` and `assets/refinements.css` style the
+editorial pages of every part.
 
-`tests/test_accessibility.py` checks every page's markup (language, title, one `<h1>`, skip link, alt text,
-named links and buttons, labelled form fields, unique ids, zoom allowed), and
-`tests/test_palette_contrast.py` checks the token palette against WCAG AA contrast in both themes.
+`tests/test_accessibility.py` checks every page's markup (language, title, one `<h1>`, skip link, alt text, named
+links and buttons, labelled form fields, unique ids, zoom allowed), and `tests/test_palette_contrast.py` checks the
+token palette against WCAG AA contrast in both themes.
 
-## Shared templates
+## Adding pages to this repository
 
-Content is separate from presentation: `scripts/site_shell.py` renders the site's own framed pages (companies,
-conferences) and the landing page and publishes the frame, the map repository renders the map and its place pages, and each component
-repository renders its own pages inside the frame. The site's builders use `scripts/site_navigation.py`; the component repositories take the same bar from `assets/shell.json`
-for **Home · News · Education · Research · Tools**, including relative links and the active
-section. `navigation.js` decorates utility buttons only; primary links retain their
-visible labels with or without JavaScript.
-
-After changing shared navigation or styles, rebuild everything (the Computing build also refreshes its
-offline download):
-
-```sh
-python3 scripts/build_all.py
-python3 -m unittest discover -s tests
-```
-
-## Adding pages and keeping maps current
-
-Add a page by adding its source and, for a new section, a `<section>/build.py`, which `scripts/build_all.py` discovers. A new kind of output also needs a rule in `.gitignore`; CI fails if a build leaves anything uncommitted. Both the interactive website graph (`website-map/`) and the search-engine sitemap (`sitemap.xml`) are built from one shared inventory of the public HTML pages, including new standalone sections and nested pages; redirects, noindex pages, and build inputs are excluded. Run `python3 scripts/check_site.py` before finishing, since a page that nothing links to fails it.
+This repository's own pages are few: the landing page (`scripts/landing.py`, with its figures in
+`scripts/phenomena.py`), companies and conferences (`scripts/companies.py`, `scripts/conferences.py`), and the
+entanglement frontier (`frontiers/build.py`). A new kind of output needs a rule in `.gitignore`; the pre-push check
+fails if a build leaves anything uncommitted. The website map (`website-map/`) and the sitemap list this site's pages
+and every part's, from the manifests. `python3 scripts/check_site.py` fails on a page that nothing links to.
