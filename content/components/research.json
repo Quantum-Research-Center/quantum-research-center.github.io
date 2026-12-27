@@ -184,8 +184,26 @@
  ],
  "projects": [
   {
+   "id": "foundations",
+   "title": "Quantum foundations",
+   "question": "",
+   "description": "A map of the mathematical foundations of quantum information, from inner products and distances to the assumptions behind quantum mechanics.",
+   "places": [
+    "hilbert-space",
+    "inner-product",
+    "state-vectors",
+    "observables",
+    "born-rule",
+    "tensor-product",
+    "time-evolution"
+   ],
+   "site": "https://quantumresearch.center/foundations/",
+   "repository": "https://github.com/Quantum-Research-Center/foundations",
+   "status": ""
+  },
+  {
    "id": "impossibilities",
-   "title": "No-go atlas",
+   "title": "Quantum impossibilities",
    "question": "Which tasks does quantum theory forbid, and how firmly is each limit established?",
    "description": "An interactive map of impossibility results in quantum computing, quantum information and generalised probabilistic theories, from no-cloning and Bell's theorem to quantum bit commitment and the computability of channel capacity. Each result is marked as established, partly settled, conjectured, open or refuted.",
    "places": [
@@ -207,6 +225,20 @@
    "status": ""
   },
   {
+   "id": "consciousness",
+   "title": "Consciousness and quantum mechanics",
+   "question": "",
+   "description": "A research map of the role of observers in quantum measurement and proposed links between quantum mechanics and consciousness.",
+   "places": [
+    "quantum-mind",
+    "von-neumann-wigner-interpretation",
+    "measurement-problem"
+   ],
+   "site": "https://quantumresearch.center/consciousness/",
+   "repository": "https://github.com/Quantum-Research-Center/consciousness",
+   "status": ""
+  },
+  {
    "id": "quantumexperiments",
    "title": "Quantum experiments",
    "question": "How are experiments that build entangled photonic states represented, designed by computers, and bounded by theory?",
@@ -220,24 +252,6 @@
    ],
    "site": "https://quantumresearch.center/quantumexperiments/",
    "repository": "https://github.com/Quantum-Research-Center/quantumexperiments",
-   "status": ""
-  },
-  {
-   "id": "foundations",
-   "title": "Quantum foundations",
-   "question": "",
-   "description": "A map of the mathematical foundations of quantum information, from inner products and distances to the assumptions behind quantum mechanics.",
-   "places": [
-    "hilbert-space",
-    "inner-product",
-    "state-vectors",
-    "observables",
-    "born-rule",
-    "tensor-product",
-    "time-evolution"
-   ],
-   "site": "https://quantumresearch.center/foundations/",
-   "repository": "https://github.com/Quantum-Research-Center/foundations",
    "status": ""
   },
   {
@@ -271,17 +285,13 @@
    "status": ""
   },
   {
-   "id": "consciousness",
-   "title": "Consciousness and quantum mechanics",
+   "id": "types",
+   "title": "Type theory",
    "question": "",
-   "description": "A research map of the role of observers in quantum measurement and proposed links between quantum mechanics and consciousness.",
-   "places": [
-    "quantum-mind",
-    "von-neumann-wigner-interpretation",
-    "measurement-problem"
-   ],
-   "site": "https://quantumresearch.center/consciousness/",
-   "repository": "https://github.com/Quantum-Research-Center/consciousness",
+   "description": "",
+   "places": [],
+   "site": "https://quantumresearch.center/types/",
+   "repository": "https://github.com/Quantum-Research-Center/types",
    "status": ""
   },
   {
@@ -302,16 +312,6 @@
    "places": [],
    "site": "https://quantumresearch.center/asteroid/",
    "repository": "https://github.com/Quantum-Research-Center/asteroid",
-   "status": ""
-  },
-  {
-   "id": "types",
-   "title": "Type theory",
-   "question": "",
-   "description": "",
-   "places": [],
-   "site": "https://quantumresearch.center/types/",
-   "repository": "https://github.com/Quantum-Research-Center/types",
    "status": ""
   },
   {
