@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the site's own generated pages (news, forwarding pages, section fronts, sitemap) with the standard library."""
+"""Build the site's own pages (the landing page, companies, conferences, the not-found page that forwards old addresses),
+the frame for the component repositories, and the website map and sitemap, with the standard library."""
 import argparse
 import hashlib
 import html
@@ -11,7 +12,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 # Pages kept out of the public sitemap.
-UNLISTED = set()
+UNLISTED = {'404.html'}  # the not-found page, which also forwards old addresses
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -24,15 +25,18 @@ def esc(value): return html.escape(str(value), quote=True)
 def relative(target, source): return os.path.relpath(target, Path(source).parent).replace(os.sep, '/')
 def render(book):
     """The site's own generated pages: companies and conferences in the site's frame, the frame for the component
-    repositories (assets/shell.json), the forwarding pages and the sitemap. The news, courses, research, tools and
+    repositories (assets/shell.json), the not-found page that forwards old addresses (404.html) and the sitemap. The news, courses, research, tools and
     games are built by their own repositories (scripts/components.py)."""
     ASSET_DIGESTS.clear()
     outputs = {}
     render_site(ROOT, outputs, book, site_logo, social_meta, json_ld)
-    forward_to_components(outputs, book['url'])
+    import site_index; site_index.write(ROOT, outputs)  # what the bar's search and menus read
+    import sky; drawn = sky.build(ROOT)
+    if drawn: sky.write(ROOT, outputs, drawn[1])  # what the landing page's sky reads (scripts/sky.py)
+    forward_to_components(outputs, book['email'])
     # One public-page inventory drives both maps, including standalone and nested pages.
     graph = render_site_graph(ROOT, outputs, book['url'], site_logo, site_navigation)
-    listed = [node['id'] for node in graph['nodes'] if node['id'] not in UNLISTED and node['id'] not in components.forwards()]
+    listed = [node['id'] for node in graph['nodes'] if node['id'] not in UNLISTED]
     listed += list(components.pages())  # the component repositories' pages are part of the site
     # When each component page last changed, where its manifest says (an article's update, a paper's selection).
     approved={name:p['lastmod'] for name,p in components.pages().items() if p.get('lastmod')}
@@ -41,16 +45,26 @@ def render(book):
     outputs['robots.txt']='User-agent: *\nAllow: /\nDisallow: /content/\nSitemap: '+book['url']+'/sitemap.xml\n'
     return {name:(mark_generated(version_assets(name,source)) if name.endswith('.html') else source) for name,source in outputs.items()}
 
-def forward_to_components(outputs,url):
-    # Pages that moved to a component repository (scripts/components.py): the old address forwards to the new one.
-    for old,new in components.forwards().items():
-        if old in outputs:raise ValueError('A page that moved to a component is still built here: '+old)
-        href=esc(relative(new,old))
-        outputs[old]=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>Page moved | Quantum Research Center</title><meta name="robots" content="noindex"><link rel="canonical" href="{esc(url+"/"+new.removesuffix("index.html"))}">'
-            f'<script>location.replace({json.dumps(html.unescape(href))} + location.hash);</script>'  # keep a map view or an anchor
-            f'<meta http-equiv="refresh" content="0;url={href}"></head><body><main><h1>This page has moved</h1>'
-            f'<p><a href="{href}">Continue to its new address →</a></p></main></body></html>')
+def forward_to_components(outputs,email):
+    # Pages that moved to a component repository (scripts/components.py) keep their old addresses through one page:
+    # GitHub Pages serves 404.html for any address the site does not have, and it sends an old address on to the
+    # new one, keeping a map view or an anchor. An address that never existed gets the plain not-found page.
+    exact,prefixes=components.moves()
+    sections=''.join(f'<li><a href="/{esc(href)}">{esc(label)}</a></li>' for href,label in
+        [('index.html','Home'),('map/index.html','Map'),('education/index.html','Courses'),('news/index.html','News'),('research/index.html','Research'),('software/index.html','Tools')])
+    script=('<script>(()=>{const exact='+json.dumps(exact)+',moved='+json.dumps(prefixes)+';'
+        "let p=location.pathname.replace(/^\\/+/,'');if(p===''||p.endsWith('/'))p+='index.html';"
+        'let to=exact[p];if(!to){const m=moved.find(([o])=>p.startsWith(o));if(m)to=m[1]+p.slice(m[0].length);}'
+        "if(to)location.replace('/'+to+location.hash);})();</script>")
+    # The site's own frame, with every link starting at the site's root, since the page is served at any address.
+    from site_shell import head_tags,refinements,bar,footer,stamp_assets
+    stamped=lambda text:stamp_assets(ROOT,text).replace('{root}','/')  # versioned, then from the site's root
+    nav=site_navigation('component/index.html','editorial-nav').replace('href="../','href="/')
+    outputs['404.html']=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<title>Page not found | Quantum Research Center</title><meta name="robots" content="noindex">{script}{stamped(head_tags("{root}"))}{stamped(refinements("{root}"))}</head>'
+        f'<body class="editorial">{bar("/",nav,site_logo)}<main id="main" tabindex="-1" class="editorial-main"><header class="editorial-intro compact"><h1>Page not found</h1>'
+        '<p>This address has no page. A page that moved to a new address is sent on automatically; if nothing happened, '
+        f'start from one of these:</p></header><ul>{sections}</ul></main>{footer("/",email)}</body></html>')
 
 def json_ld(data):
     # Structured data for search engines; '</' is escaped so the JSON cannot close the script element.
@@ -102,7 +116,8 @@ def check_output(output):
         for ref in page.refs:
             url=urlsplit(ref)
             if url.scheme or url.netloc:continue
-            target=os.path.normpath(str(Path(name).parent/url.path)) if url.path else name
+            # A root-relative link (/styles.css, in the not-found page served at any address) starts at the site's root.
+            target=(os.path.normpath(url.path.lstrip('/')) if url.path.startswith('/') else os.path.normpath(str(Path(name).parent/url.path))) if url.path else name
             if target not in output and target not in served and not (ROOT/target).is_file():raise ValueError(f'Broken link: {name} → {ref}')
             if url.fragment and target in pages and url.fragment not in pages[target].ids:raise ValueError('Broken anchor: '+ref)
     # Every page is reached from the landing page (scripts/landing.py).
@@ -117,7 +132,7 @@ def check_output(output):
             if u.scheme or u.netloc:continue
             target=os.path.normpath(str(Path(p).parent/u.path)) if u.path else p
             if target in pages:pending.append(target)
-    unreached=set(pages)-reached-UNLISTED-set(components.forwards())  # an old address that forwards is not linked
+    unreached=set(pages)-reached-UNLISTED
     if unreached:raise ValueError('Unreachable pages: '+', '.join(sorted(unreached)[:12]))
 
 # Fingerprints of the files this build last wrote, so hand edits to generated pages are noticed

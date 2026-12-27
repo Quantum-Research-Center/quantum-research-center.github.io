@@ -42,6 +42,7 @@ step "Build output stays out of the repository" sh -c "git status --porcelain | 
 step "Links resolve and every page is reachable" python3 scripts/check_site.py
 step "The published copy is complete" python3 scripts/check_site.py _site
 step "Component manifests name only places on the map" python3 scripts/components.py check
+step "Links between the site and the linked parts resolve" python3 scripts/check_parts.py
 step "Tests" python3 scripts/run_tests.py
 
 # Remember the pass only when the checked files were exactly the commit.

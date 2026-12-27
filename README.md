@@ -34,9 +34,9 @@ established and what is not. The section also holds a bibliography, Theorem of t
 proof and a new result derived from it), people and their contributions, student projects, and the Center's
 projects.
 
-**Landing page.** Six figures, one phenomenon from each field of the quantum map, each computed from its physics:
-two-slit interference built up one particle at a time, Grover search, the Bell correlation, BB84, Bose–Einstein
-condensation and Ramsey fringes. Below them, the latest news, the courses, research questions and tools.
+**Landing page.** Every place of the quantum map at once, where the map draws it, each brighter the more of the
+site concerns it; pointing at a place shows its courses, news, research and tools. Below it, the latest news, the
+courses, research questions and tools.
 
 **Quantum map.** A zoomable map of quantum science, from fields and subfields down to topics and well-known
 theorems. Prerequisites are drawn as roads with directions between topics, recurring ideas are drawn as threads

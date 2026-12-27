@@ -46,6 +46,9 @@ class AppearanceAssets(unittest.TestCase):
                     target=posixpath.normpath(posixpath.join(posixpath.dirname(name),url.path))
                     self.assertEqual(parse_qs(url.query).get('v'),[sha256(archive.read(target)).hexdigest()[:10]],(name,asset))
     def test_all_site_and_course_readers_load_fresh_theme_assets(self):
+        sys.path.insert(0,str(ROOT/'scripts'))
+        import components
+        served=components.served(ROOT)
         pages=[]
         for p in ROOT.rglob('*.html'):
             if any(part in p.relative_to(ROOT).parts for part in ('_video','content','source','vendor','templates')):continue
@@ -56,9 +59,14 @@ class AppearanceAssets(unittest.TestCase):
             for asset in doc.assets:
                 url=urlsplit(asset)
                 if url.scheme or url.netloc or not re.search(r'\.(css|js)$',url.path):continue
-                target=(p.parent/url.path).resolve()
+                # A path from the site's root (the not-found page, served at any address) starts at the root.
+                target=(ROOT/url.path.lstrip('/')).resolve() if url.path.startswith('/') else (p.parent/url.path).resolve()
+                # A file a part serves (the landing page loads the tools' styles) is checked in that part's repository.
+                base=next((b for b in (ROOT/'_site',ROOT) if p.is_relative_to(b)),ROOT)
+                site_path=posixpath.normpath(posixpath.join(posixpath.dirname(p.relative_to(base).as_posix()),url.path)) if not url.path.startswith('/') else url.path.lstrip('/')
+                if site_path in served:continue
                 self.assertTrue(target.is_file(),str(target))
                 self.assertEqual(parse_qs(url.query).get('v'),[sha256(target.read_bytes()).hexdigest()[:10]],(str(p),asset))
-        self.assertGreaterEqual(len(pages),100)
+        self.assertGreaterEqual(len(pages),10)  # the site's own pages; each component repository checks its own
 
 if __name__=='__main__':unittest.main()

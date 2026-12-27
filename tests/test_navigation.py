@@ -65,8 +65,6 @@ class NavigationTests(unittest.TestCase):
         for path in ROOT.rglob('*.html'):
             if {'.git', '_video', 'content', 'source', 'vendor', 'templates', 'tests'} & set(path.relative_to(ROOT).parts) or any(p.startswith('.') for p in path.relative_to(ROOT).parts):
                 continue
-            if path.relative_to(ROOT).as_posix() in {'index.html', '_site/index.html'}:
-                continue  # the map's sections are panels, not links (test_quantum_map checks them)
             for nav in PrimaryNavigation(path.read_text()).navs:
                 checked += 1
                 with self.subTest(page=str(path.relative_to(ROOT))):
@@ -74,7 +72,10 @@ class NavigationTests(unittest.TestCase):
                     self.assertEqual([a['text'] for a in nav['links'][:5]], ['Map', 'Courses', 'News', 'Research', 'Tools'])
                     for a in nav['links'][:5]:
                         self.assertNotIn('icon-nav', a.get('class', ''))
-                        self.assertTrue(resolves(posixpath.join(path.parent.relative_to(ROOT).as_posix(), a['href'].split('#')[0])), a['href'])
+                        href = a['href'].split('#')[0]
+                        # A link from the site's root (the not-found page, served at any address) starts there.
+                        target = href.lstrip('/') if href.startswith('/') else posixpath.join(path.parent.relative_to(ROOT).as_posix(), href)
+                        self.assertTrue(resolves(target), a['href'])
         self.assertGreater(checked, 20)  # the site's own pages; each component repository checks its own
 
     def test_every_page_opens_with_the_one_site_bar(self):

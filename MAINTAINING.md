@@ -9,7 +9,7 @@ The website is built from six repositories of the Quantum-Research-Center organi
 
 | Repository | What it builds | Served at |
 |---|---|---|
-| `quantum-research-center.github.io` (this one) | the landing page, the frame and shared styles, companies, conferences, the entanglement frontier, the website map, the sitemap, forwarding pages | `/` |
+| `quantum-research-center.github.io` (this one) | the landing page, the frame and shared styles, companies, conferences, the entanglement frontier, the website map, the sitemap, the not-found page that forwards old addresses | `/` |
 | `map` | the quantum map, its place pages and its open dataset | `/map/` |
 | `education` | the courses and their front page | `/education/` |
 | `news` | articles, selected papers, the AI claims, the feeds | `/news/` |
@@ -37,12 +37,20 @@ The parts share published files and nothing else:
   copy of each in `content/components/` and reads only the copies (`scripts/components.py`):
   - the landing page and the sitemap;
   - the link checks, and which places a page may name;
-  - the forwarding pages for addresses that moved.
+  - the not-found page, `404.html`, which sends an address that moved on to its new one.
 
   The deploy refreshes the copies from the live parts before every build. Locally, `python3 scripts/components.py
   fetch` refreshes them from the checkouts beside this one.
 - **The map's data**, `map/data/places.json` and `map/moves.json`, which the other parts read for their place links
   and proof moves.
+- **The bar's enhancements**, in `navigation.js` and `styles.css`, which every page of every part loads from the site's
+  root. They read `assets/site-index.json` (`scripts/site_index.py`), built from the manifests:
+  - a search of the whole site behind a magnifier (also Ctrl K or ⌘K): every page, and every course section and
+    subsection; a page with its own search, as a course's book search, keeps only its own magnifier;
+  - a menu of each section's main pages, opened by hovering the section's name or by the down arrow on it; the name
+    still opens the section's front page, and touch screens follow the link.
+
+  A change here reaches every part at once, without rebuilding the parts.
 
 To see a part inside the site, run `python3 scripts/components.py link NAME` (or without a name for all). That links
 the checkout beside this one in as its folder (git-ignored), so a local server at this checkout's root serves every
@@ -64,7 +72,8 @@ python3 scripts/run_tests.py        # every test, in parallel
 While editing, `python3 scripts/check_changed.py` runs the build, the link check and only the tests the uncommitted
 changes affect. `node scripts/render_check.mjs PAGE.html ...` renders pages in headless Chrome at desktop and phone
 widths in both themes, and reports script and MathJax errors, overflow, and figure labels that overlap or leave their
-frame. With the parts linked in, it renders their pages too.
+frame. With the parts linked in, it renders their pages too. `python3 scripts/check_parts.py` checks every link between the site and the linked parts, which no part checks
+alone (a course page to a map place, a news page to research); the pre-push check runs it.
 
 Run every check with `sh scripts/check_all.sh` before pushing; install it once as the pre-push hook
 (`ln -s ../../scripts/check_all.sh .git/hooks/pre-push`). It skips a commit that already passed. GitHub Actions only
@@ -79,7 +88,7 @@ to GitHub Pages, whose source must be **GitHub Actions**. External links are che
 
 A part joins in four steps:
 1. Register it in `COMPONENTS` in `scripts/components.py`, with the folder it is served under. Its old addresses go
-   in `moved` and `fronts`, so the site writes a forwarding page for each.
+   in `moved` and `fronts`, so the not-found page sends them on to their new addresses.
 2. Fetch its manifest.
 3. Add its folder to `.gitignore`, for the local link.
 4. Give its section a front in `FRONTS` in `scripts/site_navigation.py`.
@@ -114,8 +123,10 @@ token palette against WCAG AA contrast in both themes.
 
 ## Adding pages to this repository
 
-This repository's own pages are few: the landing page (`scripts/landing.py`, with its figures in
-`scripts/phenomena.py`), companies and conferences (`scripts/companies.py`, `scripts/conferences.py`), and the
+This repository's own pages are few: the landing page (`scripts/landing.py`; its opening figure, every place of the
+map with what the site holds there, in `scripts/sky.py` and `assets/sky.js`, from the positions the map's manifest
+gives; below it the four parts, each led by a figure from its manifest, in `scripts/landing_parts.py`, the tools by
+the drawings the software manifest carries), companies and conferences (`scripts/companies.py`, `scripts/conferences.py`), and the
 entanglement frontier (`frontiers/build.py`). A new kind of output needs a rule in `.gitignore`; the pre-push check
 fails if a build leaves anything uncommitted. The website map (`website-map/`) and the sitemap list this site's pages
 and every part's, from the manifests. `python3 scripts/check_site.py` fails on a page that nothing links to.

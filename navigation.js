@@ -1,5 +1,8 @@
-/* Primary navigation is rendered as text by the shared Python template.
-   Only utility controls receive icons here, while the document is being parsed. */
+/* Primary navigation is rendered as text by the shared Python template; every page of every part loads this script
+   from the site's root. It gives utility controls their icons while the document is being parsed, and then adds two
+   quiet things to the site bar: a search of the whole site (a magnifier, or Ctrl K / ⌘K) and a menu of each section's
+   main pages, opened by hovering the section's name (or Down arrow from it). Both read assets/site-index.json
+   (scripts/site_index.py); without JavaScript the bar is plain links. */
 (() => {
   if (window.__qrcNavigation) return;
   window.__qrcNavigation = true;
@@ -76,4 +79,151 @@
   }
   document.addEventListener('pointerover', warmDestination, {passive: true});
   document.addEventListener('focusin', warmDestination);
+
+  // The site bar: search and section menus -----------------------------------------------------------------
+  const here = document.currentScript && document.currentScript.src;
+  if (!here) return;
+  const root = new URL('.', here);          // navigation.js sits at the site's root
+  let index;
+  const load = () => index || (index = fetch(new URL('assets/site-index.json', root)).then(r => r.ok ? r.json() : null).catch(() => null));
+  const url = path => new URL(path, root).href;
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const fold = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  function enhance() {
+    const bar = document.querySelector('header.site-bar');
+    const nav = bar && bar.querySelector('nav.primary-nav');
+    if (!nav || bar.dataset.enhanced) return;
+    bar.dataset.enhanced = '1';
+    sectionMenus(bar, nav);
+    search(bar);
+  }
+
+  // Each section's name links to its front page; hovering it (or Down arrow from it) opens a menu of its main pages.
+  let openMenu = null, timer = 0;
+  const closeMenu = (focus) => {
+    clearTimeout(timer);
+    if (!openMenu) return;
+    const [link, panel] = openMenu;
+    panel.hidden = true; link.setAttribute('aria-expanded', 'false'); openMenu = null;
+    if (focus) link.focus();
+  };
+  function sectionMenus(bar, nav) {
+    const sectionOf = a => a.dataset.section || (/map\/index\.html$/.test(a.getAttribute('href') || '') ? 'map' : null);
+    [...nav.querySelectorAll(':scope > a')].forEach(link => {
+      const section = sectionOf(link);
+      if (!section) return;
+      const id = `bar-menu-${section}`;
+      const panel = el('div', {id, className: 'bar-menu', hidden: true});
+      link.after(panel);
+      link.setAttribute('aria-controls', id);
+      link.setAttribute('aria-expanded', 'false');
+      const open = async (focusFirst) => {
+        if (openMenu && openMenu[0] === link) return;
+        closeMenu();
+        closeSearch();
+        const data = await load();
+        const rows = (data && data.menus[section]) || [];
+        const last = rows[rows.length - 1];
+        panel.replaceChildren(
+          el('ul', {}, ...rows.slice(0, -1).map(([label, path, note, colour]) =>
+            el('li', {}, el('a', {href: url(path)}, el('span', {}, ...(colour ? [el('i', {className: 'dot', style: `background:var(${colour})`})] : []), label),
+               ...(note ? [el('small', {textContent: note})] : []))))),
+          ...(last ? [el('a', {className: 'bar-menu-all', href: url(last[1]), textContent: `${last[0]} →`})] : []));
+        const barBox = bar.getBoundingClientRect(), box = link.getBoundingClientRect();
+        panel.hidden = false;
+        panel.style.left = `${Math.max(8, Math.min(box.left - barBox.left - 16, barBox.width - panel.offsetWidth - 8))}px`;
+        link.setAttribute('aria-expanded', 'true');
+        openMenu = [link, panel];
+        if (focusFirst) panel.querySelector('a')?.focus();
+      };
+      const later = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
+      link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') later(() => open(false), 120); });  // a tap follows the link
+      link.addEventListener('pointerleave', () => later(() => { if (!panel.matches(':hover')) closeMenu(); }, 250));
+      panel.addEventListener('pointerenter', () => clearTimeout(timer));
+      panel.addEventListener('pointerleave', () => later(() => { if (!link.matches(':hover')) closeMenu(); }, 250));
+      link.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(true); } });
+      panel.addEventListener('keydown', e => {
+        const items = [...panel.querySelectorAll('a')], i = items.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length]?.focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0) closeMenu(true); else items[i - 1].focus(); }
+      });
+      panel.addEventListener('focusout', e => { if (!panel.contains(e.relatedTarget) && e.relatedTarget !== link) closeMenu(); });
+    });
+    document.addEventListener('click', e => { if (openMenu && !openMenu[1].contains(e.target) && !openMenu[0].contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && openMenu) closeMenu(true); });
+  }
+
+  // A search of every page of the site: map places, courses and chapters, articles and papers, research, tools.
+  let closeSearch = () => {};
+  function search(bar) {
+    const button = el('button', {type: 'button', className: 'bar-search'});
+    decorate(button, 'search', 'Search the site');   // the bar's own icon style, as the print and theme buttons
+    button.setAttribute('aria-haspopup', 'dialog');
+    const input = el('input', {type: 'search', placeholder: 'Search places, courses, news, research and tools', autocomplete: 'off', spellcheck: false});
+    input.setAttribute('aria-label', 'Search the site');
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-controls', 'bar-results');
+    input.setAttribute('aria-expanded', 'false');
+    const list = el('ul', {id: 'bar-results', role: 'listbox'});
+    const status = el('p', {className: 'bar-search-status', role: 'status'});
+    const panel = el('div', {className: 'bar-search-panel', hidden: true, role: 'dialog'}, input, status, list);
+    panel.setAttribute('aria-label', 'Search the site');
+    const theme = bar.querySelector('[data-theme-toggle]');
+    // A page with its own search (a course's book search) keeps its one magnifier; Ctrl K still opens this one.
+    if (!document.getElementById('search-open')) bar.insertBefore(button, theme || null);
+    bar.prepend(panel);  // positioned on its own; the theme button stays the bar's last item
+    let active = -1, results = [];
+    const order = {'Course': 0, 'Map': 1, 'Chapter': 2, 'Course section': 3, 'Research question': 4, 'Tool': 5, 'Game': 5, 'Article': 6, 'Paper': 7};
+    const show = async () => {
+      const data = await load();
+      const q = fold(input.value.trim());
+      list.replaceChildren(); active = -1; results = [];
+      if (!q || !data) { status.textContent = data ? '' : 'The search index could not be loaded.'; input.setAttribute('aria-expanded', 'false'); return; }
+      const words = q.split(/\s+/);
+      for (const page of data.pages) {
+        const title = fold(page[0]), hay = title + ' ' + fold(page[3]);
+        if (!words.every(w => hay.includes(w))) continue;
+        const rank = title.startsWith(q) ? 0 : (' ' + title).includes(' ' + words[0]) ? 1 : 2;
+        results.push([rank, order[page[2]] ?? 7, page[0].length, page]);
+      }
+      results.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+      const shown = results.slice(0, 12).map(r => r[3]);
+      status.textContent = results.length ? `${results.length} page${results.length > 1 ? 's' : ''}${results.length > 12 ? ', the first 12 shown' : ''}` : 'No page matches.';
+      list.replaceChildren(...shown.map(([title, path, kind, context, field], i) => {
+        const colour = field >= 0 && data.fields[field] ? `var(${data.fields[field][2]})` : 'var(--muted)';
+        const item = el('li', {role: 'option', id: `bar-result-${i}`},
+          el('a', {href: url(path)}, el('span', {className: 'dot', style: `background:${colour}`}), el('span', {textContent: title}),
+             el('small', {textContent: [kind, context].filter(Boolean).join(' · ')})));
+        return item;
+      }));
+      input.setAttribute('aria-expanded', String(shown.length > 0));
+    };
+    const move = step => {
+      const items = [...list.children];
+      if (!items.length) return;
+      items[active]?.removeAttribute('aria-selected');
+      active = (active + step + items.length) % items.length;
+      items[active].setAttribute('aria-selected', 'true');
+      items[active].scrollIntoView({block: 'nearest'});
+      input.setAttribute('aria-activedescendant', items[active].id);
+    };
+    const open = () => { closeMenu(); panel.hidden = false; button.setAttribute('aria-expanded', 'true'); input.focus(); input.select(); load(); };
+    closeSearch = (focus) => { if (panel.hidden) return; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); if (focus) button.focus(); };
+    button.addEventListener('click', () => panel.hidden ? open() : closeSearch());
+    input.addEventListener('input', show);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+      else if (e.key === 'Enter') { const a = list.children[Math.max(active, 0)]?.querySelector('a'); if (a) { e.preventDefault(); location.href = a.href; } }
+      else if (e.key === 'Escape') { e.preventDefault(); closeSearch(true); }
+    });
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); panel.hidden ? open() : closeSearch(true); }
+    });
+    document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !button.contains(e.target)) closeSearch(); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance);
+  else enhance();
 })();

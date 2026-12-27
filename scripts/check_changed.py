@@ -27,7 +27,7 @@ TESTS = [
     (r'frontiers/', 'frontiers'),
     (r'navigation\.js|scripts/site_navigation\.py', 'navigation'),
     (r'content/components/|scripts/components\.py', 'navigation site_graph'),
-    (r'scripts/(landing|phenomena)\.py|assets/landing\.css', 'build'),
+    (r'scripts/(landing|sky)\.py|assets/(landing\.css|sky\.js)', 'build'),
     (r'scripts/project_sites\.py', 'project_sites'),
     (r'content/site\.json', 'build'),
     (r'scripts/site_graph\.py|website-map/', 'site_graph'),

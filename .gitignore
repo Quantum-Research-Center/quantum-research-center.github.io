@@ -8,6 +8,9 @@ scripts/.generated-manifest.json
 /sitemap.xml
 /robots.txt
 /assets/shell.json
+/assets/site-index.json
+/assets/sky.json
+/404.html
 /companies/index.html
 /conferences/index.html
 /website-map/index.html
@@ -16,13 +19,6 @@ scripts/.generated-manifest.json
 /frontiers/*/index.html
 /frontiers/*/*/index.html
 
-# Forwarding pages the build writes at addresses whose pages moved to a component repository
-# (scripts/components.py: COMPONENTS, moved and fronts).
-/quantum-map/
-/references/index.html
-/ai-problem-claims/index.html
-/tools/*.html
-/games/*.html
 
 # Component repositories linked in for a local preview (python3 scripts/components.py link).
 /software

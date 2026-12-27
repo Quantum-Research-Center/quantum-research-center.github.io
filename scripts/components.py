@@ -23,7 +23,8 @@ COPIES = ROOT / 'content/components'
 SITE = 'https://quantumresearch.center'
 # name: the repository (a checkout beside this one has the same name) and the folder the site serves it under.
 # 'moved': the site's old folders whose pages now live in the component, each with the component folder that holds
-# them now; 'fronts': the site's old list pages, which now forward to the component's front page.
+# them now; 'fronts': the site's old list pages, now at the component's front page. The site's 404.html sends an old
+# address on to the new one (moves(), scripts/build.py).
 COMPONENTS = {'software': {'mount': 'software', 'moved': {'tools/': 'tools/', 'games/': 'games/'},
                            'fronts': ('tools/index.html', 'tools/list.html', 'games/index.html')},
               'education': {'mount': 'education'},  # served at the address the courses always had
@@ -66,17 +67,16 @@ def fronts(root=ROOT):
     return {name: f'{m["mount"]}/{m["front"]}' for name, m in manifests(root).items()}
 
 
-def forwards(root=ROOT):
-    """old site path -> the component page it moved to, for every page that left the site for a component."""
-    found = {}
-    for name, m in manifests(root).items():
-        spec = COMPONENTS[name]
-        for p in m['pages']:
-            for old, new in spec.get('moved', {}).items():
-                if p['href'].startswith(new):
-                    found[old + p['href'][len(new):]] = f'{m["mount"]}/{p["href"]}'
-        found.update({old: f'{m["mount"]}/{m["front"]}' for old in spec.get('fronts', ())})
-    return found
+def moves():
+    """The rules that send an old address on to its new one: (exact old paths -> new path) and (old prefix, new
+    prefix) pairs, longest prefix first, for every page that left the site for a component (COMPONENTS)."""
+    exact, prefixes = {}, []
+    for name, spec in COMPONENTS.items():
+        mount = spec['mount']
+        for old in spec.get('fronts', ()):
+            exact[old] = f'{mount}/index.html'
+        prefixes += [(old, f'{mount}/{new}') for old, new in spec.get('moved', {}).items()]
+    return exact, sorted(prefixes, key=lambda p: -len(p[0]))
 
 
 def problems(manifest, name, places):
