@@ -1,16 +1,21 @@
 """The site's landing page: a statement of purpose, the whole quantum map at once (the sky), and the site's four other
 parts, each led by a figure.
 
-The page holds no content of the parts. Each part publishes part.json at <mount>/part.json when it deploys (its pages and
-the places they concern, its bar menu, and what its figure needs), and assets/landing.js draws the sky and the four
-figures from those files in the reader's browser. A new article, course section, question or tool therefore reaches
-this page as soon as its part's deploy finishes, without a build of the site. Without JavaScript the page shows the
-statement and a link to each part.
+The page holds only the map's shape: the sky is built in still (scripts/sky.py, from the site's copy of the map's
+manifest), so it shows at once and without JavaScript. Everything else comes from the parts in the reader's browser:
+each part publishes part.json at <mount>/part.json when it deploys (its pages and the places they concern, its bar
+menu, and what its figure needs), and assets/landing.js adds to the sky what the site holds at each place and draws
+the four figures. A new article, course section, question or tool therefore reaches this page as soon as its part's
+deploy finishes, without a build of the site. Without JavaScript the page shows the statement, the still sky (each
+place a link to its page) and a link to each part.
 
 The map was the landing page until 2026-12-27; an old address with a map view in its fragment (#place=…, #dir=…,
 #layers=…) is sent on to the map.
 """
 from html import escape
+
+import components
+import sky
 
 FORWARD = ('<script>if (/^#(place|dir|layers|course|move|thread|threads|@)/.test(location.hash)) '
            "location.replace('map/index.html' + location.hash);</script>")
@@ -38,8 +43,13 @@ def esc(value):
 
 def landing_body(root=None):
     buttons = ''.join(f'<button type="button" data-k="{k}" aria-pressed="false">{name}</button>' for k, name in PARTS.items())
-    body = (FORWARD + '<section class="sky-hero" aria-labelledby="landing-title">'
-            '<div class="sky-frame" data-sky></div><div class="sky-side">' + LEAD +
+    drawn = sky.build(components.manifests(root).get('map', {})) if root else None
+    still, hues = '', ''
+    if drawn:
+        still = drawn[0]
+        hues = '<style>' + ''.join(f'.sky .f{i}{{--c:var({esc(f["colour"])})}}' for i, f in enumerate(drawn[1])) + '</style>'
+    body = (FORWARD + hues + '<section class="sky-hero" aria-labelledby="landing-title">'
+            f'<div class="sky-frame" data-sky>{still}</div><div class="sky-side">' + LEAD +
             '<div class="sky-parts" role="group" aria-labelledby="sky-parts-label" hidden><span id="sky-parts-label">Show on the map</span>'
             f'{buttons}</div><div class="sky-reading" aria-live="polite"></div>'
             '<p class="sky-more"><a href="map/index.html">Open the map</a> · <a href="map/places/index.html">Every place, as a list</a></p>'

@@ -14,7 +14,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const get = name => (window.qrcPart ? window.qrcPart(name)
     : fetch(`${name}/part.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null));
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;'}[c]));
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const DAY = 864e5;
   const dayOf = s => Math.round(Date.parse(String(s).slice(0, 10) + 'T00:00:00Z') / DAY);
@@ -317,13 +317,18 @@
   get('map').then(async map => {
     const F = Fields(map);
     if (F.list.length) {
-      document.head.append(el('style', {textContent: F.list.map((f, i) => `.sky .f${i}{--c:var(${f[2]})}`).join('')}));
+      document.head.append(el('style', {textContent: F.list.map((f, i) => `.sky .f${i}{--c:var(${f[2]})}`).join('')}));  // as the page's, if the fields changed
       const key = document.querySelector('.lp-key');
       key.replaceChildren(...F.list.map(f => el('li', {}, el('span', {className: 'dot', style: `background:var(${f[2]})`}), f[1])),
         el('li', {}, el('span', {className: 'dot', style: 'background:var(--muted)'}), 'No topic on the map yet'));
       key.hidden = false;
     }
-    const sky = drawSky(F) ? interact(F, frame.querySelector('svg.sky'), null) : null;
+    // The page holds the map's shape, built in still from the site's copy of the map (scripts/sky.py); it is redrawn
+    // only when the live map has other places than that copy.
+    const still = [...frame.querySelectorAll('.sky-places a')].map(a => a.getAttribute('href').replace(/^.*\/|\.html$/g, ''));
+    const live = Object.keys(F.places);
+    const current = still.length === live.length && still.every(id => id in F.places);
+    const sky = current || drawSky(F) ? interact(F, frame.querySelector('svg.sky'), null) : null;
     const [education, news, research, software] = await Promise.all(['education', 'news', 'research', 'software'].map(get));
     const win = newsWindow(news);
     if (win) show('news', newsFigure(F, win));

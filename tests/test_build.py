@@ -30,14 +30,19 @@ class SiteIndex(unittest.TestCase):
             self.assertTrue(title and kind,path)
             self.assertTrue(path in output or (ROOT/path).is_file(),path)
 class Landing(unittest.TestCase):
-    # The landing page holds none of the parts' content: assets/landing.js draws it from their part.json files.
-    def test_landing_page_is_a_shell_the_parts_fill(self):
+    # The landing page holds only the map's shape; assets/landing.js adds the rest from the parts' part.json files.
+    def test_landing_page_holds_only_the_maps_shape(self):
         landing=builder.render(json.loads((ROOT/'content/site.json').read_text()))['index.html']
         self.assertIn('assets/landing.js',landing)
         self.assertIn('data-sky',landing)
         for part in ('news','courses','research','tools'):self.assertIn(f'data-part="{part}"',landing)
-        self.assertNotIn('map/places/i',landing.replace('map/places/index.html',''))  # no place drawn into the page
         self.assertNotIn('software/tools/',landing)  # nothing of a part's files linked from the page
+        # Only the map's shape is built in (scripts/sky.py): every place of the site's copy, each a link to its page.
+        places=[p for p in builder.components.manifests()['map']['pages'] if p['kind']=='place']
+        figure=landing[landing.index('<svg class="sky"'):landing.index('</svg>',landing.index('<svg class="sky"'))]
+        self.assertEqual(figure.count('<a href="map/places/'),len(places))
+        self.assertEqual(landing.count('class="sky-field'),6)
+        for part in ('news/','education/','research/','software/'):self.assertNotIn(part,figure)  # none of the other parts' content
 class PartFiles(unittest.TestCase):
     # Each part's part.json, when a checkout beside this one has built it: the format navigation.js and landing.js read.
     def test_part_files_have_the_shared_format(self):

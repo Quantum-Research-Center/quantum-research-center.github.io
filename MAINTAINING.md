@@ -37,7 +37,7 @@ The parts share published files and nothing else:
   `[label, site path, note]` with its front page last, and what its landing figure needs: the map's fields and
   places with their positions, the courses by chapter, the tools' drawings and their stylesheet. The reader's browser
   reads these files directly, so **a part's deploy reaches the site without a build of the site**:
-  - the landing page (`scripts/landing.py` is a shell; `assets/landing.js` draws the sky and the four figures);
+  - the landing page (`assets/landing.js` adds to the sky what the site holds at each place, and draws the four figures);
   - the bar's search and menus (`navigation.js`);
   - the sitemap: the site's `sitemap.xml` is an index of `sitemap-site.xml` (this site's pages) and each part's
     `sitemap.xml`.
@@ -47,10 +47,11 @@ The parts share published files and nothing else:
   (the courses' outlines, the projects, the papers' methods, the map's fields and places). This repository keeps a
   copy of each in `content/components/` for its checks only, never for content (`scripts/components.py`):
   - the link checks, and which places a page may name;
-  - the six fields in the frame, from the map's copy.
+  - the six fields in the frame, and the landing page's still sky (`scripts/sky.py`), from the map's copy.
 
   The copies change only when you refresh them: `python3 scripts/components.py fetch` reads them from the checkouts
-  beside this one. Refresh the map's copy when the fields change. The not-found page, `404.html`, sends an address
+  beside this one. Refresh the map's copy, and push, when the fields or the places change; until then the landing page
+  redraws the sky from the live map in the reader's browser. The not-found page, `404.html`, sends an address
   that moved on to its new one from the fixed rules in `COMPONENTS`.
 - **The map's data**, `map/data/places.json` and `map/moves.json`, which the other parts read for their place links
   and proof moves.
@@ -136,10 +137,10 @@ token palette against WCAG AA contrast in both themes.
 
 ## Adding pages to this repository
 
-This repository's own pages are few: the landing page (`scripts/landing.py`, a shell that `assets/landing.js` fills in
-the reader's browser from the parts' `part.json`: the opening figure, every place of the map where the map draws it
-with what the site holds there, then the four parts, each led by a figure; without JavaScript it shows the statement
-and a link to each part), companies and conferences (`scripts/companies.py`, `scripts/conferences.py`), and the
+This repository's own pages are few: the landing page (`scripts/landing.py`: the statement and the sky, every place
+of the map where the map draws it, built in still by `scripts/sky.py` from the map's copy; `assets/landing.js` then
+adds from the parts' `part.json` what the site holds at each place and the four parts' figures; without JavaScript it
+shows the statement, the still sky and a link to each part), companies and conferences (`scripts/companies.py`, `scripts/conferences.py`), and the
 entanglement frontier (`frontiers/build.py`). A new kind of output needs a rule in `.gitignore`; the pre-push check
 fails if a build leaves anything uncommitted. The website map (`website-map/`) lists this site's pages and each part
 by its front page; `sitemap-site.xml` lists this site's pages, and `sitemap.xml` indexes it with the parts' sitemaps. `python3 scripts/check_site.py` fails on a page that nothing links to.
