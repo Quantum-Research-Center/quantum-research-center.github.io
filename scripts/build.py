@@ -30,17 +30,18 @@ def render(book):
     ASSET_DIGESTS.clear()
     outputs = {}
     render_site(ROOT, outputs, book, site_logo, social_meta, json_ld)
-    import site_index; site_index.write(ROOT, outputs)  # what the bar's search and menus read
-    import sky; drawn = sky.build(ROOT)
-    if drawn: sky.write(ROOT, outputs, drawn[1])  # what the landing page's sky reads (scripts/sky.py)
+    import site_index; site_index.write(ROOT, outputs)  # the site's own pages for the bar's search; the parts publish theirs
     forward_to_components(outputs, book['email'])
     # One public-page inventory drives both maps, including standalone and nested pages.
     graph = render_site_graph(ROOT, outputs, book['url'], site_logo, site_navigation)
-    listed = [node['id'] for node in graph['nodes'] if node['id'] not in UNLISTED]
-    listed += list(components.pages())  # the component repositories' pages are part of the site
-    # When each component page last changed, where its manifest says (an article's update, a paper's selection).
-    approved={name:p['lastmod'] for name,p in components.pages().items() if p.get('lastmod')}
-    outputs['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+book['url']+'/'+p.removesuffix('index.html')+'</loc>'+(f'<lastmod>{approved[p]}</lastmod>' if p in approved else '')+'</url>' for p in dict.fromkeys(listed))+'</urlset>\n'
+    mounts = tuple(c['mount']+'/' for c in components.COMPONENTS.values())
+    listed = [node['id'] for node in graph['nodes'] if node['id'] not in UNLISTED and not node['id'].startswith(mounts)]
+    # The site's own pages; each part publishes the sitemap of its pages at <mount>/sitemap.xml when it deploys, and the
+    # site's sitemap.xml is the index of them all, so a part's new pages are listed without a build of the site.
+    outputs['sitemap-site.xml']='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+book['url']+'/'+p.removesuffix('index.html')+'</loc></url>' for p in dict.fromkeys(listed))+'</urlset>\n'
+    outputs['sitemap.xml']=('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        +''.join(f'<sitemap><loc>{book["url"]}/{name}</loc></sitemap>' for name in ['sitemap-site.xml']+[f'{c["mount"]}/sitemap.xml' for c in components.COMPONENTS.values()])
+        +'</sitemapindex>\n')
     # Chapter fragments under content/ are build inputs, not pages.
     outputs['robots.txt']='User-agent: *\nAllow: /\nDisallow: /content/\nSitemap: '+book['url']+'/sitemap.xml\n'
     return {name:(mark_generated(version_assets(name,source)) if name.endswith('.html') else source) for name,source in outputs.items()}

@@ -20,7 +20,7 @@ class CompanyTests(unittest.TestCase):
             self.assertIn(f'id="{company["id"]}"', page)
             self.assertIn(company['url'], page)
             for source in company['sources']: self.assertIn(source, page)
-        self.assertIn('companies/', (ROOT / 'sitemap.xml').read_text())
+        self.assertIn('companies/', (ROOT / 'sitemap-site.xml').read_text())
         self.assertIn('companies/index.html', (ROOT / 'index.html').read_text())
         self.assertIn('../companies/index.html', (ROOT / 'conferences/index.html').read_text())
         self.assertIn('companies/index.html', (ROOT / 'website-map/data.js').read_text())

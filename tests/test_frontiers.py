@@ -44,7 +44,7 @@ class FrontierMapTest(unittest.TestCase):
         pages = frontiers.render(self.data)
         for html in pages.values():
             self.assertIn('<meta name="robots" content="noindex">', html)
-        self.assertNotIn('frontiers/', (ROOT / 'sitemap.xml').read_text())
+        self.assertNotIn('frontiers/', (ROOT / 'sitemap-site.xml').read_text())
 
     def test_every_node_links_to_its_page(self):
         html = frontiers.render(self.data)['frontiers/entanglement/index.html']

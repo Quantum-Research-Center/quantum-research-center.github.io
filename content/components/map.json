@@ -15885,7 +15885,9 @@
   "data/former-ids.json",
   "data/geography.json",
   "data/places.json",
-  "moves.json"
+  "moves.json",
+  "part.json",
+  "sitemap.xml"
  ],
  "fields": [
   {

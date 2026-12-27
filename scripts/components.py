@@ -4,9 +4,10 @@
 A component repository is served by GitHub Pages under the site, at <site>/<mount>/. It builds its pages inside the
 site's frame (assets/shell.json, written by scripts/news_articles.py) and publishes qrc.json, its manifest: every page
 it serves, and for each tool, game, article or course page the places of the quantum map it is about. The site keeps
-a copy of each manifest in content/components/<name>.json and reads only that copy, so its build never needs the
-network or the other repository: the map places the component's pages, place pages list them, and check_site.py
-accepts links into the component exactly when the manifest lists the page.
+a copy of each manifest in content/components/<name>.json for its checks only (check_site.py accepts a link into a
+component exactly when the manifest lists the page; the frame takes the six fields from the map's copy), so its build
+never needs the network. The site's content from a part (the landing page, the bar's search and menus, the sitemap)
+is read in the reader's browser from the part's own part.json and sitemap.xml, so a part's deploy needs no build here.
 
     python3 scripts/components.py fetch [NAME]   refresh the copies, from a checkout beside this one, else the live site
     python3 scripts/components.py link [NAME]    link each checkout in as <mount>/ (git-ignored), for a local preview
@@ -25,14 +26,14 @@ SITE = 'https://quantumresearch.center'
 # 'moved': the site's old folders whose pages now live in the component, each with the component folder that holds
 # them now; 'fronts': the site's old list pages, now at the component's front page. The site's 404.html sends an old
 # address on to the new one (moves(), scripts/build.py).
-COMPONENTS = {'software': {'mount': 'software', 'moved': {'tools/': 'tools/', 'games/': 'games/'},
+COMPONENTS = {'software': {'title': 'Tools and games', 'mount': 'software', 'moved': {'tools/': 'tools/', 'games/': 'games/'},
                            'fronts': ('tools/index.html', 'tools/list.html', 'games/index.html')},
-              'education': {'mount': 'education'},  # served at the address the courses always had
-              'research': {'mount': 'research', 'moved': {'references/': 'references/'}},  # the bibliography moved under research/
-              'news': {'mount': 'news', 'moved': {'ai-problem-claims/': 'ai-problem-claims/'}},  # the AI claims register moved under news/
+              'education': {'title': 'Courses', 'mount': 'education'},  # served at the address the courses always had
+              'research': {'title': 'Research', 'mount': 'research', 'moved': {'references/': 'references/'}},  # the bibliography moved under research/
+              'news': {'title': 'News', 'mount': 'news', 'moved': {'ai-problem-claims/': 'ai-problem-claims/'}},  # the AI claims register moved under news/
               # The map moved from /quantum-map/ (and from the site's home page) to /map/; its old pages forward, keeping the
               # view and selection in the address. The dataset's JSON files cannot forward.
-              'map': {'mount': 'map', 'moved': {'quantum-map/places/': 'places/', 'quantum-map/data/': 'data/'},
+              'map': {'title': 'Quantum map', 'mount': 'map', 'moved': {'quantum-map/places/': 'places/', 'quantum-map/data/': 'data/'},
                       'fronts': ('quantum-map/index.html',)}}
 CONTRACT = 1
 KINDS = {'list', 'tool', 'game', 'course', 'chapter', 'page', 'category', 'question', 'theorem', 'news', 'paper', 'map', 'place'}

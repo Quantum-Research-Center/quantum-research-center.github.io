@@ -95,11 +95,11 @@ def render_site(root, outputs, book, site_logo, social_meta, json_ld):
 
     render_conferences(root, shell)
     render_companies(root, shell)
-    # The landing page: the five parts of the site, from the components' manifests (scripts/landing.py).
+    # The landing page: a shell that assets/landing.js fills from the parts' own files in the reader's browser (scripts/landing.py).
     from landing import landing_body
     shell('index.html', 'Quantum Research Center', 'A map of quantum science, with courses, news, research questions and interactive models.',
-          '<nav class="breadcrumbs" hidden></nav>' + landing_body(root), assets='<link rel="stylesheet" href="assets/landing.css"><link rel="stylesheet" href="software/tools/tools.css">'
-                 '<script defer src="assets/sky.js"></script>')
+          '<nav class="breadcrumbs" hidden></nav>' + landing_body(root), assets='<link rel="stylesheet" href="assets/landing.css">'
+                 '<script defer src="assets/landing.js"></script>')
 
     # The frame a component repository puts round its pages, with {root} where a page puts the path up to the site's root.
     root_nav = site_navigation('component/index.html', 'editorial-nav').replace('href="../', 'href="{root}')

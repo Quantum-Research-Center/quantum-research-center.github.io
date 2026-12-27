@@ -56,12 +56,12 @@ def collect(root, outputs, site_url):
         section = name.split('/')[0] if '/' in name else 'home'
         nodes.append({'id': name, 'title': page.title.split(' | Quantum Research Center')[0].strip() or name,
                       'section': section, 'url': '../' + name})
-    # The pages of the component repositories (the map, courses, news, research, tools), from their manifests; their
-    # links to one another are not read, since their pages are built in their own repositories.
+    # Each part of the site (the map, courses, news, research, tools) by its front page: its pages are built and listed
+    # in its own repository (its front page, its sitemap), so the site needs no build when a part adds a page.
     import components
     known = {node['id'] for node in nodes}
-    nodes += [{'id': key, 'title': p['title'], 'section': key.split('/')[0], 'url': '../' + key}
-              for key, p in sorted(components.pages(root).items()) if key not in known]
+    nodes += [{'id': f'{c["mount"]}/index.html', 'title': c['title'], 'section': c['mount'], 'url': f'../{c["mount"]}/index.html'}
+              for c in components.COMPONENTS.values() if f'{c["mount"]}/index.html' not in known]
     edges = {}
     for source, page in pages.items():
         for href, navigation in page.links:

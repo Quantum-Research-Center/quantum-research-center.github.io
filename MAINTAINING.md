@@ -32,19 +32,31 @@ The parts share published files and nothing else:
 - **The frame**, `assets/shell.json`, written by `scripts/site_shell.py`: the bar and its links, the footer, the
   MathJax tags, the six fields of the map with their colours, and the content versions of the shared scripts and
   stylesheets. Every part builds its pages inside it, reading it from this checkout beside it, or from the live site.
+- **The part files**, each part's `part.json` and `sitemap.xml`, which the part writes and publishes at every deploy.
+  `part.json` (contract 1) holds the part's pages as `[title, site path, kind, context, [place ids]]`, its bar menu as
+  `[label, site path, note]` with its front page last, and what its landing figure needs: the map's fields and
+  places with their positions, the courses by chapter, the tools' drawings and their stylesheet. The reader's browser
+  reads these files directly, so **a part's deploy reaches the site without a build of the site**:
+  - the landing page (`scripts/landing.py` is a shell; `assets/landing.js` draws the sky and the four figures);
+  - the bar's search and menus (`navigation.js`);
+  - the sitemap: the site's `sitemap.xml` is an index of `sitemap-site.xml` (this site's pages) and each part's
+    `sitemap.xml`.
+
+  Each part's file is fetched with revalidation, so a reader sees a new deploy on the next page load.
 - **The manifests**, each part's `qrc.json`: its pages, the places of the map each one concerns, and part-specific data
   (the courses' outlines, the projects, the papers' methods, the map's fields and places). This repository keeps a
-  copy of each in `content/components/` and reads only the copies (`scripts/components.py`):
-  - the landing page and the sitemap;
+  copy of each in `content/components/` for its checks only, never for content (`scripts/components.py`):
   - the link checks, and which places a page may name;
-  - the not-found page, `404.html`, which sends an address that moved on to its new one.
+  - the six fields in the frame, from the map's copy.
 
-  The deploy refreshes the copies from the live parts before every build. Locally, `python3 scripts/components.py
-  fetch` refreshes them from the checkouts beside this one.
+  The copies change only when you refresh them: `python3 scripts/components.py fetch` reads them from the checkouts
+  beside this one. Refresh the map's copy when the fields change. The not-found page, `404.html`, sends an address
+  that moved on to its new one from the fixed rules in `COMPONENTS`.
 - **The map's data**, `map/data/places.json` and `map/moves.json`, which the other parts read for their place links
   and proof moves.
 - **The bar's enhancements**, in `navigation.js` and `styles.css`, which every page of every part loads from the site's
-  root. They read `assets/site-index.json` (`scripts/site_index.py`), built from the manifests:
+  root. They read the parts' `part.json` files and, for the site's own few pages, `assets/site-index.json`
+  (`scripts/site_index.py`):
   - a search of the whole site behind a magnifier (also Ctrl K or ⌘K): every page, and every course section and
     subsection; a page with its own search, as a course's book search, keeps only its own magnifier;
   - a menu of each section's main pages, opened by hovering the section's name or by the down arrow on it; the name
@@ -77,8 +89,8 @@ alone (a course page to a map place, a news page to research); the pre-push chec
 
 Run every check with `sh scripts/check_all.sh` before pushing; install it once as the pre-push hook
 (`ln -s ../../scripts/check_all.sh .git/hooks/pre-push`). It skips a commit that already passed. GitHub Actions only
-builds and deploys (`.github/workflows/checks.yml`): every push to `main`, and an hourly run, publishes a fresh build
-to GitHub Pages, whose source must be **GitHub Actions**. External links are checked weekly
+builds and deploys (`.github/workflows/checks.yml`): every push to `main`, and a daily run for the organization's other
+repositories, publishes a fresh build to GitHub Pages, whose source must be **GitHub Actions**. External links are checked weekly
 (`.github/workflows/links.yml`; locally `python3 scripts/check_links.py`).
 
 `python3 scripts/dashboard.py [--fetch] [--open]` writes a local dashboard of the organization to
@@ -89,7 +101,8 @@ to GitHub Pages, whose source must be **GitHub Actions**. External links are che
 A part joins in four steps:
 1. Register it in `COMPONENTS` in `scripts/components.py`, with the folder it is served under. Its old addresses go
    in `moved` and `fronts`, so the not-found page sends them on to their new addresses.
-2. Fetch its manifest.
+2. Fetch its manifest, and have its build write `part.json` and `sitemap.xml` (the format above); list it in
+   `PART_OF` in `navigation.js` if the bar has a section for it.
 3. Add its folder to `.gitignore`, for the local link.
 4. Give its section a front in `FRONTS` in `scripts/site_navigation.py`.
 
@@ -123,10 +136,10 @@ token palette against WCAG AA contrast in both themes.
 
 ## Adding pages to this repository
 
-This repository's own pages are few: the landing page (`scripts/landing.py`; its opening figure, every place of the
-map with what the site holds there, in `scripts/sky.py` and `assets/sky.js`, from the positions the map's manifest
-gives; below it the four parts, each led by a figure from its manifest, in `scripts/landing_parts.py`, the tools by
-the drawings the software manifest carries), companies and conferences (`scripts/companies.py`, `scripts/conferences.py`), and the
+This repository's own pages are few: the landing page (`scripts/landing.py`, a shell that `assets/landing.js` fills in
+the reader's browser from the parts' `part.json`: the opening figure, every place of the map where the map draws it
+with what the site holds there, then the four parts, each led by a figure; without JavaScript it shows the statement
+and a link to each part), companies and conferences (`scripts/companies.py`, `scripts/conferences.py`), and the
 entanglement frontier (`frontiers/build.py`). A new kind of output needs a rule in `.gitignore`; the pre-push check
-fails if a build leaves anything uncommitted. The website map (`website-map/`) and the sitemap list this site's pages
-and every part's, from the manifests. `python3 scripts/check_site.py` fails on a page that nothing links to.
+fails if a build leaves anything uncommitted. The website map (`website-map/`) lists this site's pages and each part
+by its front page; `sitemap-site.xml` lists this site's pages, and `sitemap.xml` indexes it with the parts' sitemaps. `python3 scripts/check_site.py` fails on a page that nothing links to.

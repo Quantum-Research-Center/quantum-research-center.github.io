@@ -22,36 +22,41 @@ class SitePages(unittest.TestCase):
         self.assertIn('"references/", "research/references/"',output['404.html'])
         self.assertIn('"quantum-map/places/", "map/places/"',output['404.html'])
 class SiteIndex(unittest.TestCase):
-    # assets/site-index.json: what the bar's search, section menus and field rule read on every page.
-    def test_index_lists_fields_menus_and_pages_that_exist(self):
+    # assets/site-index.json: the site's own pages for the bar's search; the parts publish their own (part.json).
+    def test_index_lists_only_the_sites_own_pages(self):
         import site_index
-        data=site_index.build(ROOT)
-        self.assertEqual(len(data['fields']),6)
-        self.assertEqual(set(data['menus']),{'map','courses','news','research','tools'})
-        served=builder.components.served()|{'index.html','companies/index.html','conferences/index.html','frontiers/entanglement/index.html','website-map/index.html'}
-        for title,path,kind,context,field in data['pages']:
+        output=builder.render(json.loads((ROOT/'content/site.json').read_text()))
+        for title,path,kind,context,places in site_index.build(ROOT)['pages']:
             self.assertTrue(title and kind,path)
-            self.assertIn(path.split('#')[0],served,path)
-            self.assertIn(field,range(-1,6))
-        for section,rows in data['menus'].items():
-            for row in rows:self.assertIn(row[1].split('#')[0],served,(section,row))
-            self.assertTrue(rows[-1][0].startswith(('All','Open the map')),section)  # each menu ends with its front page
-        self.assertTrue(any(kind=='Course section' for _,_,kind,_,_ in data['pages']))
-class Sky(unittest.TestCase):
-    # The landing page's opening figure (scripts/sky.py): every place of the map, each a link to its page.
-    def test_sky_draws_every_place_and_names_only_pages_that_exist(self):
-        import sky
-        drawn=sky.build(ROOT)
-        self.assertIsNotNone(drawn,'the map manifest gives no positions')
-        svg,data,counts=drawn
-        places=[p for p in builder.components.manifests()['map']['pages'] if p['kind']=='place']
-        self.assertEqual(svg.count('<a href="map/places/'),len(places))
-        self.assertEqual(svg.count('class="sky-field'),6)
-        served=builder.components.served()
-        for pid,items in data['items'].items():
-            self.assertIn(pid,data['places'])
-            for part,title,path,note in items:
-                self.assertIn(part,sky.PARTS)
-                self.assertIn(path.split('#')[0],served,(pid,path))
-        self.assertTrue(all(counts[k] for k in sky.PARTS),counts)
+            self.assertTrue(path in output or (ROOT/path).is_file(),path)
+class Landing(unittest.TestCase):
+    # The landing page holds none of the parts' content: assets/landing.js draws it from their part.json files.
+    def test_landing_page_is_a_shell_the_parts_fill(self):
+        landing=builder.render(json.loads((ROOT/'content/site.json').read_text()))['index.html']
+        self.assertIn('assets/landing.js',landing)
+        self.assertIn('data-sky',landing)
+        for part in ('news','courses','research','tools'):self.assertIn(f'data-part="{part}"',landing)
+        self.assertNotIn('map/places/i',landing.replace('map/places/index.html',''))  # no place drawn into the page
+        self.assertNotIn('software/tools/',landing)  # nothing of a part's files linked from the page
+class PartFiles(unittest.TestCase):
+    # Each part's part.json, when a checkout beside this one has built it: the format navigation.js and landing.js read.
+    def test_part_files_have_the_shared_format(self):
+        found=0
+        for name,spec in builder.components.COMPONENTS.items():
+            path=ROOT.parent/name/'part.json'
+            if not path.is_file():continue
+            found+=1
+            data=json.loads(path.read_text())
+            self.assertEqual((data['contract'],data['part']),(1,name))
+            for row in data['pages']:
+                self.assertEqual(len(row),5,(name,row))
+                self.assertTrue(row[1].startswith(spec['mount']+'/'),(name,row))
+                self.assertIsInstance(row[4],list)
+            self.assertTrue(data['menu'] and all(r[1].startswith(spec['mount']+'/') for r in data['menu']),name)
+            if name=='map':
+                self.assertEqual(len(data['fields']),6)
+                self.assertTrue(all(len(p)==6 for p in data['places'].values()))
+            if name=='education':self.assertTrue(data['courses'])
+            if name=='software':self.assertTrue(data['figures'] and data['css'].startswith('software/'))
+        if not found:self.skipTest('no part is checked out beside the site')
 if __name__=='__main__':unittest.main()

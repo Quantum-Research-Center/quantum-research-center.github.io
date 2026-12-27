@@ -62,11 +62,11 @@ Public repositories of the organization appear under the same domain, at
 | Part | Sources | Published at |
 |---|---|---|
 | Landing page, frame, directories | `scripts/landing.py`, `scripts/site_shell.py`, `content/companies.json`, `content/conferences.json` | `/`, `/companies/`, `/conferences/` |
-| News | the [`news`](https://github.com/Quantum-Research-Center/news) repository; the site keeps its manifest in `content/components/news.json` | `/news/` |
-| Courses | the [`education`](https://github.com/Quantum-Research-Center/education) repository; the site keeps its manifest in `content/components/education.json` | `/education/` |
-| Research | the [`research`](https://github.com/Quantum-Research-Center/research) repository; the site keeps its manifest in `content/components/research.json` | `/research/` |
-| Quantum map | the [`map`](https://github.com/Quantum-Research-Center/map) repository; the site keeps its manifest in `content/components/map.json` | `/map/` (until 2026-12-27 `/quantum-map/`, which forwards) |
-| Tools and games | the [`software`](https://github.com/Quantum-Research-Center/software) repository; the site keeps its manifest in `content/components/software.json` | `/software/` |
+| News | the [`news`](https://github.com/Quantum-Research-Center/news) repository; it publishes `part.json`, which the landing page, search and bar read live, and the site keeps a copy of its manifest in `content/components/news.json` | `/news/` |
+| Courses | the [`education`](https://github.com/Quantum-Research-Center/education) repository; it publishes `part.json`, which the landing page, search and bar read live, and the site keeps a copy of its manifest in `content/components/education.json` | `/education/` |
+| Research | the [`research`](https://github.com/Quantum-Research-Center/research) repository; it publishes `part.json`, which the landing page, search and bar read live, and the site keeps a copy of its manifest in `content/components/research.json` | `/research/` |
+| Quantum map | the [`map`](https://github.com/Quantum-Research-Center/map) repository; it publishes `part.json`, which the landing page, search and bar read live, and the site keeps a copy of its manifest in `content/components/map.json` | `/map/` (until 2026-12-27 `/quantum-map/`, which forwards) |
+| Tools and games | the [`software`](https://github.com/Quantum-Research-Center/software) repository; it publishes `part.json`, which the landing page, search and bar read live, and the site keeps a copy of its manifest in `content/components/software.json` | `/software/` |
 | Directories | `content/companies.json`, `content/conferences.json` | `/companies/`, `/conferences/` |
 
 The repository holds sources only; every page is generated from them. To build, check or publish the site, or

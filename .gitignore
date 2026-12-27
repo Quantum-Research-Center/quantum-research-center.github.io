@@ -6,10 +6,10 @@ scripts/.generated-manifest.json
 # Build output: python3 scripts/build_all.py regenerates everything below, and deployment publishes a fresh build.
 /index.html
 /sitemap.xml
+/sitemap-site.xml
 /robots.txt
 /assets/shell.json
 /assets/site-index.json
-/assets/sky.json
 /404.html
 /companies/index.html
 /conferences/index.html

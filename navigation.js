@@ -1,8 +1,11 @@
 /* Primary navigation is rendered as text by the shared Python template; every page of every part loads this script
    from the site's root. It gives utility controls their icons while the document is being parsed, and then adds two
    quiet things to the site bar: a search of the whole site (a magnifier, or Ctrl K / ⌘K) and a menu of each section's
-   main pages, opened by hovering the section's name (or Down arrow from it). Both read assets/site-index.json
-   (scripts/site_index.py); without JavaScript the bar is plain links. */
+   main pages, opened by hovering the section's name (or Down arrow from it). Each part of the site publishes part.json
+   at <mount>/part.json when it deploys (its pages and the places they concern, and its menu), and the site's own pages
+   are in assets/site-index.json (scripts/site_index.py); both are read here in the reader's browser, so a part's new
+   pages reach the bar without a build of the site. The landing page reads the same files (window.qrcPart). Without
+   JavaScript the bar is plain links. */
 (() => {
   if (window.__qrcNavigation) return;
   window.__qrcNavigation = true;
@@ -84,9 +87,33 @@
   const here = document.currentScript && document.currentScript.src;
   if (!here) return;
   const root = new URL('.', here);          // navigation.js sits at the site's root
-  let index;
-  const load = () => index || (index = fetch(new URL('assets/site-index.json', root)).then(r => r.ok ? r.json() : null).catch(() => null));
   const url = path => new URL(path, root).href;
+  // The bar's sections and the parts that publish them. A part's file is revalidated on each page load (no-cache), so
+  // a deploy of the part is seen at once; an unchanged file costs a 304.
+  const PART_OF = {map: 'map', courses: 'education', news: 'news', research: 'research', tools: 'software'};
+  const getJSON = path => fetch(url(path), {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  const parts = {};
+  const part = name => parts[name] || (parts[name] = getJSON(`${name}/part.json`));
+  window.qrcPart = part;
+  // Everything the search reads: the site's own pages and every part's, each place of the map from the map's file, and
+  // each page's field, the field most of its places belong to.
+  let index;
+  const load = () => index || (index = Promise.all([getJSON('assets/site-index.json'), ...Object.values(PART_OF).map(part)]).then(([own, ...got]) => {
+    if (!own && !got.some(Boolean)) return null;
+    const map = got[0] || {};
+    const fields = map.fields || [], at = Object.fromEntries(fields.map((f, i) => [f[0], i]));
+    const places = map.places || {};
+    const fieldOf = ids => {
+      const tally = {};
+      for (const id of ids || []) { const f = id in at ? at[id] : places[id] ? places[id][1] : -1; if (f >= 0) tally[f] = (tally[f] || 0) + 1; }
+      let best = -1, most = 0;
+      for (const f in tally) if (tally[f] > most) { most = tally[f]; best = +f; }
+      return best;
+    };
+    const pages = [...((own && own.pages) || []), ...got.flatMap(p => (p && p.pages) || []),
+      ...Object.entries(places).map(([id, p]) => [p[0], `map/places/${id}.html`, 'Map', (fields[p[1]] || [])[1] || '', [id]])];
+    return {fields, fieldOf, pages};
+  }));
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const fold = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -122,8 +149,8 @@
         if (openMenu && openMenu[0] === link) return;
         closeMenu();
         closeSearch();
-        const data = await load();
-        const rows = (data && data.menus[section]) || [];
+        const data = await part(PART_OF[section]);
+        const rows = (data && data.menu) || [];
         const last = rows[rows.length - 1];
         panel.replaceChildren(
           el('ul', {}, ...rows.slice(0, -1).map(([label, path, note, colour]) =>
@@ -190,7 +217,8 @@
       results.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
       const shown = results.slice(0, 12).map(r => r[3]);
       status.textContent = results.length ? `${results.length} page${results.length > 1 ? 's' : ''}${results.length > 12 ? ', the first 12 shown' : ''}` : 'No page matches.';
-      list.replaceChildren(...shown.map(([title, path, kind, context, field], i) => {
+      list.replaceChildren(...shown.map(([title, path, kind, context, ids], i) => {
+        const field = data.fieldOf(ids);
         const colour = field >= 0 && data.fields[field] ? `var(${data.fields[field][2]})` : 'var(--muted)';
         const item = el('li', {role: 'option', id: `bar-result-${i}`},
           el('a', {href: url(path)}, el('span', {className: 'dot', style: `background:${colour}`}), el('span', {textContent: title}),

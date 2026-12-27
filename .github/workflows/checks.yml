@@ -1,15 +1,17 @@
 # Every push to main of the organization repository builds the whole site from its sources and publishes it;
 # the built pages are never committed. The checks and tests run before the push, on the pushing machine
 # (scripts/check_all.sh, installed as the pre-push hook), so this workflow only builds and deploys.
-# Every other public repository of the organization is published with it under /<repository>/
-# (scripts/project_sites.py); the hourly run picks up pushes to those repositories.
+# The five parts (map, education, news, research, software) publish themselves under /<part>/, and the landing page,
+# the bar's search and menus and the sitemap index read their files in the reader's browser, so a part's deploy needs
+# no build of the site. Every other public repository of the organization without Pages of its own is copied under
+# /<repository>/ (scripts/project_sites.py); the daily run picks up pushes to those.
 name: Site deployment
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "41 * * * *"
+    - cron: "41 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,11 +27,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      # The news, courses, research and tools change in their own repositories; read each one's current manifest, so the
-      # map shows what they publish. A manifest that fails its checks is not taken, and the committed copy is used.
-      - name: Refresh the component manifests from the live repositories
-        run: python3 scripts/components.py fetch
-        continue-on-error: true
       - name: Build the site
         run: python3 scripts/build_all.py --publish _site
       - name: Publish the organization's other repositories under /<repository>/

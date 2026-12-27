@@ -8,6 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from site_graph import collect
+from components import COMPONENTS
 
 
 def published_graph():
@@ -32,7 +33,9 @@ class SiteGraphTests(unittest.TestCase):
                 'fragment.html': '<section>Not a page</section>',
             }
             graph = collect(root, outputs, 'https://example.test')
-            self.assertEqual({n['id'] for n in graph['nodes']}, {'index.html', 'tools/index.html', 'research/index.html', 'website-map/index.html'})
+            fronts = {f'{c["mount"]}/index.html' for c in COMPONENTS.values()}  # each part of the site, by its front page
+            self.assertEqual({n['id'] for n in graph['nodes']} - fronts, {'index.html', 'tools/index.html', 'website-map/index.html'})
+            self.assertLessEqual(fronts, {n['id'] for n in graph['nodes']})
             self.assertEqual(len(graph['edges']), 2)
             self.assertTrue(all(not edge['navigation'] for edge in graph['edges']))
 
@@ -40,9 +43,10 @@ class SiteGraphTests(unittest.TestCase):
         graph = published_graph()
         ids = {n['id'] for n in graph['nodes']}
         self.assertEqual(len(ids), len(graph['nodes']))
-        self.assertGreater(len(ids), 200)
-        for node in graph['nodes']:
-            self.assertTrue((ROOT / node['id']).is_file(), node['id'])
+        self.assertLessEqual({f'{c["mount"]}/index.html' for c in COMPONENTS.values()}, ids)  # every part, by its front page
+        mounts = tuple(f'{c["mount"]}/' for c in COMPONENTS.values())
+        for node in graph['nodes']:  # a part's front page is served by the part, not built here
+            self.assertTrue(node['id'].startswith(mounts) or (ROOT / node['id']).is_file(), node['id'])
         pairs = set()
         for edge in graph['edges']:
             self.assertIn(edge['source'], ids)
@@ -79,7 +83,11 @@ class SiteGraphTests(unittest.TestCase):
         import build
         graph = published_graph()
         site = json.loads((ROOT / 'content/site.json').read_text())['url']
-        expected = {site + '/' + node['id'].removesuffix('index.html') for node in graph['nodes'] if node['id'] not in build.UNLISTED}
-        expected |= {site + '/' + page.removesuffix('index.html') for page in build.components.pages()}  # the component repositories' pages
-        actual = {node.text for node in ET.parse(ROOT / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+        mounts = tuple(c['mount'] + '/' for c in build.components.COMPONENTS.values())
+        expected = {site + '/' + node['id'].removesuffix('index.html') for node in graph['nodes']
+                    if node['id'] not in build.UNLISTED and not node['id'].startswith(mounts)}
+        actual = {node.text for node in ET.parse(ROOT / 'sitemap-site.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
         self.assertEqual(actual, expected)
+        # sitemap.xml is the index of the site's own sitemap and each part's, which the part publishes when it deploys.
+        index = {node.text for node in ET.parse(ROOT / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+        self.assertEqual(index, {f'{site}/sitemap-site.xml'} | {f'{site}/{m}sitemap.xml' for m in mounts})

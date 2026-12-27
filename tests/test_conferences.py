@@ -20,7 +20,7 @@ class ConferenceTests(unittest.TestCase):
         for event in self.data['conferences']:
             self.assertIn(f'id="{event["id"]}"', page)
             self.assertIn(event['source'], page)
-        self.assertIn('conferences/', (ROOT / 'sitemap.xml').read_text())
+        self.assertIn('conferences/', (ROOT / 'sitemap-site.xml').read_text())
 
     def test_status_includes_entire_end_date(self):
         event = {'start': '2027-02-20', 'end': '2027-02-26'}
