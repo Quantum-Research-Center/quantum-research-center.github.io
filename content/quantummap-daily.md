@@ -71,7 +71,7 @@ Pick one track per session. Rotate the tracks so that none falls more than a wee
 |---|---|---|
 | **D — Describe** | Turn the oldest stubs into `described`: summary and sources. | 20–30 places |
 | **R — Roads** | Audit `prereqs` and `related` in one region; add missing roads; remove ones that are merely related; fix cycles. Try routing to a few places in the region and check that the route makes sense. | 1 region |
-| **L — Link** | Start from the report's count of site pages on no place and from `suggest-links`; extend `crosswalk.json` for papers, news, courses, chapters, tools and games added since the last run, following "Attaching a page" (§A6 Layers). | all new content |
+| **L — Link** | Start from the report's count of site pages on no place and from `suggest-links`; extend the places of papers, news, courses, chapters, tools and games added since the last run, in the repository that holds each page (`places.json` in `news`, `education` and `research`; `content/*.json` in `software`), then `python3 scripts/components.py fetch` here, following "Attaching a page" (§A6 Layers). | all new content |
 | **P — Page** | Write one place page (§B7) for a well-connected place that has site resources and is often on routes. | 1 page |
 | **C — Crowding** | Resolve the report's crowded labels and full territories: raise `minzoom`, shorten names (keeping the full name as an alias), or split an overloaded parent by adding an intermediate level. | the whole list |
 | **F — Foundation and features** | Milestone work (§A7), engine performance, interface polish or new layers. One focused change per session, with tests. | 1 change |

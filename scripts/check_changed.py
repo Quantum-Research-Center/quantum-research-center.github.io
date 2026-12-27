@@ -23,27 +23,20 @@ ROOT = Path(__file__).resolve().parents[1]
 # Pages anywhere also run PAGE_TESTS, which scan every built HTML file and take a few seconds.
 TESTS = [
     (r'quantum-map/|content/quantum-map/|content/quantummap(-daily)?\.md', 'quantum_map'),
-    (r'scripts/news_(articles|chronicle|editor)\.py|content/news-articles/|content/news\.json|scripts/templates/news', 'news_articles'),
-    (r'content/papers/|scripts/(paper_news|arxiv_papers)\.py', 'news_articles build ai_claims'),
-    (r'content/ai-claims\.json|scripts/ai_claims\.py', 'ai_claims news_articles'),
-    (r'content/ai-lab-watch\.json|scripts/ai_lab_watch\.py', 'ai_lab_watch'),
-    (r'content/ai-problem-claims\.json|scripts/ai_problem_claims\.py', 'ai_problem_claims'),
-    (r'companies/|content/companies\.json|scripts/companies\.py', 'companies'),
+    (r'companies/|content/companies\.json|scripts/(companies|site_shell)\.py', 'companies'),
     (r'conferences/|content/conferences\.json|scripts/conference', 'conferences companies'),
-    (r'scripts/editorial', 'editorial_pipeline'),
     (r'frontiers/', 'frontiers'),
     (r'navigation\.js|scripts/site_navigation\.py', 'navigation'),
     (r'content/components/|scripts/components\.py', 'navigation site_graph quantum_map'),
     (r'scripts/project_sites\.py', 'project_sites'),
     (r'content/site\.json', 'build'),
-    (r'scripts/videos\.py|scripts/templates/video', 'videos'),
     (r'scripts/site_graph\.py|website-map/', 'site_graph'),
     (r'\.css$|scripts/asset_versions\.py', 'theme palette_contrast'),
-    (r'scripts/(arxiv_papers|check_changed|paper_news)\.py', 'workflow'),
+    (r'scripts/check_changed\.py', 'workflow'),
     (r'^tests/test_(\w+)\.py$', None),  # a changed test runs itself
 ]
 # Shared machinery: a change here can break any page, so every test runs.
-EVERYTHING = r'^assets/|^scripts/(build|build_all|check_site|homepage|news_articles)\.py$|^scripts/templates/|^styles\.css$|^tests/(__init__|helpers)'
+EVERYTHING = r'^assets/|^scripts/(build|build_all|check_site|homepage|site_shell)\.py$|^scripts/templates/|^styles\.css$|^tests/(__init__|helpers)'
 PAGE_TESTS = 'accessibility navigation theme'
 PAGES = r'\.(html|html\.in|js|css|json|py)$'
 

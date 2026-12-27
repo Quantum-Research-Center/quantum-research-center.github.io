@@ -18,24 +18,13 @@ scripts/.generated-manifest.json
 /software
 /education
 /research
+/news
 /map/index.html
 /website-map/index.html
 /website-map/data.js
 /website-map/sections/
 /frontiers/*/index.html
 /frontiers/*/*/index.html
-/news/index.html
-/news/papers.html
-/news/index.json
-/news/feed.xml
-/news/papers/index.html
-/news/ai-claims/index.html
-/news/papers/*/index.html
-/news/papers/archive/
-/news/articles/index.html
-/news/articles/feed.xml
-/news/articles/*/index.html
-/news/list.html
 
 # Build scratch
 /_site/
@@ -43,9 +32,8 @@ scripts/.generated-manifest.json
 # Article videos: speech, frames, voices and MP4s from scripts/videos.py (see content/VIDEO.md).
 /_video/
 
-# Private editorial working files and credentials (also excluded from publication).
+# Private editorial working files from before the news moved to its own repository (never published).
 /content/.production/
-/scripts/editorial/.env
 /quantum-map/index.html
 /quantum-map/tiles/
 /quantum-map/search/

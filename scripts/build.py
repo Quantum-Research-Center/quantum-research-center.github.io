@@ -11,78 +11,36 @@ import sys
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-from paper_news import load_papers, paper_path, render_news
-# Editorial pages stay out of the public sitemap.
-UNLISTED = {'news/papers.html'}
+# Pages kept out of the public sitemap.
+UNLISTED = set()
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 from site_navigation import site_navigation, site_crumbs
-from news_articles import render_editorial, stream_nav
+from site_shell import render_site
 from site_graph import render_site_graph
 import components
 from site_logo import site_logo  # noqa: E402  (shared with the course builds)
-from page_template import fill
-TEMPLATES=ROOT/'scripts/templates'
 def esc(value): return html.escape(str(value), quote=True)
-def path(item): return item['_path']
 def relative(target, source): return os.path.relpath(target, Path(source).parent).replace(os.sep, '/')
 def render(book):
-    """The site's own generated pages: the news pages, the forwarding pages, the section fronts and the sitemap. The
-    courses, research, tools and games are built by their own repositories (scripts/components.py)."""
+    """The site's own generated pages: companies and conferences in the site's frame, the frame for the component
+    repositories (assets/shell.json), the forwarding pages and the sitemap. The news, courses, research, tools and
+    games are built by their own repositories (scripts/components.py)."""
     ASSET_DIGESTS.clear()
-    papers_by_path={paper_path(paper):paper for paper in load_papers(ROOT)['papers']}
     outputs = {}
-    def page(source,title,body,sections,current=None,previous=None,next_item=None,description=None):
-        if source.startswith('news/'):
-            # News sections are (href, label) links; a None href starts a labelled group.
-            up='../'*source.count('/')
-            navigation=''.join(f'<p class="kicker">{esc(label)}</p>' if href is None else f'<a href="{esc(href)}">{esc(label)}</a>' for href,label in sections)
-            mathjax=f'<script defer src="{up}assets/mathjax-config.js"></script><script defer src="{up}assets/vendor/mathjax/tex-svg.js"></script>' if '\\(' in body or '\\[' in body else ''
-            description=description or 'Selected quantum research papers: problems, results, and transferable methods.'
-            canonical=book['url']+'/'+source.removesuffix('index.html')
-            kind='article' if re.fullmatch(r'news/papers/(?:[0-9]{4}\.[0-9]+|quant-ph-[0-9]+)/index\.html',source) else 'website'
-            review='<a href="papers.html" aria-current="page">Review &amp; approve</a>' if source=='news/papers.html' else ''
-            stream='papers' if source=='news/papers/index.html' or source.startswith('news/papers/archive/') else ''
-            if 'class="breadcrumbs' not in body:body=site_crumbs(source,title)+body
-            outputs[source]=fill(TEMPLATES/'news-reader.html.in',dict(TITLE=esc(title),DESCRIPTION=esc(description),CANONICAL=canonical,
-                SOCIAL=social_meta(title,description,canonical,kind),ARTICLE_DATA=article_data(book['url'],papers_by_path.get(source),source,title,description),
-                ROBOTS='<meta name="robots" content="noindex">' if source in UNLISTED else '',UP=up,MATHJAX=mathjax,LOGO=site_logo('news-brand',up+'index.html'),
-                NAVIGATION=site_navigation(source,extra=review),SECTIONS=navigation,STREAM_NAV=stream_nav(source,stream),BODY=body,EMAIL=book['email']))
-            return
-        raise ValueError('Only news pages are built with this template: '+source)
-    render_news(ROOT, page, outputs, book['url'])
-    article_dates = render_editorial(ROOT, outputs, book, site_logo, social_meta, json_ld)
-    move_section_fronts(outputs, book['url'])
+    render_site(ROOT, outputs, book, site_logo, social_meta, json_ld)
     forward_to_components(outputs, book['url'])
     # One public-page inventory drives both maps, including standalone and nested pages.
     graph = render_site_graph(ROOT, outputs, book['url'], site_logo, site_navigation)
     listed = [node['id'] for node in graph['nodes'] if node['id'] not in UNLISTED and node['id'] not in components.forwards()]
     listed += list(components.pages())  # the component repositories' pages are part of the site
-    approved={name:paper['approved_on'] for name,paper in papers_by_path.items() if paper.get('approved_on')}
-    approved.update(article_dates)
+    # When each component page last changed, where its manifest says (an article's update, a paper's selection).
+    approved={name:p['lastmod'] for name,p in components.pages().items() if p.get('lastmod')}
     outputs['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+book['url']+'/'+p.removesuffix('index.html')+'</loc>'+(f'<lastmod>{approved[p]}</lastmod>' if p in approved else '')+'</url>' for p in dict.fromkeys(listed))+'</urlset>\n'
     # Chapter fragments under content/ are build inputs, not pages.
     outputs['robots.txt']='User-agent: *\nAllow: /\nDisallow: /content/\nSitemap: '+book['url']+'/sitemap.xml\n'
     return {name:(mark_generated(version_assets(name,source)) if name.endswith('.html') else source) for name,source in outputs.items()}
-
-# The quantum map is the site's interface: a section's front address opens the map with that section's layer on, and
-# the page that used to stand there moves beside it, in the same folder, as the section's plain list.
-SECTION_FRONTS={'news/index.html':('news/list.html','news','News')}
-UNLISTED|=set(SECTION_FRONTS)  # the old front addresses only forward to the map
-def move_section_fronts(outputs,url):
-    for front,(moved,layer,label) in SECTION_FRONTS.items():
-        page=outputs.pop(front,None)
-        if page is None:raise ValueError('Missing section front: '+front)
-        if moved:
-            old=url+'/'+front.removesuffix('index.html')
-            outputs[moved]=page.replace(f'href="{old}"',f'href="{url}/{moved}"').replace(f'content="{old}"',f'content="{url}/{moved}"')
-        target='../index.html#layers='+layer
-        outputs[front]=('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{label} | Quantum Research Center</title><meta name="robots" content="noindex"><link rel="canonical" href="{url}/">'
-            f'<meta http-equiv="refresh" content="0;url={target}"></head><body><main><h1>{label}</h1>'
-            +f'<p>This section is shown on the quantum map. <a href="{target}">Open the map at {label} →</a></p>'
-              f'<p><a href="{posixpath.basename(moved)}">{label} as a list</a></p></main></body></html>')
 
 def forward_to_components(outputs,url):
     # Pages that moved to a component repository (scripts/components.py): the old address forwards to the new one.
@@ -133,21 +91,6 @@ def json_ld(data):
     # Structured data for search engines; '</' is escaped so the JSON cannot close the script element.
     return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+'</script>'
 
-def site_data(url):
-    return json_ld({'@context':'https://schema.org','@type':'WebSite','name':'Quantum Research Center','url':url+'/',
-        'description':'Courses, research questions and selected papers in quantum science and quantum computing.',
-        'publisher':{'@type':'Organization','name':'Quantum Research Center','url':url+'/','logo':url+'/icons/icon.svg'}})
-
-def article_data(url,paper,source,title,description):
-    # A news page summarizes one arXiv paper; the paper itself is cited, not claimed.
-    if not paper: return ''
-    data={'@context':'https://schema.org','@type':'Article','headline':title[:110],'description':re.sub(r'\\[()\[\]]','',description or ''),
-        'url':url+'/'+source.removesuffix('index.html'),'datePublished':paper.get('approved_on'),'inLanguage':'en',
-        'publisher':{'@type':'Organization','name':'Quantum Research Center','url':url+'/'},
-        'citation':{'@type':'ScholarlyArticle','name':paper['title'],'url':'https://arxiv.org/abs/'+paper['id'],
-            'author':[{'@type':'Person','name':name.strip()} for name in paper['authors'].split(';')]}}
-    return json_ld({k:v for k,v in data.items() if v})
-
 def social_meta(title,description,url,kind):
     # Link previews (Open Graph / Twitter); TeX delimiters read badly in a preview card.
     text=re.sub(r'\\[()\[\]]','',description)
@@ -188,7 +131,7 @@ class Page(HTMLParser):
             self.refs.extend('#'+v for v in attrs.get(key,'').split())
 def check_output(output):
     pages={p:Page(s) for p,s in output.items() if p.endswith('.html')}
-    served=components.pages()  # pages of the component repositories, as their manifests list them
+    served=components.served()  # pages and files of the component repositories, as their manifests list them
     for name,page in pages.items():
         if page.headings!=1 or len(page.ids)!=len(set(page.ids)):raise ValueError('Invalid headings or IDs: '+name)
         for ref in page.refs:
@@ -248,20 +191,16 @@ def main():
             if not target.exists() or target.read_text()!=source:raise ValueError('Stale output: '+name)
         else:target.parent.mkdir(parents=True,exist_ok=True);target.write_text(source)
     if not args.check:record_generated(output)
-    for target in orphaned_news_pages(output):
+    for target in orphaned_pages(output):
         if args.check:raise ValueError('Withdrawn page still present: '+str(target.relative_to(ROOT)))
         remove_page(target)
     print(f"{sum(name.endswith('.html') for name in output)} HTML pages validated; all local links and page reachability pass.")
 
-def orphaned_news_pages(output):
-    # Only managed article/paper pages can be withdrawn; never remove hand-authored sections.
-    candidates = [p for pattern in ('*/index.html', 'papers/*/index.html') for p in (ROOT/'news').glob(pattern)
-                  if re.fullmatch(r'(?:[0-9]{4}\.[0-9]{4,5}|quant-ph-[0-9]{7})', p.parent.name)]
-    candidates.extend((ROOT/'news/articles').glob('*/index.html'))
-    candidates.extend((ROOT/'news/papers/archive').glob('*/index.html'))
-    candidates.extend((ROOT/'website-map/sections').glob('*.html'))  # one per site section; a retired section leaves one behind
-    return [p for p in candidates if str(p.relative_to(ROOT)) not in output
-            and GENERATED_NOTE in p.read_text()]
+def orphaned_pages(output):
+    # The site's own generated pages that a build no longer writes: one website-map page per site section, left behind
+    # when a section is retired. Component repositories remove their own withdrawn pages.
+    candidates = list((ROOT/'website-map/sections').glob('*.html'))
+    return [p for p in candidates if str(p.relative_to(ROOT)) not in output and GENERATED_NOTE in p.read_text()]
 
 def remove_page(target):
     target.unlink()

@@ -603,7 +603,6 @@ class ArgumentTests(unittest.TestCase):
             self.assertIn('<h2>Proved the same way</h2>', text)
 
     def test_cited_papers_reach_place_pages_and_paper_pages(self):
-        import importlib.util as iu
         m = qmap.load()
         a = next(a for a in m.arguments if a.get('papers') and any(m.places[u[0]].get('page') for u in a['uses']))
         pid = next(u[0] for u in a['uses'] if m.places[u[0]].get('page'))
@@ -616,18 +615,10 @@ class ArgumentTests(unittest.TestCase):
             qmap.build_place_pages(m, out)
             text = (out / 'places' / f'{pid}.html').read_text()
         self.assertIn(f'href="../../news/papers/{paper}/index.html"', text)
-        spec = iu.spec_from_file_location('paper_news', ROOT / 'scripts/paper_news.py')
-        news = iu.module_from_spec(spec)
-        spec.loader.exec_module(news)
-        data = news.load_papers(ROOT)
-        moves = news.map_moves(ROOT, data['papers'])
-        (mid, name, said, places, _), = [x for x in moves[(paper, k)] if x[1] == a['name']]
-        self.assertEqual(mid, a['id'])
-        self.assertEqual(said, step)
-        self.assertIn(f'../../../quantum-map/places/{pid}.html', [h for h, _, _ in places])
-        page = news.paper_page(next(p for p in data['papers'] if p['id'] == paper), None, None, moves)
-        self.assertIn('Same move on the map', page)
-        self.assertIn(f'/index.html#move={a["id"]}', page)
+        # The paper's own page shows the move too: the news repository builds it from the published moves.json,
+        # which carries the method number each paper uses (tested there).
+        published = next(x for x in qmap.move_index(m) if x['id'] == a['id'])
+        self.assertIn([paper, m.papers[paper]['title'], conclusion, step, k], published['papers'])
 
 
 class PlacePageTests(unittest.TestCase):

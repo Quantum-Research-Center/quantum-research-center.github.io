@@ -27,6 +27,11 @@ jobs:
           python-version: "3.13"
       - name: Install build dependencies
         run: python3 -m pip install -r requirements.txt
+      # The news, courses, research and tools change in their own repositories; read each one's current manifest, so the
+      # map shows what they publish. A manifest that fails its checks is not taken, and the committed copy is used.
+      - name: Refresh the component manifests from the live repositories
+        run: python3 scripts/components.py fetch
+        continue-on-error: true
       - name: Build the site
         run: python3 scripts/build_all.py --publish _site
       - name: Publish the organization's other repositories under /<repository>/

@@ -1,3 +1,0 @@
-# Optional production dependencies; the public site does not need these.
-Pillow>=10,<13
-imageio-ffmpeg>=0.6,<0.7

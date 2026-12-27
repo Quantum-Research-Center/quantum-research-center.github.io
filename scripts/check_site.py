@@ -68,7 +68,7 @@ def problems(root):
     found = []
     # A page served by a component repository (scripts/components.py) exists when its manifest lists it; a local
     # link to the checkout (components.py link) is not looked into, so the check is the same with or without one.
-    served = components.pages(ROOT)
+    served = components.served(ROOT)
     mounts = {m['mount'] for m in components.manifests(ROOT).values()}
     pages = {name: page for name, page in pages.items() if name.split('/')[0] not in mounts}
     def exists(target):

@@ -27,9 +27,10 @@ SITE = 'https://quantumresearch.center'
 COMPONENTS = {'software': {'mount': 'software', 'moved': {'tools/': 'tools/', 'games/': 'games/'},
                            'fronts': ('tools/index.html', 'tools/list.html', 'games/index.html')},
               'education': {'mount': 'education'},  # served at the address the courses always had
-              'research': {'mount': 'research', 'moved': {'references/': 'references/'}}}  # the bibliography moved under research/
+              'research': {'mount': 'research', 'moved': {'references/': 'references/'}},  # the bibliography moved under research/
+              'news': {'mount': 'news', 'moved': {'ai-problem-claims/': 'ai-problem-claims/'}}}  # the AI claims register moved under news/
 CONTRACT = 1
-KINDS = {'list', 'tool', 'game', 'course', 'chapter', 'page', 'category', 'question', 'theorem'}
+KINDS = {'list', 'tool', 'game', 'course', 'chapter', 'page', 'category', 'question', 'theorem', 'news', 'paper'}
 
 
 def manifests(root=ROOT):
@@ -45,6 +46,15 @@ def manifests(root=ROOT):
 def pages(root=ROOT):
     """Every page the components serve, as site paths (software/tools/x.html), with its manifest entry."""
     return {f'{m["mount"]}/{p["href"]}': p for m in manifests(root).values() for p in m['pages']}
+
+
+def served(root=ROOT):
+    """Every site path the components serve that a page may link: their pages, and the files their manifests list
+    (feeds, data) under 'files'."""
+    out = set(pages(root))
+    for m in manifests(root).values():
+        out |= {f'{m["mount"]}/{f}' for f in m.get('files', [])}
+    return out
 
 
 def fronts(root=ROOT):
@@ -132,8 +142,18 @@ def main():
         found += [f'{name}: no copy of its manifest; run python3 scripts/components.py fetch {name}' for name in COMPONENTS if name not in manifests()]
         print('\n'.join(found) or 'Every component manifest is well formed and names only places on the map.')
         sys.exit(1 if found else 0)
+    failed = []
     for name in names:
-        fetch(name) if args.command == 'fetch' else link(name)
+        if args.command == 'link':
+            link(name)
+            continue
+        try:  # each component on its own: one that fails keeps its committed copy, and the others are still read
+            fetch(name)
+        except (SystemExit, OSError, ValueError) as problem:
+            failed.append(name)
+            print(f'{name}: kept the committed copy ({problem})', file=sys.stderr)
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == '__main__':

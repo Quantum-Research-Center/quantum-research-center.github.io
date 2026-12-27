@@ -7,15 +7,12 @@ This document is for people who edit, build and publish the Quantum Research Cen
 
 Recurring updates follow written procedures, which an AI assistant can follow as well as a person:
 
-- [content/PAPERS.md](content/PAPERS.md): curating research papers, from fetching arXiv to approval.
-- [content/NEWS.md](content/NEWS.md): general-audience articles, the homepage selection, the AI claims feed and
-  the register of claims about open problems.
-- [content/DAILY-UPDATE.md](content/DAILY-UPDATE.md): the daily news update, which combines both and gates
-  publication on the site checks.
+- The news procedures live in the `news` repository: `content/PAPERS.md` (curating research papers, from fetching
+  arXiv to approval), `content/NEWS.md` (general-audience articles, the AI claims feed and the register of claims
+  about open problems), `content/DAILY-UPDATE.md` (the daily news update) and `content/VIDEO.md` (narrated article videos).
 - [content/quantummap.md](content/quantummap.md): the design of the quantum map, and
   [content/quantummap-daily.md](content/quantummap-daily.md): its daily growth procedure; its log is
   `content/quantum-map/LOG.md`.
-- [content/VIDEO.md](content/VIDEO.md): narrated article videos.
 - [conferences/README.md](conferences/README.md) and [companies/README.md](companies/README.md): the two
   directories and how their entries are verified.
 - [AGENTS.md](AGENTS.md): writing standards for all pages, and the rules for maths, site maps and figures.
@@ -63,20 +60,17 @@ a place as one stop.
 `python3 scripts/build.py` alone rebuilds the shared pages and maps, once the other builders have run.
 It refuses to overwrite generated pages that were edited by hand.
 
-Paper entries live in `content/papers/`, one file each. The paper list shows the latest 40; every paper also
-appears in a monthly archive at `news/papers/archive/<YYYY-MM>/`, and the list's search covers all of them.
-
 The tools and games live in their own repository, `software`, served at `/software/` (see its README).
 Components in their own repositories join the site through two files. The site publishes its frame, `assets/shell.json`,
-which holds the bar, footer, stylesheets and MathJax, written by `scripts/news_articles.py`. Each component publishes
+which holds the bar, footer, stylesheets and MathJax, written by `scripts/site_shell.py`. Each component publishes
 `qrc.json`, its pages and the map places each is about. The site keeps a copy of each manifest in `content/components/`.
-Refresh it with `python3 scripts/components.py fetch` after the component changes its pages or places. To preview a
+Refresh it with `python3 scripts/components.py fetch` after the component changes its pages or places; the deploy
+workflow does so before every build, so the live site follows what each component publishes. To preview a
 component inside the site, run `python3 scripts/components.py link`, which links the checkout beside this one in as its
 folder (git-ignored). The site's old addresses for moved pages forward to their new ones (`COMPONENTS` in
 `scripts/components.py`). Push the site before a component that needs a new frame, since the component's build reads
-the live `assets/shell.json`. The courses are in the `education` repository, served at `/education/` (see its README): each course has its own `build.py`, and the outlines reach the map's courses layer through that repository's manifest. News curation is
-described in `content/PAPERS.md`. General-audience articles and homepage selection are described in
-`content/NEWS.md`.
+the live `assets/shell.json`. The courses are in the `education` repository, served at `/education/` (see its README): each course has its own `build.py`, and the outlines reach the map's courses layer through that repository's manifest. Research is in the `research` repository and news in the `news` repository, each served at its old address
+(see their READMEs).
 
 Run every check and test with `sh scripts/check_all.sh` before pushing; install it once as the pre-push hook
 (`ln -s ../../scripts/check_all.sh .git/hooks/pre-push`) so a failing push never leaves the machine. GitHub Actions
@@ -118,9 +112,9 @@ named links and buttons, labelled form fields, unique ids, zoom allowed), and
 
 ## Shared templates
 
-Content is separate from presentation: `scripts/build.py` renders research pages,
-`scripts/news_articles.py` renders the homepage and public articles, and the course
-builders (in the `education` repository) render their reader layouts, from the templates in `scripts/templates/` and that repository's `templates/`. The site's builders use `scripts/site_navigation.py`; the component repositories take the same bar from `assets/shell.json`
+Content is separate from presentation: `scripts/site_shell.py` renders the site's own framed pages (companies,
+conferences) and publishes the frame, `quantum-map/build.py` renders the map and its place pages, and each component
+repository renders its own pages inside the frame. The site's builders use `scripts/site_navigation.py`; the component repositories take the same bar from `assets/shell.json`
 for **Home · News · Education · Research · Tools**, including relative links and the active
 section. `navigation.js` decorates utility buttons only; primary links retain their
 visible labels with or without JavaScript.

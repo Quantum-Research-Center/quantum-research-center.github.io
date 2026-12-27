@@ -26,6 +26,7 @@ import webbrowser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+NEWS = ROOT.parent / 'news'  # the news repository's checkout, beside this one
 OUT = ROOT / '.cache' / 'dashboard'
 CACHE = OUT / 'github.json'
 ORG = 'Quantum-Research-Center'
@@ -123,15 +124,15 @@ def newest(values):
 
 
 def routines():
-    papers = [load(f, {}) for f in glob.glob(str(ROOT / 'content/papers/*.json')) if not f.endswith('_collection.json')]
+    papers = [load(f, {}) for f in glob.glob(str(NEWS / 'content/papers/*.json')) if not f.endswith('_collection.json')]
     approved = newest(p.get('approved_on') for p in papers)
-    articles = [load(f, {}) for f in glob.glob(str(ROOT / 'content/news-articles/*.json'))]
+    articles = [load(f, {}) for f in glob.glob(str(NEWS / 'content/news-articles/*.json'))]
     log = (ROOT / 'content/quantum-map/LOG.md').read_text() if (ROOT / 'content/quantum-map/LOG.md').exists() else ''
     inbox = load(ROOT / 'content/arxiv-inbox.json', {})
     return [
         ('Papers approved', approved, f"{sum(p.get('approved_on') == approved for p in papers)} that day", 1),
-        ('AI claims reviewed', (load(ROOT / 'content/ai-claims.json', {}) or {}).get('reviewed_on'), '', 1),
-        ('AI lab watch checked', (load(ROOT / 'content/ai-lab-watch.json', {}) or {}).get('checked_on'), '', 1),
+        ('AI claims reviewed', (load(NEWS / 'content/ai-claims.json', {}) or {}).get('reviewed_on'), '', 1),
+        ('AI lab watch checked', (load(NEWS / 'content/ai-lab-watch.json', {}) or {}).get('checked_on'), '', 1),
         ('arXiv inbox fetched', newest([inbox.get('fetched_at')]), f"{len(inbox.get('papers', []))} papers", 1),
         ('News article published', newest(a.get('published') for a in articles), '', 7),
         ('Map growth logged', newest(re.findall(r'^## (\d{4}-\d{2}-\d{2})', log, re.M)), '', 2),
@@ -164,8 +165,8 @@ def content():
         per_field[field(p['id'])] = per_field.get(field(p['id']), 0) + 1
     return {
         'places': len(places), 'status': status, 'per_field': per_field, 'paged': sum(1 for p in places if p.get('page')),
-        'papers': len(glob.glob(str(ROOT / 'content/papers/*.json'))) - 1,
-        'articles': len(glob.glob(str(ROOT / 'content/news-articles/*.json'))),
+        'papers': len(glob.glob(str(NEWS / 'content/papers/*.json'))) - 1,
+        'articles': len(glob.glob(str(NEWS / 'content/news-articles/*.json'))),
         'research': len(list((ROOT / 'content/research').iterdir())) if (ROOT / 'content/research').exists() else 0,
         'courses': courses, 'catalog': catalog,
     }
