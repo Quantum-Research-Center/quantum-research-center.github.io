@@ -27,12 +27,12 @@ LEAD = ('<h1 id="landing-title">Quantum Research Center</h1>'
 # Each part: its anchor, heading, front page, the sentence that reads its figure, and the link below it. The figure is
 # drawn by assets/landing.js; the sentence is shown with it.
 SECTIONS = [
-    ('news', 'News', 'news/index.html', 'Every article and paper since <span data-since></span>, one point each by the day it '
-     'appeared and in the field of its topic; rings are articles, dots are papers.', 'All news'),
-    ('courses', 'Courses', 'education/index.html', 'Each course as its chapters in order, each chapter in the field of the topics '
-     'it teaches. The entry courses come first.', 'The courses and their prerequisites'),
-    ('research', 'Research', 'research/index.html', 'Open questions, each developed as a model, a worked calculation and an account '
-     'of what is established. Beside each, the papers and articles on its topics, week by week.', 'Every question, field by field'),
+    ('news', 'News', 'news/index.html', 'Results arrive faster than they are understood. The newest reports, each with the figure of '
+     'its result, and the papers read in full on the latest day, each marked with the field of its topic.', 'All news'),
+    ('courses', 'Courses', 'education/index.html', 'Understanding is built in an order. Each course follows the courses it builds '
+     'on; a dashed arrow marks one that helps without being required.', 'The courses and their prerequisites'),
+    ('research', 'Research', 'research/index.html', 'Each project begins with a question the theory raises and does not yet '
+     'answer: what quantum theory assumes and forbids, what quantum systems can do, and what lies beyond the theory.', 'All research'),
     ('tools', 'Tools', 'software/index.html', 'Models to set and watch, each shown by its own drawing.', 'Tools and games'),
 ]
 

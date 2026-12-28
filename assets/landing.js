@@ -1,6 +1,7 @@
 /* The landing page (scripts/landing.py), drawn in the reader's browser from the files the site's parts publish when
    they deploy (<mount>/part.json, read through navigation.js): first the sky, every place of the quantum map where the
-   map draws it, with what the site holds there; then a figure for each of the four other parts. Nothing of the parts
+   map draws it, with what the site holds there; then a figure for each of the four other parts: the newest articles by their banners and the latest papers, the
+   courses' map of learning paths, the projects by the figures of their central ideas, and the tools by their drawings. Nothing of the parts
    is built into the page, so a part's deploy reaches it without a build of the site.
 
    Point at a place to read, beside the sky, what the site holds there and the places it belongs to; a click opens the
@@ -19,12 +20,11 @@
   const DAY = 864e5;
   const dayOf = s => Math.round(Date.parse(String(s).slice(0, 10) + 'T00:00:00Z') / DAY);
   const longDate = d => new Date(d * DAY).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
-  const monthOf = d => new Date(d * DAY).toLocaleDateString('en-GB', {month: 'long', timeZone: 'UTC'});
 
-  // Titles may hold TeX (\( … \)): MathJax is loaded the first time one is inserted, and typesets what is inserted later.
+  // Titles may hold TeX (\( … \)), and figures TeX labels (data-tex, data-math): MathJax is loaded the first time one is inserted, and typesets what is inserted later.
   let mathjax = null;
   function typeset(node) {
-    if (!node || !/\\[([]/.test(node.textContent)) return;
+    if (!node || !(/\\[([]/.test(node.textContent) || node.querySelector('svg text[data-tex], svg text[data-math]'))) return;
     if (window.MathJax && MathJax.typesetPromise && MathJax.startup && MathJax.startup.promise) {
       MathJax.startup.promise.then(() => MathJax.typesetPromise([node])).catch(() => {});
       return;
@@ -210,100 +210,72 @@
   }
 
   // The four parts' figures ----------------------------------------------------------------------------------------
-  const WEEKS = 13, DAY_W = 7, DOT = 6.2, NEWEST = 6;
+  const ARTICLES = 3, PAPERS = 6;
   const slot = name => document.querySelector(`.lp-slot[data-part="${name}"]`);
   const show = (name, html) => {
     const s = slot(name);
-    if (!s || !html) return;
+    if (!s || !html) return null;
     s.innerHTML = html;
     s.closest('.landing-part').querySelector('.landing-sentence').hidden = false;
     typeset(s);
+    return s;
+  };
+  // A part's own stylesheet, for a drawing the part publishes (its address carries the part's content stamp).
+  const partCss = (name, href) => {
+    if (!href || document.querySelector(`link[data-part-css="${name}"]`)) return;
+    const link = el('link', {rel: 'stylesheet', href});
+    link.dataset.partCss = name;
+    document.head.append(link);
   };
 
-  // The weeks the news figure covers: the last WEEKS weeks, or from the first item if the news is younger than that.
-  function newsWindow(news) {
-    const dated = ((news && news.pages) || []).filter(p => (p[2] === 'Article' || p[2] === 'Paper') && /^\d{4}-\d\d-\d\d/.test(p[3]))
-      .map(p => ({p, d: dayOf(p[3])})).sort((a, b) => a.d - b.d || (a.p[1] < b.p[1] ? -1 : 1));
-    if (!dated.length) return null;
-    const last = dated[dated.length - 1].d;
-    return {dated, last, first: Math.max(last - WEEKS * 7 + 1, dated[0].d)};
+  // The newest articles, each led by its banner, taken from the article's own page; then the papers of the newest day,
+  // each marked with the field of its topics.
+  function newsFigure(F, news) {
+    const pages = (news && news.pages) || [];
+    const dated = kind => pages.filter(p => p[2] === kind && /^\d{4}-\d\d-\d\d/.test(p[3]));
+    const articles = dated('Article').slice(0, ARTICLES), papers = dated('Paper');
+    if (!articles.length && !papers.length) return '';
+    const day = papers.length ? papers[0][3].slice(0, 10) : '';
+    const latest = papers.filter(p => p[3].slice(0, 10) === day).slice(0, PAPERS);
+    const cards = articles.map(p => `<li><a href="${esc(p[1])}"><span class="lp-banner article-figure" data-page="${esc(p[1])}"></span>`
+      + `<span class="lp-date">${longDate(dayOf(p[3]))}</span><span class="lp-title">${esc(p[0])}</span></a></li>`).join('');
+    const list = latest.map(p => `<li class="with-dot"><span class="dot" style="background:${F.colour(F.most(p[4]))}"></span>`
+      + `<a href="${esc(p[1])}">${esc(p[0])}</a></li>`).join('');
+    return `<div class="lp-news-grid"><div><h3>Articles</h3><ol class="lp-articles">${cards}</ol></div>`
+      + (list ? `<div><h3>Papers read on ${longDate(dayOf(day))}</h3><ul class="landing-items">${list}</ul></div>` : '') + '</div>';
   }
 
-  // One point per article or paper: its day across, stacked up from the axis; articles as rings, papers as dots; each
-  // in the field of its first topic.
-  function newsFigure(F, win) {
-    const {dated, first, last} = win, span = last - first + 1;
-    const days = new Map();
-    for (const it of dated) if (it.d >= first) days.set(it.d, [...(days.get(it.d) || []), it.p]);
-    const tallest = Math.max(...[...days.values()].map(v => v.length));
-    const width = span * DAY_W + 8, height = Math.round(tallest * DOT + 34), base = tallest * DOT + 10;
-    let marks = '';
-    for (const [d, items] of [...days].sort((a, b) => a[0] - b[0])) {
-      const x = (d - first) * DAY_W + DAY_W / 2 + 4;
-      items.sort((a, b) => (a[2] !== 'Article') - (b[2] !== 'Article') || (a[1] < b[1] ? -1 : 1)).forEach((p, i) => {
-        const y = base - DOT / 2 - i * DOT, colour = F.colour(F.first(p[4]));
-        const shape = p[2] === 'Article'
-          ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.3" fill="none" stroke="${colour}" stroke-width="1.4"/>`
-          : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="${colour}"/>`;
-        marks += `<a href="${esc(p[1])}">${shape}<title>${esc(p[0])} (${p[2]}, ${longDate(d)})</title></a>`;
-      });
+  // Each banner is drawn in its article's page (news/scripts/draw_banners.py); the figure borrows it from there.
+  function banners(root) {
+    for (const span of (root ? root.querySelectorAll('.lp-banner[data-page]') : [])) {
+      fetch(span.dataset.page).then(r => r.ok ? r.text() : '').then(text => {
+        const svg = text && new DOMParser().parseFromString(text, 'text/html').querySelector('.article-banner svg');
+        if (svg) span.replaceChildren(document.importNode(svg, true)); else span.remove();
+      }).catch(() => span.remove());
     }
-    let ticks = '';
-    for (let n = 0; n < span; n++) {
-      const date = new Date((first + n) * DAY);
-      if (date.getUTCDate() === 1 || (n === 0 && date.getUTCDate() < 20)) {   // a month where it starts, or at the start if there is room
-        const x = n * DAY_W + 4;
-        ticks += `<line class="lp-tick" x1="${x}" x2="${x}" y1="${base}" y2="${base + 5}"/><text class="lp-axis" x="${x + 2}" y="${base + 17}">${monthOf(first + n)}</text>`;
-      }
-    }
-    const svg = `<svg class="lp-news" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="lp-news-title">`
-      + `<title id="lp-news-title">Articles and papers from ${longDate(first)} to ${longDate(last)}, one point each by day, in the field of the topic each concerns</title>`
-      + `<line class="lp-base" x1="0" x2="${width}" y1="${base}" y2="${base}"/>${ticks}${marks}</svg>`;
-    const newest = dated.slice(-NEWEST).reverse().map(({p, d}) =>
-      `<li><a href="${esc(p[1])}">${esc(p[0])}</a><span>${p[2]} · ${longDate(d)}</span></li>`).join('');
-    document.querySelectorAll('[data-since]').forEach(s => { s.textContent = longDate(first); });
-    return `<div class="lp-news-grid"><figure class="lp-figure">${svg}</figure><div><h3>Newest</h3><ul class="landing-items">${newest}</ul></div></div>`;
   }
 
-  // Each course as its chapters in order, a block per chapter in the field most of its topics belong to.
-  function courseFigure(F, education) {
-    const courses = (education && education.courses) || [];
-    if (!courses.length) return '';
-    const row = ([title, path, , chapters]) => `<li><a class="lp-course" href="${esc(path)}">${esc(title)}</a><span class="lp-chapters">`
-      + chapters.map(([n, name, href, ids]) => `<a class="lp-chapter" href="${esc(href)}" style="--c:${F.colour(F.most(ids))}" title="${esc(n)}. ${esc(name)}">`
-        + `<span class="visually-hidden">${esc(n)}. ${esc(name)}</span></a>`).join('') + '</span></li>';
-    const entry = courses.filter(c => c[2] === 'basics'), rest = courses.filter(c => c[2] !== 'basics');
-    return `<div class="lp-courses"><h3>Entry courses</h3><ol>${entry.map(row).join('')}</ol><h3>Advanced courses</h3><ol>${rest.map(row).join('')}</ol></div>`;
+  // The courses as the courses' front page maps them: each course after the courses it builds on.
+  function courseFigure(education) {
+    if (!education || !education.figure) return '';
+    partCss('education', education.css);
+    return `<div class="lp-course-map">${education.figure}</div>`;
   }
 
-  // Each open question with the papers and articles on its topics, week by week over the news figure's weeks.
-  function researchFigure(F, research, win) {
-    const questions = ((research && research.pages) || []).filter(p => p[2] === 'Research question');
-    if (!questions.length) return '';
-    const weeks = win ? Math.floor((win.last - win.first) / 7) + 1 : 0;
-    const counts = questions.map(q => {
-      const mine = new Set(q[4] || []), weekly = new Array(weeks).fill(0);
-      if (win) for (const {p, d} of win.dated) if (d >= win.first && (p[4] || []).some(id => mine.has(id))) weekly[Math.floor((d - win.first) / 7)]++;
-      return weekly;
-    });
-    const top = Math.max(1, ...counts.flat());
-    return '<ol class="lp-questions">' + questions.map((q, j) => {
-      const weekly = counts[j], total = weekly.reduce((a, b) => a + b, 0);
-      const bars = weekly.map((n, i) => { const hgt = Math.max(1.2, 22 * n / top).toFixed(1);
-        return `<rect x="${i * 8}" y="${(24 - hgt).toFixed(1)}" width="6" height="${hgt}"${n ? '' : ' class="lp-zero"'}/>`; }).join('');
-      const chart = weeks ? `<svg class="lp-weeks" viewBox="0 0 ${weeks * 8 - 2} 24" role="img" aria-label="${total} papers and articles on its topics in the last ${weeks} weeks">${bars}</svg><span class="lp-total">${total}</span>` : '';
-      return `<li style="--c:${F.colour(F.most(q[4]))}"><a href="${esc(q[1])}">${esc(q[0])}</a>${chart}</li>`;
-    }).join('') + '</ol>';
+  // The Center's projects, theme by theme, each by the figure of its central idea and its objective.
+  function researchFigure(research) {
+    const themes = (research && research.projects) || [];
+    if (!themes.length) return '';
+    partCss('research', research.css);
+    return themes.map(([theme, projects]) => `<section class="lp-theme"><h3>${esc(theme)}</h3><ol class="lp-projects">`
+      + projects.map(([title, href, objective, figure]) => `<li><a href="${esc(href)}">${figure}<span class="lp-project">${esc(title)}</span></a>`
+        + `<p>${esc(objective)}</p></li>`).join('') + '</ol></section>').join('');
   }
 
   // Each tool by its own drawing, as the Tools page shows it (styled by the software part's stylesheet); a game by name.
   function toolFigure(software) {
     if (!software || !software.pages) return '';
-    if (software.css && !document.querySelector('link[data-part-css="software"]')) {
-      const link = el('link', {rel: 'stylesheet', href: software.css});
-      link.dataset.partCss = 'software';
-      document.head.append(link);
-    }
+    partCss('software', software.css);
     const figures = software.figures || {};
     const items = software.pages.filter(p => p[2] === 'Tool' || p[2] === 'Game');
     const tiles = items.filter(p => figures[p[1]]).map(p => `<li><a href="${esc(p[1])}"><span class="tool-preview">${figures[p[1]][1]}</span>`
@@ -330,10 +302,9 @@
     const current = still.length === live.length && still.every(id => id in F.places);
     const sky = current || drawSky(F) ? interact(F, frame.querySelector('svg.sky'), null) : null;
     const [education, news, research, software] = await Promise.all(['education', 'news', 'research', 'software'].map(get));
-    const win = newsWindow(news);
-    if (win) show('news', newsFigure(F, win));
-    show('courses', courseFigure(F, education));
-    show('research', researchFigure(F, research, win));
+    banners(show('news', newsFigure(F, news)));
+    show('courses', courseFigure(education));
+    show('research', researchFigure(research));
     show('tools', toolFigure(software));
     if (sky) sky.hold(holdings(F, {c: education, n: news, r: research, t: software}));
   });

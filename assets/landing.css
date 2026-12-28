@@ -81,29 +81,25 @@ html[data-theme=dark] .sky-places a:is(.l2,.l3) circle:not(.sky-new){filter:drop
 .lp-key{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:8px 0 0;padding:0;font:13px/1.4 var(--sans);color:var(--ink-soft)}
 .lp-key li{display:inline-flex;align-items:center;gap:7px}
 .lp-key .dot{width:9px;height:9px;border-radius:50%}
-.lp-news-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:24px 40px;align-items:start}
+.lp-news-grid{display:grid;gap:28px}
+.lp-news-grid .landing-items{columns:2;column-gap:40px}
+.lp-news-grid .landing-items li{break-inside:avoid}
 .lp-figure{margin:0}
-.lp-news{display:block;width:100%;height:auto}
-.lp-news a:hover circle{stroke:var(--heading);stroke-width:1.6}
-.lp-base{stroke:var(--line-strong);stroke-width:1}
-.lp-tick{stroke:var(--line-strong);stroke-width:1}
-.lp-axis{font:10px/1 var(--sans);fill:var(--muted)}
-.lp-courses ol{list-style:none;margin:0 0 18px;padding:0}
-.lp-courses li{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 16px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
-.lp-course{font:14.5px/1.35 var(--sans);color:var(--ink);text-decoration:none}
-.lp-course:hover{color:var(--blue-strong);text-decoration:underline}
-.lp-chapters{display:flex;flex-wrap:wrap;gap:3px}
-.lp-chapter{display:block;width:18px;height:18px;border-radius:3px;background:var(--c)}
-.lp-chapter:hover,.lp-chapter:focus-visible{outline:2px solid var(--heading);outline-offset:1px}
-.lp-questions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.lp-questions li{display:grid;grid-template-columns:minmax(0,1fr) 104px 2.2em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);
-  border-left:3px solid var(--c);padding-left:10px}
-.lp-questions a{font:14.5px/1.35 var(--sans);color:var(--ink);text-decoration:none}
-.lp-questions a:hover{color:var(--blue-strong);text-decoration:underline}
-.lp-weeks{display:block;width:104px;height:24px}
-.lp-weeks rect{fill:var(--c)}
-.lp-weeks rect.lp-zero{fill:var(--line-strong)}
-.lp-total{font:600 13px/1 var(--sans);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.lp-articles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.lp-articles a{display:block;color:var(--ink);text-decoration:none}
+.lp-articles a:hover .lp-title{color:var(--blue-strong);text-decoration:underline}
+.lp-banner{display:block;margin:0 0 10px;aspect-ratio:3}
+.lp-banner svg{display:block;width:100%;height:100%}
+.lp-date{display:block;font:12.5px/1.4 var(--sans);color:var(--muted)}
+.lp-title{display:block;font:15px/1.4 var(--sans)}
+.lp-course-map{overflow-x:auto}
+.lp-theme{margin:0 0 28px}
+.lp-projects{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.lp-projects a{display:block;color:var(--ink);text-decoration:none}
+.lp-projects a:hover .lp-project{color:var(--blue-strong);text-decoration:underline}
+.lp-projects .project-figure figcaption{display:none}
+.lp-project{display:block;margin:10px 0 4px;font:600 15px/1.35 var(--sans)}
+.lp-projects p{margin:0;font:14px/1.5 var(--sans);color:var(--ink-soft)}
 .lp-tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .lp-tools a{display:block;color:var(--ink);text-decoration:none}
 .lp-tools a:hover .lp-tool{color:var(--blue-strong);text-decoration:underline}
@@ -113,10 +109,9 @@ html[data-theme=dark] .sky-places a:is(.l2,.l3) circle:not(.sky-new){filter:drop
 .lp-others{list-style:none;margin:16px 0 0;padding:0;font:14.5px/1.4 var(--sans)}
 .lp-others span{color:var(--muted);font-size:12.5px}
 @media(max-width:900px){
-  .lp-news-grid{grid-template-columns:1fr}
-  .lp-questions{grid-template-columns:1fr}
+  .lp-news-grid .landing-items{columns:1}
+  .lp-articles,.lp-projects{grid-template-columns:1fr}
   .lp-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
-  .lp-courses li{grid-template-columns:1fr}
 }
