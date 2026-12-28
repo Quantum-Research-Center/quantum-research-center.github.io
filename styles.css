@@ -675,8 +675,8 @@ html[data-theme=dark] body.ebook .book-section pre{background:var(--surface);bor
 .site-nav:has(.icon-nav){gap:10px}.news-toolbar nav:has(.icon-nav){gap:10px}
 @media(prefers-reduced-motion:reduce){.icon-nav svg,.icon-nav .icon-detail,.icon-nav .icon-orbit{animation:none!important;transition:none!important;transform:none!important}.icon-nav,.nav-tooltip{transition:none!important}}
 @media print{.nav-tooltip{display:none}}
-.reading-tools button.icon-nav,.theme-toggle.icon-nav,#search-close.icon-nav{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:10px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer;overflow:visible}
-.reading-tools button.icon-nav:hover,.theme-toggle.icon-nav:hover,#search-close.icon-nav:hover{background:var(--hover);color:var(--blue)}
+.reading-tools button.icon-nav,.theme-toggle.icon-nav,.bar-search.icon-nav,#search-close.icon-nav{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:10px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer;overflow:visible}
+.reading-tools button.icon-nav:hover,.theme-toggle.icon-nav:hover,.bar-search.icon-nav:hover,#search-close.icon-nav:hover{background:var(--hover);color:var(--blue)}
 .icon-sun{display:none;transform-origin:12px 12px}
 [data-theme=dark] .icon-sun{display:block}
 [data-theme=dark] .icon-moon{display:none}
