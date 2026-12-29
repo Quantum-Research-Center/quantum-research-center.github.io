@@ -4,8 +4,11 @@ shows at once, without JavaScript, and when the page is opened as a file.
 It is drawn from the site's copy of the map's manifest (content/components/map.json: each place's position, field, zoom
 and parent), which changes only when the copy is refreshed (python3 scripts/components.py fetch map); the map's shape
 changes rarely. In the reader's browser assets/landing.js reads the live map (map/part.json) and the other parts and
-adds what changes often: brightness, rings, the reading beside the figure and the part buttons. If the live map has
-other places than the copy, it redraws the sky from the live map, so a stale copy is never shown for long.
+adds what changes often: brightness, rings, the reading beside the figure and the part buttons. It always redraws the
+sky from the live map, so this copy is shown only until the live map is in, or when it cannot be read.
+
+Each mark leads to its place on the map; landing.js points it instead at the course section that teaches the place, or
+the research question on it, where the site has one.
 
 The drawing matches drawSky in assets/landing.js mark for mark; change both together.
 """
@@ -63,7 +66,7 @@ def build(manifest):
     for pid in sorted(places, key=lambda q: (-places[q].get('minzoom', 8), q)):
         p = places[pid]
         cx, cy = xy(p['pos'])
-        marks += (f'<a href="map/places/{esc(pid)}.html" tabindex="-1" class="l1 f{field[pid]}"><circle cx="{cx}" cy="{cy}" '
+        marks += (f'<a href="map/index.html#place={esc(pid)}" tabindex="-1" class="l1 f{field[pid]}"><circle cx="{cx}" cy="{cy}" '
                   f'r="{radius(p.get("minzoom", 8))}"/><title>{esc(p["title"])}</title></a>')
     labels = ''
     for i, f in enumerate(fields):

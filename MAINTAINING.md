@@ -50,8 +50,8 @@ The parts share published files and nothing else:
   - the six fields in the frame, and the landing page's still sky (`scripts/sky.py`), from the map's copy.
 
   The copies change only when you refresh them: `python3 scripts/components.py fetch` reads them from the checkouts
-  beside this one. Refresh the map's copy, and push, when the fields or the places change; until then the landing page
-  redraws the sky from the live map in the reader's browser. The not-found page, `404.html`, sends an address
+  beside this one. Refresh the map's copy, and push, when the fields or the places change; the landing page needs
+  no refresh, since it always redraws the sky from the live map in the reader's browser. The not-found page, `404.html`, sends an address
   that moved on to its new one from the fixed rules in `COMPONENTS`.
 - **The map's data**, `map/data/places.json` and `map/moves.json`, which the other parts read for their place links
   and proof moves.
@@ -139,7 +139,8 @@ token palette against WCAG AA contrast in both themes.
 
 This repository's own pages are few: the landing page (`scripts/landing.py`: the statement and the sky, every place
 of the map where the map draws it, built in still by `scripts/sky.py` from the map's copy; `assets/landing.js` then
-adds from the parts' `part.json` what the site holds at each place and the four parts' figures; without JavaScript it
+adds from the parts' `part.json` what the site holds at each place and the four parts' figures, and
+points each place at the course section that teaches it, else the research question on it, else the map; without JavaScript it
 shows the statement, the still sky and a link to each part), companies and conferences (`scripts/companies.py`, `scripts/conferences.py`), and the
 entanglement frontier (`frontiers/build.py`). A new kind of output needs a rule in `.gitignore`; the pre-push check
 fails if a build leaves anything uncommitted. The website map (`website-map/`) lists this site's pages and each part

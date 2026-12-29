@@ -7,7 +7,7 @@ each part publishes part.json at <mount>/part.json when it deploys (its pages an
 menu, and what its figure needs), and assets/landing.js adds to the sky what the site holds at each place and draws
 the four figures. A new article, course section, question or tool therefore reaches this page as soon as its part's
 deploy finishes, without a build of the site. Without JavaScript the page shows the statement, the still sky (each
-place a link to its page) and a link to each part.
+place a link to it on the map) and a link to each part.
 
 The map was the landing page until 2026-12-27; an old address with a map view in its fragment (#place=…, #dir=…,
 #layers=…) is sent on to the map.

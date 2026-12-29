@@ -5,7 +5,8 @@
    is built into the page, so a part's deploy reaches it without a build of the site.
 
    Point at a place to read, beside the sky, what the site holds there and the places it belongs to; a click opens the
-   place (on a touch screen the first tap reads it, the second opens it); a part's button shows only the places it
+   course section that teaches it, else the research question on it, else the place on the map (on a touch screen the
+   first tap reads it, the second opens it); a part's button shows only the places it
    concerns. A place is brighter the more of the site concerns it; the places of the newest articles and papers carry
    a ring. Every mark is a link. */
 (() => {
@@ -66,6 +67,8 @@
   const radius = z => z <= 2 ? 4.6 : z <= 4 ? 3.2 : z <= 6 ? 2.4 : 1.8;   // the map's broadest places, largest
   const level = n => !n ? 0 : n <= 2 ? 1 : n <= 7 ? 2 : 3;
 
+  const onMap = id => `map/index.html#place=${esc(id)}`;
+
   function drawSky(F) {
     const P = F.places, ids = Object.keys(P);
     if (!ids.length || !F.list.length) return false;
@@ -88,7 +91,7 @@
     const order = ids.slice().sort((a, b) => P[b][5] - P[a][5] || (a < b ? -1 : 1));
     const marks = order.map(id => {
       const [title, f, , x, y, z] = P[id], [cx, cy] = xy(x, y);
-      return `<a href="map/places/${esc(id)}.html" tabindex="-1" class="l1 f${f}"><circle cx="${cx}" cy="${cy}" r="${radius(z)}"/><title>${esc(title)}</title></a>`;
+      return `<a href="${onMap(id)}" tabindex="-1" class="l1 f${f}"><circle cx="${cx}" cy="${cy}" r="${radius(z)}"/><title>${esc(title)}</title></a>`;
     }).join('');
     const labels = F.list.map(([id, name, , x, y], i) => {
       let [cx, cy] = xy(x, y);
@@ -105,19 +108,51 @@
     return true;
   }
 
-  // What the site holds at each place: course sections, articles and papers (newest first), questions, tools.
+  // Where a place's mark leads: the course page that teaches it, else the research question on it, else (null) the map.
+  // Of several course pages, the one whose title is the place's name, then one whose title holds the name, then a
+  // section before a chapter before a whole course, then an introductory course before an advanced one, in the order the
+  // courses are published.
+  const COURSE = ['Course section', 'Chapter', 'Course'];
+  const words = s => ` ${String(s).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(w => w.replace(/s$/, '')).join(' ')} `;
+  function destinations(F, got) {
+    const best = {};
+    const folder = path => path.split('/').slice(0, 2).join('/');
+    const listed = ((got.c && got.c.courses) || []).map((c, i) => [folder(c[1]), (c[2] === 'basics' ? 0 : 0.5) + i / 1000]);
+    const order = new Map(listed);
+    const offer = (id, rank, page) => { if (F.places[id] && (!best[id] || rank < best[id].rank)) best[id] = {rank, page}; };
+    for (const page of (got.c && got.c.pages) || []) {
+      const kind = COURSE.indexOf(page[2]);
+      if (kind < 0) continue;
+      const title = words(page[0]);
+      for (const id of page[4] || []) {
+        if (!F.places[id]) continue;
+        const name = words(F.places[id][0]);
+        offer(id, (title === name ? 0 : title.includes(name) ? 10 : 20) + kind + (order.get(folder(page[1])) ?? 0.9), page);
+      }
+    }
+    for (const page of (got.r && got.r.pages) || []) if (page[2] === 'Research question') for (const id of page[4] || []) offer(id, 100, page);
+    return Object.fromEntries(Object.entries(best).map(([id, b]) => [id, b.page]));
+  }
+
+  // What the site holds at each place: course sections (a chapter or course where none of its sections names the place),
+  // articles and papers (newest first), questions, tools.
   function holdings(F, got) {
     const items = {};
-    const keep = {c: k => k === 'Course section', n: k => k === 'Article' || k === 'Paper', r: k => k === 'Research question', t: k => k === 'Tool' || k === 'Game'};
-    const note = {c: (k, c) => c, n: (k, c) => `${k} · ${c}`, r: () => 'Research question', t: k => k === 'Game' ? 'Game' : 'Interactive model'};
+    const keep = {c: k => COURSE.includes(k), n: k => k === 'Article' || k === 'Paper', r: k => k === 'Research question', t: k => k === 'Tool' || k === 'Game'};
+    const note = {c: (k, c) => k === 'Course section' ? c : [k, c].filter(Boolean).join(' · '), n: (k, c) => `${k} · ${c}`, r: () => 'Research question', t: k => k === 'Game' ? 'Game' : 'Interactive model'};
     for (const [k, data] of Object.entries(got)) {
-      for (const [title, path, kind, context, ids] of (data && data.pages) || []) {
-        if (!keep[k](kind)) continue;
-        for (const id of ids || []) if (F.places[id] || id in F.at) (items[id] = items[id] || []).push([k, title, path, note[k](kind, context)]);
+      const pages = ((data && data.pages) || []).filter(p => keep[k](p[2]));
+      // A chapter or course comes after its sections, and is left out where one of them already names the place.
+      const course = path => path.split('/').slice(0, 2).join('/'), named = new Set();
+      if (k === 'c') pages.sort((a, b) => COURSE.indexOf(a[2]) - COURSE.indexOf(b[2]));
+      for (const [title, path, kind, context, ids] of pages) {
+        const fresh = (ids || []).filter(id => k !== 'c' || kind === 'Course section' || !named.has(`${id} ${course(path)}`));
+        if (k === 'c') for (const id of ids || []) named.add(`${id} ${course(path)}`);
+        for (const id of fresh) if (F.places[id] || id in F.at) (items[id] = items[id] || []).push([k, title, path, note[k](kind, context)]);
       }
     }
     const newest = new Set(((got.n && got.n.pages) || []).filter(p => keep.n(p[2])).slice(0, RINGS).flatMap(p => p[4] || []));
-    return {items, newest};
+    return {items, newest, opens: destinations(F, got)};
   }
 
   function interact(F, svg, held) {
@@ -126,7 +161,7 @@
     const info = id => F.places[id] || (id in F.at ? [F.list[F.at[id]][1], F.at[id], null] : null);
     const points = [...svg.querySelectorAll('.sky-places a')].map(a => {
       const c = a.querySelector('circle:not(.sky-new)');
-      return {a, id: a.getAttribute('href').replace(/^.*\/|\.html$/g, ''), x: +c.getAttribute('cx'), y: +c.getAttribute('cy')};
+      return {a, id: a.getAttribute('href').replace(/^.*#place=/, ''), x: +c.getAttribute('cx'), y: +c.getAttribute('cy')};
     });
     const byId = Object.fromEntries(points.map(p => [p.id, p]));
     const trail = document.createElementNS(NS, 'path');
@@ -160,13 +195,20 @@
         if (!mine.length) return null;
         const list = el('ul', {}, ...mine.slice(0, SHOWN).map(([, title, href, note]) =>
           el('li', {}, el('a', {href, textContent: title}), el('small', {textContent: note}))));
-        const more = mine.length > SHOWN ? [el('p', {className: 'sky-count', textContent: `and ${mine.length - SHOWN} more on the place's page`})] : [];
+        const more = mine.length > SHOWN ? [el('p', {className: 'sky-count', textContent: `and ${mine.length - SHOWN} more`})] : [];
         return el('section', {}, el('h3', {textContent: name}), list, ...more);
       }).filter(Boolean);
+      // Where a click leads, said before it is made.
+      const page = held && held.opens[target.id];
+      const opens = page ? [el('p', {className: 'sky-count sky-opens'}, 'Opens ', el('a', {href: page[1], textContent: page[0]}),
+        ` (${page[2] === 'Research question' ? 'research question' : page[2] === 'Course section' ? page[3] : page[2].toLowerCase()}) · `,
+        el('a', {href: `map/index.html#place=${target.id}`, textContent: 'See it on the map'}))]
+        : held ? [el('p', {className: 'sky-count sky-opens', textContent: 'Opens on the map'})] : [];
       const up = chain.slice(1).reverse().map(id => info(id)[0]);
       reading.replaceChildren(
         el('p', {className: 'sky-where'}, el('i', {className: 'dot', style: `background:var(${colour})`}), [fieldName, ...up].join(' › ')),
         el('h2', {}, el('a', {href: target.a.getAttribute('href'), textContent: place[0]})),
+        ...opens,
         ...(groups.length ? groups : held ? [el('p', {className: 'sky-none', textContent: 'No course, article, research question or tool concerns this place yet.'})] : []));
       typeset(reading);
     }
@@ -185,6 +227,7 @@
         for (const p of points) {
           const mine = held.items[p.id] || [];
           p.a.setAttribute('class', `l${level(mine.length)} ${p.a.getAttribute('class').split(' ').find(c => /^f\d+$/.test(c))}${p === current ? ' is-on' : ''}`);
+          if (held.opens[p.id]) p.a.setAttribute('href', held.opens[p.id][1]);
           p.a.dataset.k = [...new Set(mine.map(i => i[0]))].sort().join('');
           if (held.newest.has(p.id)) {
             const c = p.a.querySelector('circle'), ring = document.createElementNS(NS, 'circle');
@@ -295,12 +338,9 @@
         el('li', {}, el('span', {className: 'dot', style: 'background:var(--muted)'}), 'No topic on the map yet'));
       key.hidden = false;
     }
-    // The page holds the map's shape, built in still from the site's copy of the map (scripts/sky.py); it is redrawn
-    // only when the live map has other places than that copy.
-    const still = [...frame.querySelectorAll('.sky-places a')].map(a => a.getAttribute('href').replace(/^.*\/|\.html$/g, ''));
-    const live = Object.keys(F.places);
-    const current = still.length === live.length && still.every(id => id in F.places);
-    const sky = current || drawSky(F) ? interact(F, frame.querySelector('svg.sky'), null) : null;
+    // The page holds the map's shape, built in still from the site's copy of the map (scripts/sky.py), so it shows at
+    // once; the live map always replaces it, so a place added, renamed, moved or put elsewhere is never shown as it was.
+    const sky = drawSky(F) ? interact(F, frame.querySelector('svg.sky'), null) : null;
     const [education, news, research, software] = await Promise.all(['education', 'news', 'research', 'software'].map(get));
     banners(show('news', newsFigure(F, news)));
     show('courses', courseFigure(education));

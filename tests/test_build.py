@@ -37,10 +37,10 @@ class Landing(unittest.TestCase):
         self.assertIn('data-sky',landing)
         for part in ('news','courses','research','tools'):self.assertIn(f'data-part="{part}"',landing)
         self.assertNotIn('software/tools/',landing)  # nothing of a part's files linked from the page
-        # Only the map's shape is built in (scripts/sky.py): every place of the site's copy, each a link to its page.
+        # Only the map's shape is built in (scripts/sky.py): every place of the site's copy, each a link to it on the map.
         places=[p for p in builder.components.manifests()['map']['pages'] if p['kind']=='place']
         figure=landing[landing.index('<svg class="sky"'):landing.index('</svg>',landing.index('<svg class="sky"'))]
-        self.assertEqual(figure.count('<a href="map/places/'),len(places))
+        self.assertEqual(figure.count('<a href="map/index.html#place='),len(places)+6)  # and the six field names
         self.assertEqual(landing.count('class="sky-field'),6)
         for part in ('news/','education/','research/','software/'):self.assertNotIn(part,figure)  # none of the other parts' content
 class PartFiles(unittest.TestCase):
