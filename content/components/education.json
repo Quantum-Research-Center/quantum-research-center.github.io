@@ -6,6 +6,16 @@
  "front": "index.html",
  "pages": [
   {
+   "href": "algorithms/00-foundations-and-prerequisites.html",
+   "title": "Foundations and Prerequisites",
+   "kind": "chapter",
+   "places": [
+    "hilbert-space",
+    "tensor-product",
+    "quantum-circuits"
+   ]
+  },
+  {
    "href": "algorithms/01-quantum-algorithmic-thinking.html",
    "title": "Quantum Algorithmic Thinking",
    "kind": "chapter",
@@ -14,33 +24,28 @@
    ]
   },
   {
-   "href": "algorithms/02-coherent-computation.html",
-   "title": "Coherent Computation",
-   "kind": "chapter",
-   "places": [
-    "reversible-computation"
-   ]
-  },
-  {
-   "href": "algorithms/03-phase-encoding.html",
+   "href": "algorithms/02-phase-encoding.html",
    "title": "Phase Encoding",
    "kind": "chapter",
    "places": [
+    "reversible-computation",
     "controlled-unitaries",
-    "phase-estimation"
+    "phase-estimation",
+    "simons-algorithm"
    ]
   },
   {
-   "href": "algorithms/04-fourier-methods.html",
+   "href": "algorithms/03-fourier-methods.html",
    "title": "Fourier Methods",
    "kind": "chapter",
    "places": [
     "quantum-fourier-transform",
-    "phase-estimation"
+    "phase-estimation",
+    "shors-algorithm"
    ]
   },
   {
-   "href": "algorithms/05-amplitude-manipulation.html",
+   "href": "algorithms/04-amplitude-manipulation.html",
    "title": "Amplitude Manipulation",
    "kind": "chapter",
    "places": [
@@ -49,7 +54,7 @@
    ]
   },
   {
-   "href": "algorithms/06-quantum-walks.html",
+   "href": "algorithms/05-quantum-walks.html",
    "title": "Quantum Walks",
    "kind": "chapter",
    "places": [
@@ -57,7 +62,7 @@
    ]
   },
   {
-   "href": "algorithms/07-operator-embedding.html",
+   "href": "algorithms/06-operator-embedding.html",
    "title": "Operator Embedding",
    "kind": "chapter",
    "places": [
@@ -65,7 +70,7 @@
    ]
   },
   {
-   "href": "algorithms/08-polynomial-transformations.html",
+   "href": "algorithms/07-polynomial-transformations.html",
    "title": "Polynomial Transformations",
    "kind": "chapter",
    "places": [
@@ -74,7 +79,7 @@
    ]
   },
   {
-   "href": "algorithms/09-evolution-engineering.html",
+   "href": "algorithms/08-evolution-engineering.html",
    "title": "Evolution Engineering",
    "kind": "chapter",
    "places": [
@@ -82,7 +87,7 @@
    ]
   },
   {
-   "href": "algorithms/10-variational-methods.html",
+   "href": "algorithms/09-variational-methods.html",
    "title": "Variational Methods",
    "kind": "chapter",
    "places": [
@@ -91,7 +96,7 @@
    ]
   },
   {
-   "href": "algorithms/11-adaptive-measurement.html",
+   "href": "algorithms/10-adaptive-measurement.html",
    "title": "Adaptive Measurement",
    "kind": "chapter",
    "places": [
@@ -1334,7 +1339,7 @@
   },
   {
    "href": "programming/01-introduction.html",
-   "title": "Introduction",
+   "title": "Introduction & Quantum Programming Model",
    "kind": "chapter",
    "places": [
     "qiskit",
@@ -1343,21 +1348,37 @@
    ]
   },
   {
-   "href": "programming/02-statevector.html",
-   "title": "Statevectors",
+   "href": "programming/02-qiskit.html",
+   "title": "A Beginner Tour of Qiskit",
+   "kind": "chapter",
+   "places": [
+    "qiskit",
+    "quantum-software-development-kits"
+   ]
+  },
+  {
+   "href": "programming/03-statevector.html",
+   "title": "Single-Qubit States, Bloch Sphere & Measurement",
    "kind": "chapter",
    "places": [
     "state-vectors",
     "bloch-sphere",
-    "measurement",
-    "density-operator",
+    "measurement"
+   ]
+  },
+  {
+   "href": "programming/04-multi-qubit-states.html",
+   "title": "Multi-Qubit States, Ordering & Entanglement",
+   "kind": "chapter",
+   "places": [
+    "tensor-product",
     "entanglement",
     "entanglement-measures"
    ]
   },
   {
-   "href": "programming/03-gates.html",
-   "title": "Gates",
+   "href": "programming/05-gates.html",
+   "title": "Unitary Operators & Quantum Gates",
    "kind": "chapter",
    "places": [
     "linear-operators",
@@ -1369,8 +1390,8 @@
    ]
   },
   {
-   "href": "programming/04-circuits.html",
-   "title": "Circuits",
+   "href": "programming/06-circuits.html",
+   "title": "Multi-Qubit Circuits & Composition",
    "kind": "chapter",
    "places": [
     "quantum-circuits",
@@ -1381,33 +1402,18 @@
    ]
   },
   {
-   "href": "programming/05-no-cloning.html",
-   "title": "No-Cloning",
+   "href": "programming/07-no-cloning-teleportation.html",
+   "title": "No-Cloning & Quantum Teleportation",
    "kind": "chapter",
    "places": [
-    "no-cloning-theorem"
-   ]
-  },
-  {
-   "href": "programming/06-quantum-teleportation.html",
-   "title": "Quantum Teleportation",
-   "kind": "chapter",
-   "places": [
+    "no-cloning-theorem",
     "quantum-teleportation",
     "dynamic-circuits"
    ]
   },
   {
-   "href": "programming/07-deutsch.html",
-   "title": "Deutsch's Algorithm",
-   "kind": "chapter",
-   "places": [
-    "deutschjozsa-algorithm"
-   ]
-  },
-  {
    "href": "programming/08-deutsch-jozsa.html",
-   "title": "The Deutsch–Jozsa Algorithm",
+   "title": "Phase Kickback: Deutsch & Deutsch–Jozsa",
    "kind": "chapter",
    "places": [
     "deutschjozsa-algorithm",
@@ -1416,7 +1422,7 @@
   },
   {
    "href": "programming/09-grover.html",
-   "title": "Grover's Search",
+   "title": "Grover’s Search & Amplitude Amplification",
    "kind": "chapter",
    "places": [
     "grovers-algorithm",
@@ -1424,51 +1430,26 @@
    ]
   },
   {
-   "href": "programming/10-qft.html",
-   "title": "Quantum Fourier Transform",
+   "href": "programming/10-qft-phase-estimation.html",
+   "title": "Quantum Fourier Transform & Phase Estimation",
    "kind": "chapter",
    "places": [
-    "quantum-fourier-transform"
-   ]
-  },
-  {
-   "href": "programming/11-phase-estimation.html",
-   "title": "Phase Estimation",
-   "kind": "chapter",
-   "places": [
+    "quantum-fourier-transform",
     "phase-estimation"
    ]
   },
   {
-   "href": "programming/12-order-finding.html",
-   "title": "Order Finding",
+   "href": "programming/11-order-finding.html",
+   "title": "Order Finding & Factoring",
    "kind": "chapter",
    "places": [
-    "shors-algorithm"
-   ]
-  },
-  {
-   "href": "programming/13-hidden-subgroup.html",
-   "title": "Hidden Subgroup Problem",
-   "kind": "chapter",
-   "places": [
+    "shors-algorithm",
     "hidden-subgroup-problem"
    ]
   },
   {
-   "href": "programming/14-transpilation.html",
-   "title": "Transpilation",
-   "kind": "chapter",
-   "places": [
-    "qubit-routing",
-    "circuit-optimization",
-    "gate-decomposition",
-    "circuit-synthesis"
-   ]
-  },
-  {
-   "href": "programming/15-primitives.html",
-   "title": "Primitives",
+   "href": "programming/12-primitives.html",
+   "title": "Primitives: Sampler, Estimator & Variational Loops",
    "kind": "chapter",
    "places": [
     "qiskit",
@@ -1476,36 +1457,95 @@
    ]
   },
   {
-   "href": "programming/16-aer.html",
-   "title": "Qiskit Aer",
+   "href": "programming/13-aer.html",
+   "title": "Local Simulation with Qiskit Aer",
    "kind": "chapter",
    "places": [
-    "qiskit",
+    "qiskit"
+   ]
+  },
+  {
+   "href": "programming/14-runtime.html",
+   "title": "Executing on IBM Quantum Runtime",
+   "kind": "chapter",
+   "places": [
+    "superconducting-qubits"
+   ]
+  },
+  {
+   "href": "programming/15-target-backends.html",
+   "title": "Target Backends & Chip Constraints",
+   "kind": "chapter",
+   "places": [
+    "superconducting-qubits",
+    "qubit-routing"
+   ]
+  },
+  {
+   "href": "programming/16-transpilation.html",
+   "title": "Transpilation: Layout, Routing & Basis Translation",
+   "kind": "chapter",
+   "places": [
+    "qubit-routing",
+    "gate-decomposition",
+    "circuit-synthesis"
+   ]
+  },
+  {
+   "href": "programming/17-optimization-passes.html",
+   "title": "Optimization Levels, Custom Passes & Scheduling",
+   "kind": "chapter",
+   "places": [
+    "circuit-optimization",
+    "circuit-synthesis"
+   ]
+  },
+  {
+   "href": "programming/18-density-matrices-noise.html",
+   "title": "Density Matrices, Mixed States & Physical Noise",
+   "kind": "chapter",
+   "places": [
+    "density-operator",
     "decoherence",
     "noise-models-for-error-correction"
    ]
   },
   {
-   "href": "programming/17-runtime.html",
-   "title": "IBM Runtime",
+   "href": "programming/19-readout-calibration.html",
+   "title": "Readout Errors, Calibration & Fidelity Diagnostics",
    "kind": "chapter",
    "places": [
-    "superconducting-qubits",
+    "measurement",
+    "noise-models-for-error-correction"
+   ]
+  },
+  {
+   "href": "programming/20-error-mitigation.html",
+   "title": "Error Mitigation vs. Error Correction",
+   "kind": "chapter",
+   "places": [
     "quantum-error-mitigation"
    ]
   },
   {
-   "href": "programming/18-end-term-projects.html",
-   "title": "End-Term Projects",
+   "href": "programming/21-algorithmic-capstone.html",
+   "title": "Algorithmic & Simulation Capstone",
    "kind": "chapter",
    "places": [
-    "variational-quantum-eigensolver",
+    "shors-algorithm"
+   ]
+  },
+  {
+   "href": "programming/22-hardware-capstone.html",
+   "title": "Hardware Optimization Capstone & Next Steps",
+   "kind": "chapter",
+   "places": [
     "quantum-approximate-optimization-algorithm"
    ]
   },
   {
    "href": "programming/index.html",
-   "title": "Quantum Programming",
+   "title": "Quantum Programming with Qiskit",
    "kind": "course",
    "places": [
     "programming-and-compilation"
@@ -12424,6 +12464,15 @@
    "level": "basics",
    "stops": [
     [
+     "0 Foundations and Prerequisites",
+     "algorithms/00-foundations-and-prerequisites.html",
+     [
+      "hilbert-space",
+      "tensor-product",
+      "quantum-circuits"
+     ]
+    ],
+    [
      "1 Quantum Algorithmic Thinking",
      "algorithms/01-quantum-algorithmic-thinking.html",
      [
@@ -12431,14 +12480,14 @@
      ]
     ],
     [
-     "1.1 Anatomy of a Quantum Algorithm",
+     "1.1 How a Quantum Algorithm Works",
      "algorithms/01-quantum-algorithmic-thinking.html#section-1-1-heading",
      [
       "universal-gate-sets"
      ]
     ],
     [
-     "1.2 The Three Coherent Engines",
+     "1.2 Core Quantum Algorithmic Paradigms",
      "algorithms/01-quantum-algorithmic-thinking.html#section-1-2-heading",
      [
       "quantum-fourier-transform",
@@ -12447,171 +12496,259 @@
      ]
     ],
     [
-     "1.3 Beyond Ideal Circuits: Heuristics and Feedback",
+     "1.3 Classical Feedback and Algorithm Composition",
      "algorithms/01-quantum-algorithmic-thinking.html#section-1-3-heading",
      [
       "variational-quantum-circuits"
      ]
     ],
     [
-     "1.4 What Makes a Quantum Advantage Real",
+     "1.4 Algorithm Resource Analysis",
      "algorithms/01-quantum-algorithmic-thinking.html#section-1-4-heading",
      [
       "quantum-advantage"
      ]
     ],
     [
-     "2 Coherent Computation",
-     "algorithms/02-coherent-computation.html",
+     "2 Phase Encoding",
+     "algorithms/02-phase-encoding.html",
      [
-      "reversible-computation"
-     ]
-    ],
-    [
-     "3 Phase Encoding",
-     "algorithms/03-phase-encoding.html",
-     [
+      "reversible-computation",
       "controlled-unitaries",
-      "phase-estimation"
-     ]
-    ],
-    [
-     "3.3 Hidden Structure",
-     "algorithms/03-phase-encoding.html#section-3-3-heading",
-     [
+      "phase-estimation",
       "simons-algorithm"
      ]
     ],
     [
-     "4 Fourier Methods",
-     "algorithms/04-fourier-methods.html",
+     "3 Fourier Methods",
+     "algorithms/03-fourier-methods.html",
      [
       "quantum-fourier-transform"
      ]
     ],
     [
-     "4.2 Phase Estimation",
-     "algorithms/04-fourier-methods.html#section-4-2-heading",
+     "3.2 Phase Estimation",
+     "algorithms/03-fourier-methods.html#section-3-2-heading",
      [
       "phase-estimation"
      ]
     ],
     [
-     "4.3 Order Finding",
-     "algorithms/04-fourier-methods.html#section-4-3-heading",
+     "3.3 Order Finding",
+     "algorithms/03-fourier-methods.html#section-3-3-heading",
      [
       "shors-algorithm"
      ]
     ],
     [
-     "5 Amplitude Manipulation",
-     "algorithms/05-amplitude-manipulation.html",
+     "4 Amplitude Manipulation",
+     "algorithms/04-amplitude-manipulation.html",
      [
       "amplitude-amplification",
       "grovers-algorithm"
      ]
     ],
     [
-     "5.3 Amplitude Estimation",
-     "algorithms/05-amplitude-manipulation.html#section-5-3-heading",
+     "4.3 Amplitude Estimation",
+     "algorithms/04-amplitude-manipulation.html#section-4-3-heading",
      [
       "amplitude-estimation"
      ]
     ],
     [
-     "6 Quantum Walks",
-     "algorithms/06-quantum-walks.html",
+     "5 Quantum Walks",
+     "algorithms/05-quantum-walks.html",
      [
       "quantum-walks"
      ]
     ],
     [
-     "6.4 Walk Algorithms",
-     "algorithms/06-quantum-walks.html#section-6-4-heading",
+     "5.4 Walk Algorithms",
+     "algorithms/05-quantum-walks.html#section-5-4-heading",
      [
       "element-distinctness-walk"
      ]
     ],
     [
-     "7.1 Unitary Embeddings",
-     "algorithms/07-operator-embedding.html#section-7-1-heading",
+     "6.1 Unitary Embeddings",
+     "algorithms/06-operator-embedding.html#section-6-1-heading",
      [
       "block-encoding"
      ]
     ],
     [
-     "7.3 Composing Encodings",
-     "algorithms/07-operator-embedding.html#section-7-3-heading",
+     "6.3 Composing Encodings",
+     "algorithms/06-operator-embedding.html#section-6-3-heading",
      [
       "amplitude-amplification"
      ]
     ],
     [
-     "8.1 Signal Processing",
-     "algorithms/08-polynomial-transformations.html#section-8-1-heading",
+     "7.1 Signal Processing",
+     "algorithms/07-polynomial-transformations.html#section-7-1-heading",
      [
       "quantum-signal-processing"
      ]
     ],
     [
-     "8.2 Spectral Transformations",
-     "algorithms/08-polynomial-transformations.html#section-8-2-heading",
+     "7.2 Spectral Transformations",
+     "algorithms/07-polynomial-transformations.html#section-7-2-heading",
      [
       "qubitization",
       "quantum-singular-value-transformation"
      ]
     ],
     [
-     "9 Evolution Engineering",
-     "algorithms/09-evolution-engineering.html",
+     "8 Evolution Engineering",
+     "algorithms/08-evolution-engineering.html",
      [
       "hamiltonian-simulation"
      ]
     ],
     [
-     "9.1 Product Formulas",
-     "algorithms/09-evolution-engineering.html#section-9-1-heading",
+     "8.1 Product Formulas",
+     "algorithms/08-evolution-engineering.html#section-8-1-heading",
      [
       "product-formulas"
      ]
     ],
     [
-     "10 Variational Methods",
-     "algorithms/10-variational-methods.html",
+     "9 Variational Methods",
+     "algorithms/09-variational-methods.html",
      [
       "variational-quantum-eigensolver"
      ]
     ],
     [
-     "10.2 Optimization",
-     "algorithms/10-variational-methods.html#section-10-2-heading",
+     "9.2 Optimization",
+     "algorithms/09-variational-methods.html#section-9-2-heading",
      [
       "quantum-approximate-optimization-algorithm"
      ]
     ],
     [
-     "10.3 Variational Algorithms",
-     "algorithms/10-variational-methods.html#section-10-3-heading",
+     "9.3 Variational Algorithms",
+     "algorithms/09-variational-methods.html#section-9-3-heading",
      [
       "quantum-approximate-optimization-algorithm"
      ]
     ],
     [
-     "11 Adaptive Measurement",
-     "algorithms/11-adaptive-measurement.html",
+     "10 Adaptive Measurement",
+     "algorithms/10-adaptive-measurement.html",
      [
       "dynamic-circuits"
      ]
     ],
     [
-     "11.2 Adaptive Estimation",
-     "algorithms/11-adaptive-measurement.html#section-11-2-heading",
+     "10.2 Adaptive Estimation",
+     "algorithms/10-adaptive-measurement.html#section-10-2-heading",
      [
       "phase-estimation"
      ]
     ]
    ],
    "tree": [
+    [
+     "0",
+     "Foundations and Prerequisites",
+     "algorithms/00-foundations-and-prerequisites.html",
+     [
+      "hilbert-space",
+      "tensor-product",
+      "quantum-circuits"
+     ],
+     [
+      [
+       "0.1",
+       "Linear Algebra and Dirac Notation",
+       "algorithms/00-foundations-and-prerequisites.html#section-0-1-heading",
+       [],
+       [
+        [
+         "0.1.1",
+         "Kets, bras, inner products, and normalization§",
+         "algorithms/00-foundations-and-prerequisites.html#topic-0-1-1-heading",
+         [],
+         []
+        ],
+        [
+         "0.1.2",
+         "Unitary operators, Hermitian matrices, and eigenvalues§",
+         "algorithms/00-foundations-and-prerequisites.html#topic-0-1-2-heading",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "0.2",
+       "Multi-Qubit States and Entanglement",
+       "algorithms/00-foundations-and-prerequisites.html#section-0-2-heading",
+       [],
+       [
+        [
+         "0.2.1",
+         "Tensor products and exponential state space§",
+         "algorithms/00-foundations-and-prerequisites.html#topic-0-2-1-heading",
+         [],
+         []
+        ],
+        [
+         "0.2.2",
+         "Product states, entanglement, and measurement§",
+         "algorithms/00-foundations-and-prerequisites.html#topic-0-2-2-heading",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "0.3",
+       "Quantum Circuits and Standard Gates",
+       "algorithms/00-foundations-and-prerequisites.html#section-0-3-heading",
+       [],
+       [
+        [
+         "0.3.1",
+         "Single-qubit gates and rotations§",
+         "algorithms/00-foundations-and-prerequisites.html#topic-0-3-1-heading",
+         [],
+         []
+        ],
+        [
+         "0.3.2",
+         "Controlled gates and reversible logic§",
+         "algorithms/00-foundations-and-prerequisites.html#topic-0-3-2-heading",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "0.4",
+       "Mathematical Toolkit for Algorithms",
+       "algorithms/00-foundations-and-prerequisites.html#section-0-4-heading",
+       [],
+       [
+        [
+         "0.4.1",
+         "Complex roots of unity and geometric cancellation§",
+         "algorithms/00-foundations-and-prerequisites.html#topic-0-4-1-heading",
+         [],
+         []
+        ],
+        [
+         "0.4.2",
+         "Probability, modular arithmetic, and binary notation§",
+         "algorithms/00-foundations-and-prerequisites.html#topic-0-4-2-heading",
+         [],
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
     [
      "1",
      "Quantum Algorithmic Thinking",
@@ -12622,13 +12759,13 @@
      [
       [
        "1.1",
-       "Anatomy of a Quantum Algorithm",
+       "How a Quantum Algorithm Works",
        "algorithms/01-quantum-algorithmic-thinking.html#section-1-1-heading",
        [],
        [
         [
          "1.1.1",
-         "The six-stage scheme§",
+         "The quantum algorithm workflow§",
          "algorithms/01-quantum-algorithmic-thinking.html#topic-1-1-1-heading",
          [],
          []
@@ -12653,7 +12790,7 @@
       ],
       [
        "1.2",
-       "The Three Coherent Engines",
+       "Core Quantum Algorithmic Paradigms",
        "algorithms/01-quantum-algorithmic-thinking.html#section-1-2-heading",
        [],
        [
@@ -12688,7 +12825,7 @@
       ],
       [
        "1.3",
-       "Beyond Ideal Circuits: Heuristics and Feedback",
+       "Classical Feedback and Algorithm Composition",
        "algorithms/01-quantum-algorithmic-thinking.html#section-1-3-heading",
        [],
        [
@@ -12712,7 +12849,7 @@
       ],
       [
        "1.4",
-       "What Makes a Quantum Advantage Real",
+       "Algorithm Resource Analysis",
        "algorithms/01-quantum-algorithmic-thinking.html#section-1-4-heading",
        [
         "quantum-advantage"
@@ -12720,14 +12857,14 @@
        [
         [
          "1.4.1",
-         "Access contracts, hidden costs, and repetition§",
+         "Asymptotic growth and Big-O notation§",
          "algorithms/01-quantum-algorithmic-thinking.html#topic-1-4-1-heading",
          [],
          []
         ],
         [
          "1.4.2",
-         "Input families, promises, and classical baselines§",
+         "Quantum resource metrics and end-to-end cost§",
          "algorithms/01-quantum-algorithmic-thinking.html#topic-1-4-2-heading",
          [],
          []
@@ -12738,36 +12875,32 @@
     ],
     [
      "2",
-     "Coherent Computation",
-     "algorithms/02-coherent-computation.html",
+     "Phase Encoding",
+     "algorithms/02-phase-encoding.html",
      [
-      "reversible-computation"
+      "reversible-computation",
+      "controlled-unitaries",
+      "phase-estimation",
+      "simons-algorithm"
      ],
      [
       [
        "2.1",
-       "Reversible Evaluation",
-       "algorithms/02-coherent-computation.html#section-2-1-heading",
+       "Clean Oracles and Controlled Phases",
+       "algorithms/02-phase-encoding.html#section-2-1-heading",
        [],
        [
         [
          "2.1.1",
-         "Input and output contracts§",
-         "algorithms/02-coherent-computation.html#topic-2-1-1-heading",
+         "Clean uncomputation and phase oracles§",
+         "algorithms/02-phase-encoding.html#topic-2-1-1-heading",
          [],
          []
         ],
         [
          "2.1.2",
-         "From Boolean circuits to reversible circuits§",
-         "algorithms/02-coherent-computation.html#topic-2-1-2-heading",
-         [],
-         []
-        ],
-        [
-         "2.1.3",
-         "Arithmetic on superpositions§",
-         "algorithms/02-coherent-computation.html#topic-2-1-3-heading",
+         "Eigenstate kickback and the Hadamard test§",
+         "algorithms/02-phase-encoding.html#topic-2-1-2-heading",
          [],
          []
         ]
@@ -12775,28 +12908,28 @@
       ],
       [
        "2.2",
-       "Workspace Management",
-       "algorithms/02-coherent-computation.html#section-2-2-heading",
+       "Boolean Interference",
+       "algorithms/02-phase-encoding.html#section-2-2-heading",
        [],
        [
         [
          "2.2.1",
-         "Compute, copy, uncompute§",
-         "algorithms/02-coherent-computation.html#topic-2-2-1-heading",
+         "The Hadamard transform on n qubits§",
+         "algorithms/02-phase-encoding.html#topic-2-2-1-heading",
          [],
          []
         ],
         [
          "2.2.2",
-         "Phase oracles from clean evaluation§",
-         "algorithms/02-coherent-computation.html#topic-2-2-2-heading",
+         "Bernstein–Vazirani: reading a hidden string§",
+         "algorithms/02-phase-encoding.html#topic-2-2-2-heading",
          [],
          []
         ],
         [
          "2.2.3",
-         "What garbage does to interference§",
-         "algorithms/02-coherent-computation.html#topic-2-2-3-heading",
+         "Deutsch–Jozsa and promise boundaries§",
+         "algorithms/02-phase-encoding.html#topic-2-2-3-heading",
          [],
          []
         ]
@@ -12804,21 +12937,21 @@
       ],
       [
        "2.3",
-       "Costs and Tradeoffs",
-       "algorithms/02-coherent-computation.html#section-2-3-heading",
+       "Hidden Periodicity Over Bits: Simon’s Algorithm",
+       "algorithms/02-phase-encoding.html#section-2-3-heading",
        [],
        [
         [
          "2.3.1",
-         "Counting gates, qubits, and Toffolis§",
-         "algorithms/02-coherent-computation.html#topic-2-3-1-heading",
+         "Simon’s problem and orthogonal sampling§",
+         "algorithms/02-phase-encoding.html#topic-2-3-1-heading",
          [],
          []
         ],
         [
          "2.3.2",
-         "Time–space tradeoffs§",
-         "algorithms/02-coherent-computation.html#topic-2-3-2-heading",
+         "Recovering the secret over GF(2)§",
+         "algorithms/02-phase-encoding.html#topic-2-3-2-heading",
          [],
          []
         ]
@@ -12826,28 +12959,14 @@
       ],
       [
        "2.4",
-       "Algorithmic Access",
-       "algorithms/02-coherent-computation.html#section-2-4-heading",
+       "Continuous Phase Encoding",
+       "algorithms/02-phase-encoding.html#section-2-4-heading",
        [],
        [
         [
          "2.4.1",
-         "Preparation and inverse access§",
-         "algorithms/02-coherent-computation.html#topic-2-4-1-heading",
-         [],
-         []
-        ],
-        [
-         "2.4.2",
-         "Controlled versions and phase conventions§",
-         "algorithms/02-coherent-computation.html#topic-2-4-2-heading",
-         [],
-         []
-        ],
-        [
-         "2.4.3",
-         "Output requirements§",
-         "algorithms/02-coherent-computation.html#topic-2-4-3-heading",
+         "Phase arithmetic and precision§",
+         "algorithms/02-phase-encoding.html#topic-2-4-1-heading",
          [],
          []
         ]
@@ -12857,37 +12976,43 @@
     ],
     [
      "3",
-     "Phase Encoding",
-     "algorithms/03-phase-encoding.html",
+     "Fourier Methods",
+     "algorithms/03-fourier-methods.html",
      [
-      "controlled-unitaries",
-      "phase-estimation"
+      "quantum-fourier-transform"
      ],
      [
       [
        "3.1",
-       "Controlled Phases",
-       "algorithms/03-phase-encoding.html#section-3-1-heading",
+       "The Fourier Transform",
+       "algorithms/03-fourier-methods.html#section-3-1-heading",
        [],
        [
         [
          "3.1.1",
-         "Eigenstate targets§",
-         "algorithms/03-phase-encoding.html#topic-3-1-1-heading",
+         "Roots of unity and cancellation§",
+         "algorithms/03-fourier-methods.html#topic-3-1-1-heading",
          [],
          []
         ],
         [
          "3.1.2",
-         "The Hadamard test§",
-         "algorithms/03-phase-encoding.html#topic-3-1-2-heading",
+         "Periodic states and frequency peaks§",
+         "algorithms/03-fourier-methods.html#topic-3-1-2-heading",
          [],
          []
         ],
         [
          "3.1.3",
-         "Bit oracles and phase oracles§",
-         "algorithms/03-phase-encoding.html#topic-3-1-3-heading",
+         "Circuit construction§",
+         "algorithms/03-fourier-methods.html#topic-3-1-3-heading",
+         [],
+         []
+        ],
+        [
+         "3.1.4",
+         "Approximation and cost§",
+         "algorithms/03-fourier-methods.html#topic-3-1-4-heading",
          [],
          []
         ]
@@ -12895,28 +13020,37 @@
       ],
       [
        "3.2",
-       "Interference Readout",
-       "algorithms/03-phase-encoding.html#section-3-2-heading",
-       [],
+       "Phase Estimation",
+       "algorithms/03-fourier-methods.html#section-3-2-heading",
+       [
+        "phase-estimation"
+       ],
        [
         [
          "3.2.1",
-         "The Hadamard transform on many qubits§",
-         "algorithms/03-phase-encoding.html#topic-3-2-1-heading",
+         "Controlled powers and kickback§",
+         "algorithms/03-fourier-methods.html#topic-3-2-1-heading",
          [],
          []
         ],
         [
          "3.2.2",
-         "Bernstein–Vazirani§",
-         "algorithms/03-phase-encoding.html#topic-3-2-2-heading",
+         "Exact phases§",
+         "algorithms/03-fourier-methods.html#topic-3-2-2-heading",
          [],
          []
         ],
         [
          "3.2.3",
-         "Deutsch–Jozsa and promise assumptions§",
-         "algorithms/03-phase-encoding.html#topic-3-2-3-heading",
+         "Resolution and success probability§",
+         "algorithms/03-fourier-methods.html#topic-3-2-3-heading",
+         [],
+         []
+        ],
+        [
+         "3.2.4",
+         "Superpositions of eigenstates§",
+         "algorithms/03-fourier-methods.html#topic-3-2-4-heading",
          [],
          []
         ]
@@ -12924,23 +13058,30 @@
       ],
       [
        "3.3",
-       "Hidden Structure",
-       "algorithms/03-phase-encoding.html#section-3-3-heading",
-       [],
+       "Order Finding",
+       "algorithms/03-fourier-methods.html#section-3-3-heading",
+       [
+        "shors-algorithm"
+       ],
        [
         [
          "3.3.1",
-         "Simon’s problem§",
-         "algorithms/03-phase-encoding.html#topic-3-3-1-heading",
-         [
-          "simons-algorithm"
-         ],
+         "Modular multiplication as a unitary§",
+         "algorithms/03-fourier-methods.html#topic-3-3-1-heading",
+         [],
          []
         ],
         [
          "3.3.2",
-         "Recovering the string§",
-         "algorithms/03-phase-encoding.html#topic-3-3-2-heading",
+         "Eigenstates and the sample s/r§",
+         "algorithms/03-fourier-methods.html#topic-3-3-2-heading",
+         [],
+         []
+        ],
+        [
+         "3.3.3",
+         "Continued fractions§",
+         "algorithms/03-fourier-methods.html#topic-3-3-3-heading",
          [],
          []
         ]
@@ -12948,28 +13089,28 @@
       ],
       [
        "3.4",
-       "Phase Arithmetic",
-       "algorithms/03-phase-encoding.html#section-3-4-heading",
+       "Factoring and Hidden Structure",
+       "algorithms/03-fourier-methods.html#section-3-4-heading",
        [],
        [
         [
          "3.4.1",
-         "Phases from computed values§",
-         "algorithms/03-phase-encoding.html#topic-3-4-1-heading",
+         "From order to factors§",
+         "algorithms/03-fourier-methods.html#topic-3-4-1-heading",
          [],
          []
         ],
         [
          "3.4.2",
-         "Phase kickback from modular addition§",
-         "algorithms/03-phase-encoding.html#topic-3-4-2-heading",
+         "Resources§",
+         "algorithms/03-fourier-methods.html#topic-3-4-2-heading",
          [],
          []
         ],
         [
          "3.4.3",
-         "Precision and workspace restoration§",
-         "algorithms/03-phase-encoding.html#topic-3-4-3-heading",
+         "Hidden subgroup problems§",
+         "algorithms/03-fourier-methods.html#topic-3-4-3-heading",
          [],
          []
         ]
@@ -12979,43 +13120,37 @@
     ],
     [
      "4",
-     "Fourier Methods",
-     "algorithms/04-fourier-methods.html",
+     "Amplitude Manipulation",
+     "algorithms/04-amplitude-manipulation.html",
      [
-      "quantum-fourier-transform"
+      "amplitude-amplification",
+      "grovers-algorithm"
      ],
      [
       [
        "4.1",
-       "The Fourier Transform",
-       "algorithms/04-fourier-methods.html#section-4-1-heading",
+       "Reflections",
+       "algorithms/04-amplitude-manipulation.html#section-4-1-heading",
        [],
        [
         [
          "4.1.1",
-         "Roots of unity and cancellation§",
-         "algorithms/04-fourier-methods.html#topic-4-1-1-heading",
+         "The good–bad plane§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-1-1-heading",
          [],
          []
         ],
         [
          "4.1.2",
-         "Periodic states and frequency peaks§",
-         "algorithms/04-fourier-methods.html#topic-4-1-2-heading",
+         "Two reflections make a rotation§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-1-2-heading",
          [],
          []
         ],
         [
          "4.1.3",
-         "Circuit construction§",
-         "algorithms/04-fourier-methods.html#topic-4-1-3-heading",
-         [],
-         []
-        ],
-        [
-         "4.1.4",
-         "Approximation and cost§",
-         "algorithms/04-fourier-methods.html#topic-4-1-4-heading",
+         "Choosing the number of iterations§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-1-3-heading",
          [],
          []
         ]
@@ -13023,37 +13158,21 @@
       ],
       [
        "4.2",
-       "Phase Estimation",
-       "algorithms/04-fourier-methods.html#section-4-2-heading",
-       [
-        "phase-estimation"
-       ],
+       "Phase Sequences",
+       "algorithms/04-amplitude-manipulation.html#section-4-2-heading",
+       [],
        [
         [
          "4.2.1",
-         "Controlled powers and kickback§",
-         "algorithms/04-fourier-methods.html#topic-4-2-1-heading",
+         "Exact amplification§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-2-1-heading",
          [],
          []
         ],
         [
          "4.2.2",
-         "Exact phases§",
-         "algorithms/04-fourier-methods.html#topic-4-2-2-heading",
-         [],
-         []
-        ],
-        [
-         "4.2.3",
-         "Resolution and success probability§",
-         "algorithms/04-fourier-methods.html#topic-4-2-3-heading",
-         [],
-         []
-        ],
-        [
-         "4.2.4",
-         "Superpositions of eigenstates§",
-         "algorithms/04-fourier-methods.html#topic-4-2-4-heading",
+         "Fixed-point amplification§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-2-2-heading",
          [],
          []
         ]
@@ -13061,30 +13180,30 @@
       ],
       [
        "4.3",
-       "Order Finding",
-       "algorithms/04-fourier-methods.html#section-4-3-heading",
+       "Amplitude Estimation",
+       "algorithms/04-amplitude-manipulation.html#section-4-3-heading",
        [
-        "shors-algorithm"
+        "amplitude-estimation"
        ],
        [
         [
          "4.3.1",
-         "Modular multiplication as a unitary§",
-         "algorithms/04-fourier-methods.html#topic-4-3-1-heading",
+         "Eigenvalues of the iterate§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-3-1-heading",
          [],
          []
         ],
         [
          "4.3.2",
-         "Eigenstates and the sample s/r§",
-         "algorithms/04-fourier-methods.html#topic-4-3-2-heading",
+         "Estimation by phase estimation§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-3-2-heading",
          [],
          []
         ],
         [
          "4.3.3",
-         "Continued fractions§",
-         "algorithms/04-fourier-methods.html#topic-4-3-3-heading",
+         "Mean estimation§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-3-3-heading",
          [],
          []
         ]
@@ -13092,28 +13211,21 @@
       ],
       [
        "4.4",
-       "Factoring and Hidden Structure",
-       "algorithms/04-fourier-methods.html#section-4-4-heading",
+       "Search Applications",
+       "algorithms/04-amplitude-manipulation.html#section-4-4-heading",
        [],
        [
         [
          "4.4.1",
-         "From order to factors§",
-         "algorithms/04-fourier-methods.html#topic-4-4-1-heading",
+         "Minimum finding§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-4-1-heading",
          [],
          []
         ],
         [
          "4.4.2",
-         "Resources§",
-         "algorithms/04-fourier-methods.html#topic-4-4-2-heading",
-         [],
-         []
-        ],
-        [
-         "4.4.3",
-         "Hidden subgroup problems§",
-         "algorithms/04-fourier-methods.html#topic-4-4-3-heading",
+         "Optimality and limits§",
+         "algorithms/04-amplitude-manipulation.html#topic-4-4-2-heading",
          [],
          []
         ]
@@ -13123,37 +13235,36 @@
     ],
     [
      "5",
-     "Amplitude Manipulation",
-     "algorithms/05-amplitude-manipulation.html",
+     "Quantum Walks",
+     "algorithms/05-quantum-walks.html",
      [
-      "amplitude-amplification",
-      "grovers-algorithm"
+      "quantum-walks"
      ],
      [
       [
        "5.1",
-       "Reflections",
-       "algorithms/05-amplitude-manipulation.html#section-5-1-heading",
+       "Discrete Walks",
+       "algorithms/05-quantum-walks.html#section-5-1-heading",
        [],
        [
         [
          "5.1.1",
-         "The good–bad plane§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-1-1-heading",
+         "Classical random walks§",
+         "algorithms/05-quantum-walks.html#topic-5-1-1-heading",
          [],
          []
         ],
         [
          "5.1.2",
-         "Two reflections make a rotation§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-1-2-heading",
+         "Coin and shift registers§",
+         "algorithms/05-quantum-walks.html#topic-5-1-2-heading",
          [],
          []
         ],
         [
          "5.1.3",
-         "Choosing the number of iterations§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-1-3-heading",
+         "Ballistic spreading§",
+         "algorithms/05-quantum-walks.html#topic-5-1-3-heading",
          [],
          []
         ]
@@ -13161,21 +13272,28 @@
       ],
       [
        "5.2",
-       "Phase Sequences",
-       "algorithms/05-amplitude-manipulation.html#section-5-2-heading",
+       "Continuous Walks",
+       "algorithms/05-quantum-walks.html#section-5-2-heading",
        [],
        [
         [
          "5.2.1",
-         "Exact amplification§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-2-1-heading",
+         "Evolution generated by a graph§",
+         "algorithms/05-quantum-walks.html#topic-5-2-1-heading",
          [],
          []
         ],
         [
          "5.2.2",
-         "Fixed-point amplification§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-2-2-heading",
+         "Matrix exponentials through eigenvalues§",
+         "algorithms/05-quantum-walks.html#topic-5-2-2-heading",
+         [],
+         []
+        ],
+        [
+         "5.2.3",
+         "Walks on a cycle and Fourier modes§",
+         "algorithms/05-quantum-walks.html#topic-5-2-3-heading",
          [],
          []
         ]
@@ -13183,30 +13301,21 @@
       ],
       [
        "5.3",
-       "Amplitude Estimation",
-       "algorithms/05-amplitude-manipulation.html#section-5-3-heading",
-       [
-        "amplitude-estimation"
-       ],
+       "Walks from Reflections",
+       "algorithms/05-quantum-walks.html#section-5-3-heading",
+       [],
        [
         [
          "5.3.1",
-         "Eigenvalues of the iterate§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-3-1-heading",
+         "Szegedy’s walk§",
+         "algorithms/05-quantum-walks.html#topic-5-3-1-heading",
          [],
          []
         ],
         [
          "5.3.2",
-         "Estimation by phase estimation§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-3-2-heading",
-         [],
-         []
-        ],
-        [
-         "5.3.3",
-         "Mean estimation§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-3-3-heading",
+         "Phase gap and spectral gap§",
+         "algorithms/05-quantum-walks.html#topic-5-3-2-heading",
          [],
          []
         ]
@@ -13214,21 +13323,30 @@
       ],
       [
        "5.4",
-       "Search Applications",
-       "algorithms/05-amplitude-manipulation.html#section-5-4-heading",
+       "Walk Algorithms",
+       "algorithms/05-quantum-walks.html#section-5-4-heading",
        [],
        [
         [
          "5.4.1",
-         "Minimum finding§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-4-1-heading",
+         "Searching with a walk§",
+         "algorithms/05-quantum-walks.html#topic-5-4-1-heading",
          [],
          []
         ],
         [
          "5.4.2",
-         "Optimality and limits§",
-         "algorithms/05-amplitude-manipulation.html#topic-5-4-2-heading",
+         "Element distinctness§",
+         "algorithms/05-quantum-walks.html#topic-5-4-2-heading",
+         [
+          "element-distinctness-walk"
+         ],
+         []
+        ],
+        [
+         "5.4.3",
+         "Exponential speedups and limits§",
+         "algorithms/05-quantum-walks.html#topic-5-4-3-heading",
          [],
          []
         ]
@@ -13238,36 +13356,36 @@
     ],
     [
      "6",
-     "Quantum Walks",
-     "algorithms/06-quantum-walks.html",
-     [
-      "quantum-walks"
-     ],
+     "Operator Embedding",
+     "algorithms/06-operator-embedding.html",
+     [],
      [
       [
        "6.1",
-       "Discrete Walks",
-       "algorithms/06-quantum-walks.html#section-6-1-heading",
+       "Unitary Embeddings",
+       "algorithms/06-operator-embedding.html#section-6-1-heading",
        [],
        [
         [
          "6.1.1",
-         "Classical random walks§",
-         "algorithms/06-quantum-walks.html#topic-6-1-1-heading",
+         "Matrices that are not unitary§",
+         "algorithms/06-operator-embedding.html#topic-6-1-1-heading",
          [],
          []
         ],
         [
          "6.1.2",
-         "Coin and shift registers§",
-         "algorithms/06-quantum-walks.html#topic-6-1-2-heading",
-         [],
+         "Block encodings§",
+         "algorithms/06-operator-embedding.html#topic-6-1-2-heading",
+         [
+          "block-encoding"
+         ],
          []
         ],
         [
          "6.1.3",
-         "Ballistic spreading§",
-         "algorithms/06-quantum-walks.html#topic-6-1-3-heading",
+         "Postselection and success probability§",
+         "algorithms/06-operator-embedding.html#topic-6-1-3-heading",
          [],
          []
         ]
@@ -13275,28 +13393,28 @@
       ],
       [
        "6.2",
-       "Continuous Walks",
-       "algorithms/06-quantum-walks.html#section-6-2-heading",
+       "Linear Combinations of Unitaries",
+       "algorithms/06-operator-embedding.html#section-6-2-heading",
        [],
        [
         [
          "6.2.1",
-         "Evolution generated by a graph§",
-         "algorithms/06-quantum-walks.html#topic-6-2-1-heading",
+         "PREPARE and SELECT§",
+         "algorithms/06-operator-embedding.html#topic-6-2-1-heading",
          [],
          []
         ],
         [
          "6.2.2",
-         "Matrix exponentials through eigenvalues§",
-         "algorithms/06-quantum-walks.html#topic-6-2-2-heading",
+         "A worked sum§",
+         "algorithms/06-operator-embedding.html#topic-6-2-2-heading",
          [],
          []
         ],
         [
          "6.2.3",
-         "Walks on a cycle and Fourier modes§",
-         "algorithms/06-quantum-walks.html#topic-6-2-3-heading",
+         "Hamiltonians as sums of Pauli strings§",
+         "algorithms/06-operator-embedding.html#topic-6-2-3-heading",
          [],
          []
         ]
@@ -13304,52 +13422,52 @@
       ],
       [
        "6.3",
-       "Walks from Reflections",
-       "algorithms/06-quantum-walks.html#section-6-3-heading",
+       "Composing Encodings",
+       "algorithms/06-operator-embedding.html#section-6-3-heading",
        [],
        [
         [
          "6.3.1",
-         "Szegedy’s walk§",
-         "algorithms/06-quantum-walks.html#topic-6-3-1-heading",
+         "Products of encoded matrices§",
+         "algorithms/06-operator-embedding.html#topic-6-3-1-heading",
          [],
          []
         ],
         [
          "6.3.2",
-         "Phase gap and spectral gap§",
-         "algorithms/06-quantum-walks.html#topic-6-3-2-heading",
+         "Error propagation§",
+         "algorithms/06-operator-embedding.html#topic-6-3-2-heading",
          [],
+         []
+        ],
+        [
+         "6.3.3",
+         "Oblivious amplitude amplification§",
+         "algorithms/06-operator-embedding.html#topic-6-3-3-heading",
+         [
+          "amplitude-amplification"
+         ],
          []
         ]
        ]
       ],
       [
        "6.4",
-       "Walk Algorithms",
-       "algorithms/06-quantum-walks.html#section-6-4-heading",
+       "Access Models",
+       "algorithms/06-operator-embedding.html#section-6-4-heading",
        [],
        [
         [
          "6.4.1",
-         "Searching with a walk§",
-         "algorithms/06-quantum-walks.html#topic-6-4-1-heading",
+         "Sparse access§",
+         "algorithms/06-operator-embedding.html#topic-6-4-1-heading",
          [],
          []
         ],
         [
          "6.4.2",
-         "Element distinctness§",
-         "algorithms/06-quantum-walks.html#topic-6-4-2-heading",
-         [
-          "element-distinctness-walk"
-         ],
-         []
-        ],
-        [
-         "6.4.3",
-         "Exponential speedups and limits§",
-         "algorithms/06-quantum-walks.html#topic-6-4-3-heading",
+         "Classical data and dequantization§",
+         "algorithms/06-operator-embedding.html#topic-6-4-2-heading",
          [],
          []
         ]
@@ -13359,36 +13477,36 @@
     ],
     [
      "7",
-     "Operator Embedding",
-     "algorithms/07-operator-embedding.html",
+     "Polynomial Transformations",
+     "algorithms/07-polynomial-transformations.html",
      [],
      [
       [
        "7.1",
-       "Unitary Embeddings",
-       "algorithms/07-operator-embedding.html#section-7-1-heading",
-       [],
+       "Signal Processing",
+       "algorithms/07-polynomial-transformations.html#section-7-1-heading",
+       [
+        "quantum-signal-processing"
+       ],
        [
         [
          "7.1.1",
-         "Matrices that are not unitary§",
-         "algorithms/07-operator-embedding.html#topic-7-1-1-heading",
+         "The signal rotation§",
+         "algorithms/07-polynomial-transformations.html#topic-7-1-1-heading",
          [],
          []
         ],
         [
          "7.1.2",
-         "Block encodings§",
-         "algorithms/07-operator-embedding.html#topic-7-1-2-heading",
-         [
-          "block-encoding"
-         ],
+         "Phase sequences§",
+         "algorithms/07-polynomial-transformations.html#topic-7-1-2-heading",
+         [],
          []
         ],
         [
          "7.1.3",
-         "Postselection and success probability§",
-         "algorithms/07-operator-embedding.html#topic-7-1-3-heading",
+         "Parity and boundedness§",
+         "algorithms/07-polynomial-transformations.html#topic-7-1-3-heading",
          [],
          []
         ]
@@ -13396,81 +13514,61 @@
       ],
       [
        "7.2",
-       "Linear Combinations of Unitaries",
-       "algorithms/07-operator-embedding.html#section-7-2-heading",
+       "Spectral Transformations",
+       "algorithms/07-polynomial-transformations.html#section-7-2-heading",
        [],
        [
         [
          "7.2.1",
-         "PREPARE and SELECT§",
-         "algorithms/07-operator-embedding.html#topic-7-2-1-heading",
+         "Acting on eigenvalues§",
+         "algorithms/07-polynomial-transformations.html#topic-7-2-1-heading",
          [],
          []
         ],
         [
          "7.2.2",
-         "A worked sum§",
-         "algorithms/07-operator-embedding.html#topic-7-2-2-heading",
-         [],
+         "Qubitization§",
+         "algorithms/07-polynomial-transformations.html#topic-7-2-2-heading",
+         [
+          "qubitization"
+         ],
          []
         ],
         [
          "7.2.3",
-         "Hamiltonians as sums of Pauli strings§",
-         "algorithms/07-operator-embedding.html#topic-7-2-3-heading",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "7.3",
-       "Composing Encodings",
-       "algorithms/07-operator-embedding.html#section-7-3-heading",
-       [],
-       [
-        [
-         "7.3.1",
-         "Products of encoded matrices§",
-         "algorithms/07-operator-embedding.html#topic-7-3-1-heading",
-         [],
-         []
-        ],
-        [
-         "7.3.2",
-         "Error propagation§",
-         "algorithms/07-operator-embedding.html#topic-7-3-2-heading",
-         [],
-         []
-        ],
-        [
-         "7.3.3",
-         "Oblivious amplitude amplification§",
-         "algorithms/07-operator-embedding.html#topic-7-3-3-heading",
+         "Singular value transformation§",
+         "algorithms/07-polynomial-transformations.html#topic-7-2-3-heading",
          [
-          "amplitude-amplification"
+          "quantum-singular-value-transformation"
          ],
          []
         ]
        ]
       ],
       [
-       "7.4",
-       "Access Models",
-       "algorithms/07-operator-embedding.html#section-7-4-heading",
+       "7.3",
+       "Algorithm Construction",
+       "algorithms/07-polynomial-transformations.html#section-7-3-heading",
        [],
        [
         [
-         "7.4.1",
-         "Sparse access§",
-         "algorithms/07-operator-embedding.html#topic-7-4-1-heading",
+         "7.3.1",
+         "Filters and projectors§",
+         "algorithms/07-polynomial-transformations.html#topic-7-3-1-heading",
          [],
          []
         ],
         [
-         "7.4.2",
-         "Classical data and dequantization§",
-         "algorithms/07-operator-embedding.html#topic-7-4-2-heading",
+         "7.3.2",
+         "Matrix inversion§",
+         "algorithms/07-polynomial-transformations.html#topic-7-3-2-heading",
+         [],
+         []
+        ],
+        [
+         "7.3.3",
+         "Hamiltonian simulation by polynomials§",
+         "algorithms/07-polynomial-transformations.html#topic-7-3-3-heading",
          [],
          []
         ]
@@ -13480,36 +13578,45 @@
     ],
     [
      "8",
-     "Polynomial Transformations",
-     "algorithms/08-polynomial-transformations.html",
-     [],
+     "Evolution Engineering",
+     "algorithms/08-evolution-engineering.html",
+     [
+      "hamiltonian-simulation"
+     ],
      [
       [
        "8.1",
-       "Signal Processing",
-       "algorithms/08-polynomial-transformations.html#section-8-1-heading",
+       "Product Formulas",
+       "algorithms/08-evolution-engineering.html#section-8-1-heading",
        [
-        "quantum-signal-processing"
+        "product-formulas"
        ],
        [
         [
          "8.1.1",
-         "The signal rotation§",
-         "algorithms/08-polynomial-transformations.html#topic-8-1-1-heading",
+         "The simulation problem§",
+         "algorithms/08-evolution-engineering.html#topic-8-1-1-heading",
          [],
          []
         ],
         [
          "8.1.2",
-         "Phase sequences§",
-         "algorithms/08-polynomial-transformations.html#topic-8-1-2-heading",
+         "Commuting and noncommuting terms§",
+         "algorithms/08-evolution-engineering.html#topic-8-1-2-heading",
          [],
          []
         ],
         [
          "8.1.3",
-         "Parity and boundedness§",
-         "algorithms/08-polynomial-transformations.html#topic-8-1-3-heading",
+         "First-order error and step selection§",
+         "algorithms/08-evolution-engineering.html#topic-8-1-3-heading",
+         [],
+         []
+        ],
+        [
+         "8.1.4",
+         "Higher-order formulas§",
+         "algorithms/08-evolution-engineering.html#topic-8-1-4-heading",
          [],
          []
         ]
@@ -13517,61 +13624,57 @@
       ],
       [
        "8.2",
-       "Spectral Transformations",
-       "algorithms/08-polynomial-transformations.html#section-8-2-heading",
+       "Simulation Strategies",
+       "algorithms/08-evolution-engineering.html#section-8-2-heading",
        [],
        [
         [
          "8.2.1",
-         "Acting on eigenvalues§",
-         "algorithms/08-polynomial-transformations.html#topic-8-2-1-heading",
+         "Pauli exponentials as circuits§",
+         "algorithms/08-evolution-engineering.html#topic-8-2-1-heading",
          [],
          []
         ],
         [
          "8.2.2",
-         "Qubitization§",
-         "algorithms/08-polynomial-transformations.html#topic-8-2-2-heading",
-         [
-          "qubitization"
-         ],
+         "Comparing methods§",
+         "algorithms/08-evolution-engineering.html#topic-8-2-2-heading",
+         [],
          []
         ],
         [
          "8.2.3",
-         "Singular value transformation§",
-         "algorithms/08-polynomial-transformations.html#topic-8-2-3-heading",
-         [
-          "quantum-singular-value-transformation"
-         ],
+         "Errors beyond the circuit§",
+         "algorithms/08-evolution-engineering.html#topic-8-2-3-heading",
+         [],
          []
         ]
        ]
       ],
       [
        "8.3",
-       "Algorithm Construction",
-       "algorithms/08-polynomial-transformations.html#section-8-3-heading",
+       "Adiabatic Evolution",
+       "algorithms/08-evolution-engineering.html#section-8-3-heading",
        [],
        [
         [
          "8.3.1",
-         "Filters and projectors§",
-         "algorithms/08-polynomial-transformations.html#topic-8-3-1-heading",
+         "Following an eigenstate§",
+         "algorithms/08-evolution-engineering.html#topic-8-3-1-heading",
          [],
          []
         ],
         [
          "8.3.2",
-         "Matrix inversion§",
-         "algorithms/08-polynomial-transformations.html#topic-8-3-2-heading",
+         "Gap and runtime§",
+         "algorithms/08-evolution-engineering.html#topic-8-3-2-heading",
          [],
          []
         ],
         [
          "8.3.3",
-         "Hamiltonian simulation by polynomials§",
-         "algorithms/08-polynomial-transformations.html#topic-8-3-3-heading",
+         "Adiabatic optimization and its limits§",
+         "algorithms/08-evolution-engineering.html#topic-8-3-3-heading",
          [],
          []
         ]
@@ -13581,45 +13684,36 @@
     ],
     [
      "9",
-     "Evolution Engineering",
-     "algorithms/09-evolution-engineering.html",
+     "Variational Methods",
+     "algorithms/09-variational-methods.html",
      [
-      "hamiltonian-simulation"
+      "variational-quantum-eigensolver"
      ],
      [
       [
        "9.1",
-       "Product Formulas",
-       "algorithms/09-evolution-engineering.html#section-9-1-heading",
-       [
-        "product-formulas"
-       ],
+       "Parameterized Circuits",
+       "algorithms/09-variational-methods.html#section-9-1-heading",
+       [],
        [
         [
          "9.1.1",
-         "The simulation problem§",
-         "algorithms/09-evolution-engineering.html#topic-9-1-1-heading",
+         "Trial states and expressiveness§",
+         "algorithms/09-variational-methods.html#topic-9-1-1-heading",
          [],
          []
         ],
         [
          "9.1.2",
-         "Commuting and noncommuting terms§",
-         "algorithms/09-evolution-engineering.html#topic-9-1-2-heading",
+         "Objectives as expectation values§",
+         "algorithms/09-variational-methods.html#topic-9-1-2-heading",
          [],
          []
         ],
         [
          "9.1.3",
-         "First-order error and step selection§",
-         "algorithms/09-evolution-engineering.html#topic-9-1-3-heading",
-         [],
-         []
-        ],
-        [
-         "9.1.4",
-         "Higher-order formulas§",
-         "algorithms/09-evolution-engineering.html#topic-9-1-4-heading",
+         "Measurement budgets§",
+         "algorithms/09-variational-methods.html#topic-9-1-3-heading",
          [],
          []
         ]
@@ -13627,28 +13721,30 @@
       ],
       [
        "9.2",
-       "Simulation Strategies",
-       "algorithms/09-evolution-engineering.html#section-9-2-heading",
-       [],
+       "Optimization",
+       "algorithms/09-variational-methods.html#section-9-2-heading",
+       [
+        "quantum-approximate-optimization-algorithm"
+       ],
        [
         [
          "9.2.1",
-         "Pauli exponentials as circuits§",
-         "algorithms/09-evolution-engineering.html#topic-9-2-1-heading",
+         "Parameter-shift gradients§",
+         "algorithms/09-variational-methods.html#topic-9-2-1-heading",
          [],
          []
         ],
         [
          "9.2.2",
-         "Comparing methods§",
-         "algorithms/09-evolution-engineering.html#topic-9-2-2-heading",
+         "Shot noise and hardware noise§",
+         "algorithms/09-variational-methods.html#topic-9-2-2-heading",
          [],
          []
         ],
         [
          "9.2.3",
-         "Errors beyond the circuit§",
-         "algorithms/09-evolution-engineering.html#topic-9-2-3-heading",
+         "Barren plateaus and trainability§",
+         "algorithms/09-variational-methods.html#topic-9-2-3-heading",
          [],
          []
         ]
@@ -13656,28 +13752,30 @@
       ],
       [
        "9.3",
-       "Adiabatic Evolution",
-       "algorithms/09-evolution-engineering.html#section-9-3-heading",
+       "Variational Algorithms",
+       "algorithms/09-variational-methods.html#section-9-3-heading",
        [],
        [
         [
          "9.3.1",
-         "Following an eigenstate§",
-         "algorithms/09-evolution-engineering.html#topic-9-3-1-heading",
+         "The variational eigensolver§",
+         "algorithms/09-variational-methods.html#topic-9-3-1-heading",
          [],
          []
         ],
         [
          "9.3.2",
-         "Gap and runtime§",
-         "algorithms/09-evolution-engineering.html#topic-9-3-2-heading",
-         [],
+         "The quantum approximate optimization algorithm§",
+         "algorithms/09-variational-methods.html#topic-9-3-2-heading",
+         [
+          "quantum-approximate-optimization-algorithm"
+         ],
          []
         ],
         [
          "9.3.3",
-         "Adiabatic optimization and its limits§",
-         "algorithms/09-evolution-engineering.html#topic-9-3-3-heading",
+         "Evidence and benchmarking§",
+         "algorithms/09-variational-methods.html#topic-9-3-3-heading",
          [],
          []
         ]
@@ -13687,36 +13785,36 @@
     ],
     [
      "10",
-     "Variational Methods",
-     "algorithms/10-variational-methods.html",
+     "Adaptive Measurement",
+     "algorithms/10-adaptive-measurement.html",
      [
-      "variational-quantum-eigensolver"
+      "dynamic-circuits"
      ],
      [
       [
        "10.1",
-       "Parameterized Circuits",
-       "algorithms/10-variational-methods.html#section-10-1-heading",
+       "Conditional Computation",
+       "algorithms/10-adaptive-measurement.html#section-10-1-heading",
        [],
        [
         [
          "10.1.1",
-         "Trial states and expressiveness§",
-         "algorithms/10-variational-methods.html#topic-10-1-1-heading",
+         "Branches and classical records§",
+         "algorithms/10-adaptive-measurement.html#topic-10-1-1-heading",
          [],
          []
         ],
         [
          "10.1.2",
-         "Objectives as expectation values§",
-         "algorithms/10-variational-methods.html#topic-10-1-2-heading",
+         "Deferred measurement§",
+         "algorithms/10-adaptive-measurement.html#topic-10-1-2-heading",
          [],
          []
         ],
         [
          "10.1.3",
-         "Measurement budgets§",
-         "algorithms/10-variational-methods.html#topic-10-1-3-heading",
+         "Measurement-dependent corrections§",
+         "algorithms/10-adaptive-measurement.html#topic-10-1-3-heading",
          [],
          []
         ]
@@ -13724,30 +13822,30 @@
       ],
       [
        "10.2",
-       "Optimization",
-       "algorithms/10-variational-methods.html#section-10-2-heading",
-       [
-        "quantum-approximate-optimization-algorithm"
-       ],
+       "Adaptive Estimation",
+       "algorithms/10-adaptive-measurement.html#section-10-2-heading",
+       [],
        [
         [
          "10.2.1",
-         "Parameter-shift gradients§",
-         "algorithms/10-variational-methods.html#topic-10-2-1-heading",
-         [],
+         "Iterative phase estimation§",
+         "algorithms/10-adaptive-measurement.html#topic-10-2-1-heading",
+         [
+          "phase-estimation"
+         ],
          []
         ],
         [
          "10.2.2",
-         "Shot noise and hardware noise§",
-         "algorithms/10-variational-methods.html#topic-10-2-2-heading",
+         "A worked example with feedback§",
+         "algorithms/10-adaptive-measurement.html#topic-10-2-2-heading",
          [],
          []
         ],
         [
          "10.2.3",
-         "Barren plateaus and trainability§",
-         "algorithms/10-variational-methods.html#topic-10-2-3-heading",
+         "Precision limits and robust estimation§",
+         "algorithms/10-adaptive-measurement.html#topic-10-2-3-heading",
          [],
          []
         ]
@@ -13755,129 +13853,28 @@
       ],
       [
        "10.3",
-       "Variational Algorithms",
-       "algorithms/10-variational-methods.html#section-10-3-heading",
+       "Measurement-Based Methods",
+       "algorithms/10-adaptive-measurement.html#section-10-3-heading",
        [],
        [
         [
          "10.3.1",
-         "The variational eigensolver§",
-         "algorithms/10-variational-methods.html#topic-10-3-1-heading",
+         "Teleporting a gate§",
+         "algorithms/10-adaptive-measurement.html#topic-10-3-1-heading",
          [],
          []
         ],
         [
          "10.3.2",
-         "The quantum approximate optimization algorithm§",
-         "algorithms/10-variational-methods.html#topic-10-3-2-heading",
-         [
-          "quantum-approximate-optimization-algorithm"
-         ],
+         "Cluster states and adaptive bases§",
+         "algorithms/10-adaptive-measurement.html#topic-10-3-2-heading",
+         [],
          []
         ],
         [
          "10.3.3",
-         "Evidence and benchmarking§",
-         "algorithms/10-variational-methods.html#topic-10-3-3-heading",
-         [],
-         []
-        ]
-       ]
-      ]
-     ]
-    ],
-    [
-     "11",
-     "Adaptive Measurement",
-     "algorithms/11-adaptive-measurement.html",
-     [
-      "dynamic-circuits"
-     ],
-     [
-      [
-       "11.1",
-       "Conditional Computation",
-       "algorithms/11-adaptive-measurement.html#section-11-1-heading",
-       [],
-       [
-        [
-         "11.1.1",
-         "Branches and classical records§",
-         "algorithms/11-adaptive-measurement.html#topic-11-1-1-heading",
-         [],
-         []
-        ],
-        [
-         "11.1.2",
-         "Deferred measurement§",
-         "algorithms/11-adaptive-measurement.html#topic-11-1-2-heading",
-         [],
-         []
-        ],
-        [
-         "11.1.3",
-         "Measurement-dependent corrections§",
-         "algorithms/11-adaptive-measurement.html#topic-11-1-3-heading",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "11.2",
-       "Adaptive Estimation",
-       "algorithms/11-adaptive-measurement.html#section-11-2-heading",
-       [],
-       [
-        [
-         "11.2.1",
-         "Iterative phase estimation§",
-         "algorithms/11-adaptive-measurement.html#topic-11-2-1-heading",
-         [
-          "phase-estimation"
-         ],
-         []
-        ],
-        [
-         "11.2.2",
-         "A worked example with feedback§",
-         "algorithms/11-adaptive-measurement.html#topic-11-2-2-heading",
-         [],
-         []
-        ],
-        [
-         "11.2.3",
-         "Precision limits and robust estimation§",
-         "algorithms/11-adaptive-measurement.html#topic-11-2-3-heading",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "11.3",
-       "Measurement-Based Methods",
-       "algorithms/11-adaptive-measurement.html#section-11-3-heading",
-       [],
-       [
-        [
-         "11.3.1",
-         "Teleporting a gate§",
-         "algorithms/11-adaptive-measurement.html#topic-11-3-1-heading",
-         [],
-         []
-        ],
-        [
-         "11.3.2",
-         "Cluster states and adaptive bases§",
-         "algorithms/11-adaptive-measurement.html#topic-11-3-2-heading",
-         [],
-         []
-        ],
-        [
-         "11.3.3",
          "Magic-state injection§",
-         "algorithms/11-adaptive-measurement.html#topic-11-3-3-heading",
+         "algorithms/10-adaptive-measurement.html#topic-10-3-3-heading",
          [],
          []
         ]
@@ -13889,123 +13886,85 @@
   },
   {
    "id": "programming",
-   "title": "Quantum Programming",
+   "title": "Quantum Programming with Qiskit",
    "path": "programming/index.html",
    "level": "basics",
    "stops": [
     [
-     "1 Introduction",
+     "1 Introduction & Quantum Programming Model",
      "programming/01-introduction.html",
+     [
+      "qiskit"
+     ]
+    ],
+    [
+     "1.3 Quantum SDK landscape",
+     "programming/01-introduction.html#section-1-3-heading",
+     [
+      "quantum-software-development-kits",
+      "quantum-programming-languages"
+     ]
+    ],
+    [
+     "2 A Beginner Tour of Qiskit",
+     "programming/02-qiskit.html",
      [
       "quantum-software-development-kits"
      ]
     ],
     [
-     "1.2 Contrasting Classical and Quantum Programming",
-     "programming/01-introduction.html#section-1-2-heading",
+     "2.1 The Qiskit ecosystem at a glance",
+     "programming/02-qiskit.html#section-2-1-heading",
      [
-      "quantum-programming-languages"
+      "qiskit"
      ]
     ],
     [
-     "1.3 Quantum Languages and SDKs",
-     "programming/01-introduction.html#section-1-3-heading",
-     [
-      "quantum-programming-languages"
-     ]
-    ],
-    [
-     "1.4 A Complete Quantum Program (Hello World)",
-     "programming/01-introduction.html#section-1-4-heading",
-     [
-      "qiskit",
-      "qubit-routing"
-     ]
-    ],
-    [
-     "1.5 A Physical Intuition: Quantum Dice",
-     "programming/01-introduction.html#section-1-5-heading",
-     [
-      "entanglement"
-     ]
-    ],
-    [
-     "1.6 The Four Postulates of Quantum Mechanics",
-     "programming/01-introduction.html#section-1-6-heading",
-     [
-      "quantum-mechanics"
-     ]
-    ],
-    [
-     "2 Statevectors",
-     "programming/02-statevector.html",
-     [
-      "entanglement-measures"
-     ]
-    ],
-    [
-     "2.2 Measurement",
-     "programming/02-statevector.html#section-2-2-heading",
-     [
-      "measurement"
-     ]
-    ],
-    [
-     "2.3 Creating state vectors in qiskit",
-     "programming/02-statevector.html#section-2-3-heading",
-     [
-      "state-vectors"
-     ]
-    ],
-    [
-     "2.7 Density operator of a qubit",
-     "programming/02-statevector.html#section-2-7-heading",
-     [
-      "density-operator"
-     ]
-    ],
-    [
-     "2.8 Density operator from statevector",
-     "programming/02-statevector.html#section-2-8-heading",
-     [
-      "density-operator"
-     ]
-    ],
-    [
-     "2.10 Bloch sphere",
-     "programming/02-statevector.html#section-2-10-heading",
+     "3 Single-Qubit States, Bloch Sphere & Measurement",
+     "programming/03-statevector.html",
      [
       "bloch-sphere"
      ]
     ],
     [
-     "2.11 Measurement",
-     "programming/02-statevector.html#section-2-11-heading",
+     "3.1 Statevectors & canonical basis states",
+     "programming/03-statevector.html#section-3-1-heading",
+     [
+      "state-vectors"
+     ]
+    ],
+    [
+     "3.3 Born rule & projective measurement",
+     "programming/03-statevector.html#section-3-3-heading",
      [
       "measurement"
      ]
     ],
     [
-     "2.12 Two qubits",
-     "programming/02-statevector.html#section-2-12-heading",
+     "4 Multi-Qubit States, Ordering & Entanglement",
+     "programming/04-multi-qubit-states.html",
      [
-      "measurement",
+      "tensor-product",
+      "entanglement-measures"
+     ]
+    ],
+    [
+     "4.1 Multi-qubit statevectors",
+     "programming/04-multi-qubit-states.html#section-4-1-heading",
+     [
       "entanglement"
      ]
     ],
     [
-     "2.13 Density operators",
-     "programming/02-statevector.html#section-2-13-heading",
+     "4.3 Entanglement as a resource",
+     "programming/04-multi-qubit-states.html#section-4-3-heading",
      [
-      "density-operator",
-      "inner-product",
-      "outer-product",
       "entanglement"
      ]
     ],
     [
-     "3 Gates",
-     "programming/03-gates.html",
+     "5 Unitary Operators & Quantum Gates",
+     "programming/05-gates.html",
      [
       "linear-operators",
       "pauli-gates",
@@ -14014,30 +13973,30 @@
      ]
     ],
     [
-     "3.2 State evolution",
-     "programming/03-gates.html#section-3-2-heading",
+     "5.2 State evolution",
+     "programming/05-gates.html#section-5-2-heading",
      [
       "unitary-operators"
      ]
     ],
     [
-     "3.3 Multiple qubit gates",
-     "programming/03-gates.html#section-3-3-heading",
+     "5.3 Multiple qubit gates",
+     "programming/05-gates.html#section-5-3-heading",
      [
       "controlled-not-gate",
       "swap-gate"
      ]
     ],
     [
-     "3.4 Universality",
-     "programming/03-gates.html#section-3-4-heading",
+     "5.4 Universality",
+     "programming/05-gates.html#section-5-4-heading",
      [
       "universal-gate-sets"
      ]
     ],
     [
-     "4 Circuits",
-     "programming/04-circuits.html",
+     "6 Multi-Qubit Circuits & Composition",
+     "programming/06-circuits.html",
      [
       "bell-states",
       "ghz-states",
@@ -14045,64 +14004,64 @@
      ]
     ],
     [
-     "4.1 Quantum Circuits",
-     "programming/04-circuits.html#section-4-1-heading",
+     "6.1 Quantum Circuits",
+     "programming/06-circuits.html#section-6-1-heading",
      [
       "quantum-circuits"
      ]
     ],
     [
-     "4.2 Hadamard gate",
-     "programming/04-circuits.html#section-4-2-heading",
+     "6.2 Hadamard gate",
+     "programming/06-circuits.html#section-6-2-heading",
      [
       "hadamard-gate",
       "toffoli-gate"
      ]
     ],
     [
-     "5.2 No-cloning theorem",
-     "programming/05-no-cloning.html#section-5-2-heading",
-     [
-      "no-cloning-theorem"
-     ]
-    ],
-    [
-     "6 Quantum Teleportation",
-     "programming/06-quantum-teleportation.html",
+     "7 No-Cloning & Quantum Teleportation",
+     "programming/07-no-cloning-teleportation.html",
      [
       "dynamic-circuits"
      ]
     ],
     [
-     "6.1 Quantum teleportation",
-     "programming/06-quantum-teleportation.html#section-6-1-heading",
+     "7.2 No-cloning theorem",
+     "programming/07-no-cloning-teleportation.html#section-7-2-heading",
+     [
+      "no-cloning-theorem"
+     ]
+    ],
+    [
+     "7.3 Quantum teleportation",
+     "programming/07-no-cloning-teleportation.html#section-7-3-heading",
      [
       "quantum-teleportation"
      ]
     ],
     [
-     "7.4 Deutsch's algorithm",
-     "programming/07-deutsch.html#section-7-4-heading",
-     [
-      "deutschjozsa-algorithm"
-     ]
-    ],
-    [
-     "8 The Deutsch–Jozsa Algorithm",
+     "8 Phase Kickback: Deutsch & Deutsch–Jozsa",
      "programming/08-deutsch-jozsa.html",
      [
       "deutsch-jozsa-separation"
      ]
     ],
     [
-     "8.1 Deutsch-Jozsa algorithm",
-     "programming/08-deutsch-jozsa.html#section-8-1-heading",
+     "8.4 Deutsch's algorithm",
+     "programming/08-deutsch-jozsa.html#section-8-4-heading",
      [
       "deutschjozsa-algorithm"
      ]
     ],
     [
-     "9 Grover's Search",
+     "8.5 Deutsch-Jozsa algorithm",
+     "programming/08-deutsch-jozsa.html#section-8-5-heading",
+     [
+      "deutschjozsa-algorithm"
+     ]
+    ],
+    [
+     "9 Grover’s Search & Amplitude Amplification",
      "programming/09-grover.html",
      [
       "grovers-algorithm"
@@ -14118,29 +14077,29 @@
     ],
     [
      "10.1 Quantum Fourier Transform",
-     "programming/10-qft.html#section-10-1-heading",
+     "programming/10-qft-phase-estimation.html#section-10-1-heading",
      [
       "quantum-fourier-transform",
       "swap-gate"
      ]
     ],
     [
-     "11.1 Phase Estimation",
-     "programming/11-phase-estimation.html#section-11-1-heading",
+     "10.2 Phase Estimation",
+     "programming/10-qft-phase-estimation.html#section-10-2-heading",
      [
       "phase-estimation"
      ]
     ],
     [
-     "12.2 Algorithm",
-     "programming/12-order-finding.html#section-12-2-heading",
+     "11.2 Algorithm",
+     "programming/11-order-finding.html#section-11-2-heading",
      [
       "shors-algorithm"
      ]
     ],
     [
-     "13.1 Hidden subgroup problem",
-     "programming/13-hidden-subgroup.html#section-13-1-heading",
+     "11.5 Hidden subgroup problem",
+     "programming/11-order-finding.html#section-11-5-heading",
      [
       "hidden-subgroup-problem",
       "simons-algorithm",
@@ -14148,50 +14107,105 @@
      ]
     ],
     [
-     "14 Transpilation",
-     "programming/14-transpilation.html",
-     [
-      "qubit-routing",
-      "circuit-optimization",
-      "circuit-synthesis"
-     ]
-    ],
-    [
-     "14.3 Transpilation",
-     "programming/14-transpilation.html#section-14-3-heading",
-     [
-      "gate-decomposition"
-     ]
-    ],
-    [
-     "15 Primitives",
-     "programming/15-primitives.html",
+     "12 Primitives: Sampler, Estimator & Variational Loops",
+     "programming/12-primitives.html",
      [
       "qiskit",
       "variational-quantum-circuits"
      ]
     ],
     [
-     "16 Qiskit Aer",
-     "programming/16-aer.html",
+     "13 Local Simulation with Qiskit Aer",
+     "programming/13-aer.html",
      [
-      "decoherence",
+      "qiskit"
+     ]
+    ],
+    [
+     "14 Executing on IBM Quantum Runtime",
+     "programming/14-runtime.html",
+     [
+      "superconducting-qubits"
+     ]
+    ],
+    [
+     "15 Target Backends & Chip Constraints",
+     "programming/15-target-backends.html",
+     [
+      "superconducting-qubits",
+      "qubit-routing"
+     ]
+    ],
+    [
+     "16 Transpilation: Layout, Routing & Basis Translation",
+     "programming/16-transpilation.html",
+     [
+      "qubit-routing",
+      "circuit-synthesis"
+     ]
+    ],
+    [
+     "16.1 Transpilation",
+     "programming/16-transpilation.html#section-16-1-heading",
+     [
+      "gate-decomposition"
+     ]
+    ],
+    [
+     "17 Optimization Levels, Custom Passes & Scheduling",
+     "programming/17-optimization-passes.html",
+     [
+      "circuit-optimization",
+      "circuit-synthesis"
+     ]
+    ],
+    [
+     "18 Density Matrices, Mixed States & Physical Noise",
+     "programming/18-density-matrices-noise.html",
+     [
+      "decoherence"
+     ]
+    ],
+    [
+     "18.1 Density operators and subsystems",
+     "programming/18-density-matrices-noise.html#section-18-1-heading",
+     [
+      "density-operator"
+     ]
+    ],
+    [
+     "18.2 Building noise models",
+     "programming/18-density-matrices-noise.html#section-18-2-heading",
+     [
       "noise-models-for-error-correction"
      ]
     ],
     [
-     "17 IBM Runtime",
-     "programming/17-runtime.html",
+     "19 Readout Errors, Calibration & Fidelity Diagnostics",
+     "programming/19-readout-calibration.html",
      [
-      "superconducting-qubits",
+      "measurement",
+      "noise-models-for-error-correction"
+     ]
+    ],
+    [
+     "20 Error Mitigation vs. Error Correction",
+     "programming/20-error-mitigation.html",
+     [
       "quantum-error-mitigation"
      ]
     ],
     [
-     "18 End-Term Projects",
-     "programming/18-end-term-projects.html",
+     "21 Algorithmic & Simulation Capstone",
+     "programming/21-algorithmic-capstone.html",
      [
-      "variational-quantum-eigensolver",
+      "shors-algorithm"
+     ]
+    ],
+    [
+     "22 Hardware Optimization Capstone & Next Steps",
+     "programming/22-hardware-capstone.html",
+     [
       "quantum-approximate-optimization-algorithm"
      ]
     ]
@@ -14199,390 +14213,180 @@
    "tree": [
     [
      "1",
-     "Introduction",
+     "Introduction & Quantum Programming Model",
      "programming/01-introduction.html",
      [
-      "quantum-software-development-kits"
+      "qiskit"
      ],
      [
       [
        "1.1",
-       "Core Elements of a Programming Language",
+       "Classical vs. quantum programming",
        "programming/01-introduction.html#section-1-1-heading",
        [],
-       []
+       [
+        [
+         "1.1.1",
+         "Quantum dice analogy",
+         "programming/01-introduction.html#topic-1-1-1",
+         [],
+         []
+        ],
+        [
+         "1.1.2",
+         "Superposition & interference",
+         "programming/01-introduction.html#topic-1-1-2",
+         [],
+         []
+        ]
+       ]
       ],
       [
        "1.2",
-       "Contrasting Classical and Quantum Programming",
+       "Postulates & program lifecycle",
        "programming/01-introduction.html#section-1-2-heading",
+       [],
        [
-        "quantum-programming-languages"
-       ],
-       []
+        [
+         "1.2.1",
+         "State, evolution, measurement & composition",
+         "programming/01-introduction.html#topic-1-2-1",
+         [],
+         []
+        ],
+        [
+         "1.2.2",
+         "End-to-end Qiskit workflow & NISQ",
+         "programming/01-introduction.html#topic-1-2-2",
+         [],
+         []
+        ]
+       ]
       ],
       [
        "1.3",
-       "Quantum Languages and SDKs",
+       "Quantum SDK landscape",
        "programming/01-introduction.html#section-1-3-heading",
        [
+        "quantum-software-development-kits",
         "quantum-programming-languages"
        ],
-       []
-      ],
-      [
-       "1.4",
-       "A Complete Quantum Program (Hello World)",
-       "programming/01-introduction.html#section-1-4-heading",
-       [
-        "qiskit",
-        "qubit-routing"
-       ],
        [
         [
-         "1.4.1",
-         "Practical problems (NISQ: Noisy Intermediate-Scale Quantum)",
-         "programming/01-introduction.html",
+         "1.3.1",
+         "Qiskit, Cirq & PennyLane",
+         "programming/01-introduction.html#topic-1-3-1",
+         [],
+         []
+        ],
+        [
+         "1.3.2",
+         "History & 6-part roadmap",
+         "programming/01-introduction.html#topic-1-3-2",
          [],
          []
         ]
        ]
-      ],
-      [
-       "1.5",
-       "A Physical Intuition: Quantum Dice",
-       "programming/01-introduction.html#section-1-5-heading",
-       [],
-       [
-        [
-         "1.5.1",
-         "A Quantum Die",
-         "programming/01-introduction.html",
-         [],
-         []
-        ],
-        [
-         "1.5.2",
-         "Two Independent Quantum Dice",
-         "programming/01-introduction.html",
-         [],
-         []
-        ],
-        [
-         "1.5.3",
-         "Connected (Entangled) Dice",
-         "programming/01-introduction.html",
-         [
-          "entanglement"
-         ],
-         []
-        ],
-        [
-         "1.5.4",
-         "Practice: Model a System as Quantum",
-         "programming/01-introduction.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "1.6",
-       "The Four Postulates of Quantum Mechanics",
-       "programming/01-introduction.html#section-1-6-heading",
-       [
-        "quantum-mechanics"
-       ],
-       []
-      ],
-      [
-       "1.7",
-       "History, Applications, and Course Roadmap",
-       "programming/01-introduction.html#section-1-7-heading",
-       [],
-       []
       ]
      ]
     ],
     [
      "2",
-     "Statevectors",
-     "programming/02-statevector.html",
+     "A Beginner Tour of Qiskit",
+     "programming/02-qiskit.html",
      [
-      "entanglement-measures"
+      "quantum-software-development-kits"
      ],
      [
       [
        "2.1",
-       "Qubit",
-       "programming/02-statevector.html#section-2-1-heading",
-       [],
+       "The Qiskit ecosystem at a glance",
+       "programming/02-qiskit.html#section-2-1-heading",
        [
-        [
-         "2.1.1",
-         "Exercise",
-         "programming/02-statevector.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "2.2",
-       "Measurement",
-       "programming/02-statevector.html#section-2-2-heading",
-       [
-        "measurement"
+        "qiskit"
        ],
        []
       ],
       [
+       "2.2",
+       "Building your first quantum circuit",
+       "programming/02-qiskit.html#section-2-2-heading",
+       [],
+       []
+      ],
+      [
        "2.3",
-       "Creating state vectors in qiskit",
-       "programming/02-statevector.html#section-2-3-heading",
-       [
-        "state-vectors"
-       ],
-       [
-        [
-         "2.3.1",
-         "Exercise:",
-         "programming/02-statevector.html",
-         [],
-         []
-        ]
-       ]
+       "Inspecting states and operators (qiskit.quantum_info)",
+       "programming/02-qiskit.html#section-2-3-heading",
+       [],
+       []
       ],
       [
        "2.4",
-       "States with angles",
-       "programming/02-statevector.html#section-2-4-heading",
+       "Running circuits with Primitives",
+       "programming/02-qiskit.html#section-2-4-heading",
        [],
        []
       ],
       [
        "2.5",
-       "Normalizing states",
-       "programming/02-statevector.html#section-2-5-heading",
+       "Transpilation: adapting a circuit for hardware",
+       "programming/02-qiskit.html#section-2-5-heading",
        [],
        []
       ],
       [
        "2.6",
-       "Special states",
-       "programming/02-statevector.html#section-2-6-heading",
+       "Simulators, noise, and real quantum hardware",
+       "programming/02-qiskit.html#section-2-6-heading",
        [],
        []
       ],
       [
        "2.7",
-       "Density operator of a qubit",
-       "programming/02-statevector.html#section-2-7-heading",
-       [
-        "density-operator"
-       ],
-       [
-        [
-         "2.7.1",
-         "Exercise",
-         "programming/02-statevector.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "2.8",
-       "Density operator from statevector",
-       "programming/02-statevector.html#section-2-8-heading",
-       [
-        "density-operator"
-       ],
-       []
-      ],
-      [
-       "2.9",
-       "Pauli matrices",
-       "programming/02-statevector.html#section-2-9-heading",
+       "Visualizing circuits and results",
+       "programming/02-qiskit.html#section-2-7-heading",
        [],
-       [
-        [
-         "2.9.1",
-         "Exercise",
-         "programming/02-statevector.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "2.10",
-       "Bloch sphere",
-       "programming/02-statevector.html#section-2-10-heading",
-       [
-        "bloch-sphere"
-       ],
        []
-      ],
-      [
-       "2.11",
-       "Measurement",
-       "programming/02-statevector.html#section-2-11-heading",
-       [
-        "measurement"
-       ],
-       []
-      ],
-      [
-       "2.12",
-       "Two qubits",
-       "programming/02-statevector.html#section-2-12-heading",
-       [],
-       [
-        [
-         "2.12.1",
-         "Random quantum state",
-         "programming/02-statevector.html",
-         [],
-         []
-        ],
-        [
-         "2.12.2",
-         "Ordering in qiskit",
-         "programming/02-statevector.html",
-         [],
-         []
-        ],
-        [
-         "2.12.3",
-         "Measurement",
-         "programming/02-statevector.html",
-         [
-          "measurement"
-         ],
-         []
-        ],
-        [
-         "2.12.4",
-         "Entanglement",
-         "programming/02-statevector.html",
-         [
-          "entanglement"
-         ],
-         []
-        ]
-       ]
-      ],
-      [
-       "2.13",
-       "Density operators",
-       "programming/02-statevector.html#section-2-13-heading",
-       [
-        "density-operator"
-       ],
-       [
-        [
-         "2.13.1",
-         "Inner product",
-         "programming/02-statevector.html",
-         [
-          "inner-product"
-         ],
-         []
-        ],
-        [
-         "2.13.2",
-         "Outer product",
-         "programming/02-statevector.html",
-         [
-          "outer-product"
-         ],
-         []
-        ],
-        [
-         "2.13.3",
-         "Partial trace",
-         "programming/02-statevector.html",
-         [],
-         []
-        ],
-        [
-         "2.13.4",
-         "Visualizing two qubit states",
-         "programming/02-statevector.html",
-         [],
-         []
-        ],
-        [
-         "2.13.5",
-         "Qsphere",
-         "programming/02-statevector.html",
-         [],
-         []
-        ],
-        [
-         "2.13.6",
-         "Other Visualization methods",
-         "programming/02-statevector.html",
-         [],
-         []
-        ],
-        [
-         "2.13.7",
-         "Multi-qubit systems",
-         "programming/02-statevector.html",
-         [],
-         []
-        ],
-        [
-         "2.13.8",
-         "Entanglement as a resource",
-         "programming/02-statevector.html",
-         [
-          "entanglement"
-         ],
-         []
-        ]
-       ]
       ]
      ]
     ],
     [
      "3",
-     "Gates",
-     "programming/03-gates.html",
+     "Single-Qubit States, Bloch Sphere & Measurement",
+     "programming/03-statevector.html",
      [
-      "linear-operators",
-      "pauli-gates",
-      "hadamard-gate",
-      "controlled-unitaries",
-      "universal-gate-sets"
+      "bloch-sphere"
      ],
      [
       [
        "3.1",
-       "Linear transformations",
-       "programming/03-gates.html#section-3-1-heading",
-       [],
+       "Statevectors & canonical basis states",
+       "programming/03-statevector.html#section-3-1-heading",
+       [
+        "state-vectors"
+       ],
        [
         [
          "3.1.1",
-         "Writing an operator in outer product notation",
-         "programming/03-gates.html",
+         "Qubit representation & normalization",
+         "programming/03-statevector.html#topic-3-1-1",
          [],
          []
         ],
         [
          "3.1.2",
-         "Adjoint of an operator \\(T^\\dagger\\)",
-         "programming/03-gates.html",
-         [],
+         "Creating statevectors in Qiskit",
+         "programming/03-statevector.html#topic-3-1-2",
+         [
+          "state-vectors"
+         ],
          []
         ],
         [
          "3.1.3",
-         "\\(TT^\\dagger \\neq T^\\dagger T\\)",
-         "programming/03-gates.html",
+         "Canonical axis states (labels)",
+         "programming/03-statevector.html#topic-3-1-3",
          [],
          []
         ]
@@ -14590,23 +14394,21 @@
       ],
       [
        "3.2",
-       "State evolution",
-       "programming/03-gates.html#section-3-2-heading",
+       "Inner products, outer products & Bloch geometry",
+       "programming/03-statevector.html#section-3-2-heading",
        [],
        [
         [
          "3.2.1",
-         "Single qubit Unitary operators",
-         "programming/03-gates.html",
-         [
-          "unitary-operators"
-         ],
+         "Inner & outer products",
+         "programming/03-statevector.html#topic-3-2-1",
+         [],
          []
         ],
         [
          "3.2.2",
-         "Unitary gate decompositions",
-         "programming/03-gates.html",
+         "The Bloch sphere",
+         "programming/03-statevector.html#topic-3-2-2",
          [],
          []
         ]
@@ -14614,30 +14416,207 @@
       ],
       [
        "3.3",
-       "Multiple qubit gates",
-       "programming/03-gates.html#section-3-3-heading",
-       [],
+       "Born rule & projective measurement",
+       "programming/03-statevector.html#section-3-3-heading",
+       [
+        "measurement"
+       ],
        [
         [
          "3.3.1",
+         "Computational-basis & projective measurement",
+         "programming/03-statevector.html#topic-3-3-1",
+         [],
+         []
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "4",
+     "Multi-Qubit States, Ordering & Entanglement",
+     "programming/04-multi-qubit-states.html",
+     [
+      "tensor-product",
+      "entanglement-measures"
+     ],
+     [
+      [
+       "4.1",
+       "Multi-qubit statevectors",
+       "programming/04-multi-qubit-states.html#section-4-1-heading",
+       [],
+       [
+        [
+         "4.1.1",
+         "Random quantum state",
+         "programming/04-multi-qubit-states.html#topic-4-1-1",
+         [],
+         []
+        ],
+        [
+         "4.1.2",
+         "Ordering in Qiskit",
+         "programming/04-multi-qubit-states.html#topic-4-1-2",
+         [],
+         []
+        ],
+        [
+         "4.1.3",
+         "Two-qubit measurement",
+         "programming/04-multi-qubit-states.html#topic-4-1-3",
+         [],
+         []
+        ],
+        [
+         "4.1.4",
+         "Entanglement",
+         "programming/04-multi-qubit-states.html#topic-4-1-4",
+         [
+          "entanglement"
+         ],
+         []
+        ],
+        [
+         "4.1.5",
+         "Multi-qubit systems",
+         "programming/04-multi-qubit-states.html#topic-4-1-5",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "4.2",
+       "Visualizing multi-qubit states",
+       "programming/04-multi-qubit-states.html#section-4-2-heading",
+       [],
+       [
+        [
+         "4.2.1",
+         "Multivector on Bloch sphere",
+         "programming/04-multi-qubit-states.html#topic-4-2-1",
+         [],
+         []
+        ],
+        [
+         "4.2.2",
+         "Qsphere",
+         "programming/04-multi-qubit-states.html#topic-4-2-2",
+         [],
+         []
+        ],
+        [
+         "4.2.3",
+         "Other visualization methods",
+         "programming/04-multi-qubit-states.html#topic-4-2-3",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "4.3",
+       "Entanglement as a resource",
+       "programming/04-multi-qubit-states.html#section-4-3-heading",
+       [
+        "entanglement"
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "5",
+     "Unitary Operators & Quantum Gates",
+     "programming/05-gates.html",
+     [
+      "linear-operators",
+      "pauli-gates",
+      "hadamard-gate",
+      "controlled-unitaries"
+     ],
+     [
+      [
+       "5.1",
+       "Linear transformations",
+       "programming/05-gates.html#section-5-1-heading",
+       [],
+       [
+        [
+         "5.1.1",
+         "Writing an operator in outer product notation",
+         "programming/05-gates.html#topic-5-1-1",
+         [],
+         []
+        ],
+        [
+         "5.1.2",
+         "Adjoint of an operator \\(T^\\dagger\\)",
+         "programming/05-gates.html#topic-5-1-2",
+         [],
+         []
+        ],
+        [
+         "5.1.3",
+         "\\(TT^\\dagger \\neq T^\\dagger T\\)",
+         "programming/05-gates.html#topic-5-1-3",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "5.2",
+       "State evolution",
+       "programming/05-gates.html#section-5-2-heading",
+       [],
+       [
+        [
+         "5.2.1",
+         "Single qubit Unitary operators",
+         "programming/05-gates.html#topic-5-2-1",
+         [
+          "unitary-operators"
+         ],
+         []
+        ],
+        [
+         "5.2.2",
+         "Unitary gate decompositions",
+         "programming/05-gates.html#topic-5-2-2",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "5.3",
+       "Multiple qubit gates",
+       "programming/05-gates.html#section-5-3-heading",
+       [],
+       [
+        [
+         "5.3.1",
          "CNOT gate",
-         "programming/03-gates.html",
+         "programming/05-gates.html#topic-5-3-1",
          [
           "controlled-not-gate"
          ],
          []
         ],
         [
-         "3.3.2",
+         "5.3.2",
          "Controlled Gate",
-         "programming/03-gates.html",
+         "programming/05-gates.html#topic-5-3-2",
          [],
          []
         ],
         [
-         "3.3.3",
+         "5.3.3",
          "SWAP gate",
-         "programming/03-gates.html",
+         "programming/05-gates.html#topic-5-3-3",
          [
           "swap-gate"
          ],
@@ -14646,34 +14625,34 @@
        ]
       ],
       [
-       "3.4",
+       "5.4",
        "Universality",
-       "programming/03-gates.html#section-3-4-heading",
+       "programming/05-gates.html#section-5-4-heading",
        [
         "universal-gate-sets"
        ],
        []
       ],
       [
-       "3.5",
+       "5.5",
        "Mapping input to states",
-       "programming/03-gates.html#section-3-5-heading",
+       "programming/05-gates.html#section-5-5-heading",
        [],
        []
       ],
       [
-       "3.6",
+       "5.6",
        "Utilizing superposition",
-       "programming/03-gates.html#section-3-6-heading",
+       "programming/05-gates.html#section-5-6-heading",
        [],
        []
       ]
      ]
     ],
     [
-     "4",
-     "Circuits",
-     "programming/04-circuits.html",
+     "6",
+     "Multi-Qubit Circuits & Composition",
+     "programming/06-circuits.html",
      [
       "bell-states",
       "ghz-states",
@@ -14681,17 +14660,17 @@
      ],
      [
       [
-       "4.1",
+       "6.1",
        "Quantum Circuits",
-       "programming/04-circuits.html#section-4-1-heading",
+       "programming/06-circuits.html#section-6-1-heading",
        [
         "quantum-circuits"
        ],
        [
         [
-         "4.1.1",
+         "6.1.1",
          "Creating Quantum circuits in qiskit",
-         "programming/04-circuits.html",
+         "programming/06-circuits.html#topic-6-1-1",
          [
           "quantum-circuits"
          ],
@@ -14700,68 +14679,68 @@
        ]
       ],
       [
-       "4.2",
+       "6.2",
        "Hadamard gate",
-       "programming/04-circuits.html#section-4-2-heading",
+       "programming/06-circuits.html#section-6-2-heading",
        [
         "hadamard-gate"
        ],
        [
         [
-         "4.2.1",
+         "6.2.1",
          "Exercise",
-         "programming/04-circuits.html",
+         "programming/06-circuits.html#topic-6-2-1",
          [],
          []
         ],
         [
-         "4.2.2",
+         "6.2.2",
          "Creating entangled states",
-         "programming/04-circuits.html",
+         "programming/06-circuits.html#topic-6-2-2",
          [],
          []
         ],
         [
-         "4.2.3",
+         "6.2.3",
          "Exercise",
-         "programming/04-circuits.html",
+         "programming/06-circuits.html#topic-6-2-3",
          [],
          []
         ],
         [
-         "4.2.4",
+         "6.2.4",
          "Creating a swap operation using CNOT gates",
-         "programming/04-circuits.html",
+         "programming/06-circuits.html#topic-6-2-4",
          [],
          []
         ],
         [
-         "4.2.5",
+         "6.2.5",
          "Exercise",
-         "programming/04-circuits.html",
+         "programming/06-circuits.html#topic-6-2-5",
          [],
          []
         ],
         [
-         "4.2.6",
+         "6.2.6",
          "Constructing single qubit controlled gates",
-         "programming/04-circuits.html",
+         "programming/06-circuits.html#topic-6-2-6",
          [],
          []
         ],
         [
-         "4.2.7",
+         "6.2.7",
          "Toffoli gate",
-         "programming/04-circuits.html",
+         "programming/06-circuits.html#topic-6-2-7",
          [
           "toffoli-gate"
          ],
          []
         ],
         [
-         "4.2.8",
+         "6.2.8",
          "Using Toffoli gate for multi-controlled gates",
-         "programming/04-circuits.html",
+         "programming/06-circuits.html#topic-6-2-8",
          [
           "toffoli-gate"
          ],
@@ -14772,56 +14751,48 @@
      ]
     ],
     [
-     "5",
-     "No-Cloning",
-     "programming/05-no-cloning.html",
-     [],
-     [
-      [
-       "5.1",
-       "Qubit copying gate",
-       "programming/05-no-cloning.html#section-5-1-heading",
-       [],
-       []
-      ],
-      [
-       "5.2",
-       "No-cloning theorem",
-       "programming/05-no-cloning.html#section-5-2-heading",
-       [
-        "no-cloning-theorem"
-       ],
-       [
-        [
-         "5.2.1",
-         "How close can we come to cloning?",
-         "programming/05-no-cloning.html",
-         [],
-         []
-        ],
-        [
-         "5.2.2",
-         "Implication",
-         "programming/05-no-cloning.html",
-         [],
-         []
-        ]
-       ]
-      ]
-     ]
-    ],
-    [
-     "6",
-     "Quantum Teleportation",
-     "programming/06-quantum-teleportation.html",
+     "7",
+     "No-Cloning & Quantum Teleportation",
+     "programming/07-no-cloning-teleportation.html",
      [
       "dynamic-circuits"
      ],
      [
       [
-       "6.1",
+       "7.1",
+       "Qubit copying gate",
+       "programming/07-no-cloning-teleportation.html#section-7-1-heading",
+       [],
+       []
+      ],
+      [
+       "7.2",
+       "No-cloning theorem",
+       "programming/07-no-cloning-teleportation.html#section-7-2-heading",
+       [
+        "no-cloning-theorem"
+       ],
+       [
+        [
+         "7.2.1",
+         "How close can we come to cloning?",
+         "programming/07-no-cloning-teleportation.html#topic-7-2-1",
+         [],
+         []
+        ],
+        [
+         "7.2.2",
+         "Implication",
+         "programming/07-no-cloning-teleportation.html#topic-7-2-2",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "7.3",
        "Quantum teleportation",
-       "programming/06-quantum-teleportation.html#section-6-1-heading",
+       "programming/07-no-cloning-teleportation.html#section-7-3-heading",
        [
         "quantum-teleportation"
        ],
@@ -14830,62 +14801,8 @@
      ]
     ],
     [
-     "7",
-     "Deutsch's Algorithm",
-     "programming/07-deutsch.html",
-     [],
-     [
-      [
-       "7.1",
-       "Boolean function \\(f:\\{0,1\\}\\to\\{0,1\\}\\)",
-       "programming/07-deutsch.html#section-7-1-heading",
-       [],
-       []
-      ],
-      [
-       "7.2",
-       "Deutsch Problem",
-       "programming/07-deutsch.html#section-7-2-heading",
-       [],
-       [
-        [
-         "7.2.1",
-         "Classical solution",
-         "programming/07-deutsch.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "7.3",
-       "Oracles for functions",
-       "programming/07-deutsch.html#section-7-3-heading",
-       [],
-       [
-        [
-         "7.3.1",
-         "Quantum Parallelism",
-         "programming/07-deutsch.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "7.4",
-       "Deutsch's algorithm",
-       "programming/07-deutsch.html#section-7-4-heading",
-       [
-        "deutschjozsa-algorithm"
-       ],
-       []
-      ]
-     ]
-    ],
-    [
      "8",
-     "The Deutsch–Jozsa Algorithm",
+     "Phase Kickback: Deutsch & Deutsch–Jozsa",
      "programming/08-deutsch-jozsa.html",
      [
       "deutsch-jozsa-separation"
@@ -14893,65 +14810,111 @@
      [
       [
        "8.1",
-       "Deutsch-Jozsa algorithm",
+       "Boolean function \\(f:\\{0,1\\}\\to\\{0,1\\}\\)",
        "programming/08-deutsch-jozsa.html#section-8-1-heading",
+       [],
+       []
+      ],
+      [
+       "8.2",
+       "Deutsch Problem",
+       "programming/08-deutsch-jozsa.html#section-8-2-heading",
+       [],
+       [
+        [
+         "8.2.1",
+         "Classical solution",
+         "programming/08-deutsch-jozsa.html#topic-8-2-1",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "8.3",
+       "Oracles for functions",
+       "programming/08-deutsch-jozsa.html#section-8-3-heading",
+       [],
+       [
+        [
+         "8.3.1",
+         "Quantum Parallelism",
+         "programming/08-deutsch-jozsa.html#topic-8-3-1",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "8.4",
+       "Deutsch's algorithm",
+       "programming/08-deutsch-jozsa.html#section-8-4-heading",
+       [
+        "deutschjozsa-algorithm"
+       ],
+       []
+      ],
+      [
+       "8.5",
+       "Deutsch-Jozsa algorithm",
+       "programming/08-deutsch-jozsa.html#section-8-5-heading",
        [
         "deutschjozsa-algorithm"
        ],
        [
         [
-         "8.1.1",
+         "8.5.1",
          "Task:",
-         "programming/08-deutsch-jozsa.html",
+         "programming/08-deutsch-jozsa.html#topic-8-5-1",
          [],
          []
         ],
         [
-         "8.1.2",
+         "8.5.2",
          "Classical algorithms:",
-         "programming/08-deutsch-jozsa.html",
+         "programming/08-deutsch-jozsa.html#topic-8-5-2",
          [],
          []
         ],
         [
-         "8.1.3",
+         "8.5.3",
          "Quantum algorithm:",
-         "programming/08-deutsch-jozsa.html",
+         "programming/08-deutsch-jozsa.html#topic-8-5-3",
          [],
          []
         ],
         [
-         "8.1.4",
+         "8.5.4",
          "Quantum strategy",
-         "programming/08-deutsch-jozsa.html",
+         "programming/08-deutsch-jozsa.html#topic-8-5-4",
          [],
          []
         ],
         [
-         "8.1.5",
+         "8.5.5",
          "Constructing the Oracle \\(U_f\\) for constant function",
-         "programming/08-deutsch-jozsa.html",
+         "programming/08-deutsch-jozsa.html#topic-8-5-5",
          [],
          []
         ],
         [
-         "8.1.6",
+         "8.5.6",
          "Constructing the Oracle \\(U_f\\) for balanced function",
-         "programming/08-deutsch-jozsa.html",
+         "programming/08-deutsch-jozsa.html#topic-8-5-6",
          [],
          []
         ],
         [
-         "8.1.7",
+         "8.5.7",
          "Deutsch Oracle",
-         "programming/08-deutsch-jozsa.html",
+         "programming/08-deutsch-jozsa.html#topic-8-5-7",
          [],
          []
         ],
         [
-         "8.1.8",
+         "8.5.8",
          "Circuit",
-         "programming/08-deutsch-jozsa.html",
+         "programming/08-deutsch-jozsa.html#topic-8-5-8",
          [],
          []
         ]
@@ -14961,7 +14924,7 @@
     ],
     [
      "9",
-     "Grover's Search",
+     "Grover’s Search & Amplitude Amplification",
      "programming/09-grover.html",
      [
       "grovers-algorithm"
@@ -14976,35 +14939,35 @@
         [
          "9.1.1",
          "Oracle",
-         "programming/09-grover.html",
+         "programming/09-grover.html#topic-9-1-1",
          [],
          []
         ],
         [
          "9.1.2",
          "Reflection",
-         "programming/09-grover.html",
+         "programming/09-grover.html#topic-9-1-2",
          [],
          []
         ],
         [
          "9.1.3",
          "Initial State",
-         "programming/09-grover.html",
+         "programming/09-grover.html#topic-9-1-3",
          [],
          []
         ],
         [
          "9.1.4",
          "Operations in new 2-dimensional basis",
-         "programming/09-grover.html",
+         "programming/09-grover.html#topic-9-1-4",
          [],
          []
         ],
         [
          "9.1.5",
          "Grover's operator",
-         "programming/09-grover.html",
+         "programming/09-grover.html#topic-9-1-5",
          [],
          []
         ]
@@ -15028,7 +14991,7 @@
         [
          "9.3.1",
          "State preparation",
-         "programming/09-grover.html",
+         "programming/09-grover.html#topic-9-3-1",
          [
           "state-preparation"
          ],
@@ -15040,14 +15003,14 @@
     ],
     [
      "10",
-     "Quantum Fourier Transform",
-     "programming/10-qft.html",
+     "Quantum Fourier Transform & Phase Estimation",
+     "programming/10-qft-phase-estimation.html",
      [],
      [
       [
        "10.1",
        "Quantum Fourier Transform",
-       "programming/10-qft.html#section-10-1-heading",
+       "programming/10-qft-phase-estimation.html#section-10-1-heading",
        [
         "quantum-fourier-transform"
        ],
@@ -15055,23 +15018,151 @@
         [
          "10.1.1",
          "Fast Fourier trick",
-         "programming/10-qft.html",
+         "programming/10-qft-phase-estimation.html#topic-10-1-1",
          [],
          []
         ],
         [
          "10.1.2",
          "Phase gates",
-         "programming/10-qft.html",
+         "programming/10-qft-phase-estimation.html#topic-10-1-2",
          [],
          []
         ],
         [
          "10.1.3",
          "Swap gate",
-         "programming/10-qft.html",
+         "programming/10-qft-phase-estimation.html#topic-10-1-3",
          [
           "swap-gate"
+         ],
+         []
+        ]
+       ]
+      ],
+      [
+       "10.2",
+       "Phase Estimation",
+       "programming/10-qft-phase-estimation.html#section-10-2-heading",
+       [
+        "phase-estimation"
+       ],
+       []
+      ],
+      [
+       "10.3",
+       "Pseudocode",
+       "programming/10-qft-phase-estimation.html#section-10-3-heading",
+       [],
+       [
+        [
+         "10.3.1",
+         "Qiskit implimentation",
+         "programming/10-qft-phase-estimation.html#topic-10-3-1",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "10.4",
+       "Controlled \\(U^j\\) gates",
+       "programming/10-qft-phase-estimation.html#section-10-4-heading",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "11",
+     "Order Finding & Factoring",
+     "programming/11-order-finding.html",
+     [],
+     [
+      [
+       "11.1",
+       "Order-finding algorithm",
+       "programming/11-order-finding.html#section-11-1-heading",
+       [],
+       [
+        [
+         "11.1.1",
+         "Oracle",
+         "programming/11-order-finding.html#topic-11-1-1",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "11.2",
+       "Algorithm",
+       "programming/11-order-finding.html#section-11-2-heading",
+       [
+        "shors-algorithm"
+       ],
+       []
+      ],
+      [
+       "11.3",
+       "Continued fractions",
+       "programming/11-order-finding.html#section-11-3-heading",
+       [],
+       []
+      ],
+      [
+       "11.4",
+       "Factoring",
+       "programming/11-order-finding.html#section-11-4-heading",
+       [],
+       []
+      ],
+      [
+       "11.5",
+       "Hidden subgroup problem",
+       "programming/11-order-finding.html#section-11-5-heading",
+       [
+        "hidden-subgroup-problem"
+       ],
+       [
+        [
+         "11.5.1",
+         "Deutsch Problem",
+         "programming/11-order-finding.html#topic-11-5-1",
+         [],
+         []
+        ],
+        [
+         "11.5.2",
+         "Deutsch-Jozsa Problem",
+         "programming/11-order-finding.html#topic-11-5-2",
+         [],
+         []
+        ],
+        [
+         "11.5.3",
+         "Simon's algorithm",
+         "programming/11-order-finding.html#topic-11-5-3",
+         [
+          "simons-algorithm"
+         ],
+         []
+        ],
+        [
+         "11.5.4",
+         "Period-finding",
+         "programming/11-order-finding.html#topic-11-5-4",
+         [
+          "shors-algorithm"
+         ],
+         []
+        ],
+        [
+         "11.5.5",
+         "Order-finding",
+         "programming/11-order-finding.html#topic-11-5-5",
+         [
+          "shors-algorithm"
          ],
          []
         ]
@@ -15080,85 +15171,61 @@
      ]
     ],
     [
-     "11",
-     "Phase Estimation",
-     "programming/11-phase-estimation.html",
-     [],
-     [
-      [
-       "11.1",
-       "Phase Estimation",
-       "programming/11-phase-estimation.html#section-11-1-heading",
-       [
-        "phase-estimation"
-       ],
-       []
-      ],
-      [
-       "11.2",
-       "Pseudocode",
-       "programming/11-phase-estimation.html#section-11-2-heading",
-       [],
-       [
-        [
-         "11.2.1",
-         "Qiskit implimentation",
-         "programming/11-phase-estimation.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "11.3",
-       "Controlled \\(U^j\\) gates",
-       "programming/11-phase-estimation.html#section-11-3-heading",
-       [],
-       []
-      ]
-     ]
-    ],
-    [
      "12",
-     "Order Finding",
-     "programming/12-order-finding.html",
-     [],
+     "Primitives: Sampler, Estimator & Variational Loops",
+     "programming/12-primitives.html",
+     [
+      "qiskit",
+      "variational-quantum-circuits"
+     ],
      [
       [
        "12.1",
-       "Order-finding algorithm",
-       "programming/12-order-finding.html#section-12-1-heading",
+       "Primitive",
+       "programming/12-primitives.html#section-12-1-heading",
+       [],
+       []
+      ],
+      [
+       "12.2",
+       "Core Primitives",
+       "programming/12-primitives.html#section-12-2-heading",
        [],
        [
         [
-         "12.1.1",
-         "Oracle",
-         "programming/12-order-finding.html",
+         "12.2.1",
+         "Sampler (For bitstrings and distributions)",
+         "programming/12-primitives.html#topic-12-2-1",
+         [],
+         []
+        ],
+        [
+         "12.2.2",
+         "Estimator (For physical properties/observables)",
+         "programming/12-primitives.html#topic-12-2-2",
+         [],
+         []
+        ],
+        [
+         "12.2.3",
+         "Implementation Tiers",
+         "programming/12-primitives.html#topic-12-2-3",
+         [],
+         []
+        ],
+        [
+         "12.2.4",
+         "Local sampler",
+         "programming/12-primitives.html#topic-12-2-4",
          [],
          []
         ]
        ]
       ],
       [
-       "12.2",
-       "Algorithm",
-       "programming/12-order-finding.html#section-12-2-heading",
-       [
-        "shors-algorithm"
-       ],
-       []
-      ],
-      [
        "12.3",
-       "Continued fractions",
-       "programming/12-order-finding.html#section-12-3-heading",
-       [],
-       []
-      ],
-      [
-       "12.4",
-       "Factoring",
-       "programming/12-order-finding.html#section-12-4-heading",
+       "Local estimator",
+       "programming/12-primitives.html#section-12-3-heading",
        [],
        []
       ]
@@ -15166,57 +15233,66 @@
     ],
     [
      "13",
-     "Hidden Subgroup Problem",
-     "programming/13-hidden-subgroup.html",
-     [],
+     "Local Simulation with Qiskit Aer",
+     "programming/13-aer.html",
+     [
+      "qiskit"
+     ],
      [
       [
        "13.1",
-       "Hidden subgroup problem",
-       "programming/13-hidden-subgroup.html#section-13-1-heading",
-       [
-        "hidden-subgroup-problem"
-       ],
+       "Qiskit Aer",
+       "programming/13-aer.html#section-13-1-heading",
+       [],
        [
         [
          "13.1.1",
-         "Deutsch Problem",
-         "programming/13-hidden-subgroup.html",
+         "Core functionalities",
+         "programming/13-aer.html#topic-13-1-1",
          [],
          []
         ],
         [
          "13.1.2",
-         "Deutsch-Jozsa Problem",
-         "programming/13-hidden-subgroup.html",
+         "Simulating a Quantum Circuit",
+         "programming/13-aer.html#topic-13-1-2",
          [],
          []
         ],
         [
          "13.1.3",
-         "Simon's algorithm",
-         "programming/13-hidden-subgroup.html",
-         [
-          "simons-algorithm"
-         ],
+         "Simulation methods",
+         "programming/13-aer.html#topic-13-1-3",
+         [],
          []
         ],
         [
          "13.1.4",
-         "Period-finding",
-         "programming/13-hidden-subgroup.html",
-         [
-          "shors-algorithm"
-         ],
+         "Saving Simulator state",
+         "programming/13-aer.html#topic-13-1-4",
+         [],
          []
         ],
         [
          "13.1.5",
-         "Order-finding",
-         "programming/13-hidden-subgroup.html",
-         [
-          "shors-algorithm"
-         ],
+         "Setting the simulator to a custom state",
+         "programming/13-aer.html#topic-13-1-5",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "13.2",
+       "Backend",
+       "programming/13-aer.html#section-13-2-heading",
+       [],
+       [
+        [
+         "13.2.1",
+         "Backend simulation",
+         "programming/13-aer.html#topic-13-2-1",
+         [],
          []
         ]
        ]
@@ -15225,291 +15301,77 @@
     ],
     [
      "14",
-     "Transpilation",
-     "programming/14-transpilation.html",
+     "Executing on IBM Quantum Runtime",
+     "programming/14-runtime.html",
      [
-      "qubit-routing",
-      "circuit-optimization",
-      "circuit-synthesis"
+      "superconducting-qubits"
      ],
      [
       [
        "14.1",
-       "Backends (Fake providers)",
-       "programming/14-transpilation.html#section-14-1-heading",
+       "IBM Runtime Service",
+       "programming/14-runtime.html#section-14-1-heading",
        [],
-       []
-      ],
-      [
-       "14.2",
-       "Backend",
-       "programming/14-transpilation.html#section-14-2-heading",
-       [],
-       []
-      ],
-      [
-       "14.3",
-       "Transpilation",
-       "programming/14-transpilation.html#section-14-3-heading",
-       [
-        "gate-decomposition"
-       ],
        [
         [
-         "14.3.1",
-         "Default transpilation",
-         "programming/14-transpilation.html",
+         "14.1.1",
+         "Credentials",
+         "programming/14-runtime.html#topic-14-1-1",
          [],
          []
         ],
         [
-         "14.3.2",
-         "Transpiler stages",
-         "programming/14-transpilation.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "14.4",
-       "Pass Managers",
-       "programming/14-transpilation.html#section-14-4-heading",
-       [],
-       []
-      ],
-      [
-       "14.5",
-       "Passes",
-       "programming/14-transpilation.html#section-14-5-heading",
-       [],
-       [
-        [
-         "14.5.1",
-         "1. Layout Selection (Placement)",
-         "programming/14-transpilation.html",
+         "14.1.2",
+         "Service",
+         "programming/14-runtime.html#topic-14-1-2",
          [],
          []
         ],
         [
-         "14.5.2",
-         "2. Routing",
-         "programming/14-transpilation.html",
+         "14.1.3",
+         "Ideal circuit",
+         "programming/14-runtime.html#topic-14-1-3",
          [],
          []
         ],
         [
-         "14.5.3",
-         "3. Basis Change",
-         "programming/14-transpilation.html",
+         "14.1.4",
+         "Configuration",
+         "programming/14-runtime.html#topic-14-1-4",
          [],
          []
         ],
         [
-         "14.5.4",
-         "4. Optimizations",
-         "programming/14-transpilation.html",
-         [],
-         []
-        ],
-        [
-         "14.5.5",
-         "5. Scheduling & Noise Mitigation",
-         "programming/14-transpilation.html",
-         [],
-         []
-        ],
-        [
-         "14.5.6",
-         "6. Circuit Analysis",
-         "programming/14-transpilation.html",
+         "14.1.5",
+         "Live properties (update every 24 hours)",
+         "programming/14-runtime.html#topic-14-1-5",
          [],
          []
         ]
        ]
-      ],
-      [
-       "14.6",
-       "generate_preset_pass_manager",
-       "programming/14-transpilation.html#section-14-6-heading",
-       [],
-       [
-        [
-         "14.6.1",
-         "Parameters",
-         "programming/14-transpilation.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "14.7",
-       "Custom Pass Managers",
-       "programming/14-transpilation.html#section-14-7-heading",
-       [],
-       []
-      ],
-      [
-       "14.8",
-       "Low level details",
-       "programming/14-transpilation.html#section-14-8-heading",
-       [],
-       [
-        [
-         "14.8.1",
-         "Target",
-         "programming/14-transpilation.html",
-         [],
-         []
-        ],
-        [
-         "14.8.2",
-         "CouplingMap",
-         "programming/14-transpilation.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "14.9",
-       "Custom passes",
-       "programming/14-transpilation.html#section-14-9-heading",
-       [],
-       []
-      ],
-      [
-       "14.10",
-       "Initialization stage",
-       "programming/14-transpilation.html#section-14-10-heading",
-       [],
-       []
-      ],
-      [
-       "14.11",
-       "Layout stage",
-       "programming/14-transpilation.html#section-14-11-heading",
-       [],
-       [
-        [
-         "14.11.1",
-         "Built-in pluggins for layout",
-         "programming/14-transpilation.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "14.12",
-       "Routing stage",
-       "programming/14-transpilation.html#section-14-12-heading",
-       [],
-       []
-      ],
-      [
-       "14.13",
-       "Translation stage",
-       "programming/14-transpilation.html#section-14-13-heading",
-       [],
-       [
-        [
-         "14.13.1",
-         "Built-in pluggins for translation",
-         "programming/14-transpilation.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "14.14",
-       "Optimization stage",
-       "programming/14-transpilation.html#section-14-14-heading",
-       [],
-       []
-      ],
-      [
-       "14.15",
-       "Scheduling stage",
-       "programming/14-transpilation.html#section-14-15-heading",
-       [],
-       [
-        [
-         "14.15.1",
-         "Built-in pluggins for scheduling",
-         "programming/14-transpilation.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "14.16",
-       "Manual Layout",
-       "programming/14-transpilation.html#section-14-16-heading",
-       [],
-       []
       ]
      ]
     ],
     [
      "15",
-     "Primitives",
-     "programming/15-primitives.html",
+     "Target Backends & Chip Constraints",
+     "programming/15-target-backends.html",
      [
-      "qiskit",
-      "variational-quantum-circuits"
+      "superconducting-qubits",
+      "qubit-routing"
      ],
      [
       [
        "15.1",
-       "Primitive",
-       "programming/15-primitives.html#section-15-1-heading",
+       "Backends (Fake providers)",
+       "programming/15-target-backends.html#section-15-1-heading",
        [],
        []
       ],
       [
        "15.2",
-       "Core Primitives",
-       "programming/15-primitives.html#section-15-2-heading",
-       [],
-       [
-        [
-         "15.2.1",
-         "Sampler (For bitstrings and distributions)",
-         "programming/15-primitives.html",
-         [],
-         []
-        ],
-        [
-         "15.2.2",
-         "Estimator (For physical properties/observables)",
-         "programming/15-primitives.html",
-         [],
-         []
-        ],
-        [
-         "15.2.3",
-         "Implementation Tiers",
-         "programming/15-primitives.html",
-         [],
-         []
-        ],
-        [
-         "15.2.4",
-         "Local sampler",
-         "programming/15-primitives.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "15.3",
-       "Local estimator",
-       "programming/15-primitives.html#section-15-3-heading",
+       "Backend",
+       "programming/15-target-backends.html#section-15-2-heading",
        [],
        []
       ]
@@ -15517,51 +15379,32 @@
     ],
     [
      "16",
-     "Qiskit Aer",
-     "programming/16-aer.html",
+     "Transpilation: Layout, Routing & Basis Translation",
+     "programming/16-transpilation.html",
      [
-      "decoherence",
-      "noise-models-for-error-correction"
+      "qubit-routing",
+      "circuit-synthesis"
      ],
      [
       [
        "16.1",
-       "Qiskit Aer",
-       "programming/16-aer.html#section-16-1-heading",
-       [],
+       "Transpilation",
+       "programming/16-transpilation.html#section-16-1-heading",
+       [
+        "gate-decomposition"
+       ],
        [
         [
          "16.1.1",
-         "Core functionalities",
-         "programming/16-aer.html",
+         "Default transpilation",
+         "programming/16-transpilation.html#topic-16-1-1",
          [],
          []
         ],
         [
          "16.1.2",
-         "Simulating a Quantum Circuit",
-         "programming/16-aer.html",
-         [],
-         []
-        ],
-        [
-         "16.1.3",
-         "Simulation methods",
-         "programming/16-aer.html",
-         [],
-         []
-        ],
-        [
-         "16.1.4",
-         "Saving Simulator state",
-         "programming/16-aer.html",
-         [],
-         []
-        ],
-        [
-         "16.1.5",
-         "Setting the simulator to a custom state",
-         "programming/16-aer.html",
+         "Transpiler stages",
+         "programming/16-transpilation.html#topic-16-1-2",
          [],
          []
         ]
@@ -15569,97 +15412,191 @@
       ],
       [
        "16.2",
-       "Backend",
-       "programming/16-aer.html#section-16-2-heading",
+       "Initialization stage",
+       "programming/16-transpilation.html#section-16-2-heading",
+       [],
+       []
+      ],
+      [
+       "16.3",
+       "Layout stage",
+       "programming/16-transpilation.html#section-16-3-heading",
        [],
        [
         [
-         "16.2.1",
-         "Backend simulation",
-         "programming/16-aer.html",
+         "16.3.1",
+         "Built-in pluggins for layout",
+         "programming/16-transpilation.html#topic-16-3-1",
          [],
          []
         ]
        ]
       ],
       [
-       "16.3",
-       "Building noise models",
-       "programming/16-aer.html#section-16-3-heading",
+       "16.4",
+       "Routing stage",
+       "programming/16-transpilation.html#section-16-4-heading",
        [],
-       [
-        [
-         "16.3.1",
-         "Qiskit Aer Noise module",
-         "programming/16-aer.html",
-         [],
-         []
-        ],
-        [
-         "16.3.2",
-         "Quantum errors",
-         "programming/16-aer.html",
-         [],
-         []
-        ],
-        [
-         "16.3.3",
-         "Add errors to a noise model",
-         "programming/16-aer.html",
-         [],
-         []
-        ]
-       ]
+       []
+      ],
+      [
+       "16.5",
+       "Manual Layout",
+       "programming/16-transpilation.html#section-16-5-heading",
+       [],
+       []
       ]
      ]
     ],
     [
      "17",
-     "IBM Runtime",
-     "programming/17-runtime.html",
+     "Optimization Levels, Custom Passes & Scheduling",
+     "programming/17-optimization-passes.html",
      [
-      "superconducting-qubits",
-      "quantum-error-mitigation"
+      "circuit-optimization",
+      "circuit-synthesis"
      ],
      [
       [
        "17.1",
-       "IBM Runtime Service",
-       "programming/17-runtime.html#section-17-1-heading",
+       "Pass Managers",
+       "programming/17-optimization-passes.html#section-17-1-heading",
+       [],
+       []
+      ],
+      [
+       "17.2",
+       "Passes",
+       "programming/17-optimization-passes.html#section-17-2-heading",
        [],
        [
         [
-         "17.1.1",
-         "Credentials",
-         "programming/17-runtime.html",
+         "17.2.1",
+         "1. Layout Selection (Placement)",
+         "programming/17-optimization-passes.html#topic-17-2-1",
          [],
          []
         ],
         [
-         "17.1.2",
-         "Service",
-         "programming/17-runtime.html",
+         "17.2.2",
+         "2. Routing",
+         "programming/17-optimization-passes.html#topic-17-2-2",
          [],
          []
         ],
         [
-         "17.1.3",
-         "Ideal circuit",
-         "programming/17-runtime.html",
+         "17.2.3",
+         "3. Basis Change",
+         "programming/17-optimization-passes.html#topic-17-2-3",
          [],
          []
         ],
         [
-         "17.1.4",
-         "Configuration",
-         "programming/17-runtime.html",
+         "17.2.4",
+         "4. Optimizations",
+         "programming/17-optimization-passes.html#topic-17-2-4",
          [],
          []
         ],
         [
-         "17.1.5",
-         "Live properties (update every 24 hours)",
-         "programming/17-runtime.html",
+         "17.2.5",
+         "5. Scheduling & Noise Mitigation",
+         "programming/17-optimization-passes.html#topic-17-2-5",
+         [],
+         []
+        ],
+        [
+         "17.2.6",
+         "6. Circuit Analysis",
+         "programming/17-optimization-passes.html#topic-17-2-6",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "17.3",
+       "generate_preset_pass_manager",
+       "programming/17-optimization-passes.html#section-17-3-heading",
+       [],
+       [
+        [
+         "17.3.1",
+         "Parameters",
+         "programming/17-optimization-passes.html#topic-17-3-1",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "17.4",
+       "Custom Pass Managers",
+       "programming/17-optimization-passes.html#section-17-4-heading",
+       [],
+       []
+      ],
+      [
+       "17.5",
+       "Low level details",
+       "programming/17-optimization-passes.html#section-17-5-heading",
+       [],
+       [
+        [
+         "17.5.1",
+         "Target",
+         "programming/17-optimization-passes.html#topic-17-5-1",
+         [],
+         []
+        ],
+        [
+         "17.5.2",
+         "CouplingMap",
+         "programming/17-optimization-passes.html#topic-17-5-2",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "17.6",
+       "Custom passes",
+       "programming/17-optimization-passes.html#section-17-6-heading",
+       [],
+       []
+      ],
+      [
+       "17.7",
+       "Translation stage",
+       "programming/17-optimization-passes.html#section-17-7-heading",
+       [],
+       [
+        [
+         "17.7.1",
+         "Built-in pluggins for translation",
+         "programming/17-optimization-passes.html#topic-17-7-1",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "17.8",
+       "Optimization stage",
+       "programming/17-optimization-passes.html#section-17-8-heading",
+       [],
+       []
+      ],
+      [
+       "17.9",
+       "Scheduling stage",
+       "programming/17-optimization-passes.html#section-17-9-heading",
+       [],
+       [
+        [
+         "17.9.1",
+         "Built-in pluggins for scheduling",
+         "programming/17-optimization-passes.html#topic-17-9-1",
          [],
          []
         ]
@@ -15669,51 +15606,56 @@
     ],
     [
      "18",
-     "End-Term Projects",
-     "programming/18-end-term-projects.html",
+     "Density Matrices, Mixed States & Physical Noise",
+     "programming/18-density-matrices-noise.html",
      [
-      "variational-quantum-eigensolver",
-      "quantum-approximate-optimization-algorithm"
+      "decoherence"
      ],
      [
       [
        "18.1",
-       "Problem 1: Simulating Synthetic \"Fractional\" Matter",
-       "programming/18-end-term-projects.html#section-18-1-heading",
-       [],
+       "Density operators and subsystems",
+       "programming/18-density-matrices-noise.html#section-18-1-heading",
+       [
+        "density-operator"
+       ],
        [
         [
          "18.1.1",
-         "1. Context: The Rules of the Universe",
-         "programming/18-end-term-projects.html",
-         [],
+         "Density operator of a qubit",
+         "programming/18-density-matrices-noise.html#topic-18-1-1",
+         [
+          "density-operator"
+         ],
          []
         ],
         [
          "18.1.2",
-         "2. The Objective",
-         "programming/18-end-term-projects.html",
-         [],
+         "Density operator from statevector",
+         "programming/18-density-matrices-noise.html#topic-18-1-2",
+         [
+          "density-operator"
+         ],
          []
         ],
         [
          "18.1.3",
-         "3. Your Tasks",
-         "programming/18-end-term-projects.html",
+         "Pauli matrices",
+         "programming/18-density-matrices-noise.html#topic-18-1-3",
          [],
          []
         ],
         [
          "18.1.4",
-         "4. Technical Constraints",
-         "programming/18-end-term-projects.html",
+         "Trace",
+         "programming/18-density-matrices-noise.html#topic-18-1-4",
          [],
          []
         ],
         [
          "18.1.5",
-         "5. Deliverables",
-         "programming/18-end-term-projects.html",
+         "Partial trace",
+         "programming/18-density-matrices-noise.html#topic-18-1-5",
          [],
          []
         ]
@@ -15721,182 +15663,340 @@
       ],
       [
        "18.2",
-       "Problem 2: Forensic Fingerprinting of Quantum Hardware",
-       "programming/18-end-term-projects.html#section-18-2-heading",
-       [],
+       "Building noise models",
+       "programming/18-density-matrices-noise.html#section-18-2-heading",
+       [
+        "noise-models-for-error-correction"
+       ],
        [
         [
          "18.2.1",
-         "1. Context: The Digital Fingerprint",
-         "programming/18-end-term-projects.html",
+         "Qiskit Aer Noise module",
+         "programming/18-density-matrices-noise.html#topic-18-2-1",
          [],
          []
         ],
         [
          "18.2.2",
-         "2. The Objective",
-         "programming/18-end-term-projects.html",
+         "Quantum errors",
+         "programming/18-density-matrices-noise.html#topic-18-2-2",
          [],
          []
         ],
         [
          "18.2.3",
-         "3. Your Tasks",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.2.4",
-         "4. Technical Constraints",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.2.5",
-         "5. Deliverables",
-         "programming/18-end-term-projects.html",
+         "Add errors to a noise model",
+         "programming/18-density-matrices-noise.html#topic-18-2-3",
          [],
          []
         ]
        ]
-      ],
+      ]
+     ]
+    ],
+    [
+     "19",
+     "Readout Errors, Calibration & Fidelity Diagnostics",
+     "programming/19-readout-calibration.html",
+     [
+      "measurement",
+      "noise-models-for-error-correction"
+     ],
+     [
       [
-       "18.3",
-       "Problem 3: Flexible Representation of Quantum Images (FRQI)",
-       "programming/18-end-term-projects.html#section-18-3-heading",
-       [],
-       [
-        [
-         "18.3.1",
-         "1. Context: Pixels vs. Amplitudes",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.3.2",
-         "2. The Objective",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.3.3",
-         "3. Your Tasks",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.3.4",
-         "4. Technical Constraints",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.3.5",
-         "5. Deliverables",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "18.4",
-       "Problem 4: Portfolio Optimization with Real Market Data",
-       "programming/18-end-term-projects.html#section-18-4-heading",
-       [],
-       [
-        [
-         "18.4.1",
-         "1. Context: The Risk-Reward Balance",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.4.2",
-         "2. The Objective",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.4.3",
-         "3. Your Tasks",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.4.4",
-         "4. Technical Constraints",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.4.5",
-         "5. Deliverables",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "18.5",
-       "Problem 5: Quantum Nim (The State-Eater Game)",
-       "programming/18-end-term-projects.html#section-18-5-heading",
-       [],
-       [
-        [
-         "18.5.1",
-         "1. Context: The Game of Nim",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.5.2",
-         "2. The Objective",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.5.3",
-         "3. Your Tasks",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.5.4",
-         "4. Technical Constraints",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ],
-        [
-         "18.5.5",
-         "5. Deliverables",
-         "programming/18-end-term-projects.html",
-         [],
-         []
-        ]
-       ]
-      ],
-      [
-       "18.6",
-       "Problem 6: Shor's factoring",
-       "programming/18-end-term-projects.html#section-18-6-heading",
+       "19.1",
+       "Readout error and confusion matrices",
+       "programming/19-readout-calibration.html#section-19-1-heading",
        [],
        []
+      ],
+      [
+       "19.2",
+       "Device-derived noise and fidelity comparison",
+       "programming/19-readout-calibration.html#section-19-2-heading",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "20",
+     "Error Mitigation vs. Error Correction",
+     "programming/20-error-mitigation.html",
+     [
+      "quantum-error-mitigation"
+     ],
+     [
+      [
+       "20.1",
+       "Readout mitigation and dynamical decoupling",
+       "programming/20-error-mitigation.html#section-20-1-heading",
+       [],
+       []
+      ],
+      [
+       "20.2",
+       "Mitigation overhead vs. fault-tolerant codes",
+       "programming/20-error-mitigation.html#section-20-2-heading",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "21",
+     "Algorithmic & Simulation Capstone",
+     "programming/21-algorithmic-capstone.html",
+     [
+      "shors-algorithm"
+     ],
+     [
+      [
+       "21.1",
+       "Problem 1: Simulating Synthetic \"Fractional\" Matter",
+       "programming/21-algorithmic-capstone.html#section-21-1-heading",
+       [],
+       [
+        [
+         "21.1.1",
+         "1. Context: The Rules of the Universe",
+         "programming/21-algorithmic-capstone.html#topic-21-1-1",
+         [],
+         []
+        ],
+        [
+         "21.1.2",
+         "2. The Objective",
+         "programming/21-algorithmic-capstone.html#topic-21-1-2",
+         [],
+         []
+        ],
+        [
+         "21.1.3",
+         "3. Your Tasks",
+         "programming/21-algorithmic-capstone.html#topic-21-1-3",
+         [],
+         []
+        ],
+        [
+         "21.1.4",
+         "4. Technical Constraints",
+         "programming/21-algorithmic-capstone.html#topic-21-1-4",
+         [],
+         []
+        ],
+        [
+         "21.1.5",
+         "5. Deliverables",
+         "programming/21-algorithmic-capstone.html#topic-21-1-5",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "21.2",
+       "Problem 3: Flexible Representation of Quantum Images (FRQI)",
+       "programming/21-algorithmic-capstone.html#section-21-2-heading",
+       [],
+       [
+        [
+         "21.2.1",
+         "1. Context: Pixels vs. Amplitudes",
+         "programming/21-algorithmic-capstone.html#topic-21-2-1",
+         [],
+         []
+        ],
+        [
+         "21.2.2",
+         "2. The Objective",
+         "programming/21-algorithmic-capstone.html#topic-21-2-2",
+         [],
+         []
+        ],
+        [
+         "21.2.3",
+         "3. Your Tasks",
+         "programming/21-algorithmic-capstone.html#topic-21-2-3",
+         [],
+         []
+        ],
+        [
+         "21.2.4",
+         "4. Technical Constraints",
+         "programming/21-algorithmic-capstone.html#topic-21-2-4",
+         [],
+         []
+        ],
+        [
+         "21.2.5",
+         "5. Deliverables",
+         "programming/21-algorithmic-capstone.html#topic-21-2-5",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "21.3",
+       "Problem 6: Shor's factoring",
+       "programming/21-algorithmic-capstone.html#section-21-3-heading",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "22",
+     "Hardware Optimization Capstone & Next Steps",
+     "programming/22-hardware-capstone.html",
+     [
+      "quantum-approximate-optimization-algorithm"
+     ],
+     [
+      [
+       "22.1",
+       "Problem 2: Forensic Fingerprinting of Quantum Hardware",
+       "programming/22-hardware-capstone.html#section-22-1-heading",
+       [],
+       [
+        [
+         "22.1.1",
+         "1. Context: The Digital Fingerprint",
+         "programming/22-hardware-capstone.html#topic-22-1-1",
+         [],
+         []
+        ],
+        [
+         "22.1.2",
+         "2. The Objective",
+         "programming/22-hardware-capstone.html#topic-22-1-2",
+         [],
+         []
+        ],
+        [
+         "22.1.3",
+         "3. Your Tasks",
+         "programming/22-hardware-capstone.html#topic-22-1-3",
+         [],
+         []
+        ],
+        [
+         "22.1.4",
+         "4. Technical Constraints",
+         "programming/22-hardware-capstone.html#topic-22-1-4",
+         [],
+         []
+        ],
+        [
+         "22.1.5",
+         "5. Deliverables",
+         "programming/22-hardware-capstone.html#topic-22-1-5",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "22.2",
+       "Problem 4: Portfolio Optimization with Real Market Data",
+       "programming/22-hardware-capstone.html#section-22-2-heading",
+       [],
+       [
+        [
+         "22.2.1",
+         "1. Context: The Risk-Reward Balance",
+         "programming/22-hardware-capstone.html#topic-22-2-1",
+         [],
+         []
+        ],
+        [
+         "22.2.2",
+         "2. The Objective",
+         "programming/22-hardware-capstone.html#topic-22-2-2",
+         [],
+         []
+        ],
+        [
+         "22.2.3",
+         "3. Your Tasks",
+         "programming/22-hardware-capstone.html#topic-22-2-3",
+         [],
+         []
+        ],
+        [
+         "22.2.4",
+         "4. Technical Constraints",
+         "programming/22-hardware-capstone.html#topic-22-2-4",
+         [],
+         []
+        ],
+        [
+         "22.2.5",
+         "5. Deliverables",
+         "programming/22-hardware-capstone.html#topic-22-2-5",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "22.3",
+       "Problem 5: Quantum Nim (The State-Eater Game)",
+       "programming/22-hardware-capstone.html#section-22-3-heading",
+       [],
+       [
+        [
+         "22.3.1",
+         "1. Context: The Game of Nim",
+         "programming/22-hardware-capstone.html#topic-22-3-1",
+         [],
+         []
+        ],
+        [
+         "22.3.2",
+         "2. The Objective",
+         "programming/22-hardware-capstone.html#topic-22-3-2",
+         [],
+         []
+        ],
+        [
+         "22.3.3",
+         "3. Your Tasks",
+         "programming/22-hardware-capstone.html#topic-22-3-3",
+         [],
+         []
+        ],
+        [
+         "22.3.4",
+         "4. Technical Constraints",
+         "programming/22-hardware-capstone.html#topic-22-3-4",
+         [],
+         []
+        ],
+        [
+         "22.3.5",
+         "5. Deliverables",
+         "programming/22-hardware-capstone.html#topic-22-3-5",
+         [],
+         []
+        ]
+       ]
+      ],
+      [
+       "22.4",
+       "Reproducible packaging & paths forward",
+       "programming/22-hardware-capstone.html#section-22-4-heading",
+       [],
+       [
+        [
+         "22.4.1",
+         "Where to go next",
+         "programming/22-hardware-capstone.html#topic-22-4-1",
+         [],
+         []
+        ]
+       ]
       ]
      ]
     ]
