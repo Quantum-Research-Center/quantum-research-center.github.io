@@ -98,10 +98,9 @@ Highest first. Each says when it is done. Those marked **decide** wait for the e
 2. **A place page leads with its figure.** Some open with text alone, such as Bell states. *Done when* every place page that has a figure shows it first.
 3. **One order for every place page:** the idea, how firmly it is known, where to learn it, a tool to try, recent papers, open questions, with Entanglement as the pattern. *Done when* that page follows it and the editor has approved it for the others.
 4. **The project sites open faster.** Their front pages took about 3.2 seconds in one measurement, most other pages under 2. *Done when* the cause is known and they open as fast as the rest.
-5. **The asteroid book takes the site's bar.** It is the one project site without it, since its reader has a toolbar of its own. *Done when* the two are one.
-6. **A course chapter's phone bar gets out of the way.** It keeps both rows, 88 px, because the first holds the contents button; other pages keep 44 px on scrolling. *Done when* the contents button is in reach from a single row.
-7. **Every page ends somewhere.** Pages with no place on the map, such as some news articles and the Type theory and Agents sites, have no related pages at their end. *Done when* each of them offers a next step.
-8. **Companies and conferences are found where a reader expects them.** Only the footer and the search lead to them, and their breadcrumb says Research. **decide:** whether they move to News.
+5. **A course chapter's phone bar gets out of the way.** It keeps both rows, 88 px, because the first holds the contents button; other pages keep 44 px on scrolling. *Done when* the contents button is in reach from a single row.
+6. **Every page ends somewhere.** Pages with no place on the map, such as some news articles and the Type theory and Agents sites, have no related pages at their end. *Done when* each of them offers a next step.
+7. **Companies and conferences are found where a reader expects them.** Only the footer and the search lead to them, and their breadcrumb says Research. **decide:** whether they move to News.
 
 ## Log
 

@@ -26,6 +26,7 @@ class Stylesheet(unittest.TestCase):
 
     def test_every_rule_is_for_the_bar_or_what_comes_with_it(self):
         self.assertIn('header.site-bar nav.primary-nav', self.css)
+        self.assertIn('[data-theme=dark] .icon-moon{display:none}', self.css)  # the appearance button shows one icon, not both
         for word in ('.landing', '.paper-card', '.course-card', '.sidebar{', '.chapter', 'input[type=search]'):
             self.assertNotIn(word, self.css)
 

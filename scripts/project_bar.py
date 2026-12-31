@@ -15,7 +15,7 @@ from pathlib import Path
 
 SNIPPET = '<link rel="stylesheet" href="/assets/project-bar.css"><script src="/assets/project-bar.js" data-project="{title}"></script>'
 MOVED = re.compile(r'http-equiv="?refresh', re.I)
-PARTS = re.compile(r'site-bar|site-logo|logo-|bar-menu|bar-search|icon-nav|nav-tooltip|theme-(toggle|label)|primary-nav|breadcrumbs|\.onward')
+PARTS = re.compile(r'site-bar|site-logo|logo-|bar-menu|bar-search|icon-nav|nav-tooltip|theme-(toggle|label)|icon-(sun|moon)|primary-nav|breadcrumbs|\.onward')
 SCOPE = ':is(header.site-bar,.project-crumbs,.onward)'
 
 
