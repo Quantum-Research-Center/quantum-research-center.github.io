@@ -6327,6 +6327,22 @@
    "status": ""
   },
   {
+   "id": "measurement",
+   "title": "Quantum measurement",
+   "question": "Why does a measurement have one outcome, and what can a single measurement tell us about several incompatible observables?",
+   "description": "A map of the measurement problem, the answers proposed and the experiments that test them, together with the theory of joint measurements of observables that do not commute.",
+   "places": [
+    "measurement-problem",
+    "compatible-observables",
+    "povms",
+    "uncertainty-relations",
+    "objective-collapse"
+   ],
+   "site": "https://quantumresearch.center/measurement/",
+   "repository": "https://github.com/Quantum-Research-Center/measurement",
+   "status": ""
+  },
+  {
    "id": "entanglement",
    "title": "Entanglement",
    "question": "Which entangled states can be distilled into pure entanglement, and how can we tell?",
