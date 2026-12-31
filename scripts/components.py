@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The site's components that live in their own repositories (see qrc.md), and their manifests.
+"""The site's components that live in their own repositories (see MAINTAINING.md), and their manifests.
 
 A component repository is served by GitHub Pages under the site, at <site>/<mount>/. It builds its pages inside the
 site's frame (assets/shell.json, written by scripts/news_articles.py) and publishes qrc.json, its manifest: every page

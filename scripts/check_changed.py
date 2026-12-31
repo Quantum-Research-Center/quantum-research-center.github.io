@@ -24,13 +24,12 @@ ROOT = Path(__file__).resolve().parents[1]
 TESTS = [
     (r'companies/|content/companies\.json|scripts/(companies|site_shell)\.py', 'companies'),
     (r'conferences/|content/conferences\.json|scripts/conference', 'conferences companies'),
-    (r'frontiers/', 'frontiers'),
     (r'navigation\.js|scripts/site_navigation\.py', 'navigation'),
-    (r'content/components/|scripts/components\.py', 'navigation site_graph'),
+    (r'content/components/|scripts/components\.py', 'navigation site_pages'),
     (r'scripts/(landing|sky)\.py|assets/landing\.(css|js)|navigation\.js', 'build'),
     (r'scripts/project_sites\.py', 'project_sites'),
     (r'content/site\.json', 'build'),
-    (r'scripts/site_graph\.py|website-map/', 'site_graph'),
+    (r'scripts/site_pages\.py', 'site_pages'),
     (r'\.css$|scripts/asset_versions\.py', 'theme palette_contrast'),
     (r'scripts/check_changed\.py', 'workflow'),
     (r'^tests/test_(\w+)\.py$', None),  # a changed test runs itself

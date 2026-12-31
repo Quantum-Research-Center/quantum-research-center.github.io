@@ -22,10 +22,6 @@ RSS_PAPERS = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true
               '<circle cx="14.5" cy="19.5" r="1.2" fill="currentColor" stroke="none"/><path d="M14 15.5a4.5 4.5 0 0 1 4.5 4.5M14 12a8 8 0 0 1 8 8"/></svg>')
 
 
-# The landing page's footer also leads to the site's two maps of itself.
-LANDING_FOOTER = '<a href="website-map/index.html">Website map</a><a href="frontiers/entanglement/index.html">Entanglement frontier map</a>'
-
-
 def esc(value):
     return html.escape(str(value), quote=True)
 
@@ -68,9 +64,9 @@ def bar(up, nav, site_logo):
     return f'<a class="skip-link" href="#main">Skip to content</a><header class="site-bar toolbar editorial-header">{site_logo("editorial-brand", up + "index.html")}{nav}</header>'
 
 
-def footer(up, email, extra=''):
-    return (f'<footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>News, learning, and inquiry into quantum science.</p></div><nav aria-label="Footer">{extra}'
-            f'<a href="{up}conferences/index.html">Conferences</a><a href="{up}companies/index.html">Companies</a><a href="{up}research/references/index.html">Bibliography</a>'
+def footer(up, email):
+    return (f'<footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>News, learning, and inquiry into quantum science.</p></div><nav aria-label="Footer">'
+            f'<a href="{up}conferences/index.html">Conferences</a><a href="{up}companies/index.html">Companies</a>'
             f'<a href="mailto:{email}">Contact</a><a class="footer-icon" href="{up}news/articles/feed.xml" aria-label="Quantum News RSS" title="Quantum News RSS">{RSS_NEWS}</a>'
             f'<a class="footer-icon" href="{up}news/feed.xml" aria-label="Research Papers RSS" title="Research Papers RSS">{RSS_PAPERS}</a></nav></footer>')
 
@@ -91,7 +87,7 @@ def render_site(root, outputs, book, site_logo, social_meta, json_ld):
             f'<title>{esc(title)} | Quantum Research Center</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{canonical}">'
             f'{social_meta(title, description, canonical, "website")}{json_ld(structured)}{head_tags(up)}{mathjax}{assets}{refinements(up)}</head>\n'
             f'<body class="editorial">{bar(up, site_navigation(source, "editorial-nav"), site_logo)}<main id="main" tabindex="-1" class="editorial-main">{body}</main>'
-            f'{footer(up, book["email"], LANDING_FOOTER if source == "index.html" else "")}</body></html>')
+            f'{footer(up, book["email"])}</body></html>')
 
     render_conferences(root, shell)
     render_companies(root, shell)

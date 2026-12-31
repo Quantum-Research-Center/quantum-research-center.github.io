@@ -13,12 +13,6 @@ scripts/.generated-manifest.json
 /404.html
 /companies/index.html
 /conferences/index.html
-/website-map/index.html
-/website-map/data.js
-/website-map/sections/
-/frontiers/*/index.html
-/frontiers/*/*/index.html
-
 
 # Component repositories linked in for a local preview (python3 scripts/components.py link).
 /software

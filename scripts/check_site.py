@@ -7,12 +7,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from site_graph import EXCLUDED
+from site_pages import EXCLUDED
 import components
 
 ROOT = Path(__file__).resolve().parents[1]
 # These scripts read the URL fragment to select a node, so their fragments are routes rather than element ids.
-HASH_ROUTERS = {'map.js', 'frontier.js', 'deep-map.js', 'course-landing-map.js'}
+HASH_ROUTERS = {'map.js', 'course-landing-map.js'}
 
 
 class Page(HTMLParser):

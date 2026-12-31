@@ -67,6 +67,6 @@ class AppearanceAssets(unittest.TestCase):
                 if site_path in served:continue
                 self.assertTrue(target.is_file(),str(target))
                 self.assertEqual(parse_qs(url.query).get('v'),[sha256(target.read_bytes()).hexdigest()[:10]],(str(p),asset))
-        self.assertGreaterEqual(len(pages),10)  # the site's own pages; each component repository checks its own
+        self.assertGreaterEqual(len(pages),4)  # the site's own pages; each component repository checks its own
 
 if __name__=='__main__':unittest.main()

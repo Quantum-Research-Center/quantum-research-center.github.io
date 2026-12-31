@@ -15,7 +15,7 @@ class CheckChangedTests(unittest.TestCase):
     def test_a_component_manifest_runs_the_tests_that_read_it(self):
         names = self.names(['content/components/education.json'])
         self.assertFalse([n for n in names if n.startswith('Course checks')])  # the courses check themselves, in their repository
-        self.assertIn('Tests accessibility navigation site_graph theme', names)
+        self.assertIn('Tests accessibility navigation site_pages theme', names)
 
     def test_a_company_runs_its_own_tests(self):
         steps = dict(check_changed.plan(['content/companies.json']))

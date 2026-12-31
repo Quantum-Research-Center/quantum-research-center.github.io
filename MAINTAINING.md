@@ -9,7 +9,7 @@ The website is built from six repositories of the Quantum-Research-Center organi
 
 | Repository | What it builds | Served at |
 |---|---|---|
-| `quantum-research-center.github.io` (this one) | the landing page, the frame and shared styles, companies, conferences, the entanglement frontier, the website map, the sitemap, the not-found page that forwards old addresses | `/` |
+| `quantum-research-center.github.io` (this one) | the landing page, the frame and shared styles, companies, conferences, the sitemap, the not-found page that forwards old addresses | `/` |
 | `map` | the quantum map, its place pages and its open dataset | `/map/` |
 | `education` | the courses and their front page | `/education/` |
 | `news` | articles, selected papers, the AI claims, the feeds | `/news/` |
@@ -77,7 +77,7 @@ day. Push this repository before a part that needs a new frame.
 The site needs only Python 3 and its standard library (Node and Chrome for the browser checks):
 
 ```sh
-python3 scripts/build_all.py        # the frontier and the site's own pages, frame, landing page and maps
+python3 scripts/build_all.py        # the site's own pages, frame, landing page and sitemap
 python3 scripts/check_site.py       # every local link and anchor resolves, every page is reachable
 python3 scripts/run_tests.py        # every test, in parallel
 ```
@@ -141,7 +141,6 @@ This repository's own pages are few: the landing page (`scripts/landing.py`: the
 of the map where the map draws it, built in still by `scripts/sky.py` from the map's copy; `assets/landing.js` then
 adds from the parts' `part.json` what the site holds at each place and the four parts' figures, and
 points each place at the course section that teaches it, else the research question on it, else the map; without JavaScript it
-shows the statement, the still sky and a link to each part), companies and conferences (`scripts/companies.py`, `scripts/conferences.py`), and the
-entanglement frontier (`frontiers/build.py`). A new kind of output needs a rule in `.gitignore`; the pre-push check
-fails if a build leaves anything uncommitted. The website map (`website-map/`) lists this site's pages and each part
-by its front page; `sitemap-site.xml` lists this site's pages, and `sitemap.xml` indexes it with the parts' sitemaps. `python3 scripts/check_site.py` fails on a page that nothing links to.
+shows the statement, the still sky and a link to each part), and companies and conferences (`scripts/companies.py`,
+`scripts/conferences.py`). A new kind of output needs a rule in `.gitignore`; the pre-push check
+fails if a build leaves anything uncommitted. `sitemap-site.xml` lists this site's pages, and `sitemap.xml` indexes it with the parts' sitemaps. `python3 scripts/check_site.py` fails on a page that nothing links to.

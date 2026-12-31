@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the site's own pages (the landing page, companies, conferences, the not-found page that forwards old addresses),
-the frame for the component repositories, and the website map and sitemap, with the standard library."""
+the frame for the component repositories, and the sitemap, with the standard library."""
 import argparse
 import hashlib
 import html
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 from site_navigation import site_navigation
 from site_shell import render_site
-from site_graph import render_site_graph
+from site_pages import public_pages
 import components
 from site_logo import site_logo  # noqa: E402  (shared with the course builds)
 def esc(value): return html.escape(str(value), quote=True)
@@ -32,10 +32,8 @@ def render(book):
     render_site(ROOT, outputs, book, site_logo, social_meta, json_ld)
     import site_index; site_index.write(ROOT, outputs)  # the site's own pages for the bar's search; the parts publish theirs
     forward_to_components(outputs, book['email'])
-    # One public-page inventory drives both maps, including standalone and nested pages.
-    graph = render_site_graph(ROOT, outputs, book['url'], site_logo, site_navigation)
     mounts = tuple(c['mount']+'/' for c in components.COMPONENTS.values())
-    listed = [node['id'] for node in graph['nodes'] if node['id'] not in UNLISTED and not node['id'].startswith(mounts)]
+    listed = [name for name in public_pages(ROOT, outputs) if name not in UNLISTED and not name.startswith(mounts)]
     # The site's own pages; each part publishes the sitemap of its pages at <mount>/sitemap.xml when it deploys, and the
     # site's sitemap.xml is the index of them all, so a part's new pages are listed without a build of the site.
     outputs['sitemap-site.xml']='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+book['url']+'/'+p.removesuffix('index.html')+'</loc></url>' for p in dict.fromkeys(listed))+'</urlset>\n'
@@ -171,18 +169,6 @@ def main():
             if not target.exists() or target.read_text()!=source:raise ValueError('Stale output: '+name)
         else:target.parent.mkdir(parents=True,exist_ok=True);target.write_text(source)
     if not args.check:record_generated(output)
-    for target in orphaned_pages(output):
-        if args.check:raise ValueError('Withdrawn page still present: '+str(target.relative_to(ROOT)))
-        remove_page(target)
     print(f"{sum(name.endswith('.html') for name in output)} HTML pages validated; all local links and page reachability pass.")
 
-def orphaned_pages(output):
-    # The site's own generated pages that a build no longer writes: one website-map page per site section, left behind
-    # when a section is retired. Component repositories remove their own withdrawn pages.
-    candidates = list((ROOT/'website-map/sections').glob('*.html'))
-    return [p for p in candidates if str(p.relative_to(ROOT)) not in output and GENERATED_NOTE in p.read_text()]
-
-def remove_page(target):
-    target.unlink()
-    if not any(target.parent.iterdir()):target.parent.rmdir()
 if __name__=='__main__':main()

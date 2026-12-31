@@ -9,9 +9,7 @@ found without a build of the site.
 import json
 
 SITE_PAGES = [('Quantum Research Center', 'index.html', 'Home', ''), ('Quantum companies', 'companies/index.html', 'Directory', ''),
-              ('Quantum conferences', 'conferences/index.html', 'Directory', ''),
-              ('Entanglement frontier', 'frontiers/entanglement/index.html', 'Research', ''),
-              ('Website map', 'website-map/index.html', 'Site', '')]
+              ('Quantum conferences', 'conferences/index.html', 'Directory', '')]
 
 
 def build(root=None):

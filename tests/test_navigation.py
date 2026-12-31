@@ -76,7 +76,7 @@ class NavigationTests(unittest.TestCase):
                         # A link from the site's root (the not-found page, served at any address) starts there.
                         target = href.lstrip('/') if href.startswith('/') else posixpath.join(path.parent.relative_to(ROOT).as_posix(), href)
                         self.assertTrue(resolves(target), a['href'])
-        self.assertGreater(checked, 20)  # the site's own pages; each component repository checks its own
+        self.assertGreaterEqual(checked, 4)  # the site's own pages; each component repository checks its own
 
     def test_every_page_opens_with_the_one_site_bar(self):
         # One bar, styled once (header.site-bar in styles.css), with the only logo on the page; slide decks
@@ -93,7 +93,7 @@ class NavigationTests(unittest.TestCase):
             with self.subTest(page=rel.as_posix()):
                 self.assertRegex(text, r'<body[^>]*><a class="skip-link"[^>]*>[^<]*</a>\s*<header class="site-bar[ "]')
                 self.assertEqual(text.count('class="site-logo'), 1)
-        self.assertGreater(checked, 20)  # the site's own pages; each component repository checks its own
+        self.assertGreaterEqual(checked, 4)  # the site's own pages; each component repository checks its own
 
 
 if __name__ == '__main__': unittest.main()

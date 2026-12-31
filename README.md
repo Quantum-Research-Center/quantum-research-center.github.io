@@ -3,7 +3,7 @@
 The hub of [quantumresearch.center](https://quantumresearch.center), an educational and research website on
 quantum science. The website has five parts, each built and served from its own repository: the quantum map, the
 courses, the news, research, and the tools and games. This repository holds what joins them: the landing page, the
-shared frame and styles every page uses, the directories of companies and conferences, and the website map.
+shared frame and styles every page uses, and the directories of companies and conferences.
 
 ## What is on the website
 
@@ -48,8 +48,6 @@ Majorana constellation explorer), and puzzles whose rules come from real quantum
 
 **Directories.** Quantum companies by country and quantum conferences by date and place, each entry with its
 sources and the date it was last checked.
-
-**Website map.** An interactive network of every public page, built with the site.
 
 The site works without JavaScript; scripts add interaction, search and filtering. It has light and dark themes
 and follows WCAG AA contrast.

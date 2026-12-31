@@ -57,9 +57,9 @@ class Publishing(unittest.TestCase):
             site = Path(temporary) / 'site'
             build_all.publish(ROOT, site)
             self.assertEqual(check_site.problems(site)[1], [])
-            for public in ('index.html', 'CNAME', 'styles.css', 'website-map/data.js', 'assets/shell.json'):
+            for public in ('index.html', 'CNAME', 'styles.css', 'assets/shell.json'):
                 self.assertTrue((site / public).is_file(), public)
-            for private in ('scripts', 'tests', 'content', 'AGENTS.md', 'website-map/template.html.in'):
+            for private in ('scripts', 'tests', 'content', 'AGENTS.md'):
                 self.assertFalse((site / private).exists(), private)
 
 
@@ -67,8 +67,6 @@ class BuildOrder(unittest.TestCase):
     def test_shared_build_runs_last_and_every_section_runs(self):
         order = build_all.builders(ROOT)
         self.assertEqual(order[-1], 'scripts/build.py')
-        for builder in ('frontiers/build.py',):
-            self.assertIn(builder, order)
         self.assertEqual(len(order), len(set(order)))
 
 

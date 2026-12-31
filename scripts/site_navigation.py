@@ -8,8 +8,8 @@ import posixpath
 
 # (layer, label, the folders whose pages belong to it); the first entry is the map itself.
 SECTIONS = (('', 'Map', ('map', 'quantum-map')), ('courses', 'Courses', ('education',)), ('news', 'News', ('news', 'ai-problem-claims')),
-            ('research', 'Research', ('research', 'references', 'companies', 'conferences', 'frontiers')), ('tools', 'Tools', ('tools', 'games', 'software')))
-# Sections served from their own repository: the section's link opens the repository's front page (see qrc.md).
+            ('research', 'Research', ('research', 'references', 'companies', 'conferences')), ('tools', 'Tools', ('tools', 'games', 'software')))
+# Sections served from their own repository: the section's link opens the repository's front page (see MAINTAINING.md).
 FRONTS = {'': 'map/index.html', 'courses': 'education/index.html', 'news': 'news/index.html', 'research': 'research/index.html', 'tools': 'software/index.html'}
 
 
@@ -26,10 +26,6 @@ def site_navigation(source, cls='site-nav', extra=''):
 
 
 
-# Lists a page can sit under inside its section, named in the breadcrumb on the way down to it.
-LISTS = {'frontiers/entanglement/index.html': 'Entanglement frontier'}
-
-
 def section_of(source):
     """The (layer, label) of the section a page belongs to, or None for the map and its own pages."""
     folder = source.split('/')[0] if '/' in source else ''
@@ -37,24 +33,13 @@ def section_of(source):
 
 
 def site_crumbs(source, title, middle=()):
-    """The breadcrumb every page starts with: Map, its section (which opens the map at that section's layer), the
-    lists it sits under, any further steps given as (site path, label), and the page itself."""
+    """The breadcrumb every page starts with: Map, its section (which opens the map at that section's layer), any
+    further steps given as (site path, label), and the page itself."""
     rel = lambda target: posixpath.relpath(target, posixpath.dirname(source) or '.')
     items = [(rel(FRONTS['']), 'Map')]
     section = section_of(source)
     if section:
         items.append((rel(FRONTS[section[0]]), section[1]))
-    # The lists the page sits under; the section's general list (news/list.html, …) only when no more specific
-    # list holds the page and the page is not a list itself.
-    parts, found = source.split('/'), []
-    for i in range(1, len(parts)):
-        for index in ('/'.join(parts[:i]) + '/index.html', '/'.join(parts[:i]) + '/list.html'):
-            if index in LISTS and index != source and index not in found:
-                found.append(index)
-    general = [x for x in found if x.count('/') == 1 and x.endswith('/list.html')]
-    if source in LISTS or len(found) > len(general):
-        found = [x for x in found if x not in general]
-    items += [(rel(index), LISTS[index]) for index in found]
     items += [(rel(path), label) for path, label in middle]
     links = ''.join(f'<li><a href="{escape(href, quote=True)}">{escape(label)}</a></li>' for href, label in items)
     return f'<nav class="breadcrumbs site-crumbs" aria-label="Breadcrumb"><ol>{links}<li><span aria-current="page">{escape(title)}</span></li></ol></nav>'

@@ -162,24 +162,9 @@
    ]
   },
   {
-   "href": "references/index.html",
-   "title": "Bibliography",
-   "kind": "page"
-  },
-  {
    "href": "students/index.html",
    "title": "Students and contributions",
    "kind": "page"
-  },
-  {
-   "href": "theorem-of-the-day/index.html",
-   "title": "Theorem of the Day",
-   "kind": "page"
-  },
-  {
-   "href": "theorem-of-the-day/no-cloning/index.html",
-   "title": "The no-cloning theorem",
-   "kind": "theorem"
   }
  ],
  "projects": [
@@ -236,6 +221,24 @@
    ],
    "site": "https://quantumresearch.center/consciousness/",
    "repository": "https://github.com/Quantum-Research-Center/consciousness",
+   "status": ""
+  },
+  {
+   "id": "entanglement",
+   "title": "Entanglement",
+   "question": "Which entangled states can be distilled into pure entanglement, and how can we tell?",
+   "description": "A map of the claims in this field, each linked to the publications behind it and marked as established, partly settled, conjectured, open, claimed or refuted.",
+   "places": [
+    "entanglement",
+    "bipartite-entanglement",
+    "multipartite-entanglement",
+    "entanglement-measures",
+    "entanglement-witnesses",
+    "entanglement-distillation",
+    "bound-entanglement"
+   ],
+   "site": "https://quantumresearch.center/entanglement/",
+   "repository": "https://github.com/Quantum-Research-Center/entanglement",
    "status": ""
   },
   {
