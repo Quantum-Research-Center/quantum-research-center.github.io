@@ -5,7 +5,7 @@
 // cost a few lines of text instead of images.
 //
 //   node scripts/render_check.mjs education/qubit-mechanics/05-qubit-states.html
-//   node scripts/render_check.mjs news/papers/2612.31381/index.html --widths 390 --themes dark
+//   node scripts/render_check.mjs research/papers/2612.45339/index.html --widths 390 --themes dark
 //   node scripts/render_check.mjs education/qubit-mechanics/*.html --act --shots /tmp/shots
 //
 // Options: --widths 1300,390 (390 uses phone emulation), --themes light,dark, --act (press every

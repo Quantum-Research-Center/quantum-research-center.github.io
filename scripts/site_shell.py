@@ -48,7 +48,7 @@ def stamp_assets(root, text):
 def head_tags(up):
     """What every page loads before its own assets."""
     return (f'<link rel="icon" href="{up}icons/icon.svg"><link rel="alternate" type="application/rss+xml" title="Quantum News" href="{up}news/articles/feed.xml">'
-            f'<link rel="alternate" type="application/rss+xml" title="Research Papers" href="{up}news/feed.xml"><script src="{up}assets/theme.js"></script>'
+            f'<link rel="alternate" type="application/rss+xml" title="Research Papers" href="{up}research/papers/feed.xml"><script src="{up}assets/theme.js"></script>'
             f'<script src="{up}navigation.js"></script><link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}assets/editorial.css">'
             f'<script defer src="{up}assets/articles.js"></script>')
 
@@ -69,7 +69,7 @@ def footer(up, email):
     return (f'<footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>News, learning, and inquiry into quantum science.</p></div><nav aria-label="Footer">'
             f'<a href="{up}conferences/index.html">Conferences</a><a href="{up}companies/index.html">Companies</a>'
             f'<a href="mailto:{email}">Contact</a><a class="footer-icon" href="{up}news/articles/feed.xml" aria-label="Quantum News RSS" title="Quantum News RSS">{RSS_NEWS}</a>'
-            f'<a class="footer-icon" href="{up}news/feed.xml" aria-label="Research Papers RSS" title="Research Papers RSS">{RSS_PAPERS}</a></nav></footer>')
+            f'<a class="footer-icon" href="{up}research/papers/feed.xml" aria-label="Research Papers RSS" title="Research Papers RSS">{RSS_PAPERS}</a></nav></footer>')
 
 
 def render_site(root, outputs, book, site_logo, social_meta, json_ld):

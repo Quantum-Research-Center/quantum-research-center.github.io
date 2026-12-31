@@ -256,7 +256,7 @@
   // that no page is a dead end. The parts' files are read only when the reader nears the end of the page. A place weighs
   // less the more pages concern it, so a page at a broad topic does not crowd out one at the same narrow topic.
   const ROWS = [['Courses', ['Chapter', 'Course', 'Course section'], 2], ['Research', ['Research question', 'Project'], 2],
-    ['Tools', ['Tool', 'Game'], 1], ['News', ['Article', 'Paper'], 2]];
+    ['Tools', ['Tool', 'Game'], 1], ['Papers', ['Paper'], 2], ['News', ['Article'], 2]];
   const pathOf = href => { const p = new URL(href, root).pathname.slice(root.pathname.length); return !p || p.endsWith('/') ? p + 'index.html' : p; };
   function onwardRows(data, here) {
     const project = p => [p[0], pathOf(p[1]), 'Project', '', p[4] || []];

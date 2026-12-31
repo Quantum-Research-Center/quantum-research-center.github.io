@@ -12,12 +12,13 @@ The website is built from six repositories of the Quantum-Research-Center organi
 | `quantum-research-center.github.io` (this one) | the landing page, the frame and shared styles, companies, conferences, the sitemap, the not-found page that forwards old addresses | `/` |
 | `map` | the quantum map, its place pages and its open dataset | `/map/` |
 | `education` | the courses and their front page | `/education/` |
-| `news` | articles, selected papers, the AI claims, the feeds | `/news/` |
-| `research` | research questions, Theorem of the Day, projects, students, the bibliography | `/research/` |
+| `news` | articles, the AI claims, the articles' feed | `/news/` |
+| `research` | research questions, the selected papers and their feed, Theorem of the Day, projects, students, the bibliography | `/research/` |
 | `software` | the tools and games | `/software/` |
 
 Each part's README says how to build, test and preview it, and where its procedures are:
-- the daily news update: `content/DAILY-UPDATE.md` in `news`;
+- the daily papers: `content/DAILY-PAPERS.md` in `research`;
+- the daily news update (articles and AI claims): `content/DAILY-UPDATE.md` in `news`;
 - the map's daily growth: `content/quantummap-daily.md` in `map`;
 - each course's notes: `AGENTS.md` or `README.md` in `education`.
 
@@ -53,6 +54,9 @@ The parts share published files and nothing else:
   beside this one. Refresh the map's copy, and push, when the fields or the places change; the landing page needs
   no refresh, since it always redraws the sky from the live map in the reader's browser. The not-found page, `404.html`, sends an address
   that moved on to its new one from the fixed rules in `COMPONENTS`.
+- **The papers**, which the news links from its articles and AI claims: it reads their titles and places from research's
+  `qrc.json`, and the papers' pages link the articles about them from the news's. A paper is therefore published (research)
+  before the claim or article that names it (news).
 - **The map's data**, `map/data/places.json` and `map/moves.json`, which the other parts read for their place links
   and proof moves.
 - **The bar's enhancements**, in `navigation.js` and `styles.css`, which every page of every part loads from the site's

@@ -1,6 +1,6 @@
 /* The landing page (scripts/landing.py), drawn in the reader's browser from the files the site's parts publish when
    they deploy (<mount>/part.json, read through navigation.js): first the sky, every place of the quantum map where the
-   map draws it, with what the site holds there; then a figure for each of the four other parts: the newest articles by their banners and the latest papers, the
+   map draws it, with what the site holds there; then a figure for each of the four other parts: the newest articles by their banners, the
    courses' map of learning paths, the projects by the figures of their central ideas, and the tools by their drawings. Nothing of the parts
    is built into the page, so a part's deploy reaches it without a build of the site.
 
@@ -135,11 +135,11 @@
   }
 
   // What the site holds at each place: course sections (a chapter or course where none of its sections names the place),
-  // articles and papers (newest first), questions, tools.
+  // articles (newest first), questions and papers (newest first), tools.
   function holdings(F, got) {
     const items = {};
-    const keep = {c: k => COURSE.includes(k), n: k => k === 'Article' || k === 'Paper', r: k => k === 'Research question', t: k => k === 'Tool' || k === 'Game'};
-    const note = {c: (k, c) => k === 'Course section' ? c : [k, c].filter(Boolean).join(' · '), n: (k, c) => `${k} · ${c}`, r: () => 'Research question', t: k => k === 'Game' ? 'Game' : 'Interactive model'};
+    const keep = {c: k => COURSE.includes(k), n: k => k === 'Article', r: k => k === 'Research question' || k === 'Paper', t: k => k === 'Tool' || k === 'Game'};
+    const note = {c: (k, c) => k === 'Course section' ? c : [k, c].filter(Boolean).join(' · '), n: (k, c) => `${k} · ${c}`, r: (k, c) => k === 'Paper' ? `${k} · ${c}` : k, t: k => k === 'Game' ? 'Game' : 'Interactive model'};
     for (const [k, data] of Object.entries(got)) {
       const pages = ((data && data.pages) || []).filter(p => keep[k](p[2]));
       // A chapter or course comes after its sections, and is left out where one of them already names the place.
@@ -151,7 +151,8 @@
         for (const id of fresh) if (F.places[id] || id in F.at) (items[id] = items[id] || []).push([k, title, path, note[k](kind, context)]);
       }
     }
-    const newest = new Set(((got.n && got.n.pages) || []).filter(p => keep.n(p[2])).slice(0, RINGS).flatMap(p => p[4] || []));
+    const dated = [got.n, got.r].flatMap(data => (data && data.pages) || []).filter(p => p[2] === 'Article' || p[2] === 'Paper');
+    const newest = new Set(dated.sort((a, b) => b[3].localeCompare(a[3])).slice(0, RINGS).flatMap(p => p[4] || []));
     return {items, newest, opens: destinations(F, got)};
   }
 
@@ -271,21 +272,23 @@
     document.head.append(link);
   };
 
-  // The newest articles, each led by its banner, taken from the article's own page; then the papers of the newest day,
-  // each marked with the field of its topics.
-  function newsFigure(F, news) {
-    const pages = (news && news.pages) || [];
-    const dated = kind => pages.filter(p => p[2] === kind && /^\d{4}-\d\d-\d\d/.test(p[3]));
-    const articles = dated('Article').slice(0, ARTICLES), papers = dated('Paper');
-    if (!articles.length && !papers.length) return '';
-    const day = papers.length ? papers[0][3].slice(0, 10) : '';
-    const latest = papers.filter(p => p[3].slice(0, 10) === day).slice(0, PAPERS);
+  const dated = (data, kind) => ((data && data.pages) || []).filter(p => p[2] === kind && /^\d{4}-\d\d-\d\d/.test(p[3]));
+
+  // The newest articles, each led by its banner, taken from the article's own page.
+  function newsFigure(news) {
+    const articles = dated(news, 'Article').slice(0, ARTICLES);
+    if (!articles.length) return '';
     const cards = articles.map(p => `<li><a href="${esc(p[1])}"><span class="lp-banner article-figure" data-page="${esc(p[1])}"></span>`
       + `<span class="lp-date">${longDate(dayOf(p[3]))}</span><span class="lp-title">${esc(p[0])}</span></a></li>`).join('');
-    const list = latest.map(p => `<li class="with-dot"><span class="dot" style="background:${F.colour(F.most(p[4]))}"></span>`
-      + `<a href="${esc(p[1])}">${esc(p[0])}</a></li>`).join('');
-    return `<div class="lp-news-grid"><div><h3>Articles</h3><ol class="lp-articles">${cards}</ol></div>`
-      + (list ? `<div><h3>Papers read on ${longDate(dayOf(day))}</h3><ul class="landing-items">${list}</ul></div>` : '') + '</div>';
+    return `<ol class="lp-articles">${cards}</ol>`;
+  }
+
+  // The papers of the newest day, each marked with the field of its topics.
+  function paperList(F, research) {
+    const papers = dated(research, 'Paper'), day = papers.length ? papers[0][3].slice(0, 10) : '';
+    const list = papers.filter(p => p[3].slice(0, 10) === day).slice(0, PAPERS).map(p =>
+      `<li class="with-dot"><span class="dot" style="background:${F.colour(F.most(p[4]))}"></span><a href="${esc(p[1])}">${esc(p[0])}</a></li>`).join('');
+    return list ? `<section class="lp-papers"><h3><a href="research/papers/index.html">Papers read on ${longDate(dayOf(day))}</a></h3><ul class="landing-items">${list}</ul></section>` : '';
   }
 
   // Each banner is drawn in its article's page (news/scripts/draw_banners.py); the figure borrows it from there.
@@ -305,14 +308,14 @@
     return `<div class="lp-course-map">${education.figure}</div>`;
   }
 
-  // The Center's projects, theme by theme, each by the figure of its central idea and its objective.
-  function researchFigure(research) {
+  // The Center's projects, theme by theme, each by the figure of its central idea and its objective; then the latest papers.
+  function researchFigure(F, research) {
     const themes = (research && research.projects) || [];
-    if (!themes.length) return '';
+    if (!themes.length) return paperList(F, research);
     partCss('research', research.css);
     return themes.map(([theme, projects]) => `<section class="lp-theme"><h3>${esc(theme)}</h3><ol class="lp-projects">`
       + projects.map(([title, href, objective, figure]) => `<li><a href="${esc(href)}">${figure}<span class="lp-project">${esc(title)}</span></a>`
-        + `<p>${esc(objective)}</p></li>`).join('') + '</ol></section>').join('');
+        + `<p>${esc(objective)}</p></li>`).join('') + '</ol></section>').join('') + paperList(F, research);
   }
 
   // Each tool by its own drawing, as the Tools page shows it (styled by the software part's stylesheet); a game by name.
@@ -342,9 +345,9 @@
     // once; the live map always replaces it, so a place added, renamed, moved or put elsewhere is never shown as it was.
     const sky = drawSky(F) ? interact(F, frame.querySelector('svg.sky'), null) : null;
     const [education, news, research, software] = await Promise.all(['education', 'news', 'research', 'software'].map(get));
-    banners(show('news', newsFigure(F, news)));
+    banners(show('news', newsFigure(news)));
     show('courses', courseFigure(education));
-    show('research', researchFigure(research));
+    show('research', researchFigure(F, research));
     show('tools', toolFigure(software));
     if (sky) sky.hold(holdings(F, {c: education, n: news, r: research, t: software}));
   });

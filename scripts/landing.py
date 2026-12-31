@@ -28,11 +28,12 @@ LEAD = ('<h1 id="landing-title">Quantum Research Center</h1>'
 # drawn by assets/landing.js; the sentence is shown with it.
 SECTIONS = [
     ('news', 'News', 'news/index.html', 'Results arrive faster than they are understood. The newest reports, each with the figure of '
-     'its result, and the papers read in full on the latest day, each marked with the field of its topic.', 'All news'),
+     'its result.', 'All news'),
     ('courses', 'Courses', 'education/index.html', 'Understanding is built in an order. Each course follows the courses it builds '
      'on; a dashed arrow marks one that helps without being required.', 'The courses and their prerequisites'),
     ('research', 'Research', 'research/index.html', 'Each project begins with a question the theory raises and does not yet '
-     'answer: what quantum theory assumes and forbids, what quantum systems can do, and what lies beyond the theory.', 'All research'),
+     'answer: what quantum theory assumes and forbids, what quantum systems can do, and what lies beyond the theory. Beside them, the new '
+     'papers read in full on the latest day, each marked with the field of its topic.', 'All research'),
     ('tools', 'Tools', 'software/index.html', 'Models to set and watch, each shown by its own drawing.', 'Tools and games'),
 ]
 

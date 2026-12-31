@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT.parent / 'news'  # the news repository's checkout, beside this one
+RESEARCH = ROOT.parent / 'research'  # and the research repository's, which holds the papers
 MAP = ROOT.parent / 'map'  # the map repository's checkout
 OUT = ROOT / '.cache' / 'dashboard'
 CACHE = OUT / 'github.json'
@@ -124,11 +125,11 @@ def newest(values):
 
 
 def routines():
-    papers = [load(f, {}) for f in glob.glob(str(NEWS / 'content/papers/*.json')) if not f.endswith('_collection.json')]
+    papers = [load(f, {}) for f in glob.glob(str(RESEARCH / 'content/papers/*.json')) if not f.endswith('_collection.json')]
     approved = newest(p.get('approved_on') for p in papers)
     articles = [load(f, {}) for f in glob.glob(str(NEWS / 'content/news-articles/*.json'))]
     log = (MAP / 'content/LOG.md').read_text() if (MAP / 'content/LOG.md').exists() else ''
-    inbox = load(ROOT / 'content/arxiv-inbox.json', {})
+    inbox = load(RESEARCH / 'content/arxiv-inbox.json', {})
     return [
         ('Papers approved', approved, f"{sum(p.get('approved_on') == approved for p in papers)} that day", 1),
         ('AI claims reviewed', (load(NEWS / 'content/ai-claims.json', {}) or {}).get('reviewed_on'), '', 1),
@@ -165,7 +166,7 @@ def content():
         per_field[field(p['id'])] = per_field.get(field(p['id']), 0) + 1
     return {
         'places': len(places), 'status': status, 'per_field': per_field, 'paged': sum(1 for p in places if p.get('page')),
-        'papers': len(glob.glob(str(NEWS / 'content/papers/*.json'))) - 1,
+        'papers': len(glob.glob(str(RESEARCH / 'content/papers/*.json'))) - 1,
         'articles': len(glob.glob(str(NEWS / 'content/news-articles/*.json'))),
         'research': len(list((ROOT / 'content/research').iterdir())) if (ROOT / 'content/research').exists() else 0,
         'courses': courses, 'catalog': catalog,

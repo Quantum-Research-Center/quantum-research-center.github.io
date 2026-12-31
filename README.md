@@ -7,13 +7,10 @@ shared frame and styles every page uses, and the directories of companies and co
 
 ## What is on the website
 
-**News.** Three streams, each item sourced:
+**News.** Two streams, each item sourced:
 
 - *Articles*: general-audience news and explainers on experiments, companies, government programmes and notable
   results, with claims attributed to their sources.
-- *Research papers*: a daily selection of new arXiv papers in quantum foundations, computing and information.
-  Each has its own page with the question, the result, its limitations and the main proof techniques derived step
-  by step. Older papers are kept in monthly archives, and the list has search and an RSS feed.
 - *AI claims*: a dated feed of claims that an AI system solved or substantially solved a known problem, with
   what each claim says, who checked it and how, and a register of such claims about major open problems.
 
@@ -33,6 +30,10 @@ information and quantum technologies), each developed as a model, a worked calcu
 established and what is not. The section also holds a bibliography, Theorem of the Day (a theorem with a complete
 proof and a new result derived from it), people and their contributions, student projects, and the Center's
 projects.
+
+- *Research papers*: a daily selection of new arXiv papers in quantum foundations, computing and information.
+  Each has its own page with the question, the result, its limitations and the main proof techniques derived step
+  by step. Older papers are kept in monthly archives, and the list has search and an RSS feed.
 
 **Landing page.** Every place of the quantum map at once, where the map draws it, each brighter the more of the
 site concerns it; pointing at a place shows its courses, news, research and tools. Below it, the latest news, the

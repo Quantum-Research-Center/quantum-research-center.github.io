@@ -3,7 +3,7 @@
   // Preserve bookmarks to the old paper listing after introducing the news hub.
   if (/\/news\/(?:index\.html)?$/.test(location.pathname) &&
       (new URLSearchParams(location.search).has('topic') || /^#(?:paper-|month-)/.test(location.hash))) {
-    location.replace('papers/index.html' + location.search + location.hash);
+    location.replace('../research/papers/index.html' + location.search + location.hash);
     return;
   }
   // Long articles: the contents list sits in the left margin on wide screens, so open it there.
