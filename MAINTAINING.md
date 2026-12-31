@@ -126,6 +126,9 @@ Every public repository of the organization appears at `https://quantumresearch.
 Use relative links in a project's pages, or root-relative ones that include `/<repository-name>/`. Private, archived
 and forked repositories are not published, and a name that clashes with a folder of this site is skipped.
 
+To push every repository of the organization that has something to push, run `sh scripts/push_all.sh`: the site first, then
+the others. With `--wait` it waits for the site's deploy in between; `--dry-run` only lists the commits.
+
 ## Styles and accessibility
 
 `styles.css` is loaded by every page and owns the design tokens (`:root`, with dark-mode values under

@@ -4,11 +4,13 @@
 A failed deploy is silent on the site, which keeps serving the last good version, so the daily routine (qrc.md) starts
 here. It reads GitHub's public record of runs, so it needs the network and no login.
 
-    python3 scripts/status.py      exits 1 when a deploy failed or could not be read
+    python3 scripts/status.py             exits 1 when a deploy failed or could not be read
+    python3 scripts/status.py --wait      waits until this checkout's last commit is deployed (scripts/push_all.sh)
 """
 import json
 import subprocess
 import sys
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -49,7 +51,27 @@ def local(name):
     return ', '.join(filter(None, [ahead, f'{len(files)} uncommitted' if files else ''])) or 'in step'
 
 
+def wait(minutes=15, pause=20):
+    """Wait for the site's deploy of the commit checked out here; whether it succeeded. A poll every 20 seconds stays
+    within what GitHub allows without a login."""
+    commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', '--short=7', 'main'], capture_output=True, text=True).stdout.strip()
+    print(f'Waiting for the site to deploy {commit}', flush=True)
+    end = time.monotonic() + minutes * 60
+    while True:
+        well, text = deploy(ROOT.name)
+        if f' {commit} ' in f'{text} ':
+            if text.startswith('success') or not well:
+                print(text)
+                return well
+        if time.monotonic() >= end:
+            print(f'Not deployed after {minutes} minutes; the newest run: {text}')
+            return False
+        time.sleep(pause)
+
+
 def main():
+    if sys.argv[1:] == ['--wait']:
+        sys.exit(0 if wait() else 1)
     with ThreadPoolExecutor() as pool:
         deploys = list(pool.map(deploy, REPOSITORIES))
     for name, (_, text) in zip(REPOSITORIES, deploys):

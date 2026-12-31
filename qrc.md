@@ -69,7 +69,7 @@ If it cannot be made to pass today, undo this session's changes, keep what was l
 
 ### 6. Publish it
 
-Commit on `main` in each repository the upgrade touched, with only its own files. The editor pushes. The pre-push checks run then, and a push they stop must be repaired, not forced. The next day's step 1 confirms the deploy.
+Commit on `main` in each repository the upgrade touched, with only its own files. The editor pushes, with `sh scripts/push_all.sh` for all repositories at once (`--wait` when a shared file changed, so that the site is deployed first). The pre-push checks run then, and a push they stop must be repaired, not forced. The next day's step 1 confirms the deploy.
 
 ### 7. Record it
 
