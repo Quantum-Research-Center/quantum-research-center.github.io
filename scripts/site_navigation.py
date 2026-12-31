@@ -33,13 +33,11 @@ def section_of(source):
 
 
 def site_crumbs(source, title, middle=()):
-    """The breadcrumb every page starts with: Map, its section (which opens the map at that section's layer), any
-    further steps given as (site path, label), and the page itself."""
+    """The breadcrumb a page starts with: its section, any further steps given as (site path, label), and the page
+    itself. A page's section is where it begins: the bar already leads to the map."""
     rel = lambda target: posixpath.relpath(target, posixpath.dirname(source) or '.')
-    items = [(rel(FRONTS['']), 'Map')]
     section = section_of(source)
-    if section:
-        items.append((rel(FRONTS[section[0]]), section[1]))
+    items = [(rel(FRONTS[section[0]]), section[1])] if section else []
     items += [(rel(path), label) for path, label in middle]
     links = ''.join(f'<li><a href="{escape(href, quote=True)}">{escape(label)}</a></li>' for href, label in items)
     return f'<nav class="breadcrumbs site-crumbs" aria-label="Breadcrumb"><ol>{links}<li><span aria-current="page">{escape(title)}</span></li></ol></nav>'

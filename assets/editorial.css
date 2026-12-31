@@ -11,7 +11,8 @@
 .editorial .eyebrow{font:500 10px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
 .editorial-intro>.eyebrow{grid-column:1/-1}
 .editorial h1,.editorial h2,.editorial h3{color:var(--heading);font-family:var(--sans)}
-.editorial-intro h1{font-size:clamp(38px,4.6vw,64px);line-height:1.08;letter-spacing:-.05em;font-weight:500;margin:0}
+.editorial h1{font-family:var(--reading-font);font-weight:400}
+.editorial-intro h1{font-size:clamp(38px,4.6vw,64px);line-height:1.08;letter-spacing:-.045em;font-weight:400;margin:0}
 .editorial-intro h1 span{color:var(--muted)}
 .editorial-intro>p:last-child{color:var(--ink-soft);font-size:16px;line-height:1.75;max-width:430px;margin:0 0 3px}
 .editorial-intro.compact{display:block}
@@ -66,7 +67,7 @@
 .editorial [hidden]{display:none!important}
 .editorial .general-article{max-width:680px;margin:40px auto 64px}
 .general-article .breadcrumbs{margin-bottom:36px}
-.editorial .general-article h1{font-size:clamp(32px,4vw,52px);line-height:1.15;letter-spacing:-.04em;font-weight:550;margin:0 0 24px}
+.editorial .general-article h1{font-size:clamp(32px,4vw,52px);line-height:1.15;letter-spacing:-.03em;font-weight:400;text-wrap:balance;margin:0 0 24px}
 .editorial .article-deck{font-size:20px;line-height:1.65;color:var(--ink-soft);margin:0 0 24px}
 .editorial .general-article .story-meta a{color:var(--blue-strong);font-weight:600}
 .editorial .key-points{border-top:1px solid var(--line);padding-top:18px;margin:0 0 24px}

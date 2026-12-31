@@ -19,6 +19,8 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+from project_bar import add_to  # noqa: E402
+
 ORG = 'Quantum-Research-Center'
 MAIN = 'quantum-research-center.github.io'
 
@@ -98,12 +100,20 @@ def publish(repo, site):
         subprocess.run(['git', 'clone', '--quiet', '--depth', '1', repo['clone_url'], str(clone)], check=True)
         if (clone / 'index.html').is_file():
             shutil.copytree(clone, target, ignore=lambda folder, names: [n for n in names if n.startswith('.')])
+            add_to(target, project_title(target / 'index.html', repo['name']))
             return 'its own index.html'
         readme = next((clone / n for n in ('README.md', 'README', 'readme.md') if (clone / n).is_file()), None)
         target.mkdir(parents=True)
         text = readme.read_text(encoding='utf-8', errors='replace') if readme else ''
         (target / 'index.html').write_text(readme_page(repo['name'], text, repo['html_url']), encoding='utf-8')
+        add_to(target, repo['name'])
         return 'a page made from its README'
+
+
+def project_title(page, name):
+    """The project's name in its breadcrumb: its front page's title without what follows a dash, bar or dot."""
+    found = re.search(r'<title>(.*?)</title>', page.read_text(encoding='utf-8', errors='replace'), re.S | re.I)
+    return re.split(r'\s+[—–|·-]\s+', html.unescape(found.group(1)).strip())[0] if found else name
 
 
 def main():

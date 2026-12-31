@@ -14,6 +14,7 @@ from companies import render_companies
 from conferences import render_conferences
 from site_navigation import SECTIONS, site_crumbs, site_navigation
 import components
+import project_bar
 
 RSS_NEWS = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" '
             'stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>')
@@ -77,7 +78,7 @@ def render_site(root, outputs, book, site_logo, social_meta, json_ld):
 
     def shell(source, title, description, body, article=None, assets=''):
         if 'class="breadcrumbs' not in body:
-            body = site_crumbs(source, title) + body  # every page starts from the map
+            body = site_crumbs(source, title) + body  # every page starts from its section
         up = '../' * source.count('/')
         canonical = site_url + '/' + source.removesuffix('index.html')
         structured = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': canonical, 'description': description}
@@ -96,6 +97,11 @@ def render_site(root, outputs, book, site_logo, social_meta, json_ld):
     shell('index.html', 'Quantum Research Center', 'A map of quantum science, with courses, news, research questions and interactive models.',
           '<nav class="breadcrumbs" hidden></nav>' + landing_body(root), assets='<link rel="stylesheet" href="assets/editorial.css"><link rel="stylesheet" href="assets/landing.css">'
                  '<script defer src="assets/landing.js"></script>')
+
+    # The bar for the projects' own sites, which add it to their pages when they deploy.
+    research_nav = site_navigation('research/index.html', 'editorial-nav').replace('href="../', 'href="{root}').replace('href="index.html"', 'href="{root}research/index.html"')
+    outputs['assets/project-bar.js'] = project_bar.script(root, f'<header class="site-bar toolbar">{site_logo("editorial-brand", "{root}index.html")}{research_nav}</header>')
+    outputs['assets/project-bar.css'] = project_bar.stylesheet(root)
 
     # The frame a component repository puts round its pages, with {root} where a page puts the path up to the site's root.
     root_nav = site_navigation('component/index.html', 'editorial-nav').replace('href="../', 'href="{root}')

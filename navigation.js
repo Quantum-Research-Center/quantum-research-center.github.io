@@ -86,7 +86,7 @@
   // The site bar: search and section menus -----------------------------------------------------------------
   const here = document.currentScript && document.currentScript.src;
   if (!here) return;
-  const root = new URL('.', here);          // navigation.js sits at the site's root
+  const root = new URL(document.currentScript.dataset.siteRoot || '.', here);  // navigation.js sits at the site's root
   const url = path => new URL(path, root).href;
   // The bar's sections and the parts that publish them. A part's file is revalidated on each page load (no-cache), so
   // a deploy of the part is seen at once; an unchanged file costs a 304.
@@ -112,7 +112,7 @@
     };
     const pages = [...((own && own.pages) || []), ...got.flatMap(p => (p && p.pages) || []),
       ...Object.entries(places).map(([id, p]) => [p[0], `map/places/${id}.html`, 'Map', (fields[p[1]] || [])[1] || '', [id]])];
-    return {fields, fieldOf, pages};
+    return {fields, fieldOf, pages, places, at, projects: ((got[3] || {}).projects || []).flatMap(([, list]) => list)};
   }));
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const fold = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -252,6 +252,61 @@
     document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !button.contains(e.target)) closeSearch(); });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance);
-  else enhance();
+  // The end of a page: the places of the map it concerns, and the pages of the site's other parts at those places, so
+  // that no page is a dead end. The parts' files are read only when the reader nears the end of the page. A place weighs
+  // less the more pages concern it, so a page at a broad topic does not crowd out one at the same narrow topic.
+  const ROWS = [['Courses', ['Chapter', 'Course', 'Course section'], 2], ['Research', ['Research question', 'Project'], 2],
+    ['Tools', ['Tool', 'Game'], 1], ['News', ['Article', 'Paper'], 2]];
+  const pathOf = href => { const p = new URL(href, root).pathname.slice(root.pathname.length); return !p || p.endsWith('/') ? p + 'index.html' : p; };
+  function onwardRows(data, here) {
+    const project = p => [p[0], pathOf(p[1]), 'Project', '', p[4] || []];
+    const pages = [...data.pages, ...data.projects.map(project)];
+    const own = pages.filter(p => p[2] !== 'Map' && pathOf(p[1]) === here);
+    // A page inside a project is about what the project is about.
+    if (!own.length) own.push(...pages.filter(p => p[2] === 'Project' && here.startsWith(p[1].slice(0, -'index.html'.length))));
+    const ids = [...new Set(own.flatMap(p => p[4] || []))];
+    if (!ids.length) return null;
+    const kinds = own.map(p => p[2]), count = {};
+    for (const p of pages) if (p[2] !== 'Map') for (const id of p[4] || []) count[id] = (count[id] || 0) + 1;
+    const rows = [['Map', ids.filter(id => data.places[id] || id in data.at).slice(0, 3)
+      .map(id => [data.places[id] ? data.places[id][0] : data.fields[data.at[id]][1], `map/places/${id}.html`, ''])]];
+    for (const [label, of, most] of ROWS) {
+      if (of.some(kind => kinds.includes(kind))) continue;
+      const found = pages.filter(p => of.includes(p[2]) && (window.MathJax || !p[0].includes('\\('))).map(  // a title with TeX only where it can be set
+       (p, i) =>
+        [(p[4] || []).reduce((sum, id) => sum + (ids.includes(id) ? 1 / count[id] : 0), 0) / Math.sqrt((p[4] || []).length || 1), i, p])
+        .filter(r => r[0] > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+      const taken = new Set();
+      rows.push([label, found.map(r => r[2]).filter(p => !taken.has(pathOf(p[1])) && taken.add(pathOf(p[1]))).slice(0, most)
+        .map(p => [p[0], p[1], p[2] === 'Course section' || p[2] === 'Chapter' ? p[3] : ['Article', 'Paper', 'Project', 'Game'].includes(p[2]) ? [p[2], p[3]].filter(Boolean).join(', ') : ''])]);
+    }
+    return rows.filter(([, links]) => links.length);
+  }
+  function onward() {
+    const main = document.querySelector('main') || document.body;   // some projects' front pages have no main element
+    const here = pathOf(location.href);
+    if (!window.IntersectionObserver || /^(index\.html$|map\/)/.test(here) || document.querySelector('.onward')) return;
+    const end = el('div', {});
+    end.setAttribute('aria-hidden', 'true');
+    main.insertBefore(end, main === document.body ? document.querySelector('body>footer') : null);
+    const watch = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      watch.disconnect();
+      const data = await load();
+      const linked = new Set([...main.querySelectorAll('a[href]')].map(a => new URL(a.getAttribute('href'), location.href).href.split('#')[0]));
+      const rows = data && (onwardRows(data, here) || []).map(([label, links]) => [label, links.filter(l => !linked.has(url(l[1]).split('#')[0]))]).filter(([, links]) => links.length);
+      if (!rows || !rows.length) { end.remove(); return; }
+      const nav = el('nav', {className: 'onward'}, el('h2', {textContent: 'Related on this site'}),
+        el('dl', {}, ...rows.flatMap(([label, links]) => [el('dt', {textContent: label}),
+          el('dd', {}, el('ul', {}, ...links.map(([title, path, note]) => el('li', {}, el('a', {href: url(path), textContent: title}), ...(note ? [el('small', {textContent: note})] : [])))))])));
+      nav.setAttribute('aria-label', 'Related on this site');
+      end.replaceWith(nav);
+      window.MathJax?.typesetPromise?.([nav]);
+    }, {rootMargin: '0px 0px 900px 0px'});
+    watch.observe(end);
+  }
+
+  const start = () => { enhance(); onward(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

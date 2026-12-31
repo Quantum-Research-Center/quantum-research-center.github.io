@@ -18,6 +18,14 @@ window.MathJax = {
   startup: {
     pageReady: async () => {
       await MathJax.startup.defaultPageReady();
+      // An inline formula cannot break, so one wider than its column would widen the whole page on a phone: it scrolls
+      // within its own line instead. Widths are all read before any formula is changed.
+      const wide = [...document.querySelectorAll('mjx-container:not([display="true"])')].filter(math => {
+        let block = math.parentElement;
+        while (block && getComputedStyle(block).display.startsWith('inline')) block = block.parentElement;
+        return block && !math.closest('svg') && block.clientWidth && math.getBoundingClientRect().width > block.clientWidth;
+      });
+      wide.forEach(math => math.classList.add('wide-inline'));
       // SVG text cannot contain HTML math containers. Convert its TeX to native
       // MathJax SVG and retain the existing label's position and baseline.
       const namespace = 'http://www.w3.org/2000/svg';

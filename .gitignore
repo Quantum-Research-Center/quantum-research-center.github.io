@@ -10,6 +10,8 @@ scripts/.generated-manifest.json
 /robots.txt
 /assets/shell.json
 /assets/site-index.json
+/assets/project-bar.js
+/assets/project-bar.css
 /404.html
 /companies/index.html
 /conferences/index.html

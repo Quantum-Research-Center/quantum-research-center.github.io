@@ -118,6 +118,10 @@ Every public repository of the organization appears at `https://quantumresearch.
   [GitHub's documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories)).
 - **Published by this site:** every other public repository is copied in at each deploy (`scripts/project_sites.py`).
   It appears as is when it has an `index.html` at its top, otherwise as a page made from its README.
+- **The site's bar on the projects' own pages:** `scripts/project_bar.py` builds `assets/project-bar.js` and
+  `assets/project-bar.css` from the site's own bar, scripts and styles. Each project's `pages.yml` adds the two tags to its
+  pages when it deploys ("Add the site's bar"), and `project_sites.py` does so for the repositories it copies. The files are
+  read live, so a change here reaches every project page without a deploy of the project.
 
 Use relative links in a project's pages, or root-relative ones that include `/<repository-name>/`. Private, archived
 and forked repositories are not published, and a name that clashes with a folder of this site is skipped.

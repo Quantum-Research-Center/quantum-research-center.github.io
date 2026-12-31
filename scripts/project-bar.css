@@ -1,0 +1,10 @@
+/* A project's page keeps its own layout, which may have sticky parts of its own, so the bar scrolls with the page. */
+body>header.site-bar{position:relative!important;top:0!important;text-align:left}
+.breadcrumbs.project-crumbs{box-sizing:border-box;margin:0;padding:14px 16px 0;color:var(--muted);text-align:left}
+.breadcrumbs.project-crumbs a{color:var(--blue-strong);text-decoration:none}
+.breadcrumbs.project-crumbs a:hover{text-decoration:underline}
+/* The project's own link to the site and its own appearance button are replaced by the bar's. */
+.site-logo:not(header.site-bar *),#theme:not(header.site-bar *){display:none!important}
+nav.home:not(:has(a:not(.site-logo))){display:none!important}
+/* On a front page without a main element the related pages stand in the body itself. */
+body>.onward{padding:22px 16px 40px}
