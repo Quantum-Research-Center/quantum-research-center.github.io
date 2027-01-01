@@ -21,20 +21,16 @@ FORWARD = ('<script>if (/^#(place|dir|layers|course|move|thread|threads|@)/.test
            "location.replace('map/index.html' + location.hash);</script>")
 PARTS = {'c': 'Courses', 'n': 'News', 'r': 'Research', 't': 'Tools'}
 LEAD = ('<h1 id="landing-title">Quantum Research Center</h1>'
-        '<p class="sky-lede">Quantum theory predicts what we observe with a precision no other theory has reached, yet what it '
-        'tells us about the world itself is still open. The Center exists to pursue that understanding in the open: to learn '
-        'the theory from its first principles, to follow research as it happens, and to work on the questions that remain.</p>')
+        '<p class="sky-lede">Quantum theory is the most fundamental account of nature we have, and after a century there is '
+        'still no agreement on what it says is real. The Quantum Research Center tries to map the quantum world. It is a place '
+        'to learn, explore and build.</p>')
 # Each part: its anchor, heading, front page, the sentence that reads its figure, and the link below it. The figure is
 # drawn by assets/landing.js; the sentence is shown with it.
 SECTIONS = [
-    ('news', 'News', 'news/index.html', 'Results arrive faster than they are understood. The newest reports, each with the figure of '
-     'its result.', 'All news'),
-    ('courses', 'Courses', 'education/index.html', 'Understanding is built in an order. Each course follows the courses it builds '
-     'on; a dashed arrow marks one that helps without being required.', 'The courses and their prerequisites'),
-    ('research', 'Research', 'research/index.html', 'Each project begins with a question the theory raises and does not yet '
-     'answer: what quantum theory assumes and forbids, what quantum systems can do, and what lies beyond the theory. Beside them, the new '
-     'papers read in full on the latest day, each marked with the field of its topic.', 'All research'),
-    ('tools', 'Tools', 'software/index.html', 'Models to set and watch, each shown by its own drawing.', 'Tools and games'),
+    ('news', 'News', 'news/index.html', 'Recent results, explained.', 'All news'),
+    ('courses', 'Courses', 'education/index.html', 'Quantum theory from first principles.', 'The courses and their prerequisites'),
+    ('research', 'Research', 'research/index.html', 'Open problems in quantum theory.', 'All research'),
+    ('tools', 'Tools', 'software/index.html', 'Interactive models and games.', 'Tools and games'),
 ]
 
 
@@ -51,9 +47,9 @@ def landing_body(root=None):
         hues = '<style>' + ''.join(f'.sky .f{i}{{--c:var({esc(f["colour"])})}}' for i, f in enumerate(drawn[1])) + '</style>'
     body = (FORWARD + hues + '<section class="sky-hero" aria-labelledby="landing-title">'
             f'<div class="sky-frame" data-sky>{still}</div><div class="sky-side">' + LEAD +
-            '<div class="sky-parts" role="group" aria-labelledby="sky-parts-label" hidden><span id="sky-parts-label">Show on the map</span>'
+            '<div class="sky-parts" role="group" aria-label="Show on the map" hidden>'
             f'{buttons}</div><div class="sky-reading" aria-live="polite"></div>'
-            '<p class="sky-more"><a href="map/index.html">Open the map</a> · <a href="map/places/index.html">Every place, as a list</a></p>'
+            '<p class="sky-more"><a href="map/index.html">Open the map</a></p>'
             '</div></section><div class="landing-parts"><ul class="lp-key" aria-label="The six fields and their colours" hidden></ul>')
     for ident, name, href, sentence, more in SECTIONS:
         body += (f'<section class="landing-part landing-{ident}" id="{ident}" aria-labelledby="{ident}-title"><h2 id="{ident}-title">'

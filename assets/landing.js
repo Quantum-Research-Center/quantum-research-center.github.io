@@ -204,7 +204,7 @@
       const opens = page ? [el('p', {className: 'sky-count sky-opens'}, 'Opens ', el('a', {href: page[1], textContent: page[0]}),
         ` (${page[2] === 'Research question' ? 'research question' : page[2] === 'Course section' ? page[3] : page[2].toLowerCase()}) · `,
         el('a', {href: `map/index.html#place=${target.id}`, textContent: 'See it on the map'}))]
-        : held ? [el('p', {className: 'sky-count sky-opens', textContent: 'Opens on the map'})] : [];
+        : [];
       const up = chain.slice(1).reverse().map(id => info(id)[0]);
       reading.replaceChildren(
         el('p', {className: 'sky-where'}, el('i', {className: 'dot', style: `background:var(${colour})`}), [fieldName, ...up].join(' › ')),
