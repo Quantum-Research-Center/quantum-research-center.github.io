@@ -6,6 +6,11 @@
  "front": "index.html",
  "pages": [
   {
+   "href": "branches/index.html",
+   "title": "Active branches",
+   "kind": "page"
+  },
+  {
    "href": "foundations-of-quantum-mechanics/classical-emergence/index.html",
    "title": "How does a classical world emerge?",
    "kind": "question",
@@ -6343,6 +6348,22 @@
    "status": ""
   },
   {
+   "id": "unitary",
+   "title": "Unitary operations",
+   "question": "How is a unitary operation built from simple ones, and what does it cost?",
+   "description": "A map of unitary decompositions, universal gate sets, circuit synthesis and the geometry of quantum circuits, each result linked to its sources and marked as settled, partly settled or open.",
+   "places": [
+    "universal-gate-sets",
+    "gate-decomposition",
+    "circuit-synthesis",
+    "controllability-lie-rank",
+    "unitary-designs"
+   ],
+   "site": "https://quantumresearch.center/unitary/",
+   "repository": "https://github.com/Quantum-Research-Center/unitary",
+   "status": ""
+  },
+  {
    "id": "entanglement",
    "title": "Entanglement",
    "question": "Which entangled states can be distilled into pure entanglement, and how can we tell?",
@@ -6419,8 +6440,8 @@
   {
    "id": "agents",
    "title": "Agents",
-   "question": "",
-   "description": "A directory of research on artificial agents, including mathematical reasoning, collaboration between agents and evaluation methods.",
+   "question": "When can we guarantee that an agent will act safely?",
+   "description": "A mathematical framework for agent safety, with an interactive model of delayed review, proofs, research questions and an annotated literature map.",
    "places": [],
    "site": "https://quantumresearch.center/agents/",
    "repository": "https://github.com/Quantum-Research-Center/agents",
@@ -6444,16 +6465,6 @@
    "places": [],
    "site": "https://quantumresearch.center/kets/",
    "repository": "https://github.com/Quantum-Research-Center/kets",
-   "status": "In preparation"
-  },
-  {
-   "id": "unitary",
-   "title": "Unitary",
-   "question": "",
-   "description": "",
-   "places": [],
-   "site": "https://quantumresearch.center/unitary/",
-   "repository": "https://github.com/Quantum-Research-Center/unitary",
    "status": "In preparation"
   },
   {
