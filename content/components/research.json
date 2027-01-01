@@ -6332,6 +6332,22 @@
    "status": ""
   },
   {
+   "id": "kets",
+   "title": "Quantum state vectors",
+   "question": "What is the simplest form of a quantum state, once the arbitrary choices of basis are removed?",
+   "description": "A map of the state vector, the Schmidt decomposition, canonical forms of several systems, the relation of parts and whole, and the cost of describing, preparing and learning a state, each result linked to its sources and marked as settled, partly settled or open.",
+   "places": [
+    "state-vectors",
+    "schmidt-decomposition",
+    "schmidt-decomposition-theorem",
+    "dur-vidal-cirac-slocc",
+    "quantum-marginal-problem"
+   ],
+   "site": "https://quantumresearch.center/kets/",
+   "repository": "https://github.com/Quantum-Research-Center/kets",
+   "status": ""
+  },
+  {
    "id": "measurement",
    "title": "Quantum measurement",
    "question": "Why does a measurement have one outcome, and what can a single measurement tell us about several incompatible observables?",
@@ -6456,16 +6472,6 @@
    "site": "https://quantumresearch.center/asteroid/",
    "repository": "https://github.com/Quantum-Research-Center/asteroid",
    "status": ""
-  },
-  {
-   "id": "kets",
-   "title": "Kets",
-   "question": "",
-   "description": "",
-   "places": [],
-   "site": "https://quantumresearch.center/kets/",
-   "repository": "https://github.com/Quantum-Research-Center/kets",
-   "status": "In preparation"
   },
   {
    "id": "quantum-research-center.github.io",
