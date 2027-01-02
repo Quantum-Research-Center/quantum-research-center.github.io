@@ -22,7 +22,7 @@ FORWARD = ('<script>if (/^#(place|dir|layers|course|move|thread|threads|@)/.test
 PARTS = {'c': 'Courses', 'n': 'News', 'r': 'Research', 't': 'Tools'}
 LEAD = ('<h1 id="landing-title">Quantum Research Center</h1>'
         '<p class="sky-lede">Quantum theory is the most fundamental account of nature we have, and after a century there is '
-        'still no agreement on what it says is real. The Quantum Research Center tries to map the quantum world. It is a place '
+        'still no agreement on what it says is real. The Quantum Research Center helps humanity navigate the quantum world. It is a place '
         'to learn, explore and build.</p>')
 # Each part: its anchor, heading, front page, the sentence that reads its figure, and the link below it. The figure is
 # drawn by assets/landing.js; the sentence is shown with it.

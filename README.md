@@ -1,7 +1,7 @@
 # Quantum Research Center
 
-The hub of [quantumresearch.center](https://quantumresearch.center), an educational and research website on
-quantum science. The website has five parts, each built and served from its own repository: the quantum map, the
+The hub of [quantumresearch.center](https://quantumresearch.center), an educational and research website that
+helps humanity navigate the quantum world. The website has five parts, each built and served from its own repository: the quantum map, the
 courses, the news, research, and the tools and games. This repository holds what joins them: the landing page, the
 shared frame and styles every page uses, and the directories of companies and conferences.
 

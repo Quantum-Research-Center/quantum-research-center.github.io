@@ -66,7 +66,7 @@ def bar(up, nav, site_logo):
 
 
 def footer(up, email):
-    return (f'<footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>News, learning, and inquiry into quantum science.</p></div><nav aria-label="Footer">'
+    return (f'<footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>Helping humanity navigate the quantum world.</p></div><nav aria-label="Footer">'
             f'<a href="{up}conferences/index.html">Conferences</a><a href="{up}companies/index.html">Companies</a>'
             f'<a href="mailto:{email}">Contact</a><a class="footer-icon" href="{up}news/articles/feed.xml" aria-label="Quantum News RSS" title="Quantum News RSS">{RSS_NEWS}</a>'
             f'<a class="footer-icon" href="{up}research/papers/feed.xml" aria-label="Research Papers RSS" title="Research Papers RSS">{RSS_PAPERS}</a></nav></footer>')
@@ -94,7 +94,7 @@ def render_site(root, outputs, book, site_logo, social_meta, json_ld):
     render_companies(root, shell)
     # The landing page: a shell that assets/landing.js fills from the parts' own files in the reader's browser (scripts/landing.py).
     from landing import landing_body
-    shell('index.html', 'Quantum Research Center', 'A map of quantum science, with courses, news, research questions and interactive models.',
+    shell('index.html', 'Quantum Research Center', 'Helping humanity navigate the quantum world, with a map, courses, news, research questions and interactive models.',
           '<nav class="breadcrumbs" hidden></nav>' + landing_body(root), assets='<link rel="stylesheet" href="assets/editorial.css"><link rel="stylesheet" href="assets/landing.css">'
                  '<script defer src="assets/landing.js"></script>')
 
